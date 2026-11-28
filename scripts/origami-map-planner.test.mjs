@@ -152,3 +152,15 @@ test('MARS-HC-04 visual library includes four additional source SVGs with unique
     assert.match(settlementPage, new RegExp(filename));
   }
 });
+
+const mediaChannel = readWorld('media-channel.html');
+test('MARS-HC-04 Visual Explorer opens all seven registered SVGs with navigation and original download', () => {
+ assert.match(settlementPage,/id="visual-explorer"/);assert.match(settlementPage,/viewer-thumbs/);assert.match(settlementPage,/requestFullscreen/);assert.match(settlementPage,/viewer-download/);
+ for(const filename of ['dome-exterior.svg','cutaway.svg','red-airlock.svg','residential-interior.svg','research-greenhouse.svg','medical-technical.svg','paper-model.svg'])assert.match(settlementPage,new RegExp(filename));
+ assert.match(settlementPage,/ArrowLeft/);assert.match(settlementPage,/ArrowRight/);assert.match(settlementPage,/Escape/);
+});
+test('Worlds & Play Media Channel is an honest video-ready learning scaffold', () => {
+ assert.match(mediaChannel,/MEDIA CHANNEL/);assert.match(mediaChannel,/VIDEO SOURCE NOT CONNECTED/);assert.match(mediaChannel,/ONBOARDING/);assert.match(mediaChannel,/EXPLORATION &amp; INSPECTION/);assert.match(mediaChannel,/ASSEMBLY/);assert.match(mediaChannel,/PLAY &amp; CREATE/);
+ assert.match(mediaChannel,/No video is hosted, streamed, licensed or embedded yet/);
+ const registry=JSON.parse(readWorld('provenance/registry.json'));assert.ok(registry.assets.some(asset=>asset.id==='OMP-MEDIA-CHANNEL-001'&&asset.path==='/worlds-play/media-channel.html'));
+});
