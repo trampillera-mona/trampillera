@@ -25,8 +25,8 @@ for (const asset of registry.assets ?? []) {
   if (paths.has(asset.path)) throw new Error(`Duplicate asset path: ${asset.path}`);
   ids.add(asset.id);
   paths.add(asset.path);
-  const relative = asset.path.replace(/^\\//, '');
-  const absolute = resolve(root, 'app/public', relative.replace(/^worlds-play\\//, 'worlds-play/'));
+  const relative = asset.path.replace(/^\//, '');
+  const absolute = resolve(root, 'app/public', relative.replace(/^worlds-play\//, 'worlds-play/'));
   const bytes = await readFile(absolute);
   entries.push({
     id: asset.id,
@@ -44,18 +44,18 @@ const manifest = {
   notice: 'Integrity digests only. This manifest is not a digital signature or proof of legal ownership.',
   assets: entries
 };
-const output = JSON.stringify(manifest, null, 2) + '\\n';
+const output = JSON.stringify(manifest, null, 2) + '\n';
 
 if (mode === '--write') {
   await writeFile(manifestPath, output);
-  process.stdout.write(`Wrote ${entries.length} asset digests to ${manifestPath}\\n`);
+  process.stdout.write(`Wrote ${entries.length} asset digests to ${manifestPath}\n`);
 } else if (mode === '--check') {
   const expected = JSON.parse(await readFile(manifestPath, 'utf8'));
   if (JSON.stringify(expected) !== JSON.stringify(manifest)) {
-    process.stderr.write('Worlds & Play integrity mismatch. Do not overwrite the manifest automatically.\\n');
+    process.stderr.write('Worlds & Play integrity mismatch. Do not overwrite the manifest automatically.\n');
     process.exitCode = 1;
   } else {
-    process.stdout.write(`Verified ${entries.length} registered asset digests.\\n`);
+    process.stdout.write(`Verified ${entries.length} registered asset digests.\n`);
   }
 } else {
   throw new Error('Use --write or --check');
