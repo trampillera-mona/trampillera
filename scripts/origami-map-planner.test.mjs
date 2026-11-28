@@ -166,9 +166,15 @@ test('Worlds & Play Media Channel is an honest video-ready learning scaffold', (
  const registry=JSON.parse(readWorld('provenance/registry.json'));assert.ok(registry.assets.some(asset=>asset.id==='OMP-MEDIA-CHANNEL-001'&&asset.path==='/worlds-play/media-channel.html'));
 });
 
-test('Media Channel is discoverable from the Worlds & Play landing page', () => {
+test('Bell Jar panel and Media Channel have direct launch actions from the Worlds & Play landing page', () => {
   const landing = readWorld('index.html');
-  assert.match(landing, /href="\/worlds-play\/media-channel\.html">MEDIA CHANNEL/);
+  assert.match(landing, /OPEN THE BELL JAR PANEL/);
+  assert.match(landing, /href="\\/worlds-play\\/settlements\\/mars-hc-04\\/"/);
+  assert.match(landing, /href="\\/worlds-play\\/media-channel\\.html"/);
+  const settlement = readWorld('settlements/mars-hc-04/index.html');
+  assert.match(settlement, /href="\\/worlds-play\\/media-channel\\.html">MEDIA CHANNEL/);
+  const media = readWorld('media-channel.html');
+  assert.match(media, /href="\\/worlds-play\\/settlements\\/mars-hc-04\\/">MARS-HC-04/);
 });
 
 
