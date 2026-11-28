@@ -164,3 +164,8 @@ test('Worlds & Play Media Channel is an honest video-ready learning scaffold', (
  assert.match(mediaChannel,/No video is hosted, streamed, licensed or embedded yet/);
  const registry=JSON.parse(readWorld('provenance/registry.json'));assert.ok(registry.assets.some(asset=>asset.id==='OMP-MEDIA-CHANNEL-001'&&asset.path==='/worlds-play/media-channel.html'));
 });
+
+test('Media Channel is discoverable from the Worlds & Play landing page', () => {
+  const landing = readWorld('index.html');
+  assert.match(landing, /href="\/worlds-play\/media-channel\.html">MEDIA CHANNEL/);
+});
