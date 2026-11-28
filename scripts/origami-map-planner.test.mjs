@@ -246,3 +246,24 @@ test('MARS-HC-04 media manifest keeps drawing, media and connector identities un
     assert.equal(layer.video.source, null);
   }
 });
+
+
+test('All seven MARS-HC-04 source SVGs embed their registered asset identity', () => {
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  const ids = [
+    'OMP-MARS-HC04-VIS-001',
+    'OMP-MARS-HC04-VIS-002',
+    'OMP-MARS-HC04-VIS-003',
+    'OMP-MARS-HC04-VIS-004',
+    'OMP-MARS-HC04-VIS-005',
+    'OMP-MARS-HC04-VIS-006',
+    'OMP-MARS-HC04-VIS-007',
+  ];
+  for (const id of ids) {
+    const asset = registry.assets.find(entry => entry.id === id);
+    assert.ok(asset, id + ' must be registered');
+    const filename = asset.path.split('/').pop();
+    const svg = readWorld('assets/mars-hc-04/' + filename);
+    assert.match(svg, new RegExp('<metadata>' + id + '</metadata>'));
+  }
+});
