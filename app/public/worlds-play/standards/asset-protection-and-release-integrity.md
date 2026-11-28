@@ -44,3 +44,6 @@ MARS-HC-04 is fictional tabletop world-building content. Its diagrams are illust
 - A successful deploy is not proof that every public asset has been independently verified.
 
 **Operating rule:** NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
+
+
+<!-- OMP-BPS-STD-002 · TRAMPILLERA / WORLDS & PLAY -->
