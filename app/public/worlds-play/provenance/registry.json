@@ -313,6 +313,17 @@
       "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-MEDIA-MANIFEST-001",
+      "title": "MARS-HC-04 per-drawing media layer manifest",
+      "path": "/worlds-play/media/mars-hc-04-media-layers.json",
+      "type": "original-media-connector-manifest-json",
+      "version": "1.0.0",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / WORLDS & PLAY",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
