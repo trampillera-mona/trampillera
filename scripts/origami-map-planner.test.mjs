@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 
 const html = readFileSync(new URL('../app/public/worlds-play/index.html', import.meta.url), 'utf8');
 
@@ -265,5 +266,30 @@ test('All seven MARS-HC-04 source SVGs embed their registered asset identity', (
     const filename = asset.path.split('/').pop();
     const svg = readWorld('assets/mars-hc-04/' + filename);
     assert.match(svg, new RegExp('<metadata>' + id + '</metadata>'));
+  }
+});
+
+
+test('MARS-HC-04 inline JavaScript parses without syntax errors', () => {
+  const scripts = [...settlementPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+  assert.ok(scripts.length > 0, 'settlement page should contain its Visual Explorer module');
+  for (const source of scripts) assert.doesNotThrow(() => new Script(source));
+});
+
+test('MARS-HC-04 media manifest conforms to the published JSON Schema contract', () => {
+  const schema = JSON.parse(readWorld('../../../../schemas/media-layer-manifest-v1.0.schema.json'));
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(schema.properties.schema.const, hc04MediaManifest.schema);
+  assert.equal(schema.properties.schema_version.const, hc04MediaManifest.schema_version);
+  assert.deepEqual(schema.required, ['schema', 'schema_version', 'product', 'settlement', 'status', 'policy', 'media_layers']);
+  const layerSchema = schema.properties.media_layers.items.properties;
+  for (const layer of hc04MediaManifest.media_layers) {
+    assert.match(layer.asset_id, new RegExp(layerSchema.asset_id.pattern));
+    assert.match(layer.media_id, new RegExp(layerSchema.media_id.pattern));
+    assert.match(layer.connector_id, new RegExp(layerSchema.connector_id.pattern));
+    assert.match(layer.file, new RegExp(layerSchema.file.pattern));
+    assert.ok(layer.scene.length >= layerSchema.scene.minLength);
   }
 });
