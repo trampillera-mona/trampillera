@@ -302,6 +302,17 @@
       "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MEDIA-CHANNEL-001",
+      "title": "Worlds & Play Media Channel learning hub",
+      "path": "/worlds-play/media-channel.html",
+      "type": "original-product-page-html",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
