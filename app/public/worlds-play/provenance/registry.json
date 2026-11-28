@@ -247,6 +247,17 @@
       "attribution": "TRAMPILLERA / WORLDS & PLAY",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-KIT-001",
+      "title": "MARS-HC-04 printable settlement builder and scenario deck",
+      "path": "/worlds-play/settlements/mars-hc-04/settlement-builder.html",
+      "type": "original-printable-html",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
