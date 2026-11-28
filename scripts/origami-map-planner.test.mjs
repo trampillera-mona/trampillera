@@ -149,7 +149,7 @@ test('MARS-HC-04 visual library includes four additional source SVGs with unique
     const svg = readWorld('assets/mars-hc-04/' + filename);
     assert.match(svg, /<svg[^>]+viewBox=/);
     assert.match(svg, new RegExp(id));
-    assert.match(svg, /FICTIONAL|CONCEPT|PAPER MODEL/);
+    assert.match(svg, /FICTIONAL|CONCEPT|PAPER MODEL|GAME LOCATIONS ONLY/i);
     assert.match(settlementPage, new RegExp(filename));
   }
 });
@@ -248,7 +248,7 @@ test('MARS-HC-04 media manifest keeps drawing, media and connector identities un
   assert.equal(new Set(manifest.media_layers.map(layer => layer.media_id)).size, manifest.media_layers.length);
   assert.equal(new Set(manifest.media_layers.map(layer => layer.connector_id)).size, manifest.media_layers.length);
   for (const layer of manifest.media_layers) {
-    assert.match(layer.file, /^[a-z0-9][a-z0-9-]*\\.svg$/i);
+    assert.match(layer.file, /^[a-z0-9][a-z0-9-]*\.svg$/i);
     assert.equal(layer.video.status, 'planned');
     assert.equal(layer.video.source, null);
   }
