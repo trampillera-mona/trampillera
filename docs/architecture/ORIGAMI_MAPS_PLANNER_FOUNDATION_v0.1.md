@@ -231,3 +231,20 @@ A dedicated circular **Origami Pulse Gate** is now placed inside the WORLDS & PL
 A dedicated Node regression test verifies the gate, its destination, accessibility hooks, reduced-motion behavior and EN/RU labels. The test is included in the app check/test scripts and GitHub Actions workflow.
 
 **Verification boundary:** source-level checks confirm markup and integration wiring. Actual browser appearance, touch interaction, viewport placement and scroll behavior still require visual review on the Render preview after deployment.
+
+
+## 16. MARS-HC-04 — The Bell Jar settlement profile — 2026-11-28
+
+The Mars World Pack now includes a dedicated settlement profile at
+`/worlds-play/settlements/mars-hc-04/`.
+
+Implemented source assets:
+- `app/public/worlds-play/settlements/mars-hc-04/index.html` — responsive settlement profile with original inline SVG concept schematics, habitat districts, life-support overview, Red Airlock concept, four scenario hooks and a print/save reference-card layout.
+- `app/public/worlds-play/packs/mars/mars-hc-04-lore.md` — downloadable authored lore entry.
+- `app/public/worlds-play/packs/mars/mars-hc-04-specification.json` — structured object metadata for future catalogue and tooling integration.
+- A discovery card on the existing WORLDS & PLAY landing page links to the settlement profile.
+- Three asset records are added to the existing provenance registry and covered by the Origami Maps Planner regression test.
+
+**Capability status:** the profile, editorial lore, structured metadata, inline SVG schematics and browser print layout are implemented in source. The schematics are illustrative, not engineering drawings. No bitmap concept-art gallery, editable 3D model, validated construction design, operational life-support simulation or physical paper prototype is claimed. Browser rendering, print output and mobile visual QA remain to be completed on the Render preview.
+
+**Design boundary:** Arcadia Planitia placement and all MARS-HC-04 settlement details are fictional tabletop content. Dimensions, population, pressure rating, materials, energy budget, water balance and radiation strategy are unspecified. The routine Red Airlock concept does not waive emergency egress and rescue requirements.
