@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14"><meta name="author" content="TRAMPILLERA GAME STUDIO">
+<meta name="description" content="MARS-HC-04 The Bell Jar — a fictional fully enclosed dome settlement for the TRAMPILLERA Mars World Pack. Lore, habitat concept, systems, scenarios and print reference.">
+<meta name="robots" content="index,follow">
+<title>MARS-HC-04 · THE BELL JAR | TRAMPILLERA WORLDS &amp; PLAY</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#111c29;--panel2:#172638;--line:#2b465c;--text:#e9f3fb;--muted:#9aafbf;--cyan:#72dce9;--gold:#e8c47e;--green:#8bd5b1;--red:#f08a79}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 52% -15%,#20374b 0,transparent 52%),var(--bg);color:var(--text);font:14px/1.6 Inter,system-ui,Segoe UI,sans-serif}
+a{color:var(--cyan)}.shell{max-width:1260px;margin:auto;padding:20px clamp(14px,3vw,38px) 58px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.brand{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:400}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a,.action{border:1px solid var(--line);border-radius:8px;background:#101e2c;color:var(--text);padding:9px 12px;text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.05em}
+.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:clamp(34px,6vw,72px) 0 34px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.91;letter-spacing:-.055em;margin:14px 0}.accent{color:var(--cyan)}.lead{max-width:700px;color:#c3d2dc;font-size:clamp(15px,1.7vw,18px)}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.tag{border:1px solid #38566d;border-radius:999px;padding:5px 9px;color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.08em}.tag.gold{color:var(--gold);border-color:#78623e}
+.art{border:1px solid #38546a;border-radius:16px;background:linear-gradient(145deg,#142438,#08111b);overflow:hidden;padding:10px}.art svg{width:100%;height:auto;display:block}
+.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{font-size:clamp(20px,3vw,29px);margin:4px 0 0;letter-spacing:-.02em}.section-head p{color:var(--muted);margin:4px 0 0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.card{min-width:0;background:linear-gradient(150deg,#142234,#0d1722);border:1px solid var(--line);border-radius:13px;padding:17px}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
+.card h3{margin:0 0 7px;font-size:13px;letter-spacing:.07em}.card p,.card li{color:#b4c4d0;font-size:12px}.card p{margin:0 0 8px}.card ul{padding-left:18px;margin:8px 0}.kicker{color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.12em;margin-bottom:8px}
+.diagram{background:#09131e;border:1px solid #2a455b;border-radius:11px;padding:12px}.diagram svg{display:block;width:100%;height:auto}.caption{color:var(--muted);font-size:10px;margin-top:8px}
+.statline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{border:1px solid var(--line);border-radius:9px;padding:10px;background:#0b1520}.stat b{display:block;color:var(--cyan);font:700 12px ui-monospace,monospace}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.step{border:1px solid var(--line);border-radius:10px;padding:12px;background:#0b1520}.step b{color:var(--gold);font:10px ui-monospace,monospace}.step span{display:block;font-size:11px;margin-top:6px}
+.scenarios{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.scenario{border:1px solid var(--line);border-radius:11px;padding:15px;background:#0b1520}.scenario .num{color:var(--gold);font:10px ui-monospace,monospace}.scenario h3{margin:6px 0;font-size:14px}.scenario p{color:#b5c5d0;font-size:12px;margin:0}
+.note{border-left:3px solid var(--gold);background:#201d16;color:#ddcda9;border-radius:0 8px 8px 0;padding:13px 15px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.action.primary{background:var(--cyan);color:#07131a;border-color:var(--cyan);font-weight:800;cursor:pointer}.action:hover,.nav a:hover{border-color:var(--cyan)}
+.reference{background:#f1f4f3;color:#172630;border:1px solid #b8c7cb;border-radius:12px;padding:22px}.reference h2,.reference h3{color:#172630}.reference p,.reference li{color:#43545c}.reference .ref-meta{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#226879}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:var(--muted);font:9px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.s4,.s5,.s6,.s7{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.scenarios{grid-template-columns:1fr}.statline{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:#fff;color:#172630;font-size:10pt}.shell{max-width:none;padding:0}
+ header,.nav,.actions,.no-print{display:none!important}.hero{display:block;padding:0 0 12mm}.hero .art{margin-top:8mm;background:#fff}.art svg{max-height:100mm}
+ .section{margin:8mm 0;break-inside:avoid}.card,.diagram,.scenario,.step,.stat{background:#fff;color:#172630;border-color:#9eafb5;break-inside:avoid}
+ .card p,.card li,.scenario p,.caption,.section-head p{color:#354a55}.tag{color:#145b6c;border-color:#7899a2}.reference{border:1px solid #8da0a7}
+ .note{background:#f8f3e8;color:#40351d}.grid{gap:5mm}footer{color:#52636d}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">TRAMPILLERA GAME STUDIO<small>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</small></div><nav class="nav"><a href="/worlds-play/">← WORLDS &amp; PLAY</a><a href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><a href="/worlds-play/packs/mars/mars-world-dossier-v0.2.md">WORLD DOSSIER ↗</a></nav></header>
+<section class="hero">
+<div><div class="eyebrow">MARS WORLD PACK / SETTLEMENT DESIGN / HC-04</div><h1>MARS-HC-04<br><span class="accent">THE BELL JAR</span></h1><p class="lead">A fully enclosed dome settlement imagined as one protected living environment on the Arcadia Planitia game map. Residential life, research, controlled agriculture and civic space share one engineered habitat envelope.</p><div class="meta"><span class="tag">SCENARIO 01 COMPATIBLE</span><span class="tag">ARCADIA PLANITIA</span><span class="tag gold">FICTIONAL DESIGN DRAFT</span></div></div>
+<div class="art"><svg viewBox="0 0 760 470" role="img" aria-labelledby="heroTitle heroDesc"><title id="heroTitle">Concept schematic of The Bell Jar dome settlement</title><desc id="heroDesc">A transparent geodesic dome encloses buildings, a garden and greenhouse on a stylised Martian plain. A red airlock marks the routine entrance.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142c40"/><stop offset="1" stop-color="#392c2a"/></linearGradient><linearGradient id="dome" x2="0" y2="1"><stop stop-color="#8ce6f0" stop-opacity=".22"/><stop offset="1" stop-color="#8ce6f0" stop-opacity=".04"/></linearGradient></defs>
+<rect width="760" height="470" rx="12" fill="url(#sky)"/><path d="M0 350Q160 300 300 340T760 322V470H0Z" fill="#8e5545" opacity=".8"/><path d="M0 385Q180 345 360 385T760 360V470H0Z" fill="#5d3c35"/><ellipse cx="380" cy="360" rx="305" ry="42" fill="#0a1119" opacity=".5"/>
+<path d="M104 360A276 276 0 0 1 656 360Z" fill="url(#dome)" stroke="#91e4ee" stroke-width="5"/><path d="M104 360L380 84L656 360M173 360L380 84L587 360M242 360L380 84L518 360M104 360L242 220L518 220L656 360M173 291L587 291M242 220L380 360L518 220M173 291L380 84L587 291" fill="none" stroke="#8bd9e7" stroke-opacity=".55" stroke-width="2"/>
+<g stroke="#9de8ef" stroke-opacity=".5" fill="none"><path d="M150 360Q380 280 610 360M190 250Q380 315 570 250"/></g>
+<g fill="#b5c6cd" stroke="#425e6d" stroke-width="3"><rect x="245" y="270" width="92" height="70" rx="5"/><path d="M245 270l46-30 46 30" fill="#8ca7b1"/><rect x="360" y="255" width="104" height="85" rx="5"/><path d="M360 255l52-35 52 35" fill="#8ca7b1"/><rect x="492" y="292" width="72" height="48" rx="4"/></g>
+<g fill="#5c9c73"><circle cx="205" cy="316" r="18"/><circle cx="222" cy="300" r="22"/><circle cx="580" cy="310" r="20"/><circle cx="598" cy="295" r="23"/></g><g stroke="#b8d5a2" stroke-width="4"><path d="M215 338v-28M590 340v-35"/></g>
+<path d="M380 355V386" stroke="#e8c47e" stroke-width="5" stroke-dasharray="5 5"/><rect x="348" y="355" width="64" height="31" rx="4" fill="#a63f38" stroke="#ffb0a1" stroke-width="2"/><path d="M380 355v31" stroke="#ffd4ca" stroke-width="2"/><text x="422" y="383" fill="#ffd0c6" font-size="13" font-family="monospace">RED AIRLOCK</text>
+<path d="M70 360H690" stroke="#e8c47e" stroke-width="2" stroke-dasharray="7 8"/><text x="26" y="36" fill="#9feaf0" font-size="13" font-family="monospace" letter-spacing="2">MARS-HC-04 / EXTERIOR CONCEPT</text><text x="26" y="445" fill="#f1d5c6" font-size="11" font-family="monospace">ILLUSTRATIVE SCHEMATIC · NOT AN ENGINEERING DRAWING</text></svg></div>
+</section>
+<section class="section">
+<div class="statline"><div class="stat"><b>HC-04</b><span>Habitat class</span></div><div class="stat"><b>ONE ENVELOPE</b><span>Core design idea</span></div><div class="stat"><b>RED AIRLOCK</b><span>Routine threshold</span></div><div class="stat"><b>ARCAdIA</b><span>Fictional map region</span></div></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">01 / THE SETTLEMENT</div><h2>A small world beneath one dome</h2><p>The Bell Jar is a managed habitat, not a glass ornament or a magically self-sufficient biosphere.</p></div></div>
+<div class="grid">
+<article class="card s7"><div class="kicker">CORE CONCEPT</div><h3>ONE CONTINUOUS PROTECTED ENVIRONMENT</h3><p>The geodesic enclosure shelters the residential core, civic hub, research rooms, greenhouse, pedestrian routes and planted garden. Surface work is performed by suited crews, robots and remote equipment. The settlement's comfort depends on active engineering, monitoring, maintenance and stored reserves.</p><p>The nickname came from early crews who joked that their green home looked like a glass bell placed on a shelf of rust-coloured sand. It became a reminder that every tree arrived as a seed and every breath depends on systems that must be cared for.</p></article>
+<article class="card s5"><div class="kicker">LOCATION / SETTING</div><h3>ARCADIA PLANITIA</h3><p>Mid-northern latitudes in the fictional Mars World Pack. The setting uses approachable terrain and the possibility of investigating near-surface water ice as story prompts.</p><div class="note">This is not a surveyed site. No ice deposit, landing corridor or construction condition is verified by this game map.</div></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">02 / ARCHITECTURE</div><h2>The protected envelope</h2><p>A layered dome, continuous foundation interface and service level — shown as a conceptual arrangement.</p></div></div>
+<div class="grid">
+<div class="card s7"><div class="diagram"><svg viewBox="0 0 700 390" role="img" aria-label="Conceptual cutaway of dome, habitat platform, foundation ring and underground technical level"><path d="M50 245A300 220 0 0 1 650 245Z" fill="#5bc4d5" fill-opacity=".1" stroke="#50c9dc" stroke-width="5"/><path d="M50 245L350 25L650 245M125 245L350 25L575 245M200 245L350 25L500 245M50 245H650" stroke="#6fcbd8" stroke-opacity=".7" stroke-width="2" fill="none"/><rect x="80" y="245" width="540" height="28" rx="4" fill="#8a9698"/><rect x="80" y="273" width="540" height="12" fill="#d2ad72"/><rect x="100" y="285" width="500" height="72" rx="5" fill="#25394a" stroke="#6d8794" stroke-width="2"/><g fill="#5c9c73"><rect x="130" y="307" width="78" height="32" rx="4"/><rect x="250" y="307" width="78" height="32" rx="4"/><rect x="370" y="307" width="78" height="32" rx="4"/><rect x="490" y="307" width="78" height="32" rx="4"/></g><g fill="#e8c47e" font-family="monospace" font-size="12"><text x="110" y="22">A · PROTECTIVE ENVELOPE</text><text x="460" y="265">B · PLATFORM</text><text x="110" y="380">C · SEALED FOUNDATION / D · TECHNICAL LEVEL</text></g><path d="M80 260H40V225" stroke="#e8c47e" stroke-width="2" fill="none"/><path d="M600 320H660V300" stroke="#e8c47e" stroke-width="2" fill="none"/></svg></div><div class="caption">Conceptual cross-section only. No dimensions, material thicknesses, pressure ratings or construction details are specified.</div></div>
+<div class="card s5"><div class="kicker">STRUCTURAL ELEMENTS</div><h3>FOUR CONNECTED PARTS</h3><ul><li><b>Protective envelope:</b> transparent and insulated panels within a geodesic frame.</li><li><b>Structural frame:</b> distributes loads and supports replaceable sections.</li><li><b>Foundation ring:</b> sealed connection to prepared regolith.</li><li><b>Service level:</b> utility corridors and maintainable technical equipment below the platform.</li></ul><p>Inspection access, isolation points and repair procedures are part of the concept. No joint is assumed to be permanently leak-proof.</p></div>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">03 / INTERNAL DISTRICTS</div><h2>Life inside The Bell Jar</h2><p>Eight districts provide a readable layout for the tabletop model.</p></div></div>
+<div class="grid">
+<article class="card s4"><div class="kicker">01 / RESIDENTIAL</div><h3>RESIDENTIAL QUARTER</h3><p>Homes, shared kitchens, sleeping rooms and quiet spaces.</p></article>
+<article class="card s4"><div class="kicker">02 / CIVIC</div><h3>CIVIC HUB</h3><p>Administration, meetings, learning space and community services.</p></article>
+<article class="card s4"><div class="kicker">03 / SCIENCE</div><h3>RESEARCH SECTOR</h3><p>Geology, materials, environmental monitoring and controlled experiments.</p></article>
+<article class="card s4"><div class="kicker">04 / BIOLOGY</div><h3>BIO-GREEN SECTOR</h3><p>Greenhouse beds, seed storage, plant nursery and food-growing trials.</p></article>
+<article class="card s4"><div class="kicker">05 / HEALTH</div><h3>MEDICAL UNIT</h3><p>Clinical care, first aid, quarantine capability and monitoring.</p></article>
+<article class="card s4"><div class="kicker">06 / COMMONS</div><h3>COMMON GARDEN</h3><p>Trees, shrubs and walking paths under controlled light and climate.</p></article>
+<article class="card s4"><div class="kicker">07 / LOGISTICS</div><h3>LOGISTICS BAY</h3><p>Stores, repair benches, inventory and equipment preparation.</p></article>
+<article class="card s4"><div class="kicker">08 / ENGINEERING</div><h3>TECHNICAL SPINE</h3><p>Access to air, water, thermal, electrical and waste-recovery systems.</p></article>
+<article class="card s4"><div class="kicker">SYMBOL / MEMORY</div><h3>THE FIRST SAPLING</h3><p>The first tree planted beneath the dome becomes a shared symbol of care, continuity and a home made by people.</p></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">04 / LIFE SUPPORT</div><h2>A managed ecological system</h2><p>Not a perfectly closed biosphere: a habitat supported by machinery, reserves and human work.</p></div></div>
+<div class="grid">
+<article class="card s6"><h3>ATMOSPHERE &amp; WATER</h3><ul><li>Pressure, gas composition, circulation and filtration.</li><li>Oxygen production, storage and emergency reserves.</li><li>Water collection, treatment, testing and reuse.</li><li>Leak detection, manual checks and isolation procedures.</li></ul></article>
+<article class="card s6"><h3>ENERGY &amp; MATERIAL CYCLES</h3><ul><li>Thermal regulation and heat recovery.</li><li>Food growing, seed management and stored provisions.</li><li>Waste sorting, treatment and recovery.</li><li>Primary generation, energy storage and backup supply.</li></ul></article>
+<article class="card s12"><h3>OPERATING PRIORITIES</h3><div class="steps"><div class="step"><b>01 / PROTECT</b><span>Keep pressure, breathable atmosphere and thermal control within safe operating limits.</span></div><div class="step"><b>02 / VERIFY</b><span>Compare sensor readings, inspect equipment and record evidence.</span></div><div class="step"><b>03 / ISOLATE</b><span>Separate a faulty subsystem or service compartment where the design allows.</span></div><div class="step"><b>04 / RECOVER</b><span>Use reserves, repair the fault and document the return to normal operation.</span></div></div></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">05 / THE RED AIRLOCK</div><h2>The threshold between two worlds</h2><p>The single routine entrance is a signature of the settlement — not a reason to omit emergency egress.</p></div></div>
+<div class="grid">
+<div class="card s6"><h3>OUTER DOOR → VESTIBULE → INNER DOOR</h3><p>Suit and equipment handling, dust removal, pressure checks, atmosphere checks and a controlled transition. The doors are interlocked by procedure so that the settlement is not opened directly to the exterior.</p></div>
+<div class="card s6"><h3>RESCUE &amp; EMERGENCY DESIGN</h3><p>Emergency exits, rescue access, refuge capacity and independent escape provisions are unresolved engineering requirements. The “one threshold” description refers to routine access in the visual concept.</p></div>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">06 / PLAYER SCENARIOS</div><h2>Four ways to explore the settlement</h2><p>Open prompts for group play, not a tested or mandatory rules system.</p></div></div>
+<div class="scenarios">
+<article class="scenario"><div class="num">SCENARIO A / ENVIRONMENT</div><h3>DUST SEASON</h3><p>A dust event reduces visibility and limits surface work. Players prioritise inspections, protect the Red Airlock and allocate power and supplies.</p></article>
+<article class="scenario"><div class="num">SCENARIO B / OPERATIONS</div><h3>THE SEAL INSPECTION</h3><p>A pressure trend suggests a possible leak near the foundation ring. Players compare readings, plan an inspection and record candidate faults.</p></article>
+<article class="scenario"><div class="num">SCENARIO C / BEGINNER</div><h3>THE FIRST SAPLING</h3><p>Players choose a planting place, prepare a growing bed, assign caretakers and keep an observation log. Suitable for younger players.</p></article>
+<article class="scenario"><div class="num">SCENARIO D / LOGISTICS</div><h3>THE WATER RESERVE</h3><p>Inventory and sensor readings disagree. Players trace the recovery system, inspect stores and propose a conservation plan.</p></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">07 / ORIGAMI MAPS PLANNER</div><h2>Turn the settlement into a physical game piece</h2><p>One recognisable placement piece, with optional layers and a simple paper build.</p></div></div>
+<div class="grid">
+<article class="card s7"><h3>PRINT, CUT, PLACE, PLAY</h3><ul><li>Print the settlement footprint and orientation marker.</li><li>Cut or fold a removable dome silhouette.</li><li>Add residential, civic, research and greenhouse tokens.</li><li>Place the Red Airlock and foundation inspection markers.</li><li>Use the underground cutaway card when a scenario goes below the surface.</li><li>Record discoveries and faults on the operations or scenario layer.</li></ul><p>Tracing paper, ordinary paper, scissors, glue, pencils and imagination are enough for a first prototype.</p></article>
+<article class="card s5"><div class="kicker">SUGGESTED BUILD SET</div><h3>HC-04 STARTER PIECES</h3><div class="diagram"><svg viewBox="0 0 420 230" role="img" aria-label="Paper model kit layout with dome, buildings, airlock and underground cutaway"><path d="M20 150A100 90 0 0 1 220 150Z" fill="#74d9e7" fill-opacity=".12" stroke="#4cb9cc" stroke-width="3"/><path d="M20 150L120 60L220 150M70 150L120 60L170 150" stroke="#4cb9cc" fill="none"/><rect x="250" y="38" width="66" height="52" rx="5" fill="#9aaeb8"/><rect x="330" y="38" width="66" height="52" rx="5" fill="#6b9d7a"/><rect x="250" y="108" width="146" height="28" rx="4" fill="#a8453e"/><rect x="250" y="158" width="146" height="48" rx="4" fill="#344c5c"/><g fill="#eaf2f5" font-size="10" font-family="monospace"><text x="255" y="30">BUILDING TOKENS</text><text x="250" y="101">RED AIRLOCK</text><text x="250" y="151">UNDERGROUND CUTAWAY</text><text x="20" y="176">DOME SHELL</text></g></svg></div></article>
+</div></section>
+<section class="section reference" id="reference-card">
+<div class="ref-meta">TRAMPILLERA GAME STUDIO · WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</div>
+<h2 style="font-size:28px;margin:8px 0">MARS-HC-04 · THE BELL JAR</h2>
+<p><b>Habitat class:</b> HC-04 Full-Enclosure Dome Settlement · <b>Region:</b> Arcadia Planitia (fictional tabletop placement)</p>
+<div class="grid">
+<div class="s6"><h3>CORE IDENTITY</h3><p>One protected habitat envelope enclosing residential, civic, research and controlled growing districts. Routine surface access through the Red Airlock. Underground technical level beneath the platform.</p></div>
+<div class="s6"><h3>KEY SYSTEMS</h3><p>Atmosphere · oxygen · water recovery · thermal control · food production · waste processing · power · monitoring and maintenance.</p></div>
+<div class="s6"><h3>SCENARIO HOOKS</h3><p>Dust Season · The Seal Inspection · The First Sapling · The Water Reserve.</p></div>
+<div class="s6"><h3>PHYSICAL MODEL</h3><p>Settlement footprint · removable dome · building tokens · Red Airlock marker · service cutaway · scenario cards.</p></div>
+</div>
+<p class="ref-meta" style="margin-top:12px">DESIGN STATUS: FICTIONAL CONCEPT DRAFT · NOT AN ENGINEERING SPECIFICATION · UNVERIFIED ≠ FALSE</p>
+</section>
+<div class="actions no-print"><a class="action" href="/worlds-play/packs/mars/mars-hc-04-lore.md" download>DOWNLOAD LORE · MD ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-specification.json" download>DOWNLOAD OBJECT DATA · JSON ↗</a><a class="action" href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><button class="action primary" type="button" onclick="window.print()">PRINT / SAVE REFERENCE CARD</button></div>
+<div class="note no-print"><b>Engineering boundary:</b> this is an original fictional tabletop concept. No dimensions, pressure rating, material specification, population, energy budget or water balance is claimed. A single routine entrance does not remove the need for emergency exits and rescue provisions.</div>
+<footer><span>© 2026 TRAMPILLERA · ORIGINAL FICTIONAL TABLETOP MATERIAL</span><span>OMP-MARS-HC04-HTML-001 · VERSION 0.1</span><span><a href="/worlds-play/verify/?id=OMP-MARS-HC04-HTML-001">PROVENANCE REGISTRY ↗</a></span></footer>
+</main>
+</body></html>
