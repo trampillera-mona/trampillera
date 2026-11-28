@@ -191,3 +191,15 @@ test('MARS-HC-04 Visual Explorer displays per-drawing media briefs without simul
   assert.match(settlementPage, /VIDEO: NOT CONNECTED/);
   assert.match(settlementPage, /VIDEO CONNECTOR RESERVED/);
 });
+
+
+test('MARS-HC-04 Visual Explorer uses premium cinematic framing and responsive asset metadata', () => {
+  assert.match(settlementPage, /PREMIUM PRESENTATION PASS/);
+  assert.match(settlementPage, /viewer-stage:before/);
+  assert.match(settlementPage, /radial-gradient\(ellipse at 50% 42%/);
+  assert.match(settlementPage, /id="viewer-metadata"/);
+  assert.match(settlementPage, /id="meta-asset-id"/);
+  assert.match(settlementPage, /id="meta-connector-id"/);
+  assert.match(settlementPage, /@media\(max-width:1100px\)/);
+  assert.match(settlementPage, /prefers-reduced-motion:reduce/);
+});
