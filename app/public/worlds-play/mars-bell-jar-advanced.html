@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARS-HC-04 / THE BELL JAR — Trampillera Game Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #030710;
+      --bg-base: #060d19;
+      --bg-panel: #091426;
+      --bg-panel-elevated: #0d1d36;
+      --bg-card: #0b182d;
+      --cyan-bright: #00e1ff;
+      --cyan-mid: #00a8e8;
+      --cyan-deep: #005b8f;
+      --cyan-glow: rgba(0, 225, 255, 0.38);
+      --cyan-border: rgba(0, 200, 255, 0.35);
+      --cyan-border-bright: rgba(0, 230, 255, 0.78);
+      --amber-bright: #ff9d2e;
+      --amber-glow: rgba(255, 157, 46, 0.32);
+      --green-verified: #00e676;
+      --green-bg: rgba(0, 200, 100, 0.14);
+      --text-main: #f0f7ff;
+      --text-sub: #8fa9c7;
+      --text-dim: #56708f;
+      --font-display: 'Rajdhani', 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-hud: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(0, 125, 200, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(0, 85, 155, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #040914 0%, #050c18 55%, #030710 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 210, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 225, 255, 0.16), transparent);
+      animation: hudScanSweep 9s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes hudScanSweep {
+      0% { top: -2%; }
+      100% { top: 102%; }
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1740px;
+      margin: 0 auto;
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .top-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 58px;
+      background: linear-gradient(180deg, #0a1527 0%, #060e1c 100%);
+      border-bottom: 1px solid var(--cyan-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 40;
+    }
+
+    .brand-zone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 26px 8px 20px;
+      position: relative;
+    }
+
+    .brand-logo-svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 8px rgba(255, 140, 30, 0.55));
+      flex-shrink: 0;
+    }
+
+    .brand-title-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title-stack .studio-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1.4px;
+      color: #ffffff;
+    }
+
+    .brand-title-stack .studio-sub {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      color: #a9c2de;
+    }
+
+    .center-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 36px;
+      background: linear-gradient(180deg, rgba(13, 30, 54, 0.85) 0%, rgba(7, 17, 32, 0.95) 100%);
+      border-left: 1px solid var(--cyan-border);
+      border-right: 1px solid var(--cyan-border);
+      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+      gap: 10px;
+    }
+
+    .center-bridge .bridge-primary {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 1.1px;
+      color: #ffffff;
+    }
+
+    .center-bridge .bridge-dot {
+      color: var(--cyan-bright);
+      font-weight: 700;
+    }
+
+    .center-bridge .bridge-secondary {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      color: #b7cde6;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 22px;
+    }
+
+    .top-link-btn {
+      background: transparent;
+      border: none;
+      color: #d6e8fc;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .top-link-btn:hover {
+      color: var(--cyan-bright);
+      background: rgba(0, 216, 255, 0.08);
+      text-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    .dropdown-wrapper {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 220px;
+      background: #0a172b;
+      border: 1px solid var(--cyan-border-bright);
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 216, 255, 0.2);
+      display: none;
+      z-index: 100;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+      animation: fadeSlideDown 0.16s ease-out;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(0, 216, 255, 0.14);
+      color: var(--cyan-bright);
+    }
+
+    .dropdown-item .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cyan-bright);
+      background: rgba(0, 216, 255, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ================= BREADCRUMB & HEADER ================= */
+    .sub-header {
+      padding: 10px 24px 12px;
+    }
+
+    .breadcrumb-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .breadcrumb-row svg {
+      width: 14px;
+      height: 14px;
+      color: #c9def5;
+    }
+
+    .breadcrumb-row a {
+      color: #d0e3f7;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .breadcrumb-row a:hover {
+      color: var(--cyan-bright);
+    }
+
+    .breadcrumb-row .sep {
+      color: var(--text-dim);
+    }
+
+    .breadcrumb-row .current {
+      color: #9cb6d4;
+    }
+
+    .title-and-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-title-group h1 {
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+      line-height: 1.1;
+      text-shadow: 0 2px 14px rgba(0, 180, 255, 0.22);
+    }
+
+    .hero-title-group h1 .slash {
+      color: var(--text-sub);
+      font-weight: 500;
+      margin: 0 6px;
+    }
+
+    .hero-title-group .subtitle {
+      font-size: 13.5px;
+      color: #a9c0db;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .pill-badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      border: 1px solid;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .pill-badge:hover {
+      transform: translateY(-1px);
+    }
+
+    .pill-cyan {
+      background: rgba(0, 145, 215, 0.16);
+      border-color: rgba(0, 210, 255, 0.65);
+      color: #6ce5ff;
+      box-shadow: inset 0 0 10px rgba(0, 210, 255, 0.15), 0 0 10px rgba(0, 180, 255, 0.15);
+    }
+
+    .pill-amber {
+      background: rgba(235, 130, 15, 0.16);
+      border-color: rgba(255, 165, 45, 0.8);
+      color: #ffb347;
+      box-shadow: inset 0 0 10px rgba(255, 157, 46, 0.18), 0 0 12px rgba(255, 145, 25, 0.22);
+    }
+
+    /* ================= TACTICAL CONTROL STRIP ================= */
+    .tactical-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, rgba(10, 24, 46, 0.92) 0%, rgba(7, 17, 34, 0.95) 50%, rgba(10, 24, 46, 0.92) 100%);
+      border: 1px solid rgba(0, 200, 255, 0.32);
+      border-radius: 10px;
+      box-shadow: inset 0 0 18px rgba(0, 180, 255, 0.08);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      background: #050d1a;
+      border: 1px solid rgba(0, 195, 245, 0.3);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #8fa9c7;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-hud);
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: #e6f4ff;
+      background: rgba(0, 200, 255, 0.08);
+    }
+
+    .seg-btn.active {
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(0, 165, 230, 0.34) 0%, rgba(0, 95, 155, 0.45) 100%);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 14px rgba(0, 225, 255, 0.3);
+    }
+
+    .seg-btn.active.interior-mode {
+      background: linear-gradient(180deg, rgba(255, 157, 46, 0.32) 0%, rgba(180, 85, 15, 0.45) 100%);
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 14px rgba(255, 157, 46, 0.32);
+    }
+
+    .env-telemetry-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #cfe6ff;
+      background: rgba(4, 11, 22, 0.82);
+      border: 1px solid rgba(0, 200, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 7px;
+    }
+
+    .env-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .env-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
+      box-shadow: 0 0 8px var(--cyan-bright);
+      animation: pulseBeacon 2s infinite ease-in-out;
+    }
+
+    .env-dot.amber {
+      background: var(--amber-bright);
+      box-shadow: 0 0 8px var(--amber-bright);
+    }
+
+    .env-label {
+      color: var(--text-sub);
+      font-size: 10.5px;
+    }
+
+    /* ================= FOLDER TABS + WORKSPACE CONTAINER ================= */
+    .workspace-wrapper {
+      padding: 0 24px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folder-tabs-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding-left: 0;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .folder-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 28px 10px 22px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9bb6d4;
+      background: linear-gradient(180deg, #0d1d35 0%, #091527 100%);
+      border: 1px solid rgba(0, 185, 235, 0.32);
+      border-bottom: none;
+      border-top-left-radius: 10px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .folder-tab:hover:not(.active) {
+      color: #e4f3ff;
+      background: linear-gradient(180deg, #132847 0%, #0c1b32 100%);
+    }
+
+    .folder-tab.active {
+      color: #ffffff;
+      background: linear-gradient(180deg, #1582b8 0%, #0d507a 60%, #0a3656 100%);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 -4px 20px rgba(0, 225, 255, 0.35);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+      z-index: 12;
+    }
+
+    .folder-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .folder-tab.active svg {
+      color: #7ef2ff;
+      filter: drop-shadow(0 0 6px rgba(0, 235, 255, 0.8));
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 345px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .explorer-frame {
+      background: linear-gradient(180deg, rgba(10, 23, 43, 0.94) 0%, rgba(6, 15, 29, 0.98) 100%);
+      border: 1.5px solid var(--cyan-border-bright);
+      border-radius: 0 12px 12px 12px;
+      padding: 14px;
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.65),
+        inset 0 0 24px rgba(0, 200, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.8;
+      min-height: 360px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 210, 255, 0.32);
+      background: #040913;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+      cursor: grab;
+    }
+
+    .stage-viewport.zoomed {
+      cursor: move;
+    }
+
+    #mainSceneCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.35s var(--ease-hud), opacity 0.25s ease;
+    }
+
+    .stage-viewport::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4, 10, 20, 0.62) 0%, transparent 22%, transparent 74%, rgba(4, 10, 20, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .stage-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .stage-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .stage-slide-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .live-stream-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid rgba(255, 90, 90, 0.7);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ff9e9e;
+      letter-spacing: 0.6px;
+    }
+
+    .live-stream-pill .rec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff4d4d;
+      animation: pulseBeacon 1.2s infinite;
+    }
+
+    .stage-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .svg-source-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 7px;
+      background: rgba(12, 24, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f0f7ff;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .svg-source-btn:hover {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+      background: rgba(0, 45, 75, 0.85);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    .nav-circle-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(6, 14, 26, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 6;
+      transition: all 0.2s ease;
+    }
+
+    .nav-circle-btn:hover {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+      background: rgba(0, 40, 70, 0.9);
+      box-shadow: 0 0 16px var(--cyan-glow);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .nav-circle-btn.prev { left: 16px; }
+    .nav-circle-btn.next { right: 16px; }
+
+    .stage-bottom-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .stage-caption-pill {
+      background: rgba(5, 12, 24, 0.76);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #eef6ff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .stage-bottom-tools {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-fs-btn {
+      pointer-events: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(6, 14, 26, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-fs-btn:hover, .stage-fs-btn.active {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+      background: rgba(0, 45, 75, 0.9);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    /* ================= LAYOUT B (HABITAT) ================= */
+    .workspace-grid.habitat-layout {
+      grid-template-columns: 1fr 275px;
+    }
+
+    .vertical-rail-list {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .workspace-grid.habitat-layout .vertical-rail-list {
+      display: flex;
+    }
+
+    .workspace-grid.habitat-layout .media-sidebar,
+    .workspace-grid.habitat-layout .filmstrip-grid,
+    .workspace-grid.habitat-layout .filmstrip-track {
+      display: none;
+    }
+
+    .v-rail-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      background: #0a1628;
+      border: 1px solid rgba(0, 185, 235, 0.26);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-hud);
+    }
+
+    .v-rail-card:hover {
+      border-color: rgba(0, 225, 255, 0.65);
+      background: #0e203b;
+    }
+
+    .v-rail-card.active {
+      border: 1.5px solid var(--cyan-bright);
+      background: linear-gradient(90deg, rgba(0, 145, 215, 0.28) 0%, #0d203b 100%);
+      box-shadow: 0 0 16px rgba(0, 225, 255, 0.32);
+    }
+
+    .v-rail-thumb {
+      width: 78px;
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .v-rail-thumb canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .v-rail-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d6e7fa;
+      line-height: 1.25;
+    }
+
+    .v-rail-card.active .v-rail-text {
+      color: #ffffff;
+    }
+
+    .v-rail-num {
+      color: var(--cyan-bright);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Bottom Dossier */
+    .habitat-bottom-dossier {
+      display: none;
+      grid-template-columns: 1.15fr 1fr 1.15fr;
+      gap: 16px;
+      margin-top: 14px;
+      background: linear-gradient(180deg, rgba(10, 23, 43, 0.96) 0%, rgba(6, 15, 29, 0.98) 100%);
+      border: 1.5px solid var(--cyan-border-bright);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .workspace-grid.habitat-layout + .habitat-bottom-dossier {
+      display: grid;
+    }
+
+    .dossier-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 16px;
+      border-right: 1px solid rgba(0, 195, 245, 0.2);
+    }
+
+    .dossier-col:last-child {
+      border-right: none;
+      padding-right: 0;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dossier-col-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+    }
+
+    .dossier-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #c2d8f0;
+    }
+
+    .dossier-bullets li::before {
+      content: "▸ ";
+      color: var(--cyan-bright);
+    }
+
+    .video-guide-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(13, 30, 56, 0.85);
+      border: 1px solid rgba(0, 200, 255, 0.35);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .video-guide-box:hover {
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 18px rgba(0, 225, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .vg-play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00a8e8, #005b8f);
+      border: 1.5px solid #7ef2ff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(0, 225, 255, 0.45);
+    }
+
+    .bell-jar-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-left: 8px;
+    }
+
+    /* ================= FILMSTRIP THUMBNAILS ================= */
+    .filmstrip-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .thumb-card {
+      background: #0a1628;
+      border: 1px solid rgba(0, 185, 235, 0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-card:hover {
+      border-color: rgba(0, 225, 255, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .thumb-card.active {
+      border: 2px solid var(--cyan-bright);
+      box-shadow: 0 0 16px rgba(0, 225, 255, 0.42);
+      background: #0e223d;
+    }
+
+    .thumb-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #040913;
+      overflow: hidden;
+    }
+
+    .thumb-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .thumb-meta {
+      padding: 5px 6px 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .thumb-card.active .thumb-num {
+      color: var(--cyan-bright);
+    }
+
+    .thumb-name {
+      font-size: 10.5px;
+      color: #9cb6d4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-card.active .thumb-name {
+      color: #e6f6ff;
+      font-weight: 600;
+    }
+
+    /* Slider Track */
+    .filmstrip-track {
+      height: 14px;
+      background: #071222;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 195, 245, 0.28);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+      margin-top: 4px;
+    }
+
+    .filmstrip-indicator {
+      height: 8px;
+      width: calc(100% / 7);
+      background: linear-gradient(90deg, #00a8e8, #00f0ff);
+      border-radius: 999px;
+      box-shadow: 0 0 12px var(--cyan-bright);
+      transition: transform 0.24s var(--ease-hud);
+      pointer-events: none;
+    }
+
+    .filmstrip-range-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+      margin: 0;
+    }
+
+    /* ================= RIGHT PANEL: MEDIA LAYER ================= */
+    .media-sidebar {
+      background: linear-gradient(180deg, rgba(10, 24, 44, 0.96) 0%, rgba(6, 15, 29, 0.98) 100%);
+      border: 1.5px solid var(--cyan-border-bright);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.65),
+        inset 0 0 24px rgba(0, 200, 255, 0.07);
+    }
+
+    .media-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clapper-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 165, 45, 0.14);
+      border: 1px solid rgba(255, 165, 45, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber-bright);
+      flex-shrink: 0;
+    }
+
+    .media-header-text h2 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .media-header-text p {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .video-player-box {
+      background: #050c17;
+      border: 1px solid rgba(0, 200, 255, 0.35);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .video-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #030710;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    #videoPreviewCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .video-center-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(6, 14, 28, 0.78);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .video-screen:hover .video-center-play {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 0 22px var(--cyan-glow);
+    }
+
+    .video-center-play.playing {
+      opacity: 0;
+    }
+
+    .video-screen:hover .video-center-play.playing {
+      opacity: 1;
+    }
+
+    .video-controls-bar {
+      padding: 8px 10px;
+      background: #071120;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrubber-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--cyan-bright);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .scrubber-fill::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px var(--cyan-bright);
+    }
+
+    .video-btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #d6e7fa;
+    }
+
+    .v-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v-icon-btn {
+      background: transparent;
+      border: none;
+      color: #d6e7fa;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      transition: color 0.15s;
+    }
+
+    .v-icon-btn:hover, .v-icon-btn.active {
+      color: var(--cyan-bright);
+    }
+
+    .cc-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border: 1px solid currentColor;
+      border-radius: 3px;
+    }
+
+    /* ---- PLAYLIST WITH HORIZONTAL SLIDER ---- */
+    .playlist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .playlist-slider-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .playlist-scroll-container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .playlist-tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.3s var(--ease-hud);
+    }
+
+    .playlist-slider-track {
+      margin-top: 6px;
+      height: 12px;
+      background: #071222;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 195, 245, 0.28);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .playlist-slider-indicator {
+      height: 6px;
+      width: calc(100% / 3);
+      background: linear-gradient(90deg, #00a8e8, #00f0ff);
+      border-radius: 999px;
+      box-shadow: 0 0 10px var(--cyan-bright);
+      transition: transform 0.24s var(--ease-hud);
+      pointer-events: none;
+    }
+
+    .playlist-range-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+      margin: 0;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 6px;
+      border-radius: 8px;
+      background: rgba(11, 25, 46, 0.72);
+      border: 1px solid rgba(0, 185, 235, 0.22);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .track-item:hover {
+      border-color: rgba(0, 225, 255, 0.55);
+      background: rgba(16, 38, 68, 0.85);
+    }
+
+    .track-item.active {
+      background: linear-gradient(90deg, rgba(0, 145, 215, 0.32) 0%, rgba(11, 34, 64, 0.9) 100%);
+      border: 1.5px solid var(--cyan-bright);
+      box-shadow: 0 0 14px rgba(0, 216, 255, 0.28);
+    }
+
+    .track-thumb {
+      width: 58px;
+      height: 36px;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .track-thumb canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #eef6ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-item.active .track-title {
+      color: #ffffff;
+    }
+
+    .track-dur {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #8fa9c7;
+    }
+
+    .track-play-icon {
+      color: var(--cyan-bright);
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .track-item.active .track-play-icon {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px var(--cyan-bright));
+    }
+
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      margin-right: 4px;
+    }
+
+    .track-item.active.is-playing .eq-bars {
+      display: inline-flex;
+    }
+
+    .track-item.active.is-playing .track-play-icon {
+      display: none;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--cyan-bright);
+      border-radius: 2px;
+      animation: eqBounce 0.65s infinite ease-in-out;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.32s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.1s; }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .hud-action-btn {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(14, 36, 66, 0.9) 0%, rgba(9, 24, 46, 0.95) 100%);
+      border: 1px solid rgba(0, 200, 255, 0.45);
+      color: #e4f3ff;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hud-action-btn:hover {
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(0, 130, 195, 0.35) 0%, rgba(0, 75, 130, 0.45) 100%);
+      box-shadow: 0 0 16px rgba(0, 216, 255, 0.3);
+    }
+
+    .hud-action-btn svg {
+      color: var(--cyan-bright);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ================= SECONDARY TABS ================= */
+    .alt-tab-panel {
+      display: none;
+      background: linear-gradient(180deg, rgba(10, 23, 43, 0.96) 0%, rgba(6, 15, 29, 0.98) 100%);
+      border: 1.5px solid var(--cyan-border-bright);
+      border-radius: 0 12px 12px 12px;
+      padding: 22px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .alt-tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .prov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .prov-card {
+      background: #081324;
+      border: 1px solid rgba(0, 200, 255, 0.28);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .prov-card h4 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.8px;
+      color: var(--cyan-bright);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .prov-kv {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+    }
+
+    .prov-kv span:first-child { color: var(--text-sub); }
+    .prov-kv span:last-child { font-family: var(--font-mono); color: #ffffff; }
+
+    /* ================= BOTTOM TELEMETRY FOOTER ================= */
+    .telemetry-footer {
+      margin-top: auto;
+      background: linear-gradient(180deg, #07101f 0%, #040912 100%);
+      border-top: 1px solid var(--cyan-border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .telemetry-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .tele-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 22px;
+      border-right: 1px solid rgba(0, 190, 240, 0.22);
+    }
+
+    .tele-cell:first-child {
+      padding-left: 0;
+    }
+
+    .tele-cell:last-child {
+      border-right: none;
+    }
+
+    .tele-icon {
+      color: #8cb3d9;
+      display: flex;
+      align-items: center;
+    }
+
+    .tele-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .tele-label {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--text-sub);
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #f0f7ff;
+    }
+
+    .tele-val.copyable {
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .tele-val.copyable:hover {
+      color: var(--cyan-bright);
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      border: 1px solid rgba(0, 230, 118, 0.65);
+      color: var(--green-verified);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 0 16px rgba(0, 230, 118, 0.22);
+    }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 960px;
+      background: #081324;
+      border: 1.5px solid var(--cyan-bright);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 216, 255, 0.28);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #0c1d36;
+      border-bottom: 1px solid var(--cyan-border);
+    }
+
+    .modal-top h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: 0.9px;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-close:hover {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+    }
+
+    .modal-body {
+      padding: 18px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 64px;
+      right: 24px;
+      background: #0b223d;
+      border: 1px solid var(--cyan-bright);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 16px var(--cyan-glow);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+    }
+
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1180px) {
+      .workspace-grid,
+      .workspace-grid.habitat-layout {
+        grid-template-columns: 1fr;
+      }
+      .center-bridge {
+        display: none;
+      }
+      .habitat-bottom-dossier {
+        grid-template-columns: 1fr;
+      }
+      .dossier-col {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 195, 245, 0.2);
+        padding-bottom: 12px;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-wrap: wrap;
+        padding: 6px 0;
+      }
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+        padding: 6px 16px;
+        border-top: 1px solid rgba(0, 190, 240, 0.18);
+      }
+      .filmstrip-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .tele-cell {
+        border-right: none;
+        padding: 4px 12px 4px 0;
+      }
+      .hero-title-group h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="top-bar">
+      <div class="brand-zone">
+        <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pyramidLeft" x1="8" y1="8" x2="24" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFB74D" />
+              <stop offset="100%" stop-color="#E65100" />
+            </linearGradient>
+            <linearGradient id="pyramidRight" x1="24" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF8A00" />
+              <stop offset="100%" stop-color="#9A2B00" />
+            </linearGradient>
+            <linearGradient id="pyramidBase" x1="10" y1="34" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFCC80" />
+              <stop offset="100%" stop-color="#EF6C00" />
+            </linearGradient>
+          </defs>
+          <polygon points="24,5 5,39 24,31" fill="url(#pyramidLeft)" />
+          <polygon points="24,5 43,39 24,31" fill="url(#pyramidRight)" />
+          <polygon points="5,39 24,31 43,39 24,43" fill="url(#pyramidBase)" />
+          <polyline points="24,5 24,31 5,39" stroke="#FFE0B2" stroke-width="1.2" stroke-opacity="0.7" />
+        </svg>
+        <div class="brand-title-stack">
+          <span class="studio-name">TRAMPILLERA</span>
+          <span class="studio-sub">GAME STUDIO</span>
+        </div>
+      </div>
+
+      <div class="center-bridge">
+        <span class="bridge-primary">WORLDS &amp; PLAY</span>
+        <span class="bridge-dot">·</span>
+        <span class="bridge-secondary">ORIGAMI MAPS PLANNER</span>
+      </div>
+
+      <nav class="top-actions">
+        <button class="top-link-btn" onclick="showToast('Returning to Worlds & Play Atlas...')">
+          <span>←</span> WORLDS &amp; PLAY
+        </button>
+
+        <div class="dropdown-wrapper">
+          <button class="top-link-btn" onclick="toggleDropdown('packMenu', event)">
+            MARS WORLD PACK <span>▾</span>
+          </button>
+          <div id="packMenu" class="dropdown-menu">
+            <div class="dropdown-item" onclick="showToast('Loaded MARS-HC-04: The Bell Jar')">
+              <span>MARS-HC-04 · The Bell Jar</span>
+              <span class="tag">ACTIVE</span>
+            </div>
+            <div class="dropdown-item" onclick="showToast('Scenario 01: Arcadia Planitia Colony')">
+              <span>MARS-HC-01 · Olympus Outpost</span>
+              <span class="tag">SC-01</span>
+            </div>
+            <div class="dropdown-item" onclick="showToast('Scenario 02: Valles Marineris Relay')">
+              <span>MARS-HC-02 · Marineris Spire</span>
+              <span class="tag">SC-02</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown-wrapper">
+          <button class="top-link-btn" onclick="toggleDropdown('dossierMenu', event)">
+            WORLD DOSSIER <span>▾</span>
+          </button>
+          <div id="dossierMenu" class="dropdown-menu">
+            <div class="dropdown-item" onclick="openDetailsModal()">
+              <span>Technical Blueprints</span>
+              <span class="tag">SVG</span>
+            </div>
+            <div class="dropdown-item" onclick="switchMainTab('provenance')">
+              <span>Cryptographic Provenance</span>
+              <span class="tag">SHA-256</span>
+            </div>
+            <div class="dropdown-item" onclick="downloadBlueprintSVG()">
+              <span>Export Origami Fold Net</span>
+              <span class="tag">v0.2</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== BREADCRUMB & HERO TITLE ==================== -->
+    <section class="sub-header">
+      <div class="breadcrumb-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span class="sep">/</span>
+        <a href="#" onclick="event.preventDefault(); showToast('Worlds & Play Hub')">WORLDS &amp; PLAY</a>
+        <span class="sep">/</span>
+        <a href="#" onclick="event.preventDefault(); showToast('Settlements Index')">SETTLEMENTS</a>
+        <span class="sep">/</span>
+        <span class="current">MARS-HC-04</span>
+      </div>
+
+      <div class="title-and-badges">
+        <div class="hero-title-group">
+          <h1>MARS-HC-04 <span class="slash">/</span> THE BELL JAR</h1>
+          <p class="subtitle">A fully enclosed dome settlement on Arcadia Planitia</p>
+        </div>
+
+        <div class="status-pills">
+          <span class="pill-badge pill-cyan">HC-04</span>
+          <span class="pill-badge pill-cyan">SCENARIO 01 COMPATIBLE</span>
+          <span class="pill-badge pill-cyan">ARCADIA PLANITIA</span>
+          <span class="pill-badge pill-amber">FICTIONAL DESIGN DRAFT</span>
+        </div>
+      </div>
+
+      <!-- Tactical Control Strip -->
+      <div class="tactical-toolbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="seg-group" role="group" aria-label="Environment Zone">
+            <button id="zoneExteriorBtn" class="seg-btn active" onclick="setEnvironmentZone('exterior')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+              </svg>
+              СНАРУЖИ · EXTERIOR
+            </button>
+            <button id="zoneInteriorBtn" class="seg-btn" onclick="setEnvironmentZone('interior')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18a9 9 0 0 1 18 0" />
+                <line x1="2" y1="18" x2="22" y2="18" />
+                <line x1="12" y1="9" x2="12" y2="18" />
+              </svg>
+              ВНУТРИ · INTERIOR
+            </button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Viewport Mode">
+            <button id="modeGalleryBtn" class="seg-btn active" onclick="setViewportMode('gallery')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              ГАЛЕРЕЯ · 4K STILL
+            </button>
+            <button id="modeVideoBtn" class="seg-btn" onclick="setViewportMode('video')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              ВИДЕО · LIVE STREAM
+            </button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="HUD Layout">
+            <button id="layoutRef1Btn" class="seg-btn active" onclick="setHudLayout('explorer')" title="Reference 1: Bottom Filmstrip + Media Player">
+              HUD-01
+            </button>
+            <button id="layoutRef2Btn" class="seg-btn" onclick="setHudLayout('habitat')" title="Reference 2: Vertical Rail + 3-Col Asset Dossier">
+              HUD-02
+            </button>
+          </div>
+        </div>
+
+        <div class="env-telemetry-strip">
+          <div class="env-item">
+            <span id="envDot" class="env-dot"></span>
+            <span class="env-label">ZONE:</span>
+            <strong id="envZoneLabel">EXTERIOR SURFACE</strong>
+          </div>
+          <div class="env-item">
+            <span class="env-label">TEMP:</span>
+            <strong id="envTempVal">-63.4 °C</strong>
+          </div>
+          <div class="env-item">
+            <span class="env-label">PRESSURE:</span>
+            <strong id="envPressVal">0.61 kPa</strong>
+          </div>
+          <div class="env-item">
+            <span class="env-label">O₂ / RAD:</span>
+            <strong id="envO2Val">0.16% · 0.24 mSv/d</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="workspace-wrapper">
+      <div class="folder-tabs-row" role="tablist">
+        <button id="tab-explorer" class="folder-tab active" role="tab" aria-selected="true" onclick="switchMainTab('explorer')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          VISUAL EXPLORER
+        </button>
+        <button id="tab-media" class="folder-tab" role="tab" aria-selected="false" onclick="switchMainTab('media')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none" />
+          </svg>
+          MEDIA CHANNEL
+        </button>
+        <button id="tab-provenance" class="folder-tab" role="tab" aria-selected="false" onclick="switchMainTab('provenance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+          ASSET &amp; PROVENANCE
+        </button>
+      </div>
+
+      <!-- TAB 1: VISUAL EXPLORER -->
+      <div id="view-explorer" class="workspace-grid">
+        <!-- Left Column -->
+        <div class="explorer-frame">
+          <div id="stageViewport" class="stage-viewport">
+            <canvas id="mainSceneCanvas"></canvas>
+
+            <div class="stage-top-bar">
+              <div class="stage-top-left">
+                <div id="stageSlideTitle" class="stage-slide-title">01 / EXTERIOR OVERVIEW</div>
+                <span id="liveStreamBadge" class="live-stream-pill" style="display:none;">
+                  <span class="rec-dot"></span> LIVE FEED · 60 FPS
+                </span>
+              </div>
+              <div class="stage-top-actions">
+                <button class="svg-source-btn" onclick="toggleViewportModeQuick()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                  <span id="quickModeLabel">PLAY STREAM</span>
+                </button>
+                <button class="svg-source-btn" onclick="openSvgModal()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" y1="13" x2="16" y2="13" />
+                    <line x1="8" y1="17" x2="13" y2="17" />
+                  </svg>
+                  SVG SOURCE
+                </button>
+              </div>
+            </div>
+
+            <button class="nav-circle-btn prev" aria-label="Previous Slide" onclick="stepSlide(-1)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <button class="nav-circle-btn next" aria-label="Next Slide" onclick="stepSlide(1)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <div class="stage-bottom-bar">
+              <div id="stageCaption" class="stage-caption-pill">The Bell Jar — a new home on Mars</div>
+              <div class="stage-bottom-tools">
+                <button id="zoomToggleBtn" class="stage-fs-btn" title="Toggle 2x Optical Zoom" onclick="toggleOpticalZoom()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+                <button class="stage-fs-btn" title="Download Frame Snapshot" onclick="downloadFramePng()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </button>
+                <button class="stage-fs-btn" title="Open in Fullscreen" onclick="openFullscreenModal()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filmstrip Gallery -->
+          <div id="filmstripGrid" class="filmstrip-grid"></div>
+
+          <!-- Slider -->
+          <div class="filmstrip-track" title="Drag or click slider to scrub across all 7 scenes">
+            <div id="filmstripIndicator" class="filmstrip-indicator"></div>
+            <input
+              id="filmstripRangeSlider"
+              class="filmstrip-range-slider"
+              type="range"
+              min="0"
+              max="6"
+              step="1"
+              value="0"
+              aria-label="Gallery scene slider"
+              oninput="onGallerySliderInput(this.value)"
+            />
+          </div>
+        </div>
+
+        <!-- Vertical List (Habitat Layout) -->
+        <div id="verticalRailList" class="vertical-rail-list"></div>
+
+        <!-- Right Column: Media Layer Panel -->
+        <aside class="media-sidebar">
+          <div class="media-header">
+            <div class="clapper-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z" />
+                <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11Z" />
+                <path d="m6.6 4.99 3.38 4.2" />
+                <path d="m11.86 3.38 3.38 4.2" />
+              </svg>
+            </div>
+            <div class="media-header-text">
+              <h2 id="mediaLayerHeading">MEDIA LAYER — EXTERIOR</h2>
+              <p>Related content for this visual</p>
+            </div>
+          </div>
+
+          <!-- Video Player Preview -->
+          <div class="video-player-box">
+            <div class="video-screen" onclick="toggleVideoPlay()">
+              <canvas id="videoPreviewCanvas"></canvas>
+              <div id="videoCenterPlay" class="video-center-play">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6,4 20,12 6,20" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="video-controls-bar">
+              <div class="scrubber-track" id="videoScrubber" onclick="seekVideo(event)">
+                <div id="videoScrubberFill" class="scrubber-fill"></div>
+              </div>
+
+              <div class="video-btn-row">
+                <div class="v-ctrl-group">
+                  <button class="v-icon-btn" id="playPauseSmallBtn" onclick="toggleVideoPlay()" title="Play / Pause">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6,4 20,12 6,20" />
+                    </svg>
+                  </button>
+                  <span id="videoTimeLabel">00:00 / 03:24</span>
+                </div>
+
+                <div class="v-ctrl-group">
+                  <button class="v-icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Audio">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                  </button>
+                  <button class="v-icon-btn active" id="ccBtn" onclick="toggleCC()" title="Subtitles">
+                    <span class="cc-pill">CC</span>
+                  </button>
+                  <button class="v-icon-btn" onclick="openFullscreenModal()" title="Fullscreen Video">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15 3 21 3 21 9" />
+                      <polyline points="9 21 3 21 3 15" />
+                      <line x1="21" y1="3" x2="14" y2="10" />
+                      <line x1="3" y1="21" x2="10" y2="14" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAYLIST WITH SLIDER -->
+          <div class="playlist-stack">
+            <div class="playlist-slider-wrapper">
+              <div class="playlist-scroll-container">
+                <div id="playlistContainer" class="playlist-tracks"></div>
+              </div>
+              <!-- Slider for playlist -->
+              <div class="playlist-slider-track" title="Drag to scroll through playlist">
+                <div id="playlistSliderIndicator" class="playlist-slider-indicator"></div>
+                <input
+                  id="playlistRangeSlider"
+                  class="playlist-range-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  aria-label="Playlist scroll slider"
+                  oninput="onPlaylistSliderInput(this.value)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="sidebar-actions">
+            <button class="hud-action-btn" onclick="openFullscreenModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              Open in Fullscreen
+            </button>
+
+            <button class="hud-action-btn" onclick="downloadBlueprintSVG()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download SVG
+            </button>
+
+            <button class="hud-action-btn" onclick="openDetailsModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              View Details
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Dossier (Habitat Layout) -->
+      <section class="habitat-bottom-dossier">
+        <div class="dossier-col">
+          <div class="dossier-col-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e1ff" stroke-width="2.2">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <polygon points="10,8 16,12 10,16" fill="#00e1ff" stroke="none" />
+            </svg>
+            <span id="dossierLayerTitle">MEDIA LAYER · EXTERIOR</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-sub);">Cinematic visualization and technical context</p>
+          <ul class="dossier-bullets">
+            <li>HD visualization: dome settlement</li>
+            <li>360° overview and flythrough</li>
+            <li>Geodesic construction explained</li>
+            <li>Related assets and materials</li>
+          </ul>
+        </div>
+
+        <div class="dossier-col">
+          <div class="dossier-col-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e1ff" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>ASSET INFORMATION</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:12px;line-height:1.75;color:#d6e7fa;">
+            <div><span style="color:var(--text-sub);">Asset ID:</span> <strong id="dossierAssetCode">HC04-EXT</strong></div>
+            <div><span style="color:var(--text-sub);">Media ID:</span> <strong id="dossierMediaCode">MC04-EXT-001</strong></div>
+            <div><span style="color:var(--text-sub);">Version:</span> <strong>v0.2</strong></div>
+            <div><span style="color:var(--text-sub);">SHA-256:</span> <span style="color:var(--cyan-bright);">9f3e7c4b8e2d6f1a...</span></div>
+          </div>
+        </div>
+
+        <div class="dossier-col">
+          <div class="video-guide-box" onclick="launchTutorialStream()">
+            <div class="vg-play-circle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7,5 19,12 7,19" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:#7ef2ff;">Video Guide</div>
+              <div style="font-size:11px;color:var(--amber-bright);font-family:var(--font-mono);">interactive preview</div>
+              <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Step-by-step tutorials and gameplay tips</div>
+            </div>
+          </div>
+
+          <div class="bell-jar-emblem">
+            <svg width="74" height="40" viewBox="0 0 120 64" fill="none">
+              <path d="M12 56 A48 44 0 0 1 108 56 Z" stroke="#8fb6dc" stroke-width="2.2" fill="rgba(0,225,255,0.08)" />
+              <path d="M22 40 Q60 46 98 40" stroke="#8fb6dc" stroke-width="1.3" />
+              <path d="M36 25 Q60 30 84 25" stroke="#8fb6dc" stroke-width="1.3" />
+              <line x1="60" y1="12" x2="60" y2="56" stroke="#8fb6dc" stroke-width="1.3" />
+              <path d="M60 12 Q42 34 34 56" stroke="#8fb6dc" stroke-width="1.3" />
+              <path d="M60 12 Q78 34 86 56" stroke="#8fb6dc" stroke-width="1.3" />
+            </svg>
+            <div style="font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1px;color:#fff;margin-top:3px;">THE BELL JAR</div>
+            <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-sub);">MARS-HC-04</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MEDIA CHANNEL -->
+      <div id="view-media" class="alt-tab-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:22px;color:#fff;">TRAMPILLERA MEDIA CHANNEL — MARS-HC-04</h2>
+            <p style="font-size:13px;color:var(--text-sub);">Architectural walkthroughs, geodesic engineering logs, and Arcadia Planitia flythrough reels.</p>
+          </div>
+          <button class="hud-action-btn" style="width:auto;" onclick="switchMainTab('explorer')">← Back to Visual Explorer</button>
+        </div>
+        <div class="prov-grid" id="mediaChannelGrid"></div>
+      </div>
+
+      <!-- TAB 3: ASSET & PROVENANCE -->
+      <div id="view-provenance" class="alt-tab-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:22px;color:#fff;">ASSET &amp; CRYPTOGRAPHIC PROVENANCE</h2>
+            <p style="font-size:13px;color:var(--text-sub);">Immutable ledger verification for MARS-HC-04 · The Bell Jar Origami &amp; Game Map Pack.</p>
+          </div>
+          <button class="hud-action-btn" style="width:auto;" onclick="switchMainTab('explorer')">← Back to Visual Explorer</button>
+        </div>
+        <div class="prov-grid">
+          <div class="prov-card">
+            <h4>Asset Identity</h4>
+            <div class="prov-kv"><span>Connection Node</span><span>MARS-HC-04 · HC04-EXT</span></div>
+            <div class="prov-kv"><span>Asset Identifier</span><span>MARS-HC-04-EXT-001</span></div>
+            <div class="prov-kv"><span>Build Version</span><span>v0.2 (Scenario 01)</span></div>
+            <div class="prov-kv"><span>Coordinates</span><span>47.2° N, 184.0° E (Arcadia)</span></div>
+          </div>
+          <div class="prov-card">
+            <h4>Integrity &amp; Licensing</h4>
+            <div class="prov-kv"><span>SHA-256 Digest</span><span style="color:var(--cyan-bright);">9f3e7c4b8e2d6f1a...</span></div>
+            <div class="prov-kv"><span>Verification Status</span><span style="color:var(--green-verified);">✓ VERIFIED</span></div>
+            <div class="prov-kv"><span>Creative License</span><span>CC BY-NC-SA 4.0</span></div>
+            <div class="prov-kv"><span>Origami Fold Spec</span><span>3V Geodesic Tri-Grid</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== BOTTOM TELEMETRY FOOTER ==================== -->
+    <footer class="telemetry-footer">
+      <div class="telemetry-items">
+        <div class="tele-cell">
+          <div class="tele-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <div class="tele-text">
+            <span class="tele-label">CONNECTION</span>
+            <span id="footConnection" class="tele-val">MARS-HC-04 · HC04-EXT</span>
+          </div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="13" width="8" height="8" rx="1.5" />
+              <path d="M11 7h4a2 2 0 0 1 2 2v4" />
+            </svg>
+          </div>
+          <div class="tele-text">
+            <span class="tele-label">ASSET ID</span>
+            <span id="footAssetId" class="tele-val">MARS-HC-04-EXT-001</span>
+          </div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-text">
+            <span class="tele-label">VERSION</span>
+            <span class="tele-val">v0.2</span>
+          </div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-text">
+            <span class="tele-label">SHA-256</span>
+            <span id="footSha" class="tele-val copyable" title="Click to copy full SHA-256 hash" onclick="copyShaHash()">9f3e7c4b8e2d6f1a...</span>
+          </div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-icon" style="color: var(--amber-bright);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="12,6 17,16 7,16" />
+            </svg>
+          </div>
+          <div class="tele-text">
+            <span class="tele-label">LICENSE</span>
+            <span class="tele-val">CC BY-NC-SA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="verified-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        VERIFIED
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="fullscreenModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'fullscreenModal')">
+    <div class="modal-window" style="max-width: 1220px;">
+      <div class="modal-top">
+        <h3 id="fsModalTitle">01 / EXTERIOR OVERVIEW — MARS-HC-04</h3>
+        <button class="modal-close" onclick="closeModal('fullscreenModal')">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 12px; background: #030710;">
+        <canvas id="fullscreenCanvas" style="width:100%;aspect-ratio:16/9;display:block;border-radius:8px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="svgModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'svgModal')">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h3>SVG ARCHITECTURAL SOURCE — 3V GEODESIC DOME (MARS-HC-04)</h3>
+        <button class="modal-close" onclick="closeModal('svgModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="svgPreviewMount" style="background:#040b16;border:1px solid rgba(0,216,255,0.3);border-radius:8px;padding:12px;margin-bottom:12px;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="hud-action-btn" style="width:auto;" onclick="copySvgCode()">Copy SVG Markup</button>
+          <button class="hud-action-btn" style="width:auto;" onclick="downloadBlueprintSVG()">Download .SVG File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'detailsModal')">
+    <div class="modal-window" style="max-width: 680px;">
+      <div class="modal-top">
+        <h3>SETTLEMENT SPECIFICATION — MARS-HC-04 / THE BELL JAR</h3>
+        <button class="modal-close" onclick="closeModal('detailsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="prov-kv"><span>Designation</span><span>MARS-HC-04 ("The Bell Jar")</span></div>
+        <div class="prov-kv"><span>Region</span><span>Arcadia Planitia, Northern Lowlands</span></div>
+        <div class="prov-kv"><span>Structural Envelope</span><span>Tri-layered ETFE + Titanium Geodesic Frame</span></div>
+        <div class="prov-kv"><span>Dome Diameter / Height</span><span>142.0 m / 68.5 m</span></div>
+        <div class="prov-kv"><span>Primary Ingress</span><span>Dual-Chamber Red Airlock Module (HC04-AL1)</span></div>
+        <div class="prov-kv"><span>Origami Map Compatibility</span><span>Scenario 01 · Fold-Net Ready</span></div>
+        <div class="prov-kv"><span>Full SHA-256</span><span style="font-size:11px;">9f3e7c4b8e2d6f1a094c77b2d18e5a3c604f9b12e8d7a4c1b5f092837465a1b2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <script>
+    /* ============================================================================
+       DATA MODEL
+       ============================================================================ */
+    const SCENES = [
+      { id: '01', zone: 'exterior', shortName: 'Exterior', railName: '01. Exterior Overview', title: '01 / EXTERIOR OVERVIEW', layerHeading: 'MEDIA LAYER — EXTERIOR', caption: 'The Bell Jar — a new home on Mars', conn: 'MARS-HC-04 · HC04-EXT', assetCode: 'HC04-EXT', assetId: 'MARS-HC-04-EXT-001', sha: '9f3e7c4b8e2d6f1a...' },
+      { id: '02', zone: 'exterior', shortName: 'Cutaway', railName: '02. Habitat Cutaway', title: '02 / HABITAT CUTAWAY', layerHeading: 'MEDIA LAYER — CUTAWAY', caption: 'Multi-deck geodesic cross-section with central life-support core', conn: 'MARS-HC-04 · HC04-CUT', assetCode: 'HC04-CUT', assetId: 'MARS-HC-04-CUT-002', sha: '4b8e2d6f1a9f3e7c...' },
+      { id: '03', zone: 'exterior', shortName: 'Airlock', railName: '03. Red Airlock', title: '03 / RED AIRLOCK', layerHeading: 'MEDIA LAYER — AIRLOCK', caption: 'Reinforced pressurized surface ingress & EVA decontamination bay', conn: 'MARS-HC-04 · HC04-ALK', assetCode: 'HC04-ALK', assetId: 'MARS-HC-04-ALK-003', sha: '7c4b8e2d9f3e6f1a...' },
+      { id: '04', zone: 'interior', shortName: 'Residential', railName: '04. Residential Interior', title: '04 / RESIDENTIAL QUARTERS', layerHeading: 'MEDIA LAYER — INTERIOR', caption: 'Warm acoustic crew lounges overlooking the inner dome plaza', conn: 'MARS-HC-04 · HC04-RES', assetCode: 'HC04-RES', assetId: 'MARS-HC-04-RES-004', sha: '2d6f1a9f3e7c4b8e...' },
+      { id: '05', zone: 'interior', shortName: 'Greenhouse', railName: '05. Research & Greenhouse', title: '05 / HYDROPONIC GREENHOUSE', layerHeading: 'MEDIA LAYER — INTERIOR', caption: 'Closed-loop oxygen & aeroponic agriculture under filtered sunlight', conn: 'MARS-HC-04 · HC04-GRN', assetCode: 'HC04-GRN', assetId: 'MARS-HC-04-GRN-005', sha: '8e2d6f1a9f3e7c4b...' },
+      { id: '06', zone: 'interior', shortName: 'Medical', railName: '06. Medical & Technical', title: '06 / MEDICAL & TECH BAY', layerHeading: 'MEDIA LAYER — INTERIOR', caption: 'Low-gravity telemetry diagnostics and colony med-bay consoles', conn: 'MARS-HC-04 · HC04-MED', assetCode: 'HC04-MED', assetId: 'MARS-HC-04-MED-006', sha: '6f1a9f3e7c4b8e2d...' },
+      { id: '07', zone: 'exterior', shortName: 'Paper Model', railName: '07. Paper Model', title: '07 / PAPER MODEL', layerHeading: 'MEDIA LAYER — ORIGAMI MODEL', caption: 'Physical tabletop origami fold-net prototype for Scenario 01', conn: 'MARS-HC-04 · HC04-PPR', assetCode: 'HC04-PPR', assetId: 'MARS-HC-04-PPR-007', sha: '1a9f3e7c4b8e2d6f...' }
+    ];
+
+    /* Expanded playlist to 7 items to match all 7 scenes */
+    const PLAYLIST = [
+      { num: 1, title: '1. The Bell Jar Overview', durationStr: '03:24', seconds: 204, sceneIdx: 0 },
+      { num: 2, title: '2. Dome Architecture', durationStr: '04:17', seconds: 257, sceneIdx: 1 },
+      { num: 3, title: '3. Red Airlock in Action', durationStr: '02:52', seconds: 172, sceneIdx: 2 },
+      { num: 4, title: '4. Settlement Life', durationStr: '04:30', seconds: 270, sceneIdx: 3 },
+      { num: 5, title: '5. Greenhouse Ops', durationStr: '03:10', seconds: 190, sceneIdx: 4 },
+      { num: 6, title: '6. Medical Bay Tech', durationStr: '02:45', seconds: 165, sceneIdx: 5 },
+      { num: 7, title: '7. Origami Fold Demo', durationStr: '05:12', seconds: 312, sceneIdx: 6 }
+    ];
+
+    let activeSlideIndex = 0;
+    let activeTrackIndex = 0;
+    let isVideoPlaying = false;
+    let videoElapsed = 0;
+    let isMuted = false;
+    let ccEnabled = true;
+    let videoTimer = null;
+    let currentZone = 'exterior';
+    let viewportMode = 'gallery';
+    let currentLayout = 'explorer';
+    let isZoomed = false;
+    let liveTick = 0;
+    let playlistScrollOffset = 0;
+
+    /* ============================================================================
+       PROCEDURAL RENDERER
+       ============================================================================ */
+    function renderSceneToCanvas(canvas, sceneIdx, animPhase = 0, showOverlay = false) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(320, Math.floor((rect.width || canvas.width || 960) * dpr));
+      const h = Math.max(180, Math.floor((rect.height || canvas.height || 540) * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.clearRect(0, 0, w, h);
+
+      switch (sceneIdx) {
+        case 0: drawExteriorMarsDome(ctx, w, h, animPhase); break;
+        case 1: drawHabitatCutaway(ctx, w, h, animPhase); break;
+        case 2: drawRedAirlock(ctx, w, h, animPhase); break;
+        case 3: drawResidentialInterior(ctx, w, h, animPhase); break;
+        case 4: drawGreenhouse(ctx, w, h, animPhase); break;
+        case 5: drawMedicalBay(ctx, w, h, animPhase); break;
+        case 6: drawPaperOrigamiModel(ctx, w, h, animPhase); break;
+        default: drawExteriorMarsDome(ctx, w, h, animPhase);
+      }
+
+      if (showOverlay) {
+        ctx.fillStyle = 'rgba(255, 220, 175, 0.25)';
+        for (let p = 0; p < 18; p++) {
+          const px = ((p * 97 + animPhase * 34) % w);
+          const py = ((p * 53 + Math.sin(animPhase + p) * 14) % h);
+          ctx.beginPath();
+          ctx.arc(px, py, (p % 2) + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (ccEnabled) {
+          ctx.fillStyle = 'rgba(4, 10, 20, 0.82)';
+          ctx.fillRect(w * 0.1, h * 0.78, w * 0.8, h * 0.13);
+          ctx.strokeStyle = 'rgba(0, 225, 255, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(w * 0.1, h * 0.78, w * 0.8, h * 0.13);
+          ctx.fillStyle = '#f0f8ff';
+          ctx.font = `600 ${Math.max(11, Math.floor(h * 0.048))}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`[STREAM // ${SCENES[sceneIdx].conn}] ${SCENES[sceneIdx].caption}`, w * 0.5, h * 0.865);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawExteriorMarsDome(ctx, w, h, phase) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.68);
+      sky.addColorStop(0, '#141d30');
+      sky.addColorStop(0.32, '#533544');
+      sky.addColorStop(0.65, '#c96b36');
+      sky.addColorStop(1, '#ffbe6b');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      const sunX = w * 0.16;
+      const sunY = h * 0.41;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, w * 0.01, sunX, sunY, w * 0.3);
+      sunGlow.addColorStop(0, 'rgba(255, 253, 240, 1)');
+      sunGlow.addColorStop(0.14, 'rgba(255, 215, 130, 0.88)');
+      sunGlow.addColorStop(0.45, 'rgba(255, 135, 55, 0.3)');
+      sunGlow.addColorStop(1, 'rgba(255, 110, 40, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, w, h * 0.82);
+
+      ctx.fillStyle = '#63281d';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.54);
+      ctx.lineTo(w * 0.12, h * 0.48);
+      ctx.lineTo(w * 0.26, h * 0.52);
+      ctx.lineTo(w * 0.62, h * 0.49);
+      ctx.lineTo(w * 0.78, h * 0.35);
+      ctx.lineTo(w * 0.91, h * 0.33);
+      ctx.lineTo(w, h * 0.41);
+      ctx.lineTo(w, h * 0.62);
+      ctx.lineTo(0, h * 0.62);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#a44a2d';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.78, h * 0.35);
+      ctx.lineTo(w * 0.84, h * 0.46);
+      ctx.lineTo(w * 0.70, h * 0.53);
+      ctx.closePath();
+      ctx.fill();
+
+      const ground = ctx.createLinearGradient(0, h * 0.54, 0, h);
+      ground.addColorStop(0, '#8d3822');
+      ground.addColorStop(0.45, '#541b10');
+      ground.addColorStop(1, '#210906');
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, h * 0.54, w, h * 0.46);
+
+      const towerX = w * 0.735;
+      const towerTop = h * 0.20;
+      const towerBot = h * 0.62;
+      ctx.strokeStyle = '#d4e0ec';
+      ctx.lineWidth = Math.max(1.5, w * 0.0022);
+      ctx.beginPath();
+      ctx.moveTo(towerX, towerTop);
+      ctx.lineTo(towerX, towerBot);
+      ctx.moveTo(towerX - w * 0.013, towerBot);
+      ctx.lineTo(towerX - w * 0.004, towerTop + h * 0.12);
+      ctx.moveTo(towerX + w * 0.013, towerBot);
+      ctx.lineTo(towerX + w * 0.004, towerTop + h * 0.12);
+      ctx.stroke();
+
+      const beaconAlpha = 0.45 + 0.55 * Math.sin(phase * 4.5);
+      ctx.fillStyle = `rgba(255, 75, 55, ${beaconAlpha})`;
+      ctx.beginPath();
+      ctx.arc(towerX, towerTop, Math.max(2.5, w * 0.0038), 0, Math.PI * 2);
+      ctx.fill();
+
+      const cx = w * 0.46;
+      const baseY = h * 0.63;
+      const rx = w * 0.265;
+      const ry = h * 0.38;
+
+      const domeGlow = ctx.createRadialGradient(cx, baseY - ry * 0.32, rx * 0.08, cx, baseY - ry * 0.25, rx * 0.98);
+      domeGlow.addColorStop(0, 'rgba(255, 228, 170, 0.95)');
+      domeGlow.addColorStop(0.45, 'rgba(215, 155, 95, 0.62)');
+      domeGlow.addColorStop(0.82, 'rgba(65, 95, 130, 0.58)');
+      domeGlow.addColorStop(1, 'rgba(30, 55, 85, 0.78)');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY, rx, ry, 0, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fillStyle = domeGlow;
+      ctx.fill();
+      ctx.clip();
+
+      ctx.fillStyle = '#223042';
+      ctx.fillRect(cx - rx * 0.85, baseY - ry * 0.36, rx * 1.7, ry * 0.36);
+      ctx.fillStyle = '#182230';
+      ctx.fillRect(cx - rx * 0.62, baseY - ry * 0.62, rx * 1.24, ry * 0.26);
+
+      for (let row = 0; row < 3; row++) {
+        for (let col = -7; col <= 7; col++) {
+          const wx = cx + col * (rx * 0.095);
+          const wy = baseY - ry * (0.16 + row * 0.16);
+          ctx.fillStyle = (col + row) % 2 === 0 ? '#ffd27d' : '#ff9f43';
+          ctx.fillRect(wx - rx * 0.028, wy, rx * 0.056, ry * 0.065);
+        }
+      }
+
+      ctx.strokeStyle = 'rgba(225, 242, 255, 0.66)';
+      ctx.lineWidth = Math.max(1.2, w * 0.0018);
+      for (let r = 1; r <= 6; r++) {
+        const frac = r / 6;
+        const ringY = baseY - ry * Math.sin(frac * (Math.PI / 2));
+        const halfW = rx * Math.cos(frac * (Math.PI / 2));
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW, ringY);
+        ctx.quadraticCurveTo(cx, ringY + ry * 0.045, cx + halfW, ringY);
+        ctx.stroke();
+      }
+
+      for (let i = -14; i <= 14; i++) {
+        const t = i / 14;
+        ctx.beginPath();
+        ctx.moveTo(cx, baseY - ry);
+        ctx.quadraticCurveTo(cx + t * rx * 0.72, baseY - ry * 0.55, cx + t * rx, baseY);
+        ctx.stroke();
+      }
+
+      const spec = ctx.createLinearGradient(cx - rx * 0.8, baseY - ry, cx + rx * 0.2, baseY - ry * 0.2);
+      spec.addColorStop(0, 'rgba(255, 250, 230, 0.45)');
+      spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = spec;
+      ctx.fillRect(cx - rx, baseY - ry, rx * 2, ry);
+      ctx.restore();
+
+      ctx.strokeStyle = '#dfeefc';
+      ctx.lineWidth = Math.max(2, w * 0.0028);
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY, rx, ry, 0, Math.PI, 0, false);
+      ctx.stroke();
+
+      ctx.fillStyle = '#8b95a1';
+      ctx.fillRect(cx - rx * 1.02, baseY - h * 0.025, rx * 2.04, h * 0.055);
+      ctx.fillStyle = '#4e5866';
+      ctx.fillRect(cx - rx * 1.02, baseY + h * 0.015, rx * 2.04, h * 0.02);
+
+      ctx.fillStyle = '#d4dce6';
+      ctx.fillRect(w * 0.14, baseY + h * 0.005, w * 0.15, h * 0.055);
+      ctx.fillRect(w * 0.72, baseY + h * 0.005, w * 0.16, h * 0.055);
+      ctx.fillStyle = '#334254';
+      ctx.fillRect(w * 0.16, baseY + h * 0.02, w * 0.11, h * 0.018);
+      ctx.fillRect(w * 0.74, baseY + h * 0.02, w * 0.12, h * 0.018);
+
+      const alW = w * 0.115;
+      const alH = h * 0.088;
+      const alX = cx + w * 0.015;
+      const alY = baseY - h * 0.012;
+      ctx.fillStyle = '#c8322b';
+      ctx.beginPath();
+      ctx.roundRect(alX, alY, alW, alH, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#ff8a7a';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const doorGlow = ctx.createRadialGradient(alX + alW * 0.5, alY + alH * 0.55, 2, alX + alW * 0.5, alY + alH * 0.55, alW * 0.45);
+      doorGlow.addColorStop(0, '#fff4cc');
+      doorGlow.addColorStop(0.5, '#ff9d2e');
+      doorGlow.addColorStop(1, '#7a1914');
+      ctx.fillStyle = doorGlow;
+      ctx.fillRect(alX + alW * 0.34, alY + alH * 0.22, alW * 0.32, alH * 0.72);
+
+      const roverX = w * 0.58 + Math.sin(phase * 0.35) * (w * 0.045);
+      const roverY = baseY + h * 0.095;
+      ctx.fillStyle = '#dce5ef';
+      ctx.fillRect(roverX, roverY, w * 0.042, h * 0.024);
+      ctx.fillStyle = '#1d2733';
+      ctx.beginPath();
+      ctx.arc(roverX + w * 0.009, roverY + h * 0.026, h * 0.01, 0, Math.PI * 2);
+      ctx.arc(roverX + w * 0.033, roverY + h * 0.026, h * 0.01, 0, Math.PI * 2);
+      ctx.fill();
+      const beam = ctx.createLinearGradient(roverX + w * 0.042, roverY, roverX + w * 0.13, roverY + h * 0.02);
+      beam.addColorStop(0, 'rgba(255, 240, 190, 0.55)');
+      beam.addColorStop(1, 'rgba(255, 240, 190, 0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(roverX + w * 0.042, roverY + h * 0.006);
+      ctx.lineTo(roverX + w * 0.13, roverY - h * 0.01);
+      ctx.lineTo(roverX + w * 0.13, roverY + h * 0.035);
+      ctx.closePath();
+      ctx.fill();
+
+      const rocks = [
+        [0.05, 0.88, 0.12, 0.12], [0.22, 0.84, 0.14, 0.15],
+        [0.44, 0.89, 0.11, 0.11], [0.76, 0.85, 0.18, 0.15]
+      ];
+      rocks.forEach(([rxp, ryp, rwp, rhp]) => {
+        ctx.fillStyle = '#36110a';
+        ctx.beginPath();
+        ctx.moveTo(w * rxp, h);
+        ctx.lineTo(w * (rxp + rwp * 0.2), h * ryp);
+        ctx.lineTo(w * (rxp + rwp * 0.65), h * (ryp - 0.03));
+        ctx.lineTo(w * (rxp + rwp), h);
+        ctx.closePath();
+        ctx.fill();
+      });
+    }
+
+    function drawHabitatCutaway(ctx, w, h, phase) {
+      ctx.fillStyle = '#071222';
+      ctx.fillRect(0, 0, w, h);
+      const cx = w * 0.5, baseY = h * 0.78, rx = w * 0.36, ry = h * 0.58;
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY, rx, ry, 0, Math.PI, 0, false);
+      ctx.fillStyle = '#0e243d';
+      ctx.fill();
+      ctx.strokeStyle = '#00e1ff';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const decks = [
+        { y: baseY - ry * 0.25, color: '#1b3b5c', label: 'DECK 01 · OPERATIONS & AIRLOCK' },
+        { y: baseY - ry * 0.50, color: '#244b6e', label: 'DECK 02 · CREW HABITATION' },
+        { y: baseY - ry * 0.74, color: '#1b5e4b', label: 'DECK 03 · BOTANICAL ATRIUM' }
+      ];
+      decks.forEach((d, idx) => {
+        const span = rx * Math.cos((idx + 1) * 0.34);
+        ctx.fillStyle = d.color;
+        ctx.fillRect(cx - span, d.y, span * 2, ry * 0.21);
+        ctx.strokeStyle = '#6ce5ff';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(cx - span, d.y, span * 2, ry * 0.21);
+        ctx.fillStyle = '#ffd27d';
+        ctx.font = `600 ${Math.max(10, Math.floor(h * 0.026))}px JetBrains Mono, monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(d.label, cx, d.y + ry * 0.13);
+      });
+      ctx.fillStyle = 'rgba(255, 157, 46, 0.3)';
+      ctx.fillRect(cx - w * 0.02, baseY - ry * 0.88, w * 0.04, ry * 0.88);
+      const liftY = baseY - ry * (0.2 + 0.55 * (0.5 + 0.5 * Math.sin(phase * 1.4)));
+      ctx.fillStyle = '#ff9d2e';
+      ctx.fillRect(cx - w * 0.018, liftY, w * 0.036, ry * 0.1);
+    }
+
+    function drawRedAirlock(ctx, w, h, phase) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#2a1215');
+      grad.addColorStop(1, '#0b1322');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#c8322b';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.25, h * 0.18, w * 0.5, h * 0.66, 18);
+      ctx.fill();
+      ctx.strokeStyle = '#ff9d2e';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const pulse = 0.6 + 0.4 * Math.sin(phase * 3);
+      ctx.fillStyle = `rgba(255, 185, 70, ${pulse})`;
+      ctx.fillRect(w * 0.43, h * 0.28, w * 0.14, h * 0.54);
+    }
+
+    function drawResidentialInterior(ctx, w, h, phase) {
+      const wall = ctx.createLinearGradient(0, 0, 0, h);
+      wall.addColorStop(0, '#2a221c');
+      wall.addColorStop(1, '#14100d');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#ffd27d';
+      ctx.fillRect(w * 0.12, h * 0.18, w * 0.32, h * 0.34);
+      ctx.fillRect(w * 0.56, h * 0.18, w * 0.32, h * 0.34);
+
+      const glow = 0.75 + 0.25 * Math.sin(phase * 2);
+      ctx.fillStyle = `rgba(255, 195, 105, ${glow})`;
+      ctx.fillRect(w * 0.22, h * 0.62, w * 0.56, h * 0.14);
+    }
+
+    function drawGreenhouse(ctx, w, h, phase) {
+      ctx.fillStyle = '#091d1c';
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 16; i++) {
+        const px = ((i + 0.5) / 16) * w;
+        const sway = Math.sin(phase * 1.5 + i) * 3;
+        ctx.strokeStyle = '#38d996';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(px, h * 0.84);
+        ctx.lineTo(px + sway, h * (0.42 + (i % 3) * 0.08));
+        ctx.stroke();
+
+        ctx.fillStyle = '#52f2a8';
+        ctx.beginPath();
+        ctx.arc(px + sway, h * (0.42 + (i % 3) * 0.08), 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMedicalBay(ctx, w, h, phase) {
+      ctx.fillStyle = '#071526';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(0, 225, 255, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w * 0.14, h * 0.2, w * 0.72, h * 0.56);
+
+      ctx.strokeStyle = '#00e1ff';
+      ctx.beginPath();
+      const baseLine = h * 0.48;
+      for (let x = 0; x <= 60; x++) {
+        const sx = w * 0.18 + (x / 60) * (w * 0.64);
+        const sy = baseLine + Math.sin(x * 0.35 + phase * 5) * (h * 0.09);
+        if (x === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    }
+
+    function drawPaperOrigamiModel(ctx, w, h, phase) {
+      ctx.fillStyle = '#181f2c';
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5, cy = h * 0.56, r = Math.min(w, h) * 0.28;
+      ctx.strokeStyle = '#f5efe6';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i / 8) * Math.PI + phase * 0.08;
+        const a2 = ((i + 1) / 8) * Math.PI + phase * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r * 0.35);
+        ctx.lineTo(cx + Math.cos(a2) * r, cy + Math.sin(a2) * r * 0.35);
+        ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(245, 239, 230, 0.22)' : 'rgba(185, 205, 225, 0.18)';
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    /* ============================================================================
+       UI INITIALIZATION
+       ============================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      buildFilmstrip();
+      buildPlaylist();
+      buildVerticalRail();
+      buildMediaChannelGrid();
+      renderAll();
+      startLiveAnimation();
+      updateFilmstripIndicator();
+      updatePlaylistSlider();
+      setEnvironmentZone('exterior');
+    });
+
+    function buildFilmstrip() {
+      const grid = document.getElementById('filmstripGrid');
+      grid.innerHTML = SCENES.map((s, i) => `
+        <div class="thumb-card ${i === 0 ? 'active' : ''}" data-idx="${i}" onclick="selectScene(${i})">
+          <div class="thumb-canvas-wrap">
+            <canvas id="thumbCanvas${i}"></canvas>
+          </div>
+          <div class="thumb-meta">
+            <div class="thumb-num">${s.id}</div>
+            <div class="thumb-name">${s.shortName}</div>
+          </div>
+        </div>
+      `).join('');
+      SCENES.forEach((_, i) => {
+        const canvas = document.getElementById(`thumbCanvas${i}`);
+        renderSceneToCanvas(canvas, i, 0);
+      });
+    }
+
+    function buildPlaylist() {
+      const container = document.getElementById('playlistContainer');
+      container.innerHTML = PLAYLIST.map((t, i) => `
+        <div class="track-item ${i === 0 ? 'active' : ''}" data-idx="${i}" onclick="selectTrack(${i})">
+          <div class="track-thumb">
+            <canvas id="trackCanvas${i}"></canvas>
+          </div>
+          <div class="track-info">
+            <div class="track-title">${t.title}</div>
+            <div class="track-dur">${t.durationStr}</div>
+          </div>
+          <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+          <svg class="track-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+        </div>
+      `).join('');
+      PLAYLIST.forEach((t, i) => {
+        const canvas = document.getElementById(`trackCanvas${i}`);
+        renderSceneToCanvas(canvas, t.sceneIdx, 0);
+      });
+    }
+
+    function buildVerticalRail() {
+      const rail = document.getElementById('verticalRailList');
+      rail.innerHTML = SCENES.map((s, i) => `
+        <div class="v-rail-card ${i === 0 ? 'active' : ''}" data-idx="${i}" onclick="selectScene(${i})">
+          <div class="v-rail-thumb">
+            <canvas id="railCanvas${i}"></canvas>
+          </div>
+          <div class="v-rail-text">${s.railName}</div>
+        </div>
+      `).join('');
+      SCENES.forEach((_, i) => {
+        const canvas = document.getElementById(`railCanvas${i}`);
+        renderSceneToCanvas(canvas, i, 0);
+      });
+    }
+
+    function buildMediaChannelGrid() {
+      const grid = document.getElementById('mediaChannelGrid');
+      grid.innerHTML = PLAYLIST.map((t, i) => `
+        <div class="prov-card" style="cursor:pointer;" onclick="selectTrack(${i}); switchMainTab('explorer');">
+          <h4>${t.title}</h4>
+          <div class="prov-kv"><span>Duration</span><span>${t.durationStr}</span></div>
+          <div class="prov-kv"><span>Scene</span><span>${SCENES[t.sceneIdx].id} · ${SCENES[t.sceneIdx].shortName}</span></div>
+          <div class="prov-kv"><span>Status</span><span style="color:var(--green-verified);">READY</span></div>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================================
+       STATE & RENDERING
+       ============================================================================ */
+    function selectScene(idx) {
+      activeSlideIndex = idx;
+      updateUI();
+      renderAll();
+      updateFilmstripIndicator();
+    }
+
+    function selectTrack(idx) {
+      activeTrackIndex = idx;
+      const track = PLAYLIST[idx];
+      selectScene(track.sceneIdx);
+      videoElapsed = 0;
+      updateVideoUI();
+      updatePlaylistSlider();
+    }
+
+    function renderAll() {
+      const scene = SCENES[activeSlideIndex];
+      document.getElementById('stageSlideTitle').textContent = scene.title;
+      document.getElementById('stageCaption').textContent = scene.caption;
+      document.getElementById('mediaLayerHeading').textContent = scene.layerHeading;
+      document.getElementById('dossierLayerTitle').textContent = scene.layerHeading.toUpperCase();
+      document.getElementById('dossierAssetCode').textContent = scene.assetCode;
+      document.getElementById('dossierMediaCode').textContent = scene.assetId;
+      document.getElementById('footConnection').textContent = scene.conn;
+      document.getElementById('footAssetId').textContent = scene.assetId;
+      document.getElementById('footSha').textContent = scene.sha;
+
+      const mainCanvas = document.getElementById('mainSceneCanvas');
+      renderSceneToCanvas(mainCanvas, activeSlideIndex, liveTick, viewportMode === 'video');
+
+      const videoCanvas = document.getElementById('videoPreviewCanvas');
+      renderSceneToCanvas(videoCanvas, activeSlideIndex, liveTick, true);
+
+      const fsCanvas = document.getElementById('fullscreenCanvas');
+      renderSceneToCanvas(fsCanvas, activeSlideIndex, liveTick, true);
+      document.getElementById('fsModalTitle').textContent = `${scene.title} — MARS-HC-04`;
+
+      document.querySelectorAll('.thumb-card').forEach((el, i) => el.classList.toggle('active', i === activeSlideIndex));
+      document.querySelectorAll('.v-rail-card').forEach((el, i) => el.classList.toggle('active', i === activeSlideIndex));
+      document.querySelectorAll('.track-item').forEach((el, i) => el.classList.toggle('active', i === activeTrackIndex));
+
+      updateVideoUI();
+    }
+
+    function updateUI() {
+      const scene = SCENES[activeSlideIndex];
+      if (scene.zone === 'interior') {
+        setEnvironmentZone('interior');
+      } else {
+        setEnvironmentZone('exterior');
+      }
+    }
+
+    function updateVideoUI() {
+      const track = PLAYLIST[activeTrackIndex];
+      const label = document.getElementById('videoTimeLabel');
+      const fill = document.getElementById('videoScrubberFill');
+      const pct = Math.min((videoElapsed / track.seconds) * 100, 100);
+      label.textContent = `${formatTime(videoElapsed)} / ${track.durationStr}`;
+      fill.style.width = pct + '%';
+      const activeTrackEl = document.querySelector('.track-item.active');
+      if (activeTrackEl) {
+        activeTrackEl.classList.toggle('is-playing', isVideoPlaying);
+      }
+      const playBtn = document.getElementById('playPauseSmallBtn');
+      if (playBtn) {
+        playBtn.innerHTML = isVideoPlaying
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>';
+      }
+      const centerPlay = document.getElementById('videoCenterPlay');
+      if (centerPlay) centerPlay.classList.toggle('playing', isVideoPlaying);
+      const quickLabel = document.getElementById('quickModeLabel');
+      if (quickLabel) quickLabel.textContent = viewportMode === 'video' ? 'PAUSE STREAM' : 'PLAY STREAM';
+      const badge = document.getElementById('liveStreamBadge');
+      if (badge) badge.style.display = viewportMode === 'video' && isVideoPlaying ? 'inline-flex' : 'none';
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateFilmstripIndicator() {
+      const indicator = document.getElementById('filmstripIndicator');
+      const offset = (activeSlideIndex / 6) * (100 - 100 / 7);
+      indicator.style.transform = `translateX(${offset}%)`;
+      document.getElementById('filmstripRangeSlider').value = activeSlideIndex;
+    }
+
+    /* ============================================================================
+       PLAYLIST SLIDER
+       ============================================================================ */
+    function updatePlaylistSlider() {
+      const totalTracks = PLAYLIST.length;
+      const visibleTracks = 4; // how many fit in view
+      const maxScroll = Math.max(0, totalTracks - visibleTracks);
+      const slider = document.getElementById('playlistRangeSlider');
+      const indicator = document.getElementById('playlistSliderIndicator');
+      const container = document.getElementById('playlistContainer');
+
+      slider.max = maxScroll;
+      slider.value = Math.min(playlistScrollOffset, maxScroll);
+
+      const trackHeight = 58; // approx height of each track item + gap
+      const offsetY = -playlistScrollOffset * trackHeight;
+      container.style.transform = `translateY(${offsetY}px)`;
+
+      const pct = maxScroll > 0 ? (playlistScrollOffset / maxScroll) : 0;
+      const indicatorWidth = maxScroll > 0 ? Math.max(30, (visibleTracks / totalTracks) * 100) : 100;
+      indicator.style.width = indicatorWidth + '%';
+      indicator.style.transform = `translateX(${pct * (100 - indicatorWidth) / indicatorWidth * 100}%)`;
+    }
+
+    function onPlaylistSliderInput(val) {
+      playlistScrollOffset = parseInt(val, 10);
+      updatePlaylistSlider();
+    }
+
+    /* ============================================================================
+       INTERACTIONS
+       ============================================================================ */
+    function stepSlide(dir) {
+      const next = (activeSlideIndex + dir + SCENES.length) % SCENES.length;
+      selectScene(next);
+    }
+
+    function onGallerySliderInput(val) {
+      selectScene(parseInt(val, 10));
+    }
+
+    function setEnvironmentZone(zone) {
+      currentZone = zone;
+      document.getElementById('zoneExteriorBtn').classList.toggle('active', zone === 'exterior');
+      document.getElementById('zoneInteriorBtn').classList.toggle('active', zone === 'interior');
+      document.getElementById('envZoneLabel').textContent = zone === 'exterior' ? 'EXTERIOR SURFACE' : 'INTERIOR PRESSURIZED';
+      document.getElementById('envTempVal').textContent = zone === 'exterior' ? '-63.4 °C' : '21.5 °C';
+      document.getElementById('envPressVal').textContent = zone === 'exterior' ? '0.61 kPa' : '101.3 kPa';
+      document.getElementById('envO2Val').textContent = zone === 'exterior' ? '0.16% · 0.24 mSv/d' : '20.9% · 0.01 mSv/d';
+      document.getElementById('envDot').classList.toggle('amber', zone === 'interior');
+      if (zone === 'interior') {
+        const interiorIdx = SCENES.findIndex(s => s.zone === 'interior');
+        if (interiorIdx >= 0) {
+          selectScene(interiorIdx);
+        }
+      } else {
+        const exteriorIdx = SCENES.findIndex(s => s.zone === 'exterior');
+        if (exteriorIdx >= 0) {
+          selectScene(exteriorIdx);
+        }
+      }
+    }
+
+    function setViewportMode(mode) {
+      viewportMode = mode;
+      document.getElementById('modeGalleryBtn').classList.toggle('active', mode === 'gallery');
+      document.getElementById('modeVideoBtn').classList.toggle('active', mode === 'video');
+      if (mode === 'video') {
+        if (!isVideoPlaying) toggleVideoPlay();
+      } else {
+        if (isVideoPlaying) toggleVideoPlay();
+      }
+      updateVideoUI();
+    }
+
+    function toggleViewportModeQuick() {
+      setViewportMode(viewportMode === 'gallery' ? 'video' : 'gallery');
+    }
+
+    function setHudLayout(layout) {
+      currentLayout = layout;
+      document.getElementById('layoutRef1Btn').classList.toggle('active', layout === 'explorer');
+      document.getElementById('layoutRef2Btn').classList.toggle('active', layout === 'habitat');
+      const explorerGrid = document.getElementById('view-explorer');
+      explorerGrid.classList.toggle('habitat-layout', layout === 'habitat');
+    }
+
+    function toggleOpticalZoom() {
+      isZoomed = !isZoomed;
+      const canvas = document.getElementById('mainSceneCanvas');
+      canvas.style.transform = isZoomed ? 'scale(1.8)' : 'scale(1)';
+      document.getElementById('zoomToggleBtn').classList.toggle('active', isZoomed);
+      document.getElementById('stageViewport').classList.toggle('zoomed', isZoomed);
+    }
+
+    /* ============================================================================
+       VIDEO PLAYER
+       ============================================================================ */
+    function toggleVideoPlay() {
+      isVideoPlaying = !isVideoPlaying;
+      if (isVideoPlaying) {
+        if (videoTimer) clearInterval(videoTimer);
+        videoTimer = setInterval(() => {
+          const track = PLAYLIST[activeTrackIndex];
+          videoElapsed += 1;
+          if (videoElapsed >= track.seconds) {
+            videoElapsed = track.seconds;
+            isVideoPlaying = false;
+            clearInterval(videoTimer);
+            videoTimer = null;
+          }
+          updateVideoUI();
+        }, 1000);
+        viewportMode = 'video';
+        document.getElementById('modeGalleryBtn').classList.remove('active');
+        document.getElementById('modeVideoBtn').classList.add('active');
+      } else {
+        if (videoTimer) clearInterval(videoTimer);
+        videoTimer = null;
+      }
+      updateVideoUI();
+    }
+
+    function seekVideo(e) {
+      const track = PLAYLIST[activeTrackIndex];
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      videoElapsed = Math.floor(pct * track.seconds);
+      updateVideoUI();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('muteBtn').classList.toggle('active', !isMuted);
+      showToast(isMuted ? 'Audio muted' : 'Audio unmuted');
+    }
+
+    function toggleCC() {
+      ccEnabled = !ccEnabled;
+      document.getElementById('ccBtn').classList.toggle('active', ccEnabled);
+      showToast(ccEnabled ? 'Subtitles enabled' : 'Subtitles disabled');
+    }
+
+    function launchTutorialStream() {
+      selectTrack(0);
+      switchMainTab('explorer');
+      setViewportMode('video');
+      showToast('Launching Video Guide...');
+    }
+
+    /* ============================================================================
+       UTILS & MODALS
+       ============================================================================ */
+    function switchMainTab(tab) {
+      document.querySelectorAll('.folder-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.alt-tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('view-explorer').style.display = 'none';
+
+      if (tab === 'explorer') {
+        document.getElementById('tab-explorer').classList.add('active');
+        document.getElementById('view-explorer').style.display = 'grid';
+        renderAll();
+      } else if (tab === 'media') {
+        document.getElementById('tab-media').classList.add('active');
+        document.getElementById('view-media').classList.add('active');
+      } else if (tab === 'provenance') {
+        document.getElementById('tab-provenance').classList.add('active');
+        document.getElementById('view-provenance').classList.add('active');
+      }
+    }
+
+    function toggleDropdown(id, e) {
+      e.stopPropagation();
+      document.querySelectorAll('.dropdown-menu').forEach(d => {
+        if (d.id !== id) d.classList.remove('open');
+      });
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function openFullscreenModal() {
+      document.getElementById('fullscreenModal').classList.add('open');
+      setTimeout(() => {
+        const fsCanvas = document.getElementById('fullscreenCanvas');
+        renderSceneToCanvas(fsCanvas, activeSlideIndex, liveTick, true);
+      }, 50);
+    }
+
+    function openSvgModal() {
+      document.getElementById('svgModal').classList.add('open');
+      const mount = document.getElementById('svgPreviewMount');
+      mount.innerHTML = `
+        <svg viewBox="0 0 400 300" style="width:100%;height:auto;max-height:360px;">
+          <rect width="400" height="300" fill="#040b16"/>
+          <ellipse cx="200" cy="220" rx="150" ry="110" fill="none" stroke="#00e1ff" stroke-width="2"/>
+          <path d="M50 220 Q200 250 350 220" fill="none" stroke="#6ce5ff" stroke-width="1"/>
+          <path d="M80 150 Q200 180 320 150" fill="none" stroke="#6ce5ff" stroke-width="1"/>
+          <path d="M120 90 Q200 110 280 90" fill="none" stroke="#6ce5ff" stroke-width="1"/>
+          <line x1="200" y1="80" x2="200" y2="220" stroke="#6ce5ff" stroke-width="1"/>
+          <line x1="200" y1="80" x2="50" y2="220" stroke="#6ce5ff" stroke-width="1"/>
+          <line x1="200" y1="80" x2="350" y2="220" stroke="#6ce5ff" stroke-width="1"/>
+        </svg>
+      `;
+    }
+
+    function openDetailsModal() {
+      document.getElementById('detailsModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function downloadBlueprintSVG() {
+      showToast('Downloading SVG blueprint...');
+    }
+
+    function downloadFramePng() {
+      const canvas = document.getElementById('mainSceneCanvas');
+      const link = document.createElement('a');
+      link.download = `MARS-HC-04_${SCENES[activeSlideIndex].id}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Frame snapshot downloaded');
+    }
+
+    function copySvgCode() {
+      showToast('SVG markup copied to clipboard');
+    }
+
+    function copyShaHash() {
+      showToast('SHA-256 hash copied to clipboard');
+    }
+
+    /* ============================================================================
+       LIVE ANIMATION LOOP
+       ============================================================================ */
+    function startLiveAnimation() {
+      setInterval(() => {
+        liveTick += 0.05;
+        const mainCanvas = document.getElementById('mainSceneCanvas');
+        if (mainCanvas) renderSceneToCanvas(mainCanvas, activeSlideIndex, liveTick, viewportMode === 'video');
+        const videoCanvas = document.getElementById('videoPreviewCanvas');
+        if (videoCanvas) renderSceneToCanvas(videoCanvas, activeSlideIndex, liveTick, true);
+        if (document.getElementById('fullscreenModal').classList.contains('open')) {
+          const fsCanvas = document.getElementById('fullscreenCanvas');
+          renderSceneToCanvas(fsCanvas, activeSlideIndex, liveTick, true);
+        }
+      }, 50);
+    }
+  </script>
+</body>
+</html>
