@@ -279,7 +279,7 @@ test('MARS-HC-04 inline JavaScript parses without syntax errors', () => {
 });
 
 test('MARS-HC-04 media manifest conforms to the published JSON Schema contract', () => {
-  const schema = JSON.parse(readWorld('../../../../schemas/media-layer-manifest-v1.0.schema.json'));
+  const schema = JSON.parse(readWorld('../../../schemas/media-layer-manifest-v1.0.schema.json'));
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
   assert.equal(schema.properties.schema.const, hc04MediaManifest.schema);
   assert.equal(schema.properties.schema_version.const, hc04MediaManifest.schema_version);
