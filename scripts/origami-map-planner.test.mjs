@@ -169,3 +169,25 @@ test('Media Channel is discoverable from the Worlds & Play landing page', () => 
   const landing = readWorld('index.html');
   assert.match(landing, /href="\/worlds-play\/media-channel\.html">MEDIA CHANNEL/);
 });
+
+
+const hc04MediaManifest = JSON.parse(readWorld('media/mars-hc-04-media-layers.json'));
+test('Each MARS-HC-04 drawing has a typed media layer and a reserved, disconnected video connector', () => {
+  assert.equal(hc04MediaManifest.media_layers.length, 7);
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  assert.ok(registry.assets.some(asset => asset.id === 'OMP-MARS-HC04-MEDIA-MANIFEST-001' && asset.path === '/worlds-play/media/mars-hc-04-media-layers.json'));
+  for (const layer of hc04MediaManifest.media_layers) {
+    assert.ok(registry.assets.some(asset => asset.id === layer.asset_id), layer.asset_id);
+    assert.ok(layer.media_id && layer.connector_id && layer.video.playlist);
+    assert.equal(layer.video.status, 'planned');
+    assert.equal(layer.video.source, null);
+    assert.ok(layer.scene.length > 40);
+  }
+});
+test('MARS-HC-04 Visual Explorer displays per-drawing media briefs without simulating video playback', () => {
+  assert.match(settlementPage, /id="viewer-media"/);
+  assert.match(settlementPage, /id="media-brief"/);
+  assert.match(settlementPage, /function renderMedia/);
+  assert.match(settlementPage, /VIDEO: NOT CONNECTED/);
+  assert.match(settlementPage, /VIDEO CONNECTOR RESERVED/);
+});
