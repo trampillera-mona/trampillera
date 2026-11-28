@@ -131,3 +131,24 @@ test('MARS-HC-04 settlement builder is listed in the provenance registry', () =>
     asset.path === '/worlds-play/settlements/mars-hc-04/settlement-builder.html'
   ));
 });
+
+const settlementVisualFiles = [
+  ['OMP-MARS-HC04-VIS-004', 'residential-interior.svg'],
+  ['OMP-MARS-HC04-VIS-005', 'research-greenhouse.svg'],
+  ['OMP-MARS-HC04-VIS-006', 'medical-technical.svg'],
+  ['OMP-MARS-HC04-VIS-007', 'paper-model.svg'],
+];
+
+test('MARS-HC-04 visual library includes four additional source SVGs with unique asset IDs', () => {
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  for (const [id, filename] of settlementVisualFiles) {
+    const asset = registry.assets.find(entry => entry.id === id);
+    assert.ok(asset, id + ' must be registered');
+    assert.equal(asset.path, '/worlds-play/assets/mars-hc-04/' + filename);
+    const svg = readWorld('assets/mars-hc-04/' + filename);
+    assert.match(svg, /<svg[^>]+viewBox=/);
+    assert.match(svg, new RegExp(id));
+    assert.match(svg, /FICTIONAL|CONCEPT|PAPER MODEL/);
+    assert.match(settlementPage, new RegExp(filename));
+  }
+});
