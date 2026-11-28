@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/media-layer-manifest-v1.0.schema.json",
+  "title": "TRAMPILLERA Media Layer Manifest v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "product",
+    "settlement",
+    "status",
+    "policy",
+    "media_layers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "trampillera.media-layer-manifest"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settlement": {
+      "const": "MARS-HC-04"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy": {
+      "type": "string",
+      "minLength": 20
+    },
+    "media_layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "media_id",
+          "connector_id",
+          "title",
+          "file",
+          "role",
+          "scene",
+          "story",
+          "video"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^OMP-MARS-HC04-VIS-[0-9]{3}$"
+          },
+          "media_id": {
+            "type": "string",
+            "pattern": "^OMP-MARS-HC04-MEDIA-[0-9]{3}$"
+          },
+          "connector_id": {
+            "type": "string",
+            "pattern": "^HC04-[A-Z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*\\.svg$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scene": {
+            "type": "string",
+            "minLength": 40
+          },
+          "story": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "video": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "playlist",
+              "source"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "planned",
+                  "connected"
+                ]
+              },
+              "playlist": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "planned"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "source": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "connected"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
