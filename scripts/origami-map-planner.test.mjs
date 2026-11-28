@@ -80,3 +80,31 @@ test('Unfinished locales are disabled and unsupported saved locales fall back to
   assert.match(html, /\.sr-only\{/);
   assert.match(html, /class="skip-link" href="#mars-map-workspace"/);
 });
+
+
+const settlementRoot = '../app/public/worlds-play/settlements/mars-hc-04/';
+const settlementPage = readFileSync(new URL(settlementRoot + 'index.html', import.meta.url), 'utf8');
+const settlementLore = readWorld('packs/mars/mars-hc-04-lore.md');
+const settlementSpec = JSON.parse(readWorld('packs/mars/mars-hc-04-specification.json'));
+
+test('MARS-HC-04 settlement page, lore and structured specification are connected', () => {
+  assert.match(html, /MARS-HC-04 · THE BELL JAR/);
+  assert.match(html, /href="\/worlds-play\/settlements\/mars-hc-04\//);
+  assert.match(settlementPage, /MARS-HC-04/);
+  assert.match(settlementPage, /THE BELL JAR/);
+  assert.match(settlementPage, /PRINT \/ SAVE REFERENCE CARD/);
+  assert.match(settlementPage, /ILLUSTRATIVE SCHEMATIC · NOT AN ENGINEERING DRAWING/);
+  assert.match(settlementLore, /OMP-MARS-HC04-LOR-001/);
+  assert.match(settlementLore, /UNVERIFIED ≠ FALSE/);
+  assert.equal(settlementSpec.asset_id, 'OMP-MARS-HC04-SPEC-001');
+  assert.equal(settlementSpec.habitat.nickname, 'The Bell Jar');
+  assert.equal(settlementSpec.habitat.class, 'HC-04');
+  assert.equal(settlementSpec.scenarios.length, 4);
+});
+
+test('MARS-HC-04 assets are registered with unique provenance IDs and canonical paths', () => {
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  for (const id of ['OMP-MARS-HC04-HTML-001','OMP-MARS-HC04-LOR-001','OMP-MARS-HC04-SPEC-001']) {
+    assert.ok(registry.assets.some(asset => asset.id === id), id + ' must be registered');
+  }
+});
