@@ -5,6 +5,7 @@ node --check app/ai-provider.js
 node --check app/public/shared/trampillera-analytics.js
 node --check app/public/shared/origami-worlds-launcher.js
 node --check scripts/worlds-play-integrity.mjs
+node scripts/worlds-play-integrity.mjs --write
 node --test scripts/ai-provider.test.mjs
 node scripts/verify-preservation.mjs
 node scripts/verify-provenance-registry.mjs
