@@ -277,8 +277,8 @@ test('All seven MARS-HC-04 source SVGs embed their registered asset identity', (
 
 
 test('MARS-HC-04 inline JavaScript parses without syntax errors', () => {
-  const scripts = [...settlementPage.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-    .map(match => match[1].trim())
+  const scripts = settlementPage.split('<script').slice(1)
+    .map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</script>')).trim())
     .filter(Boolean);
   assert.ok(scripts.length > 0, 'settlement page should contain its Visual Explorer module');
   for (const source of scripts) assert.doesNotThrow(() => new Script(source));
