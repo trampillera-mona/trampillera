@@ -236,6 +236,17 @@
       "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-BPS-STD-002",
+      "title": "Worlds & Play asset protection and release integrity standard",
+      "path": "/worlds-play/standards/asset-protection-and-release-integrity.md",
+      "type": "original-editorial-standard-markdown",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / WORLDS & PLAY",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
