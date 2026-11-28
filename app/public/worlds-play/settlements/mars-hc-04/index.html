@@ -453,6 +453,9 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:v
 
   try {
     await loadManifest();
+    if (new URLSearchParams(window.location.search).get('visual') === '1') {
+      openExplorer(0);
+    }
   } catch (error) {
     console.error('MARS-HC-04 Visual Explorer initialization failed:', error);
     if (mediaNote) mediaNote.textContent =
