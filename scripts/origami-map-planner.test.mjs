@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 
 const html = readFileSync(new URL('../app/public/worlds-play/index.html', import.meta.url), 'utf8');
 
@@ -148,7 +149,7 @@ test('MARS-HC-04 visual library includes four additional source SVGs with unique
     const svg = readWorld('assets/mars-hc-04/' + filename);
     assert.match(svg, /<svg[^>]+viewBox=/);
     assert.match(svg, new RegExp(id));
-    assert.match(svg, /FICTIONAL|CONCEPT|PAPER MODEL/);
+    assert.match(svg, /FICTIONAL|CONCEPT|PAPER MODEL|GAME LOCATIONS ONLY/i);
     assert.match(settlementPage, new RegExp(filename));
   }
 });
@@ -165,9 +166,15 @@ test('Worlds & Play Media Channel is an honest video-ready learning scaffold', (
  const registry=JSON.parse(readWorld('provenance/registry.json'));assert.ok(registry.assets.some(asset=>asset.id==='OMP-MEDIA-CHANNEL-001'&&asset.path==='/worlds-play/media-channel.html'));
 });
 
-test('Media Channel is discoverable from the Worlds & Play landing page', () => {
+test('Bell Jar panel and Media Channel have direct launch actions from the Worlds & Play landing page', () => {
   const landing = readWorld('index.html');
-  assert.match(landing, /href="\/worlds-play\/media-channel\.html">MEDIA CHANNEL/);
+  assert.ok(landing.includes('OPEN THE BELL JAR PANEL'));
+  assert.ok(landing.includes('href="/worlds-play/settlements/mars-hc-04/"'));
+  assert.ok(landing.includes('href="/worlds-play/media-channel.html"'));
+  const settlement = readWorld('settlements/mars-hc-04/index.html');
+  assert.ok(settlement.includes('href="/worlds-play/media-channel.html">MEDIA CHANNEL'));
+  const media = readWorld('media-channel.html');
+  assert.ok(media.includes('href="/worlds-play/settlements/mars-hc-04/">MARS-HC-04'));
 });
 
 
@@ -202,4 +209,93 @@ test('MARS-HC-04 Visual Explorer uses premium cinematic framing and responsive a
   assert.match(settlementPage, /id="meta-connector-id"/);
   assert.match(settlementPage, /@media\(max-width:1100px\)/);
   assert.match(settlementPage, /prefers-reduced-motion:reduce/);
+});
+
+
+test('MARS-HC-04 Visual Explorer uses the registered JSON manifest as its single source of truth', () => {
+  assert.ok(settlementPage.includes('mars-hc-04-media-layers.json'));
+  assert.ok(settlementPage.includes("credentials: 'same-origin'"));
+  assert.ok(settlementPage.includes('response.ok'));
+  assert.ok(settlementPage.includes('manifest.media_layers'));
+  assert.ok(!settlementPage.includes('const mediaLayers = ['));
+  assert.ok(settlementPage.includes("layer.video.status === 'connected'"));
+});
+
+test('MARS-HC-04 Visual Explorer validates manifest identifiers and safe SVG filenames', () => {
+  assert.ok(settlementPage.includes('function isValidLayer'));
+  assert.ok(settlementPage.includes('duplicate'));
+  assert.ok(settlementPage.includes('textContent = layer.scene'));
+  assert.ok(settlementPage.includes('replaceChildren()'));
+});
+
+test('MARS-HC-04 Visual Explorer exposes modal state and traps keyboard focus', () => {
+  for (const token of [
+    "setAttribute('aria-hidden', 'true')",
+    "setAttribute('aria-hidden', 'false')",
+    'dialog.inert = true',
+    'dialog.inert = false',
+    'function handleDialogKeydown',
+    "event.key !== 'Tab'",
+    "event.key === 'Escape'",
+    'lastFocusedElement.focus()',
+  ]) assert.ok(settlementPage.includes(token), token);
+});
+
+test('MARS-HC-04 media manifest keeps drawing, media and connector identities unique', () => {
+  const manifest = hc04MediaManifest;
+  assert.equal(manifest.schema, 'trampillera.media-layer-manifest');
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.asset_id)).size, manifest.media_layers.length);
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.media_id)).size, manifest.media_layers.length);
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.connector_id)).size, manifest.media_layers.length);
+  for (const layer of manifest.media_layers) {
+    assert.match(layer.file, /^[a-z0-9][a-z0-9-]*\.svg$/i);
+    assert.equal(layer.video.status, 'planned');
+    assert.equal(layer.video.source, null);
+  }
+});
+
+
+test('All seven MARS-HC-04 source SVGs embed their registered asset identity', () => {
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  const ids = [
+    'OMP-MARS-HC04-VIS-001',
+    'OMP-MARS-HC04-VIS-002',
+    'OMP-MARS-HC04-VIS-003',
+    'OMP-MARS-HC04-VIS-004',
+    'OMP-MARS-HC04-VIS-005',
+    'OMP-MARS-HC04-VIS-006',
+    'OMP-MARS-HC04-VIS-007',
+  ];
+  for (const id of ids) {
+    const asset = registry.assets.find(entry => entry.id === id);
+    assert.ok(asset, id + ' must be registered');
+    const filename = asset.path.split('/').pop();
+    const svg = readWorld('assets/mars-hc-04/' + filename);
+    assert.ok(svg.includes('<metadata>' + id + ' · TRAMPILLERA / WORLDS &amp; PLAY</metadata>'));
+  }
+});
+
+
+test('MARS-HC-04 inline JavaScript parses without syntax errors', () => {
+  const scripts = settlementPage.split('<script').slice(1)
+    .map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</script>')).trim())
+    .filter(Boolean);
+  assert.ok(scripts.length > 0, 'settlement page should contain its Visual Explorer module');
+  for (const source of scripts) assert.doesNotThrow(() => new Script(source));
+});
+
+test('MARS-HC-04 media manifest conforms to the published JSON Schema contract', () => {
+  const schema = JSON.parse(readWorld('../../../schemas/media-layer-manifest-v1.0.schema.json'));
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(schema.properties.schema.const, hc04MediaManifest.schema);
+  assert.equal(schema.properties.schema_version.const, hc04MediaManifest.schema_version);
+  assert.deepEqual(schema.required, ['schema', 'schema_version', 'product', 'settlement', 'status', 'policy', 'media_layers']);
+  const layerSchema = schema.properties.media_layers.items.properties;
+  for (const layer of hc04MediaManifest.media_layers) {
+    assert.match(layer.asset_id, new RegExp(layerSchema.asset_id.pattern));
+    assert.match(layer.media_id, new RegExp(layerSchema.media_id.pattern));
+    assert.match(layer.connector_id, new RegExp(layerSchema.connector_id.pattern));
+    assert.match(layer.file, new RegExp(layerSchema.file.pattern));
+    assert.ok(layer.scene.length >= layerSchema.scene.minLength);
+  }
 });

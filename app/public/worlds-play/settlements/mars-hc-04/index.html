@@ -229,27 +229,235 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:v
 <footer><span>© 2026 TRAMPILLERA · ORIGINAL FICTIONAL TABLETOP MATERIAL</span><span>OMP-MARS-HC04-HTML-001 · VERSION 0.1</span><span><a href="/worlds-play/verify/?id=OMP-MARS-HC04-HTML-001">PROVENANCE REGISTRY ↗</a></span></footer>
 </main>
 <script>
-(function(){
-const assets=[
-{title:'01 / EXTERIOR OVERVIEW',file:'dome-exterior.svg',desc:'The geodesic envelope, inner settlement and Red Airlock threshold.'},
-{title:'02 / HABITAT CUTAWAY',file:'cutaway.svg',desc:'Surface districts, sealed foundation interface and conceptual service level.'},
-{title:'03 / RED AIRLOCK',file:'red-airlock.svg',desc:'A controlled routine threshold between habitat and Martian exterior.'},
-{title:'04 / RESIDENTIAL INTERIOR',file:'residential-interior.svg',desc:'Shared living space, compact private pods and planted commons.'},
-{title:'05 / RESEARCH & GREENHOUSE',file:'research-greenhouse.svg',desc:'Observation benches, growing beds and the First Sapling story space.'},
-{title:'06 / MEDICAL & TECHNICAL',file:'medical-technical.svg',desc:'Two distinct game locations for care, maintenance and monitoring stories.'},
-{title:'07 / PAPER ASSEMBLY MODEL',file:'paper-model.svg',desc:'Base disc, fold-up dome panels, room tabs and Red Airlock marker.'}];
-const mediaLayers=[{"asset_id":"OMP-MARS-HC04-VIS-001","media_id":"OMP-MARS-HC04-MEDIA-001","connector_id":"HC04-EXT","title":"Exterior / The Bell Jar at sunset","file":"dome-exterior.svg","role":"Cinematic establishing view","scene":"Wide establishing shot across Arcadia Planitia at low sun: the geodesic habitat glows against the rust-red plain; the Red Airlock is the visual focal point.","story":["Habitat silhouette and geodesic envelope","Approach route and Red Airlock threshold","Landscape, light and environmental mood"],"video":{"status":"planned","playlist":"HC04-EXT-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-002","media_id":"OMP-MARS-HC04-MEDIA-002","connector_id":"HC04-SECTION","title":"Habitat cutaway / Layers of the settlement","file":"cutaway.svg","role":"Cinematic technical cutaway","scene":"A controlled camera move from the dome shell down through the inhabited platform to the underground service level, with each conceptual layer revealed in sequence.","story":["Protective envelope and geodesic frame","Habitat platform and foundation interface","Underground technical level"],"video":{"status":"planned","playlist":"HC04-SECTION-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-003","media_id":"OMP-MARS-HC04-MEDIA-003","connector_id":"HC04-AIRLOCK","title":"Red Airlock / The threshold","file":"red-airlock.svg","role":"Cinematic sequence study","scene":"Close cinematic view of the red double-door vestibule, with a simple visual sequence explaining the outer door, vestibule and inner door as a fictional game-world transition.","story":["Outer door","Vestibule and equipment transition","Inner door and habitat boundary"],"video":{"status":"planned","playlist":"HC04-AIRLOCK-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-004","media_id":"OMP-MARS-HC04-MEDIA-004","connector_id":"HC04-RESIDENTIAL","title":"Residential interior / Life beneath the dome","file":"residential-interior.svg","role":"Cinematic interior tour","scene":"Warm, human-scale interior tour through the residential commons, shared spaces and compact private pods, emphasizing everyday life rather than technical claims.","story":["Residential commons","Shared living and social spaces","Private pods and planted interior"],"video":{"status":"planned","playlist":"HC04-RESIDENTIAL-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-005","media_id":"OMP-MARS-HC04-MEDIA-005","connector_id":"HC04-GREENHOUSE","title":"Research greenhouse / The First Sapling","file":"research-greenhouse.svg","role":"Cinematic nature and science sequence","scene":"A slow visual passage through the research greenhouse: growing beds, observation benches, seedlings and the First Sapling story point.","story":["Research and observation area","Growing beds and seedling care","The First Sapling scenario"],"video":{"status":"planned","playlist":"HC04-GREENHOUSE-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-006","media_id":"OMP-MARS-HC04-MEDIA-006","connector_id":"HC04-MEDICAL","title":"Medical & technical / Care and maintenance","file":"medical-technical.svg","role":"Cinematic operations overview","scene":"A clean, calm overview connecting the medical unit and technical support spaces as separate story locations for care, monitoring and maintenance.","story":["Medical unit and care setting","Technical monitoring area","Maintenance and operations story hooks"],"video":{"status":"planned","playlist":"HC04-MEDICAL-PLAYLIST","source":null}},{"asset_id":"OMP-MARS-HC04-VIS-007","media_id":"OMP-MARS-HC04-MEDIA-007","connector_id":"HC04-PAPER-MODEL","title":"Paper model / From drawing to tabletop","file":"paper-model.svg","role":"Cinematic assembly overview","scene":"A top-down tabletop sequence showing the flat print components becoming a simple paper dome model with fold-up panels, room tabs and a Red Airlock marker.","story":["Printed base and component sheet","Fold-up dome panels and room tabs","Assembled tabletop settlement"],"video":{"status":"planned","playlist":"HC04-PAPER-MODEL-PLAYLIST","source":null}}];
-const root='/worlds-play/assets/mars-hc-04/',dialog=document.getElementById('visual-explorer'),image=document.getElementById('viewer-image'),title=document.getElementById('viewer-title'),caption=document.getElementById('viewer-caption'),download=document.getElementById('viewer-download'),thumbs=document.getElementById('viewer-thumbs');let active=0,lastFocus=null;
-function renderMedia(item){const media=mediaLayers[active];document.getElementById('meta-asset-id').textContent=media.asset_id;document.getElementById('meta-connector-id').textContent=media.connector_id;document.getElementById('media-title').textContent=media.title;document.querySelector('#viewer-media .media-kicker').textContent='MEDIA LAYER / '+media.connector_id;document.getElementById('media-role').textContent=media.role;document.getElementById('media-brief').textContent=media.scene;const list=document.getElementById('media-story');list.replaceChildren();media.story.forEach(point=>{const li=document.createElement('li');li.textContent=point;list.append(li);});document.getElementById('media-meta').textContent='SOURCE ASSET: '+media.asset_id+'\\nMEDIA ID: '+media.media_id+'\\nCONNECTOR: '+media.connector_id+'\\nPLAYLIST: '+media.video.playlist+'\\nVIDEO: NOT CONNECTED';}
-function select(index){active=(index+assets.length)%assets.length;const item=assets[active],url=root+item.file;image.src=url;image.alt=item.title+' — '+item.desc;title.textContent=item.title;caption.textContent=item.desc+' · ORIGINAL SVG SOURCE · CONCEPT ART';download.href=url;download.download=item.file;renderMedia(item);[...thumbs.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===active)));}
-assets.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.className='viewer-thumb';const preview=document.createElement('img');preview.alt='';preview.src=root+item.file;const label=document.createElement('span'),small=document.createElement('small');small.textContent='ASSET 0'+(index+1);label.append(small,document.createTextNode(item.title.replace(/^\d+ \/ /,'')));button.append(preview,label);button.addEventListener('click',()=>select(index));thumbs.append(button);});
-function open(index){lastFocus=document.activeElement;dialog.classList.add('open');document.body.style.overflow='hidden';select(index);document.getElementById('viewer-close').focus();}
-function close(){dialog.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
-document.querySelectorAll('#visual-library .visual-card>a:first-child').forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();open(index);}));
-document.getElementById('viewer-close').addEventListener('click',close);document.getElementById('viewer-prev').addEventListener('click',()=>select(active-1));document.getElementById('viewer-next').addEventListener('click',()=>select(active+1));
-document.getElementById('viewer-fullscreen').addEventListener('click',()=>{const stage=document.getElementById('viewer-stage');if(stage.requestFullscreen)stage.requestFullscreen();});
-dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
-document.addEventListener('keydown',event=>{if(!dialog.classList.contains('open'))return;if(event.key==='Escape')close();if(event.key==='ArrowLeft')select(active-1);if(event.key==='ArrowRight')select(active+1);});
+(async function initializeVisualExplorer() {
+  'use strict';
+
+  const manifestUrl = '/worlds-play/media/mars-hc-04-media-layers.json';
+  const assetRoot = '/worlds-play/assets/mars-hc-04/';
+  const dialog = document.getElementById('visual-explorer');
+  const image = document.getElementById('viewer-image');
+  const title = document.getElementById('viewer-title');
+  const caption = document.getElementById('viewer-caption');
+  const download = document.getElementById('viewer-download');
+  const thumbs = document.getElementById('viewer-thumbs');
+  const mediaNote = document.querySelector('#viewer-media .media-note');
+  const closeButton = document.getElementById('viewer-close');
+
+  if (!dialog || !image || !title || !caption || !download || !thumbs || !closeButton) return;
+
+  let mediaLayers = [];
+  let activeIndex = 0;
+  let lastFocusedElement = null;
+  let previousBodyOverflow = '';
+
+  dialog.setAttribute('aria-hidden', 'true');
+  dialog.inert = true;
+
+  function isValidLayer(layer) {
+    return Boolean(
+      layer &&
+      typeof layer.asset_id === 'string' &&
+      typeof layer.media_id === 'string' &&
+      typeof layer.connector_id === 'string' &&
+      typeof layer.title === 'string' &&
+      typeof layer.file === 'string' &&
+      /^[a-z0-9][a-z0-9-]*\.svg$/i.test(layer.file) &&
+      typeof layer.scene === 'string' &&
+      Array.isArray(layer.story) &&
+      layer.video &&
+      typeof layer.video.status === 'string' &&
+      typeof layer.video.playlist === 'string'
+    );
+  }
+
+  function renderMedia(layer) {
+    document.getElementById('meta-asset-id').textContent = layer.asset_id;
+    document.getElementById('meta-connector-id').textContent = layer.connector_id;
+    document.getElementById('media-title').textContent = layer.title;
+    document.querySelector('#viewer-media .media-kicker').textContent = 'MEDIA LAYER / ' + layer.connector_id;
+    document.getElementById('media-role').textContent = layer.role || 'Visual reference';
+    document.getElementById('media-brief').textContent = layer.scene;
+
+    const storyList = document.getElementById('media-story');
+    storyList.replaceChildren();
+    layer.story.forEach((point) => {
+      const item = document.createElement('li');
+      item.textContent = String(point);
+      storyList.append(item);
+    });
+
+    const connected = layer.video.status === 'connected' && typeof layer.video.source === 'string' && layer.video.source.length > 0;
+    document.querySelector('#viewer-media .media-state').textContent =
+      connected ? 'VIDEO SOURCE CONFIGURED' : 'VIDEO CONNECTOR RESERVED';
+
+    document.getElementById('media-meta').textContent = [
+      'SOURCE ASSET: ' + layer.asset_id,
+      'MEDIA ID: ' + layer.media_id,
+      'CONNECTOR: ' + layer.connector_id,
+      'PLAYLIST: ' + layer.video.playlist,
+      connected ? 'VIDEO SOURCE CONFIGURED' : 'VIDEO: NOT CONNECTED'
+    ].join('\n');
+  }
+
+  function selectLayer(index) {
+    if (!mediaLayers.length) return;
+    activeIndex = (index + mediaLayers.length) % mediaLayers.length;
+    const layer = mediaLayers[activeIndex];
+    const assetUrl = assetRoot + layer.file;
+
+    image.onerror = () => {
+      caption.textContent = 'ASSET COULD NOT BE LOADED. Check the registered source file.';
+      image.removeAttribute('src');
+    };
+    image.src = assetUrl;
+    image.alt = layer.title + ' — registered concept artwork';
+    title.textContent = layer.title;
+    caption.textContent = 'REGISTERED CONCEPT ART · NOT AN ENGINEERING DRAWING';
+    download.href = assetUrl;
+    download.download = layer.file;
+    renderMedia(layer);
+
+    Array.from(thumbs.children).forEach((button, itemIndex) => {
+      button.setAttribute('aria-current', String(itemIndex === activeIndex));
+    });
+  }
+
+  function openExplorer(index) {
+    lastFocusedElement = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+    dialog.classList.add('open');
+    dialog.setAttribute('aria-hidden', 'false');
+    dialog.inert = false;
+    document.body.style.overflow = 'hidden';
+    selectLayer(index);
+    closeButton.focus();
+  }
+
+  function closeExplorer() {
+    if (!dialog.classList.contains('open')) return;
+    dialog.classList.remove('open');
+    dialog.setAttribute('aria-hidden', 'true');
+    dialog.inert = true;
+    document.body.style.overflow = previousBodyOverflow;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+  }
+
+  function createThumbnail(layer, index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'viewer-thumb';
+    button.setAttribute('aria-label', 'Show ' + layer.title);
+
+    const preview = document.createElement('img');
+    preview.alt = '';
+    preview.loading = 'lazy';
+    preview.src = assetRoot + layer.file;
+
+    const label = document.createElement('span');
+    const sequence = document.createElement('small');
+    sequence.textContent = 'ASSET ' + String(index + 1).padStart(2, '0');
+    label.append(sequence, document.createTextNode(layer.title));
+    button.append(preview, label);
+    button.addEventListener('click', () => selectLayer(index));
+    thumbs.append(button);
+  }
+
+  function handleDialogKeydown(event) {
+    if (!dialog.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeExplorer();
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectLayer(activeIndex - 1);
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectLayer(activeIndex + 1);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+
+    const focusable = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter((element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true');
+    if (!focusable.length) {
+      event.preventDefault();
+      closeButton.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  async function loadManifest() {
+    const response = await fetch(manifestUrl, {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Media manifest request failed: HTTP ' + response.status);
+
+    const manifest = await response.json();
+    if (
+      manifest.schema !== 'trampillera.media-layer-manifest' ||
+      !Array.isArray(manifest.media_layers) ||
+      manifest.media_layers.length === 0 ||
+      !manifest.media_layers.every(isValidLayer)
+    ) throw new Error('Media manifest has an unsupported or invalid structure.');
+
+    const identifiers = { asset: new Set(), media: new Set(), connector: new Set() };
+    for (const layer of manifest.media_layers) {
+      for (const [kind, value] of [['asset', layer.asset_id], ['media', layer.media_id], ['connector', layer.connector_id]]) {
+        if (identifiers[kind].has(value)) throw new Error('Media manifest contains duplicate ' + kind + ' identifiers.');
+        identifiers[kind].add(value);
+      }
+    }
+
+    mediaLayers = manifest.media_layers;
+    mediaLayers.forEach(createThumbnail);
+    document.querySelectorAll('#visual-library .visual-card>a:first-child').forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        openExplorer(Math.min(index, mediaLayers.length - 1));
+      });
+    });
+
+    closeButton.addEventListener('click', closeExplorer);
+    document.getElementById('viewer-prev').addEventListener('click', () => selectLayer(activeIndex - 1));
+    document.getElementById('viewer-next').addEventListener('click', () => selectLayer(activeIndex + 1));
+    document.getElementById('viewer-fullscreen').addEventListener('click', async () => {
+      const stage = document.getElementById('viewer-stage');
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (stage.requestFullscreen) await stage.requestFullscreen();
+      } catch (error) {
+        if (mediaNote) mediaNote.textContent = 'Full-screen mode is unavailable in this browser.';
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeExplorer();
+    });
+    dialog.addEventListener('keydown', handleDialogKeydown);
+  }
+
+  try {
+    await loadManifest();
+  } catch (error) {
+    console.error('MARS-HC-04 Visual Explorer initialization failed:', error);
+    if (mediaNote) mediaNote.textContent =
+      'Visual Explorer data is unavailable. The source drawings remain accessible in the Visual Library below.';
+  }
 })();
 </script>
 </body></html>
