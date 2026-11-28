@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="t d">
-<metadata>OMP-MARS-HC04-VIS-001</metadata>
+<metadata>OMP-MARS-HC04-VIS-001 · TRAMPILLERA / WORLDS &amp; PLAY</metadata>
 <title id="t">MARS-HC-04 The Bell Jar — exterior concept</title><desc id="d">A geodesic habitat dome encloses a compact green settlement on a rust-coloured Martian plain. A red double-door airlock marks the routine surface threshold.</desc>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111e31"/><stop offset=".62" stop-color="#a45c45"/><stop offset="1" stop-color="#e1a06b"/></linearGradient><linearGradient id="dome" x2="0" y2="1"><stop stop-color="#b8f5f7" stop-opacity=".28"/><stop offset="1" stop-color="#62c5d6" stop-opacity=".05"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#c77b57"/><stop offset="1" stop-color="#4b302e"/></linearGradient></defs>
 <rect width="1400" height="760" fill="url(#sky)"/><circle cx="1110" cy="132" r="48" fill="#f3c8a0" opacity=".8"/><path d="M0 390 150 270 265 360 420 235 565 370 720 250 870 370 1030 235 1180 350 1400 230V760H0Z" fill="#75483f" opacity=".75"/><path d="M0 470Q260 390 500 460T980 440T1400 430V760H0Z" fill="url(#sand)"/>
