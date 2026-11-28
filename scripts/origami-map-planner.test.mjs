@@ -108,3 +108,26 @@ test('MARS-HC-04 assets are registered with unique provenance IDs and canonical 
     assert.ok(registry.assets.some(asset => asset.id === id), id + ' must be registered');
   }
 });
+
+const settlementBuilder = readFileSync(new URL(settlementRoot + 'settlement-builder.html', import.meta.url), 'utf8');
+
+test('MARS-HC-04 printable settlement builder contains a playable board, tokens, scenarios and log', () => {
+  assert.match(settlementPage, /settlement-builder\\.html/);
+  assert.match(settlementBuilder, /ASSEMBLY BOARD/);
+  assert.match(settlementBuilder, /CUT-OUT TOKENS/);
+  for (const scenario of ['DUST SEASON','THE SEAL INSPECTION','THE FIRST SAPLING','THE WATER RESERVE']) {
+    assert.match(settlementBuilder, new RegExp(scenario));
+  }
+  assert.match(settlementBuilder, /OPERATIONS LOG/);
+  assert.match(settlementBuilder, /window\\.print\\(\\)/);
+  assert.match(settlementBuilder, /UNVERIFIED ≠ FALSE/);
+  assert.match(settlementBuilder, /OMP-MARS-HC04-KIT-001/);
+});
+
+test('MARS-HC-04 settlement builder is listed in the provenance registry', () => {
+  const registry = JSON.parse(readWorld('provenance/registry.json'));
+  assert.ok(registry.assets.some(asset =>
+    asset.id === 'OMP-MARS-HC04-KIT-001' &&
+    asset.path === '/worlds-play/settlements/mars-hc-04/settlement-builder.html'
+  ));
+});
