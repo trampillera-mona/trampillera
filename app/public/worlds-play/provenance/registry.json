@@ -170,6 +170,39 @@
       "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-27"
+    },
+    {
+      "id": "OMP-MARS-HC04-HTML-001",
+      "title": "MARS-HC-04 The Bell Jar settlement page",
+      "path": "/worlds-play/settlements/mars-hc-04/index.html",
+      "type": "original-product-page-html",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-LOR-001",
+      "title": "MARS-HC-04 The Bell Jar settlement lore",
+      "path": "/worlds-play/packs/mars/mars-hc-04-lore.md",
+      "type": "original-editorial-markdown",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-SPEC-001",
+      "title": "MARS-HC-04 structured habitat object specification",
+      "path": "/worlds-play/packs/mars/mars-hc-04-specification.json",
+      "type": "original-structured-data-json",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
