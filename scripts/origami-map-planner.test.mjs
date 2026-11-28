@@ -203,3 +203,46 @@ test('MARS-HC-04 Visual Explorer uses premium cinematic framing and responsive a
   assert.match(settlementPage, /@media\(max-width:1100px\)/);
   assert.match(settlementPage, /prefers-reduced-motion:reduce/);
 });
+
+
+test('MARS-HC-04 Visual Explorer uses the registered JSON manifest as its single source of truth', () => {
+  assert.match(settlementPage, /mars-hc-04-media-layers\\.json/);
+  assert.match(settlementPage, /credentials: 'same-origin'/);
+  assert.match(settlementPage, /response\\.ok/);
+  assert.match(settlementPage, /manifest\\.media_layers/);
+  assert.doesNotMatch(settlementPage, /const mediaLayers\\s*=\\s*\\[/);
+  assert.match(settlementPage, /layer\\.video\\.status === 'connected'/);
+});
+
+test('MARS-HC-04 Visual Explorer validates manifest identifiers and safe SVG filenames', () => {
+  assert.match(settlementPage, /function isValidLayer/);
+  assert.match(settlementPage, /\\^\\[a-z0-9\\]\\[a-z0-9-\\]\\*\\\\\\.svg\\$/i);
+  assert.match(settlementPage, /duplicate .* identifiers/i);
+  assert.match(settlementPage, /textContent = layer\\.scene/);
+  assert.match(settlementPage, /item\\.textContent = String\\(point\\)/);
+  assert.match(settlementPage, /replaceChildren\\(\\)/);
+});
+
+test('MARS-HC-04 Visual Explorer exposes modal state and traps keyboard focus', () => {
+  assert.match(settlementPage, /setAttribute\\('aria-hidden', 'true'\\)/);
+  assert.match(settlementPage, /setAttribute\\('aria-hidden', 'false'\\)/);
+  assert.match(settlementPage, /dialog\\.inert = true/);
+  assert.match(settlementPage, /dialog\\.inert = false/);
+  assert.match(settlementPage, /function handleDialogKeydown/);
+  assert.match(settlementPage, /event\\.key !== 'Tab'/);
+  assert.match(settlementPage, /event\\.key === 'Escape'/);
+  assert.match(settlementPage, /lastFocusedElement\\.focus\\(\\)/);
+});
+
+test('MARS-HC-04 media manifest keeps drawing, media and connector identities unique', () => {
+  const manifest = hc04MediaManifest;
+  assert.equal(manifest.schema, 'trampillera.media-layer-manifest');
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.asset_id)).size, manifest.media_layers.length);
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.media_id)).size, manifest.media_layers.length);
+  assert.equal(new Set(manifest.media_layers.map(layer => layer.connector_id)).size, manifest.media_layers.length);
+  for (const layer of manifest.media_layers) {
+    assert.match(layer.file, /^[a-z0-9][a-z0-9-]*\\.svg$/i);
+    assert.equal(layer.video.status, 'planned');
+    assert.equal(layer.video.source, null);
+  }
+});
