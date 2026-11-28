@@ -258,6 +258,50 @@
       "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
       "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
       "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-VIS-004",
+      "title": "MARS-HC-04 residential interior SVG",
+      "path": "/worlds-play/assets/mars-hc-04/residential-interior.svg",
+      "type": "original-concept-art-svg",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-VIS-005",
+      "title": "MARS-HC-04 research and greenhouse SVG",
+      "path": "/worlds-play/assets/mars-hc-04/research-greenhouse.svg",
+      "type": "original-concept-art-svg",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-VIS-006",
+      "title": "MARS-HC-04 medical and technical block SVG",
+      "path": "/worlds-play/assets/mars-hc-04/medical-technical.svg",
+      "type": "original-concept-art-svg",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
+    },
+    {
+      "id": "OMP-MARS-HC04-VIS-007",
+      "title": "MARS-HC-04 paper tabletop model SVG",
+      "path": "/worlds-play/assets/mars-hc-04/paper-model.svg",
+      "type": "original-concept-art-svg",
+      "version": "0.1",
+      "origin_type": "first-party-original",
+      "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+      "rights_status": "first-party-original; legal ownership and registration status are not asserted by this record",
+      "issued": "2026-11-28"
     }
   ],
   "standard": "TMP-BPS-STD-001"
