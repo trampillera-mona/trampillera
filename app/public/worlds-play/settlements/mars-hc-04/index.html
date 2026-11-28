@@ -41,11 +41,31 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:v
  .card p,.card li,.scenario p,.caption,.section-head p{color:#354a55}.tag{color:#145b6c;border-color:#7899a2}.reference{border:1px solid #8da0a7}
  .note{background:#f8f3e8;color:#40351d}.grid{gap:5mm}footer{color:#52636d}
 }
+/* VISUAL EXPLORER */
+.visual-card>a:first-child{display:block;cursor:zoom-in}
+.viewer{position:fixed;inset:0;z-index:1000;display:none;background:rgba(2,7,12,.96);padding:clamp(10px,2vw,24px);backdrop-filter:blur(12px)}
+.viewer.open{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #345064;padding:4px 0 12px}
+.viewer-title{font:700 12px ui-monospace,monospace;letter-spacing:.1em;color:var(--cyan)}
+.viewer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.viewer-actions button,.viewer-actions a{border:1px solid #345064;background:#102031;color:var(--text);border-radius:8px;padding:9px 12px;text-decoration:none;font:10px ui-monospace,monospace;cursor:pointer}
+.viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;min-height:0}
+.viewer-stage{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;border:1px solid #29465d;border-radius:12px;background:radial-gradient(ellipse at center,#172a3b,#050a10 75%);overflow:hidden}
+.viewer-stage img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;padding:12px}
+.viewer-caption{width:100%;padding:10px 14px;border-top:1px solid #29465d;color:#aebfcb;font:10px ui-monospace,monospace}
+.viewer-thumbs{display:flex;flex-direction:column;gap:8px;overflow:auto;padding-right:3px}
+.viewer-thumb{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;align-items:center;text-align:left;border:1px solid #29465d;border-radius:9px;padding:7px;background:#0c1722;color:var(--text);cursor:pointer}
+.viewer-thumb[aria-current="true"]{border-color:var(--cyan);box-shadow:0 0 0 1px #72dce944}
+.viewer-thumb img{width:74px;height:54px;object-fit:contain;background:#08111a;border-radius:5px}
+.viewer-thumb span{font:9px/1.4 ui-monospace,monospace;color:#c5d6df}
+.viewer-thumb small{display:block;color:#78cbd7;font-size:8px;margin-bottom:3px}
+@media(max-width:700px){.viewer-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 104px}.viewer-thumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden}.viewer-thumb{flex:0 0 160px;grid-template-columns:55px minmax(0,1fr)}.viewer-thumb img{width:55px;height:62px}.viewer-stage img{padding:6px}}
+@media(prefers-reduced-motion:reduce){.viewer{backdrop-filter:none}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header><div class="brand">TRAMPILLERA GAME STUDIO<small>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</small></div><nav class="nav"><a href="/worlds-play/">← WORLDS &amp; PLAY</a><a href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><a href="/worlds-play/packs/mars/mars-world-dossier-v0.2.md">WORLD DOSSIER ↗</a></nav></header>
+<header><div class="brand">TRAMPILLERA GAME STUDIO<small>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</small></div><nav class="nav"><a href="/worlds-play/">← WORLDS &amp; PLAY</a><a href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><a href="/worlds-play/packs/mars/mars-world-dossier-v0.2.md">WORLD DOSSIER ↗</a><a href="/worlds-play/media-channel.html">MEDIA CHANNEL ↗</a></nav></header>
 <section class="hero">
 <div><div class="eyebrow">MARS WORLD PACK / SETTLEMENT DESIGN / HC-04</div><h1>MARS-HC-04<br><span class="accent">THE BELL JAR</span></h1><p class="lead">A fully enclosed dome settlement imagined as one protected living environment on the Arcadia Planitia game map. Residential life, research, controlled agriculture and civic space share one engineered habitat envelope.</p><div class="meta"><span class="tag">SCENARIO 01 COMPATIBLE</span><span class="tag">ARCADIA PLANITIA</span><span class="tag gold">FICTIONAL DESIGN DRAFT</span></div></div>
 <div class="art"><svg viewBox="0 0 760 470" role="img" aria-labelledby="heroTitle heroDesc"><title id="heroTitle">Concept schematic of The Bell Jar dome settlement</title><desc id="heroDesc">A transparent geodesic dome encloses buildings, a garden and greenhouse on a stylised Martian plain. A red airlock marks the routine entrance.</desc>
@@ -150,6 +170,32 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:v
 </section>
 <div class="actions no-print"><a class="action" href="/worlds-play/settlements/mars-hc-04/settlement-builder.html">OPEN SETTLEMENT BUILDER · PRINT &amp; PLAY ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-lore.md" download>DOWNLOAD LORE · MD ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-specification.json" download>DOWNLOAD OBJECT DATA · JSON ↗</a><a class="action" href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><button class="action primary" type="button" onclick="window.print()">PRINT / SAVE REFERENCE CARD</button></div>
 <div class="note no-print"><b>Engineering boundary:</b> this is an original fictional tabletop concept. No dimensions, pressure rating, material specification, population, energy budget or water balance is claimed. A single routine entrance does not remove the need for emergency exits and rescue provisions.</div>
+<div class="viewer no-print" id="visual-explorer" role="dialog" aria-modal="true" aria-label="MARS-HC-04 Visual Explorer">
+<div class="viewer-top"><div><div class="eyebrow">WORLDS &amp; PLAY / VISUAL EXPLORER</div><div class="viewer-title" id="viewer-title">01 / EXTERIOR OVERVIEW</div></div>
+<div class="viewer-actions"><a id="viewer-download" href="#" download>DOWNLOAD ORIGINAL ↧</a><button type="button" id="viewer-fullscreen">FULL SCREEN ⛶</button><button type="button" id="viewer-prev">← PREVIOUS</button><button type="button" id="viewer-next">NEXT →</button><button type="button" id="viewer-close" aria-label="Close visual explorer">CLOSE ✕</button></div></div>
+<div class="viewer-layout"><div class="viewer-stage" id="viewer-stage"><img id="viewer-image" src="/worlds-play/assets/mars-hc-04/dome-exterior.svg" alt="MARS-HC-04 visual asset"><div class="viewer-caption" id="viewer-caption">ORIGINAL SVG SOURCE · CONCEPT ART · NOT AN ENGINEERING DRAWING</div></div><nav class="viewer-thumbs" id="viewer-thumbs" aria-label="Visual library thumbnails"></nav></div></div>
 <footer><span>© 2026 TRAMPILLERA · ORIGINAL FICTIONAL TABLETOP MATERIAL</span><span>OMP-MARS-HC04-HTML-001 · VERSION 0.1</span><span><a href="/worlds-play/verify/?id=OMP-MARS-HC04-HTML-001">PROVENANCE REGISTRY ↗</a></span></footer>
 </main>
+<script>
+(function(){
+const assets=[
+{title:'01 / EXTERIOR OVERVIEW',file:'dome-exterior.svg',desc:'The geodesic envelope, inner settlement and Red Airlock threshold.'},
+{title:'02 / HABITAT CUTAWAY',file:'cutaway.svg',desc:'Surface districts, sealed foundation interface and conceptual service level.'},
+{title:'03 / RED AIRLOCK',file:'red-airlock.svg',desc:'A controlled routine threshold between habitat and Martian exterior.'},
+{title:'04 / RESIDENTIAL INTERIOR',file:'residential-interior.svg',desc:'Shared living space, compact private pods and planted commons.'},
+{title:'05 / RESEARCH & GREENHOUSE',file:'research-greenhouse.svg',desc:'Observation benches, growing beds and the First Sapling story space.'},
+{title:'06 / MEDICAL & TECHNICAL',file:'medical-technical.svg',desc:'Two distinct game locations for care, maintenance and monitoring stories.'},
+{title:'07 / PAPER ASSEMBLY MODEL',file:'paper-model.svg',desc:'Base disc, fold-up dome panels, room tabs and Red Airlock marker.'}];
+const root='/worlds-play/assets/mars-hc-04/',dialog=document.getElementById('visual-explorer'),image=document.getElementById('viewer-image'),title=document.getElementById('viewer-title'),caption=document.getElementById('viewer-caption'),download=document.getElementById('viewer-download'),thumbs=document.getElementById('viewer-thumbs');let active=0,lastFocus=null;
+function select(index){active=(index+assets.length)%assets.length;const item=assets[active],url=root+item.file;image.src=url;image.alt=item.title+' — '+item.desc;title.textContent=item.title;caption.textContent=item.desc+' · ORIGINAL SVG SOURCE · CONCEPT ART';download.href=url;download.download=item.file;[...thumbs.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===active)));}
+assets.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.className='viewer-thumb';const preview=document.createElement('img');preview.alt='';preview.src=root+item.file;const label=document.createElement('span'),small=document.createElement('small');small.textContent='ASSET 0'+(index+1);label.append(small,document.createTextNode(item.title.replace(/^\d+ \/ /,'')));button.append(preview,label);button.addEventListener('click',()=>select(index));thumbs.append(button);});
+function open(index){lastFocus=document.activeElement;dialog.classList.add('open');document.body.style.overflow='hidden';select(index);document.getElementById('viewer-close').focus();}
+function close(){dialog.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+document.querySelectorAll('#visual-library .visual-card>a:first-child').forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();open(index);}));
+document.getElementById('viewer-close').addEventListener('click',close);document.getElementById('viewer-prev').addEventListener('click',()=>select(active-1));document.getElementById('viewer-next').addEventListener('click',()=>select(active+1));
+document.getElementById('viewer-fullscreen').addEventListener('click',()=>{const stage=document.getElementById('viewer-stage');if(stage.requestFullscreen)stage.requestFullscreen();});
+dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
+document.addEventListener('keydown',event=>{if(!dialog.classList.contains('open'))return;if(event.key==='Escape')close();if(event.key==='ArrowLeft')select(active-1);if(event.key==='ArrowRight')select(active+1);});
+})();
+</script>
 </body></html>
