@@ -13,7 +13,7 @@
 - The default mode is deliberately `disabled`; the service refuses to start unless `PAY_LAB_MODE=testkit` or `live` is explicitly set.
 - Testkit mode uses a fake wallet. It creates displayable test invoices and a simulation-only settlement control; it never connects to a real wallet or moves funds.
 - The simulation settlement endpoint is registered only in testkit mode and does not exist in live mode.
-- Live mode requires both a receive-only `NWC_URI` and a separate `PAY_LAB_ACCESS_KEY` (24+ characters). The key is entered into the lab form and is never written to the repository.
+- Both testkit and live modes require a private `PAY_LAB_ACCESS_KEY` (24+ characters). Every route except `/healthz` is protected by HTTP Basic authentication (username `lab`); set the key only as a Render secret. It is never written to the repository. Live mode additionally requires a receive-only `NWC_URI`.
 - The checkout amount is fixed server-side. The browser cannot submit or alter the amount.
 - The order reference is a random 192-bit bearer token and expires after 24 hours.
 - The OpenReceive credential must be receive-only. Never use a wallet connection that advertises spending methods, and never put its NWC code in browser code or Git.
@@ -46,9 +46,10 @@ Set these environment variables in the new service only:
 | `PAY_LAB_MODE` | `testkit` |
 | `PAY_LAB_SCHEMA` | `trampillera_pay_lab` |
 | `PAY_LAB_AMOUNT_SATS` | `1000` |
+| `PAY_LAB_ACCESS_KEY` | A private random secret of at least 24 characters; store only in Render |
 | `NODE_ENV` | `production` |
 
-Do not copy `NWC_URI` into testkit mode. Do not change the production service's environment variables or start command.
+Do not copy `NWC_URI` into testkit mode. Do not change the production service's environment variables or start command. Set `PAY_LAB_ACCESS_KEY` before opening the service; use browser Basic Auth username `lab` and that secret as the password.
 
 ## Test procedure
 
