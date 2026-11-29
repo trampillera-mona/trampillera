@@ -1,137 +1,161 @@
-# CINDERELLA NEWS INDUSTRIES SYSTEM
-## Enterprise News + Professional Intelligence Framework
-**TRAMPILLERA framework initiative · Foundation specification · 2026-11-29**
+# CINDERELLA ENTERPRISE DIGITAL PLATFORM
+## Brand, Design, Website, Portal, Editorial and Media Experience Framework
+**TRAMPILLERA platform initiative · Foundation specification · 2026-11-29**
 
-> One connected architecture for public news, editorial workflows, market context and professional intelligence.
+> One platform. Multiple engines. Infinite experiences.
 
-## 1. Philosophy and positioning
+## 1. Positioning
 
-CINDERELLA NEWS INDUSTRIES SYSTEM is a reusable enterprise design system and interaction framework for modern news and financial-intelligence platforms. It brings together two domains that are often delivered separately:
+CINDERELLA is the enterprise platform foundation for designing, assembling, publishing and governing digital products across the TRAMPILLERA ecosystem.
 
-- **News & Aggregation:** public and professional consumption of news, reporting, analysis and media.
-- **Professional Intelligence:** research, entity context, screening, monitoring, market information and decision-support workflows.
+It combines capabilities often separated across brand agencies, design systems, website builders, content-management systems and enterprise application frameworks:
 
-The intended experience lets a user move from a report about an election, company or market to related entities, evidence and professional context without losing session continuity or orientation.
+- **Brand identity:** logos, typography, color systems, visual language, brand rules and reusable brand kits.
+- **Design system:** semantic tokens, components, patterns, responsive behavior, accessibility and interface standards.
+- **Digital experience construction:** page composition, website and portal structures, reusable layouts, navigation and application shells.
+- **Editorial and publishing:** newsrooms, article structures, section fronts, content workflows and source-attributed reading.
+- **Media management:** image, audio, video, galleries, metadata, provenance and rights-aware asset organization.
+- **Integration and governance:** APIs, connected modules, roles, lifecycle controls, release processes and auditability.
 
-CINDERELLA is an independent TRAMPILLERA framework initiative. It is not affiliated with, endorsed by, or a replica of Reuters, BBC, LSEG, World-Check or any other third-party publisher or provider.
+CINDERELLA is initially an internal TRAMPILLERA platform initiative. External enterprise deployment, licensing or hosted services are future possibilities and are not represented as currently available products.
 
-## 2. Layer ownership model
+## 2. Core architecture
 
-### Global Shell
-A persistent application shell containing brand, primary navigation, user identity, global search, market ticker, feedback entry point, accessibility controls and focus management.
+CINDERELLA is one platform with connected capability engines. The engines share standards and infrastructure but remain independently evolvable.
 
-### News Context
-A modular public and professional news experience:
-- Homepage and section fronts: World, Business, Markets, Technology, Legal, Sustainability, Sports and other verticals.
-- Native article reading experience, search results and live coverage.
-- Pictures, video galleries, podcasts, commentary and newsletters.
-- Saved stories and configurable news preferences.
+### 2.1 Brand Studio
+- Brand identity profiles and visual guidelines.
+- Logo and mark usage, clear-space and sizing rules.
+- Semantic color palettes and typography systems.
+- Brand assets, variants and provenance metadata.
+- Versioned brand kits and approval states.
 
-### Professional Context
-A high-density workspace for task-oriented use:
-- Workspace canvas and dual-panel layouts.
-- Entity profiles combining available risk context, news and data.
-- Screening and match-resolution workflows.
-- Data catalogue, watchlists, alerts, analytics and case management.
-- API and integration documentation.
+### 2.2 Design System Studio
+- Design tokens for color, type, spacing, sizing, radius, elevation and motion.
+- Component catalogue and documented variants.
+- Layout primitives, grids, responsive breakpoints and page patterns.
+- Accessibility behavior, keyboard and focus patterns.
+- Component versions, deprecation and change control.
 
-### Context switching
-Switching between News and Professional changes the main work area and context-specific tools while the Global Shell remains stable. Density, surface treatment and secondary navigation may change, but orientation and session context should be preserved.
+### 2.3 Web & Portal Studio
+- Website, portal, microsite and application-shell blueprints.
+- Reusable page templates and section layouts.
+- Navigation, headers, footers, side panels, banners and content blocks.
+- Visual composition and configuration of governed components.
+- Preview, responsive inspection, revision history and controlled publication.
 
-### Deep linking
-Stories may link to relevant entities and professional workflows. Entity records may link back to related news coverage. The system should preserve history and return paths in both directions.
+A visual builder is a planned capability. This specification does not claim that drag-and-drop editing, project persistence or one-click publishing are already implemented.
 
-## 3. Design tokens and visual language
+### 2.4 Editorial Studio
+- News and editorial section fronts.
+- Article templates, story cards, bylines and reading tools.
+- Editorial workflows, review, corrections and updates.
+- Source attribution, original publisher links and internal reading.
+- News-to-entity and news-to-research context links.
 
-A shared semantic token system covers:
-- Content colors: primary, secondary, tertiary and inverse.
-- Surfaces: primary, secondary, elevated, inverse and professional dark.
-- Brand accent: orange **#f36c00**, with TRAMPILLERA cyan and other contextual accents.
-- Semantic states: live, positive, negative, warning and information.
-- Typography: sans-serif for interface controls and a readable serif for long-form editorial content.
-- Spacing based on an 8-point rhythm, elevation, shadows and a documented z-index scale.
-- Motion durations and reduced-motion behavior.
+### 2.5 Media Studio
+- Asset library and media metadata.
+- Image, audio, video and gallery components.
+- Rights, licence and usage records.
+- Provenance and integrity metadata where available.
+- Media processing and delivery integrations as separately verified capabilities.
 
-Professional context may use a darker, denser surface while preserving semantic status colors and brand identity.
+### 2.6 Integration & Governance
+- API and event contracts between independent product modules.
+- Role and permission boundaries.
+- Product lifecycle and release status.
+- Design and brand governance.
+- Version history, audit records and provenance.
+- Integration registry and service health signals.
 
-## 4. Component taxonomy
+## 3. Product construction model
 
-### Shared primitives
-Button, icon button, input, badge, avatar, dual timestamp, ticker item, tooltip, toast, modal, drawer, tabs, accordion and data table.
+A product is assembled from governed layers:
+1. **Identity:** select or define the brand profile.
+2. **Experience foundation:** select tokens, typography, component rules and responsive behavior.
+3. **Product blueprint:** choose website, portal, editorial, commerce, media or application structure.
+4. **Composition:** assemble pages and navigation from reusable components.
+5. **Capabilities:** connect content, media, search, accounts, data and external services.
+6. **Governance:** define ownership, roles, rights, accessibility and release requirements.
+7. **Delivery:** preview, validate, version and publish through an explicitly authorized release process.
 
-### News components
-Story cards (hero, secondary, standard and compact), section module header, summary bullets, inline newsletter, byline and article tools, author biography, live badge, related stories, media strip, commentary card and market ticker.
+Shared standards must not force unrelated products into one monolithic application. Products retain their own data, runtime, permissions and lifecycle while consuming common CINDERELLA contracts.
 
-### Professional components
-Screening result and match card, risk indicator, source evidence panel, case and alert queue item, watchlist item, data catalogue card, KPI tile, dual-panel workspace, command palette and integration status.
+## 4. CINDERELLA NEWS as a specialized framework
 
-### Cross-domain components
-Persistent Global Shell, context switcher, shared Save / Follow / Alert / Screen actions and unified feedback.
+CINDERELLA NEWS INDUSTRIES SYSTEM remains a full product domain inside the wider platform. It is not removed or reduced to a demo.
 
-## 5. Editorial and interaction patterns
+Its existing framework contains:
+- Global Shell and persistent navigation.
+- News Context with section fronts, native article reading, search and media formats.
+- Professional Context planned for entity profiles, evidence, screening, watchlists, alerts and case workflows.
+- News-to-intelligence deep linking and return paths.
+- Shared design tokens and source/rights principles.
 
-- Consistent section-front templates with content-specific modules.
-- Sticky navigation without sticky advertising that obscures content.
-- Article actions (save, text size and share) close to the byline.
-- Absolute and relative publication/update timestamps where reliable data exists.
-- Company and instrument references only when entity matching is sufficiently grounded.
-- Non-blocking newsletter capture.
-- Search with editable query, explicit result count, active filter chips and URL-persisted filter state.
-- No intrusive signed-out popups that obscure article headlines.
-- Optional subscription or access-control layer, never a prerequisite for basic source attribution.
-- Persistent feedback access.
-- Keyboard operation, visible focus, semantic landmarks and reduced-motion support.
+The existing /cinderella/ page remains the platform architecture entry point; /classic/?view=cinderella remains the news experience entry point; /cinderella/article/ remains the native article reading template.
 
-When an article opens, the feed should remain recoverable; a clear return-to-feed control appears in the reading context. Professional tools appear only in the Professional context.
+## 5. Design principles
+- **One platform, independent products:** reuse standards without imposing a monolith.
+- **Brand coherence, product individuality:** each product can have its own identity profile and experience.
+- **Composable by design:** build from documented, reusable components and templates.
+- **Progressive depth:** simple public surfaces can connect to richer professional workflows.
+- **Accessible by default:** semantic structure, keyboard use, visible focus and reduced-motion support.
+- **Rights and provenance aware:** distinguish ownership, licence, source, integrity and verification.
+- **Truthful state:** distinguish concept, specification, prototype, implemented, integrated, staging, production and verified.
+- **No simulated success:** a planned capability must never be presented as operational.
 
-## 6. Source attribution, verification and rights
+## 6. Lifecycle and assurance
+Recommended lifecycle states:
+- CONCEPT
+- SPECIFIED
+- DESIGNED
+- IN DEVELOPMENT
+- PROTOTYPE
+- INTEGRATED
+- STAGING
+- PRODUCTION
+- VERIFIED
+- DEPRECATED
 
-CINDERELLA distinguishes source availability from truth, authenticity and legal rights:
-- Every aggregated item should identify its publisher/source and publication time when supplied.
-- Every story opened from any in-product news surface must first open the native CINDERELLA reading page. This is a universal navigation rule, not a card-specific enhancement. The native page should provide the fullest source-attributed detail available from licensed or supplied material: headline, publisher, author, publication/update time, feed excerpt, canonical permalink and available media metadata. If only a short feed excerpt is available, the page must say so clearly; it must never present the excerpt as the full article or invent missing details. The original publisher link is a deliberate reader choice, not the default story-navigation destination.
-- Every native reading page should provide multiple independent discovery paths (for example, news search and general web search) so readers can compare coverage and locate primary documents. Cross-check links are discovery aids, not endorsements or proof.
-- RSS/Atom connectivity is not C2PA verification.
-- Provenance, C2PA claims, editorial review, AI disclosure and rights/licensing status must be separately represented.
-- Third-party article text, photographs, video and audio must not be republished without an appropriate legal basis or licence.
-- No claim of verification, certification or source partnership may be simulated.
+Production deployment does not itself establish verification. Verification requires a defined test scope and recorded evidence.
 
-## 7. News-to-intelligence workflow
+## 7. Initial implementation roadmap
 
-1. Discover a story in the News Context.
-2. Open it in the native CINDERELLA article template; no news-card or headline click should send the reader directly to the publisher.
-3. Review the source-attributed reading dossier, available excerpt, timestamps, canonical link and multiple independent cross-check paths.
-4. Identify a relevant person, organization, place or market instrument where supported.
-5. Open the corresponding professional context and review available records and evidence.
-6. Compare related news coverage and return to the original story without losing orientation.
+### Phase 01 — Platform foundation
+- Establish umbrella positioning and architecture.
+- Preserve and reposition the existing CINDERELLA NEWS framework.
+- Define the first brand and design-system vocabulary.
+- Document engine boundaries and product lifecycle.
+- Establish the first component and template inventory.
 
-## 8. Quality and governance
+### Phase 02 — Brand and Design System Studio
+- Token registry and brand profiles.
+- Component catalogue with examples and usage rules.
+- Responsive layout and accessibility standards.
+- Versioning and controlled updates.
 
-- Accessibility-first implementation targeting WCAG 2.2 AA, subject to formal testing.
-- Keyboard support, focus management, reduced motion and accessible live regions.
-- Separate performance budgets for News and Professional contexts.
-- Semantic versioning for components and a single source of design tokens.
-- Documented RFC/change-control process for breaking changes.
-- Regular design, security, privacy, performance and rights reviews.
-- Explicit status labels: implemented, prototype, planned, unavailable and unverified.
+### Phase 03 — Web & Portal Studio
+- Page and site blueprints.
+- Component-based visual composition.
+- Preview and revision workflow.
+- Export and controlled publication pipeline.
 
-## 9. Roadmap
+### Phase 04 — Editorial and Media Studio
+- Expand the existing news and article system.
+- Add reusable editorial templates and media workflows.
+- Add content lifecycle, rights and provenance records.
 
-### Phase 01 — Foundation
-Global shell, source-attributed native article view, universal internal story navigation, multi-path cross-check desk, footer identity and this framework overview.
+### Phase 05 — Enterprise integrations
+- API contracts and module registry.
+- Role-based access and workspace boundaries.
+- Governance, audit, deployment and service lifecycle controls.
+- Evaluate external enterprise packaging only after internal capability and security maturity.
 
-### Phase 02 — Section system
-Reusable World, Markets, Technology, Business, Legal and Sustainability templates with vertical, horizontal and progressively deeper content modules.
+## 8. Current status and non-claims
 
-### Phase 03 — Professional context
-Entity profiles, screening patterns, evidence panels, watchlists, alerts and dual-panel workspace.
+This document defines the platform foundation and intended architecture. It does not claim that a complete visual website builder, drag-and-drop editor, design-token runtime, multi-tenant hosting, automated publishing pipeline, customer management, licensing or external SaaS service is implemented.
 
-### Phase 04 — Distributable framework
-Versioned design tokens, component catalogue, implementation guide, templates, examples, governance documents and a release bundle.
+Existing CINDERELLA NEWS pages and article-reading assets are preserved as current product foundations. Each future engine must have its own implementation and verification record.
 
-## 10. Download and release status
-
-This file is the initial human-readable framework specification. It is downloadable and version-controlled. A complete framework distribution package (for example, a ZIP containing source templates, tokens, component examples, documentation and sample integrations) is a separate planned deliverable and is not represented as available in this foundation release.
-
-**Current status:** foundation / work in progress.  
-**Maintainer ecosystem:** TRAMPILLERA MEDIA.  
+**Maintainer ecosystem:** TRAMPILLERA.  
 **Principle:** NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
