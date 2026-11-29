@@ -1,0 +1,253 @@
+import express from "express";
+import helmet from "helmet";
+import pg from "pg";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { openReceiveExpress } from "@openreceive/express";
+import { createOpenReceive } from "@openreceive/node";
+import { paymentsSchemaSql } from "@openreceive/http";
+import { createFakeWallet } from "./fake-wallet.js";
+
+const { Pool } = pg;
+const PORT = Number(process.env.PORT || 3000);
+const MODE = process.env.PAY_LAB_MODE || "disabled";
+const DATABASE_URL = process.env.DATABASE_URL;
+const SCHEMA = process.env.PAY_LAB_SCHEMA || "trampillera_pay_lab";
+const AMOUNT_SATS = Number(process.env.PAY_LAB_AMOUNT_SATS || 1000);
+const LIVE_ACCESS_KEY = process.env.PAY_LAB_ACCESS_KEY || "";
+
+if (!["testkit", "live"].includes(MODE)) throw new Error("PAY_LAB_MODE must be explicitly set to testkit or live.");
+if (!DATABASE_URL) throw new Error("DATABASE_URL is required for the isolated Pay Lab.");
+if (!/^[a-z][a-z0-9_]{2,62}$/.test(SCHEMA)) throw new Error("PAY_LAB_SCHEMA is invalid.");
+if (!Number.isSafeInteger(AMOUNT_SATS) || AMOUNT_SATS < 1 || AMOUNT_SATS > 100000) {
+  throw new Error("PAY_LAB_AMOUNT_SATS must be an integer from 1 to 100000.");
+}
+if (MODE === "live" && LIVE_ACCESS_KEY.length < 24) {
+  throw new Error("Live mode requires PAY_LAB_ACCESS_KEY with at least 24 characters.");
+}
+if (MODE === "live" && !process.env.NWC_URI) throw new Error("Live mode requires a receive-only NWC_URI.");
+
+const pgSsl = process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined;
+const bootstrapPool = new Pool({ connectionString: DATABASE_URL, ssl: pgSsl, max: 1 });
+await bootstrapPool.query('CREATE SCHEMA IF NOT EXISTS "' + SCHEMA + '"');
+await bootstrapPool.end();
+
+const pool = new Pool({
+  connectionString: DATABASE_URL,
+  ssl: pgSsl,
+  options: "-c search_path=" + SCHEMA,
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000
+});
+pool.on("error", (error) => {
+  console.error(JSON.stringify({ level: "error", event: "pay_lab_postgres_error", message: error.message }));
+});
+
+await pool.query(
+  "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
+  "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
+  "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
+  "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','PAID','EXPIRED')), " +
+  "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
+  "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
+);
+await pool.query(paymentsSchemaSql("postgres"));
+
+const fakeWallet = MODE === "testkit" ? createFakeWallet() : null;
+const walletService = MODE === "testkit" ? await createOpenReceive({ client: fakeWallet.client }) : null;
+
+const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", "data:", "blob:"],
+      fontSrc: ["'self'", "data:"],
+      connectSrc: ["'self'", "https:", "wss:"],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      frameAncestors: ["'none'"]
+    }
+  }
+}));
+app.use(express.urlencoded({ extended: false, limit: "16kb" }));
+app.use(express.json({ limit: "16kb" }));
+
+const html = (body) => '<!doctype html><html lang="en"><head>' +
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+  '<meta name="robots" content="noindex,nofollow,noarchive"><title>TRAMPILLERA PAY LAB</title>' +
+  '<style>:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#080d16;color:#e5edf7}' +
+  '*{box-sizing:border-box}body{margin:0;padding:24px;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#14243a,#080d16 62%)}' +
+  'main{width:min(760px,100%);margin:5vh auto;padding:clamp(22px,4vw,38px);border:1px solid #29435d;border-radius:14px;background:#0b1421;box-shadow:0 24px 80px #0008}' +
+  '.kicker{font:11px ui-monospace,monospace;letter-spacing:.2em;color:#76d7e8}h1{font-size:clamp(25px,5vw,38px);margin:12px 0;color:#d8e9ff}' +
+  'p{line-height:1.65;color:#aabbd0}.status{padding:12px 14px;border:1px solid #34506a;border-radius:8px;background:#101f30;margin:18px 0;font:12px ui-monospace,monospace}' +
+  'form{display:grid;gap:12px;margin:18px 0}input{width:100%;padding:13px;border:1px solid #38536d;border-radius:7px;background:#07101b;color:#e5edf7}' +
+  'button{padding:13px 16px;border:1px solid #57c9dc;border-radius:7px;background:#123044;color:#dffaff;font-weight:700;cursor:pointer}' +
+  'button:hover{background:#19415a}.muted{font-size:12px;color:#8296ac}.pay-card{margin-top:22px}a{color:#83dcec}' +
+  'openreceive-checkout{display:block;width:100%;margin-top:18px}</style></head><body><main>' +
+  '<div class="kicker">TRAMPILLERA · INDEPENDENT COMMERCE EXPERIMENT</div>' + body + '</main></body></html>';
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+function safeSecretMatch(candidate, expected) {
+  const left = Buffer.from(String(candidate || ""));
+  const right = Buffer.from(String(expected || ""));
+  return left.length === right.length && left.length > 0 && crypto.timingSafeEqual(left, right);
+}
+
+app.get("/healthz", async (_req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.json({ ok: true, mode: MODE, database: "reachable" });
+  } catch {
+    res.status(503).json({ ok: false, database: "unavailable" });
+  }
+});
+
+app.get("/vendor/openreceive-checkout.js", (_req, res, next) => {
+  try {
+    res.type("javascript").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/standalone/openreceive-checkout.js")));
+  } catch (error) { next(error); }
+});
+app.get("/vendor/openreceive-checkout.css", (_req, res, next) => {
+  try {
+    res.type("css").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/styles.css")));
+  } catch (error) { next(error); }
+});
+
+app.get("/", (_req, res) => {
+  const accessField = MODE === "live"
+    ? '<label for="access_key">Private lab access key</label><input id="access_key" name="access_key" type="password" autocomplete="off" required minlength="24">'
+    : "";
+  const modeText = MODE === "testkit"
+    ? "TESTKIT MODE · no real wallet · no real funds"
+    : "LIVE MODE · real Lightning invoice · real payment";
+  res.type("html").send(html(
+    "<h1>PAY LAB</h1>" +
+    "<p>Isolated checkout test bench. This experiment does not alter the public TRAMPILLERA portal or its existing payment flows.</p>" +
+    '<div class="status">' + modeText + "</div>" +
+    "<p>Product: TRAMPILLERA digital test item. Fixed amount: <strong>" + AMOUNT_SATS.toLocaleString("en-US") + " sats</strong>.</p>" +
+    '<form method="post" action="/orders">' + accessField +
+    '<button type="submit">Create payment test order</button></form>' +
+    '<p class="muted">Orders expire after 24 hours. The server creates the amount; the browser cannot change the price.</p>'
+  ));
+});
+
+app.post("/orders", async (req, res, next) => {
+  try {
+    if (MODE === "live" && !safeSecretMatch(req.body?.access_key, LIVE_ACCESS_KEY)) {
+      return res.status(403).type("text").send("Private Pay Lab access key required.");
+    }
+    const id = crypto.randomBytes(24).toString("base64url");
+    await pool.query(
+      "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
+      [id, "trampillera-test-item", AMOUNT_SATS]
+    );
+    res.redirect(303, "/checkout/" + id);
+  } catch (error) { next(error); }
+});
+
+app.get("/checkout/:reference", async (req, res, next) => {
+  try {
+    const reference = String(req.params.reference || "");
+    const result = await pool.query(
+      "SELECT id,product_key,amount_sats,status,expires_at FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
+      [reference]
+    );
+    if (!result.rowCount) return res.status(404).type("text").send("Pay Lab order not found or expired.");
+    const order = result.rows[0];
+    const testControls = MODE === "testkit" && order.status !== "PAID"
+      ? '<form method="post" action="/__testkit/settle">' +
+        '<input type="hidden" name="reference" value="' + escapeHtml(reference) + '">' +
+        '<button type="submit">Simulate confirmed test payment</button></form>' +
+        '<p class="muted">This control exists only in testkit mode. It does not send or receive real money.</p>'
+      : "";
+    res.type("html").send(html(
+      "<h1>Checkout</h1>" +
+      '<div class="status">ORDER ' + escapeHtml(reference) + " · " + escapeHtml(order.status) + "</div>" +
+      "<p>TRAMPILLERA digital test item · <strong>" + Number(order.amount_sats).toLocaleString("en-US") + " sats</strong></p>" +
+      '<link rel="stylesheet" href="/vendor/openreceive-checkout.css">' +
+      '<script type="module" src="/vendor/openreceive-checkout.js"></script>' +
+      '<section class="pay-card"><openreceive-checkout reference="' + escapeHtml(reference) +
+      '" prefix="/openreceive" theme="dark"></openreceive-checkout></section>' +
+      testControls +
+      '<p class="muted"><a href="/">Return to Pay Lab</a></p>'
+    ));
+  } catch (error) { next(error); }
+});
+
+if (MODE === "testkit") {
+  app.post("/__testkit/settle", async (req, res, next) => {
+    try {
+      const reference = String(req.body?.reference || "");
+      const result = await pool.query(
+        "SELECT payment_hash FROM openreceive_payments WHERE reference=$1 AND status='pending' ORDER BY created_at DESC LIMIT 1",
+        [reference]
+      );
+      if (!result.rowCount) return res.status(409).type("text").send("No pending test invoice exists for this order.");
+      fakeWallet.settleInvoice(result.rows[0].payment_hash);
+      res.redirect(303, "/checkout/" + encodeURIComponent(reference));
+    } catch (error) { next(error); }
+  });
+}
+
+const openreceive = openReceiveExpress({
+  wallet: MODE === "testkit" ? { service: walletService } : { nwc: process.env.NWC_URI },
+  storage: {
+    db: pool,
+    onPaid: async ({ reference, paidAt, query }) => {
+      await query(
+        "UPDATE pay_lab_orders SET status='PAID',paid_at=to_timestamp($1) WHERE id=$2 AND status='AWAITING_PAYMENT' RETURNING id",
+        [paidAt, reference]
+      );
+    }
+  },
+  amountFor: async (reference) => {
+    const result = await pool.query(
+      "SELECT amount_sats FROM pay_lab_orders WHERE id=$1 AND status='AWAITING_PAYMENT' AND expires_at>NOW()",
+      [reference]
+    );
+    if (!result.rowCount) return null;
+    return { sats: Number(result.rows[0].amount_sats), description: "TRAMPILLERA digital test item" };
+  },
+  authorize: async ({ resource }) => {
+    if (!resource?.reference) return false;
+    const result = await pool.query(
+      "SELECT 1 FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
+      [resource.reference]
+    );
+    return result.rowCount === 1;
+  },
+  rateLimiting: true,
+  prefix: "/openreceive"
+});
+
+app.use(openreceive);
+app.use((_req, res) => res.status(404).json({ error: "Pay Lab route not found." }));
+app.use((error, _req, res, _next) => {
+  console.error(JSON.stringify({ level: "error", event: "pay_lab_request_failed", message: error.message }));
+  res.status(500).json({ error: "Pay Lab request failed." });
+});
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log("TRAMPILLERA PAY LAB listening on " + PORT + " in " + MODE + " mode; schema=" + SCHEMA);
+});
+
+async function shutdown(signal) {
+  console.log(signal + ": stopping Pay Lab");
+  server.close(async () => {
+    if (walletService) await walletService.close();
+    await pool.end();
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));
