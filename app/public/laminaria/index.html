@@ -59,6 +59,7 @@
   <section id="interop">
     <div class="k">03 / Interoperability layer</div><h2>Connect through explicit contracts.</h2>
     <p class="sub">Federation happens through documented interfaces, not hidden coupling. A module can participate without surrendering its internal implementation.</p>
+    <div class="visual-window"><div class="visual-label">Contract exchange / independent modules communicate through shared boundaries</div><div class="visual-network"><span>MODULE A</span><i>→</i><span>API / EVENT CONTRACT</span><i>→</i><span>MODULE B</span></div></div>
     <div class="grid">
       <article class="card"><div class="k">01 · Interface</div><h3>API & Event Contracts</h3><p>Versioned request/response interfaces, event names, payload rules, error semantics and compatibility expectations.</p></article>
       <article class="card"><div class="k">02 · Information</div><h3>Data Schemas</h3><p>Stable identifiers, ownership, validation, localization, provenance and migration rules.</p></article>
@@ -71,6 +72,7 @@
   <section id="lifecycle">
     <div class="k">04 / Module lifecycle</div><h2>Status is explicit. Evidence matters.</h2>
     <p class="sub">The registry records a module's actual state. Production deployment and independent verification are separate facts.</p>
+    <div class="visual-window"><div class="visual-label">Lifecycle progression / state is recorded, not assumed</div><div class="visual-track"><span>CONCEPT</span><i>›</i><span>DESIGN</span><i>›</i><span>BUILD</span><i>›</i><span>STAGING</span><i>›</i><span>PRODUCTION</span><i>›</i><span>VERIFY</span></div></div>
     <div class="status">
       <div><b>CONCEPT → SPECIFIED</b><span>Intent captured; scope, boundaries and requirements described.</span></div>
       <div><b>DESIGNED → IN DEVELOPMENT</b><span>Architecture and contracts defined; implementation underway.</span></div>
@@ -84,6 +86,7 @@
   <section id="verification">
     <div class="k">05 / LAMINARIA Verification Desk</div><h2>UNVERIFIED ≠ FALSE.</h2>
     <p class="sub">The Verification Desk distinguishes what is known, what is implemented, what is deployed and what has actually been tested. Unknown status stays visible instead of being converted into a success claim.</p>
+    <div class="visual-window"><div class="visual-label">Verification desk / evidence-led operations</div><div class="visual-metrics"><span><b>01</b>INVENTORY</span><span><b>02</b>EVIDENCE</span><span><b>03</b>RECOVERY</span></div></div>
     <div class="grid">
       <article class="card"><div class="k">Inventory</div><h3>Discover before integrating</h3><p>Map repositories, branches, pages, services, databases, APIs, owners and dependencies before changing architecture.</p></article>
       <article class="card"><div class="k">Evidence</div><h3>Attach proof to claims</h3><p>Record commit, build, deploy, environment, test procedure, timestamp and observed result.</p></article>
