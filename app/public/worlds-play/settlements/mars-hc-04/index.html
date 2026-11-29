@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14"><meta name="author" content="TRAMPILLERA GAME STUDIO">
+<meta name="description" content="MARS-HC-04 The Bell Jar — a fictional fully enclosed dome settlement for the TRAMPILLERA Mars World Pack. Lore, habitat concept, systems, scenarios and print reference.">
+<meta name="robots" content="index,follow">
+<title>MARS-HC-04 · THE BELL JAR | TRAMPILLERA WORLDS &amp; PLAY</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#111c29;--panel2:#172638;--line:#2b465c;--text:#e9f3fb;--muted:#9aafbf;--cyan:#72dce9;--gold:#e8c47e;--green:#8bd5b1;--red:#f08a79}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 52% -15%,#20374b 0,transparent 52%),var(--bg);color:var(--text);font:14px/1.6 Inter,system-ui,Segoe UI,sans-serif}
+a{color:var(--cyan)}.shell{max-width:1260px;margin:auto;padding:20px clamp(14px,3vw,38px) 58px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.brand{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:400}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a,.action{border:1px solid var(--line);border-radius:8px;background:#101e2c;color:var(--text);padding:9px 12px;text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.05em}
+.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:clamp(34px,6vw,72px) 0 34px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.91;letter-spacing:-.055em;margin:14px 0}.accent{color:var(--cyan)}.lead{max-width:700px;color:#c3d2dc;font-size:clamp(15px,1.7vw,18px)}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.tag{border:1px solid #38566d;border-radius:999px;padding:5px 9px;color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.08em}.tag.gold{color:var(--gold);border-color:#78623e}
+.art{border:1px solid #38546a;border-radius:16px;background:linear-gradient(145deg,#142438,#08111b);overflow:hidden;padding:10px}.art svg{width:100%;height:auto;display:block}
+.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{font-size:clamp(20px,3vw,29px);margin:4px 0 0;letter-spacing:-.02em}.section-head p{color:var(--muted);margin:4px 0 0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.card{min-width:0;background:linear-gradient(150deg,#142234,#0d1722);border:1px solid var(--line);border-radius:13px;padding:17px}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
+.card h3{margin:0 0 7px;font-size:13px;letter-spacing:.07em}.card p,.card li{color:#b4c4d0;font-size:12px}.card p{margin:0 0 8px}.card ul{padding-left:18px;margin:8px 0}.kicker{color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.12em;margin-bottom:8px}
+.diagram{background:#09131e;border:1px solid #2a455b;border-radius:11px;padding:12px}.diagram svg{display:block;width:100%;height:auto}.caption{color:var(--muted);font-size:10px;margin-top:8px}
+.visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.visual-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1520}.visual-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#101d2b}.visual-card div{padding:12px}.visual-card b{display:block;font:10px ui-monospace,monospace;color:var(--cyan);letter-spacing:.08em}.visual-card p{font-size:11px;color:#b4c4d0;margin:6px 0 0}.visual-card a{font-size:10px}@media(max-width:820px){.visual-grid{grid-template-columns:1fr}}
+.statline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{border:1px solid var(--line);border-radius:9px;padding:10px;background:#0b1520}.stat b{display:block;color:var(--cyan);font:700 12px ui-monospace,monospace}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.step{border:1px solid var(--line);border-radius:10px;padding:12px;background:#0b1520}.step b{color:var(--gold);font:10px ui-monospace,monospace}.step span{display:block;font-size:11px;margin-top:6px}
+.scenarios{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.scenario{border:1px solid var(--line);border-radius:11px;padding:15px;background:#0b1520}.scenario .num{color:var(--gold);font:10px ui-monospace,monospace}.scenario h3{margin:6px 0;font-size:14px}.scenario p{color:#b5c5d0;font-size:12px;margin:0}
+.note{border-left:3px solid var(--gold);background:#201d16;color:#ddcda9;border-radius:0 8px 8px 0;padding:13px 15px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.action.primary{background:var(--cyan);color:#07131a;border-color:var(--cyan);font-weight:800;cursor:pointer}.action:hover,.nav a:hover{border-color:var(--cyan)}
+.reference{background:#f1f4f3;color:#172630;border:1px solid #b8c7cb;border-radius:12px;padding:22px}.reference h2,.reference h3{color:#172630}.reference p,.reference li{color:#43545c}.reference .ref-meta{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#226879}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:var(--muted);font:9px ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.s4,.s5,.s6,.s7{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.scenarios{grid-template-columns:1fr}.statline{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:#fff;color:#172630;font-size:10pt}.shell{max-width:none;padding:0}
+ header,.nav,.actions,.no-print{display:none!important}.hero{display:block;padding:0 0 12mm}.hero .art{margin-top:8mm;background:#fff}.art svg{max-height:100mm}
+ .section{margin:8mm 0;break-inside:avoid}.card,.diagram,.scenario,.step,.stat{background:#fff;color:#172630;border-color:#9eafb5;break-inside:avoid}
+ .card p,.card li,.scenario p,.caption,.section-head p{color:#354a55}.tag{color:#145b6c;border-color:#7899a2}.reference{border:1px solid #8da0a7}
+ .note{background:#f8f3e8;color:#40351d}.grid{gap:5mm}footer{color:#52636d}
+}
+/* VISUAL EXPLORER */
+.visual-card>a:first-child{display:block;cursor:zoom-in}
+.viewer{position:fixed;inset:0;z-index:1000;display:none;background:rgba(2,7,12,.96);padding:clamp(10px,2vw,24px);backdrop-filter:blur(12px)}
+.viewer.open{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #345064;padding:4px 0 12px}
+.viewer-title{font:700 12px ui-monospace,monospace;letter-spacing:.1em;color:var(--cyan)}
+.viewer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.viewer-actions button,.viewer-actions a{border:1px solid #345064;background:#102031;color:var(--text);border-radius:8px;padding:9px 12px;text-decoration:none;font:10px ui-monospace,monospace;cursor:pointer}
+.viewer-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;min-height:0}
+.viewer-layout{grid-template-columns:minmax(0,1fr) 190px 270px}
+.viewer-media{min-width:0;overflow:auto;border:1px solid #29465d;border-radius:12px;background:linear-gradient(155deg,#132438,#08111b);padding:14px}
+.viewer-media .media-kicker{color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.14em}
+.viewer-media h3{font-size:15px;line-height:1.25;margin:8px 0}
+.viewer-media p,.viewer-media li{font-size:11px;color:#b4c4d0}
+.viewer-media ul{padding-left:17px;margin:8px 0 14px}
+.viewer-media .media-brief{border-left:2px solid var(--gold);padding:8px 10px;background:#211d15;color:#ddcda9;font-size:10px;margin:10px 0}
+.media-state{display:inline-block;border:1px solid #806b45;border-radius:999px;padding:4px 7px;color:var(--gold);font:8px ui-monospace,monospace;letter-spacing:.08em}
+.media-meta{border-top:1px solid #29465d;padding-top:10px;margin-top:10px;font:9px/1.7 ui-monospace,monospace;color:#8fa8b8;overflow-wrap:anywhere}
+.viewer-media .media-note{font-size:10px;color:#8fa8b8}
+@media(max-width:980px){.viewer-layout{grid-template-columns:minmax(0,1fr) 170px}.viewer-media{grid-column:1/-1;max-height:190px}}
+@media(max-width:700px){.viewer-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 104px auto}.viewer-media{grid-column:auto;max-height:170px}.viewer-thumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden}}
+
+.viewer-stage{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;border:1px solid #29465d;border-radius:12px;background:radial-gradient(ellipse at center,#172a3b,#050a10 75%);overflow:hidden}
+.viewer-stage img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;padding:12px}
+.viewer-caption{width:100%;padding:10px 14px;border-top:1px solid #29465d;color:#aebfcb;font:10px ui-monospace,monospace}
+.viewer-thumbs{display:flex;flex-direction:column;gap:8px;overflow:auto;padding-right:3px}
+.viewer-thumb{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;align-items:center;text-align:left;border:1px solid #29465d;border-radius:9px;padding:7px;background:#0c1722;color:var(--text);cursor:pointer}
+.viewer-thumb[aria-current="true"]{border-color:var(--cyan);box-shadow:0 0 0 1px #72dce944}
+.viewer-thumb img{width:74px;height:54px;object-fit:contain;background:#08111a;border-radius:5px}
+.viewer-thumb span{font:9px/1.4 ui-monospace,monospace;color:#c5d6df}
+.viewer-thumb small{display:block;color:#78cbd7;font-size:8px;margin-bottom:3px}
+@media(max-width:700px){.viewer-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 104px}.viewer-thumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden}.viewer-thumb{flex:0 0 160px;grid-template-columns:55px minmax(0,1fr)}.viewer-thumb img{width:55px;height:62px}.viewer-stage img{padding:6px}}
+@media(prefers-reduced-motion:reduce){.viewer{backdrop-filter:none}}
+
+/* PREMIUM PRESENTATION PASS / MARS-HC-04 */
+:root{--ui-ink:#050a12;--ui-panel:rgba(8,18,30,.88);--ui-glass:rgba(13,29,45,.78);--ui-edge:rgba(119,205,224,.22);--ui-glow:rgba(90,209,232,.16);--ui-white:#edf7fc}
+.viewer{padding:clamp(12px,2.2vw,30px);background:radial-gradient(ellipse at 50% 42%,rgba(24,53,74,.42),transparent 55%),linear-gradient(145deg,rgba(2,7,14,.985),rgba(4,11,21,.975));backdrop-filter:blur(18px)}
+.viewer.open{gap:15px}
+.viewer-top{border:0;border-bottom:1px solid rgba(117,197,219,.2);padding:5px 2px 13px;position:relative}
+.viewer-top:after{content:"";position:absolute;left:0;bottom:-1px;width:clamp(90px,16vw,210px);height:1px;background:linear-gradient(90deg,#7ce5f1,rgba(124,229,241,0))}
+.viewer-title{font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#eaf7fc}
+.viewer-actions{gap:6px}
+.viewer-actions button,.viewer-actions a{border:1px solid rgba(126,195,217,.2);border-radius:7px;background:linear-gradient(180deg,rgba(20,43,62,.9),rgba(8,20,33,.94));color:#d7e9f1;padding:9px 11px;font:9px ui-monospace,monospace;letter-spacing:.08em;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.viewer-actions button:hover,.viewer-actions a:hover{border-color:rgba(111,225,241,.7);box-shadow:0 0 16px rgba(77,204,228,.12);background:linear-gradient(180deg,#18384d,#0b1c2b)}
+.viewer-layout{grid-template-columns:minmax(0,1fr) clamp(145px,15vw,205px) clamp(220px,22vw,290px);gap:12px}
+.viewer-stage{position:relative;isolation:isolate;border:1px solid rgba(163,222,237,.42);border-radius:13px;background:radial-gradient(ellipse at 50% 62%,rgba(112,75,67,.24),transparent 48%),linear-gradient(180deg,#111c31 0%,#211c2b 34%,#37272b 63%,#080f19 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035),inset 0 0 32px rgba(94,205,226,.09),0 0 0 1px rgba(52,114,143,.13),0 18px 65px rgba(0,0,0,.34);}
+.viewer-stage:before{content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none;border:1px solid rgba(205,238,246,.1);border-radius:8px;box-shadow:inset 0 0 24px rgba(116,210,231,.055)}
+.viewer-stage:after{content:"MARS-HC-04  /  VISUAL ARCHIVE";position:absolute;top:18px;left:20px;color:rgba(222,241,247,.52);font:8px ui-monospace,monospace;letter-spacing:.2em;pointer-events:none}
+.viewer-stage img{padding:clamp(14px,2.2vw,30px);filter:drop-shadow(0 16px 25px rgba(0,0,0,.3));}
+.viewer-caption{position:relative;background:linear-gradient(90deg,rgba(5,12,20,.96),rgba(8,18,29,.84));border-top:1px solid rgba(153,216,231,.18);color:#a9c0cd;padding:12px 17px;font:9px ui-monospace,monospace;letter-spacing:.07em}
+.viewer-thumbs{gap:9px;padding:2px 4px 2px 1px}
+.viewer-thumb{grid-template-columns:76px minmax(0,1fr);gap:10px;border:1px solid rgba(119,177,198,.14);border-radius:9px;padding:7px;background:linear-gradient(145deg,rgba(17,35,52,.88),rgba(7,16,27,.92));transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.viewer-thumb:hover{border-color:rgba(119,218,234,.48);transform:translateX(-2px)}
+.viewer-thumb[aria-current="true"]{border-color:rgba(111,225,241,.78);background:linear-gradient(145deg,rgba(23,57,75,.95),rgba(8,22,34,.98));box-shadow:inset 0 0 18px rgba(83,200,222,.08),0 0 14px rgba(83,200,222,.08)}
+.viewer-thumb img{width:76px;height:55px;background:radial-gradient(ellipse,#263647,#0a1420);border:1px solid rgba(139,190,207,.12)}
+.viewer-thumb span{font:9px/1.5 Inter,system-ui,sans-serif;color:#cbdde5;letter-spacing:.025em}
+.viewer-thumb small{color:#70d5e4;font:8px ui-monospace,monospace;letter-spacing:.12em}
+.viewer-media{border:1px solid rgba(120,190,211,.19);border-radius:11px;background:linear-gradient(155deg,rgba(18,39,58,.88),rgba(6,15,26,.96) 72%);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 32px rgba(0,0,0,.16);padding:16px}
+.viewer-media .media-kicker{font:8px ui-monospace,monospace;letter-spacing:.18em;color:#73d9e8}
+.viewer-media h3{font:600 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.015em;color:#edf7fb;margin:11px 0 9px}
+.viewer-media p,.viewer-media li{font:11px/1.65 Inter,system-ui,sans-serif;color:#b6c8d3}
+.viewer-media .media-brief{border:1px solid rgba(224,174,111,.16);border-left:2px solid #d9aa70;border-radius:0 7px 7px 0;background:linear-gradient(110deg,rgba(94,62,42,.2),rgba(32,29,31,.2));color:#d7c7b2;padding:11px 12px;font:10px/1.65 Inter,system-ui,sans-serif}
+.media-state{border-color:rgba(215,174,111,.35);background:rgba(104,76,43,.13);color:#e2bd83;font:8px ui-monospace,monospace;letter-spacing:.12em;padding:5px 8px}
+.media-meta{border-top:1px solid rgba(120,190,211,.15);color:#8faebb;font:8px/1.8 ui-monospace,monospace;letter-spacing:.04em;padding-top:12px}
+.viewer-media .media-note{color:#829eae;font:10px/1.55 Inter,system-ui,sans-serif}
+.viewer-metadata{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:center;border:1px solid rgba(120,190,211,.17);border-radius:9px;padding:10px 14px;background:linear-gradient(90deg,rgba(10,24,38,.95),rgba(6,14,24,.96));box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.viewer-metadata span{display:block;min-width:0;color:#8ba7b5;font:8px/1.5 ui-monospace,monospace;letter-spacing:.08em;overflow-wrap:anywhere}
+.viewer-metadata b{display:block;color:#d7e8ef;font-weight:500;font-size:9px;letter-spacing:.03em;margin-top:2px}
+.viewer-metadata .integrity{color:#e3bd83;text-align:right}
+@media(max-width:1100px){.viewer-layout{grid-template-columns:minmax(0,1fr) 155px}.viewer-media{grid-column:1/-1;max-height:200px}.viewer-metadata{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.viewer{padding:9px}.viewer-layout{grid-template-columns:1fr;grid-template-rows:minmax(240px,1fr) 94px auto}.viewer-thumbs{flex-direction:row;overflow-x:auto;overflow-y:hidden}.viewer-thumb{flex:0 0 155px;grid-template-columns:52px minmax(0,1fr)}.viewer-thumb img{width:52px;height:58px}.viewer-media{max-height:175px}.viewer-metadata{grid-template-columns:1fr 1fr;gap:7px}.viewer-metadata .integrity{text-align:left}.viewer-stage img{padding:10px}}
+@media(prefers-reduced-motion:reduce){.viewer-thumb,.viewer-actions button,.viewer-actions a{transition:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">TRAMPILLERA GAME STUDIO<small>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</small></div><nav class="nav"><a href="/worlds-play/">← WORLDS &amp; PLAY</a><a href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><a href="/worlds-play/packs/mars/mars-world-dossier-v0.2.md">WORLD DOSSIER ↗</a><a href="/worlds-play/media-channel.html">MEDIA CHANNEL ↗</a></nav></header>
+<section class="hero">
+<div><div class="eyebrow">MARS WORLD PACK / SETTLEMENT DESIGN / HC-04</div><h1>MARS-HC-04<br><span class="accent">THE BELL JAR</span></h1><p class="lead">A fully enclosed dome settlement imagined as one protected living environment on the Arcadia Planitia game map. Residential life, research, controlled agriculture and civic space share one engineered habitat envelope.</p><div class="meta"><span class="tag">SCENARIO 01 COMPATIBLE</span><span class="tag">ARCADIA PLANITIA</span><span class="tag gold">FICTIONAL DESIGN DRAFT</span></div></div>
+<div class="art"><svg viewBox="0 0 760 470" role="img" aria-labelledby="heroTitle heroDesc"><title id="heroTitle">Concept schematic of The Bell Jar dome settlement</title><desc id="heroDesc">A transparent geodesic dome encloses buildings, a garden and greenhouse on a stylised Martian plain. A red airlock marks the routine entrance.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142c40"/><stop offset="1" stop-color="#392c2a"/></linearGradient><linearGradient id="dome" x2="0" y2="1"><stop stop-color="#8ce6f0" stop-opacity=".22"/><stop offset="1" stop-color="#8ce6f0" stop-opacity=".04"/></linearGradient></defs>
+<rect width="760" height="470" rx="12" fill="url(#sky)"/><path d="M0 350Q160 300 300 340T760 322V470H0Z" fill="#8e5545" opacity=".8"/><path d="M0 385Q180 345 360 385T760 360V470H0Z" fill="#5d3c35"/><ellipse cx="380" cy="360" rx="305" ry="42" fill="#0a1119" opacity=".5"/>
+<path d="M104 360A276 276 0 0 1 656 360Z" fill="url(#dome)" stroke="#91e4ee" stroke-width="5"/><path d="M104 360L380 84L656 360M173 360L380 84L587 360M242 360L380 84L518 360M104 360L242 220L518 220L656 360M173 291L587 291M242 220L380 360L518 220M173 291L380 84L587 291" fill="none" stroke="#8bd9e7" stroke-opacity=".55" stroke-width="2"/>
+<g stroke="#9de8ef" stroke-opacity=".5" fill="none"><path d="M150 360Q380 280 610 360M190 250Q380 315 570 250"/></g>
+<g fill="#b5c6cd" stroke="#425e6d" stroke-width="3"><rect x="245" y="270" width="92" height="70" rx="5"/><path d="M245 270l46-30 46 30" fill="#8ca7b1"/><rect x="360" y="255" width="104" height="85" rx="5"/><path d="M360 255l52-35 52 35" fill="#8ca7b1"/><rect x="492" y="292" width="72" height="48" rx="4"/></g>
+<g fill="#5c9c73"><circle cx="205" cy="316" r="18"/><circle cx="222" cy="300" r="22"/><circle cx="580" cy="310" r="20"/><circle cx="598" cy="295" r="23"/></g><g stroke="#b8d5a2" stroke-width="4"><path d="M215 338v-28M590 340v-35"/></g>
+<path d="M380 355V386" stroke="#e8c47e" stroke-width="5" stroke-dasharray="5 5"/><rect x="348" y="355" width="64" height="31" rx="4" fill="#a63f38" stroke="#ffb0a1" stroke-width="2"/><path d="M380 355v31" stroke="#ffd4ca" stroke-width="2"/><text x="422" y="383" fill="#ffd0c6" font-size="13" font-family="monospace">RED AIRLOCK</text>
+<path d="M70 360H690" stroke="#e8c47e" stroke-width="2" stroke-dasharray="7 8"/><text x="26" y="36" fill="#9feaf0" font-size="13" font-family="monospace" letter-spacing="2">MARS-HC-04 / EXTERIOR CONCEPT</text><text x="26" y="445" fill="#f1d5c6" font-size="11" font-family="monospace">ILLUSTRATIVE SCHEMATIC · NOT AN ENGINEERING DRAWING</text></svg></div>
+</section>
+<section class="section" id="visual-library">
+<div class="section-head"><div><div class="eyebrow">VISUAL LIBRARY / HC-04</div><h2>Three views of The Bell Jar</h2><p>Original scalable SVG assets for screen, print and future tabletop assembly. All drawings remain conceptual.</p></div></div>
+<div class="visual-grid">
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/dome-exterior.svg"><img src="/worlds-play/assets/mars-hc-04/dome-exterior.svg" alt="Exterior concept of the enclosed Bell Jar settlement on Mars"></a><div><b>01 / EXTERIOR OVERVIEW</b><p>The geodesic envelope, compact inner settlement and Red Airlock threshold.</p><a href="/worlds-play/assets/mars-hc-04/dome-exterior.svg">Open SVG asset ↗</a></div></article>
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/cutaway.svg"><img src="/worlds-play/assets/mars-hc-04/cutaway.svg" alt="Conceptual cutaway showing habitat platform and underground services"></a><div><b>02 / HABITAT CUTAWAY</b><p>Surface districts, sealed foundation interface and maintainable service level.</p><a href="/worlds-play/assets/mars-hc-04/cutaway.svg">Open SVG asset ↗</a></div></article>
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/red-airlock.svg"><img src="/worlds-play/assets/mars-hc-04/red-airlock.svg" alt="Red double-door airlock vestibule concept"></a><div><b>03 / RED AIRLOCK</b><p>A controlled routine threshold between the habitat and Martian exterior.</p><a href="/worlds-play/assets/mars-hc-04/red-airlock.svg">Open SVG asset ↗</a></div></article>
+</div>
+<div class="visual-grid" style="margin-top:13px">
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/residential-interior.svg"><img src="/worlds-play/assets/mars-hc-04/residential-interior.svg" alt="Residential commons interior concept"></a><div><b>04 / RESIDENTIAL INTERIOR</b><p>Shared living space, compact private pods and planted commons.</p><a href="/worlds-play/assets/mars-hc-04/residential-interior.svg">Open SVG asset ↗</a></div></article>
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/research-greenhouse.svg"><img src="/worlds-play/assets/mars-hc-04/research-greenhouse.svg" alt="Research and greenhouse sector concept"></a><div><b>05 / RESEARCH &amp; GREENHOUSE</b><p>Observation benches, growing beds and the First Sapling story space.</p><a href="/worlds-play/assets/mars-hc-04/research-greenhouse.svg">Open SVG asset ↗</a></div></article>
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/medical-technical.svg"><img src="/worlds-play/assets/mars-hc-04/medical-technical.svg" alt="Medical and technical block concept"></a><div><b>06 / MEDICAL &amp; TECHNICAL</b><p>Two distinct game locations for care, maintenance and monitoring stories.</p><a href="/worlds-play/assets/mars-hc-04/medical-technical.svg">Open SVG asset ↗</a></div></article>
+<article class="visual-card"><a href="/worlds-play/assets/mars-hc-04/paper-model.svg"><img src="/worlds-play/assets/mars-hc-04/paper-model.svg" alt="Exploded paper tabletop model concept"></a><div><b>07 / PAPER ASSEMBLY MODEL</b><p>Base disc, fold-up dome panels, room tabs and Red Airlock marker.</p><a href="/worlds-play/assets/mars-hc-04/paper-model.svg">Open SVG asset ↗</a></div></article>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">08 / ASSET PROTECTION</div><h2>Designed to be traceable</h2><p>Visuals and documents are tracked as release assets, not anonymous page decoration.</p></div></div>
+<div class="grid">
+<article class="card s4"><div class="kicker">IDENTITY</div><h3>ASSET REGISTRY</h3><p>Stable asset IDs, canonical paths, version labels and attribution in the provenance registry.</p></article>
+<article class="card s4"><div class="kicker">INTEGRITY</div><h3>SHA-256</h3><p>Release tooling calculates file digests so byte-level changes can be detected and checked.</p></article>
+<article class="card s4"><div class="kicker">AUTHENTICITY</div><h3>SIGNING BOUNDARY</h3><p>Signing keys stay outside Git and public assets. C2PA is used only where the media workflow supports it.</p></article>
+<article class="card s12"><div class="note">A checksum is not a signature; registry membership is not proof of legal ownership. The release-integrity procedure and its limits are documented in the <a href="/worlds-play/standards/asset-protection-and-release-integrity.md">Asset Protection Standard ↗</a>.</div></article>
+</div>
+</section>
+<section class="section">
+<div class="statline"><div class="stat"><b>HC-04</b><span>Habitat class</span></div><div class="stat"><b>ONE ENVELOPE</b><span>Core design idea</span></div><div class="stat"><b>RED AIRLOCK</b><span>Routine threshold</span></div><div class="stat"><b>ARCADIA</b><span>Fictional map region</span></div></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">01 / THE SETTLEMENT</div><h2>A small world beneath one dome</h2><p>The Bell Jar is a managed habitat, not a glass ornament or a magically self-sufficient biosphere.</p></div></div>
+<div class="grid">
+<article class="card s7"><div class="kicker">CORE CONCEPT</div><h3>ONE CONTINUOUS PROTECTED ENVIRONMENT</h3><p>The geodesic enclosure shelters the residential core, civic hub, research rooms, greenhouse, pedestrian routes and planted garden. Surface work is performed by suited crews, robots and remote equipment. The settlement's comfort depends on active engineering, monitoring, maintenance and stored reserves.</p><p>The nickname came from early crews who joked that their green home looked like a glass bell placed on a shelf of rust-coloured sand. It became a reminder that every tree arrived as a seed and every breath depends on systems that must be cared for.</p></article>
+<article class="card s5"><div class="kicker">LOCATION / SETTING</div><h3>ARCADIA PLANITIA</h3><p>Mid-northern latitudes in the fictional Mars World Pack. The setting uses approachable terrain and the possibility of investigating near-surface water ice as story prompts.</p><div class="note">This is not a surveyed site. No ice deposit, landing corridor or construction condition is verified by this game map.</div></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">02 / ARCHITECTURE</div><h2>The protected envelope</h2><p>A layered dome, continuous foundation interface and service level — shown as a conceptual arrangement.</p></div></div>
+<div class="grid">
+<div class="card s7"><div class="diagram"><svg viewBox="0 0 700 390" role="img" aria-label="Conceptual cutaway of dome, habitat platform, foundation ring and underground technical level"><path d="M50 245A300 220 0 0 1 650 245Z" fill="#5bc4d5" fill-opacity=".1" stroke="#50c9dc" stroke-width="5"/><path d="M50 245L350 25L650 245M125 245L350 25L575 245M200 245L350 25L500 245M50 245H650" stroke="#6fcbd8" stroke-opacity=".7" stroke-width="2" fill="none"/><rect x="80" y="245" width="540" height="28" rx="4" fill="#8a9698"/><rect x="80" y="273" width="540" height="12" fill="#d2ad72"/><rect x="100" y="285" width="500" height="72" rx="5" fill="#25394a" stroke="#6d8794" stroke-width="2"/><g fill="#5c9c73"><rect x="130" y="307" width="78" height="32" rx="4"/><rect x="250" y="307" width="78" height="32" rx="4"/><rect x="370" y="307" width="78" height="32" rx="4"/><rect x="490" y="307" width="78" height="32" rx="4"/></g><g fill="#e8c47e" font-family="monospace" font-size="12"><text x="110" y="22">A · PROTECTIVE ENVELOPE</text><text x="460" y="265">B · PLATFORM</text><text x="110" y="380">C · SEALED FOUNDATION / D · TECHNICAL LEVEL</text></g><path d="M80 260H40V225" stroke="#e8c47e" stroke-width="2" fill="none"/><path d="M600 320H660V300" stroke="#e8c47e" stroke-width="2" fill="none"/></svg></div><div class="caption">Conceptual cross-section only. No dimensions, material thicknesses, pressure ratings or construction details are specified.</div></div>
+<div class="card s5"><div class="kicker">STRUCTURAL ELEMENTS</div><h3>FOUR CONNECTED PARTS</h3><ul><li><b>Protective envelope:</b> transparent and insulated panels within a geodesic frame.</li><li><b>Structural frame:</b> distributes loads and supports replaceable sections.</li><li><b>Foundation ring:</b> sealed connection to prepared regolith.</li><li><b>Service level:</b> utility corridors and maintainable technical equipment below the platform.</li></ul><p>Inspection access, isolation points and repair procedures are part of the concept. No joint is assumed to be permanently leak-proof.</p></div>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">03 / INTERNAL DISTRICTS</div><h2>Life inside The Bell Jar</h2><p>Eight districts provide a readable layout for the tabletop model.</p></div></div>
+<div class="grid">
+<article class="card s4"><div class="kicker">01 / RESIDENTIAL</div><h3>RESIDENTIAL QUARTER</h3><p>Homes, shared kitchens, sleeping rooms and quiet spaces.</p></article>
+<article class="card s4"><div class="kicker">02 / CIVIC</div><h3>CIVIC HUB</h3><p>Administration, meetings, learning space and community services.</p></article>
+<article class="card s4"><div class="kicker">03 / SCIENCE</div><h3>RESEARCH SECTOR</h3><p>Geology, materials, environmental monitoring and controlled experiments.</p></article>
+<article class="card s4"><div class="kicker">04 / BIOLOGY</div><h3>BIO-GREEN SECTOR</h3><p>Greenhouse beds, seed storage, plant nursery and food-growing trials.</p></article>
+<article class="card s4"><div class="kicker">05 / HEALTH</div><h3>MEDICAL UNIT</h3><p>Clinical care, first aid, quarantine capability and monitoring.</p></article>
+<article class="card s4"><div class="kicker">06 / COMMONS</div><h3>COMMON GARDEN</h3><p>Trees, shrubs and walking paths under controlled light and climate.</p></article>
+<article class="card s4"><div class="kicker">07 / LOGISTICS</div><h3>LOGISTICS BAY</h3><p>Stores, repair benches, inventory and equipment preparation.</p></article>
+<article class="card s4"><div class="kicker">08 / ENGINEERING</div><h3>TECHNICAL SPINE</h3><p>Access to air, water, thermal, electrical and waste-recovery systems.</p></article>
+<article class="card s4"><div class="kicker">SYMBOL / MEMORY</div><h3>THE FIRST SAPLING</h3><p>The first tree planted beneath the dome becomes a shared symbol of care, continuity and a home made by people.</p></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">04 / LIFE SUPPORT</div><h2>A managed ecological system</h2><p>Not a perfectly closed biosphere: a habitat supported by machinery, reserves and human work.</p></div></div>
+<div class="grid">
+<article class="card s6"><h3>ATMOSPHERE &amp; WATER</h3><ul><li>Pressure, gas composition, circulation and filtration.</li><li>Oxygen production, storage and emergency reserves.</li><li>Water collection, treatment, testing and reuse.</li><li>Leak detection, manual checks and isolation procedures.</li></ul></article>
+<article class="card s6"><h3>ENERGY &amp; MATERIAL CYCLES</h3><ul><li>Thermal regulation and heat recovery.</li><li>Food growing, seed management and stored provisions.</li><li>Waste sorting, treatment and recovery.</li><li>Primary generation, energy storage and backup supply.</li></ul></article>
+<article class="card s12"><h3>OPERATING PRIORITIES</h3><div class="steps"><div class="step"><b>01 / PROTECT</b><span>Keep pressure, breathable atmosphere and thermal control within safe operating limits.</span></div><div class="step"><b>02 / VERIFY</b><span>Compare sensor readings, inspect equipment and record evidence.</span></div><div class="step"><b>03 / ISOLATE</b><span>Separate a faulty subsystem or service compartment where the design allows.</span></div><div class="step"><b>04 / RECOVER</b><span>Use reserves, repair the fault and document the return to normal operation.</span></div></div></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">05 / THE RED AIRLOCK</div><h2>The threshold between two worlds</h2><p>The single routine entrance is a signature of the settlement — not a reason to omit emergency egress.</p></div></div>
+<div class="grid">
+<div class="card s6"><h3>OUTER DOOR → VESTIBULE → INNER DOOR</h3><p>Suit and equipment handling, dust removal, pressure checks, atmosphere checks and a controlled transition. The doors are interlocked by procedure so that the settlement is not opened directly to the exterior.</p></div>
+<div class="card s6"><h3>RESCUE &amp; EMERGENCY DESIGN</h3><p>Emergency exits, rescue access, refuge capacity and independent escape provisions are unresolved engineering requirements. The “one threshold” description refers to routine access in the visual concept.</p></div>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">06 / PLAYER SCENARIOS</div><h2>Four ways to explore the settlement</h2><p>Open prompts for group play, not a tested or mandatory rules system.</p></div></div>
+<div class="scenarios">
+<article class="scenario"><div class="num">SCENARIO A / ENVIRONMENT</div><h3>DUST SEASON</h3><p>A dust event reduces visibility and limits surface work. Players prioritise inspections, protect the Red Airlock and allocate power and supplies.</p></article>
+<article class="scenario"><div class="num">SCENARIO B / OPERATIONS</div><h3>THE SEAL INSPECTION</h3><p>A pressure trend suggests a possible leak near the foundation ring. Players compare readings, plan an inspection and record candidate faults.</p></article>
+<article class="scenario"><div class="num">SCENARIO C / BEGINNER</div><h3>THE FIRST SAPLING</h3><p>Players choose a planting place, prepare a growing bed, assign caretakers and keep an observation log. Suitable for younger players.</p></article>
+<article class="scenario"><div class="num">SCENARIO D / LOGISTICS</div><h3>THE WATER RESERVE</h3><p>Inventory and sensor readings disagree. Players trace the recovery system, inspect stores and propose a conservation plan.</p></article>
+</div></section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">07 / ORIGAMI MAPS PLANNER</div><h2>Turn the settlement into a physical game piece</h2><p>One recognisable placement piece, with optional layers and a simple paper build.</p></div></div>
+<div class="grid">
+<article class="card s7"><h3>PRINT, CUT, PLACE, PLAY</h3><ul><li>Print the settlement footprint and orientation marker.</li><li>Cut or fold a removable dome silhouette.</li><li>Add residential, civic, research and greenhouse tokens.</li><li>Place the Red Airlock and foundation inspection markers.</li><li>Use the underground cutaway card when a scenario goes below the surface.</li><li>Record discoveries and faults on the operations or scenario layer.</li></ul><p>Tracing paper, ordinary paper, scissors, glue, pencils and imagination are enough for a first prototype.</p></article>
+<article class="card s5"><div class="kicker">SUGGESTED BUILD SET</div><h3>HC-04 STARTER PIECES</h3><div class="diagram"><svg viewBox="0 0 420 230" role="img" aria-label="Paper model kit layout with dome, buildings, airlock and underground cutaway"><path d="M20 150A100 90 0 0 1 220 150Z" fill="#74d9e7" fill-opacity=".12" stroke="#4cb9cc" stroke-width="3"/><path d="M20 150L120 60L220 150M70 150L120 60L170 150" stroke="#4cb9cc" fill="none"/><rect x="250" y="38" width="66" height="52" rx="5" fill="#9aaeb8"/><rect x="330" y="38" width="66" height="52" rx="5" fill="#6b9d7a"/><rect x="250" y="108" width="146" height="28" rx="4" fill="#a8453e"/><rect x="250" y="158" width="146" height="48" rx="4" fill="#344c5c"/><g fill="#eaf2f5" font-size="10" font-family="monospace"><text x="255" y="30">BUILDING TOKENS</text><text x="250" y="101">RED AIRLOCK</text><text x="250" y="151">UNDERGROUND CUTAWAY</text><text x="20" y="176">DOME SHELL</text></g></svg></div></article>
+</div></section>
+<section class="section reference" id="reference-card">
+<div class="ref-meta">TRAMPILLERA GAME STUDIO · WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</div>
+<h2 style="font-size:28px;margin:8px 0">MARS-HC-04 · THE BELL JAR</h2>
+<p><b>Habitat class:</b> HC-04 Full-Enclosure Dome Settlement · <b>Region:</b> Arcadia Planitia (fictional tabletop placement)</p>
+<div class="grid">
+<div class="s6"><h3>CORE IDENTITY</h3><p>One protected habitat envelope enclosing residential, civic, research and controlled growing districts. Routine surface access through the Red Airlock. Underground technical level beneath the platform.</p></div>
+<div class="s6"><h3>KEY SYSTEMS</h3><p>Atmosphere · oxygen · water recovery · thermal control · food production · waste processing · power · monitoring and maintenance.</p></div>
+<div class="s6"><h3>SCENARIO HOOKS</h3><p>Dust Season · The Seal Inspection · The First Sapling · The Water Reserve.</p></div>
+<div class="s6"><h3>PHYSICAL MODEL</h3><p>Settlement footprint · removable dome · building tokens · Red Airlock marker · service cutaway · scenario cards.</p></div>
+</div>
+<p class="ref-meta" style="margin-top:12px">DESIGN STATUS: FICTIONAL CONCEPT DRAFT · NOT AN ENGINEERING SPECIFICATION · UNVERIFIED ≠ FALSE</p>
+</section>
+<div class="actions no-print"><a class="action" href="/worlds-play/settlements/mars-hc-04/settlement-builder.html">OPEN SETTLEMENT BUILDER · PRINT &amp; PLAY ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-lore.md" download>DOWNLOAD LORE · MD ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-specification.json" download>DOWNLOAD OBJECT DATA · JSON ↗</a><a class="action" href="/worlds-play/mars-world-pack.html">MARS WORLD PACK ↗</a><button class="action primary" type="button" onclick="window.print()">PRINT / SAVE REFERENCE CARD</button></div>
+<div class="note no-print"><b>Engineering boundary:</b> this is an original fictional tabletop concept. No dimensions, pressure rating, material specification, population, energy budget or water balance is claimed. A single routine entrance does not remove the need for emergency exits and rescue provisions.</div>
+<div class="viewer no-print" id="visual-explorer" role="dialog" aria-modal="true" aria-label="MARS-HC-04 Visual Explorer">
+<div class="viewer-top"><div><div class="eyebrow">WORLDS &amp; PLAY / VISUAL EXPLORER</div><div class="viewer-title" id="viewer-title">01 / EXTERIOR OVERVIEW</div></div>
+<div class="viewer-actions"><a id="viewer-download" href="#" download>DOWNLOAD ORIGINAL ↧</a><button type="button" id="viewer-fullscreen">FULL SCREEN ⛶</button><button type="button" id="viewer-prev">← PREVIOUS</button><button type="button" id="viewer-next">NEXT →</button><button type="button" id="viewer-close" aria-label="Close visual explorer">CLOSE ✕</button></div></div>
+<div class="viewer-layout"><div class="viewer-stage" id="viewer-stage"><img id="viewer-image" src="/worlds-play/assets/mars-hc-04/dome-exterior.svg" alt="MARS-HC-04 visual asset"><div class="viewer-caption" id="viewer-caption">ORIGINAL SVG SOURCE · CONCEPT ART · NOT AN ENGINEERING DRAWING</div></div><nav class="viewer-thumbs" id="viewer-thumbs" aria-label="Visual library thumbnails"></nav><aside class="viewer-media" id="viewer-media" aria-live="polite"><div class="media-kicker">MEDIA LAYER / HC-04-EXT</div><h3 id="media-title">Exterior / The Bell Jar at sunset</h3><span class="media-state">VIDEO CONNECTOR RESERVED</span><p id="media-role">Cinematic establishing view</p><div class="media-brief" id="media-brief">Cinematic scene brief will appear here.</div><ul id="media-story"></ul><p class="media-note">Video playlist will be connected when real production material is available.</p><div class="media-meta" id="media-meta"></div></aside></div><div class="viewer-metadata" id="viewer-metadata" aria-label="Asset metadata"><span>ASSET ID<b id="meta-asset-id">OMP-MARS-HC04-VIS-001</b></span><span>MEDIA CONNECTOR<b id="meta-connector-id">HC04-EXT</b></span><span>MANIFEST VERSION<b>1.0.0 · MEDIA LAYER</b></span><span class="integrity">INTEGRITY<b>SHA-256 · RELEASE CHECK</b></span></div></div>
+<footer><span>© 2026 TRAMPILLERA · ORIGINAL FICTIONAL TABLETOP MATERIAL</span><span>OMP-MARS-HC04-HTML-001 · VERSION 0.1</span><span><a href="/worlds-play/verify/?id=OMP-MARS-HC04-HTML-001">PROVENANCE REGISTRY ↗</a></span></footer>
+</main>
+<script>
+(async function initializeVisualExplorer() {
+  'use strict';
+
+  const manifestUrl = '/worlds-play/media/mars-hc-04-media-layers.json';
+  const assetRoot = '/worlds-play/assets/mars-hc-04/';
+  const dialog = document.getElementById('visual-explorer');
+  const image = document.getElementById('viewer-image');
+  const title = document.getElementById('viewer-title');
+  const caption = document.getElementById('viewer-caption');
+  const download = document.getElementById('viewer-download');
+  const thumbs = document.getElementById('viewer-thumbs');
+  const mediaNote = document.querySelector('#viewer-media .media-note');
+  const closeButton = document.getElementById('viewer-close');
+
+  if (!dialog || !image || !title || !caption || !download || !thumbs || !closeButton) return;
+
+  let mediaLayers = [];
+  let activeIndex = 0;
+  let lastFocusedElement = null;
+  let previousBodyOverflow = '';
+
+  dialog.setAttribute('aria-hidden', 'true');
+  dialog.inert = true;
+
+  function isValidLayer(layer) {
+    return Boolean(
+      layer &&
+      typeof layer.asset_id === 'string' &&
+      typeof layer.media_id === 'string' &&
+      typeof layer.connector_id === 'string' &&
+      typeof layer.title === 'string' &&
+      typeof layer.file === 'string' &&
+      /^[a-z0-9][a-z0-9-]*\.svg$/i.test(layer.file) &&
+      typeof layer.scene === 'string' &&
+      Array.isArray(layer.story) &&
+      layer.video &&
+      typeof layer.video.status === 'string' &&
+      typeof layer.video.playlist === 'string'
+    );
+  }
+
+  function renderMedia(layer) {
+    document.getElementById('meta-asset-id').textContent = layer.asset_id;
+    document.getElementById('meta-connector-id').textContent = layer.connector_id;
+    document.getElementById('media-title').textContent = layer.title;
+    document.querySelector('#viewer-media .media-kicker').textContent = 'MEDIA LAYER / ' + layer.connector_id;
+    document.getElementById('media-role').textContent = layer.role || 'Visual reference';
+    document.getElementById('media-brief').textContent = layer.scene;
+
+    const storyList = document.getElementById('media-story');
+    storyList.replaceChildren();
+    layer.story.forEach((point) => {
+      const item = document.createElement('li');
+      item.textContent = String(point);
+      storyList.append(item);
+    });
+
+    const connected = layer.video.status === 'connected' && typeof layer.video.source === 'string' && layer.video.source.length > 0;
+    document.querySelector('#viewer-media .media-state').textContent =
+      connected ? 'VIDEO SOURCE CONFIGURED' : 'VIDEO CONNECTOR RESERVED';
+
+    document.getElementById('media-meta').textContent = [
+      'SOURCE ASSET: ' + layer.asset_id,
+      'MEDIA ID: ' + layer.media_id,
+      'CONNECTOR: ' + layer.connector_id,
+      'PLAYLIST: ' + layer.video.playlist,
+      connected ? 'VIDEO SOURCE CONFIGURED' : 'VIDEO: NOT CONNECTED'
+    ].join('\n');
+  }
+
+  function selectLayer(index) {
+    if (!mediaLayers.length) return;
+    activeIndex = (index + mediaLayers.length) % mediaLayers.length;
+    const layer = mediaLayers[activeIndex];
+    const assetUrl = assetRoot + layer.file;
+
+    image.onerror = () => {
+      caption.textContent = 'ASSET COULD NOT BE LOADED. Check the registered source file.';
+      image.removeAttribute('src');
+    };
+    image.src = assetUrl;
+    image.alt = layer.title + ' — registered concept artwork';
+    title.textContent = layer.title;
+    caption.textContent = 'REGISTERED CONCEPT ART · NOT AN ENGINEERING DRAWING';
+    download.href = assetUrl;
+    download.download = layer.file;
+    renderMedia(layer);
+
+    Array.from(thumbs.children).forEach((button, itemIndex) => {
+      button.setAttribute('aria-current', String(itemIndex === activeIndex));
+    });
+  }
+
+  function openExplorer(index) {
+    lastFocusedElement = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+    dialog.classList.add('open');
+    dialog.setAttribute('aria-hidden', 'false');
+    dialog.inert = false;
+    document.body.style.overflow = 'hidden';
+    selectLayer(index);
+    closeButton.focus();
+  }
+
+  function closeExplorer() {
+    if (!dialog.classList.contains('open')) return;
+    dialog.classList.remove('open');
+    dialog.setAttribute('aria-hidden', 'true');
+    dialog.inert = true;
+    document.body.style.overflow = previousBodyOverflow;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+  }
+
+  function createThumbnail(layer, index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'viewer-thumb';
+    button.setAttribute('aria-label', 'Show ' + layer.title);
+
+    const preview = document.createElement('img');
+    preview.alt = '';
+    preview.loading = 'lazy';
+    preview.src = assetRoot + layer.file;
+
+    const label = document.createElement('span');
+    const sequence = document.createElement('small');
+    sequence.textContent = 'ASSET ' + String(index + 1).padStart(2, '0');
+    label.append(sequence, document.createTextNode(layer.title));
+    button.append(preview, label);
+    button.addEventListener('click', () => selectLayer(index));
+    thumbs.append(button);
+  }
+
+  function handleDialogKeydown(event) {
+    if (!dialog.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeExplorer();
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectLayer(activeIndex - 1);
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectLayer(activeIndex + 1);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+
+    const focusable = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter((element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true');
+    if (!focusable.length) {
+      event.preventDefault();
+      closeButton.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  async function loadManifest() {
+    const response = await fetch(manifestUrl, {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Media manifest request failed: HTTP ' + response.status);
+
+    const manifest = await response.json();
+    if (
+      manifest.schema !== 'trampillera.media-layer-manifest' ||
+      !Array.isArray(manifest.media_layers) ||
+      manifest.media_layers.length === 0 ||
+      !manifest.media_layers.every(isValidLayer)
+    ) throw new Error('Media manifest has an unsupported or invalid structure.');
+
+    const identifiers = { asset: new Set(), media: new Set(), connector: new Set() };
+    for (const layer of manifest.media_layers) {
+      for (const [kind, value] of [['asset', layer.asset_id], ['media', layer.media_id], ['connector', layer.connector_id]]) {
+        if (identifiers[kind].has(value)) throw new Error('Media manifest contains duplicate ' + kind + ' identifiers.');
+        identifiers[kind].add(value);
+      }
+    }
+
+    mediaLayers = manifest.media_layers;
+    mediaLayers.forEach(createThumbnail);
+    document.querySelectorAll('#visual-library .visual-card>a:first-child').forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        openExplorer(Math.min(index, mediaLayers.length - 1));
+      });
+    });
+
+    closeButton.addEventListener('click', closeExplorer);
+    document.getElementById('viewer-prev').addEventListener('click', () => selectLayer(activeIndex - 1));
+    document.getElementById('viewer-next').addEventListener('click', () => selectLayer(activeIndex + 1));
+    document.getElementById('viewer-fullscreen').addEventListener('click', async () => {
+      const stage = document.getElementById('viewer-stage');
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (stage.requestFullscreen) await stage.requestFullscreen();
+      } catch (error) {
+        if (mediaNote) mediaNote.textContent = 'Full-screen mode is unavailable in this browser.';
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeExplorer();
+    });
+    dialog.addEventListener('keydown', handleDialogKeydown);
+  }
+
+  try {
+    await loadManifest();
+    if (new URLSearchParams(window.location.search).get('visual') === '1') {
+      openExplorer(0);
+    }
+  } catch (error) {
+    console.error('MARS-HC-04 Visual Explorer initialization failed:', error);
+    if (mediaNote) mediaNote.textContent =
+      'Visual Explorer data is unavailable. The source drawings remain accessible in the Visual Library below.';
+  }
+})();
+</script>
+</body></html>

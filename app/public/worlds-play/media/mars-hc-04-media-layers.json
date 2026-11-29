@@ -1,0 +1,145 @@
+{
+  "schema": "trampillera.media-layer-manifest",
+  "schema_version": "1.0.0",
+  "product": "TRAMPILLERA WORLDS & PLAY / ORIGAMI MAPS PLANNER",
+  "settlement": "MARS-HC-04",
+  "status": "visual-layer-foundation",
+  "policy": "Each media layer is linked to one registered source drawing. Cinematic scene briefs are creative direction, not published image or video files. Video connectors are reserved and remain disconnected until real media is supplied.",
+  "media_layers": [
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-001",
+      "media_id": "OMP-MARS-HC04-MEDIA-001",
+      "connector_id": "HC04-EXT",
+      "title": "Exterior / The Bell Jar at sunset",
+      "file": "dome-exterior.svg",
+      "role": "Cinematic establishing view",
+      "scene": "Wide establishing shot across Arcadia Planitia at low sun: the geodesic habitat glows against the rust-red plain; the Red Airlock is the visual focal point.",
+      "story": [
+        "Habitat silhouette and geodesic envelope",
+        "Approach route and Red Airlock threshold",
+        "Landscape, light and environmental mood"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-EXT-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-002",
+      "media_id": "OMP-MARS-HC04-MEDIA-002",
+      "connector_id": "HC04-SECTION",
+      "title": "Habitat cutaway / Layers of the settlement",
+      "file": "cutaway.svg",
+      "role": "Cinematic technical cutaway",
+      "scene": "A controlled camera move from the dome shell down through the inhabited platform to the underground service level, with each conceptual layer revealed in sequence.",
+      "story": [
+        "Protective envelope and geodesic frame",
+        "Habitat platform and foundation interface",
+        "Underground technical level"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-SECTION-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-003",
+      "media_id": "OMP-MARS-HC04-MEDIA-003",
+      "connector_id": "HC04-AIRLOCK",
+      "title": "Red Airlock / The threshold",
+      "file": "red-airlock.svg",
+      "role": "Cinematic sequence study",
+      "scene": "Close cinematic view of the red double-door vestibule, with a simple visual sequence explaining the outer door, vestibule and inner door as a fictional game-world transition.",
+      "story": [
+        "Outer door",
+        "Vestibule and equipment transition",
+        "Inner door and habitat boundary"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-AIRLOCK-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-004",
+      "media_id": "OMP-MARS-HC04-MEDIA-004",
+      "connector_id": "HC04-RESIDENTIAL",
+      "title": "Residential interior / Life beneath the dome",
+      "file": "residential-interior.svg",
+      "role": "Cinematic interior tour",
+      "scene": "Warm, human-scale interior tour through the residential commons, shared spaces and compact private pods, emphasizing everyday life rather than technical claims.",
+      "story": [
+        "Residential commons",
+        "Shared living and social spaces",
+        "Private pods and planted interior"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-RESIDENTIAL-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-005",
+      "media_id": "OMP-MARS-HC04-MEDIA-005",
+      "connector_id": "HC04-GREENHOUSE",
+      "title": "Research greenhouse / The First Sapling",
+      "file": "research-greenhouse.svg",
+      "role": "Cinematic nature and science sequence",
+      "scene": "A slow visual passage through the research greenhouse: growing beds, observation benches, seedlings and the First Sapling story point.",
+      "story": [
+        "Research and observation area",
+        "Growing beds and seedling care",
+        "The First Sapling scenario"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-GREENHOUSE-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-006",
+      "media_id": "OMP-MARS-HC04-MEDIA-006",
+      "connector_id": "HC04-MEDICAL",
+      "title": "Medical & technical / Care and maintenance",
+      "file": "medical-technical.svg",
+      "role": "Cinematic operations overview",
+      "scene": "A clean, calm overview connecting the medical unit and technical support spaces as separate story locations for care, monitoring and maintenance.",
+      "story": [
+        "Medical unit and care setting",
+        "Technical monitoring area",
+        "Maintenance and operations story hooks"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-MEDICAL-PLAYLIST",
+        "source": null
+      }
+    },
+    {
+      "asset_id": "OMP-MARS-HC04-VIS-007",
+      "media_id": "OMP-MARS-HC04-MEDIA-007",
+      "connector_id": "HC04-PAPER-MODEL",
+      "title": "Paper model / From drawing to tabletop",
+      "file": "paper-model.svg",
+      "role": "Cinematic assembly overview",
+      "scene": "A top-down tabletop sequence showing the flat print components becoming a simple paper dome model with fold-up panels, room tabs and a Red Airlock marker.",
+      "story": [
+        "Printed base and component sheet",
+        "Fold-up dome panels and room tabs",
+        "Assembled tabletop settlement"
+      ],
+      "video": {
+        "status": "planned",
+        "playlist": "HC04-PAPER-MODEL-PLAYLIST",
+        "source": null
+      }
+    }
+  ],
+  "asset_id": "OMP-MARS-HC04-MEDIA-MANIFEST-001",
+  "attribution": "TRAMPILLERA / WORLDS & PLAY"
+}

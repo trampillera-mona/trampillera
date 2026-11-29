@@ -1,0 +1,98 @@
+{
+  "asset_id": "OMP-MARS-HC04-SPEC-001",
+  "title": "MARS-HC-04 — The Bell Jar",
+  "product": "TRAMPILLERA GAME STUDIO / WORLDS & PLAY / ORIGAMI MAPS PLANNER",
+  "world_pack": "Mars Foundation Pack",
+  "version": "0.1",
+  "status": "fictional tabletop design draft",
+  "region": {
+    "name": "Arcadia Planitia",
+    "latitude_band": "mid-northern latitudes",
+    "geographic_claim": "fictional tabletop placement; not a surveyed construction site"
+  },
+  "habitat": {
+    "class": "HC-04",
+    "type": "full-enclosure dome settlement",
+    "nickname": "The Bell Jar",
+    "design_concept": "one continuous protected habitat envelope with a geodesic dome and sealed foundation ring",
+    "routine_surface_access": "Red Airlock double-door vestibule",
+    "living_space_outside_envelope": false
+  },
+  "districts": [
+    "Residential Quarter",
+    "Civic Hub",
+    "Research Sector",
+    "Bio-Green Sector",
+    "Medical Unit",
+    "Common Garden",
+    "Logistics Bay",
+    "Technical Spine"
+  ],
+  "subsystems": [
+    "atmosphere management",
+    "oxygen supply",
+    "water recovery",
+    "thermal control",
+    "food production",
+    "waste processing",
+    "power distribution",
+    "monitoring and maintenance"
+  ],
+  "underground_service_level": [
+    "utility corridors",
+    "water storage",
+    "air-handling equipment",
+    "power distribution",
+    "recycling machinery",
+    "maintenance access"
+  ],
+  "resilience_principles": [
+    "redundant critical equipment",
+    "compartment isolation",
+    "pressure monitoring",
+    "inspection and repair access",
+    "emergency reserves",
+    "documented operating procedures"
+  ],
+  "scenarios": [
+    {
+      "id": "A",
+      "title": "Dust Season",
+      "focus": "environmental hazard and resource allocation"
+    },
+    {
+      "id": "B",
+      "title": "The Seal Inspection",
+      "focus": "foundation inspection and evidence recording"
+    },
+    {
+      "id": "C",
+      "title": "The First Sapling",
+      "focus": "beginner-friendly planting and care scenario"
+    },
+    {
+      "id": "D",
+      "title": "The Water Reserve",
+      "focus": "water inventory and recovery troubleshooting"
+    }
+  ],
+  "physical_kit": [
+    "settlement footprint",
+    "removable paper dome",
+    "building tokens",
+    "Red Airlock marker",
+    "foundation inspection markers",
+    "underground service cutaway",
+    "scenario cards",
+    "maintenance log"
+  ],
+  "constraints": [
+    "fictional tabletop setting; not an engineering specification",
+    "no population, dimensions, pressure rating, material stack, energy budget or water balance asserted",
+    "single routine threshold does not eliminate the need for emergency egress and rescue provisions",
+    "managed ecology is not claimed to be fully closed or self-sufficient"
+  ],
+  "evidence_rule": "UNVERIFIED ≠ FALSE",
+  "attribution": "TRAMPILLERA / ORIGAMI MAPS PLANNER",
+  "registry_path": "/worlds-play/verify/?id=OMP-MARS-HC04-SPEC-001"
+}

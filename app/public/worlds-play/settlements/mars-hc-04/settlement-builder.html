@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d14">
+<meta name="author" content="TRAMPILLERA GAME STUDIO">
+<meta name="description" content="MARS-HC-04 The Bell Jar — printable tabletop settlement builder, paper tokens, scenario cards and operations log.">
+<title>MARS-HC-04 · SETTLEMENT BUILDER | TRAMPILLERA WORLDS &amp; PLAY</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#111e2c;--line:#345168;--text:#eaf4fa;--muted:#9eb2c0;--cyan:#70d7e6;--amber:#e9c47d;--red:#ef8b7c;--green:#8bd5b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20394d,transparent 55%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:22px clamp(14px,3vw,36px) 60px}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0 16px}
+.brand,.eyebrow,.micro{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,68px);line-height:.96;letter-spacing:-.05em;margin:24px 0 12px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}h3{font-size:13px;letter-spacing:.08em;margin:0 0 8px}
+p{color:#bdcbd5}.lead{max-width:760px;font-size:16px}.muted{color:var(--muted)}
+nav,.actions{display:flex;gap:8px;flex-wrap:wrap}a,.action{color:var(--cyan)}.action{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#102131;text-decoration:none;font:10px ui-monospace,monospace}
+section{margin:34px 0}.panel{background:linear-gradient(145deg,#142538,#0c1722);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.board{background:#f1eee5;color:#182431;border-radius:10px;padding:12px}.board svg{width:100%;height:auto;display:block}
+.token-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.token{min-height:105px;border:2px dashed #77909f;border-radius:9px;background:#f5f2e9;color:#172431;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.token b{font:700 11px ui-monospace,monospace}.token small{font-size:10px;color:#526573}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scenario{background:#f3f0e7;color:#192734;border:2px solid #748a96;border-radius:10px;padding:15px;min-height:210px;break-inside:avoid}
+.scenario .code{font:10px ui-monospace,monospace;color:#9c4d35;letter-spacing:.12em}.scenario h3{font-size:19px;margin:9px 0}.scenario p{color:#405462;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.step{border-left:2px solid var(--cyan);padding:8px 10px;background:#102030;border-radius:0 8px 8px 0}.step b{display:block;font:10px ui-monospace,monospace;color:var(--amber);margin-bottom:5px}
+.log{width:100%;border-collapse:collapse;color:var(--text);font-size:12px}.log th,.log td{border:1px solid var(--line);padding:9px;text-align:left}.log th{color:var(--cyan);font:10px ui-monospace,monospace}
+.notice{border-left:3px solid var(--amber);padding:10px 14px;background:#1a2026;color:#c7d2d9;font-size:12px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font:9px ui-monospace,monospace;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){.s4,.s6,.s8{grid-column:span 12}.token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ :root{color-scheme:light}body{background:#fff!important;color:#172431!important;font-size:10pt}
+ main{max-width:none;padding:0}.no-print,nav,.actions{display:none!important}
+ header{border-color:#7d8d98}p,.muted{color:#405462!important}
+ .panel{background:#fff!important;border:1px solid #81919b;break-inside:avoid}
+ .board{border:1px solid #7d8d98}.scenario{min-height:0}
+ section{margin:18px 0;break-inside:auto}.token{min-height:80px}
+ footer{color:#526573}
+}
+</style>
+</head>
+<body><main>
+<header><div class="brand">TRAMPILLERA GAME STUDIO<small>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER</small></div><nav><a href="/worlds-play/settlements/mars-hc-04/">SETTLEMENT DOSSIER ↗</a><a href="/worlds-play/">WORLDS &amp; PLAY ↗</a></nav></header>
+<div class="eyebrow">MARS WORLD PACK / PHYSICAL-FIRST TABLETOP KIT / EDITION 0.1</div>
+<h1>MARS-HC-04<br><span style="color:var(--cyan)">SETTLEMENT BUILDER</span></h1>
+<p class="lead">Build The Bell Jar on a table. Place the districts, connect the life-support network, investigate a fault and keep the settlement alive. Paper, scissors, glue, pencils and imagination are enough.</p>
+<div class="actions no-print"><button class="action" onclick="window.print()">PRINT THE KIT / SAVE AS PDF</button><a class="action" href="/worlds-play/packs/mars/mars-hc-04-specification.json">OBJECT DATA · JSON ↗</a><a class="action" href="/worlds-play/packs/mars/mars-hc-04-lore.md">SETTLEMENT LORE · MD ↗</a></div>
+
+<section><div class="bar"><div><div class="eyebrow">01 / TABLETOP FOOTPRINT</div><h2>Place the protected world</h2></div><span class="micro">ASSEMBLY BOARD · NOT TO SCALE</span></div>
+<div class="panel"><div class="board"><svg viewBox="0 0 900 610" role="img" aria-label="Printable settlement footprint with eight districts around a central civic hub, enclosed by a dome boundary and connected by paths">
+<rect x="10" y="10" width="880" height="590" rx="18" fill="#f4f1e8" stroke="#243c4d" stroke-width="5"/>
+<ellipse cx="450" cy="300" rx="390" ry="255" fill="#dcecf0" fill-opacity=".32" stroke="#278ba0" stroke-width="8" stroke-dasharray="16 8"/>
+<text x="450" y="42" text-anchor="middle" fill="#176d82" font-size="19" font-family="monospace" font-weight="bold">HC-04 PROTECTED ENVELOPE</text>
+<g stroke="#758995" stroke-width="8" stroke-linecap="round" fill="none"><path d="M450 300L450 130M450 300L690 185M450 300L730 420M450 300L450 500M450 300L210 420M450 300L210 185M450 300L450 130M450 300L690 185"/></g>
+<g font-family="monospace" font-weight="bold" text-anchor="middle">
+<rect x="350" y="245" width="200" height="110" rx="14" fill="#d8e8dc" stroke="#327b56" stroke-width="4"/><text x="450" y="290" fill="#20563d" font-size="18">CIVIC HUB</text><text x="450" y="316" fill="#426b54" font-size="12">COMMON SPACE</text>
+<rect x="355" y="75" width="190" height="85" rx="10" fill="#e7dfc7" stroke="#9c7b36" stroke-width="3"/><text x="450" y="110" fill="#66501f" font-size="15">RESIDENTIAL</text><text x="450" y="132" fill="#66501f" font-size="12">QUARTER</text>
+<rect x="610" y="145" width="190" height="85" rx="10" fill="#dce5ef" stroke="#547da2" stroke-width="3"/><text x="705" y="180" fill="#365a7c" font-size="15">RESEARCH</text><text x="705" y="202" fill="#365a7c" font-size="12">SECTOR</text>
+<rect x="640" y="390" width="170" height="80" rx="10" fill="#dcebdd" stroke="#54835b" stroke-width="3"/><text x="725" y="423" fill="#386443" font-size="15">BIO-GREEN</text><text x="725" y="445" fill="#386443" font-size="12">SECTOR</text>
+<rect x="355" y="445" width="190" height="85" rx="10" fill="#f1dddd" stroke="#a34f4a" stroke-width="3"/><text x="450" y="480" fill="#873b36" font-size="15">MEDICAL UNIT</text><text x="450" y="502" fill="#873b36" font-size="12">CARE &amp; TRIAGE</text>
+<rect x="90" y="390" width="180" height="80" rx="10" fill="#e8e0d5" stroke="#8e6e50" stroke-width="3"/><text x="180" y="423" fill="#674d35" font-size="15">LOGISTICS</text><text x="180" y="445" fill="#674d35" font-size="12">BAY</text>
+<rect x="100" y="145" width="180" height="85" rx="10" fill="#e2e5e8" stroke="#697b87" stroke-width="3"/><text x="190" y="180" fill="#455863" font-size="15">COMMON</text><text x="190" y="202" fill="#455863" font-size="12">GARDEN</text>
+<rect x="50" y="280" width="125" height="65" rx="8" fill="#e4d9d3" stroke="#a45b42" stroke-width="3"/><text x="112" y="307" fill="#80452f" font-size="13">RED</text><text x="112" y="326" fill="#80452f" font-size="13">AIRLOCK</text>
+<rect x="625" y="275" width="190" height="65" rx="8" fill="#d9e1e7" stroke="#536e81" stroke-width="3"/><text x="720" y="302" fill="#3c5668" font-size="14">TECHNICAL</text><text x="720" y="322" fill="#3c5668" font-size="12">SPINE</text>
+</g><text x="450" y="575" text-anchor="middle" fill="#526b79" font-family="monospace" font-size="13">DASHED LINE = DOME BOUNDARY · SOLID LINES = ROUTES · PLACE TOKENS ON DISTRICTS</text></svg></div>
+<p class="muted">Print this board as a planning surface. It is a game layout, not a measured architectural plan. Move the paper district tokens to create different settlement configurations.</p></div></section>
+
+<section><div class="bar"><div><div class="eyebrow">02 / CUT-OUT TOKENS</div><h2>Districts and critical systems</h2></div><span class="micro">CUT ON DASHED EDGES</span></div>
+<div class="panel"><div class="token-grid">
+<div class="token"><b>RESIDENTIAL QUARTER</b><small>Homes · shared kitchens · rest</small></div><div class="token"><b>CIVIC HUB</b><small>Coordination · learning · community</small></div><div class="token"><b>RESEARCH SECTOR</b><small>Geology · materials · observation</small></div><div class="token"><b>BIO-GREEN SECTOR</b><small>Growing beds · seeds · nursery</small></div>
+<div class="token"><b>MEDICAL UNIT</b><small>Care · triage · isolation</small></div><div class="token"><b>COMMON GARDEN</b><small>Plants · paths · wellbeing</small></div><div class="token"><b>LOGISTICS BAY</b><small>Stores · repairs · inventory</small></div><div class="token"><b>TECHNICAL SPINE</b><small>Air · water · power · waste</small></div>
+<div class="token"><b>ATMOSPHERE</b><small>Pressure · circulation · filtration</small></div><div class="token"><b>WATER LOOP</b><small>Collect · treat · test · reuse</small></div><div class="token"><b>POWER BUS</b><small>Generation · storage · priorities</small></div><div class="token"><b>THERMAL LOOP</b><small>Heating · cooling · recovery</small></div>
+<div class="token"><b>RED AIRLOCK</b><small>Surface access · suit handling</small></div><div class="token"><b>ISOLATION GATE</b><small>Close and mark affected section</small></div><div class="token"><b>RESERVE CACHE</b><small>Emergency supplies · inventory</small></div><div class="token"><b>INSPECTION MARKER</b><small>Record evidence · date · status</small></div>
+</div></div></section>
+
+<section><div class="bar"><div><div class="eyebrow">03 / SCENARIO DECK</div><h2>Four missions inside The Bell Jar</h2></div><span class="micro">CUT INTO FOUR CARDS</span></div>
+<div class="cards">
+<article class="scenario"><div class="code">CARD A / ENVIRONMENT</div><h3>DUST SEASON</h3><p>A long dust event reduces the expected output of the external power array. Review the power priorities, protect essential loads and record which activities can be postponed.</p><p><b>Team task:</b> agree a power-saving plan without disabling critical monitoring, medical care or life support.</p><div class="code">SUCCESS EVIDENCE: UPDATED LOAD PRIORITY LOG</div></article>
+<article class="scenario"><div class="code">CARD B / MAINTENANCE</div><h3>THE SEAL INSPECTION</h3><p>An inspection marker reports an uncertain reading at the foundation ring. The team must distinguish an observation from a confirmed fault and plan a safe follow-up check.</p><p><b>Team task:</b> isolate the location on the board, record evidence and choose the next inspection step.</p><div class="code">SUCCESS EVIDENCE: INSPECTION RECORD</div></article>
+<article class="scenario"><div class="code">CARD C / ECOLOGY</div><h3>THE FIRST SAPLING</h3><p>A young tree is ready for the Common Garden. Choose a place, prepare a growing bed, assign caretakers and set a simple observation routine.</p><p><b>Team task:</b> place the sapling token and make a care calendar with water, light and growth observations.</p><div class="code">SUCCESS EVIDENCE: GARDEN CARE CARD</div></article>
+<article class="scenario"><div class="code">CARD D / RESOURCES</div><h3>THE WATER RESERVE</h3><p>Two inventory records disagree about the available reserve. Trace the water loop, mark the records as unverified and plan a safe reconciliation before changing allocations.</p><p><b>Team task:</b> identify the records needed, assign checks and write a conservation proposal.</p><div class="code">SUCCESS EVIDENCE: VERIFIED INVENTORY UPDATE</div></article>
+</div></section>
+
+<section><div class="bar"><div><div class="eyebrow">04 / PLAY LOOP</div><h2>Simple rules for a first session</h2></div></div>
+<div class="steps"><div class="step"><b>01 · BUILD</b>Place the board, districts and system tokens. Choose a mission card.</div><div class="step"><b>02 · OBSERVE</b>Read the event. Separate confirmed facts from unknowns.</div><div class="step"><b>03 · DECIDE</b>Discuss actions, assign roles and move the relevant tokens.</div><div class="step"><b>04 · RECORD</b>Write the decision, evidence and next check in the operations log.</div></div>
+<p class="muted">Optional roles: Habitat Coordinator, Systems Engineer, Botanist, Medic, Logistics Officer and Recorder. Younger players can share roles and focus on the garden or supply tasks.</p></section>
+
+<section><div class="bar"><div><div class="eyebrow">05 / OPERATIONS LOG</div><h2>Record what the team actually knows</h2></div></div>
+<div class="panel"><table class="log"><thead><tr><th>DATE / TURN</th><th>OBSERVATION</th><th>VERIFIED EVIDENCE</th><th>DECISION / OWNER</th><th>NEXT CHECK</th></tr></thead><tbody><tr><td style="height:58px"></td><td></td><td></td><td></td><td></td></tr><tr><td style="height:58px"></td><td></td><td></td><td></td><td></td></tr><tr><td style="height:58px"></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
+<div class="notice"><b>Design and safety boundary:</b> this is a fictional educational tabletop activity, not a real habitat design or operating procedure. It provides no engineering dimensions, pressure ratings, material specifications, life-support calculations or emergency-response instructions. The game deliberately distinguishes an observation from a verified condition: <b>UNVERIFIED ≠ FALSE.</b></div>
+<footer><span>© 2026 TRAMPILLERA · ORIGINAL TABLETOP MATERIAL</span><span>OMP-MARS-HC04-KIT-001 · VERSION 0.1</span><span>PROVENANCE: /worlds-play/verify/?id=OMP-MARS-HC04-KIT-001</span></footer>
+</main></body></html>
