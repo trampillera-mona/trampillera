@@ -4531,21 +4531,21 @@ const MischiefNavigator = {
   setRole(r) { this.role = r; showToast(`Роль помощника: ${r}`); },
   toggleSpeak() { this.speakOn = !this.speakOn; $('#nav-speak-btn').textContent = this.speakOn ? '🔊 Speak: ON' : '🔇 Speak: OFF'; },
   sendPrompt(text) { $('#nav-input').value = text; this.submitInput(); },
-  submitInput() {
+  async submitInput() {
     const inp = $('#nav-input'); const body = $('#nav-chat-body');
     const q = (inp?.value || '').trim(); if (!q) return;
     body.innerHTML += `<div class="nav-bubble user">${esc(q)}</div>`;
     inp.value = '';
     const lq = q.toLowerCase();
-    let reply = 'Команда выполнена и синхронизирована в trampillera.com.';
+    let reply = '';
+    let pending = null;
     if (lq.includes('игр') || lq.includes('3d') || lq.includes('fui')) {
       RealmRouter.switchRealm('fui'); reply = 'Переключил на режим Игра · 3D FUI конструктор.';
     } else if (lq.includes('классик') || lq.includes('новост') || lq.includes('портал')) {
       RealmRouter.switchRealm('classic'); reply = 'Открыл Классический портал и новостные ленты.';
     } else if (lq.includes('заставк') || lq.includes('intro')) {
       RealmRouter.switchRealm('intro');
-  // Legacy FUI workspace state is retained for rollback compatibility but is not mounted.
- reply = 'Открыл заставку Trampillera Media.';
+      reply = 'Открыл заставку Trampillera Media.';
     } else if (lq.includes('терра') || lq.includes('биом')) {
       RealmRouter.switchRealm('fui'); PolarGameBridge.command('terra');
       reply = 'Sent the Terra biome command to the Polar Settlement game.';
@@ -4553,14 +4553,38 @@ const MischiefNavigator = {
       DisplayBuilder.openModal(); reply = 'Открыл конструктор пользовательского дисплея.';
     } else if (lq.includes('оркестратор') || lq.includes('реактор') || lq.includes('jarviser')) {
       JarvisOrchestrator.open(); reply = 'Открыл оркестратор моделей JARVISER.';
-    }
-    body.innerHTML += `<div class="nav-bubble ai">${esc(reply)}</div>`;
-    body.scrollTop = body.scrollHeight;
-    if (this.speakOn && 'speechSynthesis' in window) {
+    } else {
+      pending = document.createElement('div');
+      pending.className = 'nav-bubble ai';
+      pending.textContent = 'JARVISER is contacting the configured AI provider…';
+      body.appendChild(pending);
+      body.scrollTop = body.scrollHeight;
       try {
-        if (window.TrampilleraLocale) window.TrampilleraLocale.speak(reply);
-        else { const u = new SpeechSynthesisUtterance(reply); u.lang = (UNIFIED_STATE.lang === 'RU' ? 'ru-RU' : 'en-US'); speechSynthesis.speak(u); }
-      } catch (e) {}
+        const response = await fetch('/api/ai/chat', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'JARVISER is temporarily unavailable.');
+        reply = data.reply || 'The AI provider returned no text.';
+        pending.textContent = reply;
+      } catch (error) {
+        reply = error.message || 'JARVISER is temporarily unavailable.';
+        pending.textContent = reply;
+      }
+    }
+    if (reply) {
+      if (pending) pending.textContent = reply;
+      else body.innerHTML += `<div class="nav-bubble ai">${esc(reply)}</div>`;
+      body.scrollTop = body.scrollHeight;
+      if (this.speakOn && 'speechSynthesis' in window) {
+        try {
+          if (window.TrampilleraLocale) window.TrampilleraLocale.speak(reply);
+          else { const u = new SpeechSynthesisUtterance(reply); u.lang = (UNIFIED_STATE.lang === 'RU' ? 'ru-RU' : 'en-US'); speechSynthesis.speak(u); }
+        } catch (e) {}
+      }
     }
   },
   initDrag() {
