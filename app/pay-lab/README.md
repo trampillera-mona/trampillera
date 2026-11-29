@@ -1,85 +1,81 @@
-# TRAMPILLERA PAY LAB — OpenReceive isolation checkpoint
+# TRAMPILLERA PAY LAB — isolated OpenReceive experiment
 
 **Branch:** `feat/trampillera-pay-lab-openreceive`  
 **Base:** `main`  
-**Purpose:** prove the OpenReceive checkout and settlement flow without changing the live portal.
+**Purpose:** validate an isolated checkout integration without changing the production portal.
 
-## Isolation and safety
+## Safety boundary
 
-- The lab is a separate entry point: `node pay-lab/server.js`.
-- The existing `node server.js` start command and portal routes are unchanged.
-- It uses a dedicated PostgreSQL schema, default `trampillera_pay_lab`, not the portal's existing tables or migration ledger.
-- No live wallet credential is stored in Git.
-- The default mode is deliberately `disabled`; the service refuses to start unless `PAY_LAB_MODE=testkit` or `live` is explicitly set.
-- Testkit mode uses a fake wallet. It creates displayable test invoices and a simulation-only settlement control; it never connects to a real wallet or moves funds.
-- The simulation settlement endpoint is registered only in testkit mode and does not exist in live mode.
-- Both testkit and live modes require a private `PAY_LAB_ACCESS_KEY` (24+ characters). Every route except `/healthz` is protected by HTTP Basic authentication (username `lab`); set the key only as a Render secret. It is never written to the repository. Live mode additionally requires a receive-only `NWC_URI`.
-- The checkout amount is fixed server-side. The browser cannot submit or alter the amount.
-- The order reference is a random 192-bit bearer token and expires after 24 hours.
-- The OpenReceive credential must be receive-only. Never use a wallet connection that advertises spending methods, and never put its NWC code in browser code or Git.
+- Separate entry point: `node pay-lab/server.js`; the existing portal start command and routes are unchanged.
+- Dedicated PostgreSQL schema: `trampillera_pay_lab`. No portal tables or migration ledger are used.
+- Every route except `/healthz` requires HTTP Basic Auth (username `lab`) and a private `PAY_LAB_ACCESS_KEY` of at least 24 characters.
+- No wallet secret is committed or placed in browser code.
+- Fixed server-side price; browser cannot set the amount.
+- Testkit mode creates orders only. It does not create invoices, connect to a wallet, or receive funds. Its terminal state is `SIMULATED`, never `PAID`.
+- Only live mode mounts the official `openReceiveExpress` adapter and creates OpenReceive's payment tables.
+- In live mode, `PAID` is set only by OpenReceive's wallet-confirmed `onPaid` callback.
+- No real wallet or payment is configured in this branch.
 
-## Runtime requirements
+## Runtime
 
-- Node.js 22 or newer.
-- PostgreSQL connection in `DATABASE_URL`.
-- Packages pinned to OpenReceive 0.4.35.
-- No separate OpenReceive server, Redis, worker, cron job, or persistent application disk is required for the initial test. Payment state is stored in PostgreSQL; the wallet itself must be online to create and receive Lightning invoices.
+- Node.js 22+.
+- PostgreSQL via `DATABASE_URL`.
+- OpenReceive packages pinned to 0.4.35.
+- The Express adapter supplies its Node payment runtime; the app does not directly depend on a fake-wallet contract.
+- The checkout standalone element is served from the installed `@openreceive/elements` package.
 
-## Render preview service — testkit only
+## Isolated Render service — not yet created
 
-Create a **new** Render Web Service; do not change the existing `trampillera` service.
+If and only if CI and code review pass, create a **new** Render Web Service. Do not change the existing `trampillera` service.
 
 - Repository: `trampillera-mona/trampillera`
 - Branch: `feat/trampillera-pay-lab-openreceive`
 - Root directory: `app`
-- Runtime: Docker (existing `app/Dockerfile`)
+- Runtime: Docker (`app/Dockerfile`)
 - Start command override: `node pay-lab/server.js`
 - Health check path: `/healthz`
-- Region: Frankfurt, same region as the existing PostgreSQL database
-- Instance: Free, if available in the workspace
+- Region: Frankfurt
 
-Set these environment variables in the new service only:
+Testkit environment (new service only):
 
 | Key | Value |
 | --- | --- |
-| `DATABASE_URL` | Existing Render PostgreSQL connection string; set privately in Render |
+| `DATABASE_URL` | Existing Render PostgreSQL connection string, entered privately in Render |
 | `PAY_LAB_MODE` | `testkit` |
 | `PAY_LAB_SCHEMA` | `trampillera_pay_lab` |
 | `PAY_LAB_AMOUNT_SATS` | `1000` |
-| `PAY_LAB_ACCESS_KEY` | A private random secret of at least 24 characters; store only in Render |
+| `PAY_LAB_ACCESS_KEY` | Private random secret, 24+ characters |
 | `NODE_ENV` | `production` |
 
-Do not copy `NWC_URI` into testkit mode. Do not change the production service's environment variables or start command. Set `PAY_LAB_ACCESS_KEY` before opening the service; use browser Basic Auth username `lab` and that secret as the password.
+Do not set `NWC_URI` in testkit. The testkit does not need it. Do not paste credentials into chat or Git.
 
-## Test procedure
+## Testkit expectations
 
-1. Open the new lab service URL.
-2. Create a payment test order.
-3. Confirm the OpenReceive checkout displays the Lightning payment method and test invoice.
-4. Press **Simulate confirmed test payment**.
-5. Confirm the order changes to `PAID` after the checkout's status poll.
-6. Confirm that the same order cannot be fulfilled a second time.
+1. Open the private lab with HTTP Basic Auth.
+2. Create an order.
+3. Confirm the page explicitly says no invoice and no wallet are connected.
+4. Run the simulation control.
+5. Confirm the order becomes `SIMULATED`, not `PAID`.
+6. Confirm the terminal order cannot be simulated again.
 
-The fake invoice is not payable by a real wallet. The simulation button is not evidence of a real payment; it only tests OpenReceive's settlement path against the documented fake-wallet contract.
+This checks the order-state safety boundary only. It does **not** test the real OpenReceive invoice or settlement flow.
 
-## Live-wallet test — separate approval required
+## Live mode — separate approval required
 
-Only after the testkit checks pass:
+Only after the testkit and CI pass, and after independently verifying wallet-provider onboarding requirements:
 
-1. Select a wallet provider and verify its account/onboarding requirements independently.
-2. Create a receive-only NWC connection in that wallet.
-3. Add `NWC_URI` as a secret in the **new lab service only**. Never paste the value into chat or Git.
-4. Set `PAY_LAB_MODE=live` and create a unique `PAY_LAB_ACCESS_KEY` (at least 24 characters) in Render.
-5. Keep `PAY_LAB_AMOUNT_SATS` low for the first real test.
-6. Verify one real invoice and payment end-to-end before considering any product integration.
+- Set `PAY_LAB_MODE=live`.
+- Add a receive-only `NWC_URI` as a Render secret.
+- Keep the fixed amount low for the first real payment.
+- OpenReceive creates invoices and confirms settlement from wallet history.
+- Its `onPaid` callback changes the order to `PAID` exactly once.
 
-Live mode accepts Bitcoin Lightning only in this first checkpoint. Stablecoin swaps, bank cards, customer accounts, refunds and product delivery are intentionally out of scope.
+Never put an NWC URI, seed phrase, private key, or wallet password in Git or chat. Stablecoin swaps, bank cards, refunds, and product delivery are out of scope.
 
 ## Verification status
 
-- Code and configuration are isolated on a feature branch.
-- Automated tests cover fake-wallet invoice creation and settlement evidence.
-- No Render service has been created or deployed by this checkpoint.
-- No database schema has been created yet; it is created only when the separate lab service starts.
-- No real wallet has been connected and no real payment has been made.
-- Do not merge this branch into `main` until CI and the isolated Render test are reviewed.
+- This is a draft feature branch and must not be merged into `main` yet.
+- No Render service is created or deployed by this README.
+- No database schema has been created by this branch alone.
+- No real wallet is connected and no payment has been attempted.
+- Automated checks still need to run on the updated commit.
