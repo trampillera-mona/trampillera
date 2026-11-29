@@ -955,6 +955,7 @@
     #realm-classic .cn-ia-depth span { display:block; margin-top:2px; color:var(--tx2); font-size:10px; line-height:1.5; }
     #realm-classic .cn-ia-status { display:inline-flex; align-items:center; gap:5px; padding:3px 6px; border:1px solid var(--bd); border-radius:20px; color:var(--tx2); font:8px var(--mono); white-space:nowrap; }
     #realm-classic .cn-ia-status.live { color:var(--gr); border-color:rgba(63,185,80,.35); }
+    #realm-classic .cn-ia-status.partial { color:var(--gd); border-color:rgba(229,199,138,.35); }
     #realm-classic .cn-ia-status.roadmap { color:var(--gd); border-color:rgba(229,199,138,.35); }
     #realm-classic .cn-ia-roadmap { margin-top:14px; padding:12px 14px; border:1px dashed rgba(229,199,138,.38); border-radius:5px; }
     #realm-classic .cn-ia-roadmap h3 { margin:0 0 5px; color:var(--gd); font:700 10px var(--mono); letter-spacing:.1em; }
@@ -1243,7 +1244,7 @@
               <h3>Media &amp; Distribution</h3>
               <p>Moving image, audio and visual storytelling formats.</p>
               <div class="cn-ia-links">
-                <a href="#" data-route="video">TV &amp; Video</a><a href="#" data-route="radio">Radio &amp; Audio</a><a href="#cn-visual-title" data-route="home">Visual Journal</a>
+                <a href="#" data-route="video">TV &amp; Video</a><a href="#" data-route="radio">Radio &amp; Audio</a><a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('classic');Router.go('home');document.getElementById('cn-visual-title')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">Visual Journal</a>
               </div>
               <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
                 <div><b>VIDEO DESK</b><span>Channel catalogue · player · stream status · custom channel entry</span></div>
@@ -1253,7 +1254,7 @@
             </article>
 
             <article class="cn-ia-branch">
-              <div class="cn-ia-branch-top"><span class="cn-ia-index">03 / MARKETS &amp; EXCHANGE</span><span class="cn-ia-status live">● PARTIAL</span></div>
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">03 / MARKETS &amp; EXCHANGE</span><span class="cn-ia-status partial">◐ PARTIAL</span></div>
               <h3>Markets &amp; Participation</h3>
               <p>Market-facing context and the existing citizen exchange are distinct capabilities.</p>
               <div class="cn-ia-links">
@@ -1290,7 +1291,7 @@
               <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
                 <div><b>SOURCE LAYER</b><span>Feed registry · connector status · source attribution</span></div>
                 <div><b>MEDIA INTAKE</b><span>Image and video ingest · verification workflow entry</span></div>
-                <div><b>GOVERNANCE DEPTH</b><span>Provenance records · correction trail · rights metadata · security audit · retention policies</span></div>
+                <div><b>GOVERNANCE DEPTH · ROADMAP</b><span>Expanded provenance records · correction trail · rights metadata · retention policies and audit exports</span></div>
               </div></details>
             </article>
 
