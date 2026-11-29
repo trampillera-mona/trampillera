@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+<title id="title">LAMINARIA kelp forest</title><desc id="desc">Golden olive kelp fronds rising from a rocky underwater seabed in blue-green ocean light.</desc>
+<defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#14516b"/><stop offset=".55" stop-color="#0b3346"/><stop offset="1" stop-color="#061923"/></linearGradient>
+ <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#d9f7ef" stop-opacity=".65"/><stop offset="1" stop-color="#72d6df" stop-opacity="0"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="0"><stop stop-color="#607c32"/><stop offset=".45" stop-color="#c1b64d"/><stop offset="1" stop-color="#e5d77b"/></linearGradient>
+ <linearGradient id="leaf2" x2="1" y2="0"><stop stop-color="#365e3b"/><stop offset=".5" stop-color="#8ea94d"/><stop offset="1" stop-color="#c9c66b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="960" height="360" fill="url(#sea)"/>
+<path d="M520 0L660 0 520 265 450 265Z" fill="url(#ray)" opacity=".55"/><path d="M690 0L770 0 650 250 610 250Z" fill="url(#ray)" opacity=".34"/><path d="M340 0L400 0 365 210 330 210Z" fill="url(#ray)" opacity=".25"/>
+<ellipse cx="610" cy="95" rx="220" ry="85" fill="#8fe4dc" opacity=".12" filter="url(#glow)"/>
+<path d="M0 310Q130 278 250 310T500 305T760 300T960 308V360H0Z" fill="#081b20"/>
+<g fill="none" stroke-linecap="round">
+ <g stroke="#416a3d" stroke-width="8"><path d="M170 330Q150 230 205 115"/><path d="M190 330Q245 220 285 92"/><path d="M760 330Q720 220 700 105"/><path d="M790 330Q835 230 845 125"/><path d="M420 330Q395 210 420 130"/></g>
+ <g fill="url(#leaf)" stroke="#d2c56a" stroke-width="2">
+ <path d="M205 120C115 92 65 45 50 8C130 25 193 66 205 120Z"/>
+ <path d="M205 150C285 92 345 56 380 22C367 103 291 147 205 150Z"/>
+ <path d="M285 95C240 42 230 10 245 -12C298 18 319 57 285 95Z"/>
+ <path d="M700 110C630 70 590 33 580 -8C650 14 694 52 700 110Z"/>
+ <path d="M700 155C780 95 830 55 875 40C851 117 778 158 700 155Z"/>
+ <path d="M845 130C875 75 915 42 960 32C936 97 895 128 845 130Z"/>
+ </g>
+ <g fill="url(#leaf2)" stroke="#9db65a" stroke-width="2">
+ <path d="M170 235C78 218 35 177 20 135C108 148 160 187 170 235Z"/>
+ <path d="M175 265C238 195 285 166 335 155C310 223 245 259 175 265Z"/>
+ <path d="M420 170C360 110 342 68 352 32C414 72 440 117 420 170Z"/>
+ <path d="M420 210C485 143 540 119 585 116C554 182 492 211 420 210Z"/>
+ <path d="M760 235C675 197 645 158 645 120C716 144 757 183 760 235Z"/>
+ <path d="M780 265C835 195 880 168 925 164C897 226 843 259 780 265Z"/>
+ </g>
+</g>
+<g fill="#173c31"><ellipse cx="170" cy="326" rx="70" ry="16"/><ellipse cx="770" cy="326" rx="86" ry="18"/><ellipse cx="420" cy="332" rx="54" ry="13"/></g>
+<g fill="#9bc8a0" opacity=".5"><circle cx="90" cy="210" r="2"/><circle cx="320" cy="245" r="2"/><circle cx="550" cy="190" r="2"/><circle cx="890" cy="230" r="2"/><circle cx="610" cy="275" r="1.5"/></g>
+</svg>
