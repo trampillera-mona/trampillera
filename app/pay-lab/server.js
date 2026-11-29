@@ -15,7 +15,7 @@ const MODE = process.env.PAY_LAB_MODE || "disabled";
 const DATABASE_URL = process.env.DATABASE_URL;
 const SCHEMA = process.env.PAY_LAB_SCHEMA || "trampillera_pay_lab";
 const AMOUNT_SATS = Number(process.env.PAY_LAB_AMOUNT_SATS || 1000);
-const LIVE_ACCESS_KEY = process.env.PAY_LAB_ACCESS_KEY || "";
+const LAB_ACCESS_KEY = process.env.PAY_LAB_ACCESS_KEY || "";
 
 if (!["testkit", "live"].includes(MODE)) throw new Error("PAY_LAB_MODE must be explicitly set to testkit or live.");
 if (!DATABASE_URL) throw new Error("DATABASE_URL is required for the isolated Pay Lab.");
@@ -23,8 +23,8 @@ if (!/^[a-z][a-z0-9_]{2,62}$/.test(SCHEMA)) throw new Error("PAY_LAB_SCHEMA is i
 if (!Number.isSafeInteger(AMOUNT_SATS) || AMOUNT_SATS < 1 || AMOUNT_SATS > 100000) {
   throw new Error("PAY_LAB_AMOUNT_SATS must be an integer from 1 to 100000.");
 }
-if (MODE === "live" && LIVE_ACCESS_KEY.length < 24) {
-  throw new Error("Live mode requires PAY_LAB_ACCESS_KEY with at least 24 characters.");
+if (LAB_ACCESS_KEY.length < 24) {
+  throw new Error("All Pay Lab modes require PAY_LAB_ACCESS_KEY with at least 24 characters.");
 }
 if (MODE === "live" && !process.env.NWC_URI) throw new Error("Live mode requires a receive-only NWC_URI.");
 
@@ -79,6 +79,20 @@ app.use(helmet({
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 app.use(express.json({ limit: "16kb" }));
 
+app.use((req, res, next) => {
+  if (req.path === "/healthz") return next();
+  const header = String(req.headers.authorization || "");
+  const encoded = header.startsWith("Basic ") ? header.slice(6) : "";
+  let credentials = "";
+  try { credentials = Buffer.from(encoded, "base64").toString("utf8"); } catch {}
+  const separator = credentials.indexOf(":");
+  const username = separator >= 0 ? credentials.slice(0, separator) : "";
+  const password = separator >= 0 ? credentials.slice(separator + 1) : "";
+  if (username === "lab" && safeSecretMatch(password, LAB_ACCESS_KEY)) return next();
+  res.set("WWW-Authenticate", 'Basic realm="TRAMPILLERA PAY LAB", charset="UTF-8"');
+  return res.status(401).type("text").send("Private Pay Lab access required.");
+});
+
 const html = (body) => '<!doctype html><html lang="en"><head>' +
   '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<meta name="robots" content="noindex,nofollow,noarchive"><title>TRAMPILLERA PAY LAB</title>' +
@@ -124,9 +138,7 @@ app.get("/vendor/openreceive-checkout.css", (_req, res, next) => {
 });
 
 app.get("/", (_req, res) => {
-  const accessField = MODE === "live"
-    ? '<label for="access_key">Private lab access key</label><input id="access_key" name="access_key" type="password" autocomplete="off" required minlength="24">'
-    : "";
+  const accessField = "";
   const modeText = MODE === "testkit"
     ? "TESTKIT MODE · no real wallet · no real funds"
     : "LIVE MODE · real Lightning invoice · real payment";
@@ -143,10 +155,7 @@ app.get("/", (_req, res) => {
 
 app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
   try {
-    if (MODE === "live" && !safeSecretMatch(req.body?.access_key, LIVE_ACCESS_KEY)) {
-      return res.status(403).type("text").send("Private Pay Lab access key required.");
-    }
-    const id = crypto.randomBytes(24).toString("base64url");
+        const id = crypto.randomBytes(24).toString("base64url");
     await pool.query(
       "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
       [id, "trampillera-test-item", AMOUNT_SATS]
