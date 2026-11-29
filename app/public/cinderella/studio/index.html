@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CINDERELLA ENTERPRISE — Visual Web Studio & Digital Experience Platform</title>
+  <meta name="description" content="Enterprise Digital Experience Platform & Visual Website Builder. Brand, Design, Create, Publish, Connect, Govern." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --graphite: #0f1115;
+      --navy: #141a24;
+      --navy-elevated: #19212e;
+      --steel: #2a3344;
+      --cyan: #00c2d4;
+      --cyan-dim: rgba(0, 194, 212, 0.14);
+      --amber: #f5a623;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --text: #e8eaed;
+      --text2: #9aa3b2;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-display: "Manrope", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--graphite);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono-code { font-family: var(--font-mono); }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27303f;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #384459;
+    }
+
+    /* Studio Canvas Viewport Transition */
+    .canvas-viewport {
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    /* Block Selection Ring & Hover Outline */
+    .studio-block {
+      position: relative;
+      transition: outline-color 0.15s ease;
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+    }
+    .studio-block:hover:not(.preview-mode) {
+      outline: 1px dashed rgba(0, 194, 212, 0.65);
+      outline-offset: -1px;
+    }
+    .studio-block.is-selected:not(.preview-mode) {
+      outline: 2px solid var(--cyan);
+      outline-offset: -2px;
+      z-index: 15;
+    }
+    .studio-block.drag-over-top::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--cyan);
+      z-index: 30;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .studio-block.drag-over-bottom::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--cyan);
+      z-index: 30;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Inline Editable Text Highlight */
+    [contenteditable="true"]:focus {
+      outline: 1px dashed var(--cyan);
+      background: rgba(0, 194, 212, 0.08);
+      border-radius: 4px;
+    }
+
+    /* Subtle Dot Grid Background for Canvas Workspace */
+    .canvas-grid-bg {
+      background-color: #0b0d11;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Range Input Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #232b3a;
+      height: 4px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      cursor: pointer;
+      border: 2px solid #0f1115;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col select-none">
+<div role="status" class="mx-3 my-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs leading-relaxed text-amber-100"><strong class="mr-2 tracking-wider">PROTOTYPE NOTICE</strong>This studio currently runs in your browser session. Projects are not saved to a server, accounts and collaboration are not connected, and Publish is not connected to production deployment. Export is a preview and requires review before production use.</div>
+
+  <!-- ===================================================================== -->
+  <!-- GLOBAL TOP ENTERPRISE SHELL & WORKSPACE BAR                           -->
+  <!-- ===================================================================== -->
+  <header id="globalHeader" class="h-14 bg-[#0f1115]/95 backdrop-blur-md border-b border-white/[0.08] px-3 lg:px-5 flex items-center justify-between sticky top-0 z-50">
+    <!-- Left: Brand Identity + Primary Mode Switcher -->
+    <div class="flex items-center gap-3 lg:gap-5">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTopView('studio')">
+        <div class="w-7 h-7 rounded-md bg-gradient-to-br from-[#00c2d4] to-[#007a8a] flex items-center justify-center text-[#041016] font-display font-extrabold text-sm shadow-lg shadow-cyan-500/20">
+          C
+        </div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold text-sm tracking-tight text-white">
+            CINDERELLA <span class="text-[#00c2d4]">ENTERPRISE</span>
+          </div>
+          <div class="text-[10px] font-mono-code text-[#9aa3b2] tracking-wider hidden sm:block">
+            LOCAL PROTOTYPE · FOUNDATION v1.0
+          </div>
+        </div>
+      </div>
+
+      <div class="h-5 w-px bg-white/[0.08] hidden md:block"></div>
+
+      <!-- Primary Mode Tabs -->
+      <nav class="flex items-center bg-[#141a24] p-0.5 rounded-lg border border-white/[0.08]">
+        <button id="tabBtnStudio" onclick="switchTopView('studio')"
+          class="px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-[#00c2d4] text-[#041016]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>
+          <span>Web Studio</span>
+        </button>
+        <button id="tabBtnPlatform" onclick="switchTopView('platform')"
+          class="px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-[#9aa3b2] hover:text-white">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Platform Architecture</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Center: Studio Controls (Visible only in Web Studio mode) -->
+    <div id="studioToolbarControls" class="hidden xl:flex items-center gap-3">
+      <!-- Project Template Switcher -->
+      <div class="flex items-center gap-1.5 bg-[#141a24] border border-white/[0.08] rounded-md px-2.5 py-1">
+        <span class="text-[10px] uppercase tracking-wider font-bold text-[#9aa3b2]">Project:</span>
+        <select id="projectSelector" onchange="loadPresetProject(this.value)"
+          class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer pr-1">
+          <option value="enterprisePortal" class="bg-[#141a24]">Demo Enterprise Portal</option>
+          <option value="cinderellaNews" class="bg-[#141a24]">CINDERELLA NEWS Desk</option>
+          <option value="fintechCloud" class="bg-[#141a24]">CloudCore FinTech SaaS</option>
+        </select>
+      </div>
+
+      <!-- Undo / Redo -->
+      <div class="flex items-center bg-[#141a24] border border-white/[0.08] rounded-md p-0.5">
+        <button id="btnUndo" onclick="undoAction()" title="Undo (Ctrl+Z)"
+          class="p-1.5 rounded text-[#9aa3b2] hover:text-white hover:bg-white/[0.06] disabled:opacity-30 disabled:pointer-events-none transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button id="btnRedo" onclick="redoAction()" title="Redo (Ctrl+Y)"
+          class="p-1.5 rounded text-[#9aa3b2] hover:text-white hover:bg-white/[0.06] disabled:opacity-30 disabled:pointer-events-none transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+      </div>
+
+      <!-- Responsive Viewport Switcher -->
+      <div class="flex items-center bg-[#141a24] border border-white/[0.08] rounded-md p-0.5" role="group" aria-label="Viewport Breakpoints">
+        <button onclick="setViewport('desktop')" id="vpDesktop"
+          class="px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 bg-white/[0.1] text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button onclick="setViewport('tablet')" id="vpTablet"
+          class="px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 text-[#9aa3b2] hover:text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>768px</span>
+        </button>
+        <button onclick="setViewport('mobile')" id="vpMobile"
+          class="px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 text-[#9aa3b2] hover:text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>375px</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Action Buttons -->
+    <div class="flex items-center gap-2">
+      <span id="saveStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-code text-[#9aa3b2] bg-[#141a24] border border-white/[0.08] px-2.5 py-1 rounded-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>LOCAL SESSION · NOT SAVED</span>
+      </span>
+
+      <button id="btnTogglePreview" onclick="togglePreviewMode()"
+        class="px-3 py-1.5 rounded-md text-xs font-semibold border border-white/[0.12] bg-[#141a24] hover:bg-white/[0.07] text-white transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-[#00c2d4]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="previewBtnLabel">Live Preview</span>
+      </button>
+
+      <button onclick="openExportModal()"
+        class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#00c2d4] hover:brightness-110 text-[#041016] transition flex items-center gap-1.5 shadow-md shadow-cyan-500/15">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Export Preview</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Secondary Responsive Bar for Tablet/Mobile Screens -->
+  <div id="mobileStudioSubbar" class="xl:hidden bg-[#141a24] border-b border-white/[0.08] px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+    <select onchange="loadPresetProject(this.value)" id="projectSelectorMobile"
+      class="bg-[#0f1115] border border-white/[0.1] rounded px-2 py-1 text-xs font-semibold text-white">
+      <option value="enterprisePortal">Demo Enterprise Portal</option>
+      <option value="cinderellaNews">CINDERELLA NEWS Desk</option>
+      <option value="fintechCloud">CloudCore FinTech SaaS</option>
+    </select>
+    <div class="flex items-center gap-1">
+      <button onclick="setViewport('desktop')" class="px-2 py-1 rounded text-[11px] bg-white/[0.06] text-white">Desktop</button>
+      <button onclick="setViewport('tablet')" class="px-2 py-1 rounded text-[11px] text-[#9aa3b2]">Tablet</button>
+      <button onclick="setViewport('mobile')" class="px-2 py-1 rounded text-[11px] text-[#9aa3b2]">Mobile</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: INTERACTIVE WEB STUDIO (WIX STUDIO / WEBFLOW WORKSPACE)       -->
+  <!-- ===================================================================== -->
+  <main id="viewStudio" class="flex-1 flex overflow-hidden h-[calc(100vh-3.5rem)]">
+
+    <!-- LEFT SIDEBAR: BLOCKS LIBRARY, LAYERS TREE & DESIGN TOKENS -->
+    <aside id="leftSidebar" class="w-72 bg-[#0f1115] border-r border-white/[0.08] flex flex-col shrink-0 z-20">
+      <!-- Sidebar Tabs -->
+      <div class="grid grid-cols-3 border-b border-white/[0.08] bg-[#141a24]/60 text-[11px] font-bold tracking-wide">
+        <button onclick="switchLeftTab('blocks')" id="leftTabBlocks"
+          class="py-2.5 text-center border-b-2 border-[#00c2d4] text-white transition">
+          + BLOCKS
+        </button>
+        <button onclick="switchLeftTab('layers')" id="leftTabLayers"
+          class="py-2.5 text-center border-b-2 border-transparent text-[#9aa3b2] hover:text-white transition">
+          LAYERS (<span id="layerCountBadge">6</span>)
+        </button>
+        <button onclick="switchLeftTab('tokens')" id="leftTabTokens"
+          class="py-2.5 text-center border-b-2 border-transparent text-[#9aa3b2] hover:text-white transition">
+          TOKENS
+        </button>
+      </div>
+
+      <!-- TAB 1: ADD BLOCKS PALETTE -->
+      <div id="leftPanelBlocks" class="flex-1 overflow-y-auto p-3.5 space-y-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2] mb-2">
+            Structure & Navigation
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'header')" onclick="addBlock('header')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-[#00c2d4]/10 text-[#00c2d4] flex items-center justify-center font-mono-code text-xs font-bold">NAV</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Enterprise Header</div>
+                  <div class="text-[11px] text-[#9aa3b2]">Brand logo, links & primary CTA</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'hero')" onclick="addBlock('hero')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-[#00c2d4]/10 text-[#00c2d4] flex items-center justify-center font-mono-code text-xs font-bold">HRO</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Hero Showcase</div>
+                  <div class="text-[11px] text-[#9aa3b2]">Badge, display headline & dual CTAs</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'footer')" onclick="addBlock('footer')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-[#00c2d4]/10 text-[#00c2d4] flex items-center justify-center font-mono-code text-xs font-bold">FTR</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Enterprise Footer</div>
+                  <div class="text-[11px] text-[#9aa3b2]">Multi-column links & governance note</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2] mb-2">
+            Enterprise Data & Content
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'metrics')" onclick="addBlock('metrics')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center font-mono-code text-xs font-bold">KPI</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Metrics & KPI Strip</div>
+                  <div class="text-[11px] text-[#9aa3b2]">4-column executive telemetry cards</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'features')" onclick="addBlock('features')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-violet-500/10 text-violet-400 flex items-center justify-center font-mono-code text-xs font-bold">GRD</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Capabilities Grid</div>
+                  <div class="text-[11px] text-[#9aa3b2]">3-column modular studio cards</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'editorial')" onclick="addBlock('editorial')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono-code text-xs font-bold">NWS</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Editorial News Desk</div>
+                  <div class="text-[11px] text-[#9aa3b2]">CINDERELLA NEWS briefing stream</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'pricing')" onclick="addBlock('pricing')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-mono-code text-xs font-bold">PRC</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Enterprise Tiers</div>
+                  <div class="text-[11px] text-[#9aa3b2]">3-tier licensing & SLA matrix</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+
+            <div draggable="true" ondragstart="handlePaletteDragStart(event, 'cta')" onclick="addBlock('cta')"
+              class="group p-2.5 rounded-lg bg-[#141a24] border border-white/[0.07] hover:border-[#00c2d4]/60 cursor-pointer transition flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded bg-amber-500/10 text-amber-400 flex items-center justify-center font-mono-code text-xs font-bold">CTA</div>
+                <div>
+                  <div class="text-xs font-semibold text-white group-hover:text-[#00c2d4] transition">Conversion Banner</div>
+                  <div class="text-[11px] text-[#9aa3b2]">Lead capture & workspace onboarding</div>
+                </div>
+              </div>
+              <span class="text-xs text-[#9aa3b2] group-hover:text-white">+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[#141a24]/70 border border-white/[0.06] text-[11px] text-[#9aa3b2] leading-relaxed">
+          <strong class="text-white block mb-0.5">Pro Tip:</strong>
+          Click any block to append it, or drag & drop directly onto the canvas. Double-click any text on the canvas to edit inline.
+        </div>
+      </div>
+
+      <!-- TAB 2: LAYERS TREE -->
+      <div id="leftPanelLayers" class="hidden flex-1 overflow-y-auto p-3.5 space-y-2">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2]">DOM Section Outline</span>
+          <button onclick="deselectBlock()" class="text-[11px] text-[#00c2d4] hover:underline">Page Root</button>
+        </div>
+        <div id="layersListContainer" class="space-y-1.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 3: GLOBAL DESIGN TOKENS -->
+      <div id="leftPanelTokens" class="hidden flex-1 overflow-y-auto p-3.5 space-y-5">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2] mb-2">
+            Canvas Surface Theme
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="updateGlobalToken('surfaceMode', 'dark')" id="tokenSurfaceDark"
+              class="p-2.5 rounded-lg border border-[#00c2d4] bg-[#141a24] text-left">
+              <div class="w-full h-4 rounded bg-[#0f1115] border border-white/10 mb-1.5"></div>
+              <div class="text-xs font-semibold text-white">Graphite Dark</div>
+              <div class="text-[10px] text-[#9aa3b2]">#0F1115 Surface</div>
+            </button>
+            <button onclick="updateGlobalToken('surfaceMode', 'light')" id="tokenSurfaceLight"
+              class="p-2.5 rounded-lg border border-white/[0.08] bg-[#141a24] text-left">
+              <div class="w-full h-4 rounded bg-slate-100 border border-slate-300 mb-1.5"></div>
+              <div class="text-xs font-semibold text-white">Editorial Light</div>
+              <div class="text-[10px] text-[#9aa3b2]">#FFFFFF Surface</div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2] mb-2">
+            Brand Accent Token
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="updateGlobalToken('accent', '#00c2d4')" class="p-2 rounded-lg bg-[#141a24] border border-white/[0.08] hover:border-white/30 flex flex-col items-center gap-1">
+              <span class="w-5 h-5 rounded-full bg-[#00c2d4]"></span>
+              <span class="text-[10px] text-[#9aa3b2]">Cyan</span>
+            </button>
+            <button onclick="updateGlobalToken('accent', '#f5a623')" class="p-2 rounded-lg bg-[#141a24] border border-white/[0.08] hover:border-white/30 flex flex-col items-center gap-1">
+              <span class="w-5 h-5 rounded-full bg-[#f5a623]"></span>
+              <span class="text-[10px] text-[#9aa3b2]">Amber</span>
+            </button>
+            <button onclick="updateGlobalToken('accent', '#8b5cf6')" class="p-2 rounded-lg bg-[#141a24] border border-white/[0.08] hover:border-white/30 flex flex-col items-center gap-1">
+              <span class="w-5 h-5 rounded-full bg-[#8b5cf6]"></span>
+              <span class="text-[10px] text-[#9aa3b2]">Violet</span>
+            </button>
+            <button onclick="updateGlobalToken('accent', '#10b981')" class="p-2 rounded-lg bg-[#141a24] border border-white/[0.08] hover:border-white/30 flex flex-col items-center gap-1">
+              <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
+              <span class="text-[10px] text-[#9aa3b2]">Emerald</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2] mb-2">
+            Corner Radius Scale
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="updateGlobalToken('radius', '4px')" class="py-1.5 px-2 rounded bg-[#141a24] border border-white/[0.08] text-xs font-medium text-white hover:border-[#00c2d4]">Sharp (4px)</button>
+            <button onclick="updateGlobalToken('radius', '10px')" class="py-1.5 px-2 rounded bg-[#141a24] border border-white/[0.08] text-xs font-medium text-white hover:border-[#00c2d4]">Modern (10px)</button>
+            <button onclick="updateGlobalToken('radius', '20px')" class="py-1.5 px-2 rounded bg-[#141a24] border border-white/[0.08] text-xs font-medium text-white hover:border-[#00c2d4]">Pill (20px)</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[#141a24] border border-white/[0.08] font-mono-code text-[11px] space-y-1">
+          <div class="text-[#00c2d4] font-semibold mb-1">// Active CSS Tokens</div>
+          <div id="tokenReadout" class="text-[#9aa3b2] leading-relaxed">
+            --brand-accent: #00c2d4;<br>
+            --surface-mode: dark;<br>
+            --radius-base: 10px;
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE CANVAS STAGE -->
+    <section id="canvasStage" class="flex-1 canvas-grid-bg overflow-y-auto p-4 md:p-8 flex flex-col items-center relative" onclick="handleStageBackgroundClick(event)">
+      <!-- Preview Mode Floating Exit Banner -->
+      <div id="previewBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#0f1115]/95 backdrop-blur-md border border-[#00c2d4]/40 px-4 py-2 rounded-full shadow-2xl flex items-center gap-3">
+        <span class="flex items-center gap-2 text-xs font-semibold text-white">
+          <span class="w-2 h-2 rounded-full bg-[#00c2d4] animate-pulse"></span>
+          Interactive Live Preview Mode
+        </span>
+        <button onclick="togglePreviewMode()" class="px-3 py-1 rounded-full bg-[#00c2d4] text-[#041016] text-xs font-bold hover:brightness-110 transition">
+          Back to Editor
+        </button>
+      </div>
+
+      <!-- Canvas Top Meta Strip -->
+      <div id="canvasMetaHeader" class="w-full max-w-[1200px] mb-3 flex items-center justify-between text-[11px] font-mono-code text-[#9aa3b2]">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#141a24] border border-white/[0.08] text-white" id="canvasPageSlug">/enterprise-portal</span>
+          <span id="viewportDimensionLabel">100% Fluid Desktop</span>
+        </div>
+        <div class="hidden sm:block">
+          Click section to inspect · Double-click text to edit inline
+        </div>
+      </div>
+
+      <!-- Responsive Website Viewport Container -->
+      <div id="canvasViewport"
+        ondragover="handleCanvasDragOver(event)"
+        ondrop="handleCanvasDrop(event)"
+        class="canvas-viewport w-full max-w-[1200px] bg-[#0f1115] rounded-xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75)] border border-white/[0.1] overflow-hidden min-h-[680px] flex flex-col">
+        <!-- Rendered Website Sections Injected Here -->
+        <div id="canvasBlocksContainer" class="flex-1 flex flex-col"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: CONTEXT-SENSITIVE PROPERTIES INSPECTOR -->
+    <aside id="rightSidebar" class="w-80 bg-[#0f1115] border-l border-white/[0.08] flex flex-col shrink-0 z-20 hidden lg:flex">
+      <div class="px-4 py-3 border-b border-white/[0.08] bg-[#141a24]/60 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#00c2d4]" id="inspectorCategoryLabel">PAGE GOVERNANCE</div>
+          <div class="text-xs font-bold text-white" id="inspectorTitleLabel">Document Settings</div>
+        </div>
+        <span id="inspectorBlockBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-white/[0.06] text-[#9aa3b2]">ROOT</span>
+      </div>
+
+      <div id="inspectorBody" class="flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- Populated dynamically based on selected block or page root -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CINDERELLA ENTERPRISE PLATFORM ARCHITECTURE HUB               -->
+  <!-- ===================================================================== -->
+  <main id="viewPlatform" class="hidden flex-1 overflow-y-auto bg-[#0f1115]">
+    <!-- Platform Hero -->
+    <section class="relative py-16 md:py-24 px-6 border-b border-white/[0.08] overflow-hidden"
+      style="background: radial-gradient(ellipse 80% 55% at 50% -15%, rgba(0,194,212,0.16), transparent), #0f1115;">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00c2d4]/30 bg-[#00c2d4]/10 text-[#00c2d4] text-[11px] font-bold tracking-widest mb-6">
+          FOUNDATION v1.0 · ENTERPRISE DIGITAL EXPERIENCE PLATFORM
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-5">
+          Build beyond <span class="text-[#00c2d4]">websites</span>.
+        </h1>
+        <p class="max-w-2xl mx-auto text-base md:text-lg text-[#9aa3b2] leading-relaxed mb-8">
+          A complete platform for brand creation, design systems, visual web construction, and enterprise publishing.
+          One platform. Multiple engines. Infinite governed experiences.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <button onclick="switchTopView('studio')"
+            class="px-6 py-3 rounded-lg bg-[#00c2d4] text-[#041016] font-bold text-sm hover:brightness-110 transition shadow-lg shadow-cyan-500/20">
+            Launch Live Web Studio
+          </button>
+          <a href="#platformEnginesSection"
+            class="px-6 py-3 rounded-lg bg-[#141a24] border border-white/[0.1] text-white font-semibold text-sm hover:bg-white/[0.06] transition">
+            Explore 7 Platform Engines
+          </a>
+        </div>
+
+        <!-- Lifecycle Production Flow -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-white/[0.08] text-white">01. Brand</span>
+          <span class="text-[#9aa3b2]">→</span>
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-white/[0.08] text-white">02. Design</span>
+          <span class="text-[#9aa3b2]">→</span>
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-[#00c2d4]/40 text-[#00c2d4]">03. Create</span>
+          <span class="text-[#9aa3b2]">→</span>
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-white/[0.08] text-white">04. Publish</span>
+          <span class="text-[#9aa3b2]">→</span>
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-white/[0.08] text-white">05. Connect</span>
+          <span class="text-[#9aa3b2]">→</span>
+          <span class="px-3.5 py-2 rounded-md bg-[#141a24] border border-white/[0.08] text-white">06. Govern</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Template Starters -->
+    <section class="max-w-6xl mx-auto px-6 py-14 border-b border-white/[0.08]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="text-xs font-bold tracking-widest text-[#00c2d4] uppercase mb-1.5">INSTANT WORKSPACE STARTERS</div>
+          <h2 class="font-display text-2xl md:text-3xl font-extrabold text-white">Launch a pre-architected experience</h2>
+        </div>
+        <p class="text-sm text-[#9aa3b2] max-w-md">
+          Select any enterprise starter below to open it directly inside the interactive Web Studio visual editor.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-[#141a24] border border-white/[0.08] hover:border-[#00c2d4]/50 rounded-xl p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-mono-code font-bold px-2.5 py-1 rounded bg-[#00c2d4]/15 text-[#00c2d4]">PORTAL TEMPLATE</span>
+              <span class="text-xs text-[#9aa3b2]">6 Sections</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Demo Enterprise Portal</h3>
+            <p class="text-sm text-[#9aa3b2] leading-relaxed mb-6">
+              Complete corporate digital platform featuring executive KPI telemetry, modular studio capabilities, and editorial briefings.
+            </p>
+          </div>
+          <button onclick="launchTemplateInStudio('enterprisePortal')"
+            class="w-full py-2.5 rounded-lg bg-[#00c2d4] text-[#041016] font-bold text-xs hover:brightness-110 transition">
+            Open in Web Studio →
+          </button>
+        </div>
+
+        <div class="bg-[#141a24] border border-white/[0.08] hover:border-amber-400/50 rounded-xl p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-mono-code font-bold px-2.5 py-1 rounded bg-amber-500/15 text-amber-400">EDITORIAL ENGINE</span>
+              <span class="text-xs text-[#9aa3b2]">5 Sections</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">CINDERELLA NEWS Desk</h3>
+            <p class="text-sm text-[#9aa3b2] leading-relaxed mb-6">
+              High-density newsroom & intelligence portal built on light editorial surfaces with market metrics and verified dispatches.
+            </p>
+          </div>
+          <button onclick="launchTemplateInStudio('cinderellaNews')"
+            class="w-full py-2.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white font-bold text-xs transition">
+            Open Newsroom in Studio →
+          </button>
+        </div>
+
+        <div class="bg-[#141a24] border border-white/[0.08] hover:border-violet-400/50 rounded-xl p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-mono-code font-bold px-2.5 py-1 rounded bg-violet-500/15 text-violet-400">SAAS PRODUCT</span>
+              <span class="text-xs text-[#9aa3b2]">6 Sections</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">CloudCore FinTech SaaS</h3>
+            <p class="text-sm text-[#9aa3b2] leading-relaxed mb-6">
+              Enterprise infrastructure product site complete with SLA licensing tiers, security metrics, and onboarding conversion flows.
+            </p>
+          </div>
+          <button onclick="launchTemplateInStudio('fintechCloud')"
+            class="w-full py-2.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white font-bold text-xs transition">
+            Open SaaS Site in Studio →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Platform Engines Explorer -->
+    <section id="platformEnginesSection" class="max-w-6xl mx-auto px-6 py-14 border-b border-white/[0.08]">
+      <div class="text-xs font-bold tracking-widest text-[#00c2d4] uppercase mb-1.5">01 — PLATFORM ENGINES</div>
+      <h2 class="font-display text-2xl md:text-3xl font-extrabold text-white mb-3">Specialized studios. Shared contracts.</h2>
+      <p class="text-sm text-[#9aa3b2] max-w-2xl mb-8">
+        Cinderella is architected as an ecosystem of focused engines. Each engine owns its domain while sharing design tokens, component contracts, and governance rules.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="enginesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Governance & Principles -->
+    <section class="max-w-6xl mx-auto px-6 py-14">
+      <div class="text-xs font-bold tracking-widest text-[#00c2d4] uppercase mb-1.5">02 — GOVERNANCE & PRINCIPLES</div>
+      <h2 class="font-display text-2xl md:text-3xl font-extrabold text-white mb-8">Non-negotiable architectural rules</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="bg-[#141a24] border border-white/[0.08] p-4 rounded-lg">
+          <div class="text-xs font-bold text-white mb-1">One Platform, Many Engines</div>
+          <div class="text-xs text-[#9aa3b2]">Specialized studios operating under unified system contracts.</div>
+        </div>
+        <div class="bg-[#141a24] border border-white/[0.08] p-4 rounded-lg">
+          <div class="text-xs font-bold text-white mb-1">Brand Before Interface</div>
+          <div class="text-xs text-[#9aa3b2]">Identity tokens and standards precede screen assembly.</div>
+        </div>
+        <div class="bg-[#141a24] border border-white/[0.08] p-4 rounded-lg">
+          <div class="text-xs font-bold text-white mb-1">Design Once, Reuse Everywhere</div>
+          <div class="text-xs text-[#9aa3b2]">Tokens and components propagate across every product.</div>
+        </div>
+        <div class="bg-[#141a24] border border-white/[0.08] p-4 rounded-lg">
+          <div class="text-xs font-bold text-white mb-1">No Simulated Success</div>
+          <div class="text-xs text-[#9aa3b2]">Honest lifecycle statuses backed by verifiable artifacts.</div>
+        </div>
+        <div class="bg-[#141a24] border border-white/[0.08] p-4 rounded-lg">
+          <div class="text-xs font-bold text-white mb-1">Governed by Evidence</div>
+          <div class="text-xs text-[#9aa3b2]">Auditability, versioning, and strict security boundaries.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EXPORT CLEAN HTML / CSS MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#141a24] border border-white/[0.12] rounded-xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-fade-up">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#0f1115]">
+        <div>
+          <div class="text-[10px] font-mono-code font-bold text-[#00c2d4] uppercase">CINDERELLA PREVIEW EXPORT</div>
+          <h3 class="font-display text-base font-bold text-white">Export HTML Preview</h3>
+        </div>
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg text-[#9aa3b2] hover:text-white hover:bg-white/[0.08]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="p-5 flex-1 overflow-y-auto space-y-3">
+        <p class="text-xs text-[#9aa3b2]">
+          This is a prototype export of the current canvas. It may retain editor-specific markup and external dependencies; review and test it before production use.
+        </p>
+        <textarea id="exportedCodeArea" readonly
+          class="w-full h-80 bg-[#0a0c10] border border-white/[0.1] rounded-lg p-3.5 font-mono-code text-xs text-cyan-200 focus:outline-none select-all leading-relaxed"></textarea>
+      </div>
+      <div class="px-5 py-3.5 border-t border-white/[0.08] bg-[#0f1115] flex items-center justify-between gap-3">
+        <span id="copyFeedbackText" class="text-xs font-semibold text-emerald-400"></span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="copyExportedCode()"
+            class="px-4 py-2 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-semibold transition">
+            Copy HTML to Clipboard
+          </button>
+          <button onclick="downloadExportedHtml()"
+            class="px-4 py-2 rounded-lg bg-[#00c2d4] hover:brightness-110 text-[#041016] text-xs font-bold transition">
+            Download .HTML File
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-[#141a24] border border-[#00c2d4]/40 text-white px-4 py-2.5 rounded-lg shadow-xl text-xs font-semibold flex items-center gap-2 animate-fade-up">
+    <span class="w-2 h-2 rounded-full bg-[#00c2d4]"></span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CINDERELLA ENTERPRISE — STATE ARCHITECTURE & PRESET TEMPLATES
+    // =========================================================================
+
+    const PLATFORM_ENGINES = [
+      { num: "01 · BRAND STUDIO", title: "Identity & Standards", desc: "Brand creation, positioning, logos, color systems, typography, visual language, and governed asset library.", status: "CONCEPT", statusColor: "violet" },
+      { num: "02 · DESIGN STUDIO", title: "Systems & Components", desc: "Design tokens, component library, layout patterns, interaction models, themes, and documentation.", status: "PROTOTYPE", statusColor: "amber" },
+      { num: "03 · WEB STUDIO", title: "Visual Construction", desc: "Page and application builder, product templates, responsive canvas, properties panel, and live preview.", status: "PROTOTYPE", statusColor: "amber" },
+      { num: "04 · EDITORIAL STUDIO", title: "News & Publishing", desc: "CINDERELLA NEWS, Article Builder, newsroom desk, source registry, media integration, and workflows.", status: "PROTOTYPE", statusColor: "amber" },
+      { num: "05 · MEDIA STUDIO", title: "Multimedia Production", desc: "Photo, video, audio, live streams, podcasts, galleries, and enterprise media archive management.", status: "CONCEPT", statusColor: "violet" },
+      { num: "06 · INTEGRATION STUDIO", title: "APIs & Connections", desc: "External systems, data contracts, connectors, webhooks, and governed AI workflow assistance.", status: "CONCEPT", statusColor: "violet" },
+      { num: "07 · GOVERNANCE", title: "Quality & Lifecycle", desc: "Product registry, versioning, approvals, audit logs, security boundaries, and evidence-based tracking.", status: "PROTOTYPE", statusColor: "amber" }
+    ];
+
+    const PRESET_PROJECTS = {
+      enterprisePortal: {
+        pageTitle: "Cinderella Enterprise Portal",
+        pageSlug: "/enterprise-portal",
+        governanceStatus: "APPROVED",
+        tokens: {
+          surfaceMode: "dark",
+          accent: "#00c2d4",
+          radius: "10px"
+        },
+        blocks: [
+          {
+            id: "blk-nav-1",
+            type: "header",
+            name: "Enterprise Navigation",
+            status: "APPROVED",
+            paddingY: 18,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CINDERELLA",
+              brandSuffix: "ENTERPRISE",
+              link1: "Platform",
+              link2: "Solutions",
+              link3: "Editorial",
+              link4: "Governance",
+              ctaText: "Request Access"
+            }
+          },
+          {
+            id: "blk-hero-1",
+            type: "hero",
+            name: "Hero Showcase",
+            status: "APPROVED",
+            paddingY: 84,
+            align: "center",
+            surfaceVariant: "accentGlow",
+            data: {
+              badge: "FOUNDATION v1.0 · ENTERPRISE DXP",
+              headline: "Build beyond websites.",
+              subheadline: "A unified enterprise platform for brand systems, visual application assembly, and governed multi-channel publishing.",
+              primaryBtn: "Explore Architecture",
+              secondaryBtn: "Open Documentation"
+            }
+          },
+          {
+            id: "blk-kpi-1",
+            type: "metrics",
+            name: "Executive KPI Strip",
+            status: "APPROVED",
+            paddingY: 44,
+            align: "center",
+            surfaceVariant: "elevated",
+            data: {
+              stat1Value: "7 Engines",
+              stat1Label: "Unified Studio Ecosystem",
+              stat2Value: "SAMPLE",
+              stat2Label: "Illustrative placeholder",
+              stat3Value: "DEMO",
+              stat3Label: "Illustrative placeholder",
+              stat4Value: "TBD",
+              stat4Label: "Not measured"
+            }
+          },
+          {
+            id: "blk-feat-1",
+            type: "features",
+            name: "Capabilities Grid",
+            status: "APPROVED",
+            paddingY: 68,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              eyebrow: "MODULAR ARCHITECTURE",
+              heading: "Specialized studios. Shared rules.",
+              card1Title: "Design Studio & Tokens",
+              card1Desc: "Define semantic color, typography, and spacing contracts once and propagate them automatically across every digital product.",
+              card2Title: "Visual Web Constructor",
+              card2Desc: "Assemble responsive portals and SaaS interfaces with real-time breakpoint validation and clean semantic HTML output.",
+              card3Title: "Evidence-Based Governance",
+              card3Desc: "Every module tracks lifecycle status, version history, and approval gates so production reflects verified reality."
+            }
+          },
+          {
+            id: "blk-news-1",
+            type: "editorial",
+            name: "Editorial News Desk",
+            status: "APPROVED",
+            paddingY: 64,
+            align: "left",
+            surfaceVariant: "elevated",
+            data: {
+              eyebrow: "CINDERELLA NEWS · LIVE WIRE",
+              heading: "Enterprise Intelligence & Briefings",
+              art1Tag: "ARCHITECTURE",
+              art1Title: "Cinderella Foundation v1.0 establishes unified contract layer across seven studios",
+              art1Meta: "4 min read · Verified Dispatch",
+              art2Tag: "MARKETS & TECH",
+              art2Title: "Global enterprises consolidate fragmented CMS stacks into governed experience platforms",
+              art2Meta: "6 min read · Industry Report",
+              art3Tag: "DESIGN SYSTEMS",
+              art3Title: "Multi-brand token pipelines cut frontend release cycles by 62% in Q4 benchmarks",
+              art3Meta: "3 min read · Engineering Note"
+            }
+          },
+          {
+            id: "blk-ftr-1",
+            type: "footer",
+            name: "Enterprise Footer",
+            status: "APPROVED",
+            paddingY: 44,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CINDERELLA ENTERPRISE",
+              tagline: "One Platform. Multiple Engines. Infinite Experiences.",
+              col1Title: "Platform",
+              col2Title: "Governance",
+              copyright: "© 2026 CINDERELLA Enterprise Digital Experience Platform. All rights reserved."
+            }
+          }
+        ]
+      },
+
+      cinderellaNews: {
+        pageTitle: "CINDERELLA NEWS — Global Intelligence Desk",
+        pageSlug: "/newsroom",
+        governanceStatus: "APPROVED",
+        tokens: {
+          surfaceMode: "light",
+          accent: "#f5a623",
+          radius: "4px"
+        },
+        blocks: [
+          {
+            id: "news-nav-1",
+            type: "header",
+            name: "Newsroom Masthead",
+            status: "APPROVED",
+            paddingY: 16,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CINDERELLA",
+              brandSuffix: "NEWS",
+              link1: "World",
+              link2: "Markets",
+              link3: "Technology",
+              link4: "Industries",
+              ctaText: "Subscribe Briefing"
+            }
+          },
+          {
+            id: "news-hero-1",
+            type: "hero",
+            name: "Lead Editorial Cover",
+            status: "APPROVED",
+            paddingY: 64,
+            align: "left",
+            surfaceVariant: "elevated",
+            data: {
+              badge: "BREAKING · GLOBAL MARKETS & INFRASTRUCTURE",
+              headline: "Sovereign cloud and AI governance reshape enterprise capital allocation.",
+              subheadline: "Comprehensive reporting from our Zurich, London, and Singapore desks on institutional digital transformation.",
+              primaryBtn: "Read Full Investigation",
+              secondaryBtn: "Market Data Terminal"
+            }
+          },
+          {
+            id: "news-feed-1",
+            type: "editorial",
+            name: "Top Dispatches Grid",
+            status: "APPROVED",
+            paddingY: 56,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              eyebrow: "VERIFIED WIRE · UPDATED LIVE",
+              heading: "Latest Executive Dispatches",
+              art1Tag: "CENTRAL BANKS",
+              art1Title: "European industrial leaders accelerate digital twin adoption amid supply chain realignment",
+              art1Meta: "12 mins ago · Frankfurt Bureau",
+              art2Tag: "SEMICONDUCTORS",
+              art2Title: "Next-generation photonic interconnects enter commercial enterprise data center trials",
+              art2Meta: "38 mins ago · Tokyo Desk",
+              art3Tag: "REGULATION",
+              art3Title: "Cross-border data provenance standards gain adoption across financial institutions",
+              art3Meta: "1 hour ago · London Bureau"
+            }
+          },
+          {
+            id: "news-kpi-1",
+            type: "metrics",
+            name: "Market Telemetry Bar",
+            status: "APPROVED",
+            paddingY: 36,
+            align: "center",
+            surfaceVariant: "elevated",
+            data: {
+              stat1Value: "142 Bureaus",
+              stat1Label: "Verified Source Network",
+              stat2Value: "24/7",
+              stat2Label: "Real-Time Wire Coverage",
+              stat3Value: "0% Noise",
+              stat3Label: "Evidence-Checked Reporting",
+              stat4Value: "18 Languages",
+              stat4Label: "Global Distribution"
+            }
+          },
+          {
+            id: "news-ftr-1",
+            type: "footer",
+            name: "Editorial Masthead Footer",
+            status: "APPROVED",
+            paddingY: 40,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CINDERELLA NEWS",
+              tagline: "Powered by CINDERELLA Editorial Studio Engine.",
+              col1Title: "Sections",
+              col2Title: "Editorial Standards",
+              copyright: "© 2026 CINDERELLA NEWS · Verified Journalism & Enterprise Intelligence."
+            }
+          }
+        ]
+      },
+
+      fintechCloud: {
+        pageTitle: "CloudCore — Enterprise Treasury & Settlement Infrastructure",
+        pageSlug: "/cloudcore-saas",
+        governanceStatus: "DRAFT",
+        tokens: {
+          surfaceMode: "dark",
+          accent: "#8b5cf6",
+          radius: "10px"
+        },
+        blocks: [
+          {
+            id: "fin-nav-1",
+            type: "header",
+            name: "CloudCore Header",
+            status: "APPROVED",
+            paddingY: 18,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CLOUDCORE",
+              brandSuffix: "FINTECH",
+              link1: "Infrastructure",
+              link2: "Security",
+              link3: "Pricing",
+              link4: "API Docs",
+              ctaText: "Deploy Sandbox"
+            }
+          },
+          {
+            id: "fin-hero-1",
+            type: "hero",
+            name: "SaaS Hero Banner",
+            status: "APPROVED",
+            paddingY: 84,
+            align: "center",
+            surfaceVariant: "accentGlow",
+            data: {
+              badge: "SOC2 TYPE II · ISO 27001 CERTIFIED",
+              headline: "Programmable treasury rails for global enterprises.",
+              subheadline: "Automate multi-currency liquidity, real-time reconciliation, and deterministic compliance across 60+ jurisdictions.",
+              primaryBtn: "Start Enterprise Trial",
+              secondaryBtn: "Inspect API Reference"
+            }
+          },
+          {
+            id: "fin-prc-1",
+            type: "pricing",
+            name: "Enterprise Licensing Matrix",
+            status: "DRAFT",
+            paddingY: 68,
+            align: "center",
+            surfaceVariant: "elevated",
+            data: {
+              eyebrow: "TRANSPARENT LICENSING",
+              heading: "Engineered for scale and regulatory certainty",
+              tier1Name: "Growth",
+              tier1Price: "$1,490 / mo",
+              tier1Desc: "Up to $25M monthly volume, 5 workspace seats, standard webhook connectors.",
+              tier2Name: "Enterprise",
+              tier2Price: "$4,900 / mo",
+              tier2Desc: "Unlimited transaction volume, dedicated VPC, SLA target not defined, custom approval workflows.",
+              tier3Name: "Sovereign",
+              tier3Price: "Custom",
+              tier3Desc: "Air-gapped single-tenant deployment, hardware HSM keys, Support model TBD."
+            }
+          },
+          {
+            id: "fin-cta-1",
+            type: "cta",
+            name: "Onboarding CTA Banner",
+            status: "APPROVED",
+            paddingY: 56,
+            align: "center",
+            surfaceVariant: "accentGlow",
+            data: {
+              headline: "Ready to modernize your settlement stack?",
+              subheadline: "Provision a governed sandbox environment in under 90 seconds with full API telemetry.",
+              buttonText: "Provision Sandbox Now"
+            }
+          },
+          {
+            id: "fin-ftr-1",
+            type: "footer",
+            name: "CloudCore Footer",
+            status: "APPROVED",
+            paddingY: 40,
+            align: "left",
+            surfaceVariant: "default",
+            data: {
+              brandName: "CLOUDCORE INFRASTRUCTURE",
+              tagline: "Built with CINDERELLA Enterprise Web Studio.",
+              col1Title: "Products",
+              col2Title: "Compliance",
+              copyright: "© 2026 CloudCore Financial Technologies Inc. All rights reserved."
+            }
+          }
+        ]
+      }
+    };
+
+    // Application Runtime State
+    let state = {
+      currentTopView: "studio", // 'studio' | 'platform'
+      currentProjectKey: "enterprisePortal",
+      viewport: "desktop", // 'desktop' | 'tablet' | 'mobile'
+      isPreviewMode: false,
+      leftTab: "blocks", // 'blocks' | 'layers' | 'tokens'
+      selectedBlockId: "blk-hero-1",
+      pageTitle: "",
+      pageSlug: "",
+      governanceStatus: "APPROVED",
+      tokens: {
+        surfaceMode: "dark",
+        accent: "#00c2d4",
+        radius: "10px"
+      },
+      blocks: [],
+      history: [],
+      historyIndex: -1,
+      draggedPaletteType: null,
+      draggedBlockId: null
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPlatformEngines();
+      loadPresetProject("enterprisePortal", false);
+      setupKeyboardShortcuts();
+    });
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.isContentEditable) return;
+        if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          if (e.shiftKey) redoAction();
+          else undoAction();
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "y") {
+          e.preventDefault();
+          redoAction();
+        } else if (e.key === "Escape" && state.isPreviewMode) {
+          togglePreviewMode();
+        }
+      });
+    }
+
+    // =========================================================================
+    // TOP VIEW & PROJECT MANAGEMENT
+    // =========================================================================
+    function switchTopView(viewName) {
+      state.currentTopView = viewName;
+      const viewStudio = document.getElementById("viewStudio");
+      const viewPlatform = document.getElementById("viewPlatform");
+      const btnStudio = document.getElementById("tabBtnStudio");
+      const btnPlatform = document.getElementById("tabBtnPlatform");
+      const toolbarControls = document.getElementById("studioToolbarControls");
+      const mobileSubbar = document.getElementById("mobileStudioSubbar");
+
+      if (viewName === "studio") {
+        viewStudio.classList.remove("hidden");
+        viewPlatform.classList.add("hidden");
+        toolbarControls.classList.remove("hidden");
+        toolbarControls.classList.add("xl:flex");
+        mobileSubbar.classList.remove("hidden");
+
+        btnStudio.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-[#00c2d4] text-[#041016]";
+        btnPlatform.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-[#9aa3b2] hover:text-white";
+      } else {
+        if (state.isPreviewMode) togglePreviewMode();
+        viewStudio.classList.add("hidden");
+        viewPlatform.classList.remove("hidden");
+        toolbarControls.classList.add("hidden");
+        toolbarControls.classList.remove("xl:flex");
+        mobileSubbar.classList.add("hidden");
+
+        btnPlatform.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-[#00c2d4] text-[#041016]";
+        btnStudio.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-[#9aa3b2] hover:text-white";
+      }
+    }
+
+    function launchTemplateInStudio(templateKey) {
+      document.getElementById("projectSelector").value = templateKey;
+      const mobileSel = document.getElementById("projectSelectorMobile");
+      if (mobileSel) mobileSel.value = templateKey;
+      loadPresetProject(templateKey, true);
+      switchTopView("studio");
+    }
+
+    function loadPresetProject(key, notify = true) {
+      const preset = JSON.parse(JSON.stringify(PRESET_PROJECTS[key]));
+      if (!preset) return;
+
+      state.currentProjectKey = key;
+      state.pageTitle = preset.pageTitle;
+      state.pageSlug = preset.pageSlug;
+      state.governanceStatus = preset.governanceStatus;
+      state.tokens = preset.tokens;
+      state.blocks = preset.blocks;
+      state.selectedBlockId = state.blocks.length > 1 ? state.blocks[1].id : (state.blocks[0]?.id || null);
+
+      state.history = [];
+      state.historyIndex = -1;
+      pushHistorySnapshot();
+
+      renderAll();
+      if (notify) showToast(`Loaded project: ${preset.pageTitle}`);
+    }
+
+    // =========================================================================
+    // HISTORY STACK (UNDO / REDO)
+    // =========================================================================
+    function pushHistorySnapshot() {
+      const snapshot = JSON.stringify({
+        pageTitle: state.pageTitle,
+        pageSlug: state.pageSlug,
+        governanceStatus: state.governanceStatus,
+        tokens: state.tokens,
+        blocks: state.blocks,
+        selectedBlockId: state.selectedBlockId
+      });
+
+      if (state.history[state.historyIndex] === snapshot) return;
+      if (state.historyIndex < state.history.length - 1) {
+        state.history = state.history.slice(0, state.historyIndex + 1);
+      }
+      state.history.push(snapshot);
+      if (state.history.length > 30) state.history.shift();
+      state.historyIndex = state.history.length - 1;
+      updateHistoryButtons();
+    }
+
+    function undoAction() {
+      if (state.historyIndex <= 0) return;
+      state.historyIndex--;
+      restoreSnapshot(state.history[state.historyIndex]);
+      showToast("Undid last change");
+    }
+
+    function redoAction() {
+      if (state.historyIndex >= state.history.length - 1) return;
+      state.historyIndex++;
+      restoreSnapshot(state.history[state.historyIndex]);
+      showToast("Redid change");
+    }
+
+    function restoreSnapshot(jsonStr) {
+      const snap = JSON.parse(jsonStr);
+      state.pageTitle = snap.pageTitle;
+      state.pageSlug = snap.pageSlug;
+      state.governanceStatus = snap.governanceStatus;
+      state.tokens = snap.tokens;
+      state.blocks = snap.blocks;
+      state.selectedBlockId = snap.selectedBlockId;
+      updateHistoryButtons();
+      renderAll();
+    }
+
+    function updateHistoryButtons() {
+      const btnUndo = document.getElementById("btnUndo");
+      const btnRedo = document.getElementById("btnRedo");
+      if (btnUndo) btnUndo.disabled = state.historyIndex <= 0;
+      if (btnRedo) btnRedo.disabled = state.historyIndex >= state.history.length - 1;
+    }
+
+    // =========================================================================
+    // VIEWPORT & PREVIEW MODE CONTROLS
+    // =========================================================================
+    function setViewport(mode) {
+      state.viewport = mode;
+      const vp = document.getElementById("canvasViewport");
+      const label = document.getElementById("viewportDimensionLabel");
+
+      ["vpDesktop", "vpTablet", "vpMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = "px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 text-[#9aa3b2] hover:text-white transition";
+        }
+      });
+
+      if (mode === "desktop") {
+        vp.style.width = "100%";
+        vp.style.maxWidth = "1200px";
+        label.textContent = "100% Fluid Desktop";
+        document.getElementById("vpDesktop").className = "px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 bg-white/[0.1] text-white transition";
+      } else if (mode === "tablet") {
+        vp.style.width = "768px";
+        vp.style.maxWidth = "100%";
+        label.textContent = "768px · Tablet Breakpoint";
+        document.getElementById("vpTablet").className = "px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 bg-white/[0.1] text-white transition";
+      } else if (mode === "mobile") {
+        vp.style.width = "375px";
+        vp.style.maxWidth = "100%";
+        label.textContent = "375px · Mobile Breakpoint";
+        document.getElementById("vpMobile").className = "px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 bg-white/[0.1] text-white transition";
+      }
+      renderCanvas();
+    }
+
+    function togglePreviewMode() {
+      state.isPreviewMode = !state.isPreviewMode;
+      const leftSidebar = document.getElementById("leftSidebar");
+      const rightSidebar = document.getElementById("rightSidebar");
+      const previewBanner = document.getElementById("previewBanner");
+      const canvasMeta = document.getElementById("canvasMetaHeader");
+      const previewBtnLabel = document.getElementById("previewBtnLabel");
+
+      if (state.isPreviewMode) {
+        leftSidebar.classList.add("hidden");
+        rightSidebar.classList.add("hidden");
+        rightSidebar.classList.remove("lg:flex");
+        previewBanner.classList.remove("hidden");
+        canvasMeta.classList.add("hidden");
+        previewBtnLabel.textContent = "Exit Preview";
+      } else {
+        leftSidebar.classList.remove("hidden");
+        rightSidebar.classList.add("lg:flex");
+        previewBanner.classList.add("hidden");
+        canvasMeta.classList.remove("hidden");
+        previewBtnLabel.textContent = "Live Preview";
+      }
+      renderCanvas();
+    }
+
+    // =========================================================================
+    // LEFT SIDEBAR TABS & DESIGN TOKENS
+    // =========================================================================
+    function switchLeftTab(tab) {
+      state.leftTab = tab;
+      ["blocks", "layers", "tokens"].forEach(t => {
+        const btn = document.getElementById(`leftTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const panel = document.getElementById(`leftPanel${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          btn.className = "py-2.5 text-center border-b-2 border-[#00c2d4] text-white transition";
+          panel.classList.remove("hidden");
+        } else {
+          btn.className = "py-2.5 text-center border-b-2 border-transparent text-[#9aa3b2] hover:text-white transition";
+          panel.classList.add("hidden");
+        }
+      });
+    }
+
+    function updateGlobalToken(key, value) {
+      state.tokens[key] = value;
+      pushHistorySnapshot();
+      renderAll();
+      showToast(`Updated design token: ${key} → ${value}`);
+    }
+
+    function syncTokenUI() {
+      const darkBtn = document.getElementById("tokenSurfaceDark");
+      const lightBtn = document.getElementById("tokenSurfaceLight");
+      if (darkBtn && lightBtn) {
+        darkBtn.className = state.tokens.surfaceMode === "dark"
+          ? "p-2.5 rounded-lg border-2 border-[#00c2d4] bg-[#141a24] text-left"
+          : "p-2.5 rounded-lg border border-white/[0.08] bg-[#141a24] text-left opacity-70";
+        lightBtn.className = state.tokens.surfaceMode === "light"
+          ? "p-2.5 rounded-lg border-2 border-[#00c2d4] bg-[#141a24] text-left"
+          : "p-2.5 rounded-lg border border-white/[0.08] bg-[#141a24] text-left opacity-70";
+      }
+
+      const readout = document.getElementById("tokenReadout");
+      if (readout) {
+        readout.innerHTML = `--brand-accent: ${state.tokens.accent};<br>--surface-mode: ${state.tokens.surfaceMode};<br>--radius-base: ${state.tokens.radius};`;
+      }
+    }
+
+    // =========================================================================
+    // BLOCK FACTORY, SELECTION, REORDERING & DRAG-AND-DROP
+    // =========================================================================
+    function createBlockBlueprint(type) {
+      const uid = "blk-" + type + "-" + Math.floor(1000 + Math.random() * 9000);
+      const blueprints = {
+        header: {
+          id: uid, type: "header", name: "Enterprise Header", status: "APPROVED",
+          paddingY: 18, align: "left", surfaceVariant: "default",
+          data: {
+            brandName: "CINDERELLA", brandSuffix: "STUDIO",
+            link1: "Overview", link2: "Capabilities", link3: "Intelligence", link4: "Contact",
+            ctaText: "Get Started"
+          }
+        },
+        hero: {
+          id: uid, type: "hero", name: "Hero Showcase", status: "APPROVED",
+          paddingY: 80, align: "center", surfaceVariant: "accentGlow",
+          data: {
+            badge: "ENTERPRISE RELEASE",
+            headline: "Architect digital experiences at scale.",
+            subheadline: "Unify brand governance, modular design tokens, and multi-channel publishing in one workspace.",
+            primaryBtn: "Launch Workspace",
+            secondaryBtn: "View Architecture"
+          }
+        },
+        metrics: {
+          id: uid, type: "metrics", name: "Metrics & KPI Strip", status: "APPROVED",
+          paddingY: 44, align: "center", surfaceVariant: "elevated",
+          data: {
+            stat1Value: "TBD", stat1Label: "Availability target not set",
+            stat2Value: "TBD", stat2Label: "No benchmark established",
+            stat3Value: "DEMO", stat3Label: "Design Token Coverage",
+            stat4Value: "PLANNED", stat4Label: "Governance roadmap"
+          }
+        },
+        features: {
+          id: uid, type: "features", name: "Capabilities Grid", status: "APPROVED",
+          paddingY: 68, align: "left", surfaceVariant: "default",
+          data: {
+            eyebrow: "CORE CAPABILITIES",
+            heading: "Engineered for enterprise velocity",
+            card1Title: "Tokenized Design Systems",
+            card1Desc: "Maintain strict visual consistency across dozens of regional portals and digital products.",
+            card2Title: "Composable Page Assembly",
+            card2Desc: "Empower product teams to launch governed pages without waiting on custom frontend sprints.",
+            card3Title: "Audit & Lifecycle Control",
+            card3Desc: "Track approval states, version snapshots, and clean semantic HTML exports out of the box."
+          }
+        },
+        editorial: {
+          id: uid, type: "editorial", name: "Editorial News Desk", status: "APPROVED",
+          paddingY: 64, align: "left", surfaceVariant: "elevated",
+          data: {
+            eyebrow: "CINDERELLA NEWS · BRIEFING",
+            heading: "Latest Intelligence & Dispatches",
+            art1Tag: "STRATEGY",
+            art1Title: "How leading enterprises unify brand governance and digital publishing pipelines",
+            art1Meta: "5 min read · Executive Brief",
+            art2Tag: "SYSTEMS",
+            art2Title: "Zero-drift design tokens: bridging visual constructors and production codebases",
+            art2Meta: "4 min read · Architecture",
+            art3Tag: "OPERATIONS",
+            art3Title: "Evidence-based product registries replace static documentation in modern DXP teams",
+            art3Meta: "6 min read · Governance"
+          }
+        },
+        pricing: {
+          id: uid, type: "pricing", name: "Enterprise Tiers", status: "DRAFT",
+          paddingY: 68, align: "center", surfaceVariant: "default",
+          data: {
+            eyebrow: "LICENSING & PLANS",
+            heading: "Predictable enterprise scaling",
+            tier1Name: "Team Studio", tier1Price: "$490 / mo",
+            tier1Desc: "Core visual builder, shared token library, and up to 10 workspace editors.",
+            tier2Name: "Enterprise DXP", tier2Price: "$1,890 / mo",
+            tier2Desc: "All 7 studio engines, custom governance workflows, SSO, and SLA target not defined.",
+            tier3Name: "Global Federation", tier3Price: "Custom",
+            tier3Desc: "Multi-brand federation, dedicated infrastructure, and principal solution engineering."
+          }
+        },
+        cta: {
+          id: uid, type: "cta", name: "Conversion Banner", status: "APPROVED",
+          paddingY: 56, align: "center", surfaceVariant: "accentGlow",
+          data: {
+            headline: "Build your next flagship digital product.",
+            subheadline: "Start with governed design tokens and deploy production-ready experiences in minutes.",
+            buttonText: "Enter Enterprise Studio"
+          }
+        },
+        footer: {
+          id: uid, type: "footer", name: "Enterprise Footer", status: "APPROVED",
+          paddingY: 44, align: "left", surfaceVariant: "default",
+          data: {
+            brandName: "CINDERELLA ENTERPRISE",
+            tagline: "One Platform. Multiple Engines. Infinite Experiences.",
+            col1Title: "Studios",
+            col2Title: "Governance",
+            copyright: "© 2026 CINDERELLA Enterprise Platform. All rights reserved."
+          }
+        }
+      };
+      return blueprints[type];
+    }
+
+    function addBlock(type, insertIndex = null) {
+      const newBlock = createBlockBlueprint(type);
+      if (!newBlock) return;
+      if (insertIndex !== null && insertIndex >= 0 && insertIndex <= state.blocks.length) {
+        state.blocks.splice(insertIndex, 0, newBlock);
+      } else {
+        state.blocks.push(newBlock);
+      }
+      state.selectedBlockId = newBlock.id;
+      pushHistorySnapshot();
+      renderAll();
+      showToast(`Added ${newBlock.name}`);
+    }
+
+    function selectBlock(id, event) {
+      if (event) event.stopPropagation();
+      if (state.isPreviewMode) return;
+      state.selectedBlockId = id;
+      renderAll();
+    }
+
+    function deselectBlock() {
+      state.selectedBlockId = null;
+      renderAll();
+    }
+
+    function handleStageBackgroundClick(event) {
+      if (event.target.id === "canvasStage") {
+        deselectBlock();
+      }
+    }
+
+    function moveBlock(id, direction, event) {
+      if (event) event.stopPropagation();
+      const idx = state.blocks.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= state.blocks.length) return;
+      const [moved] = state.blocks.splice(idx, 1);
+      state.blocks.splice(targetIdx, 0, moved);
+      pushHistorySnapshot();
+      renderAll();
+    }
+
+    function duplicateBlock(id, event) {
+      if (event) event.stopPropagation();
+      const idx = state.blocks.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      const clone = JSON.parse(JSON.stringify(state.blocks[idx]));
+      clone.id = "blk-" + clone.type + "-" + Math.floor(1000 + Math.random() * 9000);
+      clone.name = clone.name + " (Copy)";
+      state.blocks.splice(idx + 1, 0, clone);
+      state.selectedBlockId = clone.id;
+      pushHistorySnapshot();
+      renderAll();
+      showToast("Section duplicated");
+    }
+
+    function deleteBlock(id, event) {
+      if (event) event.stopPropagation();
+      const idx = state.blocks.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      state.blocks.splice(idx, 1);
+      if (state.selectedBlockId === id) {
+        state.selectedBlockId = state.blocks[idx]?.id || state.blocks[idx - 1]?.id || null;
+      }
+      pushHistorySnapshot();
+      renderAll();
+      showToast("Section removed");
+    }
+
+    // Drag and Drop Handlers
+    function handlePaletteDragStart(event, blockType) {
+      state.draggedPaletteType = blockType;
+      state.draggedBlockId = null;
+      event.dataTransfer.effectAllowed = "copy";
+    }
+
+    function handleBlockDragStart(event, blockId) {
+      if (state.isPreviewMode) return;
+      state.draggedBlockId = blockId;
+      state.draggedPaletteType = null;
+      event.dataTransfer.effectAllowed = "move";
+    }
+
+    function handleBlockDragOver(event, targetBlockId) {
+      if (state.isPreviewMode) return;
+      event.preventDefault();
+      const el = event.currentTarget;
+      const rect = el.getBoundingClientRect();
+      const isTopHalf = (event.clientY - rect.top) < rect.height / 2;
+      el.classList.remove("drag-over-top", "drag-over-bottom");
+      el.classList.add(isTopHalf ? "drag-over-top" : "drag-over-bottom");
+    }
+
+    function handleBlockDragLeave(event) {
+      event.currentTarget.classList.remove("drag-over-top", "drag-over-bottom");
+    }
+
+    function handleBlockDrop(event, targetBlockId) {
+      if (state.isPreviewMode) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const el = event.currentTarget;
+      const rect = el.getBoundingClientRect();
+      const isTopHalf = (event.clientY - rect.top) < rect.height / 2;
+      el.classList.remove("drag-over-top", "drag-over-bottom");
+
+      let targetIndex = state.blocks.findIndex(b => b.id === targetBlockId);
+      if (!isTopHalf) targetIndex++;
+
+      if (state.draggedPaletteType) {
+        addBlock(state.draggedPaletteType, targetIndex);
+        state.draggedPaletteType = null;
+      } else if (state.draggedBlockId && state.draggedBlockId !== targetBlockId) {
+        const fromIndex = state.blocks.findIndex(b => b.id === state.draggedBlockId);
+        if (fromIndex !== -1) {
+          const [moved] = state.blocks.splice(fromIndex, 1);
+          if (fromIndex < targetIndex) targetIndex--;
+          state.blocks.splice(targetIndex, 0, moved);
+          state.selectedBlockId = moved.id;
+          pushHistorySnapshot();
+          renderAll();
+        }
+        state.draggedBlockId = null;
+      }
+    }
+
+    function handleCanvasDragOver(event) {
+      event.preventDefault();
+    }
+
+    function handleCanvasDrop(event) {
+      event.preventDefault();
+      if (state.draggedPaletteType) {
+        addBlock(state.draggedPaletteType);
+        state.draggedPaletteType = null;
+      }
+    }
+
+    // Inline Double-Click Text Editing
+    function handleInlineTextBlur(blockId, fieldKey, el) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      const newVal = el.innerText.trim();
+      if (newVal && block.data[fieldKey] !== newVal) {
+        block.data[fieldKey] = newVal;
+        pushHistorySnapshot();
+        renderInspector();
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: CANVAS, LAYERS, INSPECTOR & PLATFORM ENGINES
+    // =========================================================================
+    function renderAll() {
+      syncTokenUI();
+      document.getElementById("canvasPageSlug").textContent = state.pageSlug;
+      document.getElementById("layerCountBadge").textContent = state.blocks.length;
+      renderCanvas();
+      renderLayersTree();
+      renderInspector();
+    }
+
+    function renderCanvas() {
+      const container = document.getElementById("canvasBlocksContainer");
+      const viewport = document.getElementById("canvasViewport");
+      const isDark = state.tokens.surfaceMode === "dark";
+      const accent = state.tokens.accent;
+      const radius = state.tokens.radius;
+      const isMobile = state.viewport === "mobile";
+      const isTablet = state.viewport === "tablet";
+
+      viewport.style.backgroundColor = isDark ? "#0f1115" : "#ffffff";
+      viewport.style.color = isDark ? "#e8eaed" : "#0f172a";
+
+      if (state.blocks.length === 0) {
+        container.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-12 text-center min-h-[420px]">
+            <div class="w-12 h-12 rounded-xl bg-[#00c2d4]/15 text-[#00c2d4] flex items-center justify-center font-bold text-xl mb-3">+</div>
+            <h3 class="font-display text-lg font-bold mb-1">Empty Enterprise Canvas</h3>
+            <p class="text-xs opacity-70 max-w-sm mb-4">Click any component block from the left studio panel or drag it onto this canvas to begin building.</p>
+            <button onclick="addBlock('hero')" class="px-4 py-2 rounded-lg text-xs font-bold text-[#041016]" style="background:${accent}">Insert Hero Showcase</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.blocks.map((block, index) => {
+        const isSelected = !state.isPreviewMode && state.selectedBlockId === block.id;
+        const selectedClass = isSelected ? "is-selected" : "";
+        const previewClass = state.isPreviewMode ? "preview-mode" : "";
+
+        // Surface Styling
+        let bgStyle = isDark ? "#0f1115" : "#ffffff";
+        if (block.surfaceVariant === "elevated") {
+          bgStyle = isDark ? "#141a24" : "#f8fafc";
+        } else if (block.surfaceVariant === "accentGlow") {
+          bgStyle = isDark
+            ? `radial-gradient(ellipse 75% 55% at 50% 0%, ${accent}24, transparent), #0f1115`
+            : `radial-gradient(ellipse 75% 55% at 50% 0%, ${accent}18, transparent), #ffffff`;
+        }
+
+        const borderColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.09)";
+        const mutedText = isDark ? "#9aa3b2" : "#475569";
+        const cardBg = isDark ? "#141a24" : "#f8fafc";
+        const alignClass = block.align === "center" ? "text-center items-center" : "text-left items-start";
+        const editableAttr = state.isPreviewMode ? "" : `contenteditable="true"`;
+
+        // Floating Action Toolbar when Selected
+        const floatingToolbar = isSelected ? `
+          <div onclick="event.stopPropagation()"
+            class="absolute top-2 right-2 z-30 flex items-center gap-1 bg-[#0f1115] text-white border border-[#00c2d4]/50 rounded-md px-2 py-1 shadow-xl text-[11px] font-semibold">
+            <span class="text-[#00c2d4] font-mono-code mr-1.5 uppercase">${block.type}</span>
+            <button onclick="moveBlock('${block.id}', -1, event)" ${index === 0 ? "disabled" : ""} title="Move Up" class="p-1 hover:bg-white/10 rounded disabled:opacity-30">↑</button>
+            <button onclick="moveBlock('${block.id}', 1, event)" ${index === state.blocks.length - 1 ? "disabled" : ""} title="Move Down" class="p-1 hover:bg-white/10 rounded disabled:opacity-30">↓</button>
+            <button onclick="duplicateBlock('${block.id}', event)" title="Duplicate" class="p-1 hover:bg-white/10 rounded">⧉</button>
+            <button onclick="deleteBlock('${block.id}', event)" title="Delete" class="p-1 hover:bg-rose-500/20 text-rose-400 rounded">✕</button>
+          </div>
+        ` : "";
+
+        let innerHtml = "";
+
+        if (block.type === "header") {
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6 flex items-center justify-between gap-4">
+              <div class="font-display font-extrabold text-base tracking-tight flex items-center gap-1.5">
+                <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','brandName',this)">${escapeHtml(block.data.brandName)}</span>
+                <span style="color:${accent}" ${editableAttr} onblur="handleInlineTextBlur('${block.id}','brandSuffix',this)">${escapeHtml(block.data.brandSuffix)}</span>
+              </div>
+              ${!isMobile ? `
+                <div class="flex items-center gap-6 text-xs font-medium" style="color:${mutedText}">
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','link1',this)">${escapeHtml(block.data.link1)}</span>
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','link2',this)">${escapeHtml(block.data.link2)}</span>
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','link3',this)">${escapeHtml(block.data.link3)}</span>
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','link4',this)">${escapeHtml(block.data.link4)}</span>
+                </div>
+              ` : ""}
+              <button onclick="if(state.isPreviewMode) showToast('CTA Triggered: ${escapeHtml(block.data.ctaText)}')"
+                style="background:${accent}; border-radius:${radius}; color:#041016;"
+                class="px-3.5 py-1.5 text-xs font-bold shadow-sm">
+                <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','ctaText',this)">${escapeHtml(block.data.ctaText)}</span>
+              </button>
+            </div>
+          `;
+        } else if (block.type === "hero") {
+          const titleSize = isMobile ? "text-3xl" : (isTablet ? "text-4xl" : "text-5xl");
+          innerHtml = `
+            <div class="max-w-4xl mx-auto px-6 flex flex-col ${alignClass}">
+              <div style="border-color:${accent}55; background:${accent}18; color:${accent}; border-radius:999px;"
+                class="inline-block border px-3 py-1 text-[11px] font-bold tracking-widest mb-5">
+                <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','badge',this)">${escapeHtml(block.data.badge)}</span>
+              </div>
+              <h1 class="font-display ${titleSize} font-extrabold tracking-tight leading-[1.1] mb-4"
+                ${editableAttr} onblur="handleInlineTextBlur('${block.id}','headline',this)">${escapeHtml(block.data.headline)}</h1>
+              <p class="text-sm md:text-base max-w-2xl leading-relaxed mb-7" style="color:${mutedText}"
+                ${editableAttr} onblur="handleInlineTextBlur('${block.id}','subheadline',this)">${escapeHtml(block.data.subheadline)}</p>
+              <div class="flex flex-wrap gap-3 ${block.align === 'center' ? 'justify-center' : 'justify-start'}">
+                <button onclick="if(state.isPreviewMode) showToast('Action: ${escapeHtml(block.data.primaryBtn)}')"
+                  style="background:${accent}; border-radius:${radius}; color:#041016;"
+                  class="px-5 py-2.5 text-xs font-bold shadow-md">
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','primaryBtn',this)">${escapeHtml(block.data.primaryBtn)}</span>
+                </button>
+                <button onclick="if(state.isPreviewMode) showToast('Action: ${escapeHtml(block.data.secondaryBtn)}')"
+                  style="border-color:${borderColor}; border-radius:${radius};"
+                  class="px-5 py-2.5 text-xs font-semibold border">
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','secondaryBtn',this)">${escapeHtml(block.data.secondaryBtn)}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (block.type === "metrics") {
+          const cols = isMobile ? "grid-cols-2" : "grid-cols-4";
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6">
+              <div class="grid ${cols} gap-4">
+                ${[1, 2, 3, 4].map(n => `
+                  <div style="background:${cardBg}; border-color:${borderColor}; border-radius:${radius};" class="p-5 border text-center">
+                    <div class="font-display text-2xl font-extrabold mb-1" style="color:${accent}"
+                      ${editableAttr} onblur="handleInlineTextBlur('${block.id}','stat${n}Value',this)">${escapeHtml(block.data[`stat${n}Value`])}</div>
+                    <div class="text-xs font-medium" style="color:${mutedText}"
+                      ${editableAttr} onblur="handleInlineTextBlur('${block.id}','stat${n}Label',this)">${escapeHtml(block.data[`stat${n}Label`])}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (block.type === "features") {
+          const cols = isMobile ? "grid-cols-1" : "grid-cols-3";
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6">
+              <div class="mb-8 ${block.align === 'center' ? 'text-center' : 'text-left'}">
+                <div class="text-[11px] font-bold tracking-widest uppercase mb-1.5" style="color:${accent}"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','eyebrow',this)">${escapeHtml(block.data.eyebrow)}</div>
+                <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-tight"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','heading',this)">${escapeHtml(block.data.heading)}</h2>
+              </div>
+              <div class="grid ${cols} gap-5">
+                ${[1, 2, 3].map(n => `
+                  <div style="background:${cardBg}; border-color:${borderColor}; border-radius:${radius};" class="p-6 border">
+                    <div class="w-8 h-8 mb-4 flex items-center justify-center font-mono-code text-xs font-bold"
+                      style="background:${accent}18; color:${accent}; border-radius:${radius};">0${n}</div>
+                    <h3 class="font-display text-base font-bold mb-2"
+                      ${editableAttr} onblur="handleInlineTextBlur('${block.id}','card${n}Title',this)">${escapeHtml(block.data[`card${n}Title`])}</h3>
+                    <p class="text-xs leading-relaxed" style="color:${mutedText}"
+                      ${editableAttr} onblur="handleInlineTextBlur('${block.id}','card${n}Desc',this)">${escapeHtml(block.data[`card${n}Desc`])}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (block.type === "editorial") {
+          const cols = isMobile ? "grid-cols-1" : "grid-cols-3";
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6">
+              <div class="flex flex-wrap items-end justify-between gap-2 mb-7 pb-3 border-b" style="border-color:${borderColor}">
+                <div>
+                  <div class="text-[11px] font-bold tracking-widest uppercase mb-1" style="color:${accent}"
+                    ${editableAttr} onblur="handleInlineTextBlur('${block.id}','eyebrow',this)">${escapeHtml(block.data.eyebrow)}</div>
+                  <h2 class="font-display text-2xl font-extrabold tracking-tight"
+                    ${editableAttr} onblur="handleInlineTextBlur('${block.id}','heading',this)">${escapeHtml(block.data.heading)}</h2>
+                </div>
+                <span class="text-[11px] font-mono-code" style="color:${mutedText}">EDITORIAL STUDIO FEED</span>
+              </div>
+              <div class="grid ${cols} gap-5">
+                ${[1, 2, 3].map(n => `
+                  <article style="background:${cardBg}; border-color:${borderColor}; border-radius:${radius};" class="p-5 border flex flex-col justify-between">
+                    <div>
+                      <div class="text-[10px] font-bold tracking-wider uppercase mb-2" style="color:${accent}"
+                        ${editableAttr} onblur="handleInlineTextBlur('${block.id}','art${n}Tag',this)">${escapeHtml(block.data[`art${n}Tag`])}</div>
+                      <h3 class="font-display text-sm font-bold leading-snug mb-3"
+                        ${editableAttr} onblur="handleInlineTextBlur('${block.id}','art${n}Title',this)">${escapeHtml(block.data[`art${n}Title`])}</h3>
+                    </div>
+                    <div class="text-[11px] pt-3 border-t" style="border-color:${borderColor}; color:${mutedText}"
+                      ${editableAttr} onblur="handleInlineTextBlur('${block.id}','art${n}Meta',this)">${escapeHtml(block.data[`art${n}Meta`])}</div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (block.type === "pricing") {
+          const cols = isMobile ? "grid-cols-1" : "grid-cols-3";
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6">
+              <div class="text-center mb-9">
+                <div class="text-[11px] font-bold tracking-widest uppercase mb-1.5" style="color:${accent}"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','eyebrow',this)">${escapeHtml(block.data.eyebrow)}</div>
+                <h2 class="font-display text-2xl md:text-3xl font-extrabold"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','heading',this)">${escapeHtml(block.data.heading)}</h2>
+              </div>
+              <div class="grid ${cols} gap-5">
+                ${[1, 2, 3].map(n => {
+                  const isFeatured = n === 2;
+                  return `
+                    <div style="background:${cardBg}; border-color:${isFeatured ? accent : borderColor}; border-radius:${radius};"
+                      class="p-6 border ${isFeatured ? 'border-2 shadow-lg' : ''} flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="font-display font-bold text-base"
+                            ${editableAttr} onblur="handleInlineTextBlur('${block.id}','tier${n}Name',this)">${escapeHtml(block.data[`tier${n}Name`])}</span>
+                          ${isFeatured ? `<span style="background:${accent}; color:#041016;" class="text-[10px] font-bold px-2 py-0.5 rounded">RECOMMENDED</span>` : ""}
+                        </div>
+                        <div class="font-display text-2xl font-extrabold my-3"
+                          ${editableAttr} onblur="handleInlineTextBlur('${block.id}','tier${n}Price',this)">${escapeHtml(block.data[`tier${n}Price`])}</div>
+                        <p class="text-xs leading-relaxed mb-6" style="color:${mutedText}"
+                          ${editableAttr} onblur="handleInlineTextBlur('${block.id}','tier${n}Desc',this)">${escapeHtml(block.data[`tier${n}Desc`])}</p>
+                      </div>
+                      <button onclick="if(state.isPreviewMode) showToast('Selected Tier: ${escapeHtml(block.data[`tier${n}Name`])}')"
+                        style="background:${isFeatured ? accent : 'transparent'}; color:${isFeatured ? '#041016' : 'inherit'}; border-color:${borderColor}; border-radius:${radius};"
+                        class="w-full py-2 text-xs font-bold ${isFeatured ? '' : 'border'}">
+                        Select Plan
+                      </button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        } else if (block.type === "cta") {
+          innerHtml = `
+            <div class="max-w-4xl mx-auto px-6 text-center">
+              <div style="background:${cardBg}; border-color:${accent}44; border-radius:${radius};" class="p-8 md:p-10 border">
+                <h2 class="font-display text-2xl md:text-3xl font-extrabold mb-3"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','headline',this)">${escapeHtml(block.data.headline)}</h2>
+                <p class="text-sm max-w-xl mx-auto mb-6" style="color:${mutedText}"
+                  ${editableAttr} onblur="handleInlineTextBlur('${block.id}','subheadline',this)">${escapeHtml(block.data.subheadline)}</p>
+                <button onclick="if(state.isPreviewMode) showToast('Conversion Triggered!')"
+                  style="background:${accent}; color:#041016; border-radius:${radius};"
+                  class="px-6 py-3 text-xs font-bold shadow-md">
+                  <span ${editableAttr} onblur="handleInlineTextBlur('${block.id}','buttonText',this)">${escapeHtml(block.data.buttonText)}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (block.type === "footer") {
+          innerHtml = `
+            <div class="max-w-6xl mx-auto px-6">
+              <div class="flex flex-col md:flex-row justify-between gap-6 pb-6 border-b" style="border-color:${borderColor}">
+                <div>
+                  <div class="font-display font-extrabold text-sm mb-1"
+                    ${editableAttr} onblur="handleInlineTextBlur('${block.id}','brandName',this)">${escapeHtml(block.data.brandName)}</div>
+                  <div class="text-xs" style="color:${mutedText}"
+                    ${editableAttr} onblur="handleInlineTextBlur('${block.id}','tagline',this)">${escapeHtml(block.data.tagline)}</div>
+                </div>
+                <div class="flex gap-8 text-xs">
+                  <div>
+                    <div class="font-bold mb-1.5" ${editableAttr} onblur="handleInlineTextBlur('${block.id}','col1Title',this)">${escapeHtml(block.data.col1Title)}</div>
+                    <div style="color:${mutedText}" class="space-y-1">
+                      <div>Web Studio</div>
+                      <div>Design Systems</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="font-bold mb-1.5" ${editableAttr} onblur="handleInlineTextBlur('${block.id}','col2Title',this)">${escapeHtml(block.data.col2Title)}</div>
+                    <div style="color:${mutedText}" class="space-y-1">
+                      <div>Audit & Security</div>
+                      <div>Product Registry</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-4 text-[11px]" style="color:${mutedText}"
+                ${editableAttr} onblur="handleInlineTextBlur('${block.id}','copyright',this)">${escapeHtml(block.data.copyright)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <section
+            draggable="${!state.isPreviewMode}"
+            ondragstart="handleBlockDragStart(event, '${block.id}')"
+            ondragover="handleBlockDragOver(event, '${block.id}')"
+            ondragleave="handleBlockDragLeave(event)"
+            ondrop="handleBlockDrop(event, '${block.id}')"
+            onclick="selectBlock('${block.id}', event)"
+            style="background:${bgStyle}; padding-top:${block.paddingY}px; padding-bottom:${block.paddingY}px; border-bottom: 1px solid ${borderColor};"
+            class="studio-block ${selectedClass} ${previewClass}">
+            ${floatingToolbar}
+            ${innerHtml}
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderLayersTree() {
+      const list = document.getElementById("layersListContainer");
+      if (!list) return;
+      list.innerHTML = state.blocks.map((block, index) => {
+        const isSel = block.id === state.selectedBlockId;
+        return `
+          <div onclick="selectBlock('${block.id}', event)"
+            class="p-2 rounded-lg border text-xs flex items-center justify-between cursor-pointer transition ${
+              isSel ? "bg-[#00c2d4]/15 border-[#00c2d4] text-white" : "bg-[#141a24] border-white/[0.06] text-[#9aa3b2] hover:text-white"
+            }">
+            <div class="flex items-center gap-2 truncate">
+              <span class="font-mono-code text-[10px] opacity-60">0${index + 1}</span>
+              <span class="font-semibold truncate">${escapeHtml(block.name)}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="moveBlock('${block.id}', -1, event)" class="px-1 hover:text-[#00c2d4]" title="Move Up">↑</button>
+              <button onclick="moveBlock('${block.id}', 1, event)" class="px-1 hover:text-[#00c2d4]" title="Move Down">↓</button>
+              <button onclick="deleteBlock('${block.id}', event)" class="px-1 hover:text-rose-400" title="Remove">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInspector() {
+      const body = document.getElementById("inspectorBody");
+      const catLabel = document.getElementById("inspectorCategoryLabel");
+      const titleLabel = document.getElementById("inspectorTitleLabel");
+      const badgeLabel = document.getElementById("inspectorBlockBadge");
+
+      const block = state.blocks.find(b => b.id === state.selectedBlockId);
+
+      if (!block) {
+        catLabel.textContent = "PAGE GOVERNANCE";
+        titleLabel.textContent = "Document Root Settings";
+        badgeLabel.textContent = "PAGE";
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#9aa3b2] mb-1">Page Title</label>
+              <input type="text" value="${escapeHtml(state.pageTitle)}"
+                oninput="updatePageMeta('pageTitle', this.value)"
+                class="w-full bg-[#141a24] border border-white/[0.1] rounded-md px-3 py-2 text-xs text-white focus:border-[#00c2d4] focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#9aa3b2] mb-1">Route Slug</label>
+              <input type="text" value="${escapeHtml(state.pageSlug)}"
+                oninput="updatePageMeta('pageSlug', this.value)"
+                class="w-full bg-[#141a24] border border-white/[0.1] rounded-md px-3 py-2 text-xs font-mono-code text-cyan-300 focus:border-[#00c2d4] focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#9aa3b2] mb-1">Governance Lifecycle Status</label>
+              <select onchange="updatePageMeta('governanceStatus', this.value)"
+                class="w-full bg-[#141a24] border border-white/[0.1] rounded-md px-3 py-2 text-xs text-white focus:border-[#00c2d4] focus:outline-none">
+                <option value="APPROVED" ${state.governanceStatus === "APPROVED" ? "selected" : ""}>APPROVED · Production Ready</option>
+                <option value="PROTOTYPE" ${state.governanceStatus === "PROTOTYPE" ? "selected" : ""}>PROTOTYPE · Staging Review</option>
+                <option value="DRAFT" ${state.governanceStatus === "DRAFT" ? "selected" : ""}>DRAFT · Work In Progress</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-lg bg-[#141a24] border border-white/[0.06] text-[11px] text-[#9aa3b2]">
+              Select any section on the canvas to inspect and edit its typography, content fields, spacing, and surface tokens.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      catLabel.textContent = "SECTION INSPECTOR";
+      titleLabel.textContent = block.name;
+      badgeLabel.textContent = block.type.toUpperCase();
+
+      // Dynamic Content Fields based on block.data keys
+      const contentInputs = Object.entries(block.data).map(([key, val]) => {
+        const readableLabel = key
+          .replace(/([A-Z])/g, " $1")
+          .replace(/(\d+)/g, " $1 ")
+          .replace(/^./, str => str.toUpperCase());
+        const isLong = String(val).length > 48;
+        return `
+          <div>
+            <label class="block text-[11px] font-medium text-[#9aa3b2] mb-1">${readableLabel}</label>
+            ${isLong
+              ? `<textarea rows="2" oninput="updateBlockData('${block.id}', '${key}', this.value)"
+                  class="w-full bg-[#141a24] border border-white/[0.1] rounded-md px-2.5 py-1.5 text-xs text-white focus:border-[#00c2d4] focus:outline-none">${escapeHtml(val)}</textarea>`
+              : `<input type="text" value="${escapeHtml(val)}" oninput="updateBlockData('${block.id}', '${key}', this.value)"
+                  class="w-full bg-[#141a24] border border-white/[0.1] rounded-md px-2.5 py-1.5 text-xs text-white focus:border-[#00c2d4] focus:outline-none">`
+            }
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        <!-- Layout & Spacing -->
+        <div class="space-y-3 pb-4 border-b border-white/[0.08]">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2]">Layout & Surface</div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-[#9aa3b2]">Vertical Padding</span>
+              <span class="font-mono-code text-white">${block.paddingY}px</span>
+            </div>
+            <input type="range" min="16" max="128" step="4" value="${block.paddingY}"
+              oninput="updateBlockProp('${block.id}', 'paddingY', parseInt(this.value))"
+              class="w-full">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-[#9aa3b2] mb-1">Alignment</label>
+              <div class="grid grid-cols-2 bg-[#141a24] p-0.5 rounded-md border border-white/[0.08] text-xs">
+                <button onclick="updateBlockProp('${block.id}', 'align', 'left')"
+                  class="py-1 rounded ${block.align === 'left' ? 'bg-[#00c2d4] text-[#041016] font-bold' : 'text-[#9aa3b2]'}">Left</button>
+                <button onclick="updateBlockProp('${block.id}', 'align', 'center')"
+                  class="py-1 rounded ${block.align === 'center' ? 'bg-[#00c2d4] text-[#041016] font-bold' : 'text-[#9aa3b2]'}">Center</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#9aa3b2] mb-1">Surface Token</label>
+              <select onchange="updateBlockProp('${block.id}', 'surfaceVariant', this.value)"
+                class="w-full bg-[#141a24] border border-white/[0.08] rounded-md px-2 py-1 text-xs text-white focus:outline-none">
+                <option value="default" ${block.surfaceVariant === "default" ? "selected" : ""}>Base Surface</option>
+                <option value="elevated" ${block.surfaceVariant === "elevated" ? "selected" : ""}>Elevated Card</option>
+                <option value="accentGlow" ${block.surfaceVariant === "accentGlow" ? "selected" : ""}>Brand Glow</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Content Fields -->
+        <div class="space-y-3 pb-4 border-b border-white/[0.08]">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2]">Content & Copy</div>
+          ${contentInputs}
+        </div>
+
+        <!-- Governance Metadata -->
+        <div class="space-y-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#9aa3b2]">Governance & Actions</div>
+          <div class="flex items-center justify-between text-xs bg-[#141a24] p-2.5 rounded-md border border-white/[0.06]">
+            <span class="text-[#9aa3b2]">Block ID</span>
+            <span class="font-mono-code text-[11px] text-white">${block.id}</span>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="duplicateBlock('${block.id}')"
+              class="flex-1 py-2 rounded-md bg-[#141a24] hover:bg-white/[0.08] border border-white/[0.1] text-xs font-semibold text-white transition">
+              Duplicate
+            </button>
+            <button onclick="deleteBlock('${block.id}')"
+              class="flex-1 py-2 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 transition">
+              Remove
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updatePageMeta(key, value) {
+      if (state[key] !== value) pushHistorySnapshot();
+      state[key] = value;
+      document.getElementById("canvasPageSlug").textContent = state.pageSlug;
+    }
+
+    function updateBlockProp(blockId, propKey, value) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      if (block[propKey] !== value) pushHistorySnapshot();
+      block[propKey] = value;
+      renderCanvas();
+      renderInspector();
+    }
+
+    function updateBlockData(blockId, fieldKey, value) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      if (block.data[fieldKey] !== value) pushHistorySnapshot();
+      block.data[fieldKey] = value;
+      renderCanvas();
+    }
+
+    function renderPlatformEngines() {
+      const grid = document.getElementById("enginesGrid");
+      if (!grid) return;
+      const badgeStyles = {
+        cyan: "bg-[#00c2d4]/15 text-[#00c2d4] border-[#00c2d4]/30",
+        amber: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+        violet: "bg-violet-500/15 text-violet-400 border-violet-500/30"
+      };
+      grid.innerHTML = PLATFORM_ENGINES.map(eng => `
+        <div class="bg-[#141a24] border border-white/[0.08] hover:border-[#00c2d4]/40 rounded-xl p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="text-[10px] font-bold tracking-widest text-[#00c2d4] mb-2">${eng.num}</div>
+            <h3 class="font-display text-base font-bold text-white mb-2">${eng.title}</h3>
+            <p class="text-xs text-[#9aa3b2] leading-relaxed mb-4">${eng.desc}</p>
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded border ${badgeStyles[eng.statusColor]}">
+              ${eng.status}
+            </span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // HTML EXPORT COMPILER MODAL
+    // =========================================================================
+    function openExportModal() {
+      const wasPreview = state.isPreviewMode;
+      state.isPreviewMode = true;
+      renderCanvas();
+
+      const rawCanvasHtml = document.getElementById("canvasBlocksContainer").innerHTML;
+
+      state.isPreviewMode = wasPreview;
+      renderCanvas();
+
+      const fullDocument = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(state.pageTitle)}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: ${state.tokens.surfaceMode === 'dark' ? '#0f1115' : '#ffffff'};
+      color: ${state.tokens.surfaceMode === 'dark' ? '#e8eaed' : '#0f172a'};
+      margin: 0;
+    }
+    .font-display { font-family: 'Manrope', system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Compiled by CINDERELLA ENTERPRISE Web Studio v1.0 -->
+  ${rawCanvasHtml.trim()}
+</body>
+</html>`;
+
+      document.getElementById("exportedCodeArea").value = fullDocument;
+      document.getElementById("copyFeedbackText").textContent = "";
+      document.getElementById("exportModal").classList.remove("hidden");
+    }
+
+    function closeExportModal() {
+      document.getElementById("exportModal").classList.add("hidden");
+    }
+
+    function copyExportedCode() {
+      const area = document.getElementById("exportedCodeArea");
+      area.select();
+      document.execCommand("copy");
+      document.getElementById("copyFeedbackText").textContent = "Preview HTML copied to clipboard";
+    }
+
+    function downloadExportedHtml() {
+      const code = document.getElementById("exportedCodeArea").value;
+      const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const cleanName = (state.pageSlug.replace(/[^a-z0-9]/gi, "-") || "cinderella-page").replace(/^-+|-+$/g, "");
+      a.href = url;
+      a.download = `${cleanName || "cinderella-export"}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded HTML file");
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toastNotification");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
