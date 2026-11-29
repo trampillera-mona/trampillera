@@ -4538,6 +4538,7 @@ const MischiefNavigator = {
     inp.value = '';
     const lq = q.toLowerCase();
     let reply = '';
+    let pending = null;
     if (lq.includes('игр') || lq.includes('3d') || lq.includes('fui')) {
       RealmRouter.switchRealm('fui'); reply = 'Переключил на режим Игра · 3D FUI конструктор.';
     } else if (lq.includes('классик') || lq.includes('новост') || lq.includes('портал')) {
@@ -4553,7 +4554,7 @@ const MischiefNavigator = {
     } else if (lq.includes('оркестратор') || lq.includes('реактор') || lq.includes('jarviser')) {
       JarvisOrchestrator.open(); reply = 'Открыл оркестратор моделей JARVISER.';
     } else {
-      const pending = document.createElement('div');
+      pending = document.createElement('div');
       pending.className = 'nav-bubble ai';
       pending.textContent = 'JARVISER is contacting the configured AI provider…';
       body.appendChild(pending);
@@ -4575,11 +4576,8 @@ const MischiefNavigator = {
       }
     }
     if (reply) {
-      if (!body.querySelector('.nav-bubble.ai:last-child') || body.lastElementChild !== body.querySelector('.nav-bubble.ai:last-child')) {
-        body.innerHTML += `<div class="nav-bubble ai">${esc(reply)}</div>`;
-      } else if (!body.lastElementChild.textContent) {
-        body.lastElementChild.textContent = reply;
-      }
+      if (pending) pending.textContent = reply;
+      else body.innerHTML += `<div class="nav-bubble ai">${esc(reply)}</div>`;
       body.scrollTop = body.scrollHeight;
       if (this.speakOn && 'speechSynthesis' in window) {
         try {
