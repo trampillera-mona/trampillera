@@ -1062,7 +1062,7 @@
     #realm-classic .cn-editorial-note { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-top:18px; padding:18px 20px; border:1px solid rgba(229,199,138,.25); border-radius:9px; background:linear-gradient(110deg,rgba(229,199,138,.08),rgba(14,19,31,.88) 55%); }
     #realm-classic .cn-editorial-note h3 { margin:4px 0; font:600 20px 'Newsreader',Georgia,serif; }
     #realm-classic .cn-editorial-note p { margin:0; max-width:700px; color:var(--tx2); font-size:11px; line-height:1.6; }
-    #realm-classic .cn-footer-grid { display:grid; grid-template-columns:1.25fr repeat(4,minmax(0,1fr)); gap:26px; }
+    #realm-classic .cn-footer-grid { display:grid; grid-template-columns:1.2fr repeat(5,minmax(0,1fr)); gap:26px; }
     #realm-classic .cn-footer-col h4 { margin:0 0 12px; color:var(--cy); font:700 9px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
     #realm-classic .cn-footer-col p { margin:0; max-width:290px; color:var(--tx2); font-size:11px; line-height:1.7; }
     #realm-classic .cn-footer-col a { display:block; width:fit-content; margin:8px 0; color:var(--tx2); font-size:11px; text-decoration:none; }
@@ -1563,20 +1563,25 @@
             <div class="cn-footer-note">CINDERELLA NEWS is developed within the TRAMPILLERA ecosystem as a reusable media-framework initiative.</div>
           </div>
           <div class="cn-footer-col">
-            <h4>Editorial desks</h4>
-            <a href="#" data-route="category" data-cat="world">World</a>
-            <a href="#" data-route="category" data-cat="business">Business</a>
-            <a href="#" data-route="category" data-cat="technology">Technology</a>
-            <a href="#" data-route="category" data-cat="science">Science</a>
-            <a href="#" data-route="category" data-cat="markets">Markets</a>
+            <h4>Realms</h4>
+            <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('intro')">Cinematic Intro</a>
+            <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('fui')">Game · 3D FUI Constructor</a>
+            <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('classic')">Classic Editorial Portal</a>
           </div>
           <div class="cn-footer-col">
-            <h4>Media formats</h4>
-            <a href="#" data-route="category" data-cat="world">Pictures &amp; visual stories</a>
-            <a href="#" data-route="video">Video desk</a>
-            <a href="#" data-route="radio">Radio &amp; audio</a>
-            <a href="#" data-route="globe">3D Globe</a>
+            <h4>JARVISER</h4>
+            <a href="#" onclick="event.preventDefault();JarvisOrchestrator.open()">53-Model Reactor &amp; Vault</a>
+            <a href="#" onclick="event.preventDefault();MischiefNavigator.open()">Floating Mischief Navigator</a>
             <a href="#" onclick="event.preventDefault();DisplayBuilder.openModal()">Custom Display Builder</a>
+          </div>
+          <div class="cn-footer-col">
+            <h4>Editorial &amp; media</h4>
+            <a href="#" data-route="category" data-cat="world">World desk</a>
+            <a href="#" data-route="category" data-cat="business">Business desk</a>
+            <a href="#" data-route="category" data-cat="technology">Technology desk</a>
+            <a href="#" data-route="category" data-cat="science">Science desk</a>
+            <a href="#" data-route="video">Video · Pictures</a>
+            <a href="#" data-route="radio">Radio · Audio</a>
           </div>
           <div class="cn-footer-col">
             <h4>Cinderella News</h4>
