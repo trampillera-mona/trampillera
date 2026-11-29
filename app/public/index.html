@@ -867,6 +867,66 @@
       #mischief-navigator { width: 92vw; right: 4vw; left: 4vw; }
     }
   </style>
+  <style id="cinderella-news-visual-expansion">
+    #realm-classic .cn-expansion { margin: 34px 0 42px; }
+    #realm-classic .cn-section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:18px; }
+    #realm-classic .cn-section-head h2 { margin:4px 0 6px; font:600 clamp(24px,3vw,34px)/1.08 'Newsreader',Georgia,serif; letter-spacing:-.025em; }
+    #realm-classic .cn-section-head p { max-width:620px; margin:0; color:var(--tx2); font-size:12px; line-height:1.65; }
+    #realm-classic .cn-kicker { color:var(--cy); font:700 9px/1.4 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
+    #realm-classic .cn-visual-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr); gap:14px; }
+    #realm-classic .cn-feature-card, #realm-classic .cn-story-card { position:relative; overflow:hidden; min-height:270px; border:1px solid var(--bd); border-radius:10px; background:var(--panel); isolation:isolate; }
+    #realm-classic .cn-feature-card { min-height:410px; }
+    #realm-classic .cn-feature-card img, #realm-classic .cn-story-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .7s ease; }
+    #realm-classic .cn-feature-card:after, #realm-classic .cn-story-card:after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(4,8,14,.04) 8%,rgba(4,8,14,.28) 42%,rgba(4,8,14,.94) 100%); }
+    #realm-classic .cn-feature-card:hover img, #realm-classic .cn-story-card:hover img { transform:scale(1.045); }
+    #realm-classic .cn-card-copy { position:absolute; left:0; right:0; bottom:0; padding:clamp(18px,3vw,28px); color:#f4f7fb; }
+    #realm-classic .cn-card-copy h3 { margin:8px 0; font:600 clamp(23px,3vw,36px)/1.08 'Newsreader',Georgia,serif; }
+    #realm-classic .cn-card-copy p { max-width:620px; margin:0; color:rgba(239,245,250,.82); font-size:12px; line-height:1.6; }
+    #realm-classic .cn-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:#aeeaf0; font:700 9px/1.4 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    #realm-classic .cn-side-stack { display:grid; grid-template-rows:1fr 1fr; gap:14px; }
+    #realm-classic .cn-story-card { min-height:198px; }
+    #realm-classic .cn-story-card .cn-card-copy { padding:18px; }
+    #realm-classic .cn-story-card .cn-card-copy h3 { font-size:22px; }
+    #realm-classic .cn-story-card .cn-card-copy p { font-size:11px; }
+    #realm-classic .cn-format-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    #realm-classic .cn-format-card { display:flex; flex-direction:column; min-height:160px; padding:18px; border:1px solid var(--bd); border-radius:9px; background:linear-gradient(145deg,rgba(20,27,43,.92),rgba(8,13,22,.92)); text-decoration:none; color:var(--tx); transition:border-color .2s,transform .2s,background .2s; }
+    #realm-classic .cn-format-card:hover { border-color:var(--cy); transform:translateY(-3px); background:linear-gradient(145deg,rgba(20,43,54,.95),rgba(8,13,22,.96)); }
+    #realm-classic .cn-format-icon { display:grid; place-items:center; width:38px; height:38px; margin-bottom:16px; border:1px solid rgba(0,200,215,.35); border-radius:9px; color:var(--cy); font-size:18px; }
+    #realm-classic .cn-format-card b { font:600 17px/1.2 'Newsreader',Georgia,serif; }
+    #realm-classic .cn-format-card small { margin-top:7px; color:var(--tx2); font-size:10px; line-height:1.55; }
+    #realm-classic .cn-format-arrow { margin-top:auto; padding-top:14px; color:var(--cy); font:700 9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
+    #realm-classic .cn-editorial-note { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-top:18px; padding:18px 20px; border:1px solid rgba(229,199,138,.25); border-radius:9px; background:linear-gradient(110deg,rgba(229,199,138,.08),rgba(14,19,31,.88) 55%); }
+    #realm-classic .cn-editorial-note h3 { margin:4px 0; font:600 20px 'Newsreader',Georgia,serif; }
+    #realm-classic .cn-editorial-note p { margin:0; max-width:700px; color:var(--tx2); font-size:11px; line-height:1.6; }
+    #realm-classic .cn-footer-grid { display:grid; grid-template-columns:1.2fr repeat(5,minmax(0,1fr)); gap:26px; }
+    #realm-classic .cn-footer-col h4 { margin:0 0 12px; color:var(--cy); font:700 9px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    #realm-classic .cn-footer-col p { margin:0; max-width:290px; color:var(--tx2); font-size:11px; line-height:1.7; }
+    #realm-classic .cn-footer-col a { display:block; width:fit-content; margin:8px 0; color:var(--tx2); font-size:11px; text-decoration:none; }
+    #realm-classic .cn-footer-col a:hover { color:var(--cy); }
+    #realm-classic .cn-footer-col .cn-footer-note { margin-top:12px; padding:9px 10px; border-left:2px solid var(--gd); background:rgba(229,199,138,.06); color:var(--tx2); font-size:9px; line-height:1.6; }
+    #realm-classic .cn-footer-standards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:24px 0 18px; padding:16px 0; border-top:1px solid var(--bd); border-bottom:1px solid var(--bd); }
+    #realm-classic .cn-standard { padding:0 12px; border-left:1px solid var(--bd); }
+    #realm-classic .cn-standard:first-child { padding-left:0; border-left:0; }
+    #realm-classic .cn-standard b { display:block; margin-bottom:5px; color:var(--tx); font:700 9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
+    #realm-classic .cn-standard span { display:block; color:var(--tx2); font-size:10px; line-height:1.55; }
+    #realm-classic .cn-footer-disclaimer { margin:0 0 16px; color:var(--tx2); font-size:9px; line-height:1.65; }
+    @media (max-width:900px) {
+      #realm-classic .cn-visual-grid { grid-template-columns:1fr; }
+      #realm-classic .cn-feature-card { min-height:340px; }
+      #realm-classic .cn-side-stack { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      #realm-classic .cn-format-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #realm-classic .cn-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:560px) {
+      #realm-classic .cn-section-head, #realm-classic .cn-editorial-note { align-items:flex-start; flex-direction:column; }
+      #realm-classic .cn-feature-card { min-height:300px; }
+      #realm-classic .cn-side-stack { grid-template-columns:1fr; }
+      #realm-classic .cn-story-card { min-height:210px; }
+      #realm-classic .cn-format-grid, #realm-classic .cn-footer-grid, #realm-classic .cn-footer-standards { grid-template-columns:1fr; }
+      #realm-classic .cn-standard, #realm-classic .cn-standard:first-child { padding:0; border-left:0; }
+      #realm-classic .cn-footer-grid { gap:22px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1031,6 +1091,7 @@
        REALM 2: CLASSIC PORTAL + CUSTOM DISPLAY BUILDER
        ============================================================ -->
   <section id="realm-classic" aria-label="Trampillera Media Classic Portal">
+
     <div class="subnav">
       <nav class="subnav-links" id="classic-nav">
         <a href="#" data-route="home" class="active" data-i18n="nav_home">Home</a>
@@ -1197,6 +1258,78 @@
                 <span style="color:var(--cy)">♫</span><span style="flex:1"><b>SomaFM DEF CON</b><small>MP3 · Cyber</small></span><span>▶</span>
               </button>
             </div>
+          </div>
+        </section>
+
+        <!-- CINDERELLA NEWS · additive editorial visual layer -->
+        <section class="cn-expansion" aria-labelledby="cn-visual-title">
+          <div class="cn-section-head">
+            <div>
+              <div class="cn-kicker">CINDERELLA NEWS / VISUAL JOURNAL</div>
+              <h2 id="cn-visual-title">The world, in a wider frame.</h2>
+              <p>A visual layer for photo-led stories, explainers and field perspectives. This is an editorial presentation surface; individual stories and external sources remain separately attributed.</p>
+            </div>
+            <span class="mono muted" style="font-size:9px;white-space:nowrap">VISUAL DESK · 01</span>
+          </div>
+          <div class="cn-visual-grid">
+            <a class="cn-feature-card" href="#" data-route="category" data-cat="world" aria-label="Explore the World desk">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279cfa4?auto=format&fit=crop&w=1500&q=85" alt="Earth at night seen from orbit" loading="lazy" decoding="async">
+              <div class="cn-card-copy">
+                <div class="cn-card-meta"><span>WORLD / PLANET</span><span>•</span><span>PHOTO ESSAY FORMAT</span></div>
+                <h3>One planet. Many connected stories.</h3>
+                <p>Give major international stories room to breathe with photography, maps, captions and source context.</p>
+              </div>
+            </a>
+            <div class="cn-side-stack">
+              <a class="cn-story-card" href="#" data-route="category" data-cat="technology" aria-label="Explore Technology">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82" alt="Close-up of a technology circuit board" loading="lazy" decoding="async">
+                <div class="cn-card-copy">
+                  <div class="cn-card-meta">TECHNOLOGY / INNOVATION</div>
+                  <h3>Inside the systems shaping tomorrow.</h3>
+                  <p>Technology coverage with room for diagrams, explainers and visual evidence.</p>
+                </div>
+              </a>
+              <a class="cn-story-card" href="#" data-route="category" data-cat="business" aria-label="Explore Business">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" alt="Modern city towers viewed from below" loading="lazy" decoding="async">
+                <div class="cn-card-copy">
+                  <div class="cn-card-meta">BUSINESS / CITIES</div>
+                  <h3>Where decisions meet real places.</h3>
+                  <p>Business, markets and urban change presented through a visual editorial lens.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="cn-expansion" aria-labelledby="cn-formats-title">
+          <div class="cn-section-head">
+            <div>
+              <div class="cn-kicker">EDITORIAL FORMATS / 02</div>
+              <h2 id="cn-formats-title">More ways to experience the story.</h2>
+              <p>One newsroom surface, multiple storytelling formats. These entry points use the portal's existing routes and media controls.</p>
+            </div>
+          </div>
+          <div class="cn-format-grid">
+            <a class="cn-format-card" href="#" data-route="category" data-cat="world">
+              <span class="cn-format-icon">▧</span><b>Picture stories</b><small>Photo essays, galleries and caption-led reporting.</small><span class="cn-format-arrow">OPEN WORLD DESK ↗</span>
+            </a>
+            <a class="cn-format-card" href="#" data-route="category" data-cat="science">
+              <span class="cn-format-icon">⌁</span><b>Graphics &amp; explainers</b><small>Room for charts, maps, timelines and visual context.</small><span class="cn-format-arrow">OPEN SCIENCE DESK ↗</span>
+            </a>
+            <a class="cn-format-card" href="#" data-route="video">
+              <span class="cn-format-icon">▶</span><b>Watch</b><small>Video reports and broadcast experiences through the existing video desk.</small><span class="cn-format-arrow">OPEN VIDEO DESK ↗</span>
+            </a>
+            <a class="cn-format-card" href="#" data-route="radio">
+              <span class="cn-format-icon">♫</span><b>Listen</b><small>Radio, audio reports and podcast-ready presentation.</small><span class="cn-format-arrow">OPEN AUDIO DESK ↗</span>
+            </a>
+          </div>
+          <div class="cn-editorial-note">
+            <div>
+              <div class="cn-kicker">CINDERELLA NEWS / FRAMEWORK NOTE</div>
+              <h3>Designed for the media industry.</h3>
+              <p>CINDERELLA NEWS is a TRAMPILLERA framework initiative in development: a modular foundation for editorial pages, feed presentation, visual storytelling and media experiences. It is not a claim of affiliation with any external news agency.</p>
+            </div>
+            <span class="mono" style="color:var(--gd);font-size:9px;white-space:nowrap">INTERNAL DEVELOPMENT</span>
           </div>
         </section>
       </div>
@@ -1424,24 +1557,53 @@
 
     <footer>
       <div class="container">
-        <div class="footer-grid">
-          <div class="footer-col">
+        <div class="cn-footer-grid">
+          <div class="cn-footer-col">
             <h4>TRAMPILLERA MEDIA</h4>
-            <p style="font-size:12px;color:var(--tx2);max-width:260px">Different worlds. Connected perspectives. One network. One world.</p>
+            <p>Different worlds. Connected perspectives. An independent media and technology ecosystem.</p>
+            <div class="cn-footer-note">CINDERELLA NEWS is developed within the TRAMPILLERA ecosystem as a reusable media-framework initiative.</div>
           </div>
-          <div class="footer-col">
+          <div class="cn-footer-col">
             <h4>Realms</h4>
             <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('intro')">Cinematic Intro</a>
             <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('fui')">Game · 3D FUI Constructor</a>
             <a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('classic')">Classic Editorial Portal</a>
           </div>
-          <div class="footer-col">
+          <div class="cn-footer-col">
             <h4>JARVISER</h4>
             <a href="#" onclick="event.preventDefault();JarvisOrchestrator.open()">53-Model Reactor &amp; Vault</a>
             <a href="#" onclick="event.preventDefault();MischiefNavigator.open()">Floating Mischief Navigator</a>
             <a href="#" onclick="event.preventDefault();DisplayBuilder.openModal()">Custom Display Builder</a>
           </div>
+          <div class="cn-footer-col">
+            <h4>Editorial &amp; media</h4>
+            <a href="#" data-route="category" data-cat="world">World desk</a>
+            <a href="#" data-route="category" data-cat="business">Business desk</a>
+            <a href="#" data-route="category" data-cat="technology">Technology desk</a>
+            <a href="#" data-route="category" data-cat="science">Science desk</a>
+            <a href="#" data-route="video">Video · Pictures</a>
+            <a href="#" data-route="radio">Radio · Audio</a>
+          </div>
+          <div class="cn-footer-col">
+            <h4>Cinderella News</h4>
+            <p>Modular editorial presentation, visual storytelling and media-format foundations — being developed and refined for future independent distribution.</p>
+            <a href="https://github.com/trampillera-mona/trampillera" target="_blank" rel="noopener noreferrer">Framework repository ↗</a>
+            <a href="/community/">Community &amp; collaboration ↗</a>
+          </div>
+          <div class="cn-footer-col">
+            <h4>Governance &amp; rights</h4>
+            <p>Editorial sources should be identified. Third-party text, images, audio and video remain subject to their owners' rights and applicable licences.</p>
+            <a href="/about/">About TRAMPILLERA ↗</a>
+            <a href="/control/">Platform Control Plane ↗</a>
+            <div class="cn-footer-note">Prototype status: in development. No external agency affiliation or content licence is implied.</div>
+          </div>
         </div>
+        <div class="cn-footer-standards" aria-label="Editorial and platform principles">
+          <div class="cn-standard"><b>SOURCE ATTRIBUTION</b><span>Identify the original publisher, author and source wherever external material is presented.</span></div>
+          <div class="cn-standard"><b>PROVENANCE &amp; AI DISCLOSURE</b><span>Distinguish verified provenance from unverified claims and clearly label AI-assisted material.</span></div>
+          <div class="cn-standard"><b>RIGHTS &amp; LICENSING</b><span>Reuse only material with appropriate permission, licence or other valid legal basis.</span></div>
+        </div>
+        <p class="cn-footer-disclaimer">CINDERELLA NEWS is a TRAMPILLERA framework project. Names, marks and materials belonging to third parties remain the property of their respective owners. Editorial principles shown here describe the intended framework direction and do not represent a completed legal certification or licensing programme.</p>
         <div class="footer-bottom" style="align-items:center;gap:16px">
           <span>© <span id="year">2026</span> trampillera.com · Unified Multimodal Reality</span>
 
