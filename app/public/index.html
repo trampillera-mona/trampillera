@@ -914,6 +914,16 @@
     #realm-classic .cn-footer-cinderella-title { color:var(--tx); font:600 clamp(18px,2.3vw,25px)/1.15 'Newsreader',Georgia,serif; letter-spacing:.015em; }
     #realm-classic .cn-footer-cinderella-desc { color:var(--tx2); font-size:11px; line-height:1.55; }
     #realm-classic .cn-footer-cinderella-action { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:42px; padding:0 17px; border:1px solid rgba(0,210,225,.62); border-radius:4px; background:rgba(0,210,225,.12); color:var(--cy); font:700 10px 'JetBrains Mono',monospace; letter-spacing:.1em; white-space:nowrap; }
+    #realm-classic .cn-footer-cinderella-logo { display:inline-flex; align-items:center; gap:11px; width:fit-content; max-width:100%; margin-top:18px; padding:10px 13px 10px 10px; border:1px solid rgba(0,200,215,.28); border-radius:7px; background:linear-gradient(120deg,rgba(0,200,215,.09),rgba(14,19,31,.72) 58%,rgba(229,199,138,.07)); color:var(--tx); text-decoration:none; box-shadow:0 7px 22px rgba(0,0,0,.14); transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease; }
+    #realm-classic .cn-footer-cinderella-logo:hover, #realm-classic .cn-footer-cinderella-logo:focus-visible { border-color:var(--gd); color:var(--tx); transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.24),0 0 18px rgba(0,200,215,.09); }
+    #realm-classic .cn-footer-cinderella-logo:focus-visible { outline:2px solid var(--cy); outline-offset:4px; }
+    #realm-classic .cn-footer-cinderella-emblem { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border:1px solid rgba(229,199,138,.5); border-radius:50%; color:var(--cy); background:radial-gradient(circle,rgba(0,200,215,.12),rgba(7,9,14,.75) 72%); }
+    #realm-classic .cn-footer-cinderella-emblem svg { display:block; width:34px; height:34px; }
+    #realm-classic .cn-footer-cinderella-wordmark { display:grid; gap:3px; min-width:0; }
+    #realm-classic .cn-footer-cinderella-wordmark strong { color:#f3ead8; font:700 14px/1.05 'Newsreader',Georgia,serif; letter-spacing:.12em; }
+    #realm-classic .cn-footer-cinderella-wordmark small { color:var(--gd); font:700 7px/1.3 'JetBrains Mono',monospace; letter-spacing:.13em; white-space:normal; }
+    #realm-classic .cn-footer-cinderella-logo-arrow { margin-left:4px; color:var(--cy); font:700 15px 'JetBrains Mono',monospace; }
+
     #realm-classic .cn-footer-col .cn-footer-note { margin-top:12px; padding:9px 10px; border-left:2px solid var(--gd); background:rgba(229,199,138,.06); color:var(--tx2); font-size:9px; line-height:1.6; }
     #realm-classic .cn-footer-standards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:28px 0 18px; padding:18px 0; border-top:1px solid var(--bd); border-bottom:1px solid var(--bd); }
     #realm-classic .cn-standard { min-width:0; padding:12px 14px; border:1px solid var(--bd); border-left:2px solid var(--cy); border-radius:5px; background:rgba(14,19,31,.42); }
@@ -1818,7 +1828,7 @@
 
     <footer>
       <div class="container">
-        <a class="cn-footer-cinderella-banner" href="/cinderella/" aria-label="Open CINDERELLA NEWS INDUSTRIES SYSTEM">
+        <a class="cn-footer-cinderella-banner" href="https://trampillera.com/cinderella/?utm_source=classic_portal&amp;utm_medium=footer_banner" aria-label="Open CINDERELLA NEWS INDUSTRIES SYSTEM">
           <span class="cn-footer-cinderella-copy">
             <span class="cn-footer-cinderella-kicker">TRAMPILLERA MEDIA · PLATFORM FEATURE</span>
             <strong class="cn-footer-cinderella-title">CINDERELLA NEWS INDUSTRIES SYSTEM</strong>
@@ -1830,7 +1840,18 @@
           <div class="cn-footer-col">
             <h4>TRAMPILLERA MEDIA</h4>
             <p>Different worlds. Connected perspectives. An independent media and technology ecosystem.</p>
-            
+            <a class="cn-footer-cinderella-logo" href="https://trampillera.com/cinderella/?utm_source=classic_portal&amp;utm_medium=footer_logo" aria-label="Open CINDERELLA NEWS INDUSTRIES SYSTEM" title="Open CINDERELLA NEWS INDUSTRIES SYSTEM">
+              <span class="cn-footer-cinderella-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                  <path d="M34.8 10.2A17.5 17.5 0 1 0 37.6 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M31.5 7.5 39 9.2 36.4 16" fill="none" stroke="#e5c78a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M29.8 18.2c-1.6-2-3.6-3-6.1-3-5 0-8.8 3.8-8.8 9s3.8 9 8.8 9c2.6 0 4.7-1 6.3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M36.5 23.5h5M39 21v5" stroke="#e5c78a" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="cn-footer-cinderella-wordmark"><strong>CINDERELLA</strong><small>NEWS INDUSTRIES SYSTEM</small></span>
+              <span class="cn-footer-cinderella-logo-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
           <div class="cn-footer-col">
             <h4>Realms</h4>
