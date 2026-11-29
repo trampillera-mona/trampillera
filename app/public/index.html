@@ -3479,20 +3479,28 @@ const Router = {
     if (route !== 'article') document.title = 'TRAMPILLERA MEDIA (trampillera.com) · Unified Reality OS, 3D FUI & JARVISER';
   },
   init() {
+    // Capture story navigation before any nested or legacy link handler can send
+    // a reader to a publisher. News items always open inside the CINDERELLA desk.
     document.addEventListener('click', e => {
-      const story = e.target.closest('#realm-classic [data-story-index]');
+      const target = e.target instanceof Element ? e.target : null;
+      const story = target?.closest('[data-story-index]');
       if (story) {
-        e.preventDefault();
-        RealmRouter.switchRealm('classic');
-        Feeds.openArticle(Number(story.dataset.storyIndex));
-        return;
+        const index = Number(story.dataset.storyIndex);
+        if (Number.isInteger(index) && index >= 0 && index < Feeds.items.length) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          RealmRouter.switchRealm('classic');
+          Feeds.openArticle(index);
+          return;
+        }
       }
-      const el = e.target.closest('#realm-classic [data-route]');
+      const el = target?.closest('#realm-classic [data-route]');
       if (!el) return;
       e.preventDefault();
       RealmRouter.switchRealm('classic');
       Router.go(el.dataset.route, { cat: el.dataset.cat });
-    });
+    }, true);
   }
 };
 
@@ -3642,12 +3650,27 @@ const Feeds = {
             <span>Record: RSS / ATOM</span>
           </div>
           <section class="cn-article-summary">
-            <h2>Source-provided summary</h2><p>${esc(summary)}</p>
-            <div class="cn-article-note">This is a concise feed excerpt, not the full third-party article. Cinderella preserves publisher attribution and links to the original publication when the feed supplies a canonical permalink; no external article text is represented as TRAMPILLERA editorial work.</div>
+            <div class="cn-article-kicker">01 / SOURCE MATERIAL</div>
+            <h2>What the publisher supplied</h2><p>${esc(summary)}</p>
+            <div class="cn-article-note">This is the text supplied by the source feed. It may be an excerpt rather than the complete article. CINDERELLA does not silently replace missing article text with invented reporting or copy third-party material without permission.</div>
           </section>
           <section class="cn-article-summary">
-            <h2>Editorial context &amp; verification</h2>
-            <p>This record is an independently presented news reference. The source excerpt alone does not establish that every claim is verified. Compare the original report with independent coverage and primary documents before drawing conclusions.</p>
+            <div class="cn-article-kicker">02 / READING DOSSIER</div>
+            <h2>Article brief &amp; context</h2>
+            <p><strong>Reported subject:</strong> ${esc(item.title || 'Headline not supplied')}.</p>
+            <p><strong>Available evidence in this record:</strong> the publisher-attributed headline, the feed excerpt shown above, the supplied publication date and the canonical publisher link when present.</p>
+            <p><strong>Coverage boundary:</strong> the full article body, underlying documents, named-entity details and factual claims beyond the feed excerpt are not assumed to be available here. The reader can open the original report and compare independent coverage below.</p>
+          </section>
+          <section class="cn-article-summary">
+            <div class="cn-article-kicker">03 / VERIFICATION DESK</div>
+            <h2>What to check before relying on this report</h2>
+            <ul>
+              <li>Open the original publication and compare its full text, date, author and any later corrections.</li>
+              <li>Look for independent reporting that confirms the same central facts, not merely republishes the same wire copy.</li>
+              <li>Where relevant, consult primary documents, official statements, datasets or direct recordings.</li>
+              <li>Separate confirmed facts, attributed claims, analysis and unanswered questions.</li>
+            </ul>
+            <div class="cn-article-note">Search links below help discover other coverage. Search results are not endorsements, source validation, C2PA checks or proof that a claim is true.</div>
           </section>
           <div class="cn-article-toolbar">
             <button class="btn" type="button" onclick="Router.go('home')">← Return to latest stories</button>
@@ -3666,8 +3689,10 @@ const Feeds = {
           <section class="cn-article-panel">
             <div class="cn-article-kicker">INDEPENDENT CROSS-CHECK</div><h2>Compare other coverage</h2>
             <p>Search for independent reporting on the same subject. Search results are external references, not endorsements or pre-verified sources.</p>
-            <a href="https://news.google.com/search?q=${query}" target="_blank" rel="noopener noreferrer">Find other publishers · Google News ↗</a>
-            <a href="https://www.bing.com/news/search?q=${query}" target="_blank" rel="noopener noreferrer">Find other publishers · Bing News ↗</a>
+            <a href="https://news.google.com/search?q=${query}" target="_blank" rel="noopener noreferrer">Google News · independent coverage search ↗</a>
+            <a href="https://www.bing.com/news/search?q=${query}" target="_blank" rel="noopener noreferrer">Bing News · independent coverage search ↗</a>
+            <a href="https://www.google.com/search?q=${query}" target="_blank" rel="noopener noreferrer">Google Search · documents and primary sources ↗</a>
+            <a href="https://duckduckgo.com/?q=${query}" target="_blank" rel="noopener noreferrer">DuckDuckGo · alternative web search ↗</a>
           </section>
           <section class="cn-article-panel">
             <div class="cn-article-kicker">RELATED IN THIS FEED</div><h2>More coverage</h2>
