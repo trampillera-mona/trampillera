@@ -1,5 +1,6 @@
 import express from "express";
 import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import pg from "pg";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -140,7 +141,7 @@ app.get("/", (_req, res) => {
   ));
 });
 
-app.post("/orders", async (req, res, next) => {
+app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
   try {
     if (MODE === "live" && !safeSecretMatch(req.body?.access_key, LIVE_ACCESS_KEY)) {
       return res.status(403).type("text").send("Private Pay Lab access key required.");
@@ -184,7 +185,7 @@ app.get("/checkout/:reference", async (req, res, next) => {
 });
 
 if (MODE === "testkit") {
-  app.post("/__testkit/settle", async (req, res, next) => {
+  app.post("/__testkit/settle", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
     try {
       const reference = String(req.body?.reference || "");
       const result = await pool.query(
