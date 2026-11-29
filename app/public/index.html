@@ -970,6 +970,36 @@
     }
     @media(prefers-reduced-motion:reduce) { #realm-classic .cn-ia * { scroll-behavior:auto !important; transition:none !important; } }
   </style>
+  <style id="cinderella-framework-page-styles">
+    #realm-classic .cn-framework-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    #realm-classic .cn-framework-hero{padding:clamp(22px,4vw,48px);border:1px solid var(--bd);border-radius:10px;background:radial-gradient(ellipse at 90% 0%,rgba(243,108,0,.13),transparent 46%),linear-gradient(145deg,rgba(12,22,34,.98),rgba(7,11,17,.98))}
+    #realm-classic .cn-framework-kicker,#realm-classic .cn-framework-number{font:10px var(--mono);letter-spacing:.14em;color:var(--or);text-transform:uppercase}
+    #realm-classic .cn-framework-hero h1{font:500 clamp(34px,6vw,66px)/.98 var(--serif);letter-spacing:-.035em;margin:17px 0 8px}
+    #realm-classic .cn-framework-hero h1 span{display:block;color:var(--cy);font-size:.54em;letter-spacing:.01em;margin-top:9px}
+    #realm-classic .cn-framework-subtitle{font:500 clamp(16px,2vw,22px) var(--serif);color:var(--tx);margin:15px 0 8px}
+    #realm-classic .cn-framework-lead{max-width:760px;color:var(--tx2);font-size:14px;line-height:1.7}
+    #realm-classic .cn-framework-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+    #realm-classic .cn-framework-status{display:flex;gap:8px 18px;flex-wrap:wrap;border-top:1px solid var(--bd);padding-top:13px;font:9px var(--mono);color:var(--tx2)}
+    #realm-classic .cn-framework-content{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+    #realm-classic .cn-framework-index{position:sticky;top:76px;display:grid;gap:10px;padding:16px;border:1px solid var(--bd);border-radius:8px;background:var(--panel)}
+    #realm-classic .cn-framework-index b{font:10px var(--mono);color:var(--or);margin-bottom:4px}
+    #realm-classic .cn-framework-index a{font-size:11px;color:var(--tx2);text-decoration:none}
+    #realm-classic .cn-framework-index a:hover{color:var(--cy)}
+    #realm-classic .cn-framework-main{min-width:0}
+    #realm-classic .cn-framework-section{scroll-margin-top:88px;padding:24px 0;border-bottom:1px solid var(--bd)}
+    #realm-classic .cn-framework-section h2{font:500 clamp(23px,3vw,34px)/1.15 var(--serif);margin:10px 0 14px}
+    #realm-classic .cn-framework-section p,#realm-classic .cn-framework-section li{font-size:13px;line-height:1.75;color:var(--tx2)}
+    #realm-classic .cn-framework-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    #realm-classic .cn-framework-cards article,#realm-classic .cn-framework-branches>div,#realm-classic .cn-framework-roadmap>div{padding:16px;border:1px solid var(--bd);border-radius:7px;background:var(--panel)}
+    #realm-classic .cn-framework-cards b,#realm-classic .cn-framework-branches b,#realm-classic .cn-framework-roadmap b{display:block;font:10px var(--mono);letter-spacing:.08em;color:var(--cy)}
+    #realm-classic .cn-framework-cards p{font-size:11px;margin-bottom:0}
+    #realm-classic .cn-framework-note{padding:13px 16px;border-left:2px solid var(--or);background:rgba(243,108,0,.055)}
+    #realm-classic .cn-framework-branches,#realm-classic .cn-framework-roadmap{display:grid;gap:10px}
+    #realm-classic .cn-framework-branches span,#realm-classic .cn-framework-roadmap span{display:block;font-size:12px;line-height:1.6;color:var(--tx2);margin-top:7px}
+    #realm-classic .cn-framework-roadmap em{display:inline-block;font:9px var(--mono);font-style:normal;color:var(--or);margin-top:9px}
+    #realm-classic .cn-framework-download{padding:22px;border:1px solid var(--bd);border-radius:8px;background:var(--panel);margin-top:18px}
+    @media(max-width:760px){#realm-classic .cn-framework-content{grid-template-columns:1fr}#realm-classic .cn-framework-index{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}#realm-classic .cn-framework-index b{grid-column:1/-1}#realm-classic .cn-framework-cards{grid-template-columns:1fr}}
+  </style>
   <style id="cinderella-internal-article-shell">
     #realm-classic .cn-article-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
     #realm-classic .cn-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
@@ -1772,7 +1802,7 @@
           <div class="cn-footer-col">
             <h4>TRAMPILLERA MEDIA</h4>
             <p>Different worlds. Connected perspectives. An independent media and technology ecosystem.</p>
-            <div class="cn-footer-note">CINDERELLA NEWS is developed within the TRAMPILLERA ecosystem as a reusable media-framework initiative.</div>
+            <div class="cn-footer-note">CINDERELLA technologies are applied in this Classic Portal. <a href="#" data-route="cinderella">CINDERELLA NEWS INDUSTRIES SYSTEM ↗</a></div>
           </div>
           <div class="cn-footer-col">
             <h4>Realms</h4>
@@ -3439,12 +3469,13 @@ const Router = {
     });
     if (route === 'category') Render.category(params.cat || 'world');
     if (route === 'article') Feeds.renderArticle(params.index);
+    if (route === 'cinderella') document.title = 'CINDERELLA NEWS INDUSTRIES SYSTEM · TRAMPILLERA';
     if (route === 'video') Media.renderTVChannels();
     if (route === 'globe') Globe.resize();
     if (route === 'exchange') MV.renderExchange();
     if (route === 'multiverse') MV.renderMultiverse();
     if (route === 'connectors') Feeds.renderConnectorList();
-    if (route === 'article' || route === 'home' || route === 'category') window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (route === 'article' || route === 'cinderella' || route === 'home' || route === 'category') window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     if (route !== 'article') document.title = 'TRAMPILLERA MEDIA (trampillera.com) · Unified Reality OS, 3D FUI & JARVISER';
   },
   init() {
@@ -5168,14 +5199,16 @@ const MediaIntel = (() => {
   return { init, handleFiles, openPicker };
 })();
 
-// Direct entry point: /classic/ redirects here with ?view=classic.
-if (new URLSearchParams(window.location.search).get('view') === 'classic') {
+// Direct entry points for the Classic Portal and the CINDERELLA framework page.
+const requestedView = new URLSearchParams(window.location.search).get('view');
+if (requestedView === 'classic' || requestedView === 'cinderella') {
   window.addEventListener('load', () => {
     try {
       RealmRouter.switchRealm('classic');
-      window.history.replaceState(null, '', '/classic/');
+      if (requestedView === 'cinderella') Router.go('cinderella');
+      window.history.replaceState(null, '', requestedView === 'cinderella' ? '/cinderella/' : '/classic/');
     } catch (error) {
-      console.error('Classic Portal direct entry failed:', error);
+      console.error('Classic direct entry failed:', error);
     }
   }, { once: true });
 }
