@@ -1275,7 +1275,7 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
   return res.sendFile(path.join(PUBLIC_DIR, "sdt-5d-engine-v20.html"));
 });
 
-app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0}));
+app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
