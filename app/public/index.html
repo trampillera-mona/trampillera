@@ -4711,6 +4711,18 @@ const MediaIntel = (() => {
   return { init, handleFiles, openPicker };
 })();
 
+// Direct entry point: /classic/ redirects here with ?view=classic.
+if (new URLSearchParams(window.location.search).get('view') === 'classic') {
+  window.addEventListener('load', () => {
+    try {
+      RealmRouter.switchRealm('classic');
+      window.history.replaceState(null, '', '/classic/');
+    } catch (error) {
+      console.error('Classic Portal direct entry failed:', error);
+    }
+  }, { once: true });
+}
+
 </script>
 <script>
 /* TRAMPILLERA platform shell: additive integration layer. */
