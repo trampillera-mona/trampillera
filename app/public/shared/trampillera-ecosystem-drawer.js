@@ -36,7 +36,7 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && launcher.getAttribute('aria-expanded') === 'true') close();
     if (event.key === 'Tab' && launcher.getAttribute('aria-expanded') === 'true') {
-      const focusable = [...drawer.querySelectorAll('a[href],button:not([disabled])')].filter(el => el.offsetParent !== null);
+      const focusable = [...drawer.querySelectorAll('a[href],button:not([disabled]),summary')].filter(el => el.offsetParent !== null);
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
