@@ -5,9 +5,8 @@ import pg from "pg";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { openReceiveExpress } from "@openreceive/express";
-import { createOpenReceive } from "@openreceive/node";
 import { paymentsSchemaSql } from "@openreceive/http";
-import { createFakeWallet } from "./fake-wallet.js";
+import { nextOrderStatus } from "./status.js";
 
 const { Pool } = pg;
 const PORT = Number(process.env.PORT || 3000);
@@ -49,14 +48,12 @@ await pool.query(
   "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
   "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
   "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
-  "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','PAID','EXPIRED')), " +
+  "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','SIMULATED','PAID','EXPIRED')), " +
   "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
   "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
 );
-await pool.query(paymentsSchemaSql("postgres"));
+if (MODE === "live") await pool.query(paymentsSchemaSql("postgres"));
 
-const fakeWallet = MODE === "testkit" ? createFakeWallet() : null;
-const walletService = MODE === "testkit" ? await createOpenReceive({ client: fakeWallet.client }) : null;
 
 const app = express();
 app.disable("x-powered-by");
@@ -173,20 +170,17 @@ app.get("/checkout/:reference", async (req, res, next) => {
     );
     if (!result.rowCount) return res.status(404).type("text").send("Pay Lab order not found or expired.");
     const order = result.rows[0];
-    const testControls = MODE === "testkit" && order.status !== "PAID"
+    const testControls = MODE === "testkit" && order.status === "AWAITING_PAYMENT"
       ? '<form method="post" action="/__testkit/settle">' +
         '<input type="hidden" name="reference" value="' + escapeHtml(reference) + '">' +
-        '<button type="submit">Simulate confirmed test payment</button></form>' +
-        '<p class="muted">This control exists only in testkit mode. It does not send or receive real money.</p>'
+        '<button type="submit">Run simulation (not a payment)</button></form>' +
+        '<p class="muted">SIMULATION ONLY. This does not create an invoice, contact a wallet, or prove receipt of funds.</p>'
       : "";
     res.type("html").send(html(
       "<h1>Checkout</h1>" +
       '<div class="status">ORDER ' + escapeHtml(reference) + " · " + escapeHtml(order.status) + "</div>" +
       "<p>TRAMPILLERA digital test item · <strong>" + Number(order.amount_sats).toLocaleString("en-US") + " sats</strong></p>" +
-      '<link rel="stylesheet" href="/vendor/openreceive-checkout.css">' +
-      '<script type="module" src="/vendor/openreceive-checkout.js"></script>' +
-      '<section class="pay-card"><openreceive-checkout reference="' + escapeHtml(reference) +
-      '" prefix="/openreceive" theme="dark"></openreceive-checkout></section>' +
+      (MODE === "live" ? '<link rel="stylesheet" href="/vendor/openreceive-checkout.css"><script type="module" src="/vendor/openreceive-checkout.js"></script><section class="pay-card"><openreceive-checkout reference="' + escapeHtml(reference) + '" prefix="/openreceive" theme="dark"></openreceive-checkout></section>' : '<p class="status">TESTKIT · NO INVOICE CREATED · NO WALLET CONNECTED</p>') +
       testControls +
       '<p class="muted"><a href="/">Return to Pay Lab</a></p>'
     ));
@@ -197,19 +191,18 @@ if (MODE === "testkit") {
   app.post("/__testkit/settle", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
     try {
       const reference = String(req.body?.reference || "");
-      const result = await pool.query(
-        "SELECT payment_hash FROM openreceive_payments WHERE reference=$1 AND status='pending' ORDER BY created_at DESC LIMIT 1",
-        [reference]
-      );
-      if (!result.rowCount) return res.status(409).type("text").send("No pending test invoice exists for this order.");
-      fakeWallet.settleInvoice(result.rows[0].payment_hash);
+      const current = await pool.query("SELECT status FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()", [reference]);
+      if (!current.rowCount) return res.status(404).type("text").send("Test order not found or expired.");
+      if (current.rows[0].status !== "AWAITING_PAYMENT") return res.status(409).type("text").send("Order is already terminal.");
+      const next = nextOrderStatus(current.rows[0].status, "simulation");
+      await pool.query("UPDATE pay_lab_orders SET status=$1 WHERE id=$2 AND status='AWAITING_PAYMENT'", [next, reference]);
       res.redirect(303, "/checkout/" + encodeURIComponent(reference));
     } catch (error) { next(error); }
   });
 }
 
-const openreceive = openReceiveExpress({
-  wallet: MODE === "testkit" ? { service: walletService } : { nwc: process.env.NWC_URI },
+const openreceive = MODE === "live" ? openReceiveExpress({
+  wallet: { nwc: process.env.NWC_URI },
   storage: {
     db: pool,
     onPaid: async ({ reference, paidAt, query }) => {
@@ -237,9 +230,9 @@ const openreceive = openReceiveExpress({
   },
   rateLimiting: true,
   prefix: "/openreceive"
-});
+}) : null;
 
-app.use(openreceive);
+if (openreceive) app.use(openreceive);
 app.use((_req, res) => res.status(404).json({ error: "Pay Lab route not found." }));
 app.use((error, _req, res, _next) => {
   console.error(JSON.stringify({ level: "error", event: "pay_lab_request_failed", message: error.message }));
@@ -253,7 +246,6 @@ const server = app.listen(PORT, "0.0.0.0", () => {
 async function shutdown(signal) {
   console.log(signal + ": stopping Pay Lab");
   server.close(async () => {
-    if (walletService) await walletService.close();
     await pool.end();
     process.exit(0);
   });
