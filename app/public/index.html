@@ -3492,7 +3492,7 @@ const Feeds = {
       return (Array.isArray(data.items) ? data.items : []).slice(0, 5).map(it => ({
         title: (it.title || 'Dispatch').trim(),
         description: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
-        link: it.link || src.url,
+        link: it.link || '',
         date: it.pubDate || new Date().toISOString(),
         author: it.author || '',
         sourceFeed: src.url,
@@ -3564,10 +3564,10 @@ const Feeds = {
     if (!host) return;
     const item = this.items[Number(index)];
     if (!item) { host.innerHTML = '<div class="cn-article-main"><h1>Story unavailable</h1><p>The feed item is no longer in the current snapshot. Return to the feed and refresh.</p></div>'; return; }
-    const original = safeUrl(item.link);
+    const original = item.link ? safeUrl(item.link) : '';
     const feed = item.sourceFeed ? safeUrl(item.sourceFeed) : '';
     let publisher = '';
-    try { publisher = new URL(original).origin; } catch (_) {}
+    try { if (original) publisher = new URL(original).origin; } catch (_) {}
     const query = encodeURIComponent(item.title || '');
     const related = this.items.map((story, storyIndex) => ({ story, storyIndex }))
       .filter(entry => entry.storyIndex !== Number(index) && entry.story.category === item.category).slice(0, 3);
@@ -3586,7 +3586,7 @@ const Feeds = {
           </div>
           <section class="cn-article-summary">
             <h2>Source-provided summary</h2><p>${esc(summary)}</p>
-            <div class="cn-article-note">This is a concise feed excerpt, not the full third-party article. Cinderella preserves publisher attribution and links to the original source; no external article text is represented as TRAMPILLERA editorial work.</div>
+            <div class="cn-article-note">This is a concise feed excerpt, not the full third-party article. Cinderella preserves publisher attribution and links to the original publication when the feed supplies a canonical permalink; no external article text is represented as TRAMPILLERA editorial work.</div>
           </section>
           <section class="cn-article-summary">
             <h2>Editorial context &amp; verification</h2>
@@ -3594,7 +3594,7 @@ const Feeds = {
           </section>
           <div class="cn-article-toolbar">
             <button class="btn" type="button" onclick="Router.go('home')">← Return to latest stories</button>
-            <a class="btn primary" href="${esc(original)}" target="_blank" rel="noopener noreferrer">Open original publisher ↗</a>
+            ${original ? `<a class="btn primary" href="${esc(original)}" target="_blank" rel="noopener noreferrer">Open original publisher ↗</a>` : '<span class="cn-article-note">Original article permalink not supplied by this feed.</span>'}
           </div>
         </article>
         <aside class="cn-article-sidebar">
@@ -3603,7 +3603,7 @@ const Feeds = {
             <span class="cn-source-status">FEED ITEM · ATTRIBUTED</span>
             <p>Source supplied this headline and excerpt through its RSS / Atom feed. Feed availability is not C2PA or authenticity verification.</p>
             ${publisher ? `<a href="${esc(publisher)}" target="_blank" rel="noopener noreferrer">Publisher website ↗</a>` : ''}
-            <a href="${esc(original)}" target="_blank" rel="noopener noreferrer">Original publication ↗</a>
+            ${original ? `<a href="${esc(original)}" target="_blank" rel="noopener noreferrer">Original publication ↗</a>` : '<p>Canonical article link not supplied by the feed.</p>'}
             ${feed ? `<a href="${esc(feed)}" target="_blank" rel="noopener noreferrer">Publisher RSS / Atom feed ↗</a>` : ''}
           </section>
           <section class="cn-article-panel">
