@@ -88,8 +88,8 @@ When an article opens, the feed should remain recoverable; a clear return-to-fee
 
 CINDERELLA distinguishes source availability from truth, authenticity and legal rights:
 - Every aggregated item should identify its publisher/source and publication time when supplied.
-- The native reading page may show a short feed-provided excerpt and metadata, with a clearly labelled link to the original publisher.
-- Independent cross-check links are discovery aids, not endorsements or proof.
+- Every story opened from any in-product news surface must first open the native CINDERELLA reading page. This is a universal navigation rule, not a card-specific enhancement. The native page should provide the fullest source-attributed detail available from licensed or supplied material: headline, publisher, author, publication/update time, feed excerpt, canonical permalink and available media metadata. If only a short feed excerpt is available, the page must say so clearly; it must never present the excerpt as the full article or invent missing details. The original publisher link is a deliberate reader choice, not the default story-navigation destination.
+- Every native reading page should provide multiple independent discovery paths (for example, news search and general web search) so readers can compare coverage and locate primary documents. Cross-check links are discovery aids, not endorsements or proof.
 - RSS/Atom connectivity is not C2PA verification.
 - Provenance, C2PA claims, editorial review, AI disclosure and rights/licensing status must be separately represented.
 - Third-party article text, photographs, video and audio must not be republished without an appropriate legal basis or licence.
@@ -98,8 +98,8 @@ CINDERELLA distinguishes source availability from truth, authenticity and legal 
 ## 7. News-to-intelligence workflow
 
 1. Discover a story in the News Context.
-2. Open it in the native CINDERELLA article template.
-3. Review publisher attribution, feed excerpt, timestamps and source links.
+2. Open it in the native CINDERELLA article template; no news-card or headline click should send the reader directly to the publisher.
+3. Review the source-attributed reading dossier, available excerpt, timestamps, canonical link and multiple independent cross-check paths.
 4. Identify a relevant person, organization, place or market instrument where supported.
 5. Open the corresponding professional context and review available records and evidence.
 6. Compare related news coverage and return to the original story without losing orientation.
@@ -117,7 +117,7 @@ CINDERELLA distinguishes source availability from truth, authenticity and legal 
 ## 9. Roadmap
 
 ### Phase 01 — Foundation
-Global shell, source-attributed native article view, internal story navigation, footer identity and this framework overview.
+Global shell, source-attributed native article view, universal internal story navigation, multi-path cross-check desk, footer identity and this framework overview.
 
 ### Phase 02 — Section system
 Reusable World, Markets, Technology, Business, Legal and Sustainability templates with vertical, horizontal and progressively deeper content modules.
