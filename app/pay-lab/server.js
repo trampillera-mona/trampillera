@@ -17,7 +17,7 @@ const AMOUNT_SATS = Number(process.env.PAY_LAB_AMOUNT_SATS || 1000);
 const LAB_ACCESS_KEY = process.env.PAY_LAB_ACCESS_KEY || "";
 
 if (!["testkit", "live"].includes(MODE)) throw new Error("PAY_LAB_MODE must be explicitly set to testkit or live.");
-if (!DATABASE_URL) throw new Error("DATABASE_URL is required for the isolated Pay Lab.");
+if (MODE === "live" && !DATABASE_URL) throw new Error("Live mode requires a dedicated DATABASE_URL.");
 if (!/^[a-z][a-z0-9_]{2,62}$/.test(SCHEMA)) throw new Error("PAY_LAB_SCHEMA is invalid.");
 if (!Number.isSafeInteger(AMOUNT_SATS) || AMOUNT_SATS < 1 || AMOUNT_SATS > 100000) {
   throw new Error("PAY_LAB_AMOUNT_SATS must be an integer from 1 to 100000.");
@@ -27,33 +27,77 @@ if (LAB_ACCESS_KEY.length < 24) {
 }
 if (MODE === "live" && !process.env.NWC_URI) throw new Error("Live mode requires a receive-only NWC_URI.");
 
-const pgSsl = process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined;
-const bootstrapPool = new Pool({ connectionString: DATABASE_URL, ssl: pgSsl, max: 1 });
-await bootstrapPool.query('CREATE SCHEMA IF NOT EXISTS "' + SCHEMA + '"');
-await bootstrapPool.end();
+const testOrders = new Map();
+let pool = null;
 
-const pool = new Pool({
-  connectionString: DATABASE_URL,
-  ssl: pgSsl,
-  options: "-c search_path=" + SCHEMA,
-  max: 5,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000
-});
-pool.on("error", (error) => {
-  console.error(JSON.stringify({ level: "error", event: "pay_lab_postgres_error", message: error.message }));
-});
+if (MODE === "live") {
+  const pgSsl = process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined;
+  const bootstrapPool = new Pool({ connectionString: DATABASE_URL, ssl: pgSsl, max: 1 });
+  await bootstrapPool.query('CREATE SCHEMA IF NOT EXISTS "' + SCHEMA + '"');
+  await bootstrapPool.end();
 
-await pool.query(
-  "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
-  "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
-  "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
-  "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','SIMULATED','PAID','EXPIRED')), " +
-  "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
-  "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
-);
-if (MODE === "live") await pool.query(paymentsSchemaSql("postgres"));
+  pool = new Pool({
+    connectionString: DATABASE_URL,
+    ssl: pgSsl,
+    options: "-c search_path=" + SCHEMA,
+    max: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000
+  });
+  pool.on("error", (error) => {
+    console.error(JSON.stringify({ level: "error", event: "pay_lab_postgres_error", message: error.message }));
+  });
 
+  await pool.query(
+    "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
+    "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
+    "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
+    "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','SIMULATED','PAID','EXPIRED')), " +
+    "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
+    "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
+  );
+  await pool.query(paymentsSchemaSql("postgres"));
+}
+
+async function createOrder(id) {
+  if (MODE === "testkit") {
+    const now = Date.now();
+    testOrders.set(id, {
+      id,
+      product_key: "trampillera-test-item",
+      amount_sats: AMOUNT_SATS,
+      status: "AWAITING_PAYMENT",
+      created_at: new Date(now),
+      expires_at: new Date(now + 24 * 60 * 60 * 1000)
+    });
+    return;
+  }
+  await pool.query(
+    "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
+    [id, "trampillera-test-item", AMOUNT_SATS]
+  );
+}
+
+async function findOrder(reference) {
+  if (MODE === "testkit") {
+    const order = testOrders.get(reference);
+    return order && order.expires_at.getTime() > Date.now() ? order : null;
+  }
+  const result = await pool.query(
+    "SELECT id,product_key,amount_sats,status,expires_at FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
+    [reference]
+  );
+  return result.rows[0] || null;
+}
+
+async function simulateOrder(reference) {
+  const order = await findOrder(reference);
+  if (!order) return "NOT_FOUND";
+  if (order.status !== "AWAITING_PAYMENT") return "TERMINAL";
+  const next = nextOrderStatus(order.status, "simulation");
+  order.status = next;
+  return "SIMULATED";
+}
 
 const app = express();
 app.disable("x-powered-by");
@@ -115,11 +159,12 @@ function safeSecretMatch(candidate, expected) {
 }
 
 app.get("/healthz", async (_req, res) => {
+  if (MODE === "testkit") return res.json({ ok: true });
   try {
     await pool.query("SELECT 1");
-    res.json({ ok: true, mode: MODE, database: "reachable" });
+    res.json({ ok: true });
   } catch {
-    res.status(503).json({ ok: false, database: "unavailable" });
+    res.status(503).json({ ok: false });
   }
 });
 
@@ -135,28 +180,24 @@ app.get("/vendor/openreceive-checkout.css", (_req, res, next) => {
 });
 
 app.get("/", (_req, res) => {
-  const accessField = "";
   const modeText = MODE === "testkit"
-    ? "TESTKIT MODE · no real wallet · no real funds"
+    ? "TESTKIT MODE · no real wallet · no real funds · volatile in-memory orders"
     : "LIVE MODE · real Lightning invoice · real payment";
   res.type("html").send(html(
     "<h1>PAY LAB</h1>" +
     "<p>Isolated checkout test bench. This experiment does not alter the public TRAMPILLERA portal or its existing payment flows.</p>" +
     '<div class="status">' + modeText + "</div>" +
     "<p>Product: TRAMPILLERA digital test item. Fixed amount: <strong>" + AMOUNT_SATS.toLocaleString("en-US") + " sats</strong>.</p>" +
-    '<form method="post" action="/orders">' + accessField +
+    '<form method="post" action="/orders">' +
     '<button type="submit">Create payment test order</button></form>' +
-    '<p class="muted">Orders expire after 24 hours. The server creates the amount; the browser cannot change the price.</p>'
+    '<p class="muted">Orders expire after 24 hours. Testkit orders are temporary and are cleared when the service restarts.</p>'
   ));
 });
 
 app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
   try {
-        const id = crypto.randomBytes(24).toString("base64url");
-    await pool.query(
-      "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
-      [id, "trampillera-test-item", AMOUNT_SATS]
-    );
+    const id = crypto.randomBytes(24).toString("base64url");
+    await createOrder(id);
     res.redirect(303, "/checkout/" + id);
   } catch (error) { next(error); }
 });
@@ -164,12 +205,8 @@ app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "dr
 app.get("/checkout/:reference", async (req, res, next) => {
   try {
     const reference = String(req.params.reference || "");
-    const result = await pool.query(
-      "SELECT id,product_key,amount_sats,status,expires_at FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
-      [reference]
-    );
-    if (!result.rowCount) return res.status(404).type("text").send("Pay Lab order not found or expired.");
-    const order = result.rows[0];
+    const order = await findOrder(reference);
+    if (!order) return res.status(404).type("text").send("Pay Lab order not found or expired.");
     const testControls = MODE === "testkit" && order.status === "AWAITING_PAYMENT"
       ? '<form method="post" action="/__testkit/settle">' +
         '<input type="hidden" name="reference" value="' + escapeHtml(reference) + '">' +
@@ -191,11 +228,9 @@ if (MODE === "testkit") {
   app.post("/__testkit/settle", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
     try {
       const reference = String(req.body?.reference || "");
-      const current = await pool.query("SELECT status FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()", [reference]);
-      if (!current.rowCount) return res.status(404).type("text").send("Test order not found or expired.");
-      if (current.rows[0].status !== "AWAITING_PAYMENT") return res.status(409).type("text").send("Order is already terminal.");
-      const next = nextOrderStatus(current.rows[0].status, "simulation");
-      await pool.query("UPDATE pay_lab_orders SET status=$1 WHERE id=$2 AND status='AWAITING_PAYMENT'", [next, reference]);
+      const result = await simulateOrder(reference);
+      if (result === "NOT_FOUND") return res.status(404).type("text").send("Test order not found or expired.");
+      if (result === "TERMINAL") return res.status(409).type("text").send("Order is already terminal.");
       res.redirect(303, "/checkout/" + encodeURIComponent(reference));
     } catch (error) { next(error); }
   });
@@ -240,13 +275,13 @@ app.use((error, _req, res, _next) => {
 });
 
 const server = app.listen(PORT, "0.0.0.0", () => {
-  console.log("TRAMPILLERA PAY LAB listening on " + PORT + " in " + MODE + " mode; schema=" + SCHEMA);
+  console.log("TRAMPILLERA PAY LAB listening on " + PORT + " in " + MODE + " mode");
 });
 
 async function shutdown(signal) {
   console.log(signal + ": stopping Pay Lab");
   server.close(async () => {
-    await pool.end();
+    if (pool) await pool.end();
     process.exit(0);
   });
   setTimeout(() => process.exit(1), 10000).unref();
