@@ -927,6 +927,50 @@
       #realm-classic .cn-footer-grid { gap:22px; }
     }
   </style>
+
+  <style id="cinderella-laminar-information-architecture">
+    #realm-classic .cn-ia { margin:22px 0 26px; padding:20px; border:1px solid var(--bd); border-radius:8px; background:linear-gradient(145deg,rgba(0,200,215,.055),rgba(14,19,31,.82) 42%,rgba(255,128,0,.045)); }
+    #realm-classic .cn-ia-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+    #realm-classic .cn-ia-head h2 { margin:4px 0 5px; font:600 clamp(22px,3vw,30px)/1.1 var(--serif); }
+    #realm-classic .cn-ia-head p { max-width:720px; color:var(--tx2); font-size:11px; line-height:1.65; }
+    #realm-classic .cn-ia-root { display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:center; margin-bottom:14px; padding:13px 15px; border:1px solid rgba(0,200,215,.38); border-left:3px solid var(--cy); border-radius:5px; background:rgba(0,200,215,.055); }
+    #realm-classic .cn-ia-root b { display:block; color:var(--cy); font:700 10px var(--mono); letter-spacing:.12em; }
+    #realm-classic .cn-ia-root span { display:block; margin-top:3px; color:var(--tx2); font-size:10px; }
+    #realm-classic .cn-ia-root p { color:var(--tx); font-size:11px; line-height:1.6; }
+    #realm-classic .cn-ia-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    #realm-classic .cn-ia-branch { min-width:0; padding:14px; border:1px solid var(--bd); border-radius:6px; background:rgba(7,9,14,.36); }
+    #realm-classic .cn-ia-branch-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    #realm-classic .cn-ia-index { color:var(--gd); font:10px var(--mono); letter-spacing:.12em; }
+    #realm-classic .cn-ia-branch h3 { margin:0 0 5px; font:600 17px/1.2 var(--serif); }
+    #realm-classic .cn-ia-branch > p { min-height:34px; margin:0 0 10px; color:var(--tx2); font-size:10px; line-height:1.55; }
+    #realm-classic .cn-ia-links { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+    #realm-classic .cn-ia-links a { display:inline-flex; align-items:center; min-height:28px; padding:5px 8px; border:1px solid var(--bd); border-radius:3px; color:var(--tx); font:9px var(--mono); text-decoration:none; }
+    #realm-classic .cn-ia-links a:hover, #realm-classic .cn-ia-links a:focus-visible { border-color:var(--cy); color:var(--cy); outline:none; }
+    #realm-classic .cn-ia-branch details { border-top:1px solid var(--bd); padding-top:9px; }
+    #realm-classic .cn-ia-branch summary { cursor:pointer; color:var(--cy); font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    #realm-classic .cn-ia-branch summary:focus-visible { outline:2px solid var(--cy); outline-offset:4px; }
+    #realm-classic .cn-ia-depth { display:grid; gap:7px; padding:10px 0 0; }
+    #realm-classic .cn-ia-depth div { padding-left:9px; border-left:1px solid rgba(0,200,215,.3); }
+    #realm-classic .cn-ia-depth b { display:block; color:var(--tx); font:700 9px var(--mono); letter-spacing:.05em; }
+    #realm-classic .cn-ia-depth span { display:block; margin-top:2px; color:var(--tx2); font-size:10px; line-height:1.5; }
+    #realm-classic .cn-ia-status { display:inline-flex; align-items:center; gap:5px; padding:3px 6px; border:1px solid var(--bd); border-radius:20px; color:var(--tx2); font:8px var(--mono); white-space:nowrap; }
+    #realm-classic .cn-ia-status.live { color:var(--gr); border-color:rgba(63,185,80,.35); }
+    #realm-classic .cn-ia-status.partial { color:var(--gd); border-color:rgba(229,199,138,.35); }
+    #realm-classic .cn-ia-status.roadmap { color:var(--gd); border-color:rgba(229,199,138,.35); }
+    #realm-classic .cn-ia-roadmap { margin-top:14px; padding:12px 14px; border:1px dashed rgba(229,199,138,.38); border-radius:5px; }
+    #realm-classic .cn-ia-roadmap h3 { margin:0 0 5px; color:var(--gd); font:700 10px var(--mono); letter-spacing:.1em; }
+    #realm-classic .cn-ia-roadmap p { color:var(--tx2); font-size:10px; line-height:1.6; }
+    #realm-classic .cn-ia-roadmap strong { color:var(--tx); }
+    @media(max-width:980px) { #realm-classic .cn-ia-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:640px) {
+      #realm-classic .cn-ia { padding:14px; }
+      #realm-classic .cn-ia-grid { grid-template-columns:1fr; }
+      #realm-classic .cn-ia-root { grid-template-columns:1fr; gap:7px; }
+      #realm-classic .cn-ia-branch > p { min-height:0; }
+    }
+    @media(prefers-reduced-motion:reduce) { #realm-classic .cn-ia * { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+
 </head>
 <body>
 
@@ -1160,6 +1204,113 @@
               <span id="hero-node-hint">CORE T³ · MULTIVERSE HUB</span>
               <span>SHIELDED RELAYS: OK</span>
             </div>
+          </div>
+        </section>
+
+
+        <!-- CINDERELLA NEWS · additive laminar information architecture -->
+        <section class="cn-ia" aria-labelledby="cn-ia-title">
+          <div class="cn-ia-head">
+            <div>
+              <div class="eyebrow">CINDERELLA NEWS INDUSTRIES SYSTEM · INFORMATION ARCHITECTURE</div>
+              <h2 id="cn-ia-title">One system. Multiple working worlds.</h2>
+              <p>A layered map of the Classic Portal: move horizontally between domains, vertically through their desks, then deeper into the tools and workflows. Existing destinations remain intact; planned enterprise capabilities are clearly marked.</p>
+            </div>
+            <span class="mono muted" style="font-size:9px">LAMINAR MODEL · ROOT → DOMAIN → DESK → ACTION</span>
+          </div>
+
+          <div class="cn-ia-root">
+            <div><b>ROOT / GLOBAL SHELL</b><span>Persistent system layer</span></div>
+            <p>TRAMPILLERA identity · realm navigation · language and theme · shared portal controls · account/profile entry · Control Plane. The shell remains the stable orientation layer while the working domain changes.</p>
+          </div>
+
+          <div class="cn-ia-grid">
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">01 / NEWS</span><span class="cn-ia-status live">● AVAILABLE</span></div>
+              <h3>News &amp; Editorial</h3>
+              <p>Public information, topic desks and the main reading flow.</p>
+              <div class="cn-ia-links">
+                <a href="#" data-route="home">Homepage</a><a href="#" data-route="category" data-cat="world">World</a><a href="#" data-route="category" data-cat="technology">Technology</a><a href="#" data-route="category" data-cat="business">Business</a><a href="#" data-route="category" data-cat="science">Science</a>
+              </div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>SECTION FRONTS</b><span>World · Technology · Business · Science · topic filters</span></div>
+                <div><b>NEWS STREAM</b><span>Lead story · supporting cards · source label · timestamp · outbound source link</span></div>
+                <div><b>EDITORIAL DEPTH · ROADMAP</b><span>Full article template · summary bullets · byline tools · author profile · related coverage · corrections history</span></div>
+              </div></details>
+            </article>
+
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">02 / MEDIA</span><span class="cn-ia-status live">● AVAILABLE</span></div>
+              <h3>Media &amp; Distribution</h3>
+              <p>Moving image, audio and visual storytelling formats.</p>
+              <div class="cn-ia-links">
+                <a href="#" data-route="video">TV &amp; Video</a><a href="#" data-route="radio">Radio &amp; Audio</a><a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('classic');Router.go('home');document.getElementById('cn-visual-title')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">Visual Journal</a>
+              </div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>VIDEO DESK</b><span>Channel catalogue · player · stream status · custom channel entry</span></div>
+                <div><b>AUDIO DESK</b><span>Stations · playback · quick controls · persistent media dock</span></div>
+                <div><b>MEDIA STUDIO · ROADMAP</b><span>Asset ingest · image/video transformations · captions · playlists · rights registry · publishing outputs</span></div>
+              </div></details>
+            </article>
+
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">03 / MARKETS &amp; EXCHANGE</span><span class="cn-ia-status partial">◐ PARTIAL</span></div>
+              <h3>Markets &amp; Participation</h3>
+              <p>Market-facing context and the existing citizen exchange are distinct capabilities.</p>
+              <div class="cn-ia-links">
+                <a href="#" data-route="exchange">Exchange</a><a href="#" data-route="home">News &amp; ticker</a>
+              </div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>EXISTING EXCHANGE</b><span>Citizen participation · TRP economy · rewards and activity</span></div>
+                <div><b>MARKET CONTEXT</b><span>Current homepage ticker / feed presentation; provider and data status must remain explicit</span></div>
+                <div><b>MARKET INTELLIGENCE · ROADMAP</b><span>Licensed market-data connectors · instruments · company profiles · economic calendar · watchlists · alerts · historical series</span></div>
+              </div></details>
+            </article>
+
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">04 / SPATIAL NETWORK</span><span class="cn-ia-status live">● AVAILABLE</span></div>
+              <h3>Spatial &amp; Network</h3>
+              <p>Geographic, multiverse and connected 3D experiences.</p>
+              <div class="cn-ia-links">
+                <a href="#" data-route="globe">3D Globe</a><a href="#" data-route="multiverse">Multiverse</a><a href="#" onclick="event.preventDefault();RealmRouter.switchRealm('fui')">3D FUI ↗</a>
+              </div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>GLOBE DESK</b><span>Regional focus · spatial navigation · geographic context</span></div>
+                <div><b>MULTIVERSE HUB</b><span>Network nodes · connected modules · citizen field notes</span></div>
+                <div><b>SPATIAL WORKSPACE</b><span>3D FUI constructor · saved workspace · synchronized display hand-off</span></div>
+              </div></details>
+            </article>
+
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">05 / TRUST &amp; DATA</span><span class="cn-ia-status live">● AVAILABLE</span></div>
+              <h3>Trust &amp; Connectors</h3>
+              <p>Source connectivity, media intake, security and operational signals.</p>
+              <div class="cn-ia-links">
+                <a href="#" data-route="connectors">Security Shield</a><a href="#" data-route="connectors">RSS / Atom</a>
+              </div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>SOURCE LAYER</b><span>Feed registry · connector status · source attribution</span></div>
+                <div><b>MEDIA INTAKE</b><span>Image and video ingest · verification workflow entry</span></div>
+                <div><b>GOVERNANCE DEPTH · ROADMAP</b><span>Expanded provenance records · correction trail · rights metadata · retention policies and audit exports</span></div>
+              </div></details>
+            </article>
+
+            <article class="cn-ia-branch">
+              <div class="cn-ia-branch-top"><span class="cn-ia-index">06 / PROFESSIONAL</span><span class="cn-ia-status roadmap">◇ ARCHITECTURE</span></div>
+              <h3>Professional Intelligence</h3>
+              <p>Designed as a future enterprise context, not represented as a live screening service.</p>
+              <div class="cn-ia-links"><span class="cn-ia-status roadmap">IN DEVELOPMENT</span></div>
+              <details><summary>Open vertical &amp; deep structure</summary><div class="cn-ia-depth">
+                <div><b>ENTITY INTELLIGENCE</b><span>People · companies · organisations · events · relationship graph</span></div>
+                <div><b>SCREENING &amp; CASEWORK</b><span>Match resolution · evidence panel · review queue · human decision record</span></div>
+                <div><b>PRO WORKSPACE</b><span>Dual-panel news/data canvas · watchlists · alerts · analytics · API catalogue</span></div>
+              </div></details>
+            </article>
+          </div>
+
+          <div class="cn-ia-roadmap">
+            <h3>HOW TO READ THIS MAP</h3>
+            <p><strong>Available</strong> means an existing portal destination or control is wired into the current product. <strong>Partial</strong> means only the explicitly named part exists today. <strong>Architecture / Roadmap</strong> describes planned capabilities and is not a claim that a production service is already operating. This map adds orientation; it does not replace or remove the existing navigation, pages, widgets, feeds or controls.</p>
           </div>
         </section>
 
