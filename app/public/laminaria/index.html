@@ -19,7 +19,7 @@
     .domains{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.domain{padding:15px;border:1px solid var(--line);border-radius:7px;background:#0d1823}.domain b{display:block;font:12px var(--mono);color:var(--gold);margin-bottom:5px}.domain span{font-size:12px;color:var(--muted)}
     .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;padding:22px;border:1px solid var(--line);border-radius:8px;background:#0c151f;font:11px var(--mono);color:var(--cyan)}.flow i{color:var(--gold);font-style:normal}
     .status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.status div{padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}.status b{display:block;font:11px var(--mono);color:var(--green);margin-bottom:5px}.status span{font-size:12px;color:var(--muted)}
-    .notice{padding:18px;border-left:3px solid var(--gold);background:#171a1d;color:#c8d0d6}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font:11px var(--mono);text-transform:uppercase}footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font:10px var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .visual-window{position:relative;overflow:hidden;min-height:76px;margin:0 0 13px;padding:12px;border:1px solid #29495a;border-radius:7px;background:radial-gradient(ellipse at 50% 0%,#17384a 0,transparent 72%),#09131d}.visual-window:after{content:"LAMINARIA / SYSTEM VIEW";position:absolute;right:9px;bottom:5px;font:8px var(--mono);letter-spacing:.12em;color:#527184}.visual-label{font:9px var(--mono);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.visual-stack{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}.visual-stack span{display:grid;place-items:center;min-height:25px;border:1px solid #3b7181;border-radius:4px;background:#102634;color:var(--cyan);font:9px var(--mono)}.visual-network{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:9px}.visual-network span{padding:6px 8px;border:1px solid #3b7181;border-radius:20px;background:#102634;color:#d8eaf1;font:9px var(--mono)}.visual-network i{color:var(--gold);font:normal 12px var(--mono)}.visual-bars{display:flex;align-items:end;gap:5px;height:36px;margin-top:8px}.visual-bars i{display:block;flex:1;border:1px solid #3c7a87;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#68dce8aa,#183b4b);height:var(--h)}.visual-track{display:flex;align-items:center;gap:4px;margin-top:12px}.visual-track span{flex:1;text-align:center;padding:6px 2px;border:1px solid #3b7181;border-radius:4px;background:#102634;color:var(--cyan);font:8px var(--mono)}.visual-track i{color:var(--gold);font:normal 10px var(--mono)}.visual-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.visual-metrics span{padding:7px;border:1px solid #315366;border-radius:4px;background:#10212d;color:#a9c2cf;font:9px var(--mono);text-align:center}.visual-metrics b{display:block;color:var(--green);font-size:13px}.notice{padding:18px;border-left:3px solid var(--gold);background:#171a1d;color:#c8d0d6}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font:11px var(--mono);text-transform:uppercase}footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font:10px var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:760px){.grid,.domains,.status{grid-template-columns:1fr}.layer{grid-template-columns:1fr;gap:5px}.hero{padding-top:54px}.nav{gap:10px}}
   </style>
 </head>
@@ -42,23 +42,24 @@
       <div class="layer"><strong>ACTION</strong><span>Explicit workflows, tasks, decisions, events and state transitions.</span><em>PROCESS</em></div><div class="down">↓ IMPLEMENTATION</div>
       <div class="layer"><strong>COMPONENT</strong><span>Pages, services, APIs, data stores, agents, interfaces and reusable capabilities.</span><em>EXECUTABLE UNIT</em></div>
     </div>
-    <div class="flow"><span>ROOT</span><i>→</i><span>DOMAIN</span><i>→</i><span>DESK</span><i>→</i><span>ACTION</span><i>→</i><span>COMPONENT</span></div>
+    <div class="visual-window"><div class="visual-label">Federation topology / five structural levels</div><div class="visual-stack"><span>ROOT</span><span>DOMAIN</span><span>DESK</span><span>ACTION</span><span>COMPONENT</span></div></div>\n    <div class="flow"><span>ROOT</span><i>→</i><span>DOMAIN</span><i>→</i><span>DESK</span><i>→</i><span>ACTION</span><i>→</i><span>COMPONENT</span></div>
   </section>
   <section id="domains">
     <div class="k">02 / Federated territories</div><h2>Domains remain autonomous.</h2>
     <p class="sub">The registry describes relationships and readiness; it does not pretend every listed capability is already deployed.</p>
     <div class="domains">
-      <div class="domain"><b>MEDIA</b><span>Classic Portal · TRAMPILLERA MEDIA NETWORK · CINDERELLA</span></div>
-      <div class="domain"><b>AI & INTELLIGENCE</b><span>JARVISER Reactor · AI Exchange · intelligence services</span></div>
-      <div class="domain"><b>WORLDS & PLAY</b><span>Game Studio · Galaxy Canvas · SDT5D · Origami Maps Planner</span></div>
-      <div class="domain"><b>COMMERCE</b><span>Marketplace · Supermall · Shop · Economy</span></div>
-      <div class="domain"><b>TRUST</b><span>Provenance · rights · identity · verification · security controls</span></div>
-      <div class="domain"><b>CORPORATE</b><span>Control Plane · operations · registry · lifecycle management</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">Editorial signal paths</div><div class="visual-network"><span>PORTAL</span><i>↔</i><span>NETWORK</span><i>↔</i><span>NEWSROOM</span></div></div><b>MEDIA</b><span>Classic Portal · TRAMPILLERA MEDIA NETWORK · CINDERELLA</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">Model & intelligence mesh</div><div class="visual-bars"><i style="--h:42%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:66%"></i><i style="--h:82%"></i></div></div><b>AI & INTELLIGENCE</b><span>JARVISER Reactor · AI Exchange · intelligence services</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">World building layers</div><div class="visual-stack"><span>MAP</span><span>DATA</span><span>3D</span><span>PLAY</span><span>WORLD</span></div></div><b>WORLDS & PLAY</b><span>Game Studio · Galaxy Canvas · SDT5D · Origami Maps Planner</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">Commerce connections</div><div class="visual-network"><span>SHOP</span><i>↔</i><span>MARKET</span><i>↔</i><span>ECONOMY</span></div></div><b>COMMERCE</b><span>Marketplace · Supermall · Shop · Economy</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">Trust & evidence chain</div><div class="visual-network"><span>IDENTITY</span><i>→</i><span>PROVENANCE</span><i>→</i><span>PROOF</span></div></div><b>TRUST</b><span>Provenance · rights · identity · verification · security controls</span></div>
+      <div class="domain"><div class="visual-window"><div class="visual-label">Corporate operations</div><div class="visual-metrics"><span><b>01</b>REGISTRY</span><span><b>02</b>CONTROL</span><span><b>03</b>RECOVERY</span></div></div><b>CORPORATE</b><span>Control Plane · operations · registry · lifecycle management</span></div>
     </div>
   </section>
   <section id="interop">
     <div class="k">03 / Interoperability layer</div><h2>Connect through explicit contracts.</h2>
     <p class="sub">Federation happens through documented interfaces, not hidden coupling. A module can participate without surrendering its internal implementation.</p>
+    <div class="visual-window"><div class="visual-label">Contract exchange / independent modules communicate through shared boundaries</div><div class="visual-network"><span>MODULE A</span><i>→</i><span>API / EVENT CONTRACT</span><i>→</i><span>MODULE B</span></div></div>
     <div class="grid">
       <article class="card"><div class="k">01 · Interface</div><h3>API & Event Contracts</h3><p>Versioned request/response interfaces, event names, payload rules, error semantics and compatibility expectations.</p></article>
       <article class="card"><div class="k">02 · Information</div><h3>Data Schemas</h3><p>Stable identifiers, ownership, validation, localization, provenance and migration rules.</p></article>
@@ -71,6 +72,7 @@
   <section id="lifecycle">
     <div class="k">04 / Module lifecycle</div><h2>Status is explicit. Evidence matters.</h2>
     <p class="sub">The registry records a module's actual state. Production deployment and independent verification are separate facts.</p>
+    <div class="visual-window"><div class="visual-label">Lifecycle progression / state is recorded, not assumed</div><div class="visual-track"><span>CONCEPT</span><i>›</i><span>DESIGN</span><i>›</i><span>BUILD</span><i>›</i><span>STAGING</span><i>›</i><span>PRODUCTION</span><i>›</i><span>VERIFY</span></div></div>
     <div class="status">
       <div><b>CONCEPT → SPECIFIED</b><span>Intent captured; scope, boundaries and requirements described.</span></div>
       <div><b>DESIGNED → IN DEVELOPMENT</b><span>Architecture and contracts defined; implementation underway.</span></div>
@@ -84,6 +86,7 @@
   <section id="verification">
     <div class="k">05 / LAMINARIA Verification Desk</div><h2>UNVERIFIED ≠ FALSE.</h2>
     <p class="sub">The Verification Desk distinguishes what is known, what is implemented, what is deployed and what has actually been tested. Unknown status stays visible instead of being converted into a success claim.</p>
+    <div class="visual-window"><div class="visual-label">Verification desk / evidence-led operations</div><div class="visual-metrics"><span><b>01</b>INVENTORY</span><span><b>02</b>EVIDENCE</span><span><b>03</b>RECOVERY</span></div></div>
     <div class="grid">
       <article class="card"><div class="k">Inventory</div><h3>Discover before integrating</h3><p>Map repositories, branches, pages, services, databases, APIs, owners and dependencies before changing architecture.</p></article>
       <article class="card"><div class="k">Evidence</div><h3>Attach proof to claims</h3><p>Record commit, build, deploy, environment, test procedure, timestamp and observed result.</p></article>
