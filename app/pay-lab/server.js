@@ -130,7 +130,7 @@ app.get("/vendor/openreceive-checkout.js", (_req, res, next) => {
 });
 app.get("/vendor/openreceive-checkout.css", (_req, res, next) => {
   try {
-    res.type("css").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/styles.css")));
+    res.type("css").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/standalone/openreceive-checkout.css")));
   } catch (error) { next(error); }
 });
 
