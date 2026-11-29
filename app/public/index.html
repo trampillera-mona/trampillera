@@ -3490,8 +3490,19 @@ const Router = {
           e.preventDefault();
           e.stopPropagation();
           e.stopImmediatePropagation();
-          RealmRouter.switchRealm('classic');
-          Feeds.openArticle(index);
+          const item = Feeds.items[index];
+          const params = new URLSearchParams({
+            title: item.title || '',
+            summary: item.description || '',
+            source: item.source || '',
+            sourceUrl: item.link || '',
+            feedUrl: item.sourceFeed || '',
+            date: item.date || '',
+            author: item.author || '',
+            category: item.category || 'world',
+            image: item.image || ''
+          });
+          window.location.assign('/cinderella/article/?' + params.toString());
           return;
         }
       }
