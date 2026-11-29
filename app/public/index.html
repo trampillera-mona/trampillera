@@ -1129,6 +1129,75 @@
     </div>
   </header>
 
+
+  <!-- Global user-facing service navigation. Separate from the authenticated Control Plane. -->
+  <button class="ecosystem-launcher" id="ecosystem-launcher" type="button"
+    aria-controls="ecosystem-drawer" aria-expanded="false" aria-label="Open TRAMPILLERA services">
+    <span class="ecosystem-launcher-icon" aria-hidden="true">☷</span>
+    <span class="ecosystem-launcher-label">NETWORK</span>
+  </button>
+  <div class="ecosystem-backdrop" id="ecosystem-backdrop" hidden></div>
+  <aside class="ecosystem-drawer" id="ecosystem-drawer" aria-label="TRAMPILLERA network services"
+    aria-hidden="true" inert>
+    <div class="ecosystem-drawer-head">
+      <div><span class="ecosystem-kicker">TRAMPILLERA MEDIA</span><strong>NETWORK DIRECTORY</strong><small>Different worlds. Connected perspectives.</small></div>
+      <button class="ecosystem-close" id="ecosystem-close" type="button" aria-label="Close services menu">×</button>
+    </div>
+    <div class="ecosystem-drawer-scroll">
+      <section class="ecosystem-group" aria-labelledby="ecosystem-editorial">
+        <h2 id="ecosystem-editorial">01 / EDITORIAL</h2>
+        <div class="ecosystem-links">
+          <a href="#" data-route="home"><span>⌂</span> Home <small>Front page</small></a>
+          <a href="#" data-route="category" data-cat="world"><span>◉</span> World <small>Global affairs</small></a>
+          <a href="#" data-route="category" data-cat="politics"><span>▤</span> Politics</a>
+          <a href="#" data-route="category" data-cat="business"><span>↗</span> Business</a>
+          <a href="#" data-route="category" data-cat="markets"><span>⌁</span> Markets</a>
+          <a href="#" data-route="category" data-cat="technology"><span>⌘</span> Technology</a>
+          <a href="#" data-route="category" data-cat="science"><span>⚗</span> Science</a>
+          <a href="#" data-route="category" data-cat="territories"><span>◎</span> Territories</a>
+          <a href="#" data-route="category" data-cat="culture"><span>✳</span> Culture</a>
+          <a href="#" data-route="category" data-cat="investigations"><span>⌕</span> Investigations</a>
+          <a href="#" data-route="category" data-cat="opinion"><span>✎</span> Opinion</a>
+        </div>
+      </section>
+      <section class="ecosystem-group" aria-labelledby="ecosystem-broadcast">
+        <h2 id="ecosystem-broadcast">02 / BROADCAST</h2>
+        <div class="ecosystem-links">
+          <a href="#" data-route="radio"><span>◖))</span> Radio <small>Audio channels</small></a>
+          <a href="#" data-route="video"><span>▣</span> TV &amp; Video <small>Video channels</small></a>
+          <a href="#" data-route="video"><span>▶</span> Cinema <small>Watch in the video area</small></a>
+        </div>
+      </section>
+      <section class="ecosystem-group" aria-labelledby="ecosystem-network">
+        <h2 id="ecosystem-network">03 / NETWORK MODULES</h2>
+        <div class="ecosystem-links">
+          <a href="#" data-action="game"><span>⛶</span> Game Studio <small>3D FUI realm</small></a>
+          <a href="/community/"><span>✳</span> Community <small>Community hub</small></a>
+          <a href="#" data-route="globe"><span>◎</span> Worlds Atlas <small>3D Globe</small></a>
+          <a href="#" data-route="exchange"><span>⇄</span> Exchange <small>Market interface</small></a>
+          <a href="#" data-route="connectors"><span>⌘</span> Connectors <small>Network integrations</small></a>
+          <a href="/cinderella/"><span>▥</span> Media Intelligence <small>CINDERELLA framework</small></a>
+          <a href="#" data-route="exchange"><span>◈</span> Economy <small>Exchange interface</small></a>
+          <span class="ecosystem-planned"><span>▦</span> Supermall / Shop <small>Planned module</small><em>ROADMAP</em></span>
+          <span class="ecosystem-planned"><span>◌</span> Discussion Club <small>Community expansion</small><em>ROADMAP</em></span>
+          <span class="ecosystem-planned"><span>✉</span> Client Messenger <small>Private messaging</small><em>ROADMAP</em></span>
+          <span class="ecosystem-planned"><span>◫</span> RSS / Media Feeds <small>Unified feed directory</small><em>ROADMAP</em></span>
+        </div>
+      </section>
+      <section class="ecosystem-group" aria-labelledby="ecosystem-tools">
+        <h2 id="ecosystem-tools">04 / TOOLS</h2>
+        <div class="ecosystem-links">
+          <a href="#" data-action="search"><span>⌕</span> Search <small>Portal search</small></a>
+          <a href="#" data-action="archive"><span>▤</span> Archive <small>Editorial archive</small></a>
+          <a href="/about/"><span>ⓘ</span> About TRAMPILLERA</a>
+        </div>
+      </section>
+    </div>
+    <footer class="ecosystem-drawer-foot"><span>ONE NETWORK · ONE WORLD</span><a href="/control/" title="Authenticated corporate administration">CONTROL PLANE ↗</a></footer>
+  </aside>
+  <link rel="stylesheet" href="/shared/trampillera-ecosystem-drawer.css">
+  <script src="/shared/trampillera-ecosystem-drawer.js" defer></script>
+
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <a href="#" data-route="home" class="active">Home</a>
     <a href="#" data-route="category" data-cat="world">World</a>
