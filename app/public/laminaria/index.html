@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d14">
+  <meta name="description" content="LAMINARIA — the federated architecture and verification framework for the TRAMPILLERA ecosystem.">
+  <link rel="canonical" href="https://trampillera.com/laminaria/">
+  <title>LAMINARIA — Federated Ecosystem Architecture · TRAMPILLERA</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d14;--panel:#0e1722;--panel2:#111e2b;--line:#263b4b;--text:#e8f0f6;--muted:#9aabba;--cyan:#68dce8;--gold:#e9bd73;--violet:#b9a5f4;--green:#8dd9b2;--mono:"JetBrains Mono",ui-monospace,monospace;--sans:Inter,system-ui,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#173044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.65 var(--sans)}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--line);background:#080d14cc;backdrop-filter:blur(12px)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font:700 13px var(--mono);letter-spacing:.16em;color:var(--cyan)}.nav{display:flex;gap:18px;flex-wrap:wrap;font:11px var(--mono);text-transform:uppercase}
+    .hero{padding:76px 0 54px}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--cyan)}.lead{max-width:790px;color:#c2d0dc;font-size:clamp(17px,2vw,21px)}.principle{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:11px 14px;border:1px solid #3b6a77;border-radius:6px;background:#10232c;font:11px var(--mono);letter-spacing:.06em}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#12202c,#0c141e)}.card h3{margin:4px 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.k{font:10px var(--mono);color:var(--cyan);letter-spacing:.14em;text-transform:uppercase}
+    section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em;margin:6px 0 14px}.sub{color:var(--muted);max-width:780px;margin:0 0 22px}
+    .layers{display:grid;gap:8px;max-width:850px;margin:24px auto}.layer{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:16px;padding:15px 18px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}.layer strong{font:12px var(--mono);letter-spacing:.1em;color:var(--cyan)}.layer span{color:#c1cfda;font-size:13px}.layer em{font:10px var(--mono);color:var(--gold);font-style:normal}.down{text-align:center;color:#537b8c;font:11px var(--mono)}
+    .domains{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.domain{padding:15px;border:1px solid var(--line);border-radius:7px;background:#0d1823}.domain b{display:block;font:12px var(--mono);color:var(--gold);margin-bottom:5px}.domain span{font-size:12px;color:var(--muted)}
+    .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;padding:22px;border:1px solid var(--line);border-radius:8px;background:#0c151f;font:11px var(--mono);color:var(--cyan)}.flow i{color:var(--gold);font-style:normal}
+    .status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.status div{padding:14px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}.status b{display:block;font:11px var(--mono);color:var(--green);margin-bottom:5px}.status span{font-size:12px;color:var(--muted)}
+    .notice{padding:18px;border-left:3px solid var(--gold);background:#171a1d;color:#c8d0d6}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font:11px var(--mono);text-transform:uppercase}footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font:10px var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.grid,.domains,.status{grid-template-columns:1fr}.layer{grid-template-columns:1fr;gap:5px}.hero{padding-top:54px}.nav{gap:10px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/">TRAMPILLERA / LAMINARIA</a><nav class="nav" aria-label="LAMINARIA navigation"><a href="#architecture">Architecture</a><a href="#domains">Domains</a><a href="#interop">Interoperability</a><a href="#lifecycle">Lifecycle</a><a href="#verification">Verification</a></nav></div></header>
+<main class="wrap">
+  <section class="hero" style="border:0">
+    <div class="eyebrow">Federated Ecosystem Architecture · Architecture Standard</div>
+    <h1>Small Core.<br><span>Infinite Ecology.</span></h1>
+    <p class="lead">LAMINARIA is the architectural framework for building, connecting and governing independent systems across the TRAMPILLERA ecosystem — without forcing them into a monolith.</p>
+    <div class="principle"><span>◆</span> INDEPENDENT BY DESIGN · CONNECTED BY CONTRACT · VERIFIED IN REALITY</div>
+  </section>
+  <section id="architecture">
+    <div class="k">01 / Structural model</div><h2>One root. Many independent lamellae.</h2>
+    <p class="sub">Each product, domain and working environment can evolve independently. Shared identity, contracts, discovery and verification make the federation coherent.</p>
+    <div class="layers">
+      <div class="layer"><strong>ROOT</strong><span>Identity, principles, security baseline, shared infrastructure and governance.</span><em>COMMON CORE</em></div><div class="down">↓ FEDERATED DOMAINS</div>
+      <div class="layer"><strong>DOMAIN</strong><span>Independent product or business territories with their own roadmaps and ownership.</span><em>BOUNDARIES</em></div><div class="down">↓ FUNCTIONAL WORKSPACES</div>
+      <div class="layer"><strong>DESK</strong><span>Editorial, research, operations, studio, commerce or partner workspaces.</span><em>WORK CONTEXT</em></div><div class="down">↓ OPERATIONS</div>
+      <div class="layer"><strong>ACTION</strong><span>Explicit workflows, tasks, decisions, events and state transitions.</span><em>PROCESS</em></div><div class="down">↓ IMPLEMENTATION</div>
+      <div class="layer"><strong>COMPONENT</strong><span>Pages, services, APIs, data stores, agents, interfaces and reusable capabilities.</span><em>EXECUTABLE UNIT</em></div>
+    </div>
+    <div class="flow"><span>ROOT</span><i>→</i><span>DOMAIN</span><i>→</i><span>DESK</span><i>→</i><span>ACTION</span><i>→</i><span>COMPONENT</span></div>
+  </section>
+  <section id="domains">
+    <div class="k">02 / Federated territories</div><h2>Domains remain autonomous.</h2>
+    <p class="sub">The registry describes relationships and readiness; it does not pretend every listed capability is already deployed.</p>
+    <div class="domains">
+      <div class="domain"><b>MEDIA</b><span>Classic Portal · TRAMPILLERA MEDIA NETWORK · CINDERELLA</span></div>
+      <div class="domain"><b>AI & INTELLIGENCE</b><span>JARVISER Reactor · AI Exchange · intelligence services</span></div>
+      <div class="domain"><b>WORLDS & PLAY</b><span>Game Studio · Galaxy Canvas · SDT5D · Origami Maps Planner</span></div>
+      <div class="domain"><b>COMMERCE</b><span>Marketplace · Supermall · Shop · Economy</span></div>
+      <div class="domain"><b>TRUST</b><span>Provenance · rights · identity · verification · security controls</span></div>
+      <div class="domain"><b>CORPORATE</b><span>Control Plane · operations · registry · lifecycle management</span></div>
+    </div>
+  </section>
+  <section id="interop">
+    <div class="k">03 / Interoperability layer</div><h2>Connect through explicit contracts.</h2>
+    <p class="sub">Federation happens through documented interfaces, not hidden coupling. A module can participate without surrendering its internal implementation.</p>
+    <div class="grid">
+      <article class="card"><div class="k">01 · Interface</div><h3>API & Event Contracts</h3><p>Versioned request/response interfaces, event names, payload rules, error semantics and compatibility expectations.</p></article>
+      <article class="card"><div class="k">02 · Information</div><h3>Data Schemas</h3><p>Stable identifiers, ownership, validation, localization, provenance and migration rules.</p></article>
+      <article class="card"><div class="k">03 · Access</div><h3>Identity & Permissions</h3><p>Authentication, authorization, service identity, role boundaries and least-privilege access.</p></article>
+      <article class="card"><div class="k">04 · Discovery</div><h3>Registry & Service Discovery</h3><p>Machine-readable inventory of modules, versions, endpoints, dependencies and responsible owners.</p></article>
+      <article class="card"><div class="k">05 · Compatibility</div><h3>Version & Dependency Rules</h3><p>Declared compatibility ranges, dependency direction, deprecation windows and integration tests.</p></article>
+      <article class="card"><div class="k">06 · Observability</div><h3>Health & Provenance</h3><p>Health signals, operational evidence, change history, source lineage and verifiable outcomes.</p></article>
+    </div>
+  </section>
+  <section id="lifecycle">
+    <div class="k">04 / Module lifecycle</div><h2>Status is explicit. Evidence matters.</h2>
+    <p class="sub">The registry records a module's actual state. Production deployment and independent verification are separate facts.</p>
+    <div class="status">
+      <div><b>CONCEPT → SPECIFIED</b><span>Intent captured; scope, boundaries and requirements described.</span></div>
+      <div><b>DESIGNED → IN DEVELOPMENT</b><span>Architecture and contracts defined; implementation underway.</span></div>
+      <div><b>INTEGRATED → STAGING</b><span>Connected in a test environment; integration evidence collected.</span></div>
+      <div><b>PRODUCTION</b><span>Running in the target production environment.</span></div>
+      <div><b>VERIFIED</b><span>Defined checks passed and evidence is recorded for a stated scope.</span></div>
+      <div><b>DEPRECATED</b><span>Retirement is announced with migration and compatibility guidance.</span></div>
+    </div>
+    <div class="notice" style="margin-top:16px"><strong>PRODUCTION ≠ VERIFIED.</strong> A deployed page, service or feature is not automatically proven correct. Verification must name the tested version, environment, checks and result.</div>
+  </section>
+  <section id="verification">
+    <div class="k">05 / LAMINARIA Verification Desk</div><h2>UNVERIFIED ≠ FALSE.</h2>
+    <p class="sub">The Verification Desk distinguishes what is known, what is implemented, what is deployed and what has actually been tested. Unknown status stays visible instead of being converted into a success claim.</p>
+    <div class="grid">
+      <article class="card"><div class="k">Inventory</div><h3>Discover before integrating</h3><p>Map repositories, branches, pages, services, databases, APIs, owners and dependencies before changing architecture.</p></article>
+      <article class="card"><div class="k">Evidence</div><h3>Attach proof to claims</h3><p>Record commit, build, deploy, environment, test procedure, timestamp and observed result.</p></article>
+      <article class="card"><div class="k">Recovery</div><h3>Preserve reversibility</h3><p>Use isolated changes, checkpoints, rollback paths and explicit approval for production-impacting operations.</p></article>
+    </div>
+  </section>
+  <section>
+    <div class="k">06 / Governance principles</div><h2>Rules for a living ecosystem.</h2>
+    <div class="grid">
+      <article class="card"><h3>Small Core</h3><p>Keep shared foundations minimal; place specialized capability in independent domains.</p></article>
+      <article class="card"><h3>Independent Lamellae</h3><p>Modules own their implementation, lifecycle, documentation and release decisions.</p></article>
+      <article class="card"><h3>Contract-Based Integration</h3><p>Connect only through explicit, versioned and testable boundaries.</p></article>
+      <article class="card"><h3>Gradual Federation</h3><p>Integrate in stages; do not require a big-bang migration or monolithic rewrite.</p></article>
+      <article class="card"><h3>Verified Reality</h3><p>Report only outcomes supported by observable evidence.</p></article>
+      <article class="card"><h3>Human Governance</h3><p>Keep ownership, approvals, risk and operational responsibility explicit.</p></article>
+    </div>
+    <div class="links"><a href="/media-network/">TRAMPILLERA MEDIA NETWORK ↗</a><a href="/cinderella/">CINDERELLA ↗</a><a href="/control/">CORPORATE CONTROL PLANE ↗</a><a href="/">TRAMPILLERA HOME ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>TRAMPILLERA · LAMINARIA FEDERATED ECOSYSTEM ARCHITECTURE</span><span>SMALL CORE · INFINITE ECOLOGY · UNVERIFIED ≠ FALSE</span></footer>
+</body>
+</html>
