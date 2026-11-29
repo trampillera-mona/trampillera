@@ -12,7 +12,7 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#173044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.65 var(--sans)}
     a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
     header{padding:22px 0;border-bottom:1px solid var(--line);background:#080d14cc;backdrop-filter:blur(12px)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font:700 13px var(--mono);letter-spacing:.16em;color:var(--cyan)}.nav{display:flex;gap:18px;flex-wrap:wrap;font:11px var(--mono);text-transform:uppercase}
-    .hero{padding:76px 0 54px}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--cyan)}.lead{max-width:790px;color:#c2d0dc;font-size:clamp(17px,2vw,21px)}.principle{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:11px 14px;border:1px solid #3b6a77;border-radius:6px;background:#10232c;font:11px var(--mono);letter-spacing:.06em}
+    .hero{padding:76px 0 54px}.laminaria-hero{position:relative;isolation:isolate;overflow:hidden;min-height:480px;display:flex;align-items:center;padding:76px clamp(22px,5vw,64px);border:1px solid #31596a!important;border-radius:12px;background:#071923 url('/laminaria/kelp-forest.svg') center 43%/cover no-repeat;box-shadow:0 22px 70px #0008}.laminaria-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,14,21,.94) 0%,rgba(5,19,27,.78) 47%,rgba(5,21,29,.25) 100%),linear-gradient(0deg,rgba(4,13,19,.58),transparent 58%)}.hero-content{max-width:850px}.laminaria-hero .eyebrow{color:#e7d28b;text-shadow:0 2px 14px #000}.laminaria-hero h1{text-shadow:0 3px 24px #000b}.laminaria-hero .lead{color:#edf6f5;text-shadow:0 2px 14px #000b}.laminaria-hero .principle{background:#071c27d9;border-color:#76b9c5;color:#e7f7f7;box-shadow:0 4px 20px #0006}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--cyan)}.lead{max-width:790px;color:#c2d0dc;font-size:clamp(17px,2vw,21px)}.principle{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:11px 14px;border:1px solid #3b6a77;border-radius:6px;background:#10232c;font:11px var(--mono);letter-spacing:.06em}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#12202c,#0c141e)}.card h3{margin:4px 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.k{font:10px var(--mono);color:var(--cyan);letter-spacing:.14em;text-transform:uppercase}
     section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em;margin:6px 0 14px}.sub{color:var(--muted);max-width:780px;margin:0 0 22px}
     .layers{display:grid;gap:8px;max-width:850px;margin:24px auto}.layer{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:16px;padding:15px 18px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}.layer strong{font:12px var(--mono);letter-spacing:.1em;color:var(--cyan)}.layer span{color:#c1cfda;font-size:13px}.layer em{font:10px var(--mono);color:var(--gold);font-style:normal}.down{text-align:center;color:#537b8c;font:11px var(--mono)}
@@ -28,11 +28,13 @@
 <body>
 <header><div class="wrap top"><a class="brand" href="/">TRAMPILLERA / LAMINARIA</a><nav class="nav" aria-label="LAMINARIA navigation"><a href="#architecture">Architecture</a><a href="#domains">Domains</a><a href="#interop">Interoperability</a><a href="#lifecycle">Lifecycle</a><a href="#verification">Verification</a></nav></div></header>
 <main class="wrap">
-  <section class="hero" style="border:0">
-    <div class="eyebrow">Federated Ecosystem Architecture · Architecture Standard</div>
-    <h1>Small Core.<br><span>Infinite Ecology.</span></h1>
-    <p class="lead">LAMINARIA is the architectural framework for building, connecting and governing independent systems across the TRAMPILLERA ecosystem — without forcing them into a monolith.</p>
-    <div class="principle"><span>◆</span> INDEPENDENT BY DESIGN · CONNECTED BY CONTRACT · VERIFIED IN REALITY</div>
+  <section class="hero laminaria-hero" style="border:0">
+    <div class="hero-content">
+      <div class="eyebrow">Federated Ecosystem Architecture · Architecture Standard</div>
+      <h1>Small Core.<br><span>Infinite Ecology.</span></h1>
+      <p class="lead">LAMINARIA is the architectural framework for building, connecting and governing independent systems across the TRAMPILLERA ecosystem — without forcing them into a monolith.</p>
+      <div class="principle"><span>◆</span> INDEPENDENT BY DESIGN · CONNECTED BY CONTRACT · VERIFIED IN REALITY</div>
+    </div>
   </section>
   <section id="architecture">
     <div class="k">01 / Structural model</div><h2>One root. Many independent lamellae.</h2>
@@ -45,7 +47,6 @@
       <div class="layer"><strong>COMPONENT</strong><span>Pages, services, APIs, data stores, agents, interfaces and reusable capabilities.</span><em>EXECUTABLE UNIT</em></div>
     </div>
     <div class="visual-window"><div class="visual-label">Federation topology / five structural levels</div><div class="visual-stack"><span>ROOT</span><span>DOMAIN</span><span>DESK</span><span>ACTION</span><span>COMPONENT</span></div>
-      <div class="kelp-window"><img src="/laminaria/kelp-forest.svg" alt="Golden olive kelp fronds rising through blue-green underwater light"><div class="kelp-copy"><strong>THE LAMINARIA PRINCIPLE</strong><p>A small shared core supports a living ecology of independent, connected systems — each with its own structure, growth and boundaries.</p></div></div>
     </div>
     <div class="flow"><span>ROOT</span><i>→</i><span>DOMAIN</span><i>→</i><span>DESK</span><i>→</i><span>ACTION</span><i>→</i><span>COMPONENT</span></div>
   </section>
