@@ -970,6 +970,31 @@
     }
     @media(prefers-reduced-motion:reduce) { #realm-classic .cn-ia * { scroll-behavior:auto !important; transition:none !important; } }
   </style>
+  <style id="cinderella-internal-article-shell">
+    #realm-classic .cn-article-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+    #realm-classic .cn-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+    #realm-classic .cn-article-main,#realm-classic .cn-article-panel{background:var(--panel);border:1px solid var(--bd);border-radius:8px}
+    #realm-classic .cn-article-main{padding:clamp(18px,3vw,34px)}
+    #realm-classic .cn-article-kicker{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cy)}
+    #realm-classic .cn-article-main h1{font:500 clamp(30px,4.2vw,48px)/1.08 var(--serif);margin:12px 0}
+    #realm-classic .cn-article-deck{font-size:clamp(15px,1.5vw,18px);line-height:1.55;color:var(--tx2);margin:0 0 18px}
+    #realm-classic .cn-article-meta{display:flex;gap:9px 16px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);font:10px var(--mono);color:var(--tx2)}
+    #realm-classic .cn-article-summary{margin:22px 0;padding:18px;border-left:3px solid var(--or);background:rgba(255,128,0,.055)}
+    #realm-classic .cn-article-summary h2,#realm-classic .cn-article-panel h2{font:600 17px var(--serif);margin:0 0 9px}
+    #realm-classic .cn-article-summary p{font-size:13px;line-height:1.7;margin:0;color:var(--tx)}
+    #realm-classic .cn-article-note{font-size:11px;line-height:1.6;color:var(--tx2);margin-top:12px}
+    #realm-classic .cn-article-panel{padding:16px;margin-bottom:12px}
+    #realm-classic .cn-article-panel p,#realm-classic .cn-article-panel li{font-size:11px;line-height:1.65;color:var(--tx2)}
+    #realm-classic .cn-article-panel a{display:block;color:var(--cy);font-size:11px;line-height:1.5;margin-top:9px;overflow-wrap:anywhere}
+    #realm-classic .cn-related-list{display:grid;gap:9px}
+    #realm-classic .cn-related-item{display:block;text-align:left;width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:var(--tx);cursor:pointer}
+    #realm-classic .cn-related-item:hover{border-color:var(--or)}
+    #realm-classic .cn-related-item strong{display:block;font:500 14px/1.3 var(--serif)}
+    #realm-classic .cn-related-item small{display:block;color:var(--tx2);font:9px var(--mono);margin-top:5px}
+    #realm-classic .cn-source-status{display:inline-flex;padding:4px 7px;border:1px solid var(--bd);border-radius:4px;font:9px var(--mono);color:var(--gd)}
+    @media(max-width:800px){#realm-classic .cn-article-layout{grid-template-columns:1fr}#realm-classic .cn-article-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+    @media(max-width:520px){#realm-classic .cn-article-sidebar{grid-template-columns:1fr}#realm-classic .cn-article-toolbar{align-items:flex-start}}
+  </style>
 
 </head>
 <body>
@@ -1498,6 +1523,15 @@
           <div id="cat-grid" class="article-grid" style="margin-top:12px"></div>
         </div>
       </div>
+
+      <!-- VIEW: ARTICLE · internal Cinderella reading experience -->
+      <section class="view" id="view-article" style="padding:24px 0" aria-labelledby="cn-article-title">
+        <div class="cn-article-toolbar">
+          <button class="btn" type="button" onclick="Router.go('home')">← Back to feed</button>
+          <span class="mono muted">CINDERELLA NEWS · ARTICLE DESK</span>
+        </div>
+        <div id="cn-article-content" aria-live="polite"></div>
+      </section>
 
       <!-- VIEW: RADIO -->
       <div class="view" id="view-radio" style="padding:28px 0">
@@ -3370,22 +3404,32 @@ const DisplayBuilder = {
 
 const Router = {
   go(route, params = {}) {
-    $$('#realm-classic .view').forEach(v => v.classList.remove('active'));
+    $('#realm-classic .view').forEach(v => v.classList.remove('active'));
     const target = $('#view-' + route);
     if (target) target.classList.add('active');
-    $$('#classic-nav a').forEach(a => {
+    $('#classic-nav a').forEach(a => {
       const match = a.dataset.route === route && (!params.cat || a.dataset.cat === params.cat);
       a.classList.toggle('active', match);
     });
     if (route === 'category') Render.category(params.cat || 'world');
+    if (route === 'article') Feeds.renderArticle(params.index);
     if (route === 'video') Media.renderTVChannels();
     if (route === 'globe') Globe.resize();
     if (route === 'exchange') MV.renderExchange();
     if (route === 'multiverse') MV.renderMultiverse();
     if (route === 'connectors') Feeds.renderConnectorList();
+    if (route === 'article' || route === 'home' || route === 'category') window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (route !== 'article') document.title = 'TRAMPILLERA MEDIA (trampillera.com) · Unified Reality OS, 3D FUI & JARVISER';
   },
   init() {
     document.addEventListener('click', e => {
+      const story = e.target.closest('#realm-classic [data-story-index]');
+      if (story) {
+        e.preventDefault();
+        RealmRouter.switchRealm('classic');
+        Feeds.openArticle(Number(story.dataset.storyIndex));
+        return;
+      }
       const el = e.target.closest('#realm-classic [data-route]');
       if (!el) return;
       e.preventDefault();
@@ -3446,10 +3490,12 @@ const Feeds = {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       return (Array.isArray(data.items) ? data.items : []).slice(0, 5).map(it => ({
-        title: (it.title || 'Dispatch') + ' [trampillera.com]',
-        description: (it.description || '').replace(/<[^>]+>/g, '').slice(0, 220) + '…',
+        title: (it.title || 'Dispatch').trim(),
+        description: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
         link: it.link || src.url,
         date: it.pubDate || new Date().toISOString(),
+        author: it.author || '',
+        sourceFeed: src.url,
         image: it.thumbnail || (it.enclosure && it.enclosure.link) || '',
         source: src.name,
         category: src.category || 'world'
@@ -3471,12 +3517,12 @@ const Feeds = {
   },
   renderSources(liveSet) {
     const el = $('#source-list'); const cnt = $('#source-count');
-    if (cnt) cnt.textContent = `${liveSet.size}/${this.sources.length} LIVE`;
-    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● C2PA':'○ CACHED'}</span></div>`).join('');
+    if (cnt) cnt.textContent = `${liveSet.size}/${this.sources.length} FEEDS LIVE`;
+    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
   },
   renderTicker() {
     const tr = $('#ticker-track'); if (!tr) return;
-    const html = this.items.slice(0, 8).map(it => `<a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">[${esc(it.source)}] ${esc(it.title)}</a>`).join('');
+    const html = this.items.slice(0, 8).map(it => `<a href="#article" data-story-index="${this.items.indexOf(it)}">[${esc(it.source)}] ${esc(it.title)}</a>`).join('');
     tr.innerHTML = html + html;
   },
   renderArticles() {
@@ -3484,27 +3530,95 @@ const Feeds = {
     const list = pool.length ? pool : this.items;
     const feat = $('#featured'); const grid = $('#article-grid');
     if (feat && list[0]) {
-      const top = list[0];
+      const top = list[0], storyIndex = this.items.indexOf(top);
       feat.innerHTML = `${top.image ? `<img class="featured-image" src="${esc(safeUrl(top.image))}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="featured-image"></div>'}
         <div class="featured-copy">
           <span class="source-tag">${esc(top.source)} · ${esc(top.category)}</span>
-          <h3><a href="${esc(safeUrl(top.link))}" target="_blank" rel="noopener noreferrer">${esc(top.title)}</a></h3>
+          <h3><a href="#article" data-story-index="${storyIndex}">${esc(top.title)}</a></h3>
           <p>${esc(top.description)}</p>
           <div class="article-meta"><span>${dateLabel(top.date)}</span></div>
-          <a class="read-link" href="${esc(safeUrl(top.link))}" target="_blank" rel="noopener noreferrer">Read verified dispatch ↗</a>
+          <a class="read-link" href="#article" data-story-index="${storyIndex}">Read in Cinderella ↗</a>
         </div>`;
     }
     if (grid) {
-      grid.innerHTML = list.slice(1, 9).map(it => `<article class="article-card">
+      grid.innerHTML = list.slice(1, 9).map(it => {
+        const storyIndex = this.items.indexOf(it);
+        return `<article class="article-card">
         ${it.image ? `<img class="card-img" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="card-img"></div>'}
         <div class="card-body">
           <span class="source-tag">${esc(it.source)}</span>
-          <a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer"><h3>${esc(it.title)}</h3></a>
+          <a href="#article" data-story-index="${storyIndex}"><h3>${esc(it.title)}</h3></a>
           <p>${esc(it.description)}</p>
-          <div class="article-meta"><span>${dateLabel(it.date)}</span><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer" style="color:var(--or);margin-left:auto;font:10px var(--mono)">Open ↗</a></div>
+          <div class="article-meta"><span>${dateLabel(it.date)}</span><a href="#article" data-story-index="${storyIndex}" style="color:var(--or);margin-left:auto;font:10px var(--mono)">Read ↗</a></div>
         </div>
-      </article>`).join('');
+      </article>`;
+      }).join('');
     }
+  },
+  openArticle(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= this.items.length) return;
+    Router.go('article', { index });
+  },
+  renderArticle(index) {
+    const host = $('#cn-article-content');
+    if (!host) return;
+    const item = this.items[Number(index)];
+    if (!item) { host.innerHTML = '<div class="cn-article-main"><h1>Story unavailable</h1><p>The feed item is no longer in the current snapshot. Return to the feed and refresh.</p></div>'; return; }
+    const original = safeUrl(item.link);
+    const feed = item.sourceFeed ? safeUrl(item.sourceFeed) : '';
+    let publisher = '';
+    try { publisher = new URL(original).origin; } catch (_) {}
+    const query = encodeURIComponent(item.title || '');
+    const related = this.items.map((story, storyIndex) => ({ story, storyIndex }))
+      .filter(entry => entry.storyIndex !== Number(index) && entry.story.category === item.category).slice(0, 3);
+    const summary = item.description || 'The source feed did not provide a summary. Open the original publication for the full report.';
+    host.innerHTML = `
+      <div class="cn-article-layout">
+        <article class="cn-article-main">
+          <div class="cn-article-kicker">${esc(item.category || 'NEWS')} / CINDERELLA READING VIEW</div>
+          <h1 id="cn-article-title">${esc(item.title)}</h1>
+          <p class="cn-article-deck">${esc(summary)}</p>
+          <div class="cn-article-meta">
+            <span>Publisher: ${esc(item.source || 'Unspecified source')}</span>
+            <span>Published: ${esc(dateLabel(item.date) || 'Date not supplied')}</span>
+            ${item.author ? `<span>Author: ${esc(item.author)}</span>` : ''}
+            <span>Record: RSS / ATOM</span>
+          </div>
+          <section class="cn-article-summary">
+            <h2>Source-provided summary</h2><p>${esc(summary)}</p>
+            <div class="cn-article-note">This is a concise feed excerpt, not the full third-party article. Cinderella preserves publisher attribution and links to the original source; no external article text is represented as TRAMPILLERA editorial work.</div>
+          </section>
+          <section class="cn-article-summary">
+            <h2>Editorial context &amp; verification</h2>
+            <p>This record is an independently presented news reference. The source excerpt alone does not establish that every claim is verified. Compare the original report with independent coverage and primary documents before drawing conclusions.</p>
+          </section>
+          <div class="cn-article-toolbar">
+            <button class="btn" type="button" onclick="Router.go('home')">← Return to latest stories</button>
+            <a class="btn primary" href="${esc(original)}" target="_blank" rel="noopener noreferrer">Open original publisher ↗</a>
+          </div>
+        </article>
+        <aside class="cn-article-sidebar">
+          <section class="cn-article-panel">
+            <div class="cn-article-kicker">SOURCE RECORD</div><h2>${esc(item.source || 'Publisher')}</h2>
+            <span class="cn-source-status">FEED ITEM · ATTRIBUTED</span>
+            <p>Source supplied this headline and excerpt through its RSS / Atom feed. Feed availability is not C2PA or authenticity verification.</p>
+            ${publisher ? `<a href="${esc(publisher)}" target="_blank" rel="noopener noreferrer">Publisher website ↗</a>` : ''}
+            <a href="${esc(original)}" target="_blank" rel="noopener noreferrer">Original publication ↗</a>
+            ${feed ? `<a href="${esc(feed)}" target="_blank" rel="noopener noreferrer">Publisher RSS / Atom feed ↗</a>` : ''}
+          </section>
+          <section class="cn-article-panel">
+            <div class="cn-article-kicker">INDEPENDENT CROSS-CHECK</div><h2>Compare other coverage</h2>
+            <p>Search for independent reporting on the same subject. Search results are external references, not endorsements or pre-verified sources.</p>
+            <a href="https://news.google.com/search?q=${query}" target="_blank" rel="noopener noreferrer">Find other publishers · Google News ↗</a>
+            <a href="https://www.bing.com/news/search?q=${query}" target="_blank" rel="noopener noreferrer">Find other publishers · Bing News ↗</a>
+          </section>
+          <section class="cn-article-panel">
+            <div class="cn-article-kicker">RELATED IN THIS FEED</div><h2>More coverage</h2>
+            <div class="cn-related-list">${related.length ? related.map(entry => `<button class="cn-related-item" type="button" onclick="Feeds.openArticle(${entry.storyIndex})"><strong>${esc(entry.story.title)}</strong><small>${esc(entry.story.source)} · ${esc(dateLabel(entry.story.date))}</small></button>`).join('') : '<p>No related feed items are available in this snapshot yet.</p>'}</div>
+          </section>
+        </aside>
+      </div>`;
+    document.title = item.title + ' · CINDERELLA NEWS';
   },
   add(urlStr) {
     try {
@@ -3528,16 +3642,20 @@ const Render = {
     const list = Feeds.items.filter(x => x.category === cat);
     const pool = list.length ? list : Feeds.items;
     $('#cat-count').textContent = `${pool.length} dispatches`;
-    $('#cat-featured').innerHTML = pool[0] ? `<div class="featured"><div class="featured-copy"><span class="source-tag">${esc(pool[0].source)}</span><h3>${esc(pool[0].title)}</h3><p>${esc(pool[0].description)}</p></div></div>` : '';
-    $('#cat-grid').innerHTML = pool.slice(1).map(it => `<article class="article-card">
+    const leadIndex = Feeds.items.indexOf(pool[0]);
+    $('#cat-featured').innerHTML = pool[0] ? `<div class="featured"><div class="featured-copy"><span class="source-tag">${esc(pool[0].source)}</span><h3><a href="#article" data-story-index="${leadIndex}">${esc(pool[0].title)}</a></h3><p>${esc(pool[0].description)}</p><a class="read-link" href="#article" data-story-index="${leadIndex}">Read in Cinderella ↗</a></div></div>` : '';
+    $('#cat-grid').innerHTML = pool.slice(1).map(it => {
+        const storyIndex = Feeds.items.indexOf(it);
+        return `<article class="article-card">
         ${it.image ? `<img class="card-img" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="card-img"></div>'}
         <div class="card-body">
           <span class="source-tag">${esc(it.source)}</span>
-          <h3>${esc(it.title)}</h3>
+          <a href="#article" data-story-index="${storyIndex}"><h3>${esc(it.title)}</h3></a>
           <p>${esc(it.description)}</p>
-          <div class="article-meta"><span>${dateLabel(it.date)}</span></div>
+          <div class="article-meta"><span>${dateLabel(it.date)}</span><a href="#article" data-story-index="${storyIndex}" style="color:var(--or);margin-left:auto;font:10px var(--mono)">Read ↗</a></div>
         </div>
-      </article>`).join('');
+      </article>`;
+      }).join('');
   }
 };
 
