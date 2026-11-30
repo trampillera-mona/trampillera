@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 const PROVIDERS=new Set(["btcpay","lnbits","opennode"]);
+const verifiedEvidence=new WeakSet();
 export function hashWebhookPayload(rawBody){return createHash("sha256").update(rawBody).digest("hex");}
 export function inspectWebhookEnvelope(providerId,rawBody,headers={}){
  if(!PROVIDERS.has(providerId)) throw Object.assign(new Error("Unknown webhook provider."),{code:"UNKNOWN_PROVIDER"});
@@ -8,9 +9,13 @@ export function inspectWebhookEnvelope(providerId,rawBody,headers={}){
  if(!eventId||eventId.length>200) throw Object.assign(new Error("A bounded provider event identifier is required."),{code:"MISSING_WEBHOOK_EVENT_ID"});
  return {providerId,eventId,payloadSha256:hashWebhookPayload(rawBody)};
 }
+export function isVerifiedWebhookEvidence(value){return Boolean(value&&typeof value==="object"&&verifiedEvidence.has(value));}
 export function verifyProviderWebhook(providerId,rawBody,headers,verifiers={}){
  const envelope=inspectWebhookEnvelope(providerId,rawBody,headers),verifier=verifiers[providerId];
  if(typeof verifier!=="function") return {...envelope,verified:false,rejectionCode:"VERIFIER_NOT_IMPLEMENTED"};
  const verified=verifier(rawBody,headers)===true;
- return {...envelope,verified,rejectionCode:verified?"":"SIGNATURE_INVALID"};
+ if(!verified) return {...envelope,verified:false,rejectionCode:"SIGNATURE_INVALID"};
+ const evidence=Object.freeze({...envelope,verified:true});
+ verifiedEvidence.add(evidence);
+ return evidence;
 }
