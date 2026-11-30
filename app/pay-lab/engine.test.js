@@ -32,6 +32,13 @@ test("approved, declined and pending are separate simulated outcomes", () => {
   }
 });
 
+test("pending transaction can later resolve to approved or declined", () => {
+  const lab = new CommerceLab();
+  const id = createReadyOrder(lab);
+  assert.equal(lab.runScenario(id, "pending").status, "PENDING");
+  assert.equal(lab.runScenario(id, "approved").status, "COMPLETED");
+});
+
 test("cancel and refund follow lifecycle constraints", () => {
   const lab = new CommerceLab();
   const cancelled = lab.createOrder();
