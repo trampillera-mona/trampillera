@@ -7,10 +7,12 @@
     "start": "node server.js",
     "dev": "NODE_ENV=development node --watch server.js",
     "check:pay-lab": "node --check pay-lab/server.js && node --check pay-lab/status.js && node --test pay-lab/pay-lab.test.js",
-    "check": "node --check server.js && node --check ai-provider.js && node --check jarviser-core.js && node --check migrations.js && node ../scripts/verify-provenance-registry.mjs && node --test ../scripts/origami-map-planner.test.mjs && node --check db-schema.js && node --test ../scripts/db-schema.test.mjs && npm run check:pay-lab && npm run check:providers",
-    "test": "node --test ../scripts/ai-provider.test.mjs && node --test ../scripts/jarviser-core.test.mjs && node --test ../scripts/migrations.test.mjs && node --test ../scripts/organization-migration.test.mjs && node ../scripts/verify-preservation.mjs && node --test ../scripts/locale-voice.test.mjs && node --test ../scripts/analytics-growth.test.mjs && node --test ../scripts/organization-desk.test.mjs && node --test ../scripts/unified-reality.test.mjs && node --test ../scripts/origami-map-planner.test.mjs && node --test ../scripts/db-schema.test.mjs && npm run check:pay-lab && npm run test:providers",
+    "check": "node --check server.js && node --check ai-provider.js && node --check jarviser-core.js && node --check migrations.js && node ../scripts/verify-provenance-registry.mjs && node --test ../scripts/origami-map-planner.test.mjs && node --check db-schema.js && node --test ../scripts/db-schema.test.mjs && npm run check:pay-lab && npm run check:providers && npm run check:payment-core",
+    "test": "node --test ../scripts/ai-provider.test.mjs && node --test ../scripts/jarviser-core.test.mjs && node --test ../scripts/migrations.test.mjs && node --test ../scripts/organization-migration.test.mjs && node ../scripts/verify-preservation.mjs && node --test ../scripts/locale-voice.test.mjs && node --test ../scripts/analytics-growth.test.mjs && node --test ../scripts/organization-desk.test.mjs && node --test ../scripts/unified-reality.test.mjs && node --test ../scripts/origami-map-planner.test.mjs && node --test ../scripts/db-schema.test.mjs && npm run check:pay-lab && npm run test:providers && npm run test:payment-core",
     "check:providers": "node --check payment-providers/http.js && node --check payment-providers/registry.js && node --check payment-providers/adapters/btcpay.js && node --check payment-providers/adapters/lnbits.js && node --check payment-providers/adapters/opennode.js",
-    "test:providers": "node --test ../scripts/payment-providers.test.mjs"
+    "test:providers": "node --test ../scripts/payment-providers.test.mjs",
+    "check:payment-core": "node --check payment-core/state-machine.js && node --check payment-core/orchestrator.js && node --check payment-core/state-engine.js && node --check payment-core/webhook-gateway.js && node --check payment-core/reconciliation.js",
+    "test:payment-core": "node --test ../scripts/payment-core.test.mjs"
   },
   "engines": {
     "node": ">=22"
