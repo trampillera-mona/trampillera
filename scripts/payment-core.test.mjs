@@ -101,3 +101,27 @@ test("webhook receiver quarantines unsupported signatures and reports duplicate 
  assert.equal(second.paymentStateChanged,false);
  await assert.rejects(receiveWebhook(pool,{providerId:"unknown",rawBody:raw}),{code:"UNKNOWN_PROVIDER"});
 });
+
+
+test("webhook receiver records a bounded opaque JSON event type without interpreting it",async()=>{
+ const raw=Buffer.from('{"type":"InvoiceSettled","data":{"invoiceId":"invoice-3"}}');
+ const calls=[];
+ const pool={async query(sql,params){calls.push({sql,params});return {rowCount:1,rows:[{id:2}]};}};
+ const result=await receiveWebhook(pool,{providerId:"btcpay",rawBody:raw,verifiers:{btcpay:()=>true}});
+ assert.equal(result.eventType,"InvoiceSettled");
+ assert.equal(result.inboxStatus,"RECEIVED");
+ assert.match(calls[0].sql,/event_type/);
+ assert.equal(calls[0].params[6],"InvoiceSettled");
+ assert.doesNotMatch(calls[0].sql,/payment_intents|UPDATE/);
+});
+test("webhook receiver quarantines malformed JSON and does not claim signature verification",async()=>{
+ const raw=Buffer.from("{not-json");
+ const calls=[];
+ const pool={async query(sql,params){calls.push(params);return {rowCount:1,rows:[]};}};
+ const result=await receiveWebhook(pool,{providerId:"btcpay",rawBody:raw,verifiers:{btcpay:()=>true}});
+ assert.equal(result.inboxStatus,"REJECTED");
+ assert.equal(result.rejectionCode,"INVALID_JSON_ENVELOPE");
+ assert.equal(result.paymentStateChanged,false);
+ assert.equal(calls[0][3],true);
+ assert.equal(calls[0][4],"REJECTED");
+});
