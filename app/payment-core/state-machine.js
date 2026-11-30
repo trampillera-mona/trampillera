@@ -1,3 +1,4 @@
+import { isVerifiedWebhookEvidence } from "./webhook-gateway.js";
 export const PAYMENT_STATES = Object.freeze(["CREATED","PENDING","PROCESSING","PAID","FAILED","EXPIRED","CANCELLED","UNKNOWN","SIMULATED","PARTIALLY_PAID","REFUND_PENDING","REFUNDED","PARTIALLY_REFUNDED"]);
 const TRANSITIONS = Object.freeze({
  CREATED:["PENDING","CANCELLED","FAILED","UNKNOWN"],
@@ -14,9 +15,8 @@ export function assertPaymentTransition(from,to,source,evidence={}){
  if(!PAYMENT_STATES.includes(from)||!PAYMENT_STATES.includes(to)) throw Object.assign(new Error("Unknown payment state."),{code:"INVALID_PAYMENT_STATE"});
  if(!canTransitionPayment(from,to)) throw Object.assign(new Error(`Payment transition ${from} -> ${to} is not allowed.`),{code:"INVALID_PAYMENT_TRANSITION"});
  if(to==="PAID"){
-  const webhookProof=source==="WEBHOOK"&&evidence.signatureVerified===true&&typeof evidence.externalEventId==="string"&&evidence.externalEventId.length>0&&/^[a-f0-9]{64}$/.test(evidence.payloadSha256||"");
-  const reconciliationProof=source==="RECONCILIATION"&&evidence.providerVerified===true&&typeof evidence.providerReference==="string"&&evidence.providerReference.length>0&&typeof evidence.providerId==="string";
-  if(!webhookProof&&!reconciliationProof) throw Object.assign(new Error("PAID requires verified webhook signature evidence or a verified provider transaction lookup."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
+  const webhookProof=source==="WEBHOOK"&&isVerifiedWebhookEvidence(evidence)&&evidence.verified===true;
+  if(!webhookProof) throw Object.assign(new Error("PAID requires an unforgeable, provider-verified webhook evidence object. Reconciliation confirmation is disabled until provider lookup verification is implemented."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
  }
  return true;
 }
