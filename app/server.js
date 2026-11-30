@@ -511,48 +511,6 @@ app.post("/api/ai/chat",
 
 app.use("/api/control", requireAuth, requireAdmin);
 
-// Payment provider registry: metadata only; credentials remain in server environment secrets.
-app.get("/api/control/payment-providers", asyncRoute(async (_req,res) => {
-  const lastTests = await pool.query(`
-    SELECT DISTINCT ON (entity_key) entity_key,details,created_at
-    FROM audit_events
-    WHERE action='PAYMENT_PROVIDER_CONNECTION_TESTED' AND entity_type='payment_provider'
-    ORDER BY entity_key,created_at DESC
-  `);
-  res.set("Cache-Control","no-store");
-  res.json({items:listPaymentProviders({lastTests:lastTests.rows})});
-}));
-
-app.post("/api/control/payment-providers/:providerId/test", asyncRoute(async (req,res) => {
-  const providerId=String(req.params.providerId || "");
-  if(!paymentProviderIds.includes(providerId)) return res.status(404).json({error:"Unknown payment provider."});
-  const result=await testPaymentProvider(providerId);
-  if(result.errorCode==="NOT_CONFIGURED") {
-    return res.status(409).json({item:result,status:"NOT_CONFIGURED",message:"Server-side test credentials are not configured. No provider request was made."});
-  }
-  const safeDetails={
-    ok:result.ok===true,
-    errorCode:result.errorCode || null,
-    httpStatus:result.httpStatus ?? null,
-    elapsedMs:result.elapsedMs ?? null,
-    checkedAt:result.checkedAt,
-    metadata:result.metadata || null
-  };
-  await pool.query(
-    "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
-    ["PAYMENT_PROVIDER_CONNECTION_TESTED","payment_provider",providerId,JSON.stringify(safeDetails),"admin"]
-  );
-  res.set("Cache-Control","no-store");
-  res.status(result.ok?200:502).json({
-    item:result,
-    status:result.ok?"TEST_CONNECTED":"TEST_FAILED",
-    message:result.ok
-      ?"Read-only provider API check succeeded. No payment was created or confirmed."
-      :"Provider API check failed. No payment was created or confirmed."
-  });
-}));
-
-
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],
   [".jpeg","image/jpeg"],[".png","image/png"],[".webp","image/webp"]
@@ -1372,6 +1330,47 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
   }
   return res.sendFile(path.join(PUBLIC_DIR, "sdt-5d-engine-v20.html"));
 });
+
+// Payment provider registry: metadata only; credentials remain in server environment secrets.
+app.get("/api/control/payment-providers", asyncRoute(async (_req,res) => {
+  const lastTests = await pool.query(`
+    SELECT DISTINCT ON (entity_key) entity_key,details,created_at
+    FROM audit_events
+    WHERE action='PAYMENT_PROVIDER_CONNECTION_TESTED' AND entity_type='payment_provider'
+    ORDER BY entity_key,created_at DESC
+  `);
+  res.set("Cache-Control","no-store");
+  res.json({items:listPaymentProviders({lastTests:lastTests.rows})});
+}));
+
+app.post("/api/control/payment-providers/:providerId/test", asyncRoute(async (req,res) => {
+  const providerId=String(req.params.providerId || "");
+  if(!paymentProviderIds.includes(providerId)) return res.status(404).json({error:"Unknown payment provider."});
+  const result=await testPaymentProvider(providerId);
+  if(result.errorCode==="NOT_CONFIGURED") {
+    return res.status(409).json({item:result,status:"NOT_CONFIGURED",message:"Server-side test credentials are not configured. No provider request was made."});
+  }
+  const safeDetails={
+    ok:result.ok===true,
+    errorCode:result.errorCode || null,
+    httpStatus:result.httpStatus ?? null,
+    elapsedMs:result.elapsedMs ?? null,
+    checkedAt:result.checkedAt,
+    metadata:result.metadata || null
+  };
+  await pool.query(
+    "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
+    ["PAYMENT_PROVIDER_CONNECTION_TESTED","payment_provider",providerId,JSON.stringify(safeDetails),"admin"]
+  );
+  res.set("Cache-Control","no-store");
+  res.status(result.ok?200:502).json({
+    item:result,
+    status:result.ok?"TEST_CONNECTED":"TEST_FAILED",
+    message:result.ok
+      ?"Read-only provider API check succeeded. No payment was created or confirmed."
+      :"Provider API check failed. No payment was created or confirmed."
+  });
+}));
 
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
