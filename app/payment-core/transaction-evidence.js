@@ -69,7 +69,10 @@ export function compareProviderTransactionToIntent(transactionInput, intent) {
   if (transaction.providerId !== intent.provider_id) {
     return { matched: false, code: "PROVIDER_MISMATCH", transaction };
   }
-  if (transaction.merchantOrderId !== null && transaction.merchantOrderId !== intent.merchant_order_id) {
+  if (transaction.merchantOrderId === null) {
+    return { matched: false, code: "MERCHANT_ORDER_REFERENCE_MISSING", transaction };
+  }
+  if (transaction.merchantOrderId !== intent.merchant_order_id) {
     return { matched: false, code: "MERCHANT_ORDER_MISMATCH", transaction };
   }
   if (transaction.amountMinor !== Number(intent.amount_minor)) {
