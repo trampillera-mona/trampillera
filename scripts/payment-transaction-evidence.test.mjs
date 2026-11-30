@@ -87,3 +87,25 @@ test("allows only pending, processing and unknown intents to reach read-only mat
     assert.equal(compareProviderTransactionToIntent(settled, { ...intent, status }).matched, true);
   }
 });
+
+
+test("matches BTC intents using integer satoshis without floating-point conversion", () => {
+  const btcIntent = {
+    provider_id: "btcpay",
+    merchant_order_id: "btc-order",
+    amount_minor: "123456789",
+    currency: "BTC",
+    status: "PENDING"
+  };
+  const btcTransaction = {
+    providerId: "btcpay",
+    externalTransactionId: "btc-invoice",
+    merchantOrderId: "btc-order",
+    amountMinor: 123456789,
+    currency: "BTC",
+    settlementStatus: "SETTLED"
+  };
+  const result = compareProviderTransactionToIntent(btcTransaction, btcIntent);
+  assert.equal(result.matched, true);
+  assert.equal(result.transaction.amountMinor, 123456789);
+});
