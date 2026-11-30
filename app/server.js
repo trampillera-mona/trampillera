@@ -509,6 +509,28 @@ app.post("/api/ai/chat",
 
 app.use("/api/control", requireAuth, requireAdmin);
 
+app.get("/api/control/architecture-reference", asyncRoute(async (_req,res) => {
+  const result = await pool.query(
+    "SELECT document_key,title,body,updated_by,updated_at FROM private_knowledge_documents WHERE document_key=$1",
+    ["architecture-stack-reference"]
+  );
+  if (!result.rowCount) return res.status(404).json({error:"Architecture reference has not been initialized."});
+  res.set("Cache-Control","no-store");
+  res.json({item:result.rows[0]});
+}));
+app.put("/api/control/architecture-reference", asyncRoute(async (req,res) => {
+  const body = req.body?.body;
+  if (typeof body !== "string") return res.status(400).json({error:"Document body must be a string."});
+  if (body.length > 50000) return res.status(413).json({error:"Architecture reference exceeds the 50,000 character limit."});
+  const result = await pool.query(
+    "INSERT INTO private_knowledge_documents(document_key,title,body,updated_by,updated_at) VALUES($1,$2,$3,'admin',NOW()) ON CONFLICT(document_key) DO UPDATE SET body=EXCLUDED.body,updated_by='admin',updated_at=NOW() RETURNING document_key,title,body,updated_by,updated_at",
+    ["architecture-stack-reference","Architecture Knowledge Base — Stack & Systems Reference",body]
+  );
+  await audit("PRIVATE_KNOWLEDGE_UPDATED","knowledge_document","architecture-stack-reference",`Characters: ${body.length}`);
+  res.set("Cache-Control","no-store");
+  res.json({item:result.rows[0]});
+}));
+
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],
   [".jpeg","image/jpeg"],[".png","image/png"],[".webp","image/webp"]
