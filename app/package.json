@@ -11,7 +11,7 @@
     "test": "node --test ../scripts/ai-provider.test.mjs && node --test ../scripts/jarviser-core.test.mjs && node --test ../scripts/migrations.test.mjs && node --test ../scripts/organization-migration.test.mjs && node ../scripts/verify-preservation.mjs && node --test ../scripts/locale-voice.test.mjs && node --test ../scripts/analytics-growth.test.mjs && node --test ../scripts/organization-desk.test.mjs && node --test ../scripts/unified-reality.test.mjs && node --test ../scripts/origami-map-planner.test.mjs && node --test ../scripts/db-schema.test.mjs && npm run check:pay-lab && npm run test:providers && npm run test:payment-core",
     "check:providers": "node --check payment-providers/http.js && node --check payment-providers/registry.js && node --check payment-providers/adapters/btcpay.js && node --check payment-providers/adapters/lnbits.js && node --check payment-providers/adapters/opennode.js",
     "test:providers": "node --test ../scripts/payment-providers.test.mjs",
-    "check:payment-core": "node --check payment-core/state-machine.js && node --check payment-core/orchestrator.js && node --check payment-core/state-engine.js && node --check payment-core/webhook-gateway.js && node --check payment-core/reconciliation.js && node --check payment-providers/webhook-verifiers.js",
+    "check:payment-core": "node --check payment-core/state-machine.js && node --check payment-core/orchestrator.js && node --check payment-core/state-engine.js && node --check payment-core/webhook-gateway.js && node --check payment-core/webhook-receiver.js && node --check payment-core/reconciliation.js && node --check payment-providers/webhook-verifiers.js",
     "test:payment-core": "node --test ../scripts/payment-core.test.mjs"
   },
   "engines": {
