@@ -36,7 +36,7 @@ test("invoice lifecycle must progress through pending before awaiting payment", 
 
 test("browser-like claims and simulation cannot mark a real payment paid", async () => {
   const { core } = makeCore();
-  const order = await core.createOrder({ productKey: "origami-maps", amountSats: 500, verified: true });
+  const order = await core.createOrder({ productKey: "origami-maps", amountSats: 500 });
   await assert.rejects(
     core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-1", amountSats: 500, verified: true }),
     /INVALID_PAYMENT_TRANSITION/
@@ -51,7 +51,7 @@ test("browser-like claims and simulation cannot mark a real payment paid", async
 
 test("only exact server-verified settlement amount and asset can mark paid", async () => {
   const { core } = makeCore();
-  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000, verified: true });
+  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000 });
   await core.markInvoicePending(order.id);
   await core.markAwaitingPayment(order.id, "ln-invoice-1");
   await assert.rejects(
@@ -64,7 +64,7 @@ test("only exact server-verified settlement amount and asset can mark paid", asy
   );
   const paid = await core.recordVerifiedSettlement({
     orderId: order.id, providerEventId: "openreceive-event-1",
-    amountSats: 1000, asset: "BTC", verified: true, verified: true, settledAt: "2026-11-30T12:02:00.000Z"
+    amountSats: 1000, asset: "BTC", verified: true, settledAt: "2026-11-30T12:02:00.000Z"
   });
   assert.equal(paid.order.state, "PAID");
   assert.equal(paid.order.paidAt, "2026-11-30T12:02:00.000Z");
@@ -72,7 +72,7 @@ test("only exact server-verified settlement amount and asset can mark paid", asy
 
 test("duplicate provider event is idempotent", async () => {
   const { core, repository } = makeCore();
-  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000, verified: true });
+  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000 });
   await core.markInvoicePending(order.id);
   await core.markAwaitingPayment(order.id, "ln-invoice-2");
   const evidence = {
