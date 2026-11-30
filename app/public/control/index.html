@@ -65,6 +65,32 @@
 @media(max-width:700px){.media-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.media-filters,.media-region-grid,.media-lens-grid{grid-template-columns:1fr}}
 
 
+/* Payment Provider Registry */
+.provider-boundary{padding:14px 16px;border:1px solid #715a2c;border-radius:8px;background:#1c1a14;color:#e4d4ad;font-size:10px;line-height:1.65}
+.provider-boundary strong{color:#f5d58c}
+.provider-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.provider-summary>div{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.provider-summary small{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.7px}
+.provider-summary b{display:block;font-size:18px;margin-top:7px}
+.provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.provider-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.provider-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.provider-kicker{font:8px ui-monospace,monospace;color:var(--dim);letter-spacing:1px;margin-bottom:7px}
+.provider-card h3{font-size:14px;margin:0}
+.provider-card>p{font-size:10px;line-height:1.6;color:var(--muted);min-height:49px;margin:11px 0}
+.provider-config{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.provider-config span,.provider-config b,.provider-mode{font:8px ui-monospace,monospace;letter-spacing:.4px}
+.provider-config span{color:var(--dim)}
+.provider-configured{color:#80e0ba}.provider-unconfigured{color:#f1ce82}
+.provider-last{min-height:56px;padding:10px 0;color:var(--muted);font-size:9px;line-height:1.7;overflow-wrap:anywhere}
+.provider-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.provider-mode{color:var(--dim)}
+.provider-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.provider-sequence>div{padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:7px}
+.provider-sequence b{font:9px ui-monospace,monospace;color:var(--cyan)}
+.provider-sequence p{font-size:9px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+@media(max-width:1100px){.provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.provider-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.provider-grid,.provider-summary,.provider-sequence{grid-template-columns:1fr}}
 /* TRAMPILLERA COMMS · secure communications workspace concept */
 .comms-hero{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;padding:20px;border:1px solid #2b5263;border-radius:10px;background:linear-gradient(120deg,#142c39,#111c29 72%,#1b2637)}
 .comms-hero h2{font-size:20px;margin:7px 0}.comms-hero p{font-size:11px;line-height:1.7;color:var(--muted);margin:0;max-width:700px}
@@ -158,7 +184,7 @@
  </details>
  <details class="nav-group"  data-nav-group="3">
   <summary><span>III · COMMERCE & GROWTH</span><span class="nav-chevron">⌄</span></summary>
-  <nav class="nav"><button data-page="Commerce" ><span class="glyph">▣</span><span class="nav-text">Supermall & Commerce</span></button><button data-page="Advertising" ><span class="glyph">◈</span><span class="nav-text">AdTech & Affiliates</span></button></nav>
+  <nav class="nav"><button data-page="Commerce" ><span class="glyph">▣</span><span class="nav-text">Supermall & Commerce</span></button><button data-page="Payment Providers"><span class="glyph">₿</span><span class="nav-text">Payment Provider Registry</span></button><button data-page="Advertising" ><span class="glyph">◈</span><span class="nav-text">AdTech & Affiliates</span></button></nav>
  </details>
  <details class="nav-group"  data-nav-group="4">
   <summary><span>IV · COMMUNICATIONS</span><span class="nav-chevron">⌄</span></summary>
@@ -195,7 +221,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var state={page:'Operations Desk',mode:'executive',modules:[],connectors:[],models:[],audit:[],organization:null,overview:null,settings:null,diagnostics:null,authenticated:false,busy:false};
+var state={page:'Operations Desk',mode:'executive',modules:[],connectors:[],models:[],audit:[],organization:null,overview:null,settings:null,diagnostics:null,paymentProviders:[],authenticated:false,busy:false};
 var domains={
 'Analytics':['I · DATA & INTELLIGENCE','Source catalogue, parsing pipelines, deduplication, evidence triage and regional intelligence.','No ingestion, parsing, proxy, triage or analytics backend is connected.'],
 'Property Bureau':['II · PROPERTY & AUCTION','Virtual land, real estate and intellectual-property records in one ownership workspace.','No property listings, cadastral records, legal checks or ownership transfers are connected.'],
@@ -339,6 +365,64 @@ return pageHead('JARVISER · Model registry','Inventory of candidate AI provider
 '<div id="form-slot"></div><div class="list">'+(list||empty('No model providers are registered.'))+'</div>'+
 '<div class="notice warn"><strong>Provider independence:</strong> a registry record is not an active adapter. Provider dispatch, credentials, routing, and response verification remain separate implementation stages.</div>';
 }
+function paymentProviderStatusClass(status){
+if(status==='TEST_CONNECTED')return 'good';
+if(status==='TEST_FAILED')return 'bad';
+return 'warn';
+}
+function renderPaymentProviders(){
+var items=state.paymentProviders||[];
+var names={btcpay:'BTCPay Server',lnbits:'LNbits',opennode:'OpenNode'};
+var descriptions={
+btcpay:'Self-hosted Bitcoin payment server. Test performs health, server information and configured Store reads only.',
+lnbits:'Lightning wallet and extension platform. Test reads wallet metadata using the Invoice Key.',
+opennode:'Hosted Bitcoin payment infrastructure. Test is restricted to the OpenNode Development API.'
+};
+var cards=items.map(function(item){
+var last=item.lastTest||{};
+var status=item.status||'UNKNOWN';
+var configured=item.configured===true;
+var meta=last.checkedAt?'Last check: '+last.checkedAt:'No connection test recorded.';
+var evidence=last.metadata?Object.keys(last.metadata).map(function(key){return esc(key)+': '+esc(String(last.metadata[key]))}).join(' · '):'';
+var error=last.errorCode?'Last error: '+esc(last.errorCode):'';
+var detail=[meta,evidence,error].filter(Boolean).join('<br>');
+return '<article class="provider-card"><div class="provider-card-head"><div><div class="provider-kicker">SERVER-SIDE ADAPTER</div><h3>'+esc(names[item.id]||item.name||item.id)+'</h3></div><span class="tag '+paymentProviderStatusClass(status)+'">'+esc(status)+'</span></div>'+
+'<p>'+esc(descriptions[item.id]||'Read-only provider connection adapter.')+'</p>'+
+'<div class="provider-config"><span>SERVER CREDENTIALS</span><b class="'+(configured?'provider-configured':'provider-unconfigured')+'">'+(configured?'CONFIGURED · VALUE HIDDEN':'NOT CONFIGURED')+'</b></div>'+
+'<div class="provider-last">'+(detail||'No previous test. A real API request will run only when you press Test connection.')+'</div>'+
+'<div class="provider-card-actions"><button class="btn" data-action="provider-test:'+esc(item.id)+'" '+(!configured?'disabled':'')+'>Test connection</button><span class="provider-mode">'+esc(item.testMode||'READ_ONLY')+'</span></div></article>';
+}).join('');
+return pageHead('Payment Provider Registry','Server-side provider inventory and real read-only API checks. No invoices, charges or payment confirmations are performed.',button('↻ Refresh registry','provider-refresh','secondary'))+
+'<div class="provider-boundary"><strong>VERIFICATION RULE:</strong> TEST_CONNECTED means only that the provider accepted the adapter’s read-only API request and returned a valid response. It is not a payment status. Credentials are read from server environment secrets and are never displayed here.</div>'+
+'<div class="provider-summary"><div><small>REGISTERED ADAPTERS</small><b>'+items.length+'</b></div><div><small>CONFIGURED</small><b>'+items.filter(function(x){return x.configured}).length+'</b></div><div><small>READ-ONLY TEST PASSES</small><b>'+items.filter(function(x){return x.status==='TEST_CONNECTED'}).length+'</b></div><div><small>PAYMENT OPERATIONS</small><b>DISABLED</b></div></div>'+
+'<div class="provider-grid">'+(cards||empty('Provider registry is not available. Refresh the registry after signing in.'))+'</div>'+
+'<section class="panel"><div class="panel-head"><div><h3>Test sequence & evidence</h3><p class="panel-sub">A connection check is a bounded API health/authentication check, not a transaction.</p></div><span class="tag warn">NO PAYMENT OPERATIONS</span></div>'+
+'<div class="provider-sequence"><div><b>01 · CONFIGURATION</b><p>Server-side secrets present. Values stay hidden.</p></div><div><b>02 · OUTBOUND GET</b><p>Real provider endpoint. HTTPS, timeout and response validation.</p></div><div><b>03 · AUDIT RECORD</b><p>Sanitized result, HTTP status and elapsed time.</p></div><div><b>04 · NO PAYMENT</b><p>No invoice, charge, withdrawal, refund or paid-state mutation.</p></div></div></section>';
+}
+async function loadPaymentProviders(){
+var result=await request('/payment-providers');
+state.paymentProviders=result.items||[];
+return state.paymentProviders;
+}
+async function testPaymentProviderFromDesk(providerId){
+var names={btcpay:'BTCPay Server',lnbits:'LNbits',opennode:'OpenNode'};
+var button=document.querySelector('[data-action="provider-test:'+providerId+'"]');
+if(button){button.disabled=true;button.textContent='Checking…'}
+try{
+var response=await fetch('/api/control/payment-providers/'+encodeURIComponent(providerId)+'/test',{
+method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'
+});
+var result=await response.json().catch(function(){return {message:'Provider API returned an unreadable response.'}});
+await loadPaymentProviders();
+if(state.page==='Payment Providers')$('content').innerHTML=renderPaymentProviders();
+var message=result.message||((result.item&&result.item.errorCode)||('HTTP '+response.status));
+toast((names[providerId]||providerId)+': '+message);
+}catch(error){toast('Connection check could not be completed: '+error.message)}
+finally{
+var current=document.querySelector('[data-action="provider-test:'+providerId+'"]');
+if(current)current.disabled=false;
+}
+}
 function renderOrganizationDesk(){
 var o=state.organization||{units:[],positions:[],employees:[],summary:{}},units=o.units||[],positions=o.positions||[],employees=o.employees||[],summary=o.summary||{};
 var unitOptions=units.filter(function(x){return x.status==='ACTIVE'}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name)+' · '+esc(x.unit_type)+'</option>'}).join('');
@@ -416,7 +500,7 @@ return pageHead('Operations runbook','Quick navigation and operational boundarie
 '<section class="panel"><h3>Recovery & data protection</h3><div class="grid3" style="margin-top:12px"><div class="mini"><small>SOURCE RECOVERY</small><b>AVAILABLE</b><p>GitHub branch checkpoint exists.</p></div><div class="mini"><small>DATABASE BACKUP</small><b>UNKNOWN</b><p>No backup artifact or restore verification is registered here.</p></div><div class="mini"><small>DEPLOYMENT ROLLBACK</small><b>MANUAL</b><p>Operator-controlled through Render.</p></div></div><p class="muted" style="margin-top:12px">The GitHub recovery branch preserves source code at a known commit. It is not a PostgreSQL backup. Create and verify a separate database dump before schema migrations or destructive data operations. Never commit production database dumps or credentials to Git.</p><div class="toolbar" style="margin-top:12px"><a class="btn secondary" href="https://github.com/trampillera-mona/trampillera/tree/recovery/pre-db-migration-2026-11-23" target="_blank" rel="noopener">Open recovery branch ↗</a><a class="btn secondary" href="https://dashboard.render.com/web/srv-dc1g90cs728c73cc019g" target="_blank" rel="noopener">Render service ↗</a><a class="btn secondary" href="https://dashboard.render.com/d/dpg-dc1fodd9fdbs73anpmj0-a" target="_blank" rel="noopener">PostgreSQL dashboard ↗</a></div></section>'+
 '<div class="notice warn"><strong>No Simulated Success:</strong> EXECUTED ≠ VERIFIED · UNKNOWN ≠ PASS · UNKNOWN ≠ FAIL. A command being accepted is not proof that its intended outcome has been achieved.</div>';
 }
-var pageLabels={'Operations Desk':'Operations Desk','Organization Desk':'Organization Desk','Global Media Desk':'Global Media Intelligence Desk','Analytics':'Analytics & Parsing','Auction':'Auction House','IP Registry':'IP & Patents','Commerce':'Supermall & Commerce','Advertising':'AdTech & Affiliates','Communications':'TRAMPILLERA Comms','Scene Studio':'Scene Studio · 2D / 3D','Media Studio':'Media & Broadcast','World Studio':'Multiverse Studio','Engineering':'Design Bureau & R&D','Treasury':'Treasury & P&L','Payroll':'Payroll & Settlements'};
+var pageLabels={'Payment Providers':'Payment Provider Registry','Operations Desk':'Operations Desk','Organization Desk':'Organization Desk','Global Media Desk':'Global Media Intelligence Desk','Analytics':'Analytics & Parsing','Auction':'Auction House','IP Registry':'IP & Patents','Commerce':'Supermall & Commerce','Advertising':'AdTech & Affiliates','Communications':'TRAMPILLERA Comms','Scene Studio':'Scene Studio · 2D / 3D','Media Studio':'Media & Broadcast','World Studio':'Multiverse Studio','Engineering':'Design Bureau & R&D','Treasury':'Treasury & P&L','Payroll':'Payroll & Settlements'};
 function renderWorkspace(){var names=Object.keys(domains);return pageHead('Operational Workspace','Seven operating domains in one navigation plane. Choose a domain to inspect its scope and implementation boundary.')+'<div class="notice warn"><strong>IMPLEMENTATION BOUNDARY:</strong> live server-backed areas are Module Registry, Connect Hub, JARVISER registry, authentication and Activity Log. Other business engines are not implemented.</div><div class="domain-grid">'+names.map(function(n){return '<article class="domain-card"><div class="crumb">'+domains[n][0]+'</div><h3>'+n+'</h3><p>'+domains[n][1]+'</p>'+tag('PLANNED')+' '+button('Open →','page:'+n,'secondary')+'</article>'}).join('')+'</div>'+'<section class="panel"><h3>Live control surfaces</h3><div class="toolbar" style="margin-top:12px">'+button('Modules','page:Modules','secondary')+button('Connectors','page:Connectors','secondary')+button('JARVISER Reactor','page:Model Registry','secondary')+button('Activity Log','page:Activity Log','secondary')+button('Diagnostics','page:Diagnostics','secondary')+'</div></section>'}
 function renderDomain(name){var d=domains[name];return pageHead(name,d[1])+'<div class="notice warn"><strong>NOT IMPLEMENTED:</strong> '+d[2]+' This is a navigation and requirements shell only. No live business records or financial values are fabricated.</div><div class="grid2">'+['Data model & ownership','API contracts','Roles & approvals','Lifecycle & audit','Verification criteria','Operational integrations'].map(function(x){return '<section class="panel"><div class="panel-head"><h3>'+x+'</h3>'+tag('PLANNED')+'</div><p class="muted">Define source of truth, state transitions, permissions, evidence and failure semantics under AWAS before implementation.</p><div class="toolbar" style="margin-top:10px">'+tag('NO BACKEND')+tag('NO LIVE DATA')+'</div></section>'}).join('')+'</div>'}
 
@@ -634,7 +718,7 @@ function sceneInit(){
  document.querySelectorAll('[data-scene-select]').forEach(function(b){b.onclick=function(){sceneStudio.selected=b.getAttribute('data-scene-select');sceneRefreshPanels();sceneDraw()}});
 }
 
-function renderPage(){var c=$('content');$('page-title').textContent=pageLabels[state.page]||state.page;if(state.page==='Operations Desk')c.innerHTML=renderOperationsDesk();else if(state.page==='Organization Desk')c.innerHTML=renderOrganizationDesk();else if(state.page==='Overview')c.innerHTML=renderOverview();else if(state.page==='Workspace')c.innerHTML=renderWorkspace();else if(domains[state.page])c.innerHTML=renderDomain(state.page);else if(state.page==='Modules')c.innerHTML=renderModules();else if(state.page==='Connectors')c.innerHTML=renderConnectors();else if(state.page==='Global Media Desk')c.innerHTML=renderGlobalMediaDesk();else if(state.page==='Communications')c.innerHTML=renderCommsDesk();else if(state.page==='Scene Studio')c.innerHTML=renderSceneStudio();else if(state.page==='Model Registry')c.innerHTML=renderModels();else if(state.page==='Activity Log')c.innerHTML=renderActivity();else if(state.page==='Diagnostics'){c.innerHTML='<div class="empty">Running read-only checks…</div>';renderDiagnostics().then(function(html){if(state.page==='Diagnostics')c.innerHTML=html}).catch(function(e){c.innerHTML=empty('Diagnostics could not be completed: '+esc(e.message))});}else if(state.page==='Settings')c.innerHTML=renderSettings();else c.innerHTML=renderRunbook();document.querySelectorAll('[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===state.page)});document.querySelectorAll('.primary-workspaces [data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===state.page)});if(state.page==='Scene Studio')sceneInit()}
+function renderPage(){var c=$('content');$('page-title').textContent=pageLabels[state.page]||state.page;if(state.page==='Operations Desk')c.innerHTML=renderOperationsDesk();else if(state.page==='Organization Desk')c.innerHTML=renderOrganizationDesk();else if(state.page==='Overview')c.innerHTML=renderOverview();else if(state.page==='Workspace')c.innerHTML=renderWorkspace();else if(domains[state.page])c.innerHTML=renderDomain(state.page);else if(state.page==='Modules')c.innerHTML=renderModules();else if(state.page==='Connectors')c.innerHTML=renderConnectors();else if(state.page==='Payment Providers'){c.innerHTML=renderPaymentProviders();loadPaymentProviders().then(function(){if(state.page==='Payment Providers')$('content').innerHTML=renderPaymentProviders()}).catch(function(e){toast('Provider registry load failed: '+e.message)})}else if(state.page==='Global Media Desk')c.innerHTML=renderGlobalMediaDesk();else if(state.page==='Communications')c.innerHTML=renderCommsDesk();else if(state.page==='Scene Studio')c.innerHTML=renderSceneStudio();else if(state.page==='Model Registry')c.innerHTML=renderModels();else if(state.page==='Activity Log')c.innerHTML=renderActivity();else if(state.page==='Diagnostics'){c.innerHTML='<div class="empty">Running read-only checks…</div>';renderDiagnostics().then(function(html){if(state.page==='Diagnostics')c.innerHTML=html}).catch(function(e){c.innerHTML=empty('Diagnostics could not be completed: '+esc(e.message))});}else if(state.page==='Settings')c.innerHTML=renderSettings();else c.innerHTML=renderRunbook();document.querySelectorAll('[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===state.page)});document.querySelectorAll('.primary-workspaces [data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===state.page)});if(state.page==='Scene Studio')sceneInit()}
 async function refresh(){if(state.busy)return;state.busy=true;$('refresh-btn').disabled=true;try{await loadAll();state.settings=await request('/settings');renderPage();toast('Workspace data refreshed from the server.')}catch(e){if(e.status===401){showAuth()}else{setConnection('bad','API ERROR');toast('Refresh failed: '+e.message)}}finally{state.busy=false;$('refresh-btn').disabled=false}}
 function showAuth(){state.authenticated=false;$('auth-layer').classList.remove('hidden');setConnection('bad','SIGN-IN REQUIRED')}
 async function enter(){try{await loadAll();state.settings=await request('/settings');state.authenticated=true;$('auth-layer').classList.add('hidden');renderPage()}catch(e){if(e.status===401)showAuth();else{setConnection('bad','API ERROR');$('content').innerHTML=empty('Unable to load workspace: '+esc(e.message))}}}
@@ -655,6 +739,8 @@ if(kind==='org-assignment'){payload={employeeId:val('org-employee'),unitId:val('
 toast('Registry record created.');await refresh();}
 async function action(action){
 if(action==='refresh'){await refresh();return}
+if(action==='provider-refresh'){try{await loadPaymentProviders();if(state.page==='Payment Providers')$('content').innerHTML=renderPaymentProviders();toast('Provider registry refreshed from the server.')}catch(e){toast('Provider registry refresh failed: '+e.message)}return}
+if(action.indexOf('provider-test:')===0){await testPaymentProviderFromDesk(action.slice(14));return}
 if(action==='close-form'){var slot=$('form-slot');if(slot)slot.innerHTML='';return}
 if(action.indexOf('show:')===0){showForm(action.slice(5));return}
 if(action.indexOf('page:')===0){state.page=action.slice(5);renderPage();return}
