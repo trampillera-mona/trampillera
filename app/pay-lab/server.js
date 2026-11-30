@@ -240,12 +240,14 @@ if (MODE === "testkit") {
 
 const commerceLab = new CommerceLab();
 const studioFile = fileURLToPath(new URL("./studio.html", import.meta.url));
+const studioScriptFile = fileURLToPath(new URL("./studio.js", import.meta.url));
 const labWriteLimit = rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: "draft-8", legacyHeaders: false });
 const requireTestkit = (_req, res, next) => MODE === "testkit"
   ? next()
   : res.status(404).json({ error: "Commerce Studio is available only in testkit mode." });
 
 app.get("/studio", requireTestkit, (_req, res) => res.sendFile(studioFile));
+app.get("/studio.js", requireTestkit, (_req, res) => res.type("javascript").sendFile(studioScriptFile));
 app.get("/api/lab/state", requireTestkit, (_req, res) => res.json(commerceLab.snapshot()));
 app.post("/api/lab/orders", requireTestkit, labWriteLimit, (_req, res) => {
   res.status(201).json({ order: commerceLab.createOrder() });
