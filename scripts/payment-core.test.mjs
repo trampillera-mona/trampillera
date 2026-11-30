@@ -136,10 +136,13 @@ test("a verified webhook from one provider cannot mark another provider intent a
   const client = {
     async query(sql, params) {
       sqlCalls.push({ sql, params });
+      if (sql === "BEGIN" || sql === "ROLLBACK" || sql === "COMMIT") {
+        return { rowCount: 0, rows: [] };
+      }
       if (sql.startsWith("SELECT * FROM payment_intents")) {
         return { rowCount: 1, rows: [{ id: "payment-lnbits", provider_id: "lnbits", status: "PENDING" }] };
       }
-      throw new Error("No write query is expected for a provider mismatch.");
+      throw new Error("No payment-event lookup or write query is expected for a provider mismatch.");
     },
     release() {}
   };
