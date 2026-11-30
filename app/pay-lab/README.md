@@ -1,87 +1,73 @@
-# TRAMPILLERA PAY LAB — isolated OpenReceive experiment
+# TRAMPILLERA PAY LAB — independent commerce experiment
 
-**Branch:** `feat/trampillera-pay-lab-openreceive`  
-**Base:** `main`  
-**Purpose:** validate an isolated checkout integration without changing the production portal.
+**Current work branch:** `feat/pay-lab-commerce-studio-v01`  
+**Foundation:** isolated OpenReceive experiment on `feat/trampillera-pay-lab-openreceive`  
+**Purpose:** test commerce UX, order lifecycles, mock payment outcomes, and integration adapters without changing the public portal.
 
-## Safety boundary
+## Isolation boundary
 
-- Separate entry point: `node pay-lab/server.js`; the existing portal start command and routes are unchanged.
-- Testkit mode uses temporary in-memory orders only. It does not connect to PostgreSQL, create a schema, create invoices, connect to a wallet, or receive funds.
-- Testkit orders are cleared whenever the service restarts; this is intentional for a disposable experiment.
-- Live mode alone requires a dedicated PostgreSQL database URL and mounts the official `openReceiveExpress` adapter.
-- Never point live mode at the production portal database. Use a separate database and schema.
-- Every route except `/healthz` requires HTTP Basic Auth (username `lab`) and a private `PAY_LAB_ACCESS_KEY` of at least 24 characters.
-- No wallet secret is committed or placed in browser code.
-- Fixed server-side price; browser cannot set the amount.
-- Testkit terminal state is `SIMULATED`, never `PAID`.
-- In live mode, `PAID` is set only by OpenReceive's wallet-confirmed `onPaid` callback.
-- No real wallet or payment is configured in this branch.
+- PAY LAB runs as a separate Render service and uses a dedicated Dockerfile and entry point.
+- The production portal start command, Dockerfile, routes, and database are not part of this experiment.
+- The Commerce Studio API is available only when `PAY_LAB_MODE=testkit`.
+- Testkit and Commerce Studio use in-memory synthetic state. A process restart clears orders and events.
+- Commerce Studio does not create invoices, connect to wallets, call payment providers, or represent real funds.
+- The word `COMPLETED` in the simulator is a synthetic scenario result, not a payment settlement.
+- HTTP Basic Auth protects all routes except `/healthz`; credentials remain in Render environment variables.
+- No production credentials, wallet seeds, private keys, or NWC secrets belong in Git or the browser.
 
-## Runtime
+## Commerce Studio v0.1
 
-- Node.js 22+.
-- OpenReceive packages pinned to 0.4.35.
-- The Express adapter supplies its Node payment runtime.
-- The checkout standalone element is served from the installed `@openreceive/elements` package.
+Open the studio from the Pay Lab home page or directly at `/studio`.
 
-## Isolated Render service
+Included capabilities:
 
-A separate Render service already exists:
+- Synthetic one-item cart and fixed test amount.
+- Checkout lifecycle: `CREATED` → `CHECKOUT_INITIALIZED` → `PAYMENT_SUBMITTED`.
+- Mock payment method selection (`MOCK_CARD`).
+- Scenarios: approved, declined, pending, cancel, and refund.
+- Pending transactions can later resolve to approved or declined.
+- Fake transaction ledger with ordered event history.
+- Same-origin studio JavaScript asset compatible with the service Content Security Policy.
+- Six analytics counters for orders, completed, failed, pending, cancelled, and refunded states.
+- Reset of the in-memory synthetic ledger.
+
+API routes (Basic Auth required):
+
+- `GET /api/lab/state`
+- `POST /api/lab/orders`
+- `POST /api/lab/orders/:id/initialize`
+- `POST /api/lab/orders/:id/submit`
+- `POST /api/lab/orders/:id/scenario`
+- `POST /api/lab/reset`
+
+These routes are hidden outside testkit mode. The simulator is intentionally in-memory and is not a persistent transaction ledger.
+
+## OpenReceive adapter
+
+OpenReceive remains a separate future integration adapter. The existing adapter code is not enabled by the Commerce Studio. Live mode requires a separately approved integration review, a dedicated non-production database, and a receive-only wallet connection. No such live configuration is part of v0.1.
+
+Never point live mode at the production portal database. A schema name alone is not sufficient isolation; future work must enforce a separate database identity and test the adapter with a fake wallet before any live configuration is considered.
+
+## Render service
 
 - Service: `trampillera-pay-lab`
-- Repository: `trampillera-mona/trampillera`
-- Branch: `feat/trampillera-pay-lab-openreceive`
+- URL: https://trampillera-pay-lab.onrender.com
+- Dashboard: https://dashboard.render.com/web/srv-dc6b60k9v7es73da98c0
+- Region: Frankfurt; plan: Free
+- Auto-deploy: disabled
 - Docker context: `app`
 - Dedicated Dockerfile: `app/Dockerfile.pay-lab`
-- Start command: `node pay-lab/server.js`
-- Health check path: `/healthz`
-- Region: Frankfurt
-- Plan: Free
-- Auto-deploy: disabled
+- Health check: `/healthz`
 
-Do not change or deploy the existing `trampillera` production service.
+The deployed service currently remains on the earlier OpenReceive foundation branch until a separate manual deployment is approved. Creating or updating this GitHub branch does not deploy it.
 
-## Testkit environment (new service only)
+This is a dependent change set. Its pull request targets the OpenReceive foundation branch; the foundation verification workflow explicitly includes that branch as a pull-request target.
 
-| Key | Value |
-| --- | --- |
-| `PAY_LAB_MODE` | `testkit` |
-| `PAY_LAB_AMOUNT_SATS` | `1000` |
-| `PAY_LAB_ACCESS_KEY` | Private random secret, 24+ characters |
-| `NODE_ENV` | `production` |
+## Verification boundaries
 
-Do not set `DATABASE_URL`, `NWC_URI`, or any wallet secret in testkit mode. Testkit has no database dependency.
-
-## Testkit expectations
-
-1. Open the private lab with HTTP Basic Auth.
-2. Create an order.
-3. Confirm the page explicitly says no invoice and no wallet are connected.
-4. Run the simulation control.
-5. Confirm the order becomes `SIMULATED`, not `PAID`.
-6. Confirm the terminal order cannot be simulated again.
-7. Restart the service and confirm the temporary order is gone.
-
-This checks the order-state safety boundary only. It does **not** test the real OpenReceive invoice or settlement flow.
-
-## Live mode — separate approval required
-
-Live mode is not enabled. Only after the testkit passes and wallet-provider onboarding requirements are independently verified:
-
-- Set `PAY_LAB_MODE=live`.
-- Supply a dedicated Render PostgreSQL database URL, never the production portal database.
-- Add a receive-only `NWC_URI` as a Render secret.
-- Keep the fixed amount low for the first real payment.
-- OpenReceive creates invoices and confirms settlement from wallet history.
-- Its `onPaid` callback changes the order to `PAID` exactly once.
-
-Never put an NWC URI, seed phrase, private key, or wallet password in Git or chat. Stablecoin swaps, bank cards, refunds, and product delivery are out of scope.
-
-## Verification status
-
-- This is a draft feature branch and must not be merged into `main` yet.
-- The Render service exists but its first deployment failed because required Pay Lab environment variables were not configured.
-- No production database schema has been created by the testkit code.
-- No real wallet is connected and no payment has been attempted.
-- Automated checks must pass again on the latest branch commit before any deployment.
+- The earlier TESTKIT checkout flow was manually exercised: order creation and simulation to `SIMULATED`.
+- That test did not exercise real payment settlement.
+- Commerce Studio v0.1 has automated engine tests for lifecycle transitions and reset behavior.
+- The foundation verification workflow builds `app/Dockerfile.pay-lab` with Docker using `app` as the build context; this validates the isolated image build without deploying it.
+- CI must pass on this branch before any Render deployment.
+- No production service or production database is to be changed.
