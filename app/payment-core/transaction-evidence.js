@@ -1,5 +1,6 @@
 const PROVIDERS = new Set(["btcpay", "lnbits", "opennode"]);
 const SETTLEMENT_STATUSES = new Set(["SETTLED", "PENDING", "FAILED", "REFUNDED", "UNKNOWN"]);
+const RECONCILABLE_INTENT_STATUSES = new Set(["PENDING", "PROCESSING", "UNKNOWN"]);
 const CURRENCIES = new Set(["EUR", "USD", "RSD", "GBP", "CHF", "CAD", "AUD"]);
 
 function requiredText(value, field, max = 160) {
@@ -66,20 +67,46 @@ export function compareProviderTransactionToIntent(transactionInput, intent) {
   if (!intent || typeof intent !== "object") {
     return { matched: false, code: "PAYMENT_INTENT_NOT_FOUND", transaction };
   }
-  if (transaction.providerId !== intent.provider_id) {
+
+  const intentProviderId = typeof intent.provider_id === "string" ? intent.provider_id : "";
+  if (!PROVIDERS.has(intentProviderId) || transaction.providerId !== intentProviderId) {
     return { matched: false, code: "PROVIDER_MISMATCH", transaction };
+  }
+
+  const intentOrderId = typeof intent.merchant_order_id === "string" ? intent.merchant_order_id.trim() : "";
+  if (!intentOrderId) {
+    return { matched: false, code: "INTENT_ORDER_REFERENCE_MISSING", transaction };
   }
   if (transaction.merchantOrderId === null) {
     return { matched: false, code: "MERCHANT_ORDER_REFERENCE_MISSING", transaction };
   }
-  if (transaction.merchantOrderId !== intent.merchant_order_id) {
+  if (transaction.merchantOrderId !== intentOrderId) {
     return { matched: false, code: "MERCHANT_ORDER_MISMATCH", transaction };
   }
-  if (transaction.amountMinor !== Number(intent.amount_minor)) {
+
+  const intentAmountMinor = typeof intent.amount_minor === "number"
+    ? intent.amount_minor
+    : (typeof intent.amount_minor === "string" && /^\\d+$/.test(intent.amount_minor)
+      ? Number(intent.amount_minor)
+      : NaN);
+  if (!Number.isSafeInteger(intentAmountMinor) || intentAmountMinor <= 0) {
+    return { matched: false, code: "INTENT_AMOUNT_INVALID", transaction };
+  }
+  if (transaction.amountMinor !== intentAmountMinor) {
     return { matched: false, code: "AMOUNT_MISMATCH", transaction };
   }
-  if (transaction.currency !== String(intent.currency || "").trim().toUpperCase()) {
+
+  const intentCurrency = typeof intent.currency === "string" ? intent.currency.trim().toUpperCase() : "";
+  if (!CURRENCIES.has(intentCurrency)) {
+    return { matched: false, code: "INTENT_CURRENCY_INVALID", transaction };
+  }
+  if (transaction.currency !== intentCurrency) {
     return { matched: false, code: "CURRENCY_MISMATCH", transaction };
+  }
+
+  const intentStatus = typeof intent.status === "string" ? intent.status.toUpperCase() : "";
+  if (!RECONCILABLE_INTENT_STATUSES.has(intentStatus)) {
+    return { matched: false, code: "INTENT_STATUS_NOT_RECONCILABLE", transaction };
   }
   if (transaction.settlementStatus !== "SETTLED") {
     return {
@@ -88,6 +115,7 @@ export function compareProviderTransactionToIntent(transactionInput, intent) {
       transaction
     };
   }
+
   return {
     matched: true,
     code: "READ_ONLY_MATCH",
