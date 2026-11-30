@@ -13,11 +13,12 @@ import path from "node:path";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { listPaymentProviders, paymentProviderIds, testPaymentProvider } from "./payment-providers/registry.js";
+import { listPaymentProviders, paymentProviderIds, testPaymentProvider, lookupPaymentProviderTransaction } from "./payment-providers/registry.js";
 import { createPaymentIntent } from "./payment-core/orchestrator.js";
 import { transitionPayment } from "./payment-core/state-engine.js";
 import { runReconciliationScan } from "./payment-core/reconciliation.js";
 import { receiveWebhook } from "./payment-core/webhook-receiver.js";
+import { compareProviderTransactionToIntent } from "./payment-core/transaction-evidence.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -551,6 +552,39 @@ app.post("/api/control/payments/intents", asyncRoute(async (req,res) => {
       ["INVALID_ORDER_ID","INVALID_IDEMPOTENCY_KEY","INVALID_PROVIDER","INVALID_AMOUNT","UNSUPPORTED_CURRENCY","METADATA_TOO_LARGE"].includes(error.code)?400:500;
     res.status(status).json({error:error.message,code:error.code || "PAYMENT_INTENT_ERROR"});
   }
+}));
+app.get("/api/control/payments/:paymentId/provider-evidence", asyncRoute(async (req,res) => {
+  const found = await pool.query(
+    "SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference FROM payment_intents WHERE id=$1",
+    [req.params.paymentId]
+  );
+  if (!found.rowCount) return res.status(404).json({ error: "Payment intent not found.", code: "PAYMENT_NOT_FOUND" });
+  const intent = found.rows[0];
+  const lookup = await lookupPaymentProviderTransaction(intent.provider_id, intent.provider_reference);
+  if (!lookup.ok) {
+    const status = lookup.errorCode === "PROVIDER_REFERENCE_MISSING" || lookup.errorCode === "NOT_CONFIGURED" ? 409 : 502;
+    return res.status(status).json({
+      lookup: { provider: intent.provider_id, errorCode: lookup.errorCode, requestMade: lookup.requestMade === true },
+      paymentStateChanged: false,
+      stateTransition: "NOT_REQUESTED"
+    });
+  }
+  if (!lookup.transaction) {
+    return res.status(200).json({
+      lookup: { provider: lookup.provider, status: lookup.lookupStatus, metadata: lookup.metadata || null },
+      evidence: { matched: false, code: "PROVIDER_RESPONSE_MAPPING_UNVERIFIED" },
+      paymentStateChanged: false,
+      stateTransition: "NOT_REQUESTED"
+    });
+  }
+  const evidence = compareProviderTransactionToIntent(lookup.transaction, intent);
+  res.set("Cache-Control", "no-store");
+  res.json({
+    lookup: { provider: lookup.provider, checkedAt: lookup.checkedAt, metadata: lookup.metadata || null },
+    evidence,
+    paymentStateChanged: false,
+    stateTransition: "NOT_REQUESTED"
+  });
 }));
 app.get("/api/control/payments/:paymentId/events", asyncRoute(async (req,res) => {
   const result=await pool.query("SELECT id,event_type,from_status,to_status,source,external_event_id,payload_sha256,details,created_at FROM payment_events WHERE payment_id=$1 ORDER BY id ASC",[req.params.paymentId]);
