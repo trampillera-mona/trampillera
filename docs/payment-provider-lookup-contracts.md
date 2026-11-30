@@ -90,28 +90,32 @@ A provider record can become READ_ONLY_MATCH only when all of these match exactl
 
 A read-only match is evidence for review/reconciliation only. It does not authorize a PAID transition. The existing state engine continues to require separately verified webhook evidence bound to the exact provider, delivery identifier and payload hash.
 
-## Provider-specific implementation gates
+## Provider-specific implementation status
 
-### BTCPay Server
+### BTCPay Server — read-only invoice lookup implemented
 
-- Existing adapter connectivity checks do not establish an invoice lookup contract.
-- Confirm the exact invoice/transaction lookup route, API version, authentication permissions, order metadata field and settlement/finality semantics.
-- Confirm the exact webhook signature contract independently with a provider-generated signed fixture before enabling delivery.
-- Do not infer an order reference from invoice ID or description text.
+- Uses the documented Greenfield `GET /api/v1/invoices/{invoiceId}` route with the configured store-scoped API key.
+- Maps `metadata.orderId` as the merchant order reference; it does not infer an order reference from invoice ID or description.
+- Converts fiat decimal amounts to integer minor units without floating-point arithmetic; BTC decimal amounts are converted to satoshis.
+- Only base status `Settled` with no additional exception (or `None`) maps to `SETTLED`. `PaidPartial`, `PaidOver`, `PaidLate`, `Marked`, and other exceptions map to `UNKNOWN`.
+- The adapter is read-only and requires a stored provider invoice reference. No invoice is created.
 
-### LNbits
+### LNbits — read-only payment status lookup implemented, matching intentionally blocked
 
-- Existing wallet connectivity uses the configured Invoice Key; this does not prove which read-only transaction lookup permissions or routes are available.
-- Confirm the exact payment lookup route, authentication scope, payment hash/reference semantics, amount units, currency behavior and settled-state meaning.
-- Confirm how the merchant order reference is carried and retrieved.
-- Do not treat wallet balance or invoice creation responses as settlement evidence.
+- Uses documented `GET /api/v1/payments/{checking_id}` with the configured Invoice Key.
+- Maps integer `details.amount` as satoshis and `success` plus `paid=true` to `SETTLED`.
+- The documented status response does not expose a structured merchant order reference. The adapter therefore emits `merchantOrderId: null`; the generic comparator rejects it as `MERCHANT_ORDER_REFERENCE_MISSING`.
+- BTC intents use satoshis as integer minor units. This does not enable an LNbits positive match until a trusted order-reference contract is available.
+- No invoice is created, no hold invoice is settled, and no payment is sent.
 
-### OpenNode
+### OpenNode — read-only charge retrieval implemented; response mapping deliberately blocked
 
-- Existing adapter is restricted to the Development API for this phase.
-- Confirm the exact development transaction lookup route, authentication contract, amount units, order-reference field and settlement/finality semantics.
-- Keep production API use disabled until development fixtures and security review are complete.
-- Do not treat a development balance response as transaction evidence.
+- Uses the documented `GET /v2/charge/{id}` route with the Development API key and Development host only.
+- The publicly readable API reference confirms the route and charge ID but does not expose a sufficiently detailed stable response schema for exact amount, currency, order ID and status field mapping.
+- The adapter confirms a successful read only and returns `READ_SUCCEEDED_MAPPING_BLOCKED`; it never produces normalized transaction evidence or a positive match.
+- Production API use remains disabled.
+
+Webhook authentication and provider event payload contracts remain separate gates. Lookup success does not replace webhook verification.
 
 ## Acceptance gate
 
