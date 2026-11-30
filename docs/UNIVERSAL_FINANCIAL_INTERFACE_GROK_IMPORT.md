@@ -23,7 +23,7 @@ The archive also describes local persisted demo state and catalogs; it does not 
 
 ## Foundation page
 
-The static page at `app/public/financial-workspace/index.html` is a first integration checkpoint. It provides a responsive navigation surface, wallet categories, network catalog, service catalog and links to existing TRAMPILLERA modules. Every connection is explicitly marked as unconfigured or not connected. The page does not create transactions, claim balances, store secrets or call payment providers.
+The page at `app/public/financial-workspace/index.html` is a first integration checkpoint. The companion `os.js` adapts the behavior of the supplied Grok `WindowLayer` and `Frame` model to the existing static Express application: draggable and resizable module windows, focus/z-order, minimize, maximize/restore, close/reopen through a dock, three workspace presets, a command palette (`Ctrl/Cmd+K` or `/`), and local layout persistence. The six current page panels are the initial window modules. The page also provides wallet categories, a network catalog, service catalog and links to existing TRAMPILLERA modules. Every connection is explicitly marked as unconfigured or not connected. The page does not create transactions, claim balances, store secrets or call payment providers. This is a behavior-level adaptation, not a direct React component port.
 
 ## Planned integration sequence
 
