@@ -4,6 +4,7 @@ import { PAYMENT_STATES,allowedPaymentTransitions,assertPaymentTransition } from
 import { validatePaymentIntent } from "../app/payment-core/orchestrator.js";
 import { inspectWebhookEnvelope,verifyProviderWebhook,isVerifiedWebhookEvidence,hashWebhookPayload } from "../app/payment-core/webhook-gateway.js";
 import { transitionPayment } from "../app/payment-core/state-engine.js";
+import { receiveWebhook } from "../app/payment-core/webhook-receiver.js";
 test("SIMULATED remains separate and cannot become PAID",()=>{assert.ok(PAYMENT_STATES.includes("SIMULATED"));assert.ok(!allowedPaymentTransitions("SIMULATED").includes("PAID"));});
 test("PAID rejects caller-supplied boolean claims and accepts only branded verifier evidence",()=>{
  const fake={verified:true,signatureVerified:true,externalEventId:"evt-1",payloadSha256:"a".repeat(64)};
@@ -72,4 +73,31 @@ test("content-addressed webhook delivery keys are stable and payload-specific",(
  assert.equal(key(first),key(same));
  assert.notEqual(key(first),key(changed));
  assert.match(key(first),/^sha256:[a-f0-9]{64}$/);
+});
+
+
+test("webhook receiver stores only verified receipt metadata and never changes payment state",async()=>{
+ const raw=Buffer.from('{"type":"InvoiceSettled","id":"invoice-3"}');
+ const calls=[];
+ const pool={async query(sql,params){calls.push({sql,params});return {rowCount:1,rows:[{id:1}]};}};
+ const result=await receiveWebhook(pool,{providerId:"btcpay",rawBody:raw,headers:{"btcpay-sig":"synthetic"},verifiers:{btcpay:()=>true}});
+ assert.equal(result.verification,"VERIFIED");
+ assert.equal(result.inboxStatus,"RECEIVED");
+ assert.equal(result.paymentStateChanged,false);
+ assert.equal(result.processing,"NOT_IMPLEMENTED");
+ assert.match(calls[0].sql,/INSERT INTO payment_webhook_inbox/);
+ assert.doesNotMatch(calls[0].sql,/payment_intents|UPDATE/);
+ assert.equal(calls[0].params[3],true);
+});
+test("webhook receiver quarantines unsupported signatures and reports duplicate deliveries",async()=>{
+ const raw=Buffer.from('{"event":"test"}');
+ let count=0;
+ const pool={async query(){count++;return {rowCount:count===1?1:0,rows:[]};}};
+ const first=await receiveWebhook(pool,{providerId:"lnbits",rawBody:raw});
+ const second=await receiveWebhook(pool,{providerId:"lnbits",rawBody:raw});
+ assert.equal(first.verification,"REJECTED");
+ assert.equal(first.inboxStatus,"REJECTED");
+ assert.equal(second.duplicate,true);
+ assert.equal(second.paymentStateChanged,false);
+ await assert.rejects(receiveWebhook(pool,{providerId:"unknown",rawBody:raw}),{code:"UNKNOWN_PROVIDER"});
 });
