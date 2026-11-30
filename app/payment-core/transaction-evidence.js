@@ -86,7 +86,7 @@ export function compareProviderTransactionToIntent(transactionInput, intent) {
 
   const intentAmountMinor = typeof intent.amount_minor === "number"
     ? intent.amount_minor
-    : (typeof intent.amount_minor === "string" && /^\\d+$/.test(intent.amount_minor)
+    : (typeof intent.amount_minor === "string" && /^\d+$/.test(intent.amount_minor)
       ? Number(intent.amount_minor)
       : NaN);
   if (!Number.isSafeInteger(intentAmountMinor) || intentAmountMinor <= 0) {
