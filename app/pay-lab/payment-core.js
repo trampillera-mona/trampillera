@@ -5,9 +5,8 @@ export const PAYMENT_STATES = Object.freeze([
   "PAID", "SIMULATED", "EXPIRED", "CANCELLED"
 ]);
 
-const TERMINAL = new Set(["PAID", "SIMULATED", "EXPIRED", "CANCELLED"]);
 const TRANSITIONS = Object.freeze({
-  CREATED: new Set(["INVOICE_PENDING", "CANCELLED", "SIMULATED"]),
+  CREATED: new Set(["INVOICE_PENDING", "CANCELLED", "SIMULATED", "EXPIRED"]),
   INVOICE_PENDING: new Set(["AWAITING_PAYMENT", "PAYMENT_UNKNOWN", "EXPIRED", "CANCELLED"]),
   AWAITING_PAYMENT: new Set(["PAYMENT_UNKNOWN", "PAID", "EXPIRED", "CANCELLED"]),
   PAYMENT_UNKNOWN: new Set(["PAID", "EXPIRED", "CANCELLED"])
@@ -265,7 +264,8 @@ export class PaymentCore {
   }
 
   async getEvents(id) {
-    return this.repository.listEvents(id ? safeText(id, "order_id", 128) : null);
+    const events = await this.repository.listEvents(id ? safeText(id, "order_id", 128) : null);
+    return events.map(({ providerEventId, ...event }) => event);
   }
 
   async #transition(id, nextState, type, extra = {}) {
