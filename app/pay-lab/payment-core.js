@@ -29,7 +29,7 @@ export class MemoryPaymentRepository {
   constructor() {
     this.orders = new Map();
     this.events = [];
-    this.providerEvents = new Set();
+    this.providerEvents = new Map();
   }
 
   async create(order) {
@@ -48,10 +48,11 @@ export class MemoryPaymentRepository {
     const order = this.orders.get(id);
     if (!order) throw new Error("ORDER_NOT_FOUND");
     if (event.providerEventId && this.providerEvents.has(event.providerEventId)) {
+      if (this.providerEvents.get(event.providerEventId) !== id) throw new Error("PROVIDER_EVENT_REPLAY_MISMATCH");
       return { order: structuredClone(order), duplicate: true };
     }
     if (!TRANSITIONS[order.state]?.has(nextState)) throw new Error("INVALID_PAYMENT_TRANSITION");
-    if (event.providerEventId) this.providerEvents.add(event.providerEventId);
+    if (event.providerEventId) this.providerEvents.set(event.providerEventId, id);
     order.state = nextState;
     order.updatedAt = event.at;
     if (nextState === "PAID") order.paidAt = event.at;
@@ -145,9 +146,10 @@ export class PostgresPaymentRepository {
       await client.query("BEGIN");
       if (event.providerEventId) {
         const seen = await client.query(
-          `SELECT 1 FROM ${s}.payment_core_events WHERE provider_event_id=$1`,
+          `SELECT order_id FROM ${s}.payment_core_events WHERE provider_event_id=$1`,
           [event.providerEventId]
         );
+        if (seen.rowCount && seen.rows[0].order_id !== id) throw new Error("PROVIDER_EVENT_REPLAY_MISMATCH");
         if (seen.rowCount) {
           const existing = await client.query(
             `SELECT id,product_key AS "productKey",amount_sats AS "amountSats",asset,state,
