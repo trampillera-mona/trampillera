@@ -39,6 +39,20 @@ test("pending transaction can later resolve to approved or declined", () => {
   assert.equal(lab.runScenario(id, "approved").status, "COMPLETED");
 });
 
+test("pending transaction can resolve as declined and terminal states cannot repeat", () => {
+  const lab = new CommerceLab();
+  const id = createReadyOrder(lab);
+  lab.runScenario(id, "pending");
+  assert.equal(lab.runScenario(id, "declined").status, "FAILED");
+  assert.throws(() => lab.runScenario(id, "approved"), /PAYMENT_NOT_SUBMITTED/);
+});
+
+test("unknown scenarios are rejected", () => {
+  const lab = new CommerceLab();
+  const id = createReadyOrder(lab);
+  assert.throws(() => lab.runScenario(id, "charge-real-card"), /UNKNOWN_SCENARIO/);
+});
+
 test("cancel and refund follow lifecycle constraints", () => {
   const lab = new CommerceLab();
   const cancelled = lab.createOrder();
