@@ -4,7 +4,7 @@ This phase introduces four isolated server-side foundations.
 
 1. **Payment Orchestrator:** validates and creates internal payment intents with idempotency. It does not yet create provider invoices or charges.
 2. **Payment State Engine:** enforces an explicit transition graph. A transition to PAID is accepted only with a verifier-issued in-memory evidence object; caller-supplied booleans and administrative/reconciliation claims are rejected.
-3. **Webhook Gateway:** validates bounded event envelopes and hashes payloads. Provider-specific signature verifiers are not enabled; unknown verification fails closed. A successful verifier result is branded in-process and cannot be forged by constructing a matching JSON object.
+3. **Webhook Gateway:** validates bounded event envelopes and hashes payloads. BTCPay uses a server-side HMAC-SHA256 verifier with `BTCPAY_WEBHOOK_SECRET` and the `BTCPay-Sig` header. LNbits and OpenNode remain fail-closed until their exact provider authentication contracts are implemented and tested. A successful verifier result is branded in-process and cannot be forged by constructing a matching JSON object.
 4. **Reconciliation Engine:** scans open intents and records exceptions. Provider transaction lookup is not implemented, so the scanner never upgrades a payment to PAID.
 
 ## Storage
@@ -16,7 +16,8 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 ## Safety boundary
 
 - No invoices, charges, withdrawals, refunds or payouts are created.
-- No webhook is treated as verified without a provider-specific verifier.
+- BTCPay webhook signatures are checked with a constant-time HMAC comparison; a missing secret or malformed/mismatched signature is rejected.
+- LNbits and OpenNode webhook verification is intentionally unavailable and fails closed; no generic signature format is assumed.
 - No payment is automatically marked PAID by reconciliation.
 - SIMULATED cannot transition to PAID.
 - Reconciliation reports missing provider lookup as an exception.
@@ -26,7 +27,7 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 ## Required next gates
 
 1. Review and merge Provider Registry PR #82 first.
-2. Implement provider-specific signature verification against current official provider contracts.
+2. Complete LNbits and OpenNode webhook verification only after their exact provider contracts and signed test fixtures are confirmed.
 3. Add read-only transaction lookup adapters.
 4. Add provider invoice creation only after idempotency, expiry and response contracts are tested.
 5. Connect a dedicated checkout and add end-to-end sandbox tests.
