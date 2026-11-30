@@ -19,6 +19,7 @@ import { transitionPayment } from "./payment-core/state-engine.js";
 import { runReconciliationScan } from "./payment-core/reconciliation.js";
 import { receiveWebhook } from "./payment-core/webhook-receiver.js";
 import { compareProviderTransactionToIntent } from "./payment-core/transaction-evidence.js";
+import { createProviderInvoice } from "./payment-core/invoice-lifecycle.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -551,6 +552,28 @@ app.post("/api/control/payments/intents", asyncRoute(async (req,res) => {
     const status=error.code==="IDEMPOTENCY_CONFLICT"?409:
       ["INVALID_ORDER_ID","INVALID_IDEMPOTENCY_KEY","INVALID_PROVIDER","INVALID_AMOUNT","UNSUPPORTED_CURRENCY","METADATA_TOO_LARGE"].includes(error.code)?400:500;
     res.status(status).json({error:error.message,code:error.code || "PAYMENT_INTENT_ERROR"});
+  }
+}));
+app.post("/api/control/payments/:paymentId/provider-invoice", asyncRoute(async (req,res) => {
+  try {
+    const result = await createProviderInvoice(pool, req.params.paymentId);
+    await audit("PAYMENT_PROVIDER_INVOICE_CREATED", "payment", req.params.paymentId,
+      JSON.stringify({ providerReference: result.item.provider_reference, reused: result.reused }));
+    res.set("Cache-Control", "no-store");
+    res.status(result.reused ? 200 : 201).json({
+      item: result.item,
+      reused: result.reused,
+      providerAction: "INVOICE_CREATED",
+      paymentStateChanged: !result.reused
+    });
+  } catch (error) {
+    const status = error.code === "PAYMENT_NOT_FOUND" ? 404 :
+      ["PROVIDER_INVOICE_UNSUPPORTED", "PROVIDER_INVOICE_OUTCOME_UNKNOWN", "PROVIDER_INVOICE_RETRY_DISABLED",
+       "PROVIDER_INVOICE_ALREADY_EXISTS", "INVOICE_ATTEMPT_CONFLICT", "PAYMENT_NOT_CREATABLE",
+       "INVALID_PAYMENT_TRANSITION", "PAYMENT_INTENT_CHANGED"].includes(error.code) ? 409 :
+      ["NOT_CONFIGURED", "INVALID_PROVIDER_AMOUNT", "INVALID_PAYMENT_INTENT"].includes(error.code) ? 400 : 502;
+    res.set("Cache-Control", "no-store");
+    res.status(status).json({ error: error.message, code: error.code || "PROVIDER_INVOICE_ERROR" });
   }
 }));
 app.get("/api/control/payments/:paymentId/provider-evidence", asyncRoute(async (req,res) => {
