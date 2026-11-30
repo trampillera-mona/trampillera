@@ -539,7 +539,7 @@ app.post("/api/ai/chat",
 app.use("/api/control", requireAuth, requireAdmin);
 
 app.get("/api/control/payments", asyncRoute(async (_req,res) => {
-  const result=await pool.query("SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference,expires_at,created_at,updated_at FROM payment_intents ORDER BY created_at DESC LIMIT 100");
+  const result=await pool.query("SELECT p.id,p.merchant_order_id,p.provider_id,p.amount_minor,p.currency,p.status,p.provider_reference,p.expires_at,p.created_at,p.updated_at,COALESCE(i.checkout_url,'') AS checkout_url FROM payment_intents p LEFT JOIN payment_provider_invoice_attempts i ON i.payment_id=p.id ORDER BY p.created_at DESC LIMIT 100");
   res.set("Cache-Control","no-store");
   res.json({items:result.rows});
 }));
