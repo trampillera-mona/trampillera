@@ -1,0 +1,31 @@
+# TRAMPILLERA Payment Core — Foundation
+
+This phase introduces four isolated server-side foundations.
+
+1. **Payment Orchestrator:** validates and creates internal payment intents with idempotency. It does not yet create provider invoices or charges.
+2. **Payment State Engine:** enforces an explicit transition graph. A transition to PAID is rejected unless its source is WEBHOOK or RECONCILIATION.
+3. **Webhook Gateway:** validates bounded event envelopes and hashes payloads. Provider-specific signature verifiers are not enabled; unknown verification fails closed.
+4. **Reconciliation Engine:** scans open intents and records exceptions. Provider transaction lookup is not implemented, so the scanner never upgrades a payment to PAID.
+
+## Storage
+
+The additive migration creates payment_intents, append-only payment_events, payment_webhook_inbox, and payment_reconciliation_runs. Amounts are stored as integer minor units, not floating-point values.
+
+## Safety boundary
+
+- No invoices, charges, withdrawals, refunds or payouts are created.
+- No webhook is treated as verified without a provider-specific verifier.
+- No payment is automatically marked PAID.
+- SIMULATED cannot transition to PAID.
+- Reconciliation reports missing provider lookup as an exception.
+- Provider credentials remain in server environment secrets.
+- Existing Commerce and PAY LAB data are not modified.
+
+## Required next gates
+
+1. Review and merge Provider Registry PR #82 first.
+2. Implement provider-specific signature verification against current official provider contracts.
+3. Add read-only transaction lookup adapters.
+4. Add provider invoice creation only after idempotency, expiry and response contracts are tested.
+5. Connect a dedicated checkout and add end-to-end sandbox tests.
+6. Complete security review before production credentials or payment operations are enabled.
