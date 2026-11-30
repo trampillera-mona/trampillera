@@ -68,7 +68,7 @@ async function createOrder(id, productKey = "trampillera-test-item", amountSats 
       amount_sats: amountSats,
       status: "AWAITING_PAYMENT",
       created_at: new Date(now),
-      expires_at: new Date(now + 24 * 60 * 60 * 1000)
+      expires_at: new Date(now + 15 * 60 * 1000)
     });
     return;
   }
@@ -203,7 +203,7 @@ app.get("/", (_req, res) => {
     '<form method="post" action="/orders">' +
     '<button type="submit">Create payment test order</button></form>' +
     (MODE === "testkit" ? '<p><a href="/studio">Open Commerce Control Desk →</a></p>' : '') +
-    '<p class="muted">Orders expire after 24 hours. Testkit orders are temporary and are cleared when the service restarts.</p>'
+    '<p class="muted">Orders expire after 15 minutes. Testkit orders are temporary and are cleared when the service restarts.</p>'
   ));
 });
 
