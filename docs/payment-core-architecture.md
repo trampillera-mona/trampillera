@@ -17,7 +17,7 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 
 - POST /webhooks/payments/:providerId accepts raw JSON bodies up to 128 KiB before the normal JSON parser.
 - The receiver derives a content-addressed delivery key from the SHA-256 payload hash. This avoids assuming a provider event-ID header; byte-identical deliveries from the same provider are deduplicated.
-- The receiver records only provider ID, derived delivery key, payload hash, signature result, inbox status and rejection code. Raw webhook bodies are not persisted in this phase.
+- The isolated `payment-core/webhook-receiver.js` service records only provider ID, derived delivery key, payload hash, signature result, inbox status and rejection code. Raw webhook bodies are not persisted in this phase.
 - Verified deliveries enter the inbox as RECEIVED. Invalid or unsupported provider signatures are recorded as REJECTED. Repeated deliveries return a duplicate indicator.
 - The endpoint is a receipt/quarantine boundary only. It does not parse provider event semantics, associate events with payment intents, call transitionPayment, or change any payment state.
 - BTCPay verification requires BTCPAY_WEBHOOK_SECRET. LNbits and OpenNode remain unimplemented and fail closed.
