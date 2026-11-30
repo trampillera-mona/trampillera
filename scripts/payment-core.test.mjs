@@ -28,3 +28,37 @@ test("state engine rejects verifier evidence if provider, event ID or payload ha
 test("terminal and invalid transitions are rejected",()=>{assert.throws(()=>assertPaymentTransition("PAID","FAILED","WEBHOOK"),{code:"INVALID_PAYMENT_TRANSITION"});assert.throws(()=>assertPaymentTransition("CREATED","REFUNDED","RECONCILIATION"),{code:"INVALID_PAYMENT_TRANSITION"});});
 test("intent validation uses integer minor units and strict idempotency",()=>{const good={merchantOrderId:"order-100",idempotencyKey:"checkout-session-123456",providerId:"btcpay",amountMinor:2000,currency:"EUR"};assert.equal(validatePaymentIntent(good).amountMinor,2000);assert.throws(()=>validatePaymentIntent({...good,idempotencyKey:"short"}),{code:"INVALID_IDEMPOTENCY_KEY"});assert.throws(()=>validatePaymentIntent({...good,amountMinor:0}),{code:"INVALID_AMOUNT"});assert.throws(()=>validatePaymentIntent({...good,providerId:"unknown"}),{code:"INVALID_PROVIDER"});});
 test("webhook boundary fails closed without provider verifier",()=>{const body=Buffer.from('{"type":"invoice.paid"}');const e=inspectWebhookEnvelope("btcpay",body,{"x-event-id":"evt-1"});assert.match(e.payloadSha256,/^[a-f0-9]{64}$/);const r=verifyProviderWebhook("btcpay",body,{"x-event-id":"evt-1"});assert.equal(r.verified,false);assert.equal(r.rejectionCode,"VERIFIER_NOT_IMPLEMENTED");assert.throws(()=>inspectWebhookEnvelope("btcpay",Buffer.alloc(0),{"x-event-id":"evt-1"}),{code:"INVALID_WEBHOOK_BODY"});});
+
+test("BTCPay webhook verifier accepts only a matching HMAC-SHA256 signature",()=>{
+ const {createHmac}=await import("node:crypto");
+ const {verifyBTCPayWebhook}=await import("../app/payment-providers/webhook-verifiers.js");
+ const raw=Buffer.from('{"type":"InvoiceSettled","id":"invoice-1"}');
+ const secret="test-btcpay-webhook-secret";
+ const signature=createHmac("sha256",secret).update(raw).digest("hex");
+ assert.equal(verifyBTCPayWebhook(raw,{"btcpay-sig":signature},{env:{BTCPAY_WEBHOOK_SECRET:secret}}),true);
+ assert.equal(verifyBTCPayWebhook(raw,{"btcpay-sig":signature},{env:{BTCPAY_WEBHOOK_SECRET:"wrong-secret"}}),false);
+ assert.equal(verifyBTCPayWebhook(raw,{"btcpay-sig":"0".repeat(64)},{env:{BTCPAY_WEBHOOK_SECRET:secret}}),false);
+ assert.equal(verifyBTCPayWebhook(raw,{}, {env:{BTCPAY_WEBHOOK_SECRET:secret}}),false);
+ assert.equal(verifyBTCPayWebhook(raw,{"btcpay-sig":signature},{env:{}}),false);
+});
+test("default webhook gateway verifies BTCPay only and fails closed for unimplemented providers",async()=>{
+ const {createHmac}=await import("node:crypto");
+ const raw=Buffer.from('{"type":"InvoiceSettled","id":"invoice-2"}');
+ const signature=createHmac("sha256","btcpay-secret").update(raw).digest("hex");
+ const old=process.env.BTCPAY_WEBHOOK_SECRET;
+ process.env.BTCPAY_WEBHOOK_SECRET="btcpay-secret";
+ try {
+  const btcpay=verifyProviderWebhook("btcpay",raw,{"x-event-id":"evt-btcpay-2","btcpay-sig":signature});
+  assert.equal(btcpay.verified,true);
+  assert.equal(isVerifiedWebhookEvidence(btcpay),true);
+  for(const providerId of ["lnbits","opennode"]){
+   const result=verifyProviderWebhook(providerId,raw,{"x-event-id":"evt-"+providerId});
+   assert.equal(result.verified,false);
+   assert.equal(result.rejectionCode,"VERIFIER_NOT_IMPLEMENTED");
+   assert.equal(isVerifiedWebhookEvidence(result),false);
+  }
+ } finally {
+  if(old===undefined) delete process.env.BTCPAY_WEBHOOK_SECRET;
+  else process.env.BTCPAY_WEBHOOK_SECRET=old;
+ }
+});
