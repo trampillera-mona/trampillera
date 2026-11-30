@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="MOON BAY FINANCIAL CENTRE — the commercial and administrative core of Moon Bay Daisy City, a 25,000-resident lunar settlement concept.">
+<meta name="robots" content="index,follow">
+<title>MOON BAY FINANCIAL CENTRE · DAISY CITY</title>
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:#101a27;--panel2:#142234;--line:#29445b;--text:#e9f3fb;--muted:#9aafbf;--cyan:#64d8e9;--gold:#e8c47e;--violet:#b39aff;--green:#78d6ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3044 0,transparent 54%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+a{color:inherit}.shell{max-width:1440px;margin:auto;padding:22px clamp(16px,3vw,44px) 58px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0 20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{width:44px;height:44px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:0 0 26px #64d8e922}.brand b{display:block;letter-spacing:.13em;font-size:12px}.brand small{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.13em}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:#101d2b;color:var(--text);padding:10px 14px;text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.07em}nav a:hover,.button:hover{border-color:var(--cyan);color:var(--cyan)}.button.primary{background:var(--cyan);border-color:var(--cyan);color:#061017;font-weight:800}.button.gold{border-color:#8d7444;color:var(--gold)}
+.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.hero{padding:clamp(42px,7vw,92px) 0 38px;display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center}
+h1{font-size:clamp(34px,6vw,76px);line-height:.96;letter-spacing:-.055em;margin:13px 0 20px;max-width:850px}.lead{font-size:clamp(15px,1.7vw,19px);color:#c0d0dc;max-width:760px}.tagline{margin-top:22px;color:var(--gold);font:11px ui-monospace,monospace;letter-spacing:.15em}
+.hero-art{min-height:330px;border:1px solid #38536b;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#25384a,#0b1420 68%);position:relative;display:grid;place-items:center}
+.hero-art svg{width:min(100%,580px);height:auto}.hero-art:after{content:"DAISY CITY · RADIAL MASTERPLAN";position:absolute;left:18px;bottom:16px;color:#91a7b9;font:9px ui-monospace,monospace;letter-spacing:.16em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 28px}.stat{padding:14px;border:1px solid var(--line);border-radius:10px;background:#0d1722}.stat b{display:block;color:var(--cyan);font:700 19px ui-monospace,monospace}.stat span{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em;margin-top:4px}
+.section{margin-top:44px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:15px}.section-head h2{font-size:22px;margin:5px 0 0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{grid-column:span 4;min-width:0;padding:19px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(155deg,#142234dd,#0d1722ee)}.card.wide{grid-column:span 6}.card h3{font-size:14px;letter-spacing:.06em;margin:0 0 8px}.card p{font-size:12px;color:var(--muted);margin:0}.icon{font-size:22px;margin-bottom:12px}.tag{display:inline-flex;margin-bottom:10px;border:1px solid #3d6174;border-radius:999px;padding:4px 8px;color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.core{border-color:#8d7444;background:linear-gradient(145deg,#2a2418,#111a25)}.core .tag{color:var(--gold);border-color:#8d7444}
+.callout{margin-top:18px;padding:18px;border:1px solid #3c6077;border-radius:12px;background:linear-gradient(110deg,#102438,#111827);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.callout h3{margin:0 0 5px}.callout p{margin:0;color:var(--muted);font-size:12px}
+.world-link{display:flex;flex-direction:column;gap:8px;text-decoration:none}.world-link strong{color:var(--text)}.world-link span{color:var(--muted);font-size:12px}
+.notice{margin-top:34px;padding:14px 16px;border-left:2px solid var(--gold);background:#17170f;color:#b9b3a0;font-size:11px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card,.card.wide{grid-column:span 6}}
+@media(max-width:560px){.card,.card.wide{grid-column:span 12}.hero-art{min-height:250px}nav{width:100%}nav a{flex:1}.stats{gap:7px}.stat{padding:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<a class="brand" href="/moon-bay/" aria-label="Moon Bay Financial Centre home"><span class="mark">◉</span><span><b>MOON BAY FINANCIAL CENTRE</b><small>DAISY CITY · LUNAR BUSINESS DISTRICT</small></span></a>
+<nav aria-label="Main navigation"><a href="/commerce/">COMMERCE DESK ↗</a><a href="/worlds-play/">WORLDS &amp; PLAY ↗</a><a href="/">TRAMPILLERA ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">MOON BAY · DIGITAL CITY &amp; BUSINESS ECOSYSTEM</div>
+<h1>THE BUSINESS<br><span style="color:var(--cyan)">CORE OF A</span><br>LUNAR CITY.</h1>
+<p class="lead">MOON BAY FINANCIAL CENTRE is the commercial, administrative and coordination nucleus within Moon Bay Daisy City — a radial lunar settlement concept designed around a central core, connected habitat petals and protected underground infrastructure.</p>
+<div class="tagline">BUILD THE CITY. CONNECT ITS ECONOMY. TEST THE EXCHANGE.</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:26px"><a class="button primary" href="/commerce/">OPEN COMMERCE DESK ↗</a><a class="button gold" href="/moon-bay/daisy-city-explorer.html">ENTER 3D CITY EXPLORER ↗</a></div>
+</div>
+<div class="hero-art" role="img" aria-label="Schematic radial Daisy City masterplan with a central core and surrounding petals">
+<svg viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="glow"><stop stop-color="#64d8e9" stop-opacity=".2"/><stop offset="1" stop-color="#64d8e9" stop-opacity="0"/></radialGradient><linearGradient id="petal" x2="1" y2="1"><stop stop-color="#173c50"/><stop offset="1" stop-color="#101a27"/></linearGradient></defs>
+<circle cx="310" cy="205" r="190" fill="url(#glow)"/>
+<g fill="none" stroke="#42677c" stroke-width="2" opacity=".75"><circle cx="310" cy="205" r="72"/><circle cx="310" cy="205" r="138" stroke-dasharray="5 8"/><circle cx="310" cy="205" r="182" stroke-dasharray="2 8"/></g>
+<g fill="url(#petal)" stroke="#64d8e9" stroke-opacity=".65" stroke-width="1.5">
+<ellipse cx="310" cy="80" rx="48" ry="78"/><ellipse cx="418" cy="142" rx="48" ry="78" transform="rotate(60 418 142)"/><ellipse cx="418" cy="267" rx="48" ry="78" transform="rotate(120 418 267)"/><ellipse cx="310" cy="330" rx="48" ry="78"/><ellipse cx="202" cy="267" rx="48" ry="78" transform="rotate(60 202 267)"/><ellipse cx="202" cy="142" rx="48" ry="78" transform="rotate(120 202 142)"/>
+</g>
+<g fill="none" stroke="#e8c47e" stroke-width="2"><circle cx="310" cy="205" r="56"/><path d="M310 149v-66M366 205h66M310 261v66M254 205h-66"/></g>
+<circle cx="310" cy="205" r="43" fill="#142b3b" stroke="#e8c47e" stroke-width="2"/>
+<text x="310" y="199" text-anchor="middle" fill="#e8c47e" font-size="11" font-family="monospace" font-weight="bold">MBFC</text><text x="310" y="216" text-anchor="middle" fill="#d9e8f2" font-size="8" font-family="monospace">CORE</text>
+<g fill="#9eb8c8" font-family="monospace" font-size="9" text-anchor="middle"><text x="310" y="28">RESIDENTIAL</text><text x="512" y="143">BIO / PARKS</text><text x="514" y="284">CIVIC / GUEST</text><text x="310" y="408">INDUSTRY / ENERGY</text><text x="108" y="284">MEDICAL</text><text x="108" y="143">SPACEPORT</text></g>
+</svg>
+</div>
+</section>
+<div class="stats" aria-label="Project facts"><div class="stat"><b>25,000</b><span>PLANNED RESIDENTS IN SOURCE CONCEPT</span></div><div class="stat"><b>01</b><span>CENTRAL ADMIN &amp; MBFC CORE</span></div><div class="stat"><b>06+</b><span>CONNECTED CITY SYSTEMS</span></div><div class="stat"><b>3D</b><span>INTERACTIVE CITY EXPLORER SOURCE</span></div></div>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">01 / THE CITY STRUCTURE</div><h2>DAISY CITY · A CONNECTED LUNAR SETTLEMENT</h2><p>The source prototype models life-supporting interiors as sealed environments and the exterior as hard vacuum.</p></div><a class="button" href="/moon-bay/daisy-city-explorer.html">OPEN FULL 3D EXPLORER ↗</a></div>
+<div class="grid">
+<article class="card core wide"><div class="icon">⌘</div><span class="tag">CENTRAL BUSINESS CORE</span><h3>ADMIN &amp; MBFC CORE</h3><p>The central administrative and business nucleus. The commercial portal, partner coordination, business directory and future settlement services belong here — connected to the city, not confused with the whole city.</p></article>
+<article class="card"><div class="icon">⌂</div><span class="tag">HABITAT</span><h3>RESIDENTIAL PETAL</h3><p>Protected residential volume within the hermetic dome system.</p></article>
+<article class="card"><div class="icon">♧</div><span class="tag">LIFE SUPPORT</span><h3>BIO &amp; PARKS PETAL</h3><p>Controlled-humidity growing, green areas and biological support spaces.</p></article>
+<article class="card"><div class="icon">⚒</div><span class="tag">INDUSTRY &amp; ENERGY</span><h3>INDUSTRIAL SHAFTS</h3><p>Production, mining and energy-related zones with separated process environments.</p></article>
+<article class="card"><div class="icon">✚</div><span class="tag">PUBLIC SERVICES</span><h3>MEDICAL &amp; VET CAMPUS</h3><p>Medical and veterinary facilities integrated into the protected settlement.</p></article>
+<article class="card"><div class="icon">⇄</div><span class="tag">UNDERGROUND NETWORK</span><h3>CORRIDOR HUB &amp; DEEP CORE</h3><p>Maglev petal links, underground access, sealed storage and strategic reserves.</p></article>
+<article class="card"><div class="icon">⌁</div><span class="tag">TRANSPORT</span><h3>MOON BAY SPACEPORT</h3><p>Expanded surface spaceport, Alpha / Beta / Gamma pads and an orbital liner terminal.</p></article>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">02 / THE COMMERCIAL LAYER</div><h2>FROM CITY PLAN TO BUSINESS SYSTEM</h2><p>MBFC gives the settlement a digital place to organise its commercial life.</p></div></div>
+<div class="grid">
+<article class="card"><div class="icon">▤</div><h3>BUSINESS DIRECTORY</h3><p>Company profiles, partner identities and future tenant listings. Registry activation is a later backend step.</p></article>
+<article class="card"><div class="icon">▦</div><h3>DIGITAL OFFICES</h3><p>Separate workspaces for operators, suppliers, service providers and partner projects.</p></article>
+<article class="card"><div class="icon">◇</div><h3>COMMERCE &amp; PROCUREMENT</h3><p>A shared product and service catalogue connecting city infrastructure with the wider TRAMPILLERA portfolio.</p></article>
+<article class="card"><div class="icon">⇆</div><h3>PAYMENT EXPERIMENTS</h3><p>Checkout and transaction-state testing through the isolated PAY LAB. Real payment activation is not assumed.</p></article>
+</div>
+<div class="callout"><div><h3>MOON BAY COMMERCE DESK</h3><p>Explore the connected product catalogue and the isolated payment test bench.</p></div><a class="button primary" href="/commerce/">OPEN COMMERCE DESK ↗</a></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">03 / CONNECTED WORLDS</div><h2>ONE COMMERCIAL ECOSYSTEM · DIFFERENT WORLDS</h2><p>Existing TRAMPILLERA environments remain independent products connected by navigation and shared discovery.</p></div></div>
+<div class="grid">
+<article class="card"><a class="world-link" href="/worlds-play/"><span class="tag">PHYSICAL-FIRST WORLD BUILDING</span><strong>WORLDS &amp; PLAY · ORIGAMI MAPS PLANNER ↗</strong><span>Printable maps, layered Mars materials, scenarios and tabletop play.</span></a></article>
+<article class="card"><a class="world-link" href="/worlds-play/mars-world-pack.html"><span class="tag">EXISTING WORLD PACK</span><strong>MARS · WORLD DOSSIER ↗</strong><span>A ready-made world pack for exploration, settlement and logistics scenarios.</span></a></article>
+<article class="card"><a class="world-link" href="/games/polar-settlement.html"><span class="tag">SETTLEMENT SIMULATION</span><strong>POLAR SETTLEMENT ↗</strong><span>Open the existing settlement game environment.</span></a></article>
+</div>
+</section>
+<div class="notice">PROJECT STATUS: DIGITAL CONCEPT AND INTERACTIVE PROTOTYPE. The 25,000-resident plan and Daisy City geometry are taken from the supplied source file. This page does not represent a built lunar settlement, an operating financial institution, a licensed bank or an active payment network.</div>
+</main>
+<footer><span>© 2026 TRAMPILLERA · MOON BAY FINANCIAL CENTRE</span><span>DAISY CITY · DIGITAL BUSINESS DISTRICT · PROTOTYPE</span><a href="/commerce/">COMMERCE DESK ↗</a></footer>
+</div>
+</body>
+</html>
