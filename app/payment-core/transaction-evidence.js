@@ -1,7 +1,7 @@
 const PROVIDERS = new Set(["btcpay", "lnbits", "opennode"]);
 const SETTLEMENT_STATUSES = new Set(["SETTLED", "PENDING", "FAILED", "REFUNDED", "UNKNOWN"]);
 const RECONCILABLE_INTENT_STATUSES = new Set(["PENDING", "PROCESSING", "UNKNOWN"]);
-const CURRENCIES = new Set(["EUR", "USD", "RSD", "GBP", "CHF", "CAD", "AUD"]);
+const CURRENCIES = new Set(["EUR", "USD", "RSD", "GBP", "CHF", "CAD", "AUD", "BTC"]);
 
 function requiredText(value, field, max = 160) {
   if (typeof value !== "string" || !value.trim() || value.trim().length > max) {
