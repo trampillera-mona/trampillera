@@ -64,8 +64,8 @@ test("rejects malformed IDs, amounts, currencies, statuses and dates", () => {
   assert.throws(() => normalizeProviderTransaction({ ...settled, observedAt: "not-a-date" }), { code: "INVALID_PROVIDER_TRANSACTION" });
 });
 
-test("does not match a missing intent and does not infer merchant order when provider omits it", () => {
+test("does not match a missing intent or a provider response without an exact merchant order reference", () => {
   assert.equal(compareProviderTransactionToIntent(settled, null).code, "PAYMENT_INTENT_NOT_FOUND");
   const withoutOrder = { ...settled, merchantOrderId: null };
-  assert.equal(compareProviderTransactionToIntent(withoutOrder, intent).matched, true);
+  assert.equal(compareProviderTransactionToIntent(withoutOrder, intent).code, "MERCHANT_ORDER_REFERENCE_MISSING");
 });
