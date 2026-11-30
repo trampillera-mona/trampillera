@@ -50,14 +50,6 @@ if (MODE === "live") {
     console.error(JSON.stringify({ level: "error", event: "pay_lab_postgres_error", message: error.message }));
   });
 
-  await pool.query(
-    "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
-    "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
-    "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
-    "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','SIMULATED','PAID','EXPIRED')), " +
-    "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
-    "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
-  );
   await pool.query(paymentsSchemaSql("postgres"));
 }
 
@@ -80,10 +72,7 @@ async function createOrder(id, productKey = "trampillera-test-item", amountSats 
     });
     return;
   }
-  await pool.query(
-    "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
-    [id, productKey, amountSats]
-  );
+  // Live orders are persisted by PaymentCore; do not maintain a second order table.
 }
 
 async function findOrder(reference) {
@@ -92,7 +81,8 @@ async function findOrder(reference) {
     return order && order.expires_at.getTime() > Date.now() ? order : null;
   }
   const result = await pool.query(
-    "SELECT id,product_key,amount_sats,status,expires_at FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
+    `SELECT id,product_key,amount_sats,state AS status,expires_at
+     FROM "${SCHEMA}".payment_core_orders WHERE id=$1 AND expires_at>NOW()`,
     [reference]
   );
   return result.rows[0] || null;
@@ -299,10 +289,6 @@ const openreceive = MODE === "live" ? openReceiveExpress({
     onPaid: async ({ reference, paymentHash, paidAt, query }) => {
       // Both writes share OpenReceive's settlement transaction. The provider
       // callback is the only runtime path that can promote a live order to PAID.
-      await query(
-        "UPDATE pay_lab_orders SET status='PAID',paid_at=to_timestamp($1) WHERE id=$2 AND status='AWAITING_PAYMENT' RETURNING id",
-        [paidAt, reference]
-      );
       const ledgerRows = await query(
         `WITH changed AS (
           UPDATE "${SCHEMA}".payment_core_orders
@@ -323,20 +309,24 @@ const openreceive = MODE === "live" ? openReceiveExpress({
     }
   },
   amountFor: async (reference) => {
-    const result = await pool.query(
-      "SELECT amount_sats FROM pay_lab_orders WHERE id=$1 AND status='AWAITING_PAYMENT' AND expires_at>NOW()",
-      [reference]
-    );
-    if (!result.rowCount) return null;
-    return { sats: Number(result.rows[0].amount_sats), description: "TRAMPILLERA digital test item" };
+    let order = await paymentCore.getOrder(reference);
+    if (!order || new Date(order.expiresAt).getTime() <= Date.now()) return null;
+    if (order.state === "CREATED") {
+      try {
+        await paymentCore.markInvoicePending(reference);
+      } catch {
+        order = await paymentCore.getOrder(reference);
+        if (!order || order.state !== "INVOICE_PENDING") return null;
+      }
+    } else if (!["INVOICE_PENDING", "AWAITING_PAYMENT"].includes(order.state)) {
+      return null;
+    }
+    return { sats: Number(order.amountSats), description: "TRAMPILLERA digital test item" };
   },
   authorize: async ({ resource }) => {
     if (!resource?.reference) return false;
-    const result = await pool.query(
-      "SELECT 1 FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
-      [resource.reference]
-    );
-    return result.rowCount === 1;
+    const order = await paymentCore.getOrder(resource.reference);
+    return Boolean(order && new Date(order.expiresAt).getTime() > Date.now());
   },
   rateLimiting: true,
   prefix: "/openreceive"
