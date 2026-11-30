@@ -1,8 +1,8 @@
-const TERMINAL = new Set(["COMPLETED", "FAILED", "CANCELLED", "REFUNDED"]);
+import { randomUUID } from "node:crypto";
 const ALLOWED_SCENARIOS = new Set(["approved", "declined", "pending", "cancel", "refund"]);
 
 export class CommerceLab {
-  constructor({ now = () => new Date(), id = () => crypto.randomUUID() } = {}) {
+  constructor({ now = () => new Date(), id = () => randomUUID() } = {}) {
     this.now = now;
     this.id = id;
     this.orders = new Map();
@@ -84,7 +84,7 @@ export class CommerceLab {
       order.status = "CANCELLED";
       this.record(order, "ORDER_CANCELLED", { simulated: true });
     } else {
-      if (order.status !== "PAYMENT_SUBMITTED") throw new Error("PAYMENT_NOT_SUBMITTED");
+      if (order.status !== "PAYMENT_SUBMITTED" && !(order.status === "PENDING" && ["approved", "declined"].includes(scenario))) throw new Error("PAYMENT_NOT_SUBMITTED");
       const transitions = {
         approved: ["COMPLETED", "PAYMENT_APPROVED"],
         declined: ["FAILED", "PAYMENT_DECLINED"],
