@@ -16,9 +16,6 @@ export async function lookupOpenNodeCharge(config, chargeId, options = {}) {
   const result = await requestJson(url, { ...options, headers: { Authorization: config.apiKey } });
   // The public reference documents the GET route but does not expose a stable response schema.
   // Preserve the fact of a successful read without inventing amount, order or settlement fields.
-  if (!result.body.data || typeof result.body.data !== "object" || Array.isArray(result.body.data)) {
-    throw Object.assign(new Error("OpenNode charge response does not contain the documented data object."), { code: "INVALID_RESPONSE_SHAPE", httpStatus: result.httpStatus });
-  }
   return {
     ok: true,
     provider: "opennode",
