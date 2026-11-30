@@ -39,5 +39,6 @@ const search=document.getElementById('catalogSearch');let kind='all';
 function filter(){const q=search.value.trim().toLowerCase();document.querySelectorAll('#walletList .item').forEach(el=>{el.hidden=(kind!=='all'&&el.dataset.kind!==kind)||!el.textContent.toLowerCase().includes(q)&&!((el.dataset.search||'').includes(q))});document.querySelectorAll('#networkList .item,[data-search].tile').forEach(el=>{el.hidden=!!q&&!el.textContent.toLowerCase().includes(q)&&!(el.dataset.search||'').includes(q)})}
 search.addEventListener('input',filter);document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{kind=btn.dataset.kind;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));filter()}));
 </script>
+<script src="/financial-workspace/modules.js" defer></script>
 <script src="/financial-workspace/os.js" defer></script>
 </body></html>
