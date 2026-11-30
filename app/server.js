@@ -14,6 +14,9 @@ import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { listPaymentProviders, paymentProviderIds, testPaymentProvider } from "./payment-providers/registry.js";
+import { createPaymentIntent } from "./payment-core/orchestrator.js";
+import { transitionPayment } from "./payment-core/state-engine.js";
+import { runReconciliationScan } from "./payment-core/reconciliation.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -509,6 +512,46 @@ app.post("/api/ai/chat",
 );
 
 app.use("/api/control", requireAuth, requireAdmin);
+
+app.get("/api/control/payments", asyncRoute(async (_req,res) => {
+  const result=await pool.query("SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference,expires_at,created_at,updated_at FROM payment_intents ORDER BY created_at DESC LIMIT 100");
+  res.set("Cache-Control","no-store");
+  res.json({items:result.rows});
+}));
+app.post("/api/control/payments/intents", asyncRoute(async (req,res) => {
+  try {
+    const result=await createPaymentIntent(pool,req.body || {});
+    res.set("Cache-Control","no-store");
+    res.status(result.reused?200:201).json({item:result.item,reused:result.reused,providerAction:"NOT_STARTED",message:"Internal payment intent recorded. No provider invoice or charge was created."});
+  } catch(error) {
+    const status=error.code==="IDEMPOTENCY_CONFLICT"?409:
+      ["INVALID_ORDER_ID","INVALID_IDEMPOTENCY_KEY","INVALID_PROVIDER","INVALID_AMOUNT","UNSUPPORTED_CURRENCY","METADATA_TOO_LARGE"].includes(error.code)?400:500;
+    res.status(status).json({error:error.message,code:error.code || "PAYMENT_INTENT_ERROR"});
+  }
+}));
+app.get("/api/control/payments/:paymentId/events", asyncRoute(async (req,res) => {
+  const result=await pool.query("SELECT id,event_type,from_status,to_status,source,external_event_id,payload_sha256,details,created_at FROM payment_events WHERE payment_id=$1 ORDER BY id ASC",[req.params.paymentId]);
+  res.set("Cache-Control","no-store");
+  res.json({items:result.rows});
+}));
+app.post("/api/control/payments/:paymentId/transition", asyncRoute(async (req,res) => {
+  try {
+    const result=await transitionPayment(pool,{paymentId:req.params.paymentId,toStatus:req.body?.toStatus,source:"ADMIN",details:{actor:"admin",note:typeof req.body?.note==="string"?req.body.note.slice(0,300):""}});
+    res.set("Cache-Control","no-store");
+    res.json({item:result.item,duplicate:result.duplicate});
+  } catch(error) {
+    const status=error.code==="PAYMENT_NOT_FOUND"?404:
+      ["INVALID_PAYMENT_STATE","INVALID_PAYMENT_TRANSITION","PAYMENT_CONFIRMATION_SOURCE_REQUIRED","INVALID_PAYMENT_SOURCE"].includes(error.code)?409:500;
+    res.status(status).json({error:error.message,code:error.code || "PAYMENT_TRANSITION_ERROR"});
+  }
+}));
+app.post("/api/control/payments/reconciliation/run", asyncRoute(async (_req,res) => {
+  const result=await runReconciliationScan(pool);
+  await audit("PAYMENT_RECONCILIATION_SCAN_COMPLETED","payment_reconciliation",String(result.run.id),JSON.stringify({examined:result.run.examined_count,exceptions:result.run.exception_count}));
+  res.set("Cache-Control","no-store");
+  res.json(result);
+}));
+
 
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],
