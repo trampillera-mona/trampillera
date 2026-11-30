@@ -17,6 +17,7 @@ import { listPaymentProviders, paymentProviderIds, testPaymentProvider } from ".
 import { createPaymentIntent } from "./payment-core/orchestrator.js";
 import { transitionPayment } from "./payment-core/state-engine.js";
 import { runReconciliationScan } from "./payment-core/reconciliation.js";
+import { verifyProviderWebhook, hashWebhookPayload } from "./payment-core/webhook-gateway.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -77,6 +78,52 @@ app.use((req, res, next) => {
   res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), xr-spatial-tracking=(self)");
   next();
 });
+// Public provider webhook receiver: raw-body verification and metadata-only inbox receipt.
+// It deliberately does not process payment events or change payment states.
+app.post("/webhooks/payments/:providerId",
+  rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: "draft-8", legacyHeaders: false }),
+  express.raw({ type: ["application/json", "application/*+json"], limit: "128kb" }),
+  async (req, res, next) => {
+    try {
+      const providerId = String(req.params.providerId || "");
+      if (!["btcpay", "lnbits", "opennode"].includes(providerId)) {
+        return res.status(404).json({ error: "Unknown payment webhook provider." });
+      }
+      if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+        return res.status(400).json({ error: "A non-empty JSON webhook body is required." });
+      }
+
+      const payloadSha256 = hashWebhookPayload(req.body);
+      // Content-addressed delivery key avoids assuming undocumented provider event-ID headers.
+      const eventId = `sha256:${payloadSha256}`;
+      const verification = verifyProviderWebhook(providerId, req.body, {
+        ...req.headers,
+        "x-event-id": eventId
+      });
+      const verified = verification.verified === true;
+      const status = verified ? "RECEIVED" : "REJECTED";
+      const stored = await pool.query(
+        `INSERT INTO payment_webhook_inbox(provider_id, external_event_id, payload_sha256, signature_verified, status, rejection_code)
+         VALUES($1, $2, $3, $4, $5, $6)
+         ON CONFLICT(provider_id, external_event_id) DO NOTHING
+         RETURNING id`,
+        [providerId, eventId, payloadSha256, verified, status, verification.rejectionCode || ""]
+      );
+      res.set("Cache-Control", "no-store");
+      return res.status(202).json({
+        accepted: true,
+        duplicate: stored.rowCount === 0,
+        verification: verified ? "VERIFIED" : "REJECTED",
+        inboxStatus: status,
+        paymentStateChanged: false,
+        processing: "NOT_IMPLEMENTED"
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
+);
+
 app.use(express.json({ limit: "256kb" }));
 app.use(cookieSession({
   name: "trampillera_session",
