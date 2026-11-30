@@ -27,7 +27,8 @@ Included capabilities:
 - Scenarios: approved, declined, pending, cancel, and refund.
 - Pending transactions can later resolve to approved or declined.
 - Fake transaction ledger with ordered event history.
-- Basic analytics for order, completed, failed, and pending counts.
+- Same-origin studio JavaScript asset compatible with the service Content Security Policy.
+- Six analytics counters for orders, completed, failed, pending, cancelled, and refunded states.
 - Reset of the in-memory synthetic ledger.
 
 API routes (Basic Auth required):
