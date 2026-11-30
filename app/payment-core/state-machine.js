@@ -10,10 +10,14 @@ const TRANSITIONS = Object.freeze({
  FAILED:[], EXPIRED:[], CANCELLED:[], SIMULATED:[], REFUNDED:[]
 });
 export function canTransitionPayment(from,to){return Boolean(TRANSITIONS[from]?.includes(to));}
-export function assertPaymentTransition(from,to,source){
+export function assertPaymentTransition(from,to,source,evidence={}){
  if(!PAYMENT_STATES.includes(from)||!PAYMENT_STATES.includes(to)) throw Object.assign(new Error("Unknown payment state."),{code:"INVALID_PAYMENT_STATE"});
  if(!canTransitionPayment(from,to)) throw Object.assign(new Error(`Payment transition ${from} -> ${to} is not allowed.`),{code:"INVALID_PAYMENT_TRANSITION"});
- if(to==="PAID"&&!["WEBHOOK","RECONCILIATION"].includes(source)) throw Object.assign(new Error("PAID requires a verified provider event or reconciliation source."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
+ if(to==="PAID"){
+  const webhookProof=source==="WEBHOOK"&&evidence.signatureVerified===true&&typeof evidence.externalEventId==="string"&&evidence.externalEventId.length>0&&/^[a-f0-9]{64}$/.test(evidence.payloadSha256||"");
+  const reconciliationProof=source==="RECONCILIATION"&&evidence.providerVerified===true&&typeof evidence.providerReference==="string"&&evidence.providerReference.length>0&&typeof evidence.providerId==="string";
+  if(!webhookProof&&!reconciliationProof) throw Object.assign(new Error("PAID requires verified webhook signature evidence or a verified provider transaction lookup."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
+ }
  return true;
 }
 export function allowedPaymentTransitions(from){return [...(TRANSITIONS[from]||[])];}
