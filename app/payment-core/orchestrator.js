@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { paymentProviderIds } from "../payment-providers/registry.js";
-const CURRENCIES=new Set(["EUR","USD","RSD","GBP","CHF","CAD","AUD"]);
+const CURRENCIES=new Set(["EUR","USD","RSD","GBP","CHF","CAD","AUD","BTC"]);
 export function validatePaymentIntent(input){
  const merchantOrderId=typeof input?.merchantOrderId==="string"?input.merchantOrderId.trim():"";
  const idempotencyKey=typeof input?.idempotencyKey==="string"?input.idempotencyKey.trim():"";
