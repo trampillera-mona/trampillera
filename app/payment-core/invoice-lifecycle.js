@@ -91,7 +91,8 @@ export async function createProviderInvoice(pool, paymentId, { env = process.env
       storeId: env.BTCPAY_STORE_ID || ""
     }, intent, { fetchImpl });
   } catch (error) {
-    const uncertain = ["TIMEOUT", "NETWORK_ERROR", "INVALID_JSON", "RESPONSE_TOO_LARGE", "PROVIDER_HTTP_ERROR", "RATE_LIMITED"].includes(error.code);
+    const definitive = ["NOT_CONFIGURED", "INVALID_PROVIDER_AMOUNT", "INVALID_PAYMENT_INTENT", "AUTHENTICATION_FAILED", "PERMISSION_DENIED", "PROVIDER_REQUEST_REJECTED"].includes(error.code);
+    const uncertain = !definitive;
     const status = uncertain ? "UNKNOWN" : "FAILED";
     await pool.query(
       "UPDATE payment_provider_invoice_attempts SET status=$2,error_code=$3,updated_at=NOW() WHERE id=$1 AND status='CREATING'",
