@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { PAYMENT_STATES,allowedPaymentTransitions,assertPaymentTransition } from "../app/payment-core/state-machine.js";
 import { validatePaymentIntent } from "../app/payment-core/orchestrator.js";
-import { inspectWebhookEnvelope,verifyProviderWebhook,isVerifiedWebhookEvidence } from "../app/payment-core/webhook-gateway.js";
+import { inspectWebhookEnvelope,verifyProviderWebhook,isVerifiedWebhookEvidence,hashWebhookPayload } from "../app/payment-core/webhook-gateway.js";
 import { transitionPayment } from "../app/payment-core/state-engine.js";
 test("SIMULATED remains separate and cannot become PAID",()=>{assert.ok(PAYMENT_STATES.includes("SIMULATED"));assert.ok(!allowedPaymentTransitions("SIMULATED").includes("PAID"));});
 test("PAID rejects caller-supplied boolean claims and accepts only branded verifier evidence",()=>{
@@ -61,4 +61,15 @@ test("default webhook gateway verifies BTCPay only and fails closed for unimplem
   if(old===undefined) delete process.env.BTCPAY_WEBHOOK_SECRET;
   else process.env.BTCPAY_WEBHOOK_SECRET=old;
  }
+});
+
+
+test("content-addressed webhook delivery keys are stable and payload-specific",()=>{
+ const first=Buffer.from('{"type":"invoice.paid","id":"one"}');
+ const same=Buffer.from('{"type":"invoice.paid","id":"one"}');
+ const changed=Buffer.from('{"type":"invoice.paid","id":"two"}');
+ const key=raw=>"sha256:"+hashWebhookPayload(raw);
+ assert.equal(key(first),key(same));
+ assert.notEqual(key(first),key(changed));
+ assert.match(key(first),/^sha256:[a-f0-9]{64}$/);
 });
