@@ -10,9 +10,9 @@ It is a contract checklist, not an implementation. No endpoint path, response fi
 
 | Provider | Existing adapter capability | Transaction lookup |
 |---|---|---|
-| BTCPay Server | Health, server information and configured store connectivity checks | Not implemented |
-| LNbits | Wallet connectivity check using the configured Invoice Key | Not implemented |
-| OpenNode | Development API balance check | Not implemented; production remains disabled |
+| BTCPay Server | Health, server information, store check and invoice GET by stored invoice ID | Implemented; fiat/BTC normalization and exact metadata order reference |
+| LNbits | Wallet check and payment-status GET by stored checking ID | Implemented; satoshi evidence only, no merchant order reference in documented response |
+| OpenNode | Development API balance check and charge GET by stored charge ID | Read-only GET implemented; normalized response mapping blocked pending schema/fixture; production disabled |
 
 Connectivity success is not transaction evidence. A balance response, server-info response or wallet response must never be treated as proof that a merchant order was paid.
 
@@ -63,7 +63,7 @@ Complete every field for a provider before writing its lookup adapter:
    - Invalid authentication and rate-limit responses.
    - Fixture provenance and provider/API version.
 
-## Normalized adapter output
+## Currency units\n\nFiat currencies use integer minor units with two decimal places. BTC uses integer satoshis (100,000,000 satoshis = 1 BTC). No floating-point arithmetic is used for conversion. LNbits documents payment amounts in satoshis; its checking response does not provide a structured merchant order ID, so it cannot currently pass the exact-order comparator.\n\n## Normalized adapter output
 
 Only after the contract is verified may an adapter return the provider-neutral shape consumed by payment-core/transaction-evidence.js:
 
