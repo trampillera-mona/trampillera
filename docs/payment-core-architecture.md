@@ -3,7 +3,7 @@
 This phase introduces four isolated server-side foundations.
 
 1. **Payment Orchestrator:** validates and creates internal payment intents with idempotency. It does not yet create provider invoices or charges.
-2. **Payment State Engine:** enforces an explicit transition graph. A transition to PAID is accepted only with a verifier-issued in-memory evidence object; caller-supplied booleans and administrative/reconciliation claims are rejected.
+2. **Payment State Engine:** enforces an explicit transition graph. A transition to PAID is accepted only with a verifier-issued in-memory evidence object; caller-supplied booleans and administrative/reconciliation claims are rejected. The verified provider ID must also match the provider assigned to the locked payment intent.
 3. **Webhook Gateway:** validates bounded event envelopes and hashes payloads. BTCPay uses a server-side HMAC-SHA256 verifier with `BTCPAY_WEBHOOK_SECRET` and the `BTCPay-Sig` header. LNbits and OpenNode remain fail-closed until their exact provider authentication contracts are implemented and tested. A successful verifier result is branded in-process and cannot be forged by constructing a matching JSON object.
 4. **Reconciliation Engine:** scans open intents and records exceptions. Provider transaction lookup is not implemented, so the scanner never upgrades a payment to PAID.
 
@@ -35,6 +35,7 @@ This layer is deliberately pure and read-only: it does not query providers, pers
 - No invoices, charges, withdrawals, refunds or payouts are created.
 - BTCPay webhook signatures are checked with a constant-time HMAC comparison; a missing secret or malformed/mismatched signature is rejected.
 - LNbits and OpenNode webhook verification is intentionally unavailable and fails closed; no generic signature format is assumed.
+- A verified webhook cannot settle an intent registered to a different provider.
 - No payment is automatically marked PAID by reconciliation.
 - SIMULATED cannot transition to PAID.
 - Reconciliation reports missing provider lookup as an exception.
