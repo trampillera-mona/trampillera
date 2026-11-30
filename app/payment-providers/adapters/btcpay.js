@@ -8,8 +8,8 @@ function decimalToMinor(value, currency) {
     throw Object.assign(new Error("BTCPay invoice amount or currency cannot be normalized safely."), { code: "UNSUPPORTED_MONEY_FORMAT" });
   }
   const pattern = precision === 8
-    ? /^(?:0|[1-9]\\d*)(?:\\.\\d{1,8})?$/
-    : /^(?:0|[1-9]\\d*)(?:\\.\\d{1,2})?$/;
+    ? /^(?:0|[1-9]\d*)(?:\.\d{1,8})?$/
+    : /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/;
   if (!pattern.test(value)) {
     throw Object.assign(new Error("BTCPay invoice amount precision is invalid."), { code: "UNSUPPORTED_MONEY_FORMAT" });
   }
