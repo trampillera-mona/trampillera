@@ -296,11 +296,30 @@ const openreceive = MODE === "live" ? openReceiveExpress({
   wallet: { nwc: process.env.NWC_URI },
   storage: {
     db: pool,
-    onPaid: async ({ reference, paidAt, query }) => {
+    onPaid: async ({ reference, paymentHash, paidAt, query }) => {
+      // Both writes share OpenReceive's settlement transaction. The provider
+      // callback is the only runtime path that can promote a live order to PAID.
       await query(
         "UPDATE pay_lab_orders SET status='PAID',paid_at=to_timestamp($1) WHERE id=$2 AND status='AWAITING_PAYMENT' RETURNING id",
         [paidAt, reference]
       );
+      const ledgerRows = await query(
+        `WITH changed AS (
+          UPDATE "${SCHEMA}".payment_core_orders
+          SET state='PAID',paid_at=to_timestamp($1),updated_at=to_timestamp($1)
+          WHERE id=$2 AND state IN ('CREATED','INVOICE_PENDING','AWAITING_PAYMENT','PAYMENT_UNKNOWN')
+          RETURNING id,amount_sats,asset
+        )
+        INSERT INTO "${SCHEMA}".payment_core_events
+          (order_id,event_type,state,provider_event_id,occurred_at,details)
+        SELECT id,'PROVIDER_SETTLEMENT_VERIFIED','PAID',$3,to_timestamp($1),
+          jsonb_build_object('amountSats',amount_sats,'asset',asset,'verification','openreceive-settlement')
+        FROM changed
+        ON CONFLICT(provider_event_id) DO NOTHING
+        RETURNING order_id`,
+        [paidAt, reference, paymentHash]
+      );
+      if (!ledgerRows.length) throw new Error("PAYMENT_CORE_SETTLEMENT_NOT_RECORDED");
     }
   },
   amountFor: async (reference) => {
