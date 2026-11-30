@@ -508,7 +508,6 @@ app.post("/api/ai/chat",
   })
 );
 
-
 app.use("/api/control", requireAuth, requireAdmin);
 
 const allowedAssetMimeByExtension = new Map([
