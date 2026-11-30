@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { createBTCPayInvoice } from "../payment-providers/adapters/btcpay.js";
 import { canTransitionPayment } from "./state-machine.js";
+import { normalizeBaseUrl } from "../payment-providers/http.js";
 
 function fingerprint(intent) {
   return createHash("sha256").update(JSON.stringify({
@@ -13,6 +14,10 @@ function fingerprint(intent) {
 }
 
 export async function createProviderInvoice(pool, paymentId, { env = process.env, fetchImpl = fetch } = {}) {
+  if (!env.BTCPAY_SERVER_URL || !env.BTCPAY_API_KEY || !env.BTCPAY_STORE_ID) {
+    throw Object.assign(new Error("BTCPay Server URL, API key and Store ID must be configured before invoice creation."), { code: "NOT_CONFIGURED" });
+  }
+  normalizeBaseUrl(env.BTCPAY_SERVER_URL);
   const client = await pool.connect();
   let intent;
   let attempt;
