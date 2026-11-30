@@ -32,3 +32,11 @@ CREATE TABLE IF NOT EXISTS payment_reconciliation_runs (
  exception_count INTEGER NOT NULL DEFAULT 0 CHECK (exception_count>=0), notes JSONB NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(notes)='object'),
  started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), completed_at TIMESTAMPTZ
 );
+CREATE OR REPLACE FUNCTION prevent_payment_event_mutation() RETURNS trigger AS $$
+BEGIN
+ RAISE EXCEPTION 'payment_events is append-only';
+END;
+$$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS payment_events_no_update ON payment_events;
+CREATE TRIGGER payment_events_no_update BEFORE UPDATE OR DELETE ON payment_events
+ FOR EACH ROW EXECUTE FUNCTION prevent_payment_event_mutation();
