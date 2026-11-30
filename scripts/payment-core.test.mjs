@@ -128,3 +128,34 @@ test("webhook receiver rejects malformed JSON even when its signature verifies",
  assert.equal(calls[0][3],true);
  assert.equal(calls[0][4],"REJECTED");
 });
+
+test("a verified webhook from one provider cannot mark another provider intent as PAID", async () => {
+  const raw = Buffer.from('{"type":"InvoiceSettled","id":"btcpay-invoice"}');
+  const evidence = verifyProviderWebhook("btcpay", raw, { "x-event-id": "evt-cross-provider" }, { btcpay: () => true });
+  const sqlCalls = [];
+  const client = {
+    async query(sql, params) {
+      sqlCalls.push({ sql, params });
+      if (sql.startsWith("SELECT * FROM payment_intents")) {
+        return { rowCount: 1, rows: [{ id: "payment-lnbits", provider_id: "lnbits", status: "PENDING" }] };
+      }
+      throw new Error("No write query is expected for a provider mismatch.");
+    },
+    release() {}
+  };
+  const pool = { connect: async () => client };
+  await assert.rejects(
+    transitionPayment(pool, {
+      paymentId: "payment-lnbits",
+      toStatus: "PAID",
+      source: "WEBHOOK",
+      externalEventId: evidence.eventId,
+      providerId: evidence.providerId,
+      payloadSha256: evidence.payloadSha256,
+      verification: evidence
+    }),
+    { code: "PAYMENT_PROVIDER_MISMATCH" }
+  );
+  assert.equal(sqlCalls.some(({ sql }) => sql.startsWith("UPDATE payment_intents")), false);
+  assert.equal(sqlCalls.some(({ sql }) => sql.startsWith("INSERT INTO payment_events")), false);
+});
