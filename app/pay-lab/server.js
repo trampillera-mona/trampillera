@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { openReceiveExpress } from "@openreceive/express";
 import { paymentsSchemaSql } from "@openreceive/http";
 import { nextOrderStatus } from "./status.js";
+import { CommerceLab } from "./engine.js";
 
 const { Pool } = pg;
 const PORT = Number(process.env.PORT || 3000);
@@ -235,6 +236,33 @@ if (MODE === "testkit") {
     } catch (error) { next(error); }
   });
 }
+
+const commerceLab = new CommerceLab();
+const studioFile = fileURLToPath(new URL("./studio.html", import.meta.url));
+const labWriteLimit = rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: "draft-8", legacyHeaders: false });
+const requireTestkit = (_req, res, next) => MODE === "testkit"
+  ? next()
+  : res.status(404).json({ error: "Commerce Studio is available only in testkit mode." });
+
+app.get("/studio", requireTestkit, (_req, res) => res.sendFile(studioFile));
+app.get("/api/lab/state", requireTestkit, (_req, res) => res.json(commerceLab.snapshot()));
+app.post("/api/lab/orders", requireTestkit, labWriteLimit, (_req, res) => {
+  res.status(201).json({ order: commerceLab.createOrder() });
+});
+app.post("/api/lab/orders/:id/initialize", requireTestkit, labWriteLimit, (req, res, next) => {
+  try { res.json({ order: commerceLab.initialize(req.params.id) }); } catch (error) { next(error); }
+});
+app.post("/api/lab/orders/:id/submit", requireTestkit, labWriteLimit, (req, res, next) => {
+  try {
+    commerceLab.selectMethod(req.params.id, "MOCK_CARD");
+    res.json({ order: commerceLab.submit(req.params.id) });
+  } catch (error) { next(error); }
+});
+app.post("/api/lab/orders/:id/scenario", requireTestkit, labWriteLimit, (req, res, next) => {
+  try { res.json({ order: commerceLab.runScenario(req.params.id, String(req.body?.scenario || "")) }); }
+  catch (error) { next(error); }
+});
+app.post("/api/lab/reset", requireTestkit, labWriteLimit, (_req, res) => res.json(commerceLab.reset()));
 
 const openreceive = MODE === "live" ? openReceiveExpress({
   wallet: { nwc: process.env.NWC_URI },
