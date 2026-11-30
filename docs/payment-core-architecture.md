@@ -22,6 +22,14 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 - The endpoint is a receipt/quarantine boundary only. It parses the JSON envelope and records an opaque type label, but does not associate events with payment intents, call transitionPayment, or change any payment state.
 - BTCPay verification requires BTCPAY_WEBHOOK_SECRET. LNbits and OpenNode remain unimplemented and fail closed.
 
+## Read-only transaction evidence contract
+
+`payment-core/transaction-evidence.js` defines the provider-neutral boundary for a future lookup adapter. It accepts only normalized records containing a registered provider ID, external transaction ID, integer minor-unit amount, supported currency, bounded settlement status and optional observed timestamp.
+
+The comparator requires an exact provider match, exact amount and currency, and—when supplied by the provider—an exact merchant order ID. Only the normalized status `SETTLED` can produce `READ_ONLY_MATCH`; pending, failed, refunded and unknown states remain exceptions. A missing merchant order ID is explicitly treated as unavailable evidence, not as a match claim.
+
+This layer is deliberately pure and read-only: it does not query providers, persist transaction records, mutate payment intents, or call the state engine. A match is a reconciliation candidate only and still requires independently verified webhook evidence before a PAID transition. Provider-specific lookup URLs, response parsing and status mappings remain unimplemented until confirmed contracts and real sandbox fixtures are available.
+
 ## Safety boundary
 
 - No invoices, charges, withdrawals, refunds or payouts are created.
@@ -37,7 +45,7 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 
 1. Review and merge Provider Registry PR #82 first.
 2. Complete LNbits and OpenNode webhook verification only after their exact provider contracts and signed test fixtures are confirmed.
-3. Add read-only transaction lookup adapters.
+3. Implement provider-specific read-only transaction lookup adapters from verified API contracts.
 4. Add provider invoice creation only after idempotency, expiry and response contracts are tested.
 5. Connect a dedicated checkout and add end-to-end sandbox tests.
 6. Complete security review before production credentials or payment operations are enabled.
