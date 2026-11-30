@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="TRAMPILLERA Commerce Desk — a connected catalogue for Moon Bay, Mars, Origami Maps Planner and isolated PAY LAB checkout experiments.">
+<meta name="robots" content="index,follow">
+<title>TRAMPILLERA COMMERCE DESK · MBFC</title>
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:#101a27;--line:#29445b;--text:#e9f3fb;--muted:#9aafbf;--cyan:#64d8e9;--gold:#e8c47e;--violet:#b39aff;--green:#78d6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3044 0,transparent 54%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif}a{color:inherit}.shell{max-width:1440px;margin:auto;padding:22px clamp(16px,3vw,44px) 58px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{width:44px;height:44px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:22px}.brand b{display:block;letter-spacing:.13em;font-size:12px}.brand small{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.13em}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#101d2b;color:var(--text);padding:10px 14px;text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.07em}nav a:hover,.button:hover{border-color:var(--cyan);color:var(--cyan)}.button.primary{background:var(--cyan);border-color:var(--cyan);color:#061017;font-weight:800}.button.gold{border-color:#8d7444;color:var(--gold)}
+.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.hero{padding:48px 0 28px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end}h1{font-size:clamp(34px,5.5vw,66px);line-height:.98;letter-spacing:-.05em;margin:12px 0 14px}.lead{max-width:800px;color:#c0d0dc;font-size:16px}.hero-code{padding:15px;border:1px solid #38536b;border-radius:10px;background:#0d1722;color:var(--gold);font:10px/1.8 ui-monospace,monospace;min-width:210px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 32px}.metric{border:1px solid var(--line);border-radius:10px;background:#0d1722;padding:13px}.metric b{display:block;font:700 19px ui-monospace,monospace;color:var(--cyan)}.metric span{font:9px ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}
+.section{margin-top:38px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{font-size:21px;margin:5px 0 0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#0d1722;color:var(--muted);padding:8px 12px;border-radius:999px;font:9px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}.filter[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:#102c39}
+.search{width:min(360px,100%);padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#0b1420;color:var(--text);font:12px ui-monospace,monospace}
+.catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.product{min-width:0;padding:17px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(155deg,#142234dd,#0d1722ee);display:flex;flex-direction:column;gap:10px}.product[hidden]{display:none}.product-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.glyph{font-size:25px}.pill{display:inline-flex;border:1px solid #3d6174;border-radius:999px;padding:4px 8px;color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.1em}.product h3{font-size:14px;letter-spacing:.04em;margin:0}.product p{margin:0;color:var(--muted);font-size:12px;flex:1}.product small{color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.08em}.product a{display:block;text-align:center;padding:10px;border:1px solid #3c6077;border-radius:8px;background:#122638;text-decoration:none;font:10px ui-monospace,monospace;letter-spacing:.08em}.product a:hover{border-color:var(--cyan);color:var(--cyan)}
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.panel{border:1px solid var(--line);border-radius:12px;background:#0d1722;padding:17px}.panel h3{margin:0 0 8px;font-size:13px}.panel p{margin:0;color:var(--muted);font-size:12px}.state{display:inline-flex;margin-top:12px;padding:5px 8px;border:1px solid #8d7444;border-radius:999px;color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.1em}.state.ready{border-color:#39765e;color:var(--green)}
+.payment{margin-top:16px;border:1px solid #8d7444;border-radius:14px;background:linear-gradient(110deg,#272316,#111a25);padding:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.payment h3{margin:6px 0;font-size:20px}.payment p{color:#c0b99f;font-size:12px;max-width:760px;margin:0}.payment-actions{display:flex;flex-direction:column;gap:8px;min-width:190px}.note{margin-top:28px;padding:14px 16px;border-left:2px solid var(--gold);background:#17170f;color:#b9b3a0;font-size:11px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:1000px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-code{display:none}}
+@media(max-width:680px){.metrics{grid-template-columns:repeat(2,1fr)}.panel-grid{grid-template-columns:1fr}.payment{grid-template-columns:1fr}.payment-actions{min-width:0}.catalog{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="/commerce/"><span class="mark">▦</span><span><b>TRAMPILLERA COMMERCE DESK</b><small>MBFC · CONNECTED PRODUCT ECOSYSTEM</small></span></a><nav aria-label="Main navigation"><a href="/moon-bay/">MOON BAY ↗</a><a href="/worlds-play/">WORLDS &amp; PLAY ↗</a><a href="/control/">CONTROL PLANE ↗</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">MOON BAY FINANCIAL CENTRE · COMMERCE LAYER</div><h1>PRODUCTS.<br><span style="color:var(--cyan)">WORLDS.</span><br>EXPERIMENTS.</h1><p class="lead">A shared discovery and commerce front door for TRAMPILLERA products. Moon Bay provides the business-district context; each connected world remains an independent product environment.</p></div><div class="hero-code">COMMERCE DESK / 0.1<br>CATALOGUE: PREVIEW<br>ORDER ENGINE: NOT CONNECTED<br>PAYMENT LAB: ISOLATED<br>REAL SETTLEMENT: NOT ENABLED</div></section>
+<div class="metrics"><div class="metric"><b>04</b><span>CONNECTED PRODUCT ENTRIES</span></div><div class="metric"><b>01</b><span>ISOLATED PAYMENT LAB</span></div><div class="metric"><b>0</b><span>LIVE ORDERS IN THIS DESK</span></div><div class="metric"><b>OFF</b><span>PRODUCTION PAYMENTS</span></div></div>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">01 / PRODUCT REGISTRY</div><h2>CONNECTED CATALOGUE</h2><p>These entries point to existing project environments. No prices or availability are invented.</p></div><input id="catalog-search" class="search" type="search" placeholder="Search products and worlds…" aria-label="Search products and worlds"></div>
+<div class="filters" role="group" aria-label="Filter catalogue"><button class="filter" data-filter="all" aria-pressed="true">ALL</button><button class="filter" data-filter="physical" aria-pressed="false">PHYSICAL-FIRST</button><button class="filter" data-filter="simulation" aria-pressed="false">SIMULATION</button><button class="filter" data-filter="digital" aria-pressed="false">DIGITAL TOOLS</button></div>
+<div class="catalog" id="catalog" style="margin-top:14px">
+<article class="product" data-category="physical" data-search="mars world pack origami printable map tabletop scenarios"><div class="product-top"><span class="glyph">🗺</span><span class="pill">PHYSICAL-FIRST</span></div><small>WORLD PACK · MARS</small><h3>MARS WORLD PACK</h3><p>Printable map, six aligned layers, scenario material, symbols and a beginner origami field marker guide.</p><a href="/worlds-play/mars-world-pack.html">OPEN WORLD DOSSIER ↗</a></article>
+<article class="product" data-category="physical" data-search="origami maps planner worlds play paper tabletop"><div class="product-top"><span class="glyph">折</span><span class="pill">CREATIVE TOOLKIT</span></div><small>GAME STUDIO · WORLDS &amp; PLAY</small><h3>ORIGAMI MAPS PLANNER</h3><p>A physical-first world-building workspace: paper, printable layers, pencils, tokens and imagination.</p><a href="/worlds-play/">OPEN PLANNER ↗</a></article>
+<article class="product" data-category="simulation" data-search="moon bay daisy city lunar settlement 3d city model"><div class="product-top"><span class="glyph">☾</span><span class="pill">CITY SIMULATION</span></div><small>MBFC · DAISY CITY</small><h3>MOON BAY DAISY CITY</h3><p>Interactive 3D source explorer for the radial lunar settlement concept and its city sectors.</p><a href="/moon-bay/">OPEN MBFC ↗</a></article>
+<article class="product" data-category="simulation" data-search="polar settlement game city dome research settlement"><div class="product-top"><span class="glyph">❄</span><span class="pill">SETTLEMENT GAME</span></div><small>TRAMPILLERA · GAME ENVIRONMENT</small><h3>POLAR SETTLEMENT</h3><p>Open the existing settlement game environment and explore its spatial systems.</p><a href="/games/polar-settlement.html">OPEN ENVIRONMENT ↗</a></article>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">02 / COMMERCE OPERATIONS</div><h2>CONTROL DESK STATUS</h2><p>Honest capability boundaries for this first connected interface.</p></div></div>
+<div class="panel-grid">
+<article class="panel"><h3>PRODUCT CATALOGUE</h3><p>Static discovery catalogue with direct links to existing products. Product pricing, stock and fulfilment are not connected yet.</p><span class="state ready">VISIBLE · PREVIEW</span></article>
+<article class="panel"><h3>ORDERS &amp; CUSTOMERS</h3><p>No production order database or customer records are connected to this page. No order is created by browsing the catalogue.</p><span class="state">NOT CONNECTED</span></article>
+<article class="panel"><h3>PAYMENT ROUTING</h3><p>Payment interface experiments remain outside the public catalogue and use the separate protected PAY LAB service.</p><span class="state ready">ISOLATED LAB</span></article>
+</div>
+</section>
+<section class="section">
+<div class="payment"><div><div class="eyebrow" style="color:var(--gold)">03 / ISOLATED CHECKOUT TEST BENCH</div><h3>TRAMPILLERA PAY LAB · OPENRECEIVE</h3><p>Private checkout experiment for order-state and payment-interface testing. The testkit uses temporary in-memory orders and reports SIMULATED — never PAID. The service is protected by HTTP Basic Auth. No production portal payment flow is connected.</p></div><div class="payment-actions"><a class="button primary" href="https://trampillera-pay-lab.onrender.com/" target="_blank" rel="noopener noreferrer">OPEN PRIVATE PAY LAB ↗</a><a class="button gold" href="/moon-bay/">BACK TO MOON BAY ↗</a></div></div>
+</section>
+<div class="note">IMPORTANT: This Commerce Desk is a connected catalogue and status interface, not a live marketplace. It does not accept payments, create real customer orders, calculate tax, issue invoices or promise product delivery. PAY LAB is a separate protected test environment. Never enter wallet secrets or recovery phrases into this page.</div>
+</main>
+<footer><span>© 2026 TRAMPILLERA · COMMERCE DESK</span><span>MBFC EDITION · CATALOGUE PREVIEW · v0.1</span><a href="/moon-bay/">MOON BAY FINANCIAL CENTRE ↗</a></footer>
+</div>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('.product')];
+  const buttons = [...document.querySelectorAll('[data-filter]')];
+  const search = document.getElementById('catalog-search');
+  let filter = 'all';
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    cards.forEach(card => {
+      const categoryMatch = filter === 'all' || card.dataset.category === filter;
+      const textMatch = !query || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(query);
+      card.hidden = !(categoryMatch && textMatch);
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    update();
+  }));
+  search.addEventListener('input', update);
+})();
+</script>
+</body>
+</html>
