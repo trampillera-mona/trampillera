@@ -45,6 +45,9 @@ jobs:
           printf '%s\n' 'POSTGRES_PASSWORD=ci-temporary-db-password' 'ADMIN_PASSWORD=ci-temporary-admin-password-123' 'SESSION_SECRET=ci-temporary-session-secret-which-is-long-enough-123456' > .env
           docker compose config --quiet
 
+      - name: Build isolated PAY LAB image
+        run: docker build --file app/Dockerfile.pay-lab --tag trampillera-pay-lab-ci:${GITHUB_SHA} app
+
       - name: Build and start application with PostgreSQL
         run: |
           trap 'docker compose logs app db || true' ERR
