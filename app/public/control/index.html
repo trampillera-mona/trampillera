@@ -414,6 +414,7 @@ method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type'
 });
 var result=await response.json().catch(function(){return {message:'Provider API returned an unreadable response.'}});
 await loadPaymentProviders();
+if(state.page==='Payment Providers')$('content').innerHTML=renderPaymentProviders();
 var message=result.message||((result.item&&result.item.errorCode)||('HTTP '+response.status));
 toast((names[providerId]||providerId)+': '+message);
 }catch(error){toast('Connection check could not be completed: '+error.message)}
