@@ -3,11 +3,19 @@ import { normalizeBaseUrl, requestJson } from "../http.js";
 const FIAT_CURRENCIES = new Set(["EUR", "USD", "RSD", "GBP", "CHF", "CAD", "AUD"]);
 
 function decimalToMinor(value, currency) {
-  if (typeof value !== "string" || !/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(value) || !FIAT_CURRENCIES.has(currency)) {
+  const precision = currency === "BTC" ? 8 : FIAT_CURRENCIES.has(currency) ? 2 : null;
+  if (precision === null || typeof value !== "string") {
     throw Object.assign(new Error("BTCPay invoice amount or currency cannot be normalized safely."), { code: "UNSUPPORTED_MONEY_FORMAT" });
   }
+  const pattern = precision === 8
+    ? /^(?:0|[1-9]\\d*)(?:\\.\\d{1,8})?$/
+    : /^(?:0|[1-9]\\d*)(?:\\.\\d{1,2})?$/;
+  if (!pattern.test(value)) {
+    throw Object.assign(new Error("BTCPay invoice amount precision is invalid."), { code: "UNSUPPORTED_MONEY_FORMAT" });
+  }
   const [whole, fraction = ""] = value.split(".");
-  const minor = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+  const scale = 10 ** precision;
+  const minor = Number(whole) * scale + Number(fraction.padEnd(precision, "0"));
   if (!Number.isSafeInteger(minor) || minor < 0) {
     throw Object.assign(new Error("BTCPay invoice amount exceeds the safe integer range."), { code: "INVALID_PROVIDER_AMOUNT" });
   }
