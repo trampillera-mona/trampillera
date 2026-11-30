@@ -79,6 +79,19 @@ If a separate database cannot be provisioned within the available free budget, k
 7. Run end-to-end tests with a fake provider before any wallet is connected.
 8. Review the separate database and receive-only NWC configuration; live mode remains disabled until separately approved.
 
+## 7. Implemented in the isolated branch
+
+- `PaymentCore` owns order creation, expiry, lifecycle transitions, and the event journal.
+- `MemoryPaymentRepository` supports the testkit without presenting volatile data as durable.
+- `PostgresPaymentRepository` creates dedicated `payment_core_orders` and `payment_core_events` tables inside the configured PAY LAB schema.
+- PAY LAB order creation writes through the payment core; the payment-core order table is the single source of truth for the live checkout price and authorization lookup.
+- The OpenReceive `onPaid` hook records the provider settlement in the same settlement transaction, using the provider payment hash as an idempotency key.
+- Settlement requires exact BTC amount matching; duplicate provider events are idempotent; provider payment hashes are not returned by the ledger read API.
+- Testkit simulation transitions to `SIMULATED` only. It cannot transition to `PAID`.
+- Protected read endpoints: `/api/payments/orders/:id` and `/api/payments/events`.
+
+The core implementation and its unit tests are in `payment-core.js`, `payment-core.test.js`, and `payment-core.postgres.test.js`. PostgreSQL integration tests require a disposable database and are not considered passed until the CI database test has run.
+
 ## 7. Release and recovery rules
 
 - Keep all payment work on this isolated branch until CI and code review pass.
@@ -88,4 +101,4 @@ If a separate database cannot be provisioned within the available free budget, k
 - Record the deployed commit and preserve the previous known-good PAY LAB deploy as the rollback point.
 
 **Release principle:** NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.  
-**Current truth:** testkit is deployed; real settlement is not enabled or verified.
+**Current truth:** testkit remains deployed on the known-good PAY LAB commit. The new payment-core branch is under CI review; it has not been deployed to Render, and no live wallet or real payment mode is enabled.
