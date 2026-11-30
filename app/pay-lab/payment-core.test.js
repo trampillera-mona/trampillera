@@ -84,6 +84,8 @@ test("duplicate provider event is idempotent", async () => {
   assert.equal(first.order.state, "PAID");
   assert.equal(second.duplicate, true);
   assert.equal((await repository.listEvents(order.id)).filter((event) => event.type === "PROVIDER_SETTLEMENT_VERIFIED").length, 1);
+  const publicEvents = await core.getEvents(order.id);
+  assert.equal(publicEvents.some((event) => "providerEventId" in event), false);
 });
 
 test("unknown provider outcome can later be reconciled as paid", async () => {
