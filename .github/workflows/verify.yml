@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/origami-maps-planner-foundation]
+    branches: [main, feat/origami-maps-planner-foundation, feat/trampillera-pay-lab-openreceive]
 
 permissions:
   contents: read
@@ -21,6 +21,9 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
+
+      - name: Install application dependencies
+        run: npm --prefix app install --ignore-scripts --no-audit --no-fund
 
       - name: Static checks and source preservation
         run: |
@@ -41,6 +44,9 @@ jobs:
         run: |
           printf '%s\n' 'POSTGRES_PASSWORD=ci-temporary-db-password' 'ADMIN_PASSWORD=ci-temporary-admin-password-123' 'SESSION_SECRET=ci-temporary-session-secret-which-is-long-enough-123456' > .env
           docker compose config --quiet
+
+      - name: Build isolated PAY LAB image
+        run: docker build --file app/Dockerfile.pay-lab --tag trampillera-pay-lab-ci:${GITHUB_SHA} app
 
       - name: Build and start application with PostgreSQL
         run: |
