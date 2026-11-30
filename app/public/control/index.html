@@ -376,7 +376,7 @@ return pageHead('Payment Core','Internal payment-intent control, guarded lifecyc
 '<div class="form-grid">'+formField('MERCHANT ORDER ID','pc-order','order-100')+formField('IDEMPOTENCY KEY','pc-idempotency','checkout-session-unique-0001')+
 '<div class="field"><label>PROVIDER</label><select id="pc-provider"><option value="btcpay">BTCPay Server</option><option value="lnbits">LNbits</option><option value="opennode">OpenNode</option></select></div>'+
 formField('AMOUNT · MINOR UNITS','pc-amount','2000','number')+
-'<div class="field"><label>CURRENCY</label><select id="pc-currency"><option>EUR</option><option>USD</option><option>RSD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>AUD</option></select></div></div>'+
+'<div class="field"><label>CURRENCY</label><select id="pc-currency"><option>EUR</option><option>USD</option><option>RSD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>AUD</option><option>BTC</option></select></div></div>'+
 '<div class="toolbar" style="margin-top:12px">'+button('Create internal intent','payment-create')+'</div></section>'+
 '<section class="panel"><h3>04 · Reconciliation scanner</h3><p class="panel-sub">Scans open intents and records exceptions. It does not call providers or alter payment status in this phase.</p>'+
 '<div class="stats">'+stat('OPEN / REVIEW',items.filter(function(x){return ['PENDING','PROCESSING','UNKNOWN','PARTIALLY_PAID','REFUND_PENDING'].indexOf(x.status)>=0}).length,'Current candidates')+stat('PAID',items.filter(function(x){return x.status==='PAID'}).length,'Provider-confirmed state only')+'</div>'+
