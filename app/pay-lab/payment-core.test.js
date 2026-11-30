@@ -36,35 +36,35 @@ test("invoice lifecycle must progress through pending before awaiting payment", 
 
 test("browser-like claims and simulation cannot mark a real payment paid", async () => {
   const { core } = makeCore();
-  const order = await core.createOrder({ productKey: "origami-maps", amountSats: 500 });
+  const order = await core.createOrder({ productKey: "origami-maps", amountSats: 500, verified: true });
   await assert.rejects(
-    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-1", amountSats: 500 }),
+    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-1", amountSats: 500, verified: true }),
     /INVALID_PAYMENT_TRANSITION/
   );
   const simulated = await core.simulate(order.id);
   assert.equal(simulated.order.state, "SIMULATED");
   await assert.rejects(
-    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-2", amountSats: 500 }),
+    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-2", amountSats: 500, verified: true }),
     /INVALID_PAYMENT_TRANSITION/
   );
 });
 
 test("only exact server-verified settlement amount and asset can mark paid", async () => {
   const { core } = makeCore();
-  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000 });
+  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000, verified: true });
   await core.markInvoicePending(order.id);
   await core.markAwaitingPayment(order.id, "ln-invoice-1");
   await assert.rejects(
-    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-wrong", amountSats: 999 }),
+    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-wrong", amountSats: 999, verified: true }),
     /SETTLEMENT_AMOUNT_MISMATCH/
   );
   await assert.rejects(
-    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-asset", amountSats: 1000, asset: "USD" }),
+    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "evt-asset", amountSats: 1000, asset: "USD", verified: true }),
     /SETTLEMENT_ASSET_MISMATCH/
   );
   const paid = await core.recordVerifiedSettlement({
     orderId: order.id, providerEventId: "openreceive-event-1",
-    amountSats: 1000, asset: "BTC", settledAt: "2026-11-30T12:02:00.000Z"
+    amountSats: 1000, asset: "BTC", verified: true, verified: true, settledAt: "2026-11-30T12:02:00.000Z"
   });
   assert.equal(paid.order.state, "PAID");
   assert.equal(paid.order.paidAt, "2026-11-30T12:02:00.000Z");
@@ -72,12 +72,12 @@ test("only exact server-verified settlement amount and asset can mark paid", asy
 
 test("duplicate provider event is idempotent", async () => {
   const { core, repository } = makeCore();
-  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000 });
+  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000, verified: true });
   await core.markInvoicePending(order.id);
   await core.markAwaitingPayment(order.id, "ln-invoice-2");
   const evidence = {
     orderId: order.id, providerEventId: "provider-event-unique",
-    amountSats: 1000, asset: "BTC"
+    amountSats: 1000, asset: "BTC", verified: true
   };
   const first = await core.recordVerifiedSettlement(evidence);
   const second = await core.recordVerifiedSettlement(evidence);
@@ -94,7 +94,7 @@ test("unknown provider outcome can later be reconciled as paid", async () => {
   await core.markUnknown(order.id, "provider timeout");
   const result = await core.recordVerifiedSettlement({
     orderId: order.id, providerEventId: "reconciled-event",
-    amountSats: 700, asset: "BTC"
+    amountSats: 700, asset: "BTC", verified: true
   });
   assert.equal(result.order.state, "PAID");
 });
@@ -116,4 +116,15 @@ test("event journal preserves state transition history", async () => {
   assert.deepEqual(events.map((event) => event.type), [
     "INVOICE_CREATED", "INVOICE_REQUESTED", "ORDER_CREATED"
   ]);
+});
+
+test("settlement evidence must be explicitly verified by the server-side provider adapter", async () => {
+  const { core } = makeCore();
+  const order = await core.createOrder({ productKey: "mars-world-pack", amountSats: 1000 });
+  await core.markInvoicePending(order.id);
+  await core.markAwaitingPayment(order.id, "ln-invoice-unverified");
+  await assert.rejects(
+    core.recordVerifiedSettlement({ orderId: order.id, providerEventId: "forged-event", amountSats: 1000 }),
+    /UNVERIFIED_SETTLEMENT/
+  );
 });
