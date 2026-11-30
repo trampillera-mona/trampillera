@@ -554,6 +554,7 @@ app.post("/api/control/payments/intents", asyncRoute(async (req,res) => {
   }
 }));
 app.get("/api/control/payments/:paymentId/provider-evidence", asyncRoute(async (req,res) => {
+  res.set("Cache-Control", "no-store");
   const found = await pool.query(
     "SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference FROM payment_intents WHERE id=$1",
     [req.params.paymentId]
