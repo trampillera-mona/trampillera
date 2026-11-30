@@ -81,6 +81,7 @@ test("webhook receiver stores only verified receipt metadata and never changes p
  const calls=[];
  const pool={async query(sql,params){calls.push({sql,params});return {rowCount:1,rows:[{id:1}]};}};
  const result=await receiveWebhook(pool,{providerId:"btcpay",rawBody:raw,headers:{"btcpay-sig":"synthetic"},verifiers:{btcpay:()=>true}});
+ assert.equal(result.accepted,true);
  assert.equal(result.verification,"VERIFIED");
  assert.equal(result.inboxStatus,"RECEIVED");
  assert.equal(result.paymentStateChanged,false);
@@ -95,6 +96,7 @@ test("webhook receiver quarantines unsupported signatures and reports duplicate 
  const pool={async query(){count++;return {rowCount:count===1?1:0,rows:[]};}};
  const first=await receiveWebhook(pool,{providerId:"lnbits",rawBody:raw});
  const second=await receiveWebhook(pool,{providerId:"lnbits",rawBody:raw});
+ assert.equal(first.accepted,false);
  assert.equal(first.verification,"REJECTED");
  assert.equal(first.inboxStatus,"REJECTED");
  assert.equal(second.duplicate,true);
@@ -114,11 +116,12 @@ test("webhook receiver records a bounded opaque JSON event type without interpre
  assert.equal(calls[0].params[6],"InvoiceSettled");
  assert.doesNotMatch(calls[0].sql,/payment_intents|UPDATE/);
 });
-test("webhook receiver quarantines malformed JSON and does not claim signature verification",async()=>{
+test("webhook receiver rejects malformed JSON even when its signature verifies",async()=>{
  const raw=Buffer.from("{not-json");
  const calls=[];
  const pool={async query(sql,params){calls.push(params);return {rowCount:1,rows:[]};}};
  const result=await receiveWebhook(pool,{providerId:"btcpay",rawBody:raw,verifiers:{btcpay:()=>true}});
+ assert.equal(result.accepted,false);
  assert.equal(result.inboxStatus,"REJECTED");
  assert.equal(result.rejectionCode,"INVALID_JSON_ENVELOPE");
  assert.equal(result.paymentStateChanged,false);
