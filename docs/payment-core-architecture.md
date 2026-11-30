@@ -29,3 +29,15 @@ The additive migration creates payment_intents, append-only payment_events, paym
 4. Add provider invoice creation only after idempotency, expiry and response contracts are tested.
 5. Connect a dedicated checkout and add end-to-end sandbox tests.
 6. Complete security review before production credentials or payment operations are enabled.
+
+## Protected Control Plane endpoints
+
+All of these endpoints are mounted after the existing `/api/control` administrator guard:
+
+- `GET /api/control/payments` — latest 100 intents.
+- `POST /api/control/payments/intents` — create or idempotently reuse an internal intent.
+- `GET /api/control/payments/:paymentId/events` — inspect the event journal.
+- `POST /api/control/payments/:paymentId/transition` — administrative non-PAID transitions only; the state machine rejects manual PAID.
+- `POST /api/control/payments/reconciliation/run` — safe scan-only reconciliation.
+
+The Control Plane includes a Payment Core desk for these operations. This is an administrative foundation, not a customer checkout and not a live payment service.
