@@ -171,7 +171,7 @@ test("unconfigured provider is rejected before any outbound request", async () =
   await assert.rejects(() => createProviderInvoice(pool, "pay-123", {
     env: {},
     fetchImpl: async () => { calls++; throw new Error("must not call"); }
-  }), { code: "PROVIDER_INVOICE_CREATE_FAILED" });
+  }), { code: "NOT_CONFIGURED" });
   assert.equal(calls, 0);
-  assert.equal(pool.state.attempt.status, "FAILED");
+  assert.equal(pool.state.attempt, null);
 });
