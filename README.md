@@ -7,6 +7,8 @@ A single deployable application that serves the full TRAMPILLERA platform interf
 - `/` — full TRAMPILLERA Media / Unified Reality OS interface.
 - `/control/` — authenticated Control Plane.
 - `/city/` — ITY CITY module launcher and employee digital environment.
+- `/moon-bay/` — MOON BAY FINANCIAL CENTRE and the Daisy City lunar-settlement concept explorer gateway.
+- `/commerce/` — MBFC Commerce Desk catalogue preview linking existing TRAMPILLERA worlds and the isolated PAY LAB test service.
 - `/city/workspace/` — preserved employee workspace prototype.
 - `/city/campus/` — Corporate Campus source application.
 - `/city/multiverse/` — Corporate Multiverse source application.
@@ -17,6 +19,14 @@ A single deployable application that serves the full TRAMPILLERA platform interf
 - `/go/:slug` — tracked campaign redirect with UTM attribution.
 - `/api/modules` — public module inventory.
 - `/api/control/*` — authenticated management API.
+
+## Moon Bay and connected commerce
+
+MOON BAY FINANCIAL CENTRE is presented as the commercial and administrative core inside the supplied MOON BAY DAISY CITY concept. The static `/moon-bay/` page links to the preserved 3D Daisy City source explorer and to `/commerce/`.
+
+The Commerce Desk is a catalogue and discovery preview. It links existing products such as the Mars World Pack, ORIGAMI MAPS PLANNER and Polar Settlement. It does not create production orders, store customer records, set prices, or accept payments.
+
+PAY LAB remains a separate protected Render service and isolated checkout experiment. Its testkit uses temporary in-memory orders and terminal state `SIMULATED`, never `PAID`. The public Commerce Desk does not proxy credentials or payment requests to PAY LAB. Real payment activation requires a separate review and explicit configuration.
 
 ## ITY CITY integrated environment
 
