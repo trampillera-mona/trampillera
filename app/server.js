@@ -13,6 +13,7 @@ import path from "node:path";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { listPaymentProviders, paymentProviderIds, testPaymentProvider } from "./payment-providers/registry.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -507,7 +508,50 @@ app.post("/api/ai/chat",
   })
 );
 
+
 app.use("/api/control", requireAuth, requireAdmin);
+
+// Payment provider registry: metadata only; credentials remain in server environment secrets.
+app.get("/api/control/payment-providers", asyncRoute(async (_req,res) => {
+  const lastTests = await pool.query(`
+    SELECT DISTINCT ON (entity_key) entity_key,details,created_at
+    FROM audit_events
+    WHERE action='PAYMENT_PROVIDER_CONNECTION_TESTED' AND entity_type='payment_provider'
+    ORDER BY entity_key,created_at DESC
+  `);
+  res.set("Cache-Control","no-store");
+  res.json({items:listPaymentProviders({lastTests:lastTests.rows})});
+}));
+
+app.post("/api/control/payment-providers/:providerId/test", asyncRoute(async (req,res) => {
+  const providerId=String(req.params.providerId || "");
+  if(!paymentProviderIds.includes(providerId)) return res.status(404).json({error:"Unknown payment provider."});
+  const result=await testPaymentProvider(providerId);
+  if(result.errorCode==="NOT_CONFIGURED") {
+    return res.status(409).json({item:result,status:"NOT_CONFIGURED",message:"Server-side test credentials are not configured. No provider request was made."});
+  }
+  const safeDetails={
+    ok:result.ok===true,
+    errorCode:result.errorCode || null,
+    httpStatus:result.httpStatus ?? null,
+    elapsedMs:result.elapsedMs ?? null,
+    checkedAt:result.checkedAt,
+    metadata:result.metadata || null
+  };
+  await pool.query(
+    "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
+    ["PAYMENT_PROVIDER_CONNECTION_TESTED","payment_provider",providerId,JSON.stringify(safeDetails),"admin"]
+  );
+  res.set("Cache-Control","no-store");
+  res.status(result.ok?200:502).json({
+    item:result,
+    status:result.ok?"TEST_CONNECTED":"TEST_FAILED",
+    message:result.ok
+      ?"Read-only provider API check succeeded. No payment was created or confirmed."
+      :"Provider API check failed. No payment was created or confirmed."
+  });
+}));
+
 
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],
