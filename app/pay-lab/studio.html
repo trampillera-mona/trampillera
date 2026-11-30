@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>TRAMPILLERA PAY LAB · Commerce Studio</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#070c14;color:#e5edf7}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 55% -15%,#18304a 0,transparent 55%),#070c14;min-height:100vh}
+header{border-bottom:1px solid #20364b;padding:18px clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:12px ui-monospace,monospace;letter-spacing:.16em;color:#8bddec}.mode{font:11px ui-monospace,monospace;color:#a7e8c8;border:1px solid #285a4a;border-radius:30px;padding:7px 11px}
+main{max-width:1240px;margin:auto;padding:30px clamp(16px,3vw,36px) 60px}h1{font-size:clamp(28px,4vw,42px);margin:8px 0}.sub{color:#91a5bb;margin:0 0 26px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel{background:#0c1725;border:1px solid #233b52;border-radius:12px}.metric{padding:16px}
+.metric small,.eyebrow{color:#8aa1b8;font:10px ui-monospace,monospace;letter-spacing:.14em}.metric strong{display:block;font-size:27px;margin-top:8px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:14px;margin-top:14px}.panel{padding:20px;min-width:0}.panel h2{font-size:16px;margin:0 0 16px}
+.product{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;background:#101f30;border:1px solid #29435c;border-radius:9px}
+.product b{display:block}.muted{color:#91a5bb;font-size:12px;line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;cursor:pointer;font-weight:650;border-radius:7px;padding:11px 13px;border:1px solid #4c9bad;background:#123044;color:#e3faff}
+button:hover{background:#19435a}button:disabled{opacity:.35;cursor:not-allowed}.secondary{border-color:#3b5066;background:#142131}.scenario{border-color:#45647e;background:#122337}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1c3043;font-size:13px}.status{font:11px ui-monospace,monospace;color:#9ce7ef}
+.events{max-height:360px;overflow:auto}.event{padding:11px 0;border-bottom:1px solid #1c3043}.event b{font:11px ui-monospace,monospace;color:#b5e9f1}.event small{display:block;color:#8297ac;margin-top:4px}
+.notice{margin-top:14px;padding:12px 14px;border:1px solid #6d5734;background:#251e12;border-radius:8px;color:#e5c995;font-size:12px;line-height:1.6}.empty{padding:22px 0;color:#8398ad;text-align:center;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">TRAMPILLERA · INDEPENDENT COMMERCE EXPERIMENT</div><div class="mode">SANDBOX · SIMULATION ONLY</div></header>
+<main><div class="eyebrow">ISOLATED CHECKOUT TEST BENCH / V0.1</div><h1>Commerce Control Desk</h1>
+<p class="sub">Prototype checkout flows, exercise transaction states, and inspect the synthetic event ledger. No payment provider, wallet, invoice, or production system is connected.</p>
+<section class="grid" aria-label="Test analytics">
+<div class="metric"><small>ORDERS</small><strong id="m-orders">0</strong></div><div class="metric"><small>COMPLETED</small><strong id="m-completed">0</strong></div><div class="metric"><small>FAILED</small><strong id="m-failed">0</strong></div><div class="metric"><small>PENDING</small><strong id="m-pending">0</strong></div></section>
+<div class="workspace"><section class="panel"><h2>Checkout Studio</h2><div class="eyebrow">SYNTHETIC PRODUCT / CART</div>
+<div class="product" style="margin-top:10px"><div><b>TRAMPILLERA digital test item</b><span class="muted">SKU TRP-DIGITAL-001 · Qty 1</span></div><b>1,000 sats</b></div>
+<div class="actions"><button id="create">Create test order</button><button id="reset" class="secondary">Reset lab data</button></div>
+<div id="checkout" style="margin-top:22px"><div class="empty">Create an order to begin a checkout scenario.</div></div>
+<div class="notice">All outcomes are synthetic. “COMPLETED” is a simulated state, not a payment confirmation or proof of funds.</div></section>
+<section class="panel"><h2>Transaction Ledger</h2><div class="eyebrow">EVENT TIMELINE · NEWEST FIRST</div><div id="events" class="events"><div class="empty">No events recorded.</div></div></section></div></main>
+<script>
+const $=(id)=>document.getElementById(id);let activeOrder=null;
+const esc=(v)=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,options={}){const response=await fetch(path,{headers:{"content-type":"application/json"},...options});const data=await response.json().catch(()=>({error:"Invalid server response"}));if(!response.ok)throw new Error(data.error||"Request failed");return data;}
+function renderCheckout(order){activeOrder=order;let controls="";
+if(order.status==="CREATED")controls='<button data-action="initialize">Initialize checkout</button>';
+if(order.status==="CHECKOUT_INITIALIZED")controls='<button data-action="submit">Select mock method & submit</button><button class="secondary" data-action="cancel">Cancel</button>';
+if(order.status==="PAYMENT_SUBMITTED")controls='<button class="scenario" data-scenario="approved">Simulate approval</button><button class="scenario" data-scenario="declined">Simulate decline</button><button class="scenario" data-scenario="pending">Simulate pending</button><button class="secondary" data-action="cancel">Cancel</button>';
+if(order.status==="PENDING")controls='<button class="scenario" data-scenario="approved">Resolve as approved</button><button class="scenario" data-scenario="declined">Resolve as declined</button><button class="secondary" data-action="cancel">Cancel</button>';
+if(order.status==="COMPLETED")controls='<button class="secondary" data-scenario="refund">Simulate refund</button>';
+$("checkout").innerHTML='<div class="rowline"><span>ORDER</span><span class="status">'+esc(order.id)+'</span></div><div class="rowline"><span>STATUS</span><b class="status">'+esc(order.status)+'</b></div><div class="rowline"><span>AMOUNT</span><b>1,000 sats</b></div><div class="rowline"><span>PAYMENT METHOD</span><span>'+esc(order.paymentMethod||"Not selected")+'</span></div><div class="actions">'+controls+'</div>';}
+function render(snapshot){for(const [key,value] of Object.entries(snapshot.metrics))$("m-"+key)?.replaceChildren(document.createTextNode(value));$("events").innerHTML=snapshot.events.length?snapshot.events.map(e=>'<div class="event"><b>'+esc(e.type)+'</b><small>'+esc(e.status)+' · '+esc(new Date(e.at).toLocaleString())+'</small><small>Order '+esc(e.orderId)+'</small></div>').join(""):'<div class="empty">No events recorded.</div>';if(activeOrder){const updated=snapshot.orders.find(o=>o.id===activeOrder.id);if(updated)renderCheckout(updated);else{activeOrder=null;$("checkout").innerHTML='<div class="empty">Lab reset. Create a new test order.</div>';}}}
+async function refresh(){render(await api("/api/lab/state"));}
+$("create").addEventListener("click",async()=>{try{const r=await api("/api/lab/orders",{method:"POST",body:"{}"});activeOrder=r.order;renderCheckout(r.order);await refresh();}catch(e){alert(e.message);}});
+$("reset").addEventListener("click",async()=>{if(!confirm("Delete all synthetic orders and events from this in-memory lab?"))return;try{await api("/api/lab/reset",{method:"POST",body:"{}"});activeOrder=null;$("checkout").innerHTML='<div class="empty">Lab reset. Create a new test order.</div>';await refresh();}catch(e){alert(e.message);}});
+$("checkout").addEventListener("click",async(event)=>{const button=event.target.closest("button");if(!button||!activeOrder)return;try{let r;if(button.dataset.action==="initialize")r=await api("/api/lab/orders/"+encodeURIComponent(activeOrder.id)+"/initialize",{method:"POST",body:"{}"});else if(button.dataset.action==="submit")r=await api("/api/lab/orders/"+encodeURIComponent(activeOrder.id)+"/submit",{method:"POST",body:JSON.stringify({method:"MOCK_CARD"})});else if(button.dataset.action==="cancel"||button.dataset.scenario)r=await api("/api/lab/orders/"+encodeURIComponent(activeOrder.id)+"/scenario",{method:"POST",body:JSON.stringify({scenario:button.dataset.scenario||"cancel"})});if(r?.order)activeOrder=r.order;await refresh();}catch(e){alert(e.message);}});
+refresh().catch(e=>alert(e.message));
+</script></body></html>
