@@ -1,0 +1,41 @@
+name: Payment Core Safety Checks
+
+on:
+  push:
+    branches:
+      - feat/payment-core-orchestrator-state-webhooks-reconciliation
+  pull_request:
+    branches:
+      - feat/payment-provider-registry-adapters
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  payment-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check payment modules
+        working-directory: app
+        run: |
+          node --check payment-core/state-machine.js
+          node --check payment-core/orchestrator.js
+          node --check payment-core/state-engine.js
+          node --check payment-core/webhook-gateway.js
+          node --check payment-core/webhook-receiver.js
+          node --check payment-core/reconciliation.js
+          node --check payment-core/transaction-evidence.js
+          node --check payment-providers/webhook-verifiers.js
+      - name: Run payment provider and core tests
+        working-directory: app
+        run: |
+          node --test ../scripts/payment-providers.test.mjs
+          node --test ../scripts/payment-core.test.mjs
+          node --test ../scripts/payment-transaction-evidence.test.mjs

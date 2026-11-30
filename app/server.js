@@ -13,7 +13,12 @@ import path from "node:path";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { listPaymentProviders, paymentProviderIds, testPaymentProvider } from "./payment-providers/registry.js";
+import { listPaymentProviders, paymentProviderIds, testPaymentProvider, lookupPaymentProviderTransaction } from "./payment-providers/registry.js";
+import { createPaymentIntent } from "./payment-core/orchestrator.js";
+import { transitionPayment } from "./payment-core/state-engine.js";
+import { runReconciliationScan } from "./payment-core/reconciliation.js";
+import { receiveWebhook } from "./payment-core/webhook-receiver.js";
+import { compareProviderTransactionToIntent } from "./payment-core/transaction-evidence.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -74,6 +79,28 @@ app.use((req, res, next) => {
   res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), xr-spatial-tracking=(self)");
   next();
 });
+// Public provider webhook receiver: raw-body verification and metadata-only inbox receipt.
+// It deliberately does not process payment events or change payment states.
+app.post("/webhooks/payments/:providerId",
+  rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: "draft-8", legacyHeaders: false }),
+  express.raw({ type: ["application/json", "application/*+json"], limit: "128kb" }),
+  async (req, res, next) => {
+    try {
+      const result = await receiveWebhook(pool, {
+        providerId: String(req.params.providerId || ""),
+        rawBody: req.body,
+        headers: req.headers
+      });
+      res.set("Cache-Control", "no-store");
+      return res.status(202).json(result);
+    } catch (error) {
+      if (error.code === "UNKNOWN_PROVIDER") return res.status(404).json({ error: error.message });
+      if (error.code === "INVALID_WEBHOOK_BODY") return res.status(400).json({ error: error.message });
+      return next(error);
+    }
+  }
+);
+
 app.use(express.json({ limit: "256kb" }));
 app.use(cookieSession({
   name: "trampillera_session",
@@ -509,6 +536,80 @@ app.post("/api/ai/chat",
 );
 
 app.use("/api/control", requireAuth, requireAdmin);
+
+app.get("/api/control/payments", asyncRoute(async (_req,res) => {
+  const result=await pool.query("SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference,expires_at,created_at,updated_at FROM payment_intents ORDER BY created_at DESC LIMIT 100");
+  res.set("Cache-Control","no-store");
+  res.json({items:result.rows});
+}));
+app.post("/api/control/payments/intents", asyncRoute(async (req,res) => {
+  try {
+    const result=await createPaymentIntent(pool,req.body || {});
+    res.set("Cache-Control","no-store");
+    res.status(result.reused?200:201).json({item:result.item,reused:result.reused,providerAction:"NOT_STARTED",message:"Internal payment intent recorded. No provider invoice or charge was created."});
+  } catch(error) {
+    const status=error.code==="IDEMPOTENCY_CONFLICT"?409:
+      ["INVALID_ORDER_ID","INVALID_IDEMPOTENCY_KEY","INVALID_PROVIDER","INVALID_AMOUNT","UNSUPPORTED_CURRENCY","METADATA_TOO_LARGE"].includes(error.code)?400:500;
+    res.status(status).json({error:error.message,code:error.code || "PAYMENT_INTENT_ERROR"});
+  }
+}));
+app.get("/api/control/payments/:paymentId/provider-evidence", asyncRoute(async (req,res) => {
+  res.set("Cache-Control", "no-store");
+  const found = await pool.query(
+    "SELECT id,merchant_order_id,provider_id,amount_minor,currency,status,provider_reference FROM payment_intents WHERE id=$1",
+    [req.params.paymentId]
+  );
+  if (!found.rowCount) return res.status(404).json({ error: "Payment intent not found.", code: "PAYMENT_NOT_FOUND" });
+  const intent = found.rows[0];
+  const lookup = await lookupPaymentProviderTransaction(intent.provider_id, intent.provider_reference);
+  if (!lookup.ok) {
+    const status = lookup.errorCode === "PROVIDER_REFERENCE_MISSING" || lookup.errorCode === "NOT_CONFIGURED" ? 409 : 502;
+    return res.status(status).json({
+      lookup: { provider: intent.provider_id, errorCode: lookup.errorCode, requestMade: lookup.requestMade === true },
+      paymentStateChanged: false,
+      stateTransition: "NOT_REQUESTED"
+    });
+  }
+  if (!lookup.transaction) {
+    return res.status(200).json({
+      lookup: { provider: lookup.provider, status: lookup.lookupStatus, metadata: lookup.metadata || null },
+      evidence: { matched: false, code: "PROVIDER_RESPONSE_MAPPING_UNVERIFIED" },
+      paymentStateChanged: false,
+      stateTransition: "NOT_REQUESTED"
+    });
+  }
+  const evidence = compareProviderTransactionToIntent(lookup.transaction, intent);
+  res.set("Cache-Control", "no-store");
+  res.json({
+    lookup: { provider: lookup.provider, checkedAt: lookup.checkedAt, metadata: lookup.metadata || null },
+    evidence,
+    paymentStateChanged: false,
+    stateTransition: "NOT_REQUESTED"
+  });
+}));
+app.get("/api/control/payments/:paymentId/events", asyncRoute(async (req,res) => {
+  const result=await pool.query("SELECT id,event_type,from_status,to_status,source,external_event_id,payload_sha256,details,created_at FROM payment_events WHERE payment_id=$1 ORDER BY id ASC",[req.params.paymentId]);
+  res.set("Cache-Control","no-store");
+  res.json({items:result.rows});
+}));
+app.post("/api/control/payments/:paymentId/transition", asyncRoute(async (req,res) => {
+  try {
+    const result=await transitionPayment(pool,{paymentId:req.params.paymentId,toStatus:req.body?.toStatus,source:"ADMIN",details:{actor:"admin",note:typeof req.body?.note==="string"?req.body.note.slice(0,300):""}});
+    res.set("Cache-Control","no-store");
+    res.json({item:result.item,duplicate:result.duplicate});
+  } catch(error) {
+    const status=error.code==="PAYMENT_NOT_FOUND"?404:
+      ["INVALID_PAYMENT_STATE","INVALID_PAYMENT_TRANSITION","PAYMENT_CONFIRMATION_SOURCE_REQUIRED","INVALID_PAYMENT_SOURCE"].includes(error.code)?409:500;
+    res.status(status).json({error:error.message,code:error.code || "PAYMENT_TRANSITION_ERROR"});
+  }
+}));
+app.post("/api/control/payments/reconciliation/run", asyncRoute(async (_req,res) => {
+  const result=await runReconciliationScan(pool);
+  await audit("PAYMENT_RECONCILIATION_SCAN_COMPLETED","payment_reconciliation",String(result.run.id),JSON.stringify({examined:result.run.examined_count,exceptions:result.run.exception_count}));
+  res.set("Cache-Control","no-store");
+  res.json(result);
+}));
+
 
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],

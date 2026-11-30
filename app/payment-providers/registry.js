@@ -1,6 +1,8 @@
 import { testBTCPayConnection } from "./adapters/btcpay.js";
 import { testLNbitsConnection } from "./adapters/lnbits.js";
-import { testOpenNodeConnection } from "./adapters/opennode.js";
+import { testOpenNodeConnection, lookupOpenNodeCharge } from "./adapters/opennode.js";
+import { lookupBTCPayInvoice } from "./adapters/btcpay.js";
+import { lookupLNbitsPayment } from "./adapters/lnbits.js";
 import { safeFailure } from "./http.js";
 
 const PROVIDERS = Object.freeze([
@@ -71,6 +73,29 @@ export async function testPaymentProvider(id, { env = process.env, fetchImpl = f
     return { ...result, checkedAt: new Date().toISOString() };
   } catch (error) {
     return { provider: id, ...safeFailure(error), checkedAt: new Date().toISOString() };
+  }
+}
+
+export async function lookupPaymentProviderTransaction(providerId, providerReference, { env = process.env, fetchImpl = fetch } = {}) {
+  if (typeof providerReference !== "string" || !providerReference.trim()) {
+    return { ok: false, provider: providerId, errorCode: "PROVIDER_REFERENCE_MISSING", requestMade: false };
+  }
+  const config = readConfig(env);
+  const adapters = {
+    btcpay: () => lookupBTCPayInvoice(config.btcpay, providerReference, { fetchImpl }),
+    lnbits: () => lookupLNbitsPayment(config.lnbits, providerReference, { fetchImpl }),
+    opennode: () => lookupOpenNodeCharge(config.opennode, providerReference, { fetchImpl })
+  };
+  const adapter = adapters[providerId];
+  if (!adapter) return { ok: false, provider: providerId, errorCode: "UNKNOWN_PROVIDER", requestMade: false };
+  if (!configured(providerId, config[providerId])) {
+    return { ok: false, provider: providerId, errorCode: "NOT_CONFIGURED", requestMade: false };
+  }
+  try {
+    const result = await adapter();
+    return { ...result, requestMade: true, checkedAt: new Date().toISOString() };
+  } catch (error) {
+    return { provider: providerId, ...safeFailure(error), requestMade: true, checkedAt: new Date().toISOString() };
   }
 }
 

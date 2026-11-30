@@ -1,5 +1,75 @@
 import { normalizeBaseUrl, requestJson } from "../http.js";
 
+const FIAT_CURRENCIES = new Set(["EUR", "USD", "RSD", "GBP", "CHF", "CAD", "AUD"]);
+
+function decimalToMinor(value, currency) {
+  const precision = currency === "BTC" ? 8 : FIAT_CURRENCIES.has(currency) ? 2 : null;
+  if (precision === null || typeof value !== "string") {
+    throw Object.assign(new Error("BTCPay invoice amount or currency cannot be normalized safely."), { code: "UNSUPPORTED_MONEY_FORMAT" });
+  }
+  const pattern = precision === 8
+    ? /^(?:0|[1-9]\d*)(?:\.\d{1,8})?$/
+    : /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/;
+  if (!pattern.test(value)) {
+    throw Object.assign(new Error("BTCPay invoice amount precision is invalid."), { code: "UNSUPPORTED_MONEY_FORMAT" });
+  }
+  const [whole, fraction = ""] = value.split(".");
+  const scale = 10 ** precision;
+  const minor = Number(whole) * scale + Number(fraction.padEnd(precision, "0"));
+  if (!Number.isSafeInteger(minor) || minor < 0) {
+    throw Object.assign(new Error("BTCPay invoice amount exceeds the safe integer range."), { code: "INVALID_PROVIDER_AMOUNT" });
+  }
+  return minor;
+}
+
+function normalizeInvoiceStatus(status, additionalStatus) {
+  const exception = typeof additionalStatus === "string" ? additionalStatus : "";
+  if (exception && exception !== "None") return "UNKNOWN";
+  if (status === "Settled") return "SETTLED";
+  if (status === "New" || status === "Processing") return "PENDING";
+  if (status === "Expired" || status === "Invalid") return "FAILED";
+  return "UNKNOWN";
+}
+
+export async function lookupBTCPayInvoice(config, invoiceId, options = {}) {
+  const base = normalizeBaseUrl(config.serverUrl, { allowLocalHttp: options.allowLocalHttp === true });
+  if (!config.apiKey || !config.storeId) {
+    throw Object.assign(new Error("BTCPay API key and Store ID are required."), { code: "NOT_CONFIGURED" });
+  }
+  if (typeof invoiceId !== "string" || !invoiceId.trim() || invoiceId.length > 160) {
+    throw Object.assign(new Error("A stored BTCPay invoice reference is required."), { code: "PROVIDER_REFERENCE_MISSING" });
+  }
+  const url = new URL(`api/v1/invoices/${encodeURIComponent(invoiceId.trim())}`, `${base.toString().replace(/\/+$/, "")}/`);
+  const result = await requestJson(url, { ...options, headers: { Authorization: `token ${config.apiKey}` } });
+  const invoice = result.body;
+  if (invoice.id !== invoiceId.trim() || typeof invoice.status !== "string" ||
+      typeof invoice.amount !== "string" || typeof invoice.currency !== "string") {
+    throw Object.assign(new Error("BTCPay invoice response does not match the requested invoice contract."), { code: "INVALID_RESPONSE_SHAPE", httpStatus: result.httpStatus });
+  }
+  const currency = invoice.currency.toUpperCase();
+  const amountMinor = decimalToMinor(invoice.amount, currency);
+  const merchantOrderId = typeof invoice.metadata?.orderId === "string" ? invoice.metadata.orderId : null;
+  const observedAt = typeof invoice.createdTime === "number" && Number.isFinite(invoice.createdTime)
+    ? new Date(invoice.createdTime * 1000).toISOString()
+    : null;
+  return {
+    ok: true,
+    provider: "btcpay",
+    httpStatus: result.httpStatus,
+    elapsedMs: result.elapsedMs,
+    transaction: {
+      providerId: "btcpay",
+      externalTransactionId: invoice.id,
+      merchantOrderId,
+      amountMinor,
+      currency,
+      settlementStatus: normalizeInvoiceStatus(invoice.status, invoice.additionalStatus),
+      observedAt
+    },
+    metadata: { invoiceStatus: invoice.status, additionalStatus: invoice.additionalStatus || "None" }
+  };
+}
+
 export async function testBTCPayConnection(config, options = {}) {
   const base = normalizeBaseUrl(config.serverUrl, { allowLocalHttp: options.allowLocalHttp === true });
   if (!config.apiKey || !config.storeId) {
