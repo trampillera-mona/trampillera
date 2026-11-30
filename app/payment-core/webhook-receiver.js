@@ -47,7 +47,7 @@ export async function receiveWebhook(pool, { providerId, rawBody, headers = {}, 
   );
 
   return {
-    accepted: true,
+    accepted,
     duplicate: stored.rowCount === 0,
     verification: verified ? "VERIFIED" : "REJECTED",
     inboxStatus: status,
