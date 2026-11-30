@@ -68,5 +68,6 @@ This is a dependent change set. Its pull request targets the OpenReceive foundat
 - The earlier TESTKIT checkout flow was manually exercised: order creation and simulation to `SIMULATED`.
 - That test did not exercise real payment settlement.
 - Commerce Studio v0.1 has automated engine tests for lifecycle transitions and reset behavior.
+- The foundation verification workflow builds `app/Dockerfile.pay-lab` with Docker using `app` as the build context; this validates the isolated image build without deploying it.
 - CI must pass on this branch before any Render deployment.
 - No production service or production database is to be changed.
