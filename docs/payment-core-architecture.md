@@ -28,7 +28,7 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 
 The comparator requires an exact provider match, exact merchant order ID, exact positive safe-integer amount and supported currency. A missing provider-side or intent-side order reference is treated as unavailable evidence, not as a match claim. Only intents in PENDING, PROCESSING or UNKNOWN may reach comparison success; CREATED and terminal/refund/simulated states are rejected. Only the normalized provider status `SETTLED` can produce `READ_ONLY_MATCH`; pending, failed, refunded and unknown provider states remain exceptions.
 
-This layer is deliberately pure and read-only: it does not query providers, persist transaction records, mutate payment intents, or call the state engine. A match is a reconciliation candidate only and still requires independently verified webhook evidence before a PAID transition. Provider-specific lookup URLs, response parsing and status mappings remain unimplemented until confirmed contracts and real sandbox fixtures are available.
+The comparator remains pure and read-only: it does not query providers, persist transaction records, mutate payment intents, or call the state engine. Provider adapters now perform documented GET-only lookups. BTCPay invoice lookup maps exact order metadata, fiat minor units and BTC satoshis; invoice exception statuses fail closed. LNbits lookup maps the documented checking ID, satoshi amount and payment status, but its documented status response does not expose a structured merchant order reference, so a positive match is intentionally impossible until that correlation contract is available. OpenNode Development charge retrieval is implemented as a read-only request, but normalized evidence mapping remains blocked because the publicly readable reference does not expose a sufficiently detailed response schema. A read-only match is only a reconciliation candidate and still requires independently verified webhook evidence before a PAID transition.
 
 ## Safety boundary
 
@@ -46,7 +46,7 @@ This layer is deliberately pure and read-only: it does not query providers, pers
 
 1. Review and merge Provider Registry PR #82 first.
 2. Complete LNbits and OpenNode webhook verification only after their exact provider contracts and signed test fixtures are confirmed.
-3. Implement provider-specific read-only transaction lookup adapters from verified API contracts.
+3. Complete OpenNode response mapping only after a documented response schema and sandbox fixture are available.\n4. Add a structured LNbits merchant-order correlation contract before allowing a positive match.
 4. Add provider invoice creation only after idempotency, expiry and response contracts are tested.
 5. Connect a dedicated checkout and add end-to-end sandbox tests.
 6. Complete security review before production credentials or payment operations are enabled.
@@ -57,7 +57,7 @@ All of these endpoints are mounted after the existing /api/control administrator
 
 - GET /api/control/payments — latest 100 intents.
 - POST /api/control/payments/intents — create or idempotently reuse an internal intent.
-- GET /api/control/payments/:paymentId/events — inspect the event journal.
+- GET /api/control/payments/:paymentId/events — inspect the event journal.\n- GET /api/control/payments/:paymentId/provider-evidence — perform a read-only provider lookup using the stored provider reference and compare evidence; never changes payment state.
 - POST /api/control/payments/:paymentId/transition — administrative non-PAID transitions only; the state machine rejects manual PAID.
 - POST /api/control/payments/reconciliation/run — safe scan-only reconciliation.
 
