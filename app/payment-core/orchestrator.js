@@ -20,6 +20,7 @@ export async function createPaymentIntent(pool,input){
  const v=validatePaymentIntent(input),client=await pool.connect();
  try{
   await client.query("BEGIN");
+  await client.query("SELECT pg_advisory_xact_lock(hashtext($1))",[v.idempotencyKey]);
   const old=await client.query("SELECT * FROM payment_intents WHERE idempotency_key=$1 FOR UPDATE",[v.idempotencyKey]);
   if(old.rowCount){const row=old.rows[0];const same=row.merchant_order_id===v.merchantOrderId&&row.provider_id===v.providerId&&Number(row.amount_minor)===v.amountMinor&&row.currency.trim()===v.currency;
    if(!same) throw Object.assign(new Error("Idempotency key was already used with a different payload."),{code:"IDEMPOTENCY_CONFLICT"});
