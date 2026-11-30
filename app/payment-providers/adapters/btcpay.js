@@ -96,3 +96,85 @@ export async function testBTCPayConnection(config, options = {}) {
     metadata: { serverVersion: server.body.version, storeVerified: true, supportedPaymentMethodCount: server.body.supportedPaymentMethods.length }
   };
 }
+
+
+function minorToProviderAmount(amountMinor, currency) {
+  const precision = currency === "BTC" ? 8 : FIAT_CURRENCIES.has(currency) ? 2 : null;
+  if (precision === null || !Number.isSafeInteger(Number(amountMinor)) || Number(amountMinor) <= 0) {
+    throw Object.assign(new Error("Payment amount cannot be represented safely for BTCPay."), { code: "INVALID_PROVIDER_AMOUNT" });
+  }
+  const value = BigInt(amountMinor);
+  const scale = 10n ** BigInt(precision);
+  const whole = value / scale;
+  const fraction = String(value % scale).padStart(precision, "0");
+  return precision === 0 ? String(whole) : `${whole}.${fraction}`;
+}
+
+export async function createBTCPayInvoice(config, intent, options = {}) {
+  const base = normalizeBaseUrl(config.serverUrl, { allowLocalHttp: options.allowLocalHttp === true });
+  if (!config.apiKey || !config.storeId) {
+    throw Object.assign(new Error("BTCPay API key and Store ID are required."), { code: "NOT_CONFIGURED" });
+  }
+  if (!intent || typeof intent.id !== "string" || typeof intent.merchant_order_id !== "string") {
+    throw Object.assign(new Error("A persisted payment intent is required."), { code: "INVALID_PAYMENT_INTENT" });
+  }
+  const currency = String(intent.currency || "").trim().toUpperCase();
+  const amount = minorToProviderAmount(intent.amount_minor, currency);
+  const url = new URL(`api/v1/stores/${encodeURIComponent(config.storeId)}/invoices`, `${base.toString().replace(/\\/+$/, "")}/`);
+  const fetchImpl = options.fetchImpl || fetch;
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `token ${config.apiKey}`
+      },
+      body: JSON.stringify({
+        amount,
+        currency,
+        metadata: { orderId: intent.merchant_order_id, paymentIntentId: intent.id }
+      }),
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(options.timeoutMs || 8000)
+    });
+  } catch (error) {
+    throw Object.assign(new Error("BTCPay invoice request could not be completed; provider outcome may be unknown."), {
+      code: error?.name === "TimeoutError" || error?.name === "AbortError" ? "TIMEOUT" : "NETWORK_ERROR"
+    });
+  }
+  const raw = await response.text();
+  if (raw.length > 64 * 1024) {
+    throw Object.assign(new Error("BTCPay invoice response exceeded the allowed size."), { code: "RESPONSE_TOO_LARGE", httpStatus: response.status });
+  }
+  let body;
+  try { body = raw ? JSON.parse(raw) : null; }
+  catch { throw Object.assign(new Error("BTCPay returned an invalid invoice response."), { code: "INVALID_JSON", httpStatus: response.status }); }
+  if (!response.ok) {
+    throw Object.assign(new Error("BTCPay rejected invoice creation."), {
+      code: response.status >= 500 || response.status === 429 ? "PROVIDER_HTTP_ERROR" :
+        response.status === 401 ? "AUTHENTICATION_FAILED" :
+        response.status === 403 ? "PERMISSION_DENIED" : "PROVIDER_REQUEST_REJECTED",
+      httpStatus: response.status
+    });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      typeof body.id !== "string" || !body.id.trim() || body.id.length > 160 ||
+      typeof body.checkoutLink !== "string") {
+    throw Object.assign(new Error("BTCPay invoice response does not match the expected create-invoice contract."), {
+      code: "INVALID_RESPONSE_SHAPE", httpStatus: response.status
+    });
+  }
+  let checkout;
+  try { checkout = new URL(body.checkoutLink); }
+  catch { throw Object.assign(new Error("BTCPay checkout URL is invalid."), { code: "INVALID_CHECKOUT_URL" }); }
+  if (checkout.protocol !== "https:" || checkout.origin !== base.origin ||
+      checkout.username || checkout.password || checkout.search || checkout.hash) {
+    throw Object.assign(new Error("BTCPay checkout URL must be HTTPS and remain on the configured server origin."), {
+      code: "INVALID_CHECKOUT_URL"
+    });
+  }
+  return { invoiceId: body.id.trim(), checkoutUrl: checkout.toString(), amount, currency };
+}

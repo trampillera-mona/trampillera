@@ -129,3 +129,17 @@ A provider lookup adapter is ready for review only when:
 - The provider's webhook authentication contract is separately verified; lookup success does not replace webhook verification.
 
 Until these gates are met, the provider remains connectivity-only and reconciliation reports lookup as not implemented.
+
+
+## Provider invoice lifecycle — first implementation gate
+
+- Internal payment intents remain provider-independent. Creating an intent never sends a provider request.
+- An explicit authenticated Control Plane action can create one BTCPay invoice for an eligible BTCPay intent.
+- The adapter uses the Greenfield store-scoped invoice endpoint, integer minor-unit conversion (fiat 2 decimals; BTC 8 decimals), and the merchant order ID as invoice metadata.
+- The returned invoice ID is stored as `payment_intents.provider_reference`; the checkout URL is retained in the separate invoice-attempt journal and returned only to the authenticated Control Plane.
+- Invoice creation attempts are persisted before the outbound request. One attempt per payment intent is enforced. Repeated requests after success return the stored invoice; they do not create a second invoice.
+- Network timeouts, 5xx responses, malformed responses, and persistence failures are treated as ambiguous outcomes. The attempt becomes `UNKNOWN` (or remains `CREATING` if the database is unavailable) and automatic retry is blocked to prevent duplicate invoices.
+- Definitive preflight/authentication/permission/client rejections are recorded as `FAILED`; automatic retry is still disabled in this phase.
+- A successful invoice creation moves the intent from `CREATED` to `PENDING`. It does not mark the payment as paid, initiate a transfer, or bypass webhook verification.
+- LNbits and OpenNode invoice creation remain disabled until their exact create-invoice contracts and fixtures are independently verified.
+- No provider credentials are added to source control. No outbound provider request occurs during tests or deployment.
