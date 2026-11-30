@@ -571,7 +571,7 @@ app.post("/api/control/payments/:paymentId/provider-invoice", asyncRoute(async (
       ["PROVIDER_INVOICE_UNSUPPORTED", "PROVIDER_INVOICE_OUTCOME_UNKNOWN", "PROVIDER_INVOICE_RETRY_DISABLED",
        "PROVIDER_INVOICE_ALREADY_EXISTS", "INVOICE_ATTEMPT_CONFLICT", "PAYMENT_NOT_CREATABLE",
        "INVALID_PAYMENT_TRANSITION", "PAYMENT_INTENT_CHANGED"].includes(error.code) ? 409 :
-      ["NOT_CONFIGURED", "INVALID_PROVIDER_AMOUNT", "INVALID_PAYMENT_INTENT"].includes(error.code) ? 400 : 502;
+      ["NOT_CONFIGURED", "INVALID_BASE_URL", "HTTPS_REQUIRED", "INVALID_PROVIDER_AMOUNT", "INVALID_PAYMENT_INTENT"].includes(error.code) ? 400 : 502;
     res.set("Cache-Control", "no-store");
     res.status(status).json({ error: error.message, code: error.code || "PROVIDER_INVOICE_ERROR" });
   }
