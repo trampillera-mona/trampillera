@@ -61,6 +61,8 @@ Never point live mode at the production portal database. A schema name alone is 
 
 The deployed service currently remains on the earlier OpenReceive foundation branch until a separate manual deployment is approved. Creating or updating this GitHub branch does not deploy it.
 
+This is a dependent change set. Its pull request targets the OpenReceive foundation branch; the foundation verification workflow explicitly includes that branch as a pull-request target.
+
 ## Verification boundaries
 
 - The earlier TESTKIT checkout flow was manually exercised: order creation and simulation to `SIMULATED`.
