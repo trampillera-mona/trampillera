@@ -191,6 +191,7 @@ app.get("/", (_req, res) => {
     "<p>Product: TRAMPILLERA digital test item. Fixed amount: <strong>" + AMOUNT_SATS.toLocaleString("en-US") + " sats</strong>.</p>" +
     '<form method="post" action="/orders">' +
     '<button type="submit">Create payment test order</button></form>' +
+    (MODE === "testkit" ? '<p><a href="/studio">Open Commerce Control Desk →</a></p>' : '') +
     '<p class="muted">Orders expire after 24 hours. Testkit orders are temporary and are cleared when the service restarts.</p>'
   ));
 });
