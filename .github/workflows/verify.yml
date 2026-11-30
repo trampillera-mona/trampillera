@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/origami-maps-planner-foundation]
+    branches: [main, feat/origami-maps-planner-foundation, feat/trampillera-pay-lab-openreceive]
 
 permissions:
   contents: read
