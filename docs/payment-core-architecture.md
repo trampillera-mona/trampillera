@@ -26,7 +26,7 @@ Migration 0006 adds provider-scoped event identity to the payment event journal.
 
 `payment-core/transaction-evidence.js` defines the provider-neutral boundary for a future lookup adapter. It accepts only normalized records containing a registered provider ID, external transaction ID, integer minor-unit amount, supported currency, bounded settlement status and optional observed timestamp.
 
-The comparator requires an exact provider match, exact amount and currency, and—when supplied by the provider—an exact merchant order ID. Only the normalized status `SETTLED` can produce `READ_ONLY_MATCH`; pending, failed, refunded and unknown states remain exceptions. A missing merchant order ID is explicitly treated as unavailable evidence, not as a match claim.
+The comparator requires an exact provider match, exact merchant order ID, exact positive safe-integer amount and supported currency. A missing provider-side or intent-side order reference is treated as unavailable evidence, not as a match claim. Only intents in PENDING, PROCESSING or UNKNOWN may reach comparison success; CREATED and terminal/refund/simulated states are rejected. Only the normalized provider status `SETTLED` can produce `READ_ONLY_MATCH`; pending, failed, refunded and unknown provider states remain exceptions.
 
 This layer is deliberately pure and read-only: it does not query providers, persist transaction records, mutate payment intents, or call the state engine. A match is a reconciliation candidate only and still requires independently verified webhook evidence before a PAID transition. Provider-specific lookup URLs, response parsing and status mappings remain unimplemented until confirmed contracts and real sandbox fixtures are available.
 
