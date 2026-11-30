@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Moon Bay Daisy City · 25 000 · Radial Flower Geometry · Domes & Corridors</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #c8d4dc;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  canvas { display: block; touch-action: none; }
+
+  /* Pure Clean Render mode hides all overlays, HUD, pop-up panels, and dock controls */
+  body.clean-scene #hud,
+  body.clean-scene #sector-banner,
+  body.clean-scene #nav-panel,
+  body.clean-scene #layer-toggles,
+  body.clean-scene #solar-panel,
+  body.clean-scene #dock-toggles,
+  body.clean-scene #instructions,
+  body.clean-scene #fps {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-8px);
+  }
+
+  /* Discreet top-right control to restore UI when Pure Clean Render is active */
+  #clean-restore-btn {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 60;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(6, 12, 22, 0.72);
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    color: #22d3ee;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, background 0.18s ease;
+  }
+  body.clean-scene #clean-restore-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #clean-restore-btn:hover {
+    background: rgba(14, 42, 60, 0.92);
+    color: #ffffff;
+  }
+
+  #hud {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 30;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), transparent);
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .stat {
+    background: rgba(8, 14, 24, 0.88);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #7ec8e3;
+    backdrop-filter: blur(8px);
+  }
+  .stat span { color: #4ade80; font-weight: 700; }
+  .stat.gold span { color: #fbbf24; }
+  .stat.amber span { color: #f59e0b; }
+  .stat-btn {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .stat-btn:hover {
+    border-color: #22d3ee;
+    background: rgba(14, 42, 60, 0.92);
+  }
+  .stat-btn.domes-on {
+    border-color: rgba(34, 211, 238, 0.72);
+    background: rgba(14, 58, 76, 0.9);
+  }
+  .stat-btn.domes-on span { color: #22d3ee; }
+  .stat-btn.domes-off span { color: #94a3b8; }
+
+  #sector-banner {
+    position: fixed;
+    top: 56px; left: 50%;
+    transform: translateX(-50%);
+    color: #22d3ee;
+    font-size: 15px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    z-index: 35;
+    pointer-events: none;
+    text-align: center;
+    background: rgba(6, 12, 24, 0.86);
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    padding: 8px 22px;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  #sector-banner.show { opacity: 1; }
+  #sector-banner .sub {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  /* Compact bottom-left pop-up panel dock and HTML export trigger */
+  #dock-toggles {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 45;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 260px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .dock-pill {
+    padding: 7px 11px;
+    background: rgba(8, 14, 24, 0.9);
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    border-radius: 6px;
+    color: #22d3ee;
+    font-size: 10.5px;
+    letter-spacing: 0.9px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.18s ease;
+  }
+  .dock-pill:hover {
+    background: rgba(14, 42, 60, 0.95);
+    color: #fff;
+    border-color: #67e8f9;
+  }
+  .dock-pill.active-open {
+    background: rgba(34, 211, 238, 0.18);
+    border-color: #22d3ee;
+    color: #e0f2fe;
+  }
+  .dock-pill.gold-pill {
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fbbf24;
+  }
+  .dock-pill.gold-pill.active-open {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: #fbbf24;
+    color: #fef08a;
+  }
+  .dock-pill.dl-pill {
+    border-color: rgba(74, 222, 128, 0.45);
+    color: #4ade80;
+  }
+  .dock-pill.dl-pill:hover {
+    background: rgba(20, 65, 42, 0.9);
+    color: #dcfce7;
+    border-color: #86efac;
+  }
+
+  /* Left Pop-Up Sectors & Vectors Panel */
+  #nav-panel {
+    position: fixed;
+    left: 16px; top: 58px; bottom: 58px;
+    width: 256px;
+    z-index: 40;
+    background: rgba(6, 12, 22, 0.9);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: 10px;
+    padding: 12px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+  #nav-panel.collapsed {
+    transform: translateX(-284px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #nav-panel::-webkit-scrollbar { width: 4px; }
+  #nav-panel::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 2px; }
+
+  .panel-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #22d3ee;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  }
+  .panel-close {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .panel-close:hover {
+    border-color: #22d3ee;
+    color: #fff;
+  }
+
+  .nav-group-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-top: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(30, 58, 95, 0.5);
+  }
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn:hover {
+    border-color: #22d3ee;
+    color: #fff;
+    background: rgba(14, 42, 60, 0.85);
+  }
+  .nav-btn.active {
+    border-color: #22d3ee;
+    background: rgba(34, 211, 238, 0.18);
+    color: #22d3ee;
+    font-weight: 600;
+  }
+  .nav-btn .tag {
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  /* Top-Right Pop-Up Regolith, Domes & Layers Cutaway Panel */
+  #layer-toggles {
+    position: fixed;
+    right: 16px; top: 58px;
+    width: 244px;
+    z-index: 40;
+    background: rgba(6, 12, 22, 0.9);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+  #layer-toggles.collapsed {
+    transform: translateX(272px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #cbd5e1;
+  }
+  .chk-row input { accent-color: #22d3ee; cursor: pointer; }
+  .dust-control {
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(51, 65, 85, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dust-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .dust-label b {
+    color: #22d3ee;
+    font-family: monospace;
+  }
+  input[type="range"].cyan-slider {
+    width: 100%;
+    accent-color: #22d3ee;
+    cursor: pointer;
+    height: 16px;
+  }
+
+  /* Lower-Right Pop-Up Solar & Celestial Mechanics Panel */
+  #solar-panel {
+    position: fixed;
+    right: 16px;
+    top: 292px;
+    width: 274px;
+    max-height: calc(100vh - 348px);
+    overflow-y: auto;
+    z-index: 40;
+    background: rgba(6, 12, 22, 0.9);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    border-radius: 10px;
+    padding: 11px 13px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11px;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+  #solar-panel.collapsed {
+    transform: translateX(305px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #solar-panel::-webkit-scrollbar { width: 4px; }
+  #solar-panel::-webkit-scrollbar-thumb { background: #3b2f16; border-radius: 2px; }
+
+  .solar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fbbf24;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+    padding-bottom: 5px;
+    gap: 6px;
+  }
+  .solar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .solar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #cbd5e1;
+    font-size: 10px;
+  }
+  .solar-label-line b {
+    color: #fbbf24;
+    font-family: monospace;
+    font-size: 10.5px;
+  }
+  input[type="range"].solar-slider {
+    width: 100%;
+    accent-color: #fbbf24;
+    cursor: pointer;
+    height: 16px;
+  }
+  .solar-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+  .solar-btn {
+    padding: 5px 6px;
+    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.16s;
+    text-align: center;
+  }
+  .solar-btn:hover {
+    border-color: #fbbf24;
+    color: #fff;
+    background: rgba(69, 46, 12, 0.55);
+  }
+  .solar-btn.active {
+    border-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.22);
+    color: #fde68a;
+    font-weight: 600;
+  }
+  .solar-btn.wide { grid-column: span 2; }
+
+  .solar-readout {
+    background: rgba(10, 17, 28, 0.88);
+    border: 1px solid rgba(51, 65, 85, 0.65);
+    border-radius: 6px;
+    padding: 7px 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    column-gap: 8px;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .solar-readout span:nth-child(even) {
+    color: #e2e8f0;
+    font-family: monospace;
+    text-align: right;
+  }
+
+  #instructions {
+    position: fixed;
+    bottom: 16px; right: 16px;
+    color: #94a3b8;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    z-index: 30;
+    pointer-events: none;
+    text-align: right;
+    background: rgba(6, 12, 24, 0.86);
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(30, 58, 95, 0.6);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  #start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(ellipse at center, #0a1220 0%, #000 78%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 24px;
+    transition: opacity 0.6s ease;
+  }
+  #start-screen h1 {
+    color: #22d3ee;
+    font-size: 36px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 36px rgba(34, 211, 238, 0.5);
+  }
+  #start-screen h2 {
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  #start-screen .desc {
+    max-width: 780px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .controls-box {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 14px 24px;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: left;
+  }
+  .btn-start {
+    margin-top: 6px;
+    padding: 14px 44px;
+    background: #0a2a2a;
+    border: 2px solid #22d3ee;
+    border-radius: 8px;
+    color: #22d3ee;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.25s;
+  }
+  .btn-start:hover {
+    background: #1a4a4a;
+    box-shadow: 0 0 36px rgba(34, 211, 238, 0.45);
+  }
+
+  #fps {
+    position: fixed;
+    top: 56px; right: 272px;
+    font-size: 10px;
+    color: #64748b;
+    z-index: 30;
+    font-family: monospace;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  @media (max-width: 900px) {
+    #dock-toggles { max-width: calc(100vw - 32px); bottom: 48px; }
+    #instructions { left: 16px; right: 16px; text-align: center; bottom: 10px; }
+    #fps { top: auto; bottom: 84px; right: 16px; }
+    #solar-panel { top: auto; bottom: 92px; max-height: 46vh; }
+  }
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div class="stat">SECTOR <span id="hud-sector">DAISY CITY OVERVIEW</span></div>
+  <div class="stat gold">COORDINATES <span id="hud-coords">X:-280 Y:320 Z:680</span></div>
+  <div class="stat amber">SOLAR <span id="hud-solar">EL +28.5° · 649 W/m²</span></div>
+  <div class="stat">EARTHSHINE <span id="hud-earthshine">42% · PHASE 50%</span></div>
+  <div class="stat stat-btn domes-on" id="hud-domes-btn" title="Toggle Main & Sub Geodesic Domes">DOMES <span id="hud-domes-val">ON</span></div>
+  <div class="stat amber">ENVIRONMENT <span id="hud-pressure">VACUUM</span></div>
+  <div class="stat">CONTROL <span id="hud-mode">OPERATOR (FREE)</span></div>
+</div>
+
+<!-- Discreet restore button visible only during Pure Clean Render mode -->
+<button id="clean-restore-btn" type="button" title="Exit Pure Clean Render (Hotkey: H)">◉ Restore UI [H]</button>
+
+<div id="sector-banner">
+  <div id="banner-title">MOON BAY DAISY CITY</div>
+  <div class="sub" id="banner-sub">Hermetic interiors · Vacuum exterior · Humidity-critical bio</div>
+</div>
+
+<!-- Pop-Up Panel Dock Triggers & HTML Export -->
+<div id="dock-toggles">
+  <button class="dock-pill active-open" id="toggle-nav" type="button">☰ Sectors &amp; Vectors</button>
+  <button class="dock-pill active-open" id="toggle-layers" type="button">◈ Regolith &amp; Domes</button>
+  <button class="dock-pill gold-pill active-open" id="toggle-solar" type="button">☀ Solar &amp; Celestial</button>
+  <button class="dock-pill" id="toggle-clean" type="button">◉ Clean Render [H]</button>
+  <button class="dock-pill dl-pill" id="download-html" type="button">⬇ Save HTML</button>
+</div>
+
+<!-- Left Pop-Up Sectors & Vectors Navigation Panel -->
+<div id="nav-panel">
+  <div class="panel-top-bar">
+    <span>City Sectors &amp; Vectors</span>
+    <button class="panel-close" data-close="nav-panel" type="button">✕</button>
+  </div>
+  <div class="nav-group-title">1. Core Dome &amp; Outer Shield</div>
+  <button class="nav-btn active" data-preset="orbital" type="button">Daisy City Overview <span class="tag">VAC</span></button>
+  <button class="nav-btn" data-preset="regolith_berms" type="button">Outer Shield &amp; Energy Ring <span class="tag">VAC</span></button>
+  <button class="nav-btn" data-preset="command_core" type="button">Central Core Dome <span class="tag">1 ATM</span></button>
+
+  <div class="nav-group-title">2. Petal Domes · Living &amp; Green</div>
+  <button class="nav-btn" data-preset="res_inside" type="button">Petal · Residential <span class="tag">1 ATM</span></button>
+  <button class="nav-btn" data-preset="agro_bay" type="button">Petal · Bio &amp; Parks <span class="tag">HUMID</span></button>
+  <button class="nav-btn" data-preset="rec_mall" type="button">Civic &amp; Guest Petal <span class="tag">1 ATM</span></button>
+
+  <div class="nav-group-title">3. Industry Shafts &amp; Administration</div>
+  <button class="nav-btn" data-preset="ind_inside" type="button">Side Industrial Shafts <span class="tag">MIX</span></button>
+  <button class="nav-btn" data-preset="admin_office" type="button">Admin &amp; MBFC Core <span class="tag">1 ATM</span></button>
+  <button class="nav-btn" data-preset="med_lab" type="button">Medical &amp; Vet Campus <span class="tag">1 ATM</span></button>
+
+  <div class="nav-group-title">4. Corridor Network &amp; Deep Core</div>
+  <button class="nav-btn" data-preset="under_hub" type="button">Underground Corridor Hub <span class="tag">1 ATM</span></button>
+  <button class="nav-btn" data-preset="under_tunnel" type="button">Maglev Petal Links <span class="tag">1 ATM</span></button>
+  <button class="nav-btn" data-preset="under_storage" type="button">Deep Core &amp; Reserves <span class="tag">SEAL</span></button>
+
+  <div class="nav-group-title">5. Expanded Spaceport &amp; Outer Ring</div>
+  <button class="nav-btn" data-preset="spaceport_dock" type="button">Expanded Spaceport <span class="tag">VAC</span></button>
+  <button class="nav-btn" data-preset="ship_inside" type="button">Orbital Liner Terminal <span class="tag">1 ATM</span></button>
+  <button class="nav-btn" data-preset="rover_follow" type="button">Surface &amp; Outer Petals <span class="tag">VAC</span></button>
+</div>
+
+<!-- Top-Right Pop-Up Regolith, Domes & Cutaway Panel -->
+<div id="layer-toggles">
+  <div class="panel-top-bar">
+    <span>Regolith, Domes &amp; Layers</span>
+    <button class="panel-close" data-close="layer-toggles" type="button">✕</button>
+  </div>
+  <label class="chk-row"><input type="checkbox" id="chk-domes" checked> Geodesic Domes (Main &amp; Sub)</label>
+  <label class="chk-row"><input type="checkbox" id="chk-shielding" checked> Regolith Berms &amp; Shields</label>
+  <label class="chk-row"><input type="checkbox" id="chk-ground" checked> Ground (Auto-Cutaway)</label>
+  <label class="chk-row"><input type="checkbox" id="chk-roofs" checked> Module Roofs</label>
+  <label class="chk-row"><input type="checkbox" id="chk-under" checked> Underground Levels</label>
+  <label class="chk-row"><input type="checkbox" id="chk-orbits" checked> Orbital Paths &amp; Axes</label>
+  <label class="chk-row"><input type="checkbox" id="chk-stars"> Faint Stars (Exposure)</label>
+  <div class="dust-control">
+    <div class="dust-label">
+      <span>Regolith Dust Coating</span>
+      <b id="val-dust">45%</b>
+    </div>
+    <input type="range" id="slider-dust" class="cyan-slider" min="0" max="100" step="1" value="45">
+  </div>
+</div>
+
+<!-- Lower-Right Pop-Up Solar & Celestial Mechanics Panel -->
+<div id="solar-panel">
+  <div class="solar-header">
+    <span>Solar &amp; Celestial</span>
+    <span id="solar-phase-tag">MORNING</span>
+    <button class="panel-close" data-close="solar-panel" type="button">✕</button>
+  </div>
+
+  <div class="solar-row">
+    <div class="solar-label-line">
+      <span>Orbital Motion / Time Rate</span>
+      <b id="val-rate">1.0×</b>
+    </div>
+    <input type="range" id="slider-rate" class="solar-slider" min="0" max="25" step="0.25" value="1.0">
+  </div>
+
+  <div class="solar-row">
+    <div class="solar-label-line">
+      <span>Lunar Day Time (00–24h)</span>
+      <b id="val-time">07:12</b>
+    </div>
+    <input type="range" id="slider-time" class="solar-slider" min="0" max="24" step="0.05" value="7.2">
+  </div>
+
+  <div class="solar-row">
+    <div class="solar-label-line">
+      <span>Solar Elevation Angle</span>
+      <b id="val-elevation">+28.5°</b>
+    </div>
+    <input type="range" id="slider-elevation" class="solar-slider" min="-12" max="75" step="0.1" value="28.5">
+  </div>
+
+  <div class="solar-row">
+    <div class="solar-label-line">
+      <span>Solar Azimuth</span>
+      <b id="val-azimuth">064°</b>
+    </div>
+    <input type="range" id="slider-azimuth" class="solar-slider" min="0" max="360" step="0.5" value="64">
+  </div>
+
+  <div class="solar-row">
+    <div class="solar-label-line">
+      <span>Earth Obliquity (23.44° ref)</span>
+      <b id="val-tilt">+23.44°</b>
+    </div>
+    <input type="range" id="slider-tilt" class="solar-slider" min="0" max="35" step="0.05" value="23.44">
+  </div>
+
+  <div class="solar-presets">
+    <button class="solar-btn" data-solar="dawn" type="button">Dawn (4.0°)</button>
+    <button class="solar-btn" data-solar="morning" type="button">Low AM (16.0°)</button>
+    <button class="solar-btn" data-solar="noon" type="button">Solar Noon (52.0°)</button>
+    <button class="solar-btn" data-solar="dusk" type="button">Low PM (6.0°)</button>
+    <button class="solar-btn wide" data-solar="night" type="button">Lunar Night / Earthshine (-6.0°)</button>
+  </div>
+
+  <div class="solar-readout">
+    <span>Earth Orbit / Axial Spin</span>
+    <span id="read-earth-kin">0.0° · 0.0°</span>
+    <span>Moon Orbit (5.14° incl, Tidal)</span>
+    <span id="read-moon-kin">0.0° · TIDAL</span>
+    <span>Irradiance (1361 W/m² ref)</span>
+    <span id="read-irrad">649 W/m²</span>
+    <span>Earth Phase / Earthshine</span>
+    <span id="read-earthshine">50% · 42%</span>
+  </div>
+</div>
+
+<div id="instructions">LMB: Orbit · RMB / Shift+LMB: Pan · Wheel: Zoom · WASD/Arrows: Fly · Q/E/Space/C: Vertical · H: Clean Render</div>
+<div id="fps">-- fps</div>
+
+<div id="start-screen">
+  <h1>MOON BAY DAISY CITY</h1>
+  <h2>25 000 Residents · Radial Flower Geometry</h2>
+  <p class="desc">
+    Permanent lunar city (daisy geometry) for 25 000 people.<br>
+    Outside the domes = hard vacuum. All life exists only inside fully hermetic volumes.<br>
+    Living &amp; Bio petals: Earth-like pressure + controlled humidity (plants need 45–70 % RH).<br>
+    Industrial shafts &amp; spaceport pads: vacuum or low-pressure process zones with airlocks.
+  </p>
+  <div class="controls-box">
+    <b>Left Mouse</b> — orbit &nbsp;&nbsp; <b>Right / Shift+Left</b> — pan &nbsp;&nbsp; <b>Wheel</b> — zoom<br>
+    <b>WASD / Arrows</b> — fly &nbsp;&nbsp; <b>Q E Space C</b> — vertical &nbsp;&nbsp; <b>Shift</b> — boost &nbsp;&nbsp; <b>H</b> — Clean Render
+  </div>
+  <button class="btn-start" id="start-btn">ENTER THE DAISY CITY</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {
+  EffectComposer,
+  EffectPass,
+  RenderPass,
+  BloomEffect,
+  VignetteEffect,
+  ToneMappingEffect,
+  ToneMappingMode
+} from 'postprocessing';
+
+const IS_MOBILE = /iPhone|iPad|Android/i.test(navigator.userAgent);
+
+// ============================================================
+// 1. RENDERER & POSTPROCESSING PIPELINE (Three.js r187 + PP 6.39.6)
+// ============================================================
+const renderer = new THREE.WebGLRenderer({
+  powerPreference: 'high-performance',
+  antialias: false,
+  stencil: false,
+  depth: true
+});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1.5 : 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping; // Tone mapping handled in postprocessing pass
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010308);
+scene.fog = new THREE.FogExp2(0x02040a, 0.00022);
+
+// Near plane (0.15) allows close inspection inside cabins, tunnels, and airlocks
+const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.15, 18000);
+camera.position.set(-280, 320, 680);
+
+const composer = new EffectComposer(renderer, {
+  frameBufferType: THREE.HalfFloatType,
+  multisampling: IS_MOBILE ? 0 : 4
+});
+composer.addPass(new RenderPass(scene, camera));
+
+const bloomEffect = new BloomEffect({
+  intensity: 0.72,
+  luminanceThreshold: 0.78,
+  luminanceSmoothing: 0.32,
+  mipmapBlur: true,
+  radius: 0.52
+});
+const vignetteEffect = new VignetteEffect({ offset: 0.24, darkness: 0.62 });
+const toneMappingEffect = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
+
+composer.addPass(new EffectPass(camera, bloomEffect, vignetteEffect, toneMappingEffect));
+
+// ============================================================
+// 2. OPERATOR CAMERA CONTROLS (OrbitControls + Free WASD/QE Flight)
+// ============================================================
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.065;
+controls.screenSpacePanning = true;
+controls.minDistance = 0.3;
+controls.maxDistance = 3600;
+controls.maxPolarAngle = Math.PI * 0.98;
+controls.zoomSpeed = 1.25;
+controls.panSpeed = 1.15;
+controls.rotateSpeed = 0.85;
+controls.target.set(0, 6, 0);
+
+// Cancel any automated vector flight immediately when the operator interacts
+let flightTween = null;
+function cancelAutoFlight() {
+  if (flightTween) {
+    flightTween = null;
+    document.getElementById('hud-mode').textContent = 'OPERATOR (FREE)';
+  }
+}
+controls.addEventListener('start', cancelAutoFlight);
+renderer.domElement.addEventListener('wheel', cancelAutoFlight, { passive: true });
+
+const keys = {};
+window.addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'KeyH' && !e.repeat) {
+    setCleanRenderMode(!document.body.classList.contains('clean-scene'));
+  }
+  if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'Space', 'KeyC', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+    cancelAutoFlight();
+  }
+});
+window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+// ============================================================
+// 3. PROCEDURAL NASA-STYLE LUNAR REGOLITH, EJECTA & ROCK TEXTURES
+// ============================================================
+function createLunarRegolithTextures() {
+  const size = 1024;
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = size;
+  colorCanvas.height = size;
+  const cCtx = colorCanvas.getContext('2d');
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bCtx = bumpCanvas.getContext('2d');
+
+  const roughCanvas = document.createElement('canvas');
+  roughCanvas.width = size;
+  roughCanvas.height = size;
+  const rCtx = roughCanvas.getContext('2d');
+
+  cCtx.fillStyle = '#73767e';
+  cCtx.fillRect(0, 0, size, size);
+
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, size, size);
+
+  rCtx.fillStyle = '#f0f0f0';
+  rCtx.fillRect(0, 0, size, size);
+
+  let seed = 88421;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  // Multi-scale regolith mare/highland patches and subtle albedo variations
+  for (let i = 0; i < 480; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const rad = 10 + rand() * 92;
+    const bright = rand() > 0.52;
+
+    const gradC = cCtx.createRadialGradient(x, y, rad * 0.05, x, y, rad);
+    if (bright) {
+      gradC.addColorStop(0, 'rgba(154, 157, 166, 0.13)');
+      gradC.addColorStop(1, 'rgba(154, 157, 166, 0)');
+    } else {
+      gradC.addColorStop(0, 'rgba(68, 70, 76, 0.17)');
+      gradC.addColorStop(1, 'rgba(68, 70, 76, 0)');
+    }
+    cCtx.fillStyle = gradC;
+    cCtx.beginPath();
+    cCtx.arc(x, y, rad, 0, Math.PI * 2);
+    cCtx.fill();
+
+    const gradB = bCtx.createRadialGradient(x, y, 0, x, y, rad);
+    gradB.addColorStop(0, bright ? 'rgba(168, 168, 168, 0.12)' : 'rgba(92, 92, 92, 0.13)');
+    gradB.addColorStop(1, 'rgba(128, 128, 128, 0)');
+    bCtx.fillStyle = gradB;
+    bCtx.beginPath();
+    bCtx.arc(x, y, rad, 0, Math.PI * 2);
+    bCtx.fill();
+  }
+
+  // Impact craters with raised rims, hummocky ejecta aprons, and ejecta rays
+  for (let c = 0; c < 155; c++) {
+    const cx = rand() * size;
+    const cy = rand() * size;
+    const r = 3 + Math.pow(rand(), 2.15) * 62;
+
+    if (r > 14) {
+      const rayCount = 7 + Math.floor(rand() * 10);
+      for (let k = 0; k < rayCount; k++) {
+        const ang = (k / rayCount) * Math.PI * 2 + (rand() - 0.5) * 0.35;
+        const rayLen = r * (1.6 + rand() * 2.8);
+        const rayGrad = cCtx.createLinearGradient(
+          cx, cy,
+          cx + Math.cos(ang) * rayLen,
+          cy + Math.sin(ang) * rayLen
+        );
+        rayGrad.addColorStop(0, 'rgba(185, 188, 198, 0.17)');
+        rayGrad.addColorStop(0.55, 'rgba(150, 153, 162, 0.07)');
+        rayGrad.addColorStop(1, 'rgba(150, 153, 162, 0)');
+        cCtx.strokeStyle = rayGrad;
+        cCtx.lineWidth = Math.max(1, r * 0.09);
+        cCtx.beginPath();
+        cCtx.moveTo(cx + Math.cos(ang) * r * 0.9, cy + Math.sin(ang) * r * 0.9);
+        cCtx.lineTo(cx + Math.cos(ang) * rayLen, cy + Math.sin(ang) * rayLen);
+        cCtx.stroke();
+      }
+    }
+
+    const cGrad = cCtx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r * 1.45);
+    cGrad.addColorStop(0.0, 'rgba(60, 62, 68, 0.52)');
+    cGrad.addColorStop(0.70, 'rgba(78, 80, 86, 0.28)');
+    cGrad.addColorStop(0.95, 'rgba(178, 181, 190, 0.36)');
+    cGrad.addColorStop(1.0, 'rgba(115, 118, 126, 0)');
+    cCtx.fillStyle = cGrad;
+    cCtx.beginPath();
+    cCtx.arc(cx, cy, r * 1.45, 0, Math.PI * 2);
+    cCtx.fill();
+
+    const bGrad = bCtx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r * 1.42);
+    bGrad.addColorStop(0.0, 'rgba(20, 20, 20, 0.88)');
+    bGrad.addColorStop(0.75, 'rgba(52, 52, 52, 0.55)');
+    bGrad.addColorStop(0.96, 'rgba(240, 240, 240, 0.82)');
+    bGrad.addColorStop(1.0, 'rgba(128, 128, 128, 0)');
+    bCtx.fillStyle = bGrad;
+    bCtx.beginPath();
+    bCtx.arc(cx, cy, r * 1.42, 0, Math.PI * 2);
+    bCtx.fill();
+  }
+
+  // Fine granular regolith micro-grain
+  const cImg = cCtx.getImageData(0, 0, size, size);
+  const bImg = bCtx.getImageData(0, 0, size, size);
+  const rImg = rCtx.getImageData(0, 0, size, size);
+  const cData = cImg.data;
+  const bData = bImg.data;
+  const rData = rImg.data;
+
+  for (let i = 0; i < cData.length; i += 4) {
+    const n = (rand() - 0.5) * 28;
+    const rn = (rand() - 0.5) * 14;
+    cData[i]     = THREE.MathUtils.clamp(cData[i] + n, 36, 214);
+    cData[i + 1] = THREE.MathUtils.clamp(cData[i + 1] + n, 36, 215);
+    cData[i + 2] = THREE.MathUtils.clamp(cData[i + 2] + n * 1.04, 40, 220);
+
+    const bVal = THREE.MathUtils.clamp(bData[i] + n * 1.75, 0, 255);
+    bData[i] = bData[i + 1] = bData[i + 2] = bVal;
+
+    const rVal = THREE.MathUtils.clamp(rData[i] + rn, 220, 255);
+    rData[i] = rData[i + 1] = rData[i + 2] = rVal;
+  }
+
+  cCtx.putImageData(cImg, 0, 0);
+  bCtx.putImageData(bImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(76, 76);
+  map.anisotropy = IS_MOBILE ? 4 : 8;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(76, 76);
+  bumpMap.anisotropy = IS_MOBILE ? 4 : 8;
+
+  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+  roughnessMap.repeat.set(76, 76);
+
+  return { map, bumpMap, roughnessMap };
+}
+
+const lunarTex = createLunarRegolithTextures();
+
+// ============================================================
+// 4. LIGHTING & SHARED MATERIALS (WITH REGOLITH DUST ACCUMULATION)
+// ============================================================
+const hemiLight = new THREE.HemisphereLight(0x88b4dc, 0x1e242e, 0.42);
+scene.add(hemiLight);
+
+const SOLAR_CONSTANT_WM2 = 1361;
+const sunDirection = new THREE.Vector3(0.65, 0.48, 0.59).normalize();
+
+const sunLight = new THREE.DirectionalLight(0xfff6e8, 2.5);
+sunLight.position.copy(sunDirection).multiplyScalar(1400);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(IS_MOBILE ? 1024 : 2048, IS_MOBILE ? 1024 : 2048);
+sunLight.shadow.camera.near = 250;
+sunLight.shadow.camera.far = 3600;
+sunLight.shadow.camera.left = -460;
+sunLight.shadow.camera.right = 460;
+sunLight.shadow.camera.top = 460;
+sunLight.shadow.camera.bottom = -460;
+sunLight.shadow.bias = -0.00018;
+sunLight.shadow.normalBias = 0.03;
+scene.add(sunLight);
+scene.add(sunLight.target);
+
+const earthPos = new THREE.Vector3(-1580, 430, -2100);
+const earthLight = new THREE.DirectionalLight(0x66b0ff, 0.65);
+earthLight.position.copy(earthPos);
+scene.add(earthLight);
+
+function makeMat(color, opts = {}) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    emissive: opts.emissive || 0x000000,
+    emissiveIntensity: opts.emissiveIntensity || 0,
+    roughness: opts.roughness ?? 0.65,
+    metalness: opts.metalness ?? 0.25,
+    map: opts.map || null,
+    bumpMap: opts.bumpMap || null,
+    bumpScale: opts.bumpScale ?? 0.02,
+    roughnessMap: opts.roughnessMap || null,
+    transparent: opts.transparent ?? (opts.opacity !== undefined && opts.opacity < 1),
+    opacity: opts.opacity ?? 1,
+    side: opts.side || THREE.FrontSide,
+    wireframe: !!opts.wireframe,
+    depthWrite: opts.depthWrite ?? true
+  });
+}
+
+const dustUniformRefs = [];
+
+/**
+ * Enhances hardware/structural materials with procedural lunar regolith dust
+ * accumulation near ground level and on upward/exposed surfaces, dynamically
+ * scaled by the operator's Regolith Dust Coating slider.
+ */
+function applyRegolithDustShader(material, dustScale = 0.45, dustHeight = 2.6) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uDustColor = { value: new THREE.Color(0x7d8088) };
+    shader.uniforms.uDustStrength = { value: dustScale };
+    shader.uniforms.uDustHeight = { value: dustHeight };
+    dustUniformRefs.push({ uniform: shader.uniforms.uDustStrength, scale: dustScale });
+
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+         varying vec3 vDustWorldPos;
+         varying vec3 vDustWorldNormal;`
+      )
+      .replace(
+        '#include <worldpos_vertex>',
+        `#include <worldpos_vertex>
+         vec4 dustWp = vec4(transformed, 1.0);
+         #ifdef USE_INSTANCING
+           dustWp = instanceMatrix * dustWp;
+         #endif
+         dustWp = modelMatrix * dustWp;
+         vDustWorldPos = dustWp.xyz;
+         vDustWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+         uniform vec3 uDustColor;
+         uniform float uDustStrength;
+         uniform float uDustHeight;
+         varying vec3 vDustWorldPos;
+         varying vec3 vDustWorldNormal;
+
+         float dustHash(vec3 p) {
+           p = fract(p * vec3(443.897, 441.423, 437.195));
+           p += dot(p, p.yzx + 19.19);
+           return fract((p.x + p.y) * p.z);
+         }`
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+         float baseBand = 1.0 - smoothstep(0.0, uDustHeight, max(0.0, vDustWorldPos.y));
+         float upBand = smoothstep(0.15, 0.95, vDustWorldNormal.y) * 0.45;
+         float grain = dustHash(floor(vDustWorldPos * 3.2)) * 0.25 + 0.75;
+         float dustAmt = clamp((baseBand * 0.85 + upBand) * uDustStrength * grain, 0.0, 0.85);
+         diffuseColor.rgb = mix(diffuseColor.rgb, uDustColor, dustAmt);`
+      )
+      .replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+         float rBase = 1.0 - smoothstep(0.0, uDustHeight, max(0.0, vDustWorldPos.y));
+         roughnessFactor = mix(roughnessFactor, 0.95, clamp(rBase * uDustStrength * 0.85, 0.0, 0.88));`
+      );
+  };
+}
+
+const matRegolith = makeMat(0xb6b9c2, {
+  map: lunarTex.map,
+  bumpMap: lunarTex.bumpMap,
+  bumpScale: 1.65,
+  roughnessMap: lunarTex.roughnessMap,
+  roughness: 0.95,
+  metalness: 0.02,
+  transparent: true,
+  opacity: 1
+});
+
+// Add lunar regolith opposition / grazing-angle micro-relief shading to terrain
+matRegolith.onBeforeCompile = (shader) => {
+  shader.uniforms.uSunDir = { value: sunDirection.clone() };
+  matRegolith.userData.regolithShader = shader;
+
+  shader.vertexShader = shader.vertexShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+       varying vec3 vRegWorldPos;
+       varying vec3 vRegWorldNormal;`
+    )
+    .replace(
+      '#include <worldpos_vertex>',
+      `#include <worldpos_vertex>
+       vec4 regWp = modelMatrix * vec4(transformed, 1.0);
+       vRegWorldPos = regWp.xyz;
+       vRegWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
+    );
+
+  shader.fragmentShader = shader.fragmentShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+       uniform vec3 uSunDir;
+       varying vec3 vRegWorldPos;
+       varying vec3 vRegWorldNormal;
+
+       float regMicroNoise(vec2 p) {
+         vec2 i = floor(p);
+         vec2 f = fract(p);
+         f = f * f * (3.0 - 2.0 * f);
+         float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+         float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+         float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+         float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+         return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+       }`
+    )
+    .replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+       vec3 nReg = normalize(vRegWorldNormal);
+       vec3 vReg = normalize(cameraPosition - vRegWorldPos);
+       vec3 lReg = normalize(uSunDir);
+       float micro = regMicroNoise(vRegWorldPos.xz * 1.45) * 0.65 + regMicroNoise(vRegWorldPos.xz * 5.2) * 0.35;
+       float sunElevFactor = clamp(lReg.y, 0.0, 1.0);
+       float grazingBoost = 1.0 - smoothstep(0.0, 0.35, sunElevFactor);
+       float phaseAlign = max(dot(normalize(vec3(vReg.x, 0.0, vReg.z)), normalize(vec3(lReg.x, 0.0, lReg.z))), 0.0);
+       float oppositionSurge = pow(phaseAlign, 6.0) * grazingBoost * 0.14;
+       float microRelief = (micro - 0.5) * (0.08 + grazingBoost * 0.12);
+       diffuseColor.rgb *= clamp(1.0 + microRelief + oppositionSurge, 0.72, 1.28);`
+    );
+};
+
+const matBermRegolith = makeMat(0x8e919a, {
+  map: lunarTex.map,
+  bumpMap: lunarTex.bumpMap,
+  bumpScale: 1.35,
+  roughness: 0.96,
+  metalness: 0.03,
+  side: THREE.DoubleSide
+});
+
+const matRockBoulder = makeMat(0x787b83, {
+  map: lunarTex.map,
+  bumpMap: lunarTex.bumpMap,
+  bumpScale: 1.2,
+  roughness: 0.95,
+  metalness: 0.04
+});
+applyRegolithDustShader(matRockBoulder, 0.36, 1.5);
+
+// Optional geodesic dome materials (hidden by default until toggled ON)
+const matDomeGlass  = makeMat(0x22d3ee, { emissive: 0x0a3a4a, emissiveIntensity: 0.24, opacity: 0.08, side: THREE.DoubleSide, transparent: true, depthWrite: false });
+const matDomeGrid   = makeMat(0x22d3ee, { emissive: 0x22d3ee, emissiveIntensity: 0.52, wireframe: true, opacity: 0.28, transparent: true, depthWrite: false });
+const matSmallGlass = makeMat(0x4ade80, { emissive: 0x1a5c3a, emissiveIntensity: 0.22, opacity: 0.09, side: THREE.DoubleSide, transparent: true, depthWrite: false });
+const matSmallGrid  = makeMat(0x4ade80, { emissive: 0x4ade80, emissiveIntensity: 0.45, wireframe: true, opacity: 0.30, transparent: true, depthWrite: false });
+const matGoldGlass  = makeMat(0xfbbf24, { emissive: 0x7a5a1a, emissiveIntensity: 0.22, opacity: 0.09, side: THREE.DoubleSide, transparent: true, depthWrite: false });
+const matGoldGrid   = makeMat(0xfbbf24, { emissive: 0xfbbf24, emissiveIntensity: 0.45, wireframe: true, opacity: 0.30, transparent: true, depthWrite: false });
+
+const matWallExt    = makeMat(0x314052, { roughness: 0.62, metalness: 0.42, side: THREE.DoubleSide });
+const matWallInt    = makeMat(0x3f5165, { roughness: 0.55, metalness: 0.28, side: THREE.DoubleSide });
+const matRoof       = makeMat(0x283646, { roughness: 0.58, metalness: 0.48, side: THREE.DoubleSide });
+const matFloorTile  = makeMat(0x26303d, { roughness: 0.62, metalness: 0.2 });
+const matWood       = makeMat(0x7c5334, { roughness: 0.72, metalness: 0.08 });
+const matFabric     = makeMat(0x3b6e8c, { roughness: 0.85, metalness: 0.05 });
+const matWarmLight  = makeMat(0xffdd88, { emissive: 0xffcc66, emissiveIntensity: 1.3 });
+const matCyanLight  = makeMat(0x22d3ee, { emissive: 0x22d3ee, emissiveIntensity: 1.15 });
+const matGreenLight = makeMat(0x4ade80, { emissive: 0x4ade80, emissiveIntensity: 1.15 });
+const matGoldLight  = makeMat(0xfbbf24, { emissive: 0xfbbf24, emissiveIntensity: 1.1 });
+const matAmberLight = makeMat(0xf59e0b, { emissive: 0xf59e0b, emissiveIntensity: 1.1 });
+const matFactory    = makeMat(0x4d5046, { roughness: 0.68, metalness: 0.42, side: THREE.DoubleSide });
+const matMetalDark  = makeMat(0x222830, { roughness: 0.52, metalness: 0.7 });
+const matRadiator   = makeMat(0xcbd5e1, { roughness: 0.38, metalness: 0.65, side: THREE.DoubleSide });
+const matSolarPanel = makeMat(0x13294b, { emissive: 0x091a36, emissiveIntensity: 0.25, roughness: 0.28, metalness: 0.75, side: THREE.DoubleSide });
+const matTunnel     = makeMat(0x232936, { roughness: 0.84, metalness: 0.25, side: THREE.BackSide });
+const matUnderFloor = makeMat(0x161b24, { roughness: 0.78, metalness: 0.3 });
+const matGlassClear = makeMat(0x88e5ff, { opacity: 0.28, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+
+applyRegolithDustShader(matWallExt, 0.45, 2.8);
+applyRegolithDustShader(matRoof, 0.52, 6.5);
+applyRegolithDustShader(matFactory, 0.48, 3.2);
+applyRegolithDustShader(matMetalDark, 0.42, 2.5);
+applyRegolithDustShader(matSolarPanel, 0.28, 3.5);
+
+const surfaceGroup   = new THREE.Group();
+const shieldGroup    = new THREE.Group();
+const domeGroup      = new THREE.Group();
+const interiorGroup  = new THREE.Group();
+const underGroup     = new THREE.Group();
+const orbitVizGroup  = new THREE.Group();
+domeGroup.visible = false; // Toggleable geodesic domes start OFF by default
+scene.add(surfaceGroup, shieldGroup, domeGroup, interiorGroup, underGroup, orbitVizGroup);
+
+// ============================================================
+// 5. WALK-IN MODULES, REGOLITH SHIELDS, RADIATORS & SOLAR ARRAYS
+// ============================================================
+function createWalkInBuilding({
+  parent = interiorGroup,
+  x,
+  y = 0.5,
+  z,
+  w,
+  h,
+  d,
+  rotY = 0,
+  wallMat = matWallExt,
+  doorSide = 'south',
+  hasRoof = true,
+  regolithBerm = false
+}) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.rotation.y = rotY;
+  parent.add(g);
+
+  const t = 0.32;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d), matFloorTile);
+  floor.position.y = 0.11;
+  floor.receiveShadow = true;
+  g.add(floor);
+
+  const ceilLight = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.12, d * 0.18), matWarmLight);
+  ceilLight.position.y = h - 0.15;
+  g.add(ceilLight);
+
+  if (hasRoof) {
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.36, 0.3, d + 0.36), matRoof);
+    roof.position.y = h + 0.15;
+    roof.castShadow = true;
+    roof.receiveShadow = true;
+    roof.userData.isRoof = true;
+    g.add(roof);
+
+    if (regolithBerm) {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 0.85, d * 0.86), matBermRegolith);
+      cap.position.y = h + 0.68;
+      cap.castShadow = true;
+      cap.receiveShadow = true;
+      cap.userData.isShield = true;
+      cap.userData.isRoof = true;
+      g.add(cap);
+    }
+  }
+
+  function addWall(width, height, posX, posZ, rY, hasDoor) {
+    if (!hasDoor) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(width, height, t), wallMat);
+      m.position.set(posX, height / 2, posZ);
+      m.rotation.y = rY;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      g.add(m);
+    } else {
+      const doorW = Math.min(2.4, width * 0.38);
+      const doorH = Math.min(2.6, height * 0.72);
+      const sideW = (width - doorW) / 2;
+      const topH = height - doorH;
+
+      const left = new THREE.Mesh(new THREE.BoxGeometry(sideW, height, t), wallMat);
+      left.position.set(posX - Math.cos(rY) * (doorW / 2 + sideW / 2), height / 2, posZ + Math.sin(rY) * (doorW / 2 + sideW / 2));
+      left.rotation.y = rY;
+      g.add(left);
+
+      const right = new THREE.Mesh(new THREE.BoxGeometry(sideW, height, t), wallMat);
+      right.position.set(posX + Math.cos(rY) * (doorW / 2 + sideW / 2), height / 2, posZ - Math.sin(rY) * (doorW / 2 + sideW / 2));
+      right.rotation.y = rY;
+      g.add(right);
+
+      if (topH > 0.1) {
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW, topH, t), wallMat);
+        lintel.position.set(posX, doorH + topH / 2, posZ);
+        lintel.rotation.y = rY;
+        g.add(lintel);
+      }
+
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.2, 0.12, t + 0.12), matCyanLight);
+      frame.position.set(posX, doorH, posZ);
+      frame.rotation.y = rY;
+      g.add(frame);
+    }
+  }
+
+  addWall(w, h, 0, d / 2, 0, doorSide === 'south');
+  addWall(w, h, 0, -d / 2, 0, doorSide === 'north');
+  addWall(d, h, w / 2, 0, Math.PI / 2, doorSide === 'east');
+  addWall(d, h, -w / 2, 0, Math.PI / 2, doorSide === 'west');
+
+  return g;
+}
+
+function createRegolithBerm(x, z, lenX, lenZ, height = 2.6, rotY = 0) {
+  const bermGroup = new THREE.Group();
+  bermGroup.position.set(x, 0, z);
+  bermGroup.rotation.y = rotY;
+  bermGroup.userData.isShield = true;
+  shieldGroup.add(bermGroup);
+
+  const wallThickness = 3.2;
+  const northBerm = new THREE.Mesh(new THREE.BoxGeometry(lenX + wallThickness * 2, height, wallThickness), matBermRegolith);
+  northBerm.position.set(0, height * 0.45, -(lenZ / 2 + wallThickness * 0.45));
+  northBerm.castShadow = true;
+  northBerm.receiveShadow = true;
+  bermGroup.add(northBerm);
+
+  const southBerm = new THREE.Mesh(new THREE.BoxGeometry(lenX + wallThickness * 2, height, wallThickness), matBermRegolith);
+  southBerm.position.set(0, height * 0.45, (lenZ / 2 + wallThickness * 0.45));
+  southBerm.castShadow = true;
+  southBerm.receiveShadow = true;
+  bermGroup.add(southBerm);
+
+  const westBerm = new THREE.Mesh(new THREE.BoxGeometry(wallThickness, height, lenZ), matBermRegolith);
+  westBerm.position.set(-(lenX / 2 + wallThickness * 0.45), height * 0.45, 0);
+  westBerm.castShadow = true;
+  westBerm.receiveShadow = true;
+  bermGroup.add(westBerm);
+
+  return bermGroup;
+}
+
+function createThermalAndPowerArray(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.2, z);
+  g.rotation.y = rotY;
+  interiorGroup.add(g);
+
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 6.2, 8), matMetalDark);
+  mast.position.y = 3.1;
+  mast.castShadow = true;
+  g.add(mast);
+
+  for (let i = -1; i <= 1; i += 2) {
+    const rad = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 1.4), matRadiator);
+    rad.position.set(i * 2.1, 4.4, 0);
+    rad.rotation.z = i * -0.18;
+    rad.castShadow = true;
+    g.add(rad);
+  }
+
+  const solarWing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.12, 2.2), matSolarPanel);
+  solarWing.position.set(0, 6.3, 0);
+  solarWing.rotation.x = 0.45;
+  solarWing.castShadow = true;
+  g.add(solarWing);
+
+  return g;
+}
+
+// ============================================================
+// 6. LUNAR REGOLITH TERRAIN, MULTI-SCALE CRATERS & BOULDERS
+// ============================================================
+const OUTPOST_CLEAR_R = 148;
+const lunarGeo = new THREE.PlaneGeometry(5200, 5200, 176, 176);
+const lp = lunarGeo.attributes.position;
+
+const terrainCraters = [
+  { x: -240, z: 165, r: 68, depth: 8.5, rim: 3.4 },
+  { x: 195,  z: 185, r: 54, depth: 6.8, rim: 2.7 },
+  { x: -190, z: -210, r: 82, depth: 9.6, rim: 3.8 },
+  { x: 155,  z: -225, r: 46, depth: 5.5, rim: 2.2 },
+  { x: -390, z: -40, r: 105, depth: 11.5, rim: 4.5 },
+  { x: 430,  z: 140, r: 76, depth: 8.2, rim: 3.1 },
+  { x: -95,  z: 330, r: 42, depth: 4.9, rim: 1.9 },
+  { x: 260,  z: -340, r: 92, depth: 10.2, rim: 4.0 }
+];
+
+for (let i = 0; i < lp.count; i++) {
+  const x = lp.getX(i);
+  const y = lp.getY(i);
+  const worldX = x;
+  const worldZ = -y;
+  const radialFromCenter = Math.hypot(worldX, worldZ);
+
+  let h = 0;
+  if (radialFromCenter > OUTPOST_CLEAR_R) {
+    const blend = THREE.MathUtils.smoothstep(radialFromCenter, OUTPOST_CLEAR_R, OUTPOST_CLEAR_R + 65);
+    const wave1 = Math.sin(worldX * 0.0042) * Math.cos(worldZ * 0.0042) * 5.6;
+    const wave2 = Math.sin((worldX + worldZ) * 0.013) * 1.7;
+    const hummock = Math.cos(worldX * 0.031 - worldZ * 0.027) * 0.75;
+    h = (wave1 + wave2 + hummock) * blend;
+
+    for (let c = 0; c < terrainCraters.length; c++) {
+      const cr = terrainCraters[c];
+      const dist = Math.hypot(worldX - cr.x, worldZ - cr.z);
+      const normR = dist / cr.r;
+      if (normR < 1.85) {
+        if (normR < 1.0) {
+          const bowlProfile = 1.0 - normR * normR;
+          h -= cr.depth * bowlProfile * blend;
+        } else {
+          const rimDist = Math.abs(normR - 1.06);
+          const rimProfile = Math.exp(-Math.pow(rimDist / 0.24, 2.0));
+          const ejectaApron = Math.max(0, 1.0 - (normR - 1.0) / 0.85) * 0.22;
+          h += cr.rim * (rimProfile + ejectaApron) * blend;
+        }
+      }
+    }
+  }
+  lp.setZ(i, h);
+}
+lunarGeo.computeVertexNormals();
+const lunar = new THREE.Mesh(lunarGeo, matRegolith);
+lunar.rotation.x = -Math.PI / 2;
+lunar.receiveShadow = true;
+surfaceGroup.add(lunar);
+
+const outpostApron = new THREE.Mesh(
+  new THREE.CircleGeometry(OUTPOST_CLEAR_R, 72),
+  makeMat(0x6e7179, {
+    map: lunarTex.map,
+    bumpMap: lunarTex.bumpMap,
+    bumpScale: 0.65,
+    roughness: 0.94,
+    metalness: 0.04,
+    transparent: true,
+    opacity: 1
+  })
+);
+outpostApron.rotation.x = -Math.PI / 2;
+outpostApron.position.y = 0.08;
+outpostApron.receiveShadow = true;
+surfaceGroup.add(outpostApron);
+
+const craterBowlMat = makeMat(0x7c7f88, {
+  map: lunarTex.map,
+  bumpMap: lunarTex.bumpMap,
+  bumpScale: 1.65,
+  roughness: 0.96,
+  metalness: 0.02,
+  transparent: true,
+  opacity: 1
+});
+const craterRimMat = makeMat(0x9ea2ac, {
+  map: lunarTex.map,
+  bumpMap: lunarTex.bumpMap,
+  bumpScale: 1.35,
+  roughness: 0.95,
+  metalness: 0.03,
+  transparent: true,
+  opacity: 1
+});
+
+for (let i = 0; i < 84; i++) {
+  const r = 3.5 + Math.pow(((i * 73) % 100) / 100, 1.45) * 32;
+  const ang = i * 2.39996;
+  const dist = 178 + ((i * 97) % 1380);
+  const cx = Math.cos(ang) * dist;
+  const cz = Math.sin(ang) * dist;
+
+  const bowl = new THREE.Mesh(new THREE.CircleGeometry(r, 24), craterBowlMat);
+  bowl.rotation.x = -Math.PI / 2;
+  bowl.position.set(cx, 0.25, cz);
+  surfaceGroup.add(bowl);
+
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.98, Math.max(0.24, r * 0.055), 6, 28), craterRimMat);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.set(cx, 0.44, cz);
+  surfaceGroup.add(rim);
+}
+
+const boulderGeo = new THREE.DodecahedronGeometry(1.0, 1);
+const bPos = boulderGeo.attributes.position;
+for (let i = 0; i < bPos.count; i++) {
+  const vx = bPos.getX(i);
+  const vy = bPos.getY(i);
+  const vz = bPos.getZ(i);
+  const facet = 0.78 + 0.36 * Math.abs(Math.sin(vx * 5.1 + vy * 7.3 + vz * 3.7));
+  bPos.setXYZ(i, vx * facet * 1.25, vy * facet * 0.72, vz * facet);
+}
+boulderGeo.computeVertexNormals();
+
+const BOULDER_COUNT = 340;
+const boulderInst = new THREE.InstancedMesh(boulderGeo, matRockBoulder, BOULDER_COUNT);
+boulderInst.castShadow = true;
+boulderInst.receiveShadow = true;
+
+const dummyObj = new THREE.Object3D();
+let bSeed = 918273;
+const bRand = () => {
+  bSeed = (bSeed * 1664525 + 1013904223) % 4294967296;
+  return bSeed / 4294967296;
+};
+
+let placedBoulders = 0;
+for (let attempt = 0; attempt < BOULDER_COUNT * 2 && placedBoulders < BOULDER_COUNT; attempt++) {
+  const ang = bRand() * Math.PI * 2;
+  const radius = 156 + Math.pow(bRand(), 0.85) * 980;
+  const bx = Math.cos(ang) * radius;
+  const bz = Math.sin(ang) * radius;
+
+  if (bx > 130 && bx < 310 && Math.abs(bz + 12) < 18) continue;
+
+  const scale = 0.55 + Math.pow(bRand(), 2.4) * 4.8;
+  dummyObj.position.set(bx, scale * 0.32, bz);
+  dummyObj.rotation.set(bRand() * 0.5, bRand() * Math.PI * 2, bRand() * 0.5);
+  dummyObj.scale.set(scale * (0.8 + bRand() * 0.6), scale * (0.55 + bRand() * 0.45), scale * (0.8 + bRand() * 0.6));
+  dummyObj.updateMatrix();
+  boulderInst.setMatrixAt(placedBoulders++, dummyObj.matrix);
+}
+boulderInst.count = placedBoulders;
+boulderInst.instanceMatrix.needsUpdate = true;
+surfaceGroup.add(boulderInst);
+
+// Optional Main & Sub Geodesic Domes (hidden until toggled ON)
+const mainDomeShell = new THREE.Mesh(
+  new THREE.SphereGeometry(OUTPOST_CLEAR_R, 72, 44, 0, Math.PI * 2, 0, Math.PI / 2),
+  matDomeGlass
+);
+const mainDomeGrid = new THREE.Mesh(
+  new THREE.SphereGeometry(OUTPOST_CLEAR_R * 1.002, 44, 28, 0, Math.PI * 2, 0, Math.PI / 2),
+  matDomeGrid
+);
+domeGroup.add(mainDomeShell, mainDomeGrid);
+
+function addSubDomeShell(x, z, radius, isGold = false) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.25, z);
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(radius, 36, 22, 0, Math.PI * 2, 0, Math.PI / 2), isGold ? matGoldGlass : matSmallGlass);
+  const gr = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.003, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2), isGold ? matGoldGrid : matSmallGrid);
+  g.add(sh, gr);
+  domeGroup.add(g);
+}
+// === Original small sub-domes (kept) ===
+addSubDomeShell(-82, 42, 24, false);
+addSubDomeShell(-52, 84, 19, false);
+addSubDomeShell(80, -76, 22, true);
+addSubDomeShell(70, 80, 18, true);
+
+// ============================================================
+
+// ============================================================
+// DAISY CITY EXPANSION v2
+// Many large domes scattered across the ground
+// Smaller internal domes at different fill stages
+// Dense corridor network
+// Spaceport enlarged ~5x + 3 new launch pads
+// ============================================================
+
+// --- Helper: corridor tube ---
+function addCorridor(x1, z1, x2, z2, radius = 3.2, y = 3.8) {
+  const dx = x2 - x1, dz = z2 - z1;
+  const len = Math.hypot(dx, dz);
+  if (len < 4) return;
+  const tube = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, len, 10, 1, true),
+    matDomeGrid.clone()
+  );
+  tube.material.opacity = 0.32;
+  tube.rotation.z = Math.PI / 2;
+  tube.rotation.y = -Math.atan2(dz, dx);
+  tube.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+  domeGroup.add(tube);
+
+  const core = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius * 0.32, radius * 0.32, len * 0.97, 8, 1, true),
+    matDomeGlass.clone()
+  );
+  core.material.opacity = 0.12;
+  core.rotation.copy(tube.rotation);
+  core.position.copy(tube.position);
+  domeGroup.add(core);
+}
+
+// --- Helper: large outer dome + optional inner small domes at different stages ---
+function addLargeDomeComplex(x, z, outerR, stage = 1, gold = false) {
+  // stage: 1 = almost empty, 2 = partial, 3 = mostly filled, 4 = dense
+  const g = new THREE.Group();
+  g.position.set(x, 0.2, z);
+
+  // Outer shell
+  const shell = new THREE.Mesh(
+    new THREE.SphereGeometry(outerR, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+    gold ? matGoldGlass : matSmallGlass
+  );
+  const grid = new THREE.Mesh(
+    new THREE.SphereGeometry(outerR * 1.004, 26, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+    gold ? matGoldGrid : matSmallGrid
+  );
+  g.add(shell, grid);
+
+  // Inner small domes / structures according to stage
+  const innerCount = stage === 1 ? 1 : stage === 2 ? 2 : stage === 3 ? 4 : 6;
+  for (let i = 0; i < innerCount; i++) {
+    const ang = (i / innerCount) * Math.PI * 2 + (stage * 0.4);
+    const dist = outerR * (0.25 + (i % 3) * 0.12);
+    const ir = outerR * (0.12 + (i % 4) * 0.04);
+    const iy = 0.4 + (i % 2) * 1.8;
+
+    const inner = new THREE.Mesh(
+      new THREE.SphereGeometry(ir, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+      (i % 2 === 0) ? matDomeGlass : matSmallGlass
+    );
+    inner.position.set(Math.cos(ang) * dist, iy, Math.sin(ang) * dist);
+    g.add(inner);
+
+    // small grid for some of them
+    if (i % 2 === 0) {
+      const igrid = new THREE.Mesh(
+        new THREE.SphereGeometry(ir * 1.02, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+        matDomeGrid
+      );
+      igrid.position.copy(inner.position);
+      g.add(igrid);
+    }
+  }
+
+  // Simple floor disc inside
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(outerR * 0.92, 32),
+    matMetalDark
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = 0.15;
+  g.add(floor);
+
+  domeGroup.add(g);
+  return { x, z, r: outerR };
+}
+
+// ========== SCATTERED LARGE DOMES ACROSS THE WHOLE AREA ==========
+const largeDomes = [];
+
+// Inner ring (closer to center)
+largeDomes.push(addLargeDomeComplex(  95,   55, 32, 3, false));
+largeDomes.push(addLargeDomeComplex(  50,  115, 28, 2, true));
+largeDomes.push(addLargeDomeComplex( -70,  105, 30, 4, false));
+largeDomes.push(addLargeDomeComplex(-115,   25, 29, 1, true));
+largeDomes.push(addLargeDomeComplex( -90,  -80, 31, 3, false));
+largeDomes.push(addLargeDomeComplex(  20, -110, 27, 2, true));
+largeDomes.push(addLargeDomeComplex( 100,  -70, 26, 4, false));
+
+// Middle ring
+largeDomes.push(addLargeDomeComplex( 160,   40, 34, 2, false));
+largeDomes.push(addLargeDomeComplex( 130,  140, 30, 3, true));
+largeDomes.push(addLargeDomeComplex( -30,  170, 33, 1, false));
+largeDomes.push(addLargeDomeComplex(-150,  110, 28, 4, true));
+largeDomes.push(addLargeDomeComplex(-175,  -20, 32, 2, false));
+largeDomes.push(addLargeDomeComplex(-140, -130, 29, 3, true));
+largeDomes.push(addLargeDomeComplex(  40, -165, 31, 1, false));
+largeDomes.push(addLargeDomeComplex( 155, -120, 27, 4, true));
+
+// Outer / scattered
+largeDomes.push(addLargeDomeComplex( 210,   90, 36, 3, false));
+largeDomes.push(addLargeDomeComplex( 180, -170, 33, 2, true));
+largeDomes.push(addLargeDomeComplex( -80,  210, 30, 4, false));
+largeDomes.push(addLargeDomeComplex(-200,   60, 35, 1, true));
+largeDomes.push(addLargeDomeComplex(-190, -150, 32, 3, false));
+largeDomes.push(addLargeDomeComplex(  90, -210, 28, 2, true));
+
+// Keep the very original small ones as well
+addSubDomeShell(-82, 42, 24, false);
+addSubDomeShell(-52, 84, 19, false);
+addSubDomeShell(80, -76, 22, true);
+addSubDomeShell(70, 80, 18, true);
+
+// ========== CORRIDOR NETWORK ==========
+// Connect each large dome toward the center
+largeDomes.forEach((d, i) => {
+  const dist = Math.hypot(d.x, d.z);
+  if (dist < 40) return;
+  const nx = d.x / dist, nz = d.z / dist;
+  const startR = 52;
+  const endR = dist - d.r * 0.82;
+  addCorridor(nx * startR, nz * startR, nx * endR, nz * endR, 3.6 + (i % 4) * 0.35, 4.5);
+});
+
+// Cross-links between neighboring domes (create a real network)
+for (let i = 0; i < largeDomes.length; i++) {
+  for (let j = i + 1; j < largeDomes.length; j++) {
+    const a = largeDomes[i], b = largeDomes[j];
+    const dx = b.x - a.x, dz = b.z - a.z;
+    const dist = Math.hypot(dx, dz);
+    // only connect reasonably close ones
+    if (dist > 55 && dist < 145) {
+      // slightly inset so corridors meet the shells
+      const len = dist;
+      const ux = dx / len, uz = dz / len;
+      const rA = a.r * 0.78, rB = b.r * 0.78;
+      addCorridor(
+        a.x + ux * rA, a.z + uz * rA,
+        b.x - ux * rB, b.z - uz * rB,
+        2.8 + (i + j) % 3 * 0.4,
+        5.0 + (i % 3)
+      );
+    }
+  }
+}
+
+
+// ============================================================
+// FULL PRESSURIZED TUNNEL NETWORK
+// All petal domes are interconnected by hermetic corridors.
+// Only a few dedicated AIRLOCK exits remain for:
+//   - EVA researchers / explorers
+//   - Hermetic rovers & pressurized transport going outside
+// ============================================================
+
+// Additional long-range pressurized links (create a dense web)
+const extraLinks = [
+  // Inner ring cross connections
+  [95, 55, 50, 115],
+  [50, 115, -70, 105],
+  [-70, 105, -115, 25],
+  [-115, 25, -90, -80],
+  [-90, -80, 20, -110],
+  [20, -110, 100, -70],
+  [100, -70, 95, 55],
+
+  // Middle ring
+  [160, 40, 130, 140],
+  [130, 140, -30, 170],
+  [-30, 170, -150, 110],
+  [-150, 110, -175, -20],
+  [-175, -20, -140, -130],
+  [-140, -130, 40, -165],
+  [40, -165, 155, -120],
+  [155, -120, 160, 40],
+
+  // Outer ring links
+  [210, 90, 180, -170],
+  [180, -170, -80, 210],
+  [-80, 210, -200, 60],
+  [-200, 60, -190, -150],
+  [-190, -150, 90, -210],
+  [90, -210, 210, 90],
+
+  // Radial spokes from mid to outer
+  [95, 55, 210, 90],
+  [50, 115, 130, 140],
+  [-70, 105, -30, 170],
+  [-115, 25, -200, 60],
+  [-90, -80, -190, -150],
+  [20, -110, 90, -210],
+  [100, -70, 180, -170],
+  [160, 40, 210, 90],
+];
+
+extraLinks.forEach(([x1, z1, x2, z2], i) => {
+  addCorridor(x1, z1, x2, z2, 3.1 + (i % 3) * 0.35, 4.8 + (i % 4) * 0.4);
+});
+
+// Secondary lower-level pressurized utility tunnels (slightly deeper feel)
+extraLinks.slice(0, 12).forEach(([x1, z1, x2, z2], i) => {
+  addCorridor(x1 * 0.92, z1 * 0.92, x2 * 0.92, z2 * 0.92, 2.4, 2.8);
+});
+
+// ============================================================
+// DEDICATED AIRLOCK EXITS (NOT fully connected into the main web)
+// These are the only places researchers exit in suits
+// and hermetic transport drives out into vacuum
+// ============================================================
+
+function addAirlockExit(x, z, dirX, dirZ, length = 22) {
+  // Short corridor stub that ends in an airlock door facing vacuum
+  const len = length;
+  const nx = dirX, nz = dirZ;
+  const x2 = x + nx * len;
+  const z2 = z + nz * len;
+
+  // Pressurized approach tube
+  addCorridor(x, z, x + nx * (len * 0.65), z + nz * (len * 0.65), 3.8, 4.0);
+
+  // Airlock chamber (box)
+  const al = new THREE.Mesh(
+    new THREE.BoxGeometry(7.5, 5.5, 9),
+    matMetalDark
+  );
+  al.position.set(x + nx * (len * 0.78), 3.2, z + nz * (len * 0.78));
+  domeGroup.add(al);
+
+  // Outer door frame (glowing to mark it as airlock)
+  const door = new THREE.Mesh(
+    new THREE.BoxGeometry(5.2, 4.2, 0.6),
+    matAmberLight
+  );
+  door.position.set(x2, 3.0, z2);
+  // face outward
+  door.lookAt(x2 + nx, 3.0, z2 + nz);
+  domeGroup.add(door);
+
+  // Small warning ring on the ground outside
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(4.5, 6.5, 20),
+    matDomeGrid.clone()
+  );
+  ring.material.opacity = 0.5;
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(x2 + nx * 4, 0.3, z2 + nz * 4);
+  domeGroup.add(ring);
+}
+
+// Four main airlock exits at cardinal-ish directions (for explorers + hermetic transport)
+addAirlockExit( 210,   90,  1.0,  0.3, 26);   // East exit near outer petal
+addAirlockExit(-200,   60, -1.0,  0.2, 24);   // West exit
+addAirlockExit( -80,  210,  0.2,  1.0, 25);   // North exit
+addAirlockExit(  90, -210,  0.3, -1.0, 27);   // South exit
+
+// Two extra airlocks dedicated more to vehicle / rover traffic near the spaceport side
+addAirlockExit( 250,  -40,  0.9, -0.4, 22);
+addAirlockExit( 280,   60,  0.85, 0.5, 20);
+
+// ========== INDUSTRIAL SHAFTS (keep + a few more) ==========
+function addIndustrialShaft(x, z, height = 18, radius = 4.5) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.12, height, 12), matMetalDark);
+  shaft.position.y = height / 2;
+  g.add(shaft);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.55, radius * 1.25, 3.0, 10), matMetalDark);
+  head.position.y = height + 1.1;
+  g.add(head);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.4, 0.32, 8, 20), matAmberLight);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = height + 1.1;
+  g.add(ring);
+  for (let i = 0; i < 3; i++) {
+    const box = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.8, 4.5), matMetalDark);
+    const ang = (i / 3) * Math.PI * 2;
+    box.position.set(Math.cos(ang) * (radius + 5), 3.2, Math.sin(ang) * (radius + 5));
+    g.add(box);
+  }
+  const conv = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 13, 8), matMetalDark);
+  conv.rotation.z = Math.PI / 2;
+  conv.position.set(radius + 8.5, 3.8, 0);
+  g.add(conv);
+  domeGroup.add(g);
+}
+
+addIndustrialShaft( 165,   35, 22, 5.2);
+addIndustrialShaft( 145, -110, 19, 4.8);
+addIndustrialShaft(-155,   80, 24, 5.5);
+addIndustrialShaft(-140,  -95, 20, 4.6);
+addIndustrialShaft(  30,  175, 18, 4.4);
+addIndustrialShaft(  95, -165, 21, 5.0);
+addIndustrialShaft( 230,   20, 26, 5.8);   // extra near expanded port
+addIndustrialShaft(-220,  -40, 23, 5.3);
+
+
+// ========== EXPANDED & SPREAD-OUT SPACEPORT + INFRASTRUCTURE ==========
+// Much more spread infrastructure, service buildings, tanks, roads,
+// blue dome near the port, three major launch pads with support
+
+function addPortPad(x, z, size = 18, glowing = true) {
+  const pad = new THREE.Mesh(
+    new THREE.CylinderGeometry(size, size, 0.7, 28),
+    matMetalDark
+  );
+  pad.position.set(x, 0.4, z);
+  domeGroup.add(pad);
+
+  if (glowing) {
+    const glow = new THREE.Mesh(
+      new THREE.RingGeometry(size * 0.62, size * 0.92, 36),
+      matDomeGrid.clone()
+    );
+    glow.material.opacity = 0.45;
+    glow.rotation.x = -Math.PI / 2;
+    glow.position.set(x, 0.85, z);
+    domeGroup.add(glow);
+
+    const inner = new THREE.Mesh(
+      new THREE.RingGeometry(size * 0.18, size * 0.32, 24),
+      matAmberLight
+    );
+    inner.rotation.x = -Math.PI / 2;
+    inner.position.set(x, 0.9, z);
+    domeGroup.add(inner);
+  }
+}
+
+function addLaunchTower(x, z, h = 28) {
+  const tower = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.2, 3.5, h, 8),
+    matMetalDark
+  );
+  tower.position.set(x, h / 2, z);
+  domeGroup.add(tower);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(7, 2.5, 7), matMetalDark);
+  top.position.set(x, h + 1, z);
+  domeGroup.add(top);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 10), matAmberLight);
+  light.position.set(x, h + 3.5, z);
+  domeGroup.add(light);
+}
+
+// Simple service / hangar box
+function addHangar(x, z, w = 18, d = 12, h = 7) {
+  const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matMetalDark);
+  box.position.set(x, h / 2, z);
+  domeGroup.add(box);
+  // roof stripe
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 1.05, 0.4, d * 1.05), matDomeGrid.clone());
+  roof.material.opacity = 0.5;
+  roof.position.set(x, h + 0.3, z);
+  domeGroup.add(roof);
+}
+
+// Cylindrical storage tank
+function addTank(x, z, r = 5, h = 9) {
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 14), matMetalDark);
+  tank.position.set(x, h / 2, z);
+  domeGroup.add(tank);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(r * 0.98, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), matMetalDark);
+  cap.position.set(x, h, z);
+  domeGroup.add(cap);
+}
+
+// --- Main spread-out apron (much larger footprint) ---
+addPortPad(280,   25, 22);
+addPortPad(310,  -30, 16);
+addPortPad(255,  -55, 14);
+
+// Large central apron cluster
+addPortPad(380,   10, 48);
+addPortPad(420,  -60, 36);
+addPortPad(340,  -90, 32);
+addPortPad(450,   40, 28);
+addPortPad(390,  100, 30);
+addPortPad(470,  -15, 24);
+addPortPad(350,   60, 20);
+
+// === THREE MAJOR LAUNCH PADS (spread further out) ===
+addPortPad(520,  -30, 44);   // Alpha
+addPortPad(560,   80, 40);   // Beta
+addPortPad(500, -140, 42);   // Gamma
+
+addLaunchTower(520,  -30, 34);
+addLaunchTower(560,   80, 31);
+addLaunchTower(500, -140, 36);
+
+// Support hangars and service buildings spread around the port
+addHangar(300,   70, 22, 14, 8);
+addHangar(360, -130, 20, 12, 7);
+addHangar(440,  120, 24, 15, 9);
+addHangar(480,  -80, 18, 11, 6.5);
+addHangar(410,   30, 16, 10, 6);
+addHangar(540,  -90, 21, 13, 8);
+
+// Fuel / propellant tanks scattered
+addTank(320,  -10, 6, 11);
+addTank(400,  -40, 5.5, 10);
+addTank(460,   70, 7, 13);
+addTank(490, -160, 6.5, 12);
+addTank(370,  140, 5, 9);
+addTank(550,   20, 8, 14);
+
+// Long service corridors / approach roads from city to port
+addCorridor(160, -40, 340, -30, 4.5, 6.0);
+addCorridor(180,  20, 370,  15, 4.2, 5.8);
+addCorridor(200, -80, 380, -70, 3.8, 5.5);
+addCorridor(250,  50, 420,  40, 4.0, 5.7);
+addCorridor(380,  10, 520, -30, 5.0, 6.5);  // to Alpha
+addCorridor(420, -60, 560,  80, 4.8, 6.2);  // to Beta
+addCorridor(340, -90, 500,-140, 4.6, 6.0);  // to Gamma
+
+// ========== BLUE DOME near the Spaceport (smaller) ==========
+// Distinct cyan/blue smaller dome next to the main port area
+(function addBluePortDome() {
+  const x = 310, z = 55, r = 19;
+  const g = new THREE.Group();
+  g.position.set(x, 0.25, z);
+
+  // Blue glass shell
+  const blueGlass = makeMat(0x38bdf8, {
+    emissive: 0x0ea5e9,
+    emissiveIntensity: 0.28,
+    opacity: 0.11,
+    side: THREE.DoubleSide,
+    transparent: true,
+    depthWrite: false
+  });
+  const blueGrid = makeMat(0x38bdf8, {
+    emissive: 0x38bdf8,
+    emissiveIntensity: 0.55,
+    wireframe: true,
+    opacity: 0.38,
+    transparent: true,
+    depthWrite: false
+  });
+
+  const shell = new THREE.Mesh(
+    new THREE.SphereGeometry(r, 36, 22, 0, Math.PI * 2, 0, Math.PI / 2),
+    blueGlass
+  );
+  const grid = new THREE.Mesh(
+    new THREE.SphereGeometry(r * 1.004, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+    blueGrid
+  );
+  g.add(shell, grid);
+
+  // Small internal structures (partial fill)
+  for (let i = 0; i < 3; i++) {
+    const ang = (i / 3) * Math.PI * 2;
+    const ir = 3.2 + i * 0.6;
+    const inner = new THREE.Mesh(
+      new THREE.SphereGeometry(ir, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+      blueGlass
+    );
+    inner.position.set(Math.cos(ang) * 7, 1.2, Math.sin(ang) * 7);
+    g.add(inner);
+  }
+
+  // Floor
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(r * 0.9, 28), matMetalDark);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = 0.12;
+  g.add(floor);
+
+  domeGroup.add(g);
+
+  // Short corridor from blue dome toward the main apron
+  addCorridor(310, 55, 360, 25, 3.0, 4.8);
+})();
+
+// Extra small support pads around the blue dome
+addPortPad(290,  80, 11, true);
+addPortPad(335,  40, 10, true);
+
+// 7. REGOLITH-BERMED HABITAT MODULES & CREW QUARTERS
+// ============================================================
+createRegolithBerm(-48, -22, 16, 13, 2.8, 0);
+const heroApt = createWalkInBuilding({
+  x: -48, z: -22, w: 12, h: 4.2, d: 9,
+  doorSide: 'east', wallMat: matWallInt, regolithBerm: true
+});
+const bedBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.55, 1.8), matWood);
+bedBase.position.set(-3.8, 0.45, -2.6); heroApt.add(bedBase);
+const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.25, 1.65), matFabric);
+mattress.position.set(-3.8, 0.82, -2.6); heroApt.add(mattress);
+const sofa = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.85, 1.1), matFabric);
+sofa.position.set(-2.5, 0.55, 2.8); heroApt.add(sofa);
+const cTable = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.45, 0.9), matWood);
+cTable.position.set(-2.5, 0.35, 1.3); heroApt.add(cTable);
+const desk = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.8, 1.0), matWood);
+desk.position.set(2.8, 0.5, -3.2); heroApt.add(desk);
+const screen = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.7, 0.08), matCyanLight);
+screen.position.set(2.8, 1.35, -3.4); heroApt.add(screen);
+
+for (let tier = 0; tier < 3; tier++) {
+  const tierY = 0.5 + tier * 4.4;
+  const count = 4 - Math.min(tier, 1);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.PI * 0.85 + (i / count) * Math.PI * 0.72;
+    const r = 64 + tier * 9;
+    const bx = Math.cos(angle) * r;
+    const bz = Math.sin(angle) * r;
+    const mod = createWalkInBuilding({
+      x: bx, y: tierY, z: bz, w: 7.5, h: 4.0, d: 6.0,
+      rotY: -angle, doorSide: 'east', wallMat: matWallInt, regolithBerm: tier === 0
+    });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.6, 1.4), matFabric);
+    b.position.set(-1.5, 0.45, -1.2);
+    mod.add(b);
+  }
+}
+
+// ============================================================
+// 8. CREW MESS, FITNESS BAY, LOUNGE & BIO-FARMS & GREEN BELTSS
+// ============================================================
+const park = new THREE.Mesh(new THREE.CircleGeometry(16, 36), makeMat(0x1b5430, { roughness: 0.92 }));
+park.rotation.x = -Math.PI / 2;
+park.position.set(-18, 0.2, -22);
+interiorGroup.add(park);
+
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, 2.2, 6), matWood);
+  trunk.position.set(-18 + Math.cos(a) * 11, 1.2, -22 + Math.sin(a) * 11);
+  interiorGroup.add(trunk);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(1.8, 4.4, 7), makeMat(0x2d7a42, { roughness: 0.78 }));
+  crown.position.set(-18 + Math.cos(a) * 11, 4.0, -22 + Math.sin(a) * 11);
+  interiorGroup.add(crown);
+}
+
+const pond = new THREE.Mesh(new THREE.CircleGeometry(4.0, 24), makeMat(0x166996, { roughness: 0.18, metalness: 0.35 }));
+pond.rotation.x = -Math.PI / 2;
+pond.position.set(-18, 0.26, -22);
+interiorGroup.add(pond);
+
+createRegolithBerm(-16, 12, 24, 16, 2.4, 0);
+const recMall = createWalkInBuilding({
+  x: -16, z: 12, w: 22, h: 5.2, d: 14,
+  doorSide: 'north', wallMat: matWallInt, regolithBerm: true
+});
+const barCounter = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.1, 1.0), matWood);
+barCounter.position.set(-6.5, 0.65, -4.5);
+recMall.add(barCounter);
+
+const barNeon = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.2, 0.2), matGoldLight);
+barNeon.position.set(-6.5, 2.8, -5.2);
+recMall.add(barNeon);
+
+for (let tx = -8; tx <= -4; tx += 4) {
+  for (let tz = -1.5; tz <= 3.5; tz += 2.5) {
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.12, 12), matWood);
+    tbl.position.set(tx, 0.85, tz);
+    recMall.add(tbl);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, 0.8, 8), matMetalDark);
+    leg.position.set(tx, 0.45, tz);
+    recMall.add(leg);
+  }
+}
+
+for (let sz = -4; sz <= 3; sz += 3.5) {
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 2.4), matGoldLight);
+  shelf.position.set(0, 1.3, sz);
+  recMall.add(shelf);
+}
+
+const gymMatFloor = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.08, 11.5), makeMat(0x1e3a5f, { roughness: 0.9 }));
+gymMatFloor.position.set(6.5, 0.22, 0);
+recMall.add(gymMatFloor);
+
+for (let gz = -4; gz <= 4; gz += 2.6) {
+  const machine = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.2, 0.9), matMetalDark);
+  machine.position.set(5.2, 0.7, gz);
+  recMall.add(machine);
+  const display = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.5, 0.7), matGreenLight);
+  display.position.set(6.1, 1.4, gz);
+  recMall.add(display);
+}
+
+function createShieldedBioBay(x, z, w, d, rotY = 0, accentGold = false) {
+  createRegolithBerm(x, z, w + 3.0, d + 3.0, 2.8, rotY);
+  const bay = createWalkInBuilding({
+    x, z, w, h: 4.8, d, rotY,
+    wallMat: matWallExt, doorSide: 'east', hasRoof: true, regolithBerm: true
+  });
+
+  for (let row = -1; row <= 1; row++) {
+    const cropBed = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.58, 1.4, 1.8),
+      makeMat(0x1f6e43, { emissive: 0x16a34a, emissiveIntensity: 0.35 })
+    );
+    cropBed.position.set(-1.2, 0.9, row * (d * 0.24));
+    bay.add(cropBed);
+
+    const growStrip = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.56, 0.14, 1.5),
+      accentGold ? matGoldLight : matGreenLight
+    );
+    growStrip.position.set(-1.2, 2.4, row * (d * 0.24));
+    bay.add(growStrip);
+  }
+
+  const bioConsole = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 2.4), matMetalDark);
+  bioConsole.position.set(w * 0.28, 0.7, 0);
+  bay.add(bioConsole);
+
+  return bay;
+}
+
+createShieldedBioBay(-82, 42, 20, 16, 0.2, false);
+createShieldedBioBay(-52, 84, 18, 14, -0.3, false);
+createShieldedBioBay(80, -76, 20, 16, 0.4, true);
+createShieldedBioBay(70, 80, 18, 14, -0.4, true);
+
+// ============================================================
+// 9. INDUSTRIAL ZONE, RADIATORS & SOLAR ARRAYS
+// ============================================================
+createRegolithBerm(64, -26, 25, 21, 3.2, 0);
+const heroFactory = createWalkInBuilding({
+  x: 64, z: -26, w: 22, h: 11, d: 18,
+  doorSide: 'west', wallMat: matFactory, regolithBerm: true
+});
+const craneBeam = new THREE.Mesh(new THREE.BoxGeometry(20, 0.7, 0.9), matAmberLight);
+craneBeam.position.set(0, 8.8, -2);
+heroFactory.add(craneBeam);
+
+for (let rz = -5; rz <= 5; rz += 5) {
+  const reactor = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.4, 6.2, 16), matMetalDark);
+  reactor.position.set(4.5, 3.2, rz);
+  heroFactory.add(reactor);
+  const coreGlow = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.6, 16), matAmberLight);
+  coreGlow.position.set(4.5, 3.4, rz);
+  heroFactory.add(coreGlow);
+}
+
+const conveyor = new THREE.Mesh(new THREE.BoxGeometry(12, 1.1, 2.2), matMetalDark);
+conveyor.position.set(-2.5, 0.65, 2.5);
+heroFactory.add(conveyor);
+
+[[76, 14, 16, 9, 14], [62, 42, 18, 10, 14], [92, -8, 14, 8, 16]].forEach(([x, z, w, h, d]) => {
+  const f = createWalkInBuilding({ x, z, w, h, d, doorSide: 'west', wallMat: matFactory, regolithBerm: true });
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, h * 0.65, 12), matMetalDark);
+  tank.position.set(2, h * 0.35, 0);
+  f.add(tank);
+});
+
+createThermalAndPowerArray(36, 56, 0.35);
+createThermalAndPowerArray(-38, 52, -0.4);
+createThermalAndPowerArray(96, 26, 0.15);
+createThermalAndPowerArray(-92, -6, -0.2);
+
+// ============================================================
+// 10. ADMINISTRATION, OFFICES & MEDICAL / RESEARCH CENTER
+// ============================================================
+createRegolithBerm(0, 36, 21, 17, 2.6, 0);
+const adminHQ = createWalkInBuilding({
+  x: 0, z: 36, w: 18, h: 5.5, d: 14,
+  doorSide: 'north', wallMat: matWallExt, regolithBerm: true
+});
+const confTable = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.85, 2.6), matWood);
+confTable.position.set(-2.5, 0.5, 0);
+adminHQ.add(confTable);
+
+const holoMap = new THREE.Mesh(new THREE.SphereGeometry(1.1, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), matCyanLight);
+holoMap.position.set(-2.5, 1.0, 0);
+adminHQ.add(holoMap);
+
+for (let oz = -4; oz <= 4; oz += 4) {
+  const oDesk = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.8, 1.4), matWood);
+  oDesk.position.set(5.2, 0.5, oz);
+  adminHQ.add(oDesk);
+  const mon = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.75, 0.1), matCyanLight);
+  mon.position.set(5.2, 1.35, oz - 0.3);
+  adminHQ.add(mon);
+}
+
+createRegolithBerm(24, -52, 21, 16, 2.6, 0);
+const medCenter = createWalkInBuilding({
+  x: 24, z: -52, w: 18, h: 5.2, d: 13,
+  doorSide: 'south', wallMat: matWallInt, regolithBerm: true
+});
+for (let mx = -5; mx <= 5; mx += 5) {
+  const medPod = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 1.4), matGlassClear);
+  medPod.position.set(mx, 0.85, -3.2);
+  medCenter.add(medPod);
+  const scannerRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.1, 8, 20), matCyanLight);
+  scannerRing.position.set(mx, 1.3, -3.2);
+  medCenter.add(scannerRing);
+}
+
+// ============================================================
+// 11. UNDERGROUND LEVELS (Hub, Maglev Tunnels, Storage & Core)
+// ============================================================
+const underLight = new THREE.PointLight(0x38bdf8, 5.0, 220);
+underLight.position.set(0, -18, 20);
+underGroup.add(underLight);
+
+const stFloor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.4, 32), matUnderFloor);
+stFloor.position.set(0, -25.8, 36);
+underGroup.add(stFloor);
+
+const stCeiling = new THREE.Mesh(new THREE.CircleGeometry(16, 32), matUnderFloor);
+stCeiling.rotation.x = Math.PI / 2;
+stCeiling.position.set(0, -12.5, 36);
+underGroup.add(stCeiling);
+
+const stWall = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 13.5, 32, 1, true), matTunnel);
+stWall.position.set(0, -19.2, 36);
+underGroup.add(stWall);
+
+const stRing = new THREE.Mesh(new THREE.TorusGeometry(15.2, 0.25, 6, 36), matGoldLight);
+stRing.rotation.x = Math.PI / 2;
+stRing.position.set(0, -25.4, 36);
+underGroup.add(stRing);
+
+const maglevTrains = [];
+function createUndergroundTunnel(from, to, radius = 7.2, depthY = -18, hasTrain = false) {
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const len = Math.hypot(dx, dz);
+  const ang = Math.atan2(dz, dx);
+
+  const tun = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 22, 1, true), matTunnel);
+  tun.position.set((from.x + to.x) / 2, depthY, (from.z + to.z) / 2);
+  tun.rotation.z = Math.PI / 2;
+  tun.rotation.y = -ang;
+  underGroup.add(tun);
+
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(len, 0.3, radius * 1.4), matUnderFloor);
+  fl.position.set((from.x + to.x) / 2, depthY - radius + 0.25, (from.z + to.z) / 2);
+  fl.rotation.y = -ang;
+  underGroup.add(fl);
+
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.22, 0.6), matCyanLight);
+  rail.position.set((from.x + to.x) / 2, depthY - radius + 0.5, (from.z + to.z) / 2);
+  rail.rotation.y = -ang;
+  underGroup.add(rail);
+
+  const ceilStrip = new THREE.Mesh(new THREE.BoxGeometry(len, 0.16, 0.28), matCyanLight);
+  ceilStrip.position.set((from.x + to.x) / 2, depthY + radius * 0.85, (from.z + to.z) / 2);
+  ceilStrip.rotation.y = -ang;
+  underGroup.add(ceilStrip);
+
+  const steps = Math.max(4, Math.floor(len / 12));
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.97, 0.22, 6, 18, Math.PI), matMetalDark);
+    rib.rotation.y = Math.PI / 2 + ang;
+    rib.position.set(from.x + dx * t, depthY, from.z + dz * t);
+    underGroup.add(rib);
+  }
+
+  if (hasTrain) {
+    const train = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(11, 2.8, 3.2), matGlassClear);
+    body.position.y = 1.6;
+    train.add(body);
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.6, 3.4), matMetalDark);
+    chassis.position.y = 0.4;
+    train.add(chassis);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.25, 3.5), matGoldLight);
+    nose.position.y = 2.9;
+    train.add(nose);
+    train.userData = { from, to, depthY: depthY - radius + 0.65, t: 0.35, dir: 1 };
+    underGroup.add(train);
+    maglevTrains.push(train);
+  }
+}
+
+createUndergroundTunnel({ x: 0, z: 36 }, { x: -82, z: 42 }, 7.2, -18, true);
+createUndergroundTunnel({ x: 0, z: 36 }, { x: 80, z: -76 }, 7.2, -18, false);
+createUndergroundTunnel({ x: 0, z: 36 }, { x: -18, z: -22 }, 6.2, -18, false);
+createUndergroundTunnel({ x: 0, z: 36 }, { x: 42, z: 18 }, 6.8, -18, false);
+
+const underStorage = createWalkInBuilding({ parent: underGroup, x: 42, y: -24.5, z: 18, w: 24, h: 7.5, d: 18, doorSide: 'west', wallMat: matWallExt });
+for (let sx = -7; sx <= 2; sx += 4.5) {
+  for (let sz = -5; sz <= 5; sz += 5) {
+    const crate1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.2, 3.4), matFactory);
+    crate1.position.set(sx, 1.2, sz);
+    underStorage.add(crate1);
+    const crate2 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.0, 3.2), matGoldLight);
+    crate2.position.set(sx, 3.3, sz);
+    underStorage.add(crate2);
+  }
+}
+
+const fusionCore = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 5.8, 20), matCyanLight);
+fusionCore.position.set(7.5, 3.1, 0);
+underStorage.add(fusionCore);
+
+[[0, 36], [-82, 42], [80, -76], [-18, -22], [42, 18]].forEach(([x, z]) => {
+  const h = 25.5;
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, h, 16, 1, true), matTunnel);
+  s.position.set(x, -12.5, z);
+  underGroup.add(s);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.25, 16), matMetalDark);
+  pad.position.set(x, -25.2, z);
+  underGroup.add(pad);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.12, 6, 20), matCyanLight);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.set(x, -25.0, z);
+  underGroup.add(ring);
+});
+
+// ============================================================
+// 12. SPACEPORT, DOCKS, WAREHOUSES & WALK-IN ORBITAL SHIP
+// ============================================================
+const spaceport = new THREE.Group();
+spaceport.position.set(295, 0, -12);
+interiorGroup.add(spaceport);
+
+const plateau = new THREE.Mesh(new THREE.CylinderGeometry(74, 84, 3.0, 40), matMetalDark);
+plateau.position.y = 1.5;
+plateau.receiveShadow = true;
+spaceport.add(plateau);
+
+const tower = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.4, 21, 10), matWallExt);
+tower.position.set(22, 13.5, 8);
+spaceport.add(tower);
+
+const towerDeck = new THREE.Mesh(new THREE.CylinderGeometry(6.0, 5.2, 3.2, 12), matGlassClear);
+towerDeck.position.set(22, 25.0, 8);
+spaceport.add(towerDeck);
+
+const portWarehouse = createWalkInBuilding({
+  parent: spaceport, x: -24, y: 3.0, z: -12, w: 22, h: 8.5, d: 18,
+  doorSide: 'east', wallMat: matWallExt, regolithBerm: true
+});
+for (let pz = -5; pz <= 5; pz += 5) {
+  const cargo = new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.2, 3.4), matFactory);
+  cargo.position.set(-4, 1.7, pz);
+  portWarehouse.add(cargo);
+  const tag = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 2.8), matAmberLight);
+  tag.position.set(-1.7, 2.2, pz);
+  portWarehouse.add(tag);
+}
+
+[8, -12, -26].forEach((az) => {
+  const al = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 6, 14), matMetalDark);
+  al.rotation.z = Math.PI / 2;
+  al.position.set(-10, 5.2, az);
+  spaceport.add(al);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.2, 6, 18), matAmberLight);
+  ring.rotation.y = Math.PI / 2;
+  ring.position.set(-7, 5.2, az);
+  spaceport.add(ring);
+});
+
+[[34, 24], [48, -12], [18, -32]].forEach(([px, pz]) => {
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.0, 0.4, 24), matMetalDark);
+  pad.position.set(px, 3.2, pz);
+  spaceport.add(pad);
+  const pr = new THREE.Mesh(new THREE.TorusGeometry(8.2, 0.25, 6, 28), matGoldLight);
+  pr.rotation.x = Math.PI / 2;
+  pr.position.set(px, 3.45, pz);
+  spaceport.add(pr);
+});
+
+const shipGroup = new THREE.Group();
+shipGroup.position.set(34, 3.5, 24);
+spaceport.add(shipGroup);
+
+const shipCabin = createWalkInBuilding({
+  parent: shipGroup, x: 0, y: 1.5, z: 0, w: 8.5, h: 3.8, d: 15.0,
+  doorSide: 'south', wallMat: matWallExt, hasRoof: true, regolithBerm: false
+});
+const pilotConsole = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.0, 1.4), matMetalDark);
+pilotConsole.position.set(0, 0.6, -5.8);
+shipCabin.add(pilotConsole);
+
+const pilotHUD = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.9, 0.1), matCyanLight);
+pilotHUD.position.set(0, 1.6, -6.2);
+shipCabin.add(pilotHUD);
+
+for (let sz = -2.5; sz <= 3.5; sz += 3.0) {
+  const seatL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 1.4), matFabric);
+  seatL.position.set(-2.6, 0.7, sz);
+  shipCabin.add(seatL);
+  const seatR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 1.4), matFabric);
+  seatR.position.set(2.6, 0.7, sz);
+  shipCabin.add(seatR);
+}
+
+const wingL = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.4, 5.5), matMetalDark);
+wingL.position.set(-7.2, 2.4, 2.0);
+shipGroup.add(wingL);
+
+const wingR = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.4, 5.5), matMetalDark);
+wingR.position.set(7.2, 2.4, 2.0);
+shipGroup.add(wingR);
+
+[-2.4, 2.4].forEach((tx) => {
+  const thruster = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.5, 2.4, 14), matMetalDark);
+  thruster.rotation.x = Math.PI / 2;
+  thruster.position.set(tx, 3.0, 8.6);
+  shipGroup.add(thruster);
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(1.1, 14), matCyanLight);
+  glow.position.set(tx, 3.0, 9.85);
+  shipGroup.add(glow);
+});
+
+function createRover(x, z) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.6, 2.5), makeMat(0x6e6a58, { roughness: 0.58, metalness: 0.45 }));
+  body.position.y = 1.4;
+  g.add(body);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, 2.1), matGlassClear);
+  cab.position.set(0.7, 2.4, 0);
+  g.add(cab);
+  for (const wx of [-1.5, 1.5]) {
+    for (const wz of [-1.2, 1.2]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.45, 12), matMetalDark);
+      w.rotation.z = Math.PI / 2;
+      w.position.set(wx, 0.6, wz);
+      g.add(w);
+    }
+  }
+  g.position.set(x, 3.0, z);
+  spaceport.add(g);
+  return g;
+}
+
+const heroRover = createRover(46, 8);
+createRover(26, -18);
+
+const shuttles = [];
+function createArterial(from, to) {
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const len = Math.hypot(dx, dz);
+  const ang = Math.atan2(dz, dx);
+
+  const tun = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, len, 18, 1, false), matMetalDark);
+  tun.position.set((from.x + to.x) / 2, 4.4, (from.z + to.z) / 2);
+  tun.rotation.z = Math.PI / 2;
+  tun.rotation.y = -ang;
+  interiorGroup.add(tun);
+
+  const st = new THREE.Mesh(new THREE.BoxGeometry(len, 0.22, 0.25), matCyanLight);
+  st.position.set((from.x + to.x) / 2, 8.9, (from.z + to.z) / 2);
+  st.rotation.y = -ang;
+  interiorGroup.add(st);
+
+  for (let i = 0; i < 3; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.8, 1.8), matGoldLight);
+    s.userData = { t: i / 3, speed: 0.06, from, to };
+    interiorGroup.add(s);
+    shuttles.push(s);
+  }
+}
+
+createArterial({ x: 285, z: -12 }, { x: 112, z: 0 });
+
+// ============================================================
+// 13. CELESTIAL MECHANICS: SUN, EARTH ORBIT & SPIN, TIDALLY LOCKED MOON
+// ============================================================
+const earthUniforms = {
+  uTime:        { value: 0 },
+  uSunDir:      { value: sunDirection.clone() },
+  uAtmoColor:   { value: new THREE.Color(0x4da6ff) },
+  uSunsetColor: { value: new THREE.Color(0xff7b38) }
+};
+
+const earthSurfaceMat = new THREE.ShaderMaterial({
+  uniforms: earthUniforms,
+  vertexShader: /* glsl */ `
+    varying vec3 vLocalPos;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vLocalPos = normalize(position);
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPos = worldPos.xyz;
+      vWorldNormal = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform float uTime;
+    uniform vec3 uSunDir;
+    uniform vec3 uAtmoColor;
+    uniform vec3 uSunsetColor;
+
+    varying vec3 vLocalPos;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+
+    float hash31(vec3 p) {
+      p = fract(p * vec3(443.897, 441.423, 437.195));
+      p += dot(p, p.yzx + 19.19);
+      return fract((p.x + p.y) * p.z);
+    }
+
+    float noise3D(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+
+      float n000 = hash31(i + vec3(0.0, 0.0, 0.0));
+      float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+      float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+      float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+      float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+      float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+      float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+      float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+
+      float nx00 = mix(n000, n100, f.x);
+      float nx10 = mix(n010, n110, f.x);
+      float nx01 = mix(n001, n101, f.x);
+      float nx11 = mix(n011, n111, f.x);
+
+      float nxy0 = mix(nx00, nx10, f.y);
+      float nxy1 = mix(nx01, nx11, f.y);
+
+      return mix(nxy0, nxy1, f.z);
+    }
+
+    float fbm(vec3 p) {
+      float sum = 0.0;
+      float amp = 0.52;
+      float freq = 1.0;
+      for (int i = 0; i < 6; i++) {
+        sum += amp * noise3D(p * freq);
+        freq *= 2.05;
+        amp *= 0.5;
+      }
+      return sum;
+    }
+
+    void main() {
+      vec3 n = normalize(vWorldNormal);
+      vec3 viewDir = normalize(cameraPosition - vWorldPos);
+      vec3 sunDir = normalize(uSunDir);
+
+      vec3 p = vLocalPos * 2.8;
+      float contNoise = fbm(p + vec3(1.4, -0.7, 2.1));
+      float detailNoise = fbm(p * 3.8 - vec3(0.5, 1.2, -0.8));
+      float elev = contNoise + (detailNoise - 0.5) * 0.22;
+
+      float lat = abs(vLocalPos.y);
+      float aridBand = exp(-pow((lat - 0.34) * 5.2, 2.0));
+      float polarIce = smoothstep(0.77, 0.91, lat + (detailNoise - 0.5) * 0.12);
+
+      vec3 deepOcean = vec3(0.015, 0.065, 0.22);
+      vec3 shelfOcean = vec3(0.04, 0.24, 0.46);
+      float landMask = smoothstep(0.51, 0.545, elev);
+      float shallowMask = smoothstep(0.45, 0.515, elev);
+      vec3 oceanCol = mix(deepOcean, shelfOcean, shallowMask);
+
+      vec3 forestCol = vec3(0.06, 0.22, 0.08);
+      vec3 savannaCol = vec3(0.24, 0.26, 0.10);
+      vec3 desertCol = vec3(0.56, 0.44, 0.27);
+      vec3 mountainCol = vec3(0.32, 0.29, 0.26);
+      vec3 snowCol = vec3(0.92, 0.95, 0.98);
+
+      float moisture = fbm(vLocalPos * 4.2 + vec3(-2.3, 0.9, 1.7));
+      float aridity = clamp(aridBand * (1.15 - moisture) + (0.58 - elev) * 0.6, 0.0, 1.0);
+
+      vec3 landCol = mix(forestCol, savannaCol, smoothstep(0.25, 0.65, moisture));
+      landCol = mix(landCol, desertCol, smoothstep(0.35, 0.82, aridity));
+
+      float mountainMask = smoothstep(0.61, 0.74, elev);
+      landCol = mix(landCol, mountainCol, mountainMask);
+      landCol = mix(landCol, snowCol, smoothstep(0.69, 0.80, elev + lat * 0.14));
+      landCol = mix(landCol, snowCol, polarIce);
+
+      vec3 surfaceCol = mix(oceanCol, landCol, landMask);
+
+      vec3 cloudCoord = vLocalPos * 3.4 + vec3(uTime * 0.008, 0.0, -uTime * 0.005);
+      float cloudRaw = fbm(cloudCoord + 0.55 * fbm(cloudCoord * 2.1));
+      float cloudCover = smoothstep(0.52, 0.78, cloudRaw);
+
+      vec3 shadowCoord = cloudCoord - sunDir * 0.035;
+      float cloudShadowRaw = fbm(shadowCoord + 0.55 * fbm(shadowCoord * 2.1));
+      float cloudShadow = smoothstep(0.52, 0.78, cloudShadowRaw) * 0.55;
+
+      float ndotl = dot(n, sunDir);
+      float dayFactor = smoothstep(-0.14, 0.28, ndotl);
+      float terminatorBand = exp(-pow((ndotl + 0.02) * 7.5, 2.0));
+
+      vec3 halfVec = normalize(sunDir + viewDir);
+      float specPower = mix(64.0, 8.0, landMask);
+      float specStrength = (1.0 - landMask) * (1.0 - cloudCover) * smoothstep(0.0, 0.35, ndotl);
+      float specular = pow(max(dot(n, halfVec), 0.0), specPower) * specStrength * 0.65;
+
+      float citySeed = noise3D(vLocalPos * 26.0) * noise3D(vLocalPos * 58.0);
+      float cityMask = landMask * (1.0 - polarIce) * smoothstep(0.24, 0.36, citySeed) * (1.0 - cloudCover * 0.85);
+      float nightFactor = 1.0 - smoothstep(-0.18, 0.08, ndotl);
+      vec3 cityLights = vec3(1.0, 0.72, 0.32) * cityMask * nightFactor * 1.45;
+
+      vec3 litSurface = surfaceCol * (1.0 - cloudShadow) * (0.04 + dayFactor * 1.15);
+      vec3 cloudCol = vec3(0.96, 0.98, 1.0) * (0.03 + dayFactor * 1.18);
+
+      vec3 finalCol = mix(litSurface, cloudCol, cloudCover);
+      finalCol += vec3(1.0, 0.96, 0.88) * specular;
+      finalCol += uSunsetColor * terminatorBand * 0.14;
+      finalCol += cityLights;
+
+      float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 3.4);
+      float rimDay = smoothstep(-0.3, 0.45, ndotl);
+      finalCol += uAtmoColor * fresnel * (0.18 + rimDay * 0.68);
+
+      gl_FragColor = vec4(finalCol, 1.0);
+    }
+  `
+});
+
+const earthAtmoMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uSunDir:    { value: sunDirection.clone() },
+    uAtmoColor: { value: new THREE.Color(0x52adff) }
+  },
+  vertexShader: /* glsl */ `
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPos = worldPos.xyz;
+      vWorldNormal = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform vec3 uSunDir;
+    uniform vec3 uAtmoColor;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec3 n = normalize(vWorldNormal);
+      vec3 v = normalize(cameraPosition - vWorldPos);
+      float ndotv = max(dot(n, v), 0.0);
+      float rim = pow(1.0 - ndotv, 2.8) * smoothstep(0.0, 0.35, ndotv);
+      float sunLit = smoothstep(-0.35, 0.55, dot(n, normalize(uSunDir)));
+      float alpha = clamp(rim * (0.22 + sunLit * 0.78), 0.0, 0.85);
+      gl_FragColor = vec4(uAtmoColor * (0.85 + sunLit * 0.55), alpha);
+    }
+  `,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.FrontSide
+});
+
+const sunSystem = new THREE.Group();
+scene.add(sunSystem);
+
+const SUN_DISTANCE = 3400;
+const sunMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(115, 28, 28),
+  new THREE.MeshBasicMaterial({ color: 0xfff8e7 })
+);
+sunMesh.position.copy(sunDirection).multiplyScalar(SUN_DISTANCE);
+sunSystem.add(sunMesh);
+
+const earthOrbitPlane = new THREE.Group();
+earthOrbitPlane.rotation.z = THREE.MathUtils.degToRad(1.6);
+scene.add(earthOrbitPlane);
+
+const earthAnchor = new THREE.Group();
+earthAnchor.position.copy(earthPos);
+earthOrbitPlane.add(earthAnchor);
+
+const earthTiltGroup = new THREE.Group();
+earthTiltGroup.rotation.z = THREE.MathUtils.degToRad(23.44);
+earthAnchor.add(earthTiltGroup);
+
+const EARTH_R = 235;
+const earthGlobe = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 96, 96), earthSurfaceMat);
+earthTiltGroup.add(earthGlobe);
+
+const earthAtmo = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.045, 72, 72), earthAtmoMat);
+earthTiltGroup.add(earthAtmo);
+
+const earthAxisLine = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.1, 1.1, EARTH_R * 2.55, 8),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
+);
+earthTiltGroup.add(earthAxisLine);
+
+const lunarOrbitPlane = new THREE.Group();
+lunarOrbitPlane.rotation.z = THREE.MathUtils.degToRad(5.14);
+earthAnchor.add(lunarOrbitPlane);
+
+const moonLockGroup = new THREE.Group();
+moonLockGroup.position.set(420, 45, 360);
+lunarOrbitPlane.add(moonLockGroup);
+
+const moonBody = new THREE.Mesh(
+  new THREE.SphereGeometry(56, 36, 36),
+  makeMat(0x9ca0aa, {
+    map: lunarTex.map,
+    bumpMap: lunarTex.bumpMap,
+    bumpScale: 0.8,
+    roughness: 0.95,
+    metalness: 0.03
+  })
+);
+moonLockGroup.add(moonBody);
+
+const earthOrbitRing = new THREE.Mesh(
+  new THREE.RingGeometry(earthPos.length() - 3.5, earthPos.length() + 3.5, 160),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.22 })
+);
+earthOrbitRing.rotation.x = Math.PI / 2;
+earthOrbitPlane.add(earthOrbitRing);
+
+const lunarOrbitRadius = moonLockGroup.position.length();
+const lunarOrbitRing = new THREE.Mesh(
+  new THREE.RingGeometry(lunarOrbitRadius - 2.2, lunarOrbitRadius + 2.2, 128),
+  new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.24 })
+);
+lunarOrbitRing.rotation.x = Math.PI / 2;
+lunarOrbitPlane.add(lunarOrbitRing);
+
+orbitVizGroup.add(earthOrbitRing, lunarOrbitRing, earthAxisLine);
+
+// ============================================================
+// 13B. COUPLED SOLAR, ORBITAL & AXIAL KINEMATICS MODEL
+// ============================================================
+const celestialState = {
+  motionRate: 1.0,
+  orbitPhaseRad: 0.0,
+  earthSpinRad: 0.0,
+  lunarOrbitRad: 0.0,
+  timeHours: 7.2,
+  elevationDeg: 28.5,
+  azimuthDeg: 64.0,
+  inclinationDeg: 23.44
+};
+
+const sliderRate      = document.getElementById('slider-rate');
+const sliderTime      = document.getElementById('slider-time');
+const sliderElevation = document.getElementById('slider-elevation');
+const sliderAzimuth   = document.getElementById('slider-azimuth');
+const sliderTilt      = document.getElementById('slider-tilt');
+
+function formatClock(hours) {
+  const norm = ((hours % 24) + 24) % 24;
+  const hh = Math.floor(norm);
+  const mm = Math.floor((norm - hh) * 60);
+  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
+function setActiveSolarPreset(nameOrNull) {
+  document.querySelectorAll('.solar-btn').forEach((btn) => {
+    btn.classList.toggle('active', nameOrNull !== null && btn.dataset.solar === nameOrNull);
+  });
+}
+
+function syncCelestialTransforms() {
+  earthTiltGroup.rotation.z = THREE.MathUtils.degToRad(celestialState.inclinationDeg);
+  earthOrbitPlane.rotation.y = celestialState.orbitPhaseRad * 0.22;
+  earthGlobe.rotation.y = celestialState.earthSpinRad;
+  lunarOrbitPlane.rotation.y = celestialState.lunarOrbitRad;
+  moonLockGroup.lookAt(earthAnchor.getWorldPosition(new THREE.Vector3()));
+}
+
+function updateSolarLighting() {
+  syncCelestialTransforms();
+
+  const elRad = THREE.MathUtils.degToRad(celestialState.elevationDeg);
+  const azRad = THREE.MathUtils.degToRad(celestialState.azimuthDeg);
+  const obliquityInfluence = THREE.MathUtils.degToRad((celestialState.inclinationDeg - 23.44) * 0.25);
+
+  const cosEl = Math.cos(elRad);
+  const sinEl = Math.sin(elRad);
+  const dir = new THREE.Vector3(
+    Math.sin(azRad) * cosEl,
+    sinEl,
+    Math.cos(azRad) * cosEl
+  );
+
+  const orbitCouplingQuat = new THREE.Quaternion().setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    celestialState.orbitPhaseRad * 0.22
+  );
+  const tiltCouplingQuat = new THREE.Quaternion().setFromAxisAngle(
+    new THREE.Vector3(0, 0, 1),
+    obliquityInfluence
+  );
+  dir.applyQuaternion(tiltCouplingQuat).applyQuaternion(orbitCouplingQuat).normalize();
+  sunDirection.copy(dir);
+
+  if (matRegolith.userData?.regolithShader?.uniforms?.uSunDir) {
+    matRegolith.userData.regolithShader.uniforms.uSunDir.value.copy(sunDirection);
+  }
+
+  sunMesh.position.copy(sunDirection).multiplyScalar(SUN_DISTANCE);
+  sunMesh.visible = celestialState.elevationDeg > -1.2;
+
+  const roverWorldPos = new THREE.Vector3();
+  heroRover.getWorldPosition(roverWorldPos);
+  const blendFactor = THREE.MathUtils.clamp(1.0 - camera.position.distanceTo(roverWorldPos) / 260, 0.0, 0.65);
+  const focusX = THREE.MathUtils.lerp(controls.target.x, roverWorldPos.x, blendFactor);
+  const focusZ = THREE.MathUtils.lerp(controls.target.z, roverWorldPos.z, blendFactor);
+  const shadowFocus = new THREE.Vector3(
+    THREE.MathUtils.clamp(focusX, -180, 360),
+    0,
+    THREE.MathUtils.clamp(focusZ, -180, 180)
+  );
+  sunLight.target.position.copy(shadowFocus);
+  sunLight.target.updateMatrixWorld();
+  sunLight.position.copy(shadowFocus).addScaledVector(sunDirection, 1400);
+
+  const aboveHorizon = Math.max(0, sinEl);
+  const grazingSmooth = THREE.MathUtils.smoothstep(celestialState.elevationDeg, -0.5, 8.0);
+  const glancingFactor = aboveHorizon * grazingSmooth;
+  const irradianceWm2 = Math.round(SOLAR_CONSTANT_WM2 * glancingFactor);
+
+  const baseSunIntensity = 3.15;
+  sunLight.intensity = baseSunIntensity * Math.pow(aboveHorizon, 0.62) * grazingSmooth;
+
+  const lowAngleWarmth = 1.0 - THREE.MathUtils.smoothstep(celestialState.elevationDeg, 0.5, 16.0);
+  const highSunCol = new THREE.Color(0xfff8ec);
+  const lowSunCol  = new THREE.Color(0xffc285);
+  sunLight.color.copy(highSunCol).lerp(lowSunCol, lowAngleWarmth * 0.58);
+
+  sunLight.shadow.bias = THREE.MathUtils.lerp(-0.00052, -0.00014, aboveHorizon);
+  sunLight.shadow.normalBias = THREE.MathUtils.lerp(0.075, 0.02, aboveHorizon);
+
+  const earthWorldPos = earthAnchor.getWorldPosition(new THREE.Vector3());
+  const moonToEarthDir = earthWorldPos.clone().normalize();
+  const phaseCos = THREE.MathUtils.clamp(moonToEarthDir.dot(sunDirection) * 0.5 + 0.5, 0.0, 1.0);
+  const earthPhasePct = Math.round(phaseCos * 100);
+  const nightBlend = 1.0 - grazingSmooth;
+  const earthshineStrength = THREE.MathUtils.lerp(0.32, 1.65, nightBlend * (0.45 + 0.55 * phaseCos));
+  const earthshinePct = Math.round(THREE.MathUtils.clamp((earthshineStrength / 1.65) * 100, 0, 100));
+
+  earthLight.intensity = earthshineStrength;
+  earthLight.color.setRGB(0.34, 0.66, 1.0).lerp(new THREE.Color(0x7cc4ff), phaseCos * 0.45);
+  hemiLight.intensity = THREE.MathUtils.lerp(0.38, 0.64, nightBlend * (0.5 + 0.5 * phaseCos));
+
+  earthUniforms.uSunDir.value.copy(sunDirection);
+  earthLight.position.copy(earthWorldPos);
+
+  let phaseLabel = 'DAYLIGHT';
+  if (celestialState.elevationDeg <= -0.5) phaseLabel = 'LUNAR NIGHT';
+  else if (celestialState.elevationDeg < 8.0) phaseLabel = celestialState.timeHours < 12 ? 'DAWN GRAZE' : 'DUSK GRAZE';
+  else if (celestialState.elevationDeg > 48.0) phaseLabel = 'HIGH NOON';
+
+  const orbitDeg = (((THREE.MathUtils.radToDeg(celestialState.orbitPhaseRad)) % 360) + 360) % 360;
+  const spinDeg  = (((THREE.MathUtils.radToDeg(celestialState.earthSpinRad)) % 360) + 360) % 360;
+  const moonDeg  = (((THREE.MathUtils.radToDeg(celestialState.lunarOrbitRad)) % 360) + 360) % 360;
+
+  document.getElementById('solar-phase-tag').textContent = phaseLabel;
+  document.getElementById('val-rate').textContent = `${celestialState.motionRate.toFixed(2).replace(/\.00$/, '.0')}×`;
+  document.getElementById('val-time').textContent = formatClock(celestialState.timeHours);
+  document.getElementById('val-elevation').textContent = `${celestialState.elevationDeg >= 0 ? '+' : ''}${celestialState.elevationDeg.toFixed(1)}°`;
+  document.getElementById('val-azimuth').textContent = `${String(Math.round(celestialState.azimuthDeg)).padStart(3, '0')}°`;
+  document.getElementById('val-tilt').textContent = `+${celestialState.inclinationDeg.toFixed(2)}°`;
+
+  document.getElementById('read-earth-kin').textContent = `${orbitDeg.toFixed(1)}° · ${spinDeg.toFixed(1)}°`;
+  document.getElementById('read-moon-kin').textContent = `${moonDeg.toFixed(1)}° · TIDAL`;
+  document.getElementById('read-irrad').textContent = `${irradianceWm2} W/m²`;
+  document.getElementById('read-earthshine').textContent = `${earthPhasePct}% · ${earthshinePct}%`;
+
+  const signStr = celestialState.elevationDeg >= 0 ? '+' : '';
+  document.getElementById('hud-solar').textContent = `EL ${signStr}${celestialState.elevationDeg.toFixed(1)}° · ${irradianceWm2} W/m²`;
+  document.getElementById('hud-earthshine').textContent = `${earthshinePct}% · PHASE ${earthPhasePct}%`;
+}
+
+function applyTimeOfDay(hours) {
+  celestialState.timeHours = ((hours % 24) + 24) % 24;
+  const hourAngleRad = ((celestialState.timeHours - 12) / 12) * Math.PI;
+  const obliquityOffset = (celestialState.inclinationDeg - 23.44) * 0.35;
+  const maxPeakElevation = 66.0 + obliquityOffset;
+  const rawEl = Math.cos(hourAngleRad) * (maxPeakElevation + 8.0) - 8.0;
+  celestialState.elevationDeg = THREE.MathUtils.clamp(Number(rawEl.toFixed(1)), -12, 75);
+  celestialState.azimuthDeg = Number((((celestialState.timeHours / 24) * 360) % 360).toFixed(1));
+
+  sliderTime.value = celestialState.timeHours;
+  sliderElevation.value = celestialState.elevationDeg;
+  sliderAzimuth.value = celestialState.azimuthDeg;
+  updateSolarLighting();
+}
+
+sliderRate.addEventListener('input', (e) => {
+  celestialState.motionRate = parseFloat(e.target.value);
+  updateSolarLighting();
+});
+
+sliderTime.addEventListener('input', (e) => {
+  setActiveSolarPreset(null);
+  applyTimeOfDay(parseFloat(e.target.value));
+});
+
+sliderElevation.addEventListener('input', (e) => {
+  setActiveSolarPreset(null);
+  celestialState.elevationDeg = parseFloat(e.target.value);
+  updateSolarLighting();
+});
+
+sliderAzimuth.addEventListener('input', (e) => {
+  setActiveSolarPreset(null);
+  celestialState.azimuthDeg = parseFloat(e.target.value);
+  updateSolarLighting();
+});
+
+sliderTilt.addEventListener('input', (e) => {
+  celestialState.inclinationDeg = parseFloat(e.target.value);
+  updateSolarLighting();
+});
+
+const SOLAR_PRESETS = {
+  dawn:    { time: 6.4,  el: 4.0,  az: 72,  tilt: 23.44 },
+  morning: { time: 8.2,  el: 16.0, az: 95,  tilt: 23.44 },
+  noon:    { time: 12.0, el: 52.0, az: 180, tilt: 23.44 },
+  dusk:    { time: 17.6, el: 6.0,  az: 268, tilt: 23.44 },
+  night:   { time: 0.0,  el: -6.0, az: 0,   tilt: 23.44 }
+};
+
+document.querySelectorAll('.solar-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.solar;
+    const preset = SOLAR_PRESETS[key];
+    if (!preset) return;
+    celestialState.timeHours = preset.time;
+    celestialState.elevationDeg = preset.el;
+    celestialState.azimuthDeg = preset.az;
+    celestialState.inclinationDeg = preset.tilt;
+
+    sliderTime.value = preset.time;
+    sliderElevation.value = preset.el;
+    sliderAzimuth.value = preset.az;
+    sliderTilt.value = preset.tilt;
+
+    setActiveSolarPreset(key);
+    updateSolarLighting();
+  });
+});
+
+updateSolarLighting();
+
+const starGeo = new THREE.BufferGeometry();
+const starCount = 1600;
+const starPos = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount * 3; i += 3) {
+  starPos[i]     = (Math.random() - 0.5) * 12000;
+  starPos[i + 1] = (Math.random() - 0.5) * 12000;
+  starPos[i + 2] = (Math.random() - 0.5) * 12000;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const starPoints = new THREE.Points(
+  starGeo,
+  new THREE.PointsMaterial({ color: 0xdbeafe, size: 1.05, sizeAttenuation: true, transparent: true, opacity: 0.45 })
+);
+starPoints.visible = false;
+scene.add(starPoints);
+
+// ============================================================
+// 14. OPERATOR PRESET VECTORS (All 15 Sectors in English)
+// ============================================================
+const PRESETS = {
+  orbital:        { title: 'DAISY CITY OVERVIEW',           sub: 'Vacuum exterior · All life inside hermetic domes',              pos: [-280, 320, 680],  target: [20, 6, 0] },
+  regolith_berms: { title: 'OUTER SHIELD & ENERGY RING',    sub: 'Vacuum · Radiation berms · No atmosphere',                     pos: [-115, 48, 135],   target: [-25, 4, 8] },
+  command_core:   { title: 'CENTRAL CORE DOME',             sub: 'Hermetic · 1 atm · Clean air · Command & Finance',              pos: [28, 24, 78],      target: [-8, 5, -8] },
+  res_inside:     { title: 'PETAL DOME · RESIDENTIAL',      sub: 'Hermetic · 1 atm · 40–55 % RH · Living quarters',               pos: [-44.5, 2.3, -18.5], target: [-51.0, 1.4, -24.5] },
+  agro_bay:       { title: 'PETAL DOME · BIO & PARKS',      sub: 'Hermetic · High humidity 50–70 % RH · Plants + pets',           pos: [-74, 5.2, 48],    target: [-84, 1.8, 41] },
+  rec_mall:       { title: 'CIVIC & GUEST PETAL',           sub: 'Hermetic · Clean air · Comfort humidity · Public life',         pos: [-16, 2.8, 21.5],  target: [-16, 1.6, 10.5] },
+  ind_inside:     { title: 'SIDE INDUSTRIAL SHAFTS',        sub: 'Mixed · Process vacuum / low pressure + airlocks',              pos: [54.5, 4.2, -26],  target: [68.5, 3.0, -26] },
+  admin_office:   { title: 'ADMIN & MBFC CORE',             sub: 'Hermetic · Clean air · Offices & financial centre',             pos: [0, 2.7, 27.5],    target: [0, 1.6, 37.5] },
+  med_lab:        { title: 'MEDICAL & VET CAMPUS',          sub: 'Hermetic · Sterile / controlled humidity · Humans & pets',      pos: [24, 2.6, -43.5],  target: [24, 1.6, -54.5] },
+  under_hub:      { title: 'UNDERGROUND CORRIDOR HUB',      sub: 'Hermetic tunnels · Pressurized transit between petals',         pos: [9, -20.5, 46],    target: [0, -22.5, 34] },
+  under_tunnel:   { title: 'MAGLEV PETAL LINKS',            sub: 'Hermetic maglev · Full pressure · City arteries',               pos: [-26, -18.2, 39.5],target: [-52, -19.5, 40.5] },
+  under_storage:  { title: 'DEEP CORE & RESERVES',          sub: 'Hermetic / sealed · Energy, water, emergency stores',           pos: [27.5, -21.2, 18], target: [46, -22.0, 18] },
+  spaceport_dock: { title: 'EXPANDED SPACEPORT',            sub: 'Vacuum pads · Airlocks to pressurized terminals',               pos: [288, 12, 12],     target: [272, 6, -14] },
+  ship_inside:    { title: 'ORBITAL LINER TERMINAL',        sub: 'Hermetic after docking · Guest processing',                     pos: [329, 7.2, 33.5],  target: [329, 6.2, 19.5] },
+  rover_follow:   { title: 'SURFACE & OUTER PETALS',        sub: 'Vacuum surface · Suits / pressurized rovers only',              pos: [352, 9.5, 6],     target: [338, 4.5, -4] }
+};
+
+function flyToPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.preset === key);
+  });
+
+  const banner = document.getElementById('sector-banner');
+  document.getElementById('banner-title').textContent = p.title;
+  document.getElementById('banner-sub').textContent = p.sub;
+  banner.classList.add('show');
+  clearTimeout(banner._t);
+  banner._t = setTimeout(() => banner.classList.remove('show'), 2600);
+
+  document.getElementById('hud-sector').textContent = p.title;
+  document.getElementById('hud-mode').textContent = 'VECTOR FLIGHT...';
+
+  flightTween = {
+    startPos: camera.position.clone(),
+    endPos: new THREE.Vector3(...p.pos),
+    startTarget: controls.target.clone(),
+    endTarget: new THREE.Vector3(...p.target),
+    t: 0,
+    duration: 1.35
+  };
+}
+
+document.querySelectorAll('.nav-btn').forEach((btn) => {
+  btn.addEventListener('click', () => flyToPreset(btn.dataset.preset));
+});
+
+// ============================================================
+// 15. POP-UP PANELS, DOMES TOGGLE, PURE CLEAN RENDER & HTML SAVE
+// ============================================================
+const navPanel      = document.getElementById('nav-panel');
+const layerPanel    = document.getElementById('layer-toggles');
+const solarPanel    = document.getElementById('solar-panel');
+
+const btnToggleNav    = document.getElementById('toggle-nav');
+const btnToggleLayers = document.getElementById('toggle-layers');
+const btnToggleSolar  = document.getElementById('toggle-solar');
+const btnToggleClean  = document.getElementById('toggle-clean');
+const btnCleanRestore = document.getElementById('clean-restore-btn');
+const btnDownloadHtml = document.getElementById('download-html');
+const btnHudDomes     = document.getElementById('hud-domes-btn');
+
+const chkDomes      = document.getElementById('chk-domes');
+const chkShielding  = document.getElementById('chk-shielding');
+const chkGround     = document.getElementById('chk-ground');
+const chkRoofs      = document.getElementById('chk-roofs');
+const chkUnder      = document.getElementById('chk-under');
+const chkOrbits     = document.getElementById('chk-orbits');
+const chkStars      = document.getElementById('chk-stars');
+const sliderDust    = document.getElementById('slider-dust');
+
+function syncDockStates() {
+  btnToggleNav.classList.toggle('active-open', !navPanel.classList.contains('collapsed'));
+  btnToggleLayers.classList.toggle('active-open', !layerPanel.classList.contains('collapsed'));
+  btnToggleSolar.classList.toggle('active-open', !solarPanel.classList.contains('collapsed'));
+}
+
+function setPanelCollapsed(panelEl, forceCollapsed) {
+  const next = forceCollapsed !== undefined ? forceCollapsed : !panelEl.classList.contains('collapsed');
+  panelEl.classList.toggle('collapsed', next);
+  syncDockStates();
+}
+
+btnToggleNav.addEventListener('click', () => setPanelCollapsed(navPanel));
+btnToggleLayers.addEventListener('click', () => setPanelCollapsed(layerPanel));
+btnToggleSolar.addEventListener('click', () => setPanelCollapsed(solarPanel));
+
+document.querySelectorAll('.panel-close').forEach((closeBtn) => {
+  closeBtn.addEventListener('click', () => {
+    const targetId = closeBtn.dataset.close;
+    const el = document.getElementById(targetId);
+    if (el) setPanelCollapsed(el, true);
+  });
+});
+
+function setCleanRenderMode(enabled) {
+  const isClean = document.body.classList.toggle('clean-scene', !!enabled);
+  if (isClean) {
+    navPanel.classList.add('collapsed');
+    layerPanel.classList.add('collapsed');
+    solarPanel.classList.add('collapsed');
+    syncDockStates();
+  }
+}
+
+btnToggleClean.addEventListener('click', () => {
+  setCleanRenderMode(!document.body.classList.contains('clean-scene'));
+});
+
+btnCleanRestore.addEventListener('click', () => {
+  setCleanRenderMode(false);
+});
+
+function setDomesEnabled(enabled) {
+  chkDomes.checked = !!enabled;
+  domeGroup.visible = !!enabled;
+  const hudVal = document.getElementById('hud-domes-val');
+  hudVal.textContent = enabled ? 'ON' : 'OFF';
+  btnHudDomes.classList.toggle('domes-on', !!enabled);
+  btnHudDomes.classList.toggle('domes-off', !enabled);
+}
+
+btnHudDomes.addEventListener('click', () => {
+  setDomesEnabled(!chkDomes.checked);
+});
+
+chkDomes.addEventListener('change', () => {
+  setDomesEnabled(chkDomes.checked);
+});
+
+function applyDustLevel(pct) {
+  const factor = THREE.MathUtils.clamp(pct / 100, 0, 1);
+  document.getElementById('val-dust').textContent = `${Math.round(pct)}%`;
+  dustUniformRefs.forEach((ref) => {
+    ref.uniform.value = ref.scale * (factor / 0.45);
+  });
+}
+
+sliderDust.addEventListener('input', (e) => {
+  applyDustLevel(parseFloat(e.target.value));
+});
+applyDustLevel(parseFloat(sliderDust.value));
+
+function applyLayerToggles() {
+  domeGroup.visible = chkDomes.checked;
+  shieldGroup.visible = chkShielding.checked;
+  underGroup.visible = chkUnder.checked;
+  orbitVizGroup.visible = chkOrbits.checked;
+  starPoints.visible = chkStars.checked;
+
+  scene.traverse((obj) => {
+    if (obj.userData?.isShield) obj.visible = chkShielding.checked;
+    if (obj.userData?.isRoof)   obj.visible = chkRoofs.checked && (!obj.userData?.isShield || chkShielding.checked);
+  });
+}
+
+[chkShielding, chkGround, chkRoofs, chkUnder, chkOrbits, chkStars].forEach((el) => {
+  el.addEventListener('change', applyLayerToggles);
+});
+applyLayerToggles();
+setDomesEnabled(true);  // Moon Bay default: domes visible
+
+// Export standalone single-file HTML
+btnDownloadHtml.addEventListener('click', () => {
+  try {
+    const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'moon_bay_daisy_city_explorer.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    const banner = document.getElementById('sector-banner');
+    document.getElementById('banner-title').textContent = 'HTML FILE EXPORTED';
+    document.getElementById('banner-sub').textContent = 'Saved as moon_bay_daisy_city_explorer.html';
+    banner.classList.add('show');
+    clearTimeout(banner._t);
+    banner._t = setTimeout(() => banner.classList.remove('show'), 2200);
+  } catch (_) {
+    // Silent fallback without alert()
+  }
+});
+
+// ============================================================
+// 16. START SCREEN & RESIZE HANDLER
+// ============================================================
+document.getElementById('start-btn').addEventListener('click', () => {
+  const ss = document.getElementById('start-screen');
+  ss.style.opacity = '0';
+  setTimeout(() => { ss.style.display = 'none'; }, 600);
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+// ============================================================
+// 17. MAIN RENDER LOOP
+// ============================================================
+let lastT = performance.now();
+let fpsFrames = 0;
+let fpsTime = 0;
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - lastT) / 1000, 0.05);
+  lastT = now;
+
+  fpsFrames++;
+  fpsTime += dt;
+  if (fpsTime > 0.5) {
+    document.getElementById('fps').textContent = Math.round(fpsFrames / fpsTime) + ' fps';
+    fpsFrames = 0;
+    fpsTime = 0;
+  }
+
+  // Advance Earth orbital revolution, axial spin, and Moon's sidereal/tidal orbit
+  earthUniforms.uTime.value += dt * (0.4 + celestialState.motionRate * 0.6);
+  if (celestialState.motionRate > 0) {
+    const rate = celestialState.motionRate;
+    celestialState.orbitPhaseRad += dt * 0.045 * rate;
+    celestialState.earthSpinRad  += dt * 0.36 * rate;
+    celestialState.lunarOrbitRad += dt * 0.14 * rate;
+
+    celestialState.timeHours = (celestialState.timeHours + dt * 0.35 * rate) % 24;
+    const hourAngleRad = ((celestialState.timeHours - 12) / 12) * Math.PI;
+    const obliquityOffset = (celestialState.inclinationDeg - 23.44) * 0.35;
+    const maxPeakElevation = 66.0 + obliquityOffset;
+    const rawEl = Math.cos(hourAngleRad) * (maxPeakElevation + 8.0) - 8.0;
+    celestialState.elevationDeg = THREE.MathUtils.clamp(Number(rawEl.toFixed(1)), -12, 75);
+    celestialState.azimuthDeg = Number((((celestialState.timeHours / 24) * 360) % 360).toFixed(1));
+
+    sliderTime.value = celestialState.timeHours;
+    sliderElevation.value = celestialState.elevationDeg;
+    sliderAzimuth.value = celestialState.azimuthDeg;
+  }
+
+  // One-shot preset flight transition
+  if (flightTween) {
+    flightTween.t += dt / flightTween.duration;
+    const raw = Math.min(1, flightTween.t);
+    const e = easeInOutCubic(raw);
+    camera.position.lerpVectors(flightTween.startPos, flightTween.endPos, e);
+    controls.target.lerpVectors(flightTween.startTarget, flightTween.endTarget, e);
+    if (raw >= 1) {
+      flightTween = null;
+      document.getElementById('hud-mode').textContent = 'OPERATOR (FREE)';
+    }
+  }
+
+  // Free operator flight with WASD / Arrows / Q / E / Space / C
+  const distToTarget = camera.position.distanceTo(controls.target);
+  const boost = (keys['ShiftLeft'] || keys['ShiftRight']) ? 2.4 : 1.0;
+  const moveSpeed = Math.max(8, Math.min(260, distToTarget * 1.15)) * boost * dt;
+
+  const forward = new THREE.Vector3();
+  camera.getWorldDirection(forward);
+  forward.y = 0;
+  if (forward.lengthSq() > 0.0001) forward.normalize();
+  const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+
+  const moveDelta = new THREE.Vector3();
+  if (keys['KeyW'] || keys['ArrowUp'])    moveDelta.addScaledVector(forward, moveSpeed);
+  if (keys['KeyS'] || keys['ArrowDown'])  moveDelta.addScaledVector(forward, -moveSpeed);
+  if (keys['KeyD'] || keys['ArrowRight']) moveDelta.addScaledVector(right, moveSpeed);
+  if (keys['KeyA'] || keys['ArrowLeft'])  moveDelta.addScaledVector(right, -moveSpeed);
+  if (keys['KeyE'] || keys['Space'])      moveDelta.y += moveSpeed * 0.85;
+  if (keys['KeyQ'] || keys['KeyC'])       moveDelta.y -= moveSpeed * 0.85;
+
+  if (moveDelta.lengthSq() > 0) {
+    camera.position.add(moveDelta);
+    controls.target.add(moveDelta);
+  }
+
+  controls.update();
+
+  // Keep celestial transforms, solar/Earthshine lighting & shadow frustum synchronized
+  updateSolarLighting();
+
+  // Automatic lunar surface cutaway when operator descends underground
+  if (chkGround.checked) {
+    const camY = Math.min(camera.position.y, controls.target.y + 4);
+    const underFactor = THREE.MathUtils.clamp((1.5 - camY) / 4.5, 0, 1);
+    const surfAlpha = 1 - underFactor;
+    matRegolith.opacity = surfAlpha;
+    outpostApron.material.opacity = surfAlpha;
+    craterBowlMat.opacity = surfAlpha;
+    craterRimMat.opacity = surfAlpha;
+    surfaceGroup.visible = surfAlpha > 0.03;
+  } else {
+    surfaceGroup.visible = false;
+  }
+
+  // Update HUD telemetry
+  const cx = Math.round(camera.position.x);
+  const cy = Math.round(camera.position.y);
+  const cz = Math.round(camera.position.z);
+  document.getElementById('hud-coords').textContent = `X:${cx} Y:${cy} Z:${cz}`;
+
+  const radialDist = Math.hypot(camera.position.x, camera.position.z);
+  const insidePressurizedZone = (radialDist < OUTPOST_CLEAR_R && cy >= 0 && cy < 18) || cy < -1.0;
+  document.getElementById('hud-pressure').textContent = insidePressurizedZone ? '1 ATM (PRESSURIZED)' : 'VACUUM';
+
+  // Animate arterial transfer pods and underground maglev train
+  shuttles.forEach((s) => {
+    s.userData.t = (s.userData.t + s.userData.speed * dt) % 1;
+    const t = s.userData.t;
+    const f = s.userData.from;
+    const to = s.userData.to;
+    s.position.set(f.x + (to.x - f.x) * t, 4.4, f.z + (to.z - f.z) * t);
+    s.rotation.y = -Math.atan2(to.z - f.z, to.x - f.x);
+  });
+
+  maglevTrains.forEach((tr) => {
+    tr.userData.t += dt * 0.14 * tr.userData.dir;
+    if (tr.userData.t > 0.88) tr.userData.dir = -1;
+    if (tr.userData.t < 0.12) tr.userData.dir = 1;
+    const { from, to, depthY, t } = tr.userData;
+    tr.position.set(from.x + (to.x - from.x) * t, depthY, from.z + (to.z - from.z) * t);
+    tr.rotation.y = -Math.atan2(to.z - from.z, to.x - from.x);
+  });
+
+  composer.render();
+}
+
+animate(performance.now());
+</script>
+</body>
+</html>
