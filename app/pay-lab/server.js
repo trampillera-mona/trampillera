@@ -8,6 +8,7 @@ import { openReceiveExpress } from "@openreceive/express";
 import { paymentsSchemaSql } from "@openreceive/http";
 import { nextOrderStatus } from "./status.js";
 import { CommerceLab } from "./engine.js";
+import { MemoryPaymentRepository, PaymentCore, PostgresPaymentRepository } from "./payment-core.js";
 
 const { Pool } = pg;
 const PORT = Number(process.env.PORT || 3000);
@@ -60,13 +61,19 @@ if (MODE === "live") {
   await pool.query(paymentsSchemaSql("postgres"));
 }
 
-async function createOrder(id) {
+const paymentRepository = MODE === "live"
+  ? new PostgresPaymentRepository(pool, SCHEMA)
+  : new MemoryPaymentRepository();
+if (MODE === "live") await paymentRepository.ensureSchema();
+const paymentCore = new PaymentCore({ repository: paymentRepository });
+
+async function createOrder(id, productKey = "trampillera-test-item", amountSats = AMOUNT_SATS) {
   if (MODE === "testkit") {
     const now = Date.now();
     testOrders.set(id, {
       id,
-      product_key: "trampillera-test-item",
-      amount_sats: AMOUNT_SATS,
+      product_key: productKey,
+      amount_sats: amountSats,
       status: "AWAITING_PAYMENT",
       created_at: new Date(now),
       expires_at: new Date(now + 24 * 60 * 60 * 1000)
@@ -75,7 +82,7 @@ async function createOrder(id) {
   }
   await pool.query(
     "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
-    [id, "trampillera-test-item", AMOUNT_SATS]
+    [id, productKey, amountSats]
   );
 }
 
@@ -169,6 +176,20 @@ app.get("/healthz", async (_req, res) => {
   }
 });
 
+app.get("/api/payments/orders/:id", async (req, res, next) => {
+  try {
+    const order = await paymentCore.getOrder(req.params.id);
+    if (!order) return res.status(404).json({ error: "Payment order not found." });
+    const events = await paymentCore.getEvents(order.id);
+    res.json({ order, events, mode: MODE === "testkit" ? "TESTKIT" : "LIVE" });
+  } catch (error) { next(error); }
+});
+
+app.get("/api/payments/events", async (_req, res, next) => {
+  try { res.json({ events: await paymentCore.getEvents() }); }
+  catch (error) { next(error); }
+});
+
 app.get("/vendor/openreceive-checkout.js", (_req, res, next) => {
   try {
     res.type("javascript").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/standalone/openreceive-checkout.js")));
@@ -198,9 +219,12 @@ app.get("/", (_req, res) => {
 
 app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
   try {
-    const id = crypto.randomBytes(24).toString("base64url");
-    await createOrder(id);
-    res.redirect(303, "/checkout/" + id);
+    const paymentOrder = await paymentCore.createOrder({
+      productKey: "trampillera-test-item",
+      amountSats: AMOUNT_SATS
+    });
+    await createOrder(paymentOrder.id, paymentOrder.productKey, paymentOrder.amountSats);
+    res.redirect(303, "/checkout/" + paymentOrder.id);
   } catch (error) { next(error); }
 });
 
@@ -233,6 +257,7 @@ if (MODE === "testkit") {
       const result = await simulateOrder(reference);
       if (result === "NOT_FOUND") return res.status(404).type("text").send("Test order not found or expired.");
       if (result === "TERMINAL") return res.status(409).type("text").send("Order is already terminal.");
+      await paymentCore.simulate(reference);
       res.redirect(303, "/checkout/" + encodeURIComponent(reference));
     } catch (error) { next(error); }
   });
