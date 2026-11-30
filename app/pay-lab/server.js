@@ -8,6 +8,7 @@ import { openReceiveExpress } from "@openreceive/express";
 import { paymentsSchemaSql } from "@openreceive/http";
 import { nextOrderStatus } from "./status.js";
 import { CommerceLab } from "./engine.js";
+import { MemoryPaymentRepository, PaymentCore, PostgresPaymentRepository } from "./payment-core.js";
 
 const { Pool } = pg;
 const PORT = Number(process.env.PORT || 3000);
@@ -49,34 +50,29 @@ if (MODE === "live") {
     console.error(JSON.stringify({ level: "error", event: "pay_lab_postgres_error", message: error.message }));
   });
 
-  await pool.query(
-    "CREATE TABLE IF NOT EXISTS pay_lab_orders (" +
-    "id TEXT PRIMARY KEY, product_key TEXT NOT NULL, " +
-    "amount_sats INTEGER NOT NULL CHECK (amount_sats BETWEEN 1 AND 100000), " +
-    "status TEXT NOT NULL DEFAULT 'AWAITING_PAYMENT' CHECK (status IN ('AWAITING_PAYMENT','SIMULATED','PAID','EXPIRED')), " +
-    "created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), " +
-    "expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '24 hours', paid_at TIMESTAMPTZ)"
-  );
   await pool.query(paymentsSchemaSql("postgres"));
 }
 
-async function createOrder(id) {
+const paymentRepository = MODE === "live"
+  ? new PostgresPaymentRepository(pool, SCHEMA)
+  : new MemoryPaymentRepository();
+if (MODE === "live") await paymentRepository.ensureSchema();
+const paymentCore = new PaymentCore({ repository: paymentRepository });
+
+async function createOrder(id, productKey = "trampillera-test-item", amountSats = AMOUNT_SATS) {
   if (MODE === "testkit") {
     const now = Date.now();
     testOrders.set(id, {
       id,
-      product_key: "trampillera-test-item",
-      amount_sats: AMOUNT_SATS,
+      product_key: productKey,
+      amount_sats: amountSats,
       status: "AWAITING_PAYMENT",
       created_at: new Date(now),
-      expires_at: new Date(now + 24 * 60 * 60 * 1000)
+      expires_at: new Date(now + 15 * 60 * 1000)
     });
     return;
   }
-  await pool.query(
-    "INSERT INTO pay_lab_orders(id,product_key,amount_sats) VALUES($1,$2,$3)",
-    [id, "trampillera-test-item", AMOUNT_SATS]
-  );
+  // Live orders are persisted by PaymentCore; do not maintain a second order table.
 }
 
 async function findOrder(reference) {
@@ -85,7 +81,8 @@ async function findOrder(reference) {
     return order && order.expires_at.getTime() > Date.now() ? order : null;
   }
   const result = await pool.query(
-    "SELECT id,product_key,amount_sats,status,expires_at FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
+    `SELECT id,product_key,amount_sats,state AS status,expires_at
+     FROM "${SCHEMA}".payment_core_orders WHERE id=$1 AND expires_at>NOW()`,
     [reference]
   );
   return result.rows[0] || null;
@@ -169,6 +166,20 @@ app.get("/healthz", async (_req, res) => {
   }
 });
 
+app.get("/api/payments/orders/:id", async (req, res, next) => {
+  try {
+    const order = await paymentCore.getOrder(req.params.id);
+    if (!order) return res.status(404).json({ error: "Payment order not found." });
+    const events = await paymentCore.getEvents(order.id);
+    res.json({ order, events, mode: MODE === "testkit" ? "TESTKIT" : "LIVE" });
+  } catch (error) { next(error); }
+});
+
+app.get("/api/payments/events", async (_req, res, next) => {
+  try { res.json({ events: await paymentCore.getEvents() }); }
+  catch (error) { next(error); }
+});
+
 app.get("/vendor/openreceive-checkout.js", (_req, res, next) => {
   try {
     res.type("javascript").sendFile(fileURLToPath(import.meta.resolve("@openreceive/elements/standalone/openreceive-checkout.js")));
@@ -192,15 +203,18 @@ app.get("/", (_req, res) => {
     '<form method="post" action="/orders">' +
     '<button type="submit">Create payment test order</button></form>' +
     (MODE === "testkit" ? '<p><a href="/studio">Open Commerce Control Desk →</a></p>' : '') +
-    '<p class="muted">Orders expire after 24 hours. Testkit orders are temporary and are cleared when the service restarts.</p>'
+    '<p class="muted">Orders expire after 15 minutes. Testkit orders are temporary and are cleared when the service restarts.</p>'
   ));
 });
 
 app.post("/orders", rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }), async (req, res, next) => {
   try {
-    const id = crypto.randomBytes(24).toString("base64url");
-    await createOrder(id);
-    res.redirect(303, "/checkout/" + id);
+    const paymentOrder = await paymentCore.createOrder({
+      productKey: "trampillera-test-item",
+      amountSats: AMOUNT_SATS
+    });
+    await createOrder(paymentOrder.id, paymentOrder.productKey, paymentOrder.amountSats);
+    res.redirect(303, "/checkout/" + paymentOrder.id);
   } catch (error) { next(error); }
 });
 
@@ -233,6 +247,7 @@ if (MODE === "testkit") {
       const result = await simulateOrder(reference);
       if (result === "NOT_FOUND") return res.status(404).type("text").send("Test order not found or expired.");
       if (result === "TERMINAL") return res.status(409).type("text").send("Order is already terminal.");
+      await paymentCore.simulate(reference);
       res.redirect(303, "/checkout/" + encodeURIComponent(reference));
     } catch (error) { next(error); }
   });
@@ -271,28 +286,47 @@ const openreceive = MODE === "live" ? openReceiveExpress({
   wallet: { nwc: process.env.NWC_URI },
   storage: {
     db: pool,
-    onPaid: async ({ reference, paidAt, query }) => {
-      await query(
-        "UPDATE pay_lab_orders SET status='PAID',paid_at=to_timestamp($1) WHERE id=$2 AND status='AWAITING_PAYMENT' RETURNING id",
-        [paidAt, reference]
+    onPaid: async ({ reference, paymentHash, paidAt, query }) => {
+      // Both writes share OpenReceive's settlement transaction. The provider
+      // callback is the only runtime path that can promote a live order to PAID.
+      const ledgerRows = await query(
+        `WITH changed AS (
+          UPDATE "${SCHEMA}".payment_core_orders
+          SET state='PAID',paid_at=to_timestamp($1),updated_at=to_timestamp($1)
+          WHERE id=$2 AND state IN ('CREATED','INVOICE_PENDING','AWAITING_PAYMENT','PAYMENT_UNKNOWN')
+          RETURNING id,amount_sats,asset
+        )
+        INSERT INTO "${SCHEMA}".payment_core_events
+          (order_id,event_type,state,provider_event_id,occurred_at,details)
+        SELECT id,'PROVIDER_SETTLEMENT_VERIFIED','PAID',$3,to_timestamp($1),
+          jsonb_build_object('amountSats',amount_sats,'asset',asset,'verification','openreceive-settlement')
+        FROM changed
+        ON CONFLICT(provider_event_id) DO NOTHING
+        RETURNING order_id`,
+        [paidAt, reference, paymentHash]
       );
+      if (!ledgerRows.length) throw new Error("PAYMENT_CORE_SETTLEMENT_NOT_RECORDED");
     }
   },
   amountFor: async (reference) => {
-    const result = await pool.query(
-      "SELECT amount_sats FROM pay_lab_orders WHERE id=$1 AND status='AWAITING_PAYMENT' AND expires_at>NOW()",
-      [reference]
-    );
-    if (!result.rowCount) return null;
-    return { sats: Number(result.rows[0].amount_sats), description: "TRAMPILLERA digital test item" };
+    let order = await paymentCore.getOrder(reference);
+    if (!order || new Date(order.expiresAt).getTime() <= Date.now()) return null;
+    if (order.state === "CREATED") {
+      try {
+        await paymentCore.markInvoicePending(reference);
+      } catch {
+        order = await paymentCore.getOrder(reference);
+        if (!order || order.state !== "INVOICE_PENDING") return null;
+      }
+    } else if (!["INVOICE_PENDING", "AWAITING_PAYMENT"].includes(order.state)) {
+      return null;
+    }
+    return { sats: Number(order.amountSats), description: "TRAMPILLERA digital test item" };
   },
   authorize: async ({ resource }) => {
     if (!resource?.reference) return false;
-    const result = await pool.query(
-      "SELECT 1 FROM pay_lab_orders WHERE id=$1 AND expires_at>NOW()",
-      [resource.reference]
-    );
-    return result.rowCount === 1;
+    const order = await paymentCore.getOrder(resource.reference);
+    return Boolean(order && new Date(order.expiresAt).getTime() > Date.now());
   },
   rateLimiting: true,
   prefix: "/openreceive"
