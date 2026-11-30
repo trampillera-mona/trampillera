@@ -245,7 +245,8 @@ export class PaymentCore {
     return this.#transition(id, "SIMULATED", "PAYMENT_SIMULATED", { details: { simulated: true } });
   }
 
-  async recordVerifiedSettlement({ orderId, providerEventId, amountSats, asset = "BTC", settledAt }) {
+  async recordVerifiedSettlement({ orderId, providerEventId, amountSats, asset = "BTC", settledAt, verified }) {
+    if (verified !== true) throw new Error("UNVERIFIED_SETTLEMENT");
     const order = await this.repository.get(orderId);
     if (!order) throw new Error("ORDER_NOT_FOUND");
     assertAmount(amountSats);
