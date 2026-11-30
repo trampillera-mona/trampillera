@@ -2,7 +2,7 @@ import { assertPaymentTransition } from "./state-machine.js";
 import { isVerifiedWebhookEvidence } from "./webhook-gateway.js";
 export async function transitionPayment(pool,{paymentId,toStatus,source,externalEventId="",providerId=null,payloadSha256="",verification={},details={}}){
  if(!["STATE_ENGINE","WEBHOOK","RECONCILIATION","ADMIN"].includes(source)) throw Object.assign(new Error("Invalid payment transition source."),{code:"INVALID_PAYMENT_SOURCE"});
- if(toStatus==="PAID"&&!(source==="WEBHOOK"&&isVerifiedWebhookEvidence(verification))) throw Object.assign(new Error("PAID is locked until a provider-specific verified webhook is supplied."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
+ if(toStatus==="PAID"&&!(source==="WEBHOOK"&&isVerifiedWebhookEvidence(verification)&&providerId===verification.providerId&&externalEventId===verification.eventId&&payloadSha256===verification.payloadSha256)) throw Object.assign(new Error("PAID requires verifier-issued evidence matching the exact provider, event ID and payload hash being recorded."),{code:"PAYMENT_CONFIRMATION_SOURCE_REQUIRED"});
  const client=await pool.connect();
  try{
   await client.query("BEGIN");
