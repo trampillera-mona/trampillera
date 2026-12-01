@@ -15,7 +15,7 @@ test("media framework shell exposes the core platform regions", () => {
 });
 
 test("CINDERELLA capability studios are represented", () => {
-  for (const token of ["Brand Studio", "Design System Studio", "Interface & Portal Studio", "Content Studio", "Media Studio", "Integration & Governance"]) {
+  for (const token of ["Brand Studio", "Design System Studio", "Interface & Portal Studio", "Content Studio", "Media & Asset Studio", "Integration & Governance"]) {
     assert.ok(html.includes(token), "missing capability: " + token);
   }
 });
