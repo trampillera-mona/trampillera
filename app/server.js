@@ -540,7 +540,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const values = [];
   const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=${values.length}`); }
-  if (region) { values.push(region); filters.push(`$ ${values.length} = ANY(i.region_tags)`.replace("$ ","$")); }
+  if (region) { values.push(region); filters.push(`${values.length} = ANY(i.region_tags)`); }
   values.push(limit,offset);
   const result = await pool.query(`
     SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
