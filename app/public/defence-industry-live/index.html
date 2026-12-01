@@ -371,6 +371,15 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @media(max-width:760px){.balkans-grid{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.footer-network{max-width:520px}}
 @media(max-width:620px){.balkans-lead,.balkans-status{padding:15px}.balkans-actions a{width:100%;text-align:center}.balkans-regions span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}
+
+/* Shared Classic Portal newsroom API — read-only, editor-approved distribution */
+.dil-approved-story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.dil-approved-story .dil-approved-image{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#101519}
+.dil-approved-copy{min-width:0}.dil-approved-copy .dil-approved-summary{color:var(--muted);font-size:11px;line-height:1.55;margin:7px 0}
+.dil-approved-copy .dil-approved-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace}
+.dil-approved-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.dil-approved-tags span{border:1px solid var(--line);padding:2px 6px;border-radius:3px;color:var(--steel);font:8px ui-monospace,monospace}
+.dil-api-empty{padding:16px 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:600px){.dil-approved-story{grid-template-columns:1fr}.dil-approved-story .dil-approved-image{max-height:190px}}
 </style>
 </head>
 <body>
@@ -475,7 +484,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <article class="glass feed-panel"><div class="feed-head"><div><small>06 / INTERNATIONAL</small><h3>Global Industry & Markets</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-global"><div class="feed-loading">Loading international headlines…</div></div><div class="feed-foot">DEFENSE NEWS · GLOBAL CATEGORY · SOURCE LINKS RETAINED</div></article>
 </div>
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
-<article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><span class="pill" id="verifiedNewsStatus">EDITORIAL API</span></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Loading editor-approved newsroom items…</div></div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR ARE DISPLAYED HERE</div></article>
+<article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="verifiedNewsStatus">SHARED API</span><button class="tool" id="refreshSharedNews" type="button">REFRESH</button></div></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared editorial API…</div></div><div class="sync-state" id="verifiedNewsSources">APPROVED SOURCES: CHECKING</div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR FROM RIGHTS-APPROVED, ENABLED SOURCES ARE DISPLAYED HERE</div></article>
 </section>
 <section class="section" id="balkans">
  <div class="sectionhead"><div><div class="kicker">REGIONAL DESK / SOUTH-EAST EUROPE</div><h2>Balkans News & Industry Desk</h2></div><p>Regional reporting within an international editorial network</p></div>
@@ -488,9 +497,9 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
    <div class="balkans-actions"><a class="secondary" href="#news">EXPLORE INTERNATIONAL NEWSROOM</a><a class="secondary" href="#topics">BROWSE INDUSTRY RUBRICS</a><a class="secondary" href="#editorial">SUBMIT MATERIAL FOR REVIEW</a></div>
   </article>
   <aside class="glass balkans-status">
-   <span class="pill warn">SHARED STREAM BRIDGE NOT VERIFIED</span>
+   <span class="pill warn" id="balkansBridgeStatus">SHARED API CONNECTION PENDING</span>
    <strong>SHARED NEWSROOM MODEL</strong>
-   <p>The intended source layer is the international news stream shared with TRAMPILLERA Classic Portal. Balkans News applies a regional filter to that common stream; it does not require a separate Balkan-only RSS feed. The live Classic Portal bridge is not confirmed in this build, so no live connection or verified regional headlines are claimed here.</p>
+   <p>The source layer is the international newsroom API shared with TRAMPILLERA Classic Portal. Balkans News applies a regional filter to that common stream; it does not require a separate Balkan-only RSS feed. The live connection is reported only after the public API responds successfully. Only editor-verified, published items from rights-approved sources may appear.</p>
    <small>SERBIA IS THE CURRENT OPERATIONAL BASE · VRANJE</small>
   </aside>
  </div>
@@ -499,6 +508,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  </div>
  <div class="kicker" style="margin-top:16px">DIL THEMATIC RUBRICS · APPLIED TO BALKAN COVERAGE</div>
  <div class="balkans-regions" aria-label="DIL thematic categories for regional coverage"><span>AEROSPACE & SPACE</span><span>MARITIME & SHIPBUILDING</span><span>DEFENCE TECHNOLOGY</span><span>ELECTRONICS & ROBOTICS</span><span>INDUSTRIAL PRODUCTION</span><span>DEFENCE MARKETS & ECONOMICS</span><span>ENERGY & INFRASTRUCTURE</span><span>RESEARCH & INNOVATION</span><span>SUPPLY CHAINS</span><span>STRATEGY & ANALYSIS</span></div>
+ <article class="glass ops-panel balkans-api-panel" style="margin-top:14px"><div class="ops-head"><h3>APPROVED BALKANS COVERAGE</h3><span class="pill" id="balkansApiStatus">REGIONAL API FILTER</span></div><div id="balkansNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared newsroom…</div></div><div class="sync-state">REGIONAL TAGS: SOUTHERN SERBIA · KOSOVO & METOHIJA · SERBIA · WESTERN BALKANS</div></article>
  <div class="feed-note">REGIONAL SCOPE IS AN EDITORIAL FILTER, NOT A SEPARATE EDITORIAL MANDATE OR POLITICAL POSITION. Claims, borders, institutional relationships and contested terminology are attributed to sources and reviewed independently. Every item must meet the same source, verification and human editorial review standards as international coverage. The final word belongs to the editor.</div>
 </section>
 
@@ -765,6 +775,69 @@ async function refreshNewsFeeds(force=false){
 }
 document.getElementById("refreshFeeds")?.addEventListener("click",()=>refreshNewsFeeds(true));
 refreshNewsFeeds(false);
+
+/* Read-only connection to the shared Classic Portal API. This endpoint exposes only
+   VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
+const SHARED_NEWS_API = "https://trampillera.com/api/v1/news";
+const BALKANS_REGION_TAGS = new Set(["southern-serbia","kosovo-metohija","serbia","western-balkans","regional"]);
+function safeSharedUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}}
+function renderSharedNews(host,items,emptyMessage){
+ if(!host)return;host.replaceChildren();
+ if(!items.length){const empty=document.createElement("div");empty.className="dil-api-empty";empty.textContent=emptyMessage;host.append(empty);return}
+ items.forEach(item=>{
+  const row=document.createElement("article");row.className="feed-story dil-approved-story";
+  const imageUrl=safeSharedUrl(item.image_url);
+  if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-approved-image";image.src=imageUrl;image.alt=item.title||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}
+  const copy=document.createElement("div");copy.className="dil-approved-copy";
+  const articleUrl=safeSharedUrl(item.original_url);
+  const title=document.createElement("a");title.textContent=item.title||"Untitled editorial item";
+  if(articleUrl!=="#"){title.href=articleUrl;title.target="_blank";title.rel="noopener noreferrer"}else{title.removeAttribute("href")}
+  const summary=document.createElement("p");summary.className="dil-approved-summary";summary.textContent=plainText(item.summary||"");
+  const meta=document.createElement("div");meta.className="dil-approved-meta";
+  const date=item.published_at?new Date(item.published_at):null;
+  const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED";
+  const sourceName=document.createElement("span");sourceName.textContent=item.source_name||"APPROVED SOURCE";
+  meta.append(dateLabel,sourceName);
+  if(item.source_url){const sourceUrl=safeSharedUrl(item.source_url);if(sourceUrl!=="#"){const source=document.createElement("a");source.href=sourceUrl;source.target="_blank";source.rel="noopener noreferrer";source.textContent="SOURCE ↗";meta.append(source)}}
+  const tags=document.createElement("div");tags.className="dil-approved-tags";
+  [item.category,...(Array.isArray(item.region_tags)?item.region_tags:[])].filter(Boolean).forEach(tag=>{const chip=document.createElement("span");chip.textContent=String(tag).replace(/-/g," ").toUpperCase();tags.append(chip)});
+  copy.append(title,summary,meta,tags);row.append(copy);host.append(row);
+ });
+}
+async function refreshSharedNewsroom(){
+ const globalHost=document.getElementById("verifiedNewsItems"),balkansHost=document.getElementById("balkansNewsItems");
+ const globalStatus=document.getElementById("verifiedNewsStatus"),balkansStatus=document.getElementById("balkansApiStatus"),bridgeStatus=document.getElementById("balkansBridgeStatus"),sourcesStatus=document.getElementById("verifiedNewsSources");
+ if(globalStatus)globalStatus.textContent="CONNECTING TO CLASSIC PORTAL";
+ if(balkansStatus)balkansStatus.textContent="CONNECTING TO SHARED API";
+ try{
+  const [newsResponse,sourcesResponse]=await Promise.all([
+   fetch(SHARED_NEWS_API+"?limit=50",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"}),
+   fetch(SHARED_NEWS_API+"/sources",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"})
+  ]);
+  if(!newsResponse.ok)throw new Error("News API HTTP "+newsResponse.status);
+  const payload=await newsResponse.json();
+  if(payload.editorialGate!=="VERIFIED_AND_PUBLISHED"||payload.sourceRightsGate!=="APPROVED_AND_ENABLED"||!Array.isArray(payload.items))throw new Error("Shared newsroom editorial gate contract mismatch");
+  const items=payload.items;
+  const regional=items.filter(item=>Array.isArray(item.region_tags)&&item.region_tags.some(tag=>BALKANS_REGION_TAGS.has(String(tag).toLowerCase())));
+  renderSharedNews(globalHost,items,"The shared API is connected. There are currently no items cleared for public editorial distribution.");
+  renderSharedNews(balkansHost,regional,"The shared API is connected. No published items currently carry the Balkans regional tags.");
+  let sourceCount=null;
+  if(sourcesResponse.ok){const sourcePayload=await sourcesResponse.json();if(Array.isArray(sourcePayload.items))sourceCount=sourcePayload.items.length}
+  if(globalStatus)globalStatus.textContent="SHARED API · "+items.length+" PUBLISHED";
+  if(balkansStatus)balkansStatus.textContent="REGIONAL FILTER · "+regional.length+" ITEMS";
+  if(bridgeStatus){bridgeStatus.className="pill";bridgeStatus.textContent="SHARED API CONNECTED"}
+  if(sourcesStatus)sourcesStatus.textContent="APPROVED SOURCES: "+(sourceCount===null?"UNAVAILABLE":sourceCount);
+ }catch(error){
+  if(globalStatus)globalStatus.textContent="API UNAVAILABLE · RSS MONITORING RETAINED";
+  if(balkansStatus)balkansStatus.textContent="SHARED API UNAVAILABLE";
+  if(bridgeStatus){bridgeStatus.className="pill warn";bridgeStatus.textContent="SHARED API UNAVAILABLE"}
+  renderSharedNews(globalHost,[],"The shared newsroom API is temporarily unavailable. Publisher RSS monitoring remains available above.");
+  renderSharedNews(balkansHost,[],"The regional API view is temporarily unavailable. No RSS headlines are being presented as verified editorial publications.");
+  if(sourcesStatus)sourcesStatus.textContent="APPROVED SOURCES: UNAVAILABLE";
+ }
+}
+document.getElementById("refreshSharedNews")?.addEventListener("click",refreshSharedNewsroom);
+refreshSharedNewsroom();
 document.querySelectorAll(".media-choice").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll(".media-choice").forEach(x=>x.classList.remove("active"));button.classList.add("active");
  const frame=document.getElementById("mediaFrame");frame.src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(button.dataset.playlist)+"&rel=0";
