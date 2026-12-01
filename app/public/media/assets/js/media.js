@@ -216,6 +216,7 @@
 
   function bindWindow(el,win){
     el.addEventListener("pointerdown",()=>activateWindow(win.id));
+    el.addEventListener("pointerup",()=>{const rect=el.getBoundingClientRect();win.w=rect.width;win.h=rect.height;saveWorkspace();});
     $(".window-controls",el).addEventListener("click",event=>{
       const action=event.target.closest("button")?.dataset.win;if(!action)return;
       if(action==="close"){closeWindow(win.id);return;}
