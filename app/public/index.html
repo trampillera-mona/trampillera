@@ -1728,7 +1728,7 @@
             <button class="category" data-category="technology">Technology</button>
             <button class="category" data-category="business">Business</button>
             <button class="category" data-category="science">Science</button>
-            <button class="category" data-category="regional">Regional News</button>
+            <button class="category" data-category="regional">BALKANS</button>
           </div>
           <div class="category-row" id="regional-categories" style="display:none;margin-top:-8px" aria-label="Regional news filters">
             <button class="category active" data-regional-category="all">All regional</button>
@@ -5787,5 +5787,57 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
 <script src="/shared/trampillera-global-controls.js"></script>
   <script src="/shared/trampillera-unified-reality.js"></script>
 <script src="/shared/origami-worlds-launcher.js" defer></script>
+
+<!-- TRAMPILLERA MEDIA: international-first infinite newsroom layer -->
+<style id="tm-infinite-news-style">
+#article-grid,#cat-grid{max-height:min(68vh,820px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 7px 8px 0;align-content:start}
+#article-grid .tm-news-sentinel,#cat-grid .tm-news-sentinel{grid-column:1/-1;min-height:34px;display:grid;place-items:center;color:var(--tx2);font:9px var(--mono);letter-spacing:.12em}
+#view-category .tm-news-title{font:10px var(--mono);letter-spacing:.18em;color:var(--cy);margin:0 0 12px}
+</style>
+<script id="tm-infinite-news-runtime">
+(()=>{
+ const PAGE=12;
+ const makeCard=(it)=>{
+  const index=Feeds.items.indexOf(it);
+  return `<article class="article-card">${it.image?`<img class="card-img" src="${esc(safeUrl(it.image))}" alt="" loading="lazy" onerror="this.style.display='none'">`:'<div class="card-img"></div>'}<div class="card-body"><span class="source-tag">${esc(it.source||'PUBLISHER')}</span><a href="#article" data-story-index="${index}"><h3>${esc(it.title||'Untitled report')}</h3></a><p>${esc(it.description||'')}</p><div class="article-meta"><span>${dateLabel(it.date)}</span><a href="#article" data-story-index="${index}" style="color:var(--or);margin-left:auto;font:10px var(--mono)">Read ↗</a></div></div></article>`;
+ };
+ const bindInfinite=(host,list)=>{
+  if(!host)return;host.replaceChildren();let shown=0;
+  const sentinel=document.createElement('div');sentinel.className='tm-news-sentinel';host.append(sentinel);
+  const append=()=>{const next=list.slice(shown,shown+PAGE);if(!next.length){sentinel.textContent='END OF CURRENT PUBLISHER SNAPSHOT';return}const wrap=document.createElement('div');wrap.innerHTML=next.map(makeCard).join('');while(wrap.firstElementChild)host.insertBefore(wrap.firstElementChild,sentinel);shown+=next.length;sentinel.textContent=shown<list.length?'SCROLL INSIDE THIS NEWS WINDOW · '+shown+' / '+list.length:'END OF CURRENT PUBLISHER SNAPSHOT'};
+  append();host.onscroll=()=>{if(host.scrollTop+host.clientHeight>=host.scrollHeight-180&&shown<list.length)append()};
+ };
+ const setLead=(host,item,label)=>{
+  if(!host)return;if(!item){host.innerHTML='<div class="featured-copy"><h3>No publisher stories are available yet</h3><p>Retry the source feeds shortly.</p></div>';return}
+  const index=Feeds.items.indexOf(item);
+  host.innerHTML=`<div class="featured">${item.image?`<img class="featured-image" src="${esc(safeUrl(item.image))}" alt="" loading="lazy" onerror="this.style.display='none'">`:'<div class="featured-image"></div>'}<div class="featured-copy"><span class="source-tag">${esc(item.source||label)} · ${esc(item.category||'NEWS')}</span><h3><a href="#article" data-story-index="${index}">${esc(item.title)}</a></h3><p>${esc(item.description||'')}</p><div class="article-meta"><span>${dateLabel(item.date)}</span></div><a class="read-link" href="#article" data-story-index="${index}">Read in Cinderella ↗</a></div></div>`;
+ };
+ Feeds.renderArticles=function(){
+  let list=this.active==='regional'?this.items.filter(x=>x.category==='regional'&&(this.regionalActive==='all'||(x.regionTags||[]).includes(this.regionalActive))):this.items.filter(x=>x.category!=='regional');
+  if(this.active!=='all'&&this.active!=='regional')list=list.filter(x=>x.category===this.active);
+  setLead($('#featured'),list[0],'INTERNATIONAL NEWS');bindInfinite($('#article-grid'),list.slice(1));
+ };
+ Render.category=function(cat){
+  const regional=cat==='regional';
+  const list=regional?Feeds.items.filter(x=>x.category==='regional'&&(Feeds.regionalActive==='all'||(x.regionTags||[]).includes(Feeds.regionalActive))):cat==='all'?Feeds.items.filter(x=>x.category!=='regional'):Feeds.items.filter(x=>x.category===cat);
+  const title=cat==='all'?'INTERNATIONAL NEWS':regional?'BALKANS / REGIONAL NEWS':cat.toUpperCase()+' DESK';
+  const h=$('#cat-title'),count=$('#cat-count');if(h)h.textContent=title+' · TRAMPILLERA MEDIA';if(count)count.textContent=list.length+' publisher stories';
+  setLead($('#cat-featured'),list[0],title);bindInfinite($('#cat-grid'),list.slice(1));
+ };
+ const originalLoad=Feeds.load.bind(Feeds);
+ Feeds.load=async function(){await originalLoad();if(document.querySelector('#view-category.active'))Render.category('all')};
+ document.addEventListener('click',e=>{
+  const region=e.target.closest('[data-category="regional"]');
+  if(region)setTimeout(()=>{const row=$('#regional-categories');if(row)row.style.display='flex'},0);
+  const sub=e.target.closest('[data-regional-category]');
+  if(sub){Feeds.active='regional';Feeds.regionalActive=sub.dataset.regionalCategory||'all';Feeds.renderArticles();if(document.querySelector('#view-category.active'))Render.category('regional');const row=$('#regional-categories');if(row)row.style.display='flex'}
+ },true);
+ window.addEventListener('load',()=>{
+  const p=new URLSearchParams(location.search);
+  if(location.pathname==='/classic/'||p.get('view')==='classic'){try{RealmRouter.switchRealm('classic');Router.go('category',{cat:'all'})}catch(e){console.error('International newsroom entry:',e)}}
+ },{once:true});
+})();
+</script>
+
 </body>
 </html>
