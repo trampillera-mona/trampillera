@@ -37,3 +37,7 @@ test("all module routes are declared without content claims", () => {
   assert.ok(js.includes("NO CONTENT CONNECTED"));
   assert.ok(js.includes("content, feeds and services have not been connected"));
 });
+
+test("home page includes embedded player, news feed and connectable gallery",async()=>{for(const token of ['id="home-playlist"','id="news-feed-connect"','id="gallery-source-connect"','id="home-gallery"','home-media.js'])assert.ok(html.includes(token),"missing home media feature: "+token);const homeMedia=await readFile(new URL("assets/js/home-media.js",root),"utf8");for(const token of ["playlist","gallery-source-connect","news-feed-connect","localStorage"])assert.ok(homeMedia.includes(token),"missing interaction: "+token)});
+test("site footer contains mini sitemap and social profile placeholders",()=>{assert.ok(html.includes('class="footer-map"'));assert.ok(html.includes('class="social-icons"'));assert.ok(html.includes("profile not configured"))});
+test("navigation is a dismissible floating drawer",()=>{assert.ok(html.includes('id="nav-scrim"'));assert.ok(css.includes("body.nav-open .sidebar"));assert.ok(css.includes(".sidebar{position:fixed"))});
