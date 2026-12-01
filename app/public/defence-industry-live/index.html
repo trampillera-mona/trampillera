@@ -779,6 +779,7 @@ refreshNewsFeeds(false);
 /* Read-only connection to the shared Classic Portal API. This endpoint exposes only
    VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
 const SHARED_NEWS_API = "https://trampillera.com/api/v1/news";
+const SHARED_NEWS_SOURCES_API = "https://trampillera.com/api/v1/news/sources";
 const BALKANS_REGION_TAGS = new Set(["southern-serbia","kosovo-metohija","serbia","western-balkans","regional"]);
 function safeSharedUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}}
 function renderSharedNews(host,items,emptyMessage){
@@ -812,7 +813,7 @@ async function refreshSharedNewsroom(){
  try{
   const [newsResponse,sourcesResponse]=await Promise.all([
    fetch(SHARED_NEWS_API+"?limit=50",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"}),
-   fetch(SHARED_NEWS_API+"/sources",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"})
+   fetch(SHARED_NEWS_SOURCES_API,{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"})
   ]);
   if(!newsResponse.ok)throw new Error("News API HTTP "+newsResponse.status);
   const payload=await newsResponse.json();
