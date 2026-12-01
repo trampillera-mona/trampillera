@@ -87,6 +87,7 @@
     window.setTimeout(()=>el.remove(),2600);
   };
   const route = id => { location.hash = id; };
+  const closeNavigation = () => { document.body.classList.remove("nav-open"); $("#mobile-menu").setAttribute("aria-expanded","false"); $("#mobile-menu").setAttribute("aria-label","Open navigation"); $("#nav-scrim").hidden=true; };
   const pageFor = id => routeMap.get(id) || routeMap.get("home");
 
   function renderSidebar(){
@@ -128,7 +129,7 @@
     $("#open-page-window").textContent="↗ "+t("openWindow");$("#page-bookmark").textContent=bookmarks.includes(page.id)?"★ "+t("saved"):"☆ "+t("save");
     renderShortcuts(page);setActiveNav(page.id);
     if(record){recent=[page.id,...recent.filter(x=>x!==page.id)].slice(0,8);storage.set("recent",recent);renderRecent();}
-    $("#sidebar").classList.remove("mobile-visible");document.body.classList.remove("nav-open");
+    closeNavigation();
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
@@ -345,7 +346,9 @@
     const routeButton=event.target.closest("[data-route]");if(routeButton){event.preventDefault();route(routeButton.dataset.route);return;}
     const actionButton=event.target.closest("[data-action]");if(actionButton){event.preventDefault();dispatchAction(actionButton.dataset.action);return;}
   });
-  $("#mobile-menu").addEventListener("click",()=>{document.body.classList.toggle("nav-open");$("#mobile-menu").setAttribute("aria-expanded",String(document.body.classList.contains("nav-open")));});
+  $("#mobile-menu").addEventListener("click",()=>{const open=!document.body.classList.contains("nav-open");document.body.classList.toggle("nav-open",open);$("#mobile-menu").setAttribute("aria-expanded",String(open));$("#mobile-menu").setAttribute("aria-label",open?"Close navigation":"Open navigation");$("#nav-scrim").hidden=!open;});
+  $("#nav-scrim").addEventListener("click",closeNavigation);
+  $("#sidebar").addEventListener("click",event=>{if(event.target.closest("[data-route],[data-action]"))closeNavigation();});
   $("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
   $("#language-open").addEventListener("click",openLanguage);$("#search-open").addEventListener("click",openSearch);
   $("#workspace-open").addEventListener("click",openWorkspaces);
@@ -354,7 +357,7 @@
   $("#page-bookmark").addEventListener("click",()=>{if(bookmarks.includes(currentRoute))bookmarks=bookmarks.filter(x=>x!==currentRoute);else bookmarks.push(currentRoute);storage.set("bookmarks",bookmarks);navigate(currentRoute,false);toast(bookmarks.includes(currentRoute)?"Section saved":"Bookmark removed");});
   $("#dialog-close").addEventListener("click",closeDialog);$("#overlay").addEventListener("click",e=>{if(e.target===$("#overlay"))closeDialog();});
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape")closeDialog();
+    if(event.key==="Escape"){closeDialog();closeNavigation();}
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openSearch();}
     if(event.altKey&&["1","2","3","4"].includes(event.key)){event.preventDefault();route(({1:"home",2:"news",3:"multimedia",4:"intelligence"})[event.key]);}
   });

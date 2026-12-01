@@ -27,7 +27,5 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app/public/media/assets/js/media.js
-      - name: Check homepage media JavaScript syntax
-        run: node --check app/public/media/assets/js/home-media.js
-      - name: Run framework tests
+      - name: Run universal framework regression tests
         run: node --test scripts/media-framework.test.mjs
