@@ -1728,6 +1728,20 @@
             <button class="category" data-category="technology">Technology</button>
             <button class="category" data-category="business">Business</button>
             <button class="category" data-category="science">Science</button>
+            <button class="category" data-category="regional">Regional News</button>
+          </div>
+          <div class="category-row" id="regional-categories" style="display:none;margin-top:-8px" aria-label="Regional news filters">
+            <button class="category active" data-regional-category="all">All regional</button>
+            <button class="category" data-regional-category="southern-serbia">Southern Serbia</button>
+            <button class="category" data-regional-category="kosovo">Kosovo &amp; Metohija</button>
+            <button class="category" data-regional-category="western-balkans">Western Balkans</button>
+            <button class="category" data-regional-category="security">Security &amp; Stability</button>
+            <button class="category" data-regional-category="defence">Defence &amp; Industry</button>
+            <button class="category" data-regional-category="energy">Energy &amp; Infrastructure</button>
+            <button class="category" data-regional-category="economy">Economy &amp; Investment</button>
+            <button class="category" data-regional-category="society">Society &amp; Communities</button>
+            <button class="category" data-regional-category="international">International Relations</button>
+            <a class="category" href="https://trampillera-defence-industry-live.onrender.com/#balkans" target="_blank" rel="noopener noreferrer">Full Regional Desk ↗</a>
           </div>
           <div class="editorial-layout">
             <div class="watermarked-content">
@@ -3886,6 +3900,26 @@ const DEFAULT_SOURCES = [
   { id: 'sci-daily', name: 'ScienceDaily · Top', url: 'https://www.sciencedaily.com/rss/top/science.xml', category: 'science' }
 ];
 
+const REGIONAL_NEWS_SOURCES = [
+  { id: 'regional-n1-serbia', name: 'N1 Serbia · Regional', url: 'https://n1info.rs/feed/' },
+  { id: 'regional-balkan-insight', name: 'Balkan Insight · Regional', url: 'https://balkaninsight.com/feed/' }
+];
+const REGIONAL_NEWS_TERMS = {
+  'southern-serbia': /southern serbia|bujanovac|vranje|presevo|preševo|medvedja|medveđa|pcinja|pčinja|jablanica district|leskovac|niš|nis|surdulica|bosilegrad|trgoviste|trgovište/i,
+  'kosovo': /kosovo|metohija|mitrovic|mitrovica|pristina|prishtina|gracanica|gračanica|zvecan|zvečan|leposavic|leposavić|zubin potok|rahovec|ora hovac|decani|dečani|peć|pec/i,
+  'western-balkans': /serbia|kosovo|albania|montenegro|bosnia|herzegovina|north macedonia|croatia|western balkans|regional cooperation/i,
+  'security': /security|police|military|army|armed|border|kfor|nato|incident|arrest|detain|protest|stability|defence|defense/i,
+  'defence': /defence|defense|arms|weapon|military industry|aircraft|drone|naval|shipbuilding|munitions|procurement/i,
+  'energy': /energy|electricity|power plant|eps|gas|oil|pipeline|renewable|infrastructure|railway|rail|road|bridge|water supply/i,
+  'economy': /economy|economic|investment|budget|business|industry|factory|jobs|employment|trade|exports|company/i,
+  'society': /society|community|education|school|university|health|hospital|culture|housing|migration|minority|municipal/i,
+  'international': /european union|european commission|brussels|united states|washington|diplom|ambassador|dialogue|accession|international relations/i
+};
+const classifyRegionalNews = item => {
+  const content = String(item.title || '') + ' ' + String(item.description || '') + ' ' + String(item.content || '');
+  return Object.keys(REGIONAL_NEWS_TERMS).filter(key => REGIONAL_NEWS_TERMS[key].test(content));
+};
+
 const PREVIEW_SNAPSHOT = [
   { title: 'Cross-border corridor & relay nodes synchronized [trampillera.com C2PA]', description: 'Editorial signal bridging distributed nodes, live broadcasts, and spatial hubs across the Trampillera network.', link: '#', date: '2026-11-19T09:00:00Z', source: 'Trampillera Desk', category: 'world', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80' },
   { title: 'Modular 3D FUI & JARVISER multi-model orchestration brief', description: 'Combining triage, analysis, and synthesis stages with persistent citizen workspaces and encrypted vault preferences.', link: '#', date: '2026-11-19T08:15:00Z', source: 'JARVISER Intel', category: 'technology', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80' },
@@ -3911,6 +3945,8 @@ const SecurityShield = {
 
 const Feeds = {
   sources: store.get('sources', DEFAULT_SOURCES),
+  regionalSources: REGIONAL_NEWS_SOURCES,
+  regionalActive: 'all',
   items: PREVIEW_SNAPSHOT.slice(),
   active: 'all',
   init() {
@@ -3943,6 +3979,29 @@ const Feeds = {
     results.forEach((res, idx) => {
       if (res.status === 'fulfilled' && res.value.length) { all.push(...res.value); live.add(this.sources[idx].id); }
     });
+    // The same regional publisher sources power both the standalone DIL desk and this classic newsroom category.
+    const regionalResults = await Promise.allSettled(this.regionalSources.map(async src => {
+      const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url));
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      return (Array.isArray(data.items) ? data.items : []).slice(0, 12).map(it => {
+        const description = (it.description || it.content || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 420);
+        const record = {
+          title: (it.title || 'Regional dispatch').trim(), description, link: it.link || '',
+          date: it.pubDate || new Date().toISOString(), author: it.author || '',
+          sourceFeed: src.url, image: it.thumbnail || (it.enclosure && (it.enclosure.link || it.enclosure.url)) || '',
+          source: src.name, category: 'regional'
+        };
+        record.regionTags = classifyRegionalNews({ title: record.title, description, content: it.content || '' });
+        return record;
+      });
+    }));
+    regionalResults.forEach((res, idx) => {
+      if (res.status === 'fulfilled' && res.value.length) {
+        all.push(...res.value);
+        live.add(this.regionalSources[idx].id);
+      }
+    });
     if (all.length) {
       this.items = all.sort((a, b) => new Date(b.date) - new Date(a.date));
       if (upd) upd.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -3955,8 +4014,9 @@ const Feeds = {
   },
   renderSources(liveSet) {
     const el = $('#source-list'); const cnt = $('#source-count');
-    if (cnt) cnt.textContent = `${liveSet.size}/${this.sources.length} FEEDS LIVE`;
-    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
+    const sources = [...this.sources, ...this.regionalSources];
+    if (cnt) cnt.textContent = `${liveSet.size}/${sources.length} FEEDS LIVE`;
+    if (el) el.innerHTML = sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
   },
   renderTicker() {
     const tr = $('#ticker-track'); if (!tr) return;
@@ -3964,9 +4024,20 @@ const Feeds = {
     tr.innerHTML = html + html;
   },
   renderArticles() {
-    const pool = this.active === 'all' ? this.items : this.items.filter(x => x.category === this.active);
-    const list = pool.length ? pool : this.items;
+    let pool;
+    if (this.active === 'regional') {
+      pool = this.items.filter(x => x.category === 'regional' &&
+        (this.regionalActive === 'all' || (x.regionTags || []).includes(this.regionalActive)));
+    } else {
+      pool = this.active === 'all' ? this.items : this.items.filter(x => x.category === this.active);
+    }
+    const list = this.active === 'regional' ? pool : (pool.length ? pool : this.items);
     const feat = $('#featured'); const grid = $('#article-grid');
+    if (!list.length && this.active === 'regional') {
+      if (feat) feat.innerHTML = '<div class="featured-copy"><span class="source-tag">REGIONAL NEWS / LIVE MONITOR</span><h3>No regional headlines available right now</h3><p>The regional publisher feeds may be temporarily unavailable or have no matching stories. Refresh the feeds or open the original publisher sources.</p></div>';
+      if (grid) grid.innerHTML = '';
+      return;
+    }
     if (feat && list[0]) {
       const top = list[0], storyIndex = this.items.indexOf(top);
       feat.innerHTML = `${top.image ? `<img class="featured-image" src="${esc(safeUrl(top.image))}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="featured-image"></div>'}
@@ -5529,8 +5600,20 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#refresh-feeds')?.addEventListener('click', () => Feeds.load());
   $('#categories')?.addEventListener('click', e => {
     const b = e.target.closest('.category'); if (!b) return;
-    $$('#categories .category').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); Feeds.active = b.dataset.category; Feeds.renderArticles();
+    $('#categories .category').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); Feeds.active = b.dataset.category;
+    const regional = $('#regional-categories');
+    if (regional) regional.style.display = Feeds.active === 'regional' ? 'flex' : 'none';
+    Feeds.regionalActive = 'all';
+    $('#regional-categories .category').forEach(x => x.classList.toggle('active', x.dataset.regionalCategory === 'all'));
+    Feeds.renderArticles();
+  });
+  $('#regional-categories')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-regional-category]'); if (!b) return;
+    e.preventDefault();
+    $('#regional-categories [data-regional-category]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); Feeds.regionalActive = b.dataset.regionalCategory;
+    Feeds.renderArticles();
   });
   $('#radio-play')?.addEventListener('click', () => {
     const a = $('#radio-audio'); if (!a) return;
