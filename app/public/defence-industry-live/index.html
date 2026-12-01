@@ -624,7 +624,7 @@ const sourceFeeds = [
 ];
 const safeHttps = value => {try{const u=new URL(value);return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}};
 function feedLabel(id){return ({air:"AEROSPACE / DEFENSE NEWS",naval:"NAVAL / DEFENSE NEWS",space:"SPACE / DEFENSE NEWS",unmanned:"UNCREWED SYSTEMS / DEFENSE NEWS",industry:"INDUSTRY / DEFENSE NEWS",global:"GLOBAL / DEFENSE NEWS"})[id]||"PUBLISHER SOURCE"}
-function plainText(value){const doc=new DOMParser().parseFromString(String(value||""),"text/html");return (doc.body.textContent||"").replace(/\\s+/g," ").trim()}\nfunction buildArticleUrl(data){const p=new URLSearchParams();Object.entries(data||{}).forEach(([k,v])=>{if(v)p.set(k,String(v).slice(0,k==="summary"?12000:1600))});return "/defence-industry-live/article/?"+p.toString()}
+function plainText(value){const doc=new DOMParser().parseFromString(String(value||""),"text/html");return (doc.body.textContent||"").replace(/\\s+/g," ").trim()}\nfunction buildArticleUrl(data){const p=new URLSearchParams();Object.entries(data||{}).forEach(([k,v])=>{if(v)p.set(k,String(v).slice(0,k==="summary"?12000:1600))});return "/article/?"+p.toString()}
 function renderFeed(id,items){
  const host=document.getElementById("feed-"+id);if(!host)return;host.replaceChildren();
  if(!items||!items.length){const p=document.createElement("div");p.className="feed-loading";p.textContent="No headlines returned. Open the publisher RSS page to inspect the source.";host.append(p);return}
