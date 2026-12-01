@@ -199,6 +199,44 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @keyframes seam-turn{to{transform:rotate(360deg)}}@keyframes reactor-pulse{0%,100%{opacity:.58;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.45)}}
 @media(prefers-reduced-motion:reduce){.planet-seams,.planet-core{animation:none!important}}
 
+
+/* CONNECTED NEWSROOM + MEDIA WINDOWS 0.3 */
+.feed-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.feed-status{display:flex;align-items:center;gap:9px;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.1em}
+.feed-pulse{width:7px;height:7px;border-radius:50%;background:#6fc8d8;box-shadow:0 0 12px #6fc8d8;animation:feedpulse 1.8s infinite}
+@keyframes feedpulse{50%{opacity:.35;box-shadow:0 0 3px #6fc8d8}}
+.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.feed-panel{padding:15px;min-width:0}
+.feed-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.feed-head small{font:9px ui-monospace,monospace;color:var(--cyan);letter-spacing:.13em}
+.feed-head h3{font-size:15px;margin:5px 0 0}
+.feed-head>a,.feed-screen a{font:9px ui-monospace,monospace;color:var(--amber);white-space:nowrap}
+.feed-items{display:grid;gap:0;min-height:130px}
+.feed-story{padding:11px 0;border-bottom:1px solid var(--line2)}
+.feed-story:last-child{border-bottom:0}
+.feed-story a{display:block;font-size:12px;line-height:1.35;font-weight:650}
+.feed-story a:hover{color:var(--cyan)}
+.feed-story small{display:block;margin-top:5px;color:var(--muted);font:9px ui-monospace,monospace}
+.feed-loading{padding:16px 0;color:var(--muted);font-size:11px}
+.feed-foot{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.08em}
+.feed-note{margin-top:12px;padding:11px 13px;border:1px solid var(--line);border-left:2px solid var(--amber);color:var(--muted);font-size:10px;line-height:1.6}
+.media-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}
+.media-screen{overflow:hidden;min-width:0}
+.media-screen-top,.media-screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+.media-screen-bottom{border-top:1px solid var(--line);font-size:10px;color:var(--muted);flex-wrap:wrap}
+.media-frame{aspect-ratio:16/9;background:#05080a}
+.media-frame iframe{display:block;width:100%;height:100%;border:0}
+.media-library{padding:16px}
+.media-library h3{font-size:15px;margin:5px 0 12px}
+.media-choice{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;padding:12px;margin-top:8px;background:#ffffff06;border:1px solid var(--line);border-radius:4px}
+.media-choice b{font-size:11px}
+.media-choice small{grid-column:1/-1;color:var(--muted);font-size:10px}
+.media-choice span{grid-column:2;grid-row:1;font:8px ui-monospace,monospace;color:var(--amber)}
+.media-choice.active{border-color:var(--cyan);background:#6fc8d812}
+.media-disclaimer{margin-top:13px;color:var(--muted);font-size:9px;line-height:1.6}
+@media(max-width:900px){.media-layout{grid-template-columns:1fr}}
+@media(max-width:680px){.feed-grid{grid-template-columns:minmax(0,1fr)}.feed-panel{padding:13px}.feed-head h3{font-size:14px}.media-screen-top,.media-screen-bottom{padding:10px}.media-screen-bottom{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -230,18 +268,18 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="mast-actions"><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a>
 </nav></div>
 <main id="top" class="wrap">
 <section class="hero">
  <div><div class="eyebrow">GLOBAL DEFENCE INDUSTRY · TECHNOLOGY · PEOPLE · PRODUCTION · MARKETS · STRATEGY</div>
  <h1>DEFENCE INDUSTRY <span>LIVE</span></h1>
  <p>An independent editorial and broadcasting concept connecting aerospace, maritime engineering, industrial production, advanced technologies, international markets and the people shaping them.</p>
- <div class="statusline"><i class="dot"></i> DIGITAL STUDIO PROTOTYPE <span>·</span> NO LIVE FEED CONNECTED</div>
+ <div class="statusline"><i class="dot"></i> CONNECTED NEWS & MEDIA SOURCES <span>·</span> LIVE STUDIO STREAM NOT CONNECTED</div>
  <div class="actions"><a class="primary" href="#broadcast">EXPLORE BROADCAST DESK</a><a class="secondary" href="#news">LATEST MATERIALS ↓</a></div></div>
  <aside class="glass hero-side"><div><small>NETWORK EDITION / PILOT</small><div class="big-number">DIL<span style="color:var(--red)">.</span>01</div><div class="eyebrow">INDUSTRIAL MIRROR / STEEL BROADCAST</div></div><div><div class="statusline"><span class="pill warn">EDITORIAL PROTOTYPE</span><span class="pill">HUMAN REVIEW</span></div><p style="font-size:11px;margin-bottom:0">Independent media. Verified information. Human editorial authority.</p></div></aside>
 </section>
-<div class="ticker"><strong>EDITORIAL SIGNAL</strong><span class="tickertext" id="tickertext">Information is not verification. All sample entries are illustrative and remain unverified until reviewed.</span></div>
+<div class="ticker"><strong>EDITORIAL SIGNAL</strong><span class="tickertext" id="tickertext">External source monitoring is active when feeds load. Every claim still requires editorial verification.</span></div>
 <section class="section" id="broadcast"><div class="sectionhead"><div><div class="kicker">01 / BROADCAST CONTROL</div><h2>Live studio & programme desk</h2></div><p>Player shell · playlist · daily schedule</p></div>
 <div class="grid"><div class="player"><div class="player-top"><span class="tag red">● LIVE SLOT DESIGN</span><span class="tag">PLAYER STANDBY</span></div><div class="player-center"><button class="play" id="playerInfo" aria-label="Player status">▶</button><h3>DEFENCE INDUSTRY LIVE</h3><p>Broadcast player placeholder — connect an authorised stream to enable playback.</p></div><div class="player-bottom"><span>TRAMPILLERA MEDIA / STUDIO 01</span><span>STREAM: NOT CONNECTED</span></div></div>
 <aside class="glass playlist" id="schedule"><div class="kicker">DAILY PROGRAMMING / PROPOSED</div><h3>On the schedule</h3>
@@ -279,11 +317,29 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="step"><b>05 / EDIT</b><strong>Editorial decision</strong><small>Reject, hold, request clarification or approve for preparation</small></div>
  <div class="step"><b>06 / PUBLISH</b><strong>Broadcast & archive</strong><small>Publish, schedule, preserve versions and editorial history</small></div>
 </div></section>
-<section class="section" id="news"><div class="sectionhead"><div><div class="kicker">02 / NEWSROOM</div><h2>Editorial monitor</h2></div><p>Illustrative cards · no external feed connected</p></div><div class="cards" id="storycards">
-<article class="glass story" data-category="Aerospace Industry"><div class="meta"><span>AEROSPACE INDUSTRY</span><span>DEMO 001</span></div><h3>Industrial capacity and the next generation of aerospace manufacturing</h3><p>Example editorial topic for monitoring production capability, supply chains and research activity.</p><footer><span class="pill warn">UNVERIFIED · SAMPLE</span><span>EDITORIAL REVIEW</span></footer></article>
-<article class="glass story" data-category="Maritime & Shipbuilding"><div class="meta"><span>MARITIME & SHIPBUILDING</span><span>DEMO 002</span></div><h3>Shipbuilding ecosystems, ports and maritime engineering</h3><p>Example topic for industry reporting, infrastructure and commercial maritime development.</p><footer><span class="pill warn">UNVERIFIED · SAMPLE</span><span>EDITORIAL REVIEW</span></footer></article>
-<article class="glass story" data-category="Defence Technology"><div class="meta"><span>TECHNOLOGY & PRODUCTION</span><span>DEMO 003</span></div><h3>Advanced materials, electronics and industrial automation</h3><p>Example topic for research, production technology and the industrial supply base.</p><footer><span class="pill warn">UNVERIFIED · SAMPLE</span><span>EDITORIAL REVIEW</span></footer></article>
-</div></section>
+<section class="section" id="news">
+<div class="sectionhead"><div><div class="kicker">02 / CONNECTED NEWSROOM</div><h2>Industry news by editorial desk</h2></div><p>External source feeds · update on load · editor verification required</p></div>
+<div class="feed-toolbar"><span class="feed-status"><i class="feed-pulse"></i><b id="feedStatus">CONNECTING TO SOURCE NETWORK</b></span><button class="filter-reset" id="refreshFeeds" type="button">↻ REFRESH FEEDS</button></div>
+<div class="feed-grid">
+ <article class="glass feed-panel"><div class="feed-head"><div><small>01 / AEROSPACE</small><h3>Aerospace & Air Systems</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-air"><div class="feed-loading">Loading aerospace headlines…</div></div><div class="feed-foot">DEFENSE NEWS · AIR CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>02 / MARITIME</small><h3>Naval & Shipbuilding</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-naval"><div class="feed-loading">Loading maritime headlines…</div></div><div class="feed-foot">DEFENSE NEWS · NAVAL CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>03 / SPACE</small><h3>Space & Satellite Industry</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-space"><div class="feed-loading">Loading space headlines…</div></div><div class="feed-foot">DEFENSE NEWS · SPACE CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>04 / TECHNOLOGY</small><h3>Robotics & Uncrewed Systems</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-unmanned"><div class="feed-loading">Loading technology headlines…</div></div><div class="feed-foot">DEFENSE NEWS · UNMANNED CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>05 / PRODUCTION</small><h3>Industrial Production & Supply</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-industry"><div class="feed-loading">Loading industry headlines…</div></div><div class="feed-foot">DEFENSE NEWS · INDUSTRY CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>06 / INTERNATIONAL</small><h3>Global Industry & Markets</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-global"><div class="feed-loading">Loading international headlines…</div></div><div class="feed-foot">DEFENSE NEWS · GLOBAL CATEGORY · SOURCE LINKS RETAINED</div></article>
+</div>
+<div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
+</section>
+<section class="section" id="media-streams">
+<div class="sectionhead"><div><div class="kicker">03 / MEDIA NETWORK</div><h2>Video channels & media windows</h2></div><p>Official channel playlists · on-demand video · not a live broadcast</p></div>
+<div class="media-layout">
+ <div class="glass media-screen"><div class="media-screen-top"><span class="tag">OFFICIAL CHANNEL PLAYLIST</span><span class="tag amber" id="mediaChannelLabel">NATO VIDEO NETWORK</span></div><div class="media-frame"><iframe id="mediaFrame" title="Official defence industry video playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUHlEaKbepQ_S9iIoZPKVQew&rel=0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="media-screen-bottom"><span id="mediaDescription">NATO official video reports, briefings and documentaries</span><a id="mediaSourceLink" href="https://www.youtube.com/@NATO" target="_blank" rel="noopener">OPEN CHANNEL ↗</a></div></div>
+ <aside class="glass media-library"><div class="kicker">SELECT MEDIA DESK</div><h3>Connected video sources</h3>
+ <button class="media-choice active" type="button" data-playlist="UUHlEaKbepQ_S9iIoZPKVQew" data-name="NATO VIDEO NETWORK" data-description="NATO official video reports, briefings and documentaries" data-url="https://www.youtube.com/@NATO"><b>NATO</b><small>Official briefings · reports · documentaries</small><span>PLAYLIST ↗</span></button>
+ <button class="media-choice" type="button" data-playlist="UUJ1cS4hALCDHPnygfv6VOhQ" data-name="AIRBUS DEFENCE & SPACE" data-description="Engineering, aerospace, space missions and industrial production" data-url="https://www.youtube.com/@airbusds"><b>AIRBUS DEFENCE & SPACE</b><small>Aerospace · space · manufacturing · technology</small><span>PLAYLIST ↗</span></button>
+ <div class="media-disclaimer">Video content is hosted by the originating channels. Availability, playback and regional restrictions are controlled by the source platform.</div></aside>
+</div>
+</section>
 <section class="section" id="topics"><div class="sectionhead"><div><div class="kicker">03 / TOPIC TAXONOMY</div><h2>Industry desks</h2></div><p id="filterStatus">Choose a desk to filter newsroom materials</p><button class="filter-reset" id="resetFilter" type="button">SHOW ALL</button></div><div class="topicgrid" id="topicgrid">
 <button class="glass topic" data-topic="Aerospace Industry"><b>Aerospace Industry</b><small>AERO / AVIATION / SPACE</small></button>
 <button class="glass topic" data-topic="Maritime & Shipbuilding"><b>Maritime & Shipbuilding</b><small>MAR / PORTS / SHIPYARDS</small></button>
@@ -323,7 +379,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </div></section>
 <section class="section" id="about"><div class="sectionhead"><div><div class="kicker">06 / EDITORIAL STANDARD</div><h2>Information is not verification</h2></div></div><div class="deptgrid"><div class="glass dept"><b>Source transparency</b><small>Source identity, URL, date and provenance must be visible.</small></div><div class="glass dept"><b>Claim-level review</b><small>Separate verified facts, assumptions, commentary and unknowns.</small></div><div class="glass dept"><b>AI-assisted research</b><small>JARVISER supports analysis; it does not make publication decisions.</small></div><div class="glass dept"><b>Human editorial authority</b><small>The editor retains final responsibility and the final word.</small></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">TRAMPILLERA MEDIA</div><p>DEFENCE INDUSTRY LIVE<br>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">NETWORK MAP / QUICK LINKS</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#topics">Industry Desks</a><a href="#system">Network Workspaces</a><a href="#departments">Studio Departments</a><a href="#workflow">Editorial Workflow</a><a href="#network">Editorial Network</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a></div></div><div><div class="kicker">EDITORIAL PRINCIPLE</div><p>JARVISER STRENGTHENS HUMAN JUDGMENT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p><p>Contact and social destinations will be configured by the publisher.</p></div></div><div class="notice">DIGITAL STUDIO PROTOTYPE 0.2 NOTICE: no live broadcast, external RSS/API ingestion, verified news feed, social account, map service or publication backend is connected in this build. Sample cards are illustrative and unverified.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">TRAMPILLERA MEDIA</div><p>DEFENCE INDUSTRY LIVE<br>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">NETWORK MAP / QUICK LINKS</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#topics">Industry Desks</a><a href="#system">Network Workspaces</a><a href="#departments">Studio Departments</a><a href="#workflow">Editorial Workflow</a><a href="#network">Editorial Network</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a></div></div><div><div class="kicker">EDITORIAL PRINCIPLE</div><p>JARVISER STRENGTHENS HUMAN JUDGMENT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p><p>Contact and social destinations will be configured by the publisher.</p></div></div><div class="notice">DIGITAL STUDIO 0.3: publisher RSS feeds are read through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. The studio broadcast stream, publication backend, social integrations and map service are not connected. Feed ingestion does not constitute verification; editorial approval remains human-controlled.</div></div></footer>
 <script>
 
 /* Seven-second armoured-planet ident. Audio is opt-in and reports playback state. */
@@ -400,6 +456,59 @@ $("playerInfo").addEventListener("click",()=>alert("Broadcast stream is not conn
 
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");mainNav?.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");if(menuButton)menuButton.textContent="MENU ☰";}));
 document.querySelectorAll(".programme").forEach((row,index)=>row.addEventListener("click",()=>{document.querySelectorAll(".programme").forEach(x=>x.classList.remove("selected"));row.classList.add("selected");const title=row.querySelector("b")?.textContent||"Programme";$("tickertext").textContent="Selected rundown item: "+title+". Playback is unavailable until a real media source is connected.";}));
+
+
+/* External publisher RSS ingestion. RSS headlines remain source material, never verified editorial copy. */
+const sourceFeeds = [
+ {id:"air",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/air/?outputType=xml"},
+ {id:"naval",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/naval/?outputType=xml"},
+ {id:"space",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/space/?outputType=xml"},
+ {id:"unmanned",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/unmanned/?outputType=xml"},
+ {id:"industry",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/industry/?outputType=xml"},
+ {id:"global",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/global/?outputType=xml"}
+];
+const safeHttps = value => {try{const u=new URL(value);return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}};
+function renderFeed(id,items){
+ const host=document.getElementById("feed-"+id);if(!host)return;host.replaceChildren();
+ if(!items||!items.length){const p=document.createElement("div");p.className="feed-loading";p.textContent="No headlines returned. Open the publisher RSS page to inspect the source.";host.append(p);return}
+ items.slice(0,5).forEach(item=>{
+  const row=document.createElement("article");row.className="feed-story";
+  const link=document.createElement("a");link.href=safeHttps(item.link);link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";
+  const meta=document.createElement("small");const date=item.pubDate?new Date(item.pubDate):null;meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED")+" · "+(item.author||"PUBLISHER SOURCE");
+  row.append(link,meta);host.append(row);
+ });
+}
+async function loadFeed(feed,force=false){
+ const host=document.getElementById("feed-"+feed.id);if(!host)return;
+ const cacheKey="dil_feed_"+feed.id;let cached=null;
+ try{cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null")}catch(e){}
+ if(!force&&cached&&Date.now()-cached.time<900000){renderFeed(feed.id,cached.items);return "cached"}
+ const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url);
+ const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ const payload=await response.json();
+ if(payload.status!=="ok"||!Array.isArray(payload.items))throw new Error(payload.message||"Feed conversion unavailable");
+ try{sessionStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),items:payload.items.slice(0,8)}))}catch(e){}
+ renderFeed(feed.id,payload.items);return "live";
+}
+async function refreshNewsFeeds(force=false){
+ const status=document.getElementById("feedStatus");if(status)status.textContent="UPDATING SOURCE NETWORK";
+ const outcomes=await Promise.allSettled(sourceFeeds.map(feed=>loadFeed(feed,force)));
+ const ok=outcomes.filter(x=>x.status==="fulfilled").length;
+ if(status)status.textContent=ok+"/"+sourceFeeds.length+" SOURCE FEEDS AVAILABLE";
+ const failed=outcomes.filter(x=>x.status==="rejected");
+ failed.forEach((x,i)=>{const feed=sourceFeeds[outcomes.findIndex(y=>y===x)];const host=document.getElementById("feed-"+feed.id);if(host){host.replaceChildren();const msg=document.createElement("div");msg.className="feed-loading";msg.textContent="Feed temporarily unavailable. Use RSS SOURCE above to open publisher feed.";host.append(msg)}});
+ const ticker=document.getElementById("tickertext");if(ticker)ticker.textContent=ok+" of "+sourceFeeds.length+" publisher feeds available. Headlines are source material and require human editorial verification.";
+}
+document.getElementById("refreshFeeds")?.addEventListener("click",()=>refreshNewsFeeds(true));
+refreshNewsFeeds(false);
+document.querySelectorAll(".media-choice").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".media-choice").forEach(x=>x.classList.remove("active"));button.classList.add("active");
+ const frame=document.getElementById("mediaFrame");frame.src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(button.dataset.playlist)+"&rel=0";
+ document.getElementById("mediaChannelLabel").textContent=button.dataset.name;
+ document.getElementById("mediaDescription").textContent=button.dataset.description;
+ document.getElementById("mediaSourceLink").href=button.dataset.url;
+}));
 
 const taxonomy=[
 ["aerospace industry",["aerospace","aviation","aircraft","space","satellite","engine"]],
