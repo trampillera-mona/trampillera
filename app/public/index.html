@@ -32,7 +32,7 @@
     document.addEventListener('click', (event) => {
       const el = event.target && event.target.closest ? event.target.closest('button,a,[role="button"],[onclick]') : null;
       if (el && !el.closest('#tp-runtime-diagnostic')) {
-        state.lastClick = ((el.innerText || el.getAttribute('aria-label') || el.id || el.tagName) + '').trim().replace(/\\s+/g,' ').slice(0,90);
+        state.lastClick = ((el.innerText || el.getAttribute('aria-label') || el.id || el.tagName) + '').trim().replace(/\s+/g,' ').slice(0,90);
         paint();
       }
     }, true);
