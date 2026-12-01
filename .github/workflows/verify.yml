@@ -95,6 +95,7 @@ jobs:
           curl --fail --silent -H 'Content-Type: application/json' -d '{"visitorId":"11111111-1111-4111-8111-111111111111","path":"/","source":"ci","medium":"test","campaign":""}' http://127.0.0.1:3000/api/analytics/visit | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
           curl --fail --silent http://127.0.0.1:3000/api/analytics/counter | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
           curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/calendar | jq -e '.items == []'
+          curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/news | jq -e '.items == []'
           curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/audience | jq -e '.visitors == 0 and .pageviews == 0'
           DIL_CORS_HEADERS=$(command curl --silent --show-error --dump-header - --output /dev/null -X OPTIONS -H 'Origin: https://trampillera-defence-industry-live.onrender.com' -H 'Access-Control-Request-Method: POST' http://127.0.0.1:3000/api/dil/public/visit)
           printf '%s' "$DIL_CORS_HEADERS" | grep -qi 'Access-Control-Allow-Origin: https://trampillera-defence-industry-live.onrender.com'
@@ -121,6 +122,7 @@ jobs:
           test "$DIL_PUBLISH_BLOCK" = "409"
           curl --fail --silent -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"verificationStatus":"VERIFIED","editorialStatus":"REVIEW","evidenceNotes":"CI reviewed source URL and corroborating publisher reference."}' "http://127.0.0.1:3000/api/control/defence-industry/news/$DIL_NEWS_ID" | jq -e '.item.verification_status == "VERIFIED"'
           curl --fail --silent -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"verificationStatus":"VERIFIED","editorialStatus":"PUBLISHED","evidenceNotes":"CI reviewed source URL and corroborating publisher reference."}' "http://127.0.0.1:3000/api/control/defence-industry/news/$DIL_NEWS_ID" | jq -e '.item.editorial_status == "PUBLISHED"'
+          curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/news | jq -e '.items | any(.headline == "CI source headline for DIL review")'
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/analytics/summary?days=7 | jq -e '.totals.visitors == 1 and (.daily | length == 7)'
           CAMPAIGN_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"name":"CI Growth Campaign","channel":"SOCIAL","objective":"Verify campaign attribution","destinationUrl":"https://example.com/landing","budget":0}' http://127.0.0.1:3000/api/control/growth/campaigns)
           CAMPAIGN_ID=$(printf '%s' "$CAMPAIGN_JSON" | jq -r '.item.id')
