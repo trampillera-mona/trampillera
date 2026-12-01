@@ -5,7 +5,7 @@ import path from "node:path";
 
 const candidates = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["app/public/index.html", "app/public/defence-industry-live/index.html"];
+  : ["public/index.html", "public/defence-industry-live/index.html"];
 let checkedFiles = 0;
 let checkedScripts = 0;
 
