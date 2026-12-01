@@ -74,6 +74,25 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "256kb" }));
+
+// Public, read-only / audience endpoints for the independent DEFENCE INDUSTRY LIVE site.
+// No credentials or administrative routes are exposed cross-origin.
+const DIL_PUBLIC_ORIGIN = process.env.DIL_PUBLIC_ORIGIN || "https://trampillera-defence-industry-live.onrender.com";
+app.use((req,res,next) => {
+  const publicPath = /^\/api\/dil\/public\/(calendar|audience|visit|news)$/.test(req.path);
+  const origin = req.get("origin");
+  if (publicPath && origin === DIL_PUBLIC_ORIGIN) {
+    res.set("Access-Control-Allow-Origin", DIL_PUBLIC_ORIGIN);
+    res.set("Vary", "Origin");
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (publicPath && req.method === "OPTIONS") {
+    return res.sendStatus(origin === DIL_PUBLIC_ORIGIN ? 204 : 403);
+  }
+  next();
+});
+
 app.use(cookieSession({
   name: "trampillera_session",
   keys: [SESSION_SECRET],
@@ -104,6 +123,8 @@ app.use((req, res, next) => {
 });
 
 function sameOriginGuard(req, res, next) {
+  // DIL cross-origin visitor telemetry is non-sensitive and restricted to the exact public newsroom origin.
+  if (req.originalUrl.split("?")[0] === "/api/dil/public/visit" && req.method === "POST" && req.get("origin") === DIL_PUBLIC_ORIGIN) return next();
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (req.get("sec-fetch-site") === "cross-site") {
     return res.status(403).json({ error: "Cross-site state-changing requests are not allowed." });
@@ -508,6 +529,153 @@ app.post("/api/ai/chat",
 );
 
 app.use("/api/control", requireAuth, requireAdmin);
+
+function dilIsoDate(value) {
+  if (typeof value !== "string" || !value || value.length > 64) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+function dilHttpsUrl(value, optional=false) {
+  if (optional && (value == null || value === "")) return "";
+  try {
+    const url = new URL(String(value));
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch { return null; }
+}
+function dilTimezone(value) {
+  const zone = clean(value || "UTC", 80);
+  try { new Intl.DateTimeFormat("en", { timeZone: zone }); return zone; }
+  catch { return null; }
+}
+function dilAudienceCounts() {
+  return pool.query(
+    "SELECT (SELECT COUNT(DISTINCT visitor_hash)::int FROM dil_visitors) AS visitors," +
+    "(SELECT COUNT(*)::int FROM dil_visitors WHERE visit_date=CURRENT_DATE) AS today," +
+    "(SELECT COUNT(*)::int FROM dil_pageviews) AS pageviews," +
+    "(SELECT COUNT(*)::int FROM dil_pageviews WHERE created_at>=NOW()-INTERVAL '24 hours') AS views_24h"
+  );
+}
+app.get("/api/dil/public/calendar", asyncRoute(async (_req,res) => {
+  const result = await pool.query(
+    "SELECT id,title,description,event_type,starts_at,ends_at,timezone,stream_url,status " +
+    "FROM dil_calendar_events WHERE status='PUBLISHED' AND starts_at>=NOW()-INTERVAL '12 hours' " +
+    "ORDER BY starts_at ASC LIMIT 100"
+  );
+  res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
+  res.json({items:result.rows});
+}));
+app.get("/api/dil/public/news", asyncRoute(async (_req,res) => {
+  const result = await pool.query(
+    "SELECT id,headline,source_name,source_url,article_url,source_published_at,reviewed_at " +
+    "FROM dil_news_items WHERE verification_status='VERIFIED' AND editorial_status='PUBLISHED' " +
+    "ORDER BY COALESCE(source_published_at,reviewed_at,created_at) DESC LIMIT 100"
+  );
+  res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
+  res.json({items:result.rows});
+}));
+app.get("/api/dil/public/audience", asyncRoute(async (_req,res) => {
+  const result = await dilAudienceCounts();
+  res.set("Cache-Control","no-store");
+  res.json(result.rows[0]);
+}));
+app.post("/api/dil/public/visit", asyncRoute(async (req,res) => {
+  const visitorId = typeof req.body?.visitorId === "string" ? req.body.visitorId : "";
+  if (!/^[a-zA-Z0-9-]{24,80}$/.test(visitorId)) return res.status(400).json({error:"Invalid visitor token."});
+  const agent = (req.get("user-agent") || "").toLowerCase();
+  if (/bot|crawler|spider|preview|headless/.test(agent)) return res.status(204).end();
+  const visitorHash = crypto.createHmac("sha256",SESSION_SECRET).update("dil:"+visitorId).digest("hex");
+  const rawPath = clean(req.body?.path,300);
+  const pagePath = rawPath.startsWith("/") ? rawPath.split("?")[0].slice(0,240) : "/";
+  const source = clean(req.body?.source,100).toLowerCase().replace(/[^a-z0-9._-]/g,"");
+  const campaign = clean(req.body?.campaign,100).toLowerCase().replace(/[^a-z0-9._-]/g,"");
+  let referrerHost = "";
+  try { if (req.body?.referrer) referrerHost = new URL(String(req.body.referrer)).hostname.slice(0,160); } catch {}
+  await pool.query(
+    "INSERT INTO dil_visitors(visitor_hash,visit_date,first_campaign) VALUES($1,CURRENT_DATE,$2) " +
+    "ON CONFLICT(visitor_hash,visit_date) DO UPDATE SET last_seen_at=NOW(),first_campaign=CASE WHEN dil_visitors.first_campaign='' THEN EXCLUDED.first_campaign ELSE dil_visitors.first_campaign END",
+    [visitorHash,campaign]
+  );
+  await pool.query(
+    "INSERT INTO dil_pageviews(visitor_hash,path,source,campaign,referrer_host) VALUES($1,$2,$3,$4,$5)",
+    [visitorHash,pagePath,source,campaign,referrerHost]
+  );
+  const counts = await dilAudienceCounts();
+  res.set("Cache-Control","no-store");
+  res.json(counts.rows[0]);
+}));
+
+// Authenticated editorial controls: technology supports the newsroom; it does not make editorial decisions.
+app.get("/api/control/defence-industry/overview", asyncRoute(async (_req,res) => {
+  const [calendar,news,audience] = await Promise.all([
+    pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE status='PUBLISHED')::int AS published FROM dil_calendar_events"),
+    pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE verification_status='UNVERIFIED')::int AS unverified,COUNT(*) FILTER(WHERE verification_status='DISPUTED')::int AS disputed,COUNT(*) FILTER(WHERE editorial_status='PUBLISHED')::int AS published FROM dil_news_items"),
+    dilAudienceCounts()
+  ]);
+  res.json({calendar:calendar.rows[0],news:news.rows[0],audience:audience.rows[0]});
+}));
+app.get("/api/control/defence-industry/calendar", asyncRoute(async (_req,res) => {
+  const r = await pool.query("SELECT id,title,description,event_type,starts_at,ends_at,timezone,stream_url,status,created_at,updated_at FROM dil_calendar_events ORDER BY starts_at DESC LIMIT 250");
+  res.json({items:r.rows});
+}));
+app.post("/api/control/defence-industry/calendar", asyncRoute(async (req,res) => {
+  const title=clean(req.body?.title,180),description=clean(req.body?.description,2000);
+  const eventType=clean(req.body?.eventType,40).toUpperCase()||"PROGRAMME";
+  const startsAt=dilIsoDate(req.body?.startsAt),endsAt=req.body?.endsAt?dilIsoDate(req.body.endsAt):null;
+  const timezone=dilTimezone(req.body?.timezone||"UTC"),streamUrl=dilHttpsUrl(req.body?.streamUrl,true);
+  const status=clean(req.body?.status,20).toUpperCase()||"DRAFT";
+  if(title.length<2||!startsAt|| (req.body?.endsAt&&!endsAt) || (endsAt&&endsAt<startsAt) || !timezone || streamUrl===null || !["DRAFT","PUBLISHED"].includes(status)) return res.status(400).json({error:"Provide a valid title, date/time, timezone, optional HTTPS stream URL and DRAFT/PUBLISHED status."});
+  const r=await pool.query(
+    "INSERT INTO dil_calendar_events(title,description,event_type,starts_at,ends_at,timezone,stream_url,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *",
+    [title,description,eventType,startsAt,endsAt,timezone,streamUrl,status]
+  );
+  await audit("DIL_CALENDAR_EVENT_CREATED","dil_calendar_event",String(r.rows[0].id),"status="+status+"; title="+title);
+  res.status(201).json({item:r.rows[0]});
+}));
+app.patch("/api/control/defence-industry/calendar/:id", asyncRoute(async (req,res) => {
+  const id=Number(req.params.id),status=clean(req.body?.status,20).toUpperCase();
+  if(!Number.isSafeInteger(id)||id<1||!["DRAFT","PUBLISHED","CANCELLED"].includes(status)) return res.status(400).json({error:"Invalid event ID or status."});
+  const r=await pool.query("UPDATE dil_calendar_events SET status=$2,updated_at=NOW() WHERE id=$1 RETURNING id,title,status,starts_at,updated_at",[id,status]);
+  if(!r.rowCount) return res.status(404).json({error:"Calendar event not found."});
+  await audit("DIL_CALENDAR_EVENT_STATUS_CHANGED","dil_calendar_event",String(id),"status="+status);
+  res.json({item:r.rows[0]});
+}));
+app.get("/api/control/defence-industry/news", asyncRoute(async (_req,res) => {
+  const r=await pool.query("SELECT id,headline,source_name,source_url,article_url,source_published_at,verification_status,editorial_status,evidence_notes,reviewer,reviewed_at,created_at,updated_at FROM dil_news_items ORDER BY created_at DESC LIMIT 300");
+  res.json({items:r.rows});
+}));
+app.post("/api/control/defence-industry/news", asyncRoute(async (req,res) => {
+  const headline=clean(req.body?.headline,300),sourceName=clean(req.body?.sourceName,160);
+  const sourceUrl=dilHttpsUrl(req.body?.sourceUrl),articleUrl=dilHttpsUrl(req.body?.articleUrl);
+  const publishedAt=req.body?.publishedAt?dilIsoDate(req.body.publishedAt):null;
+  if(headline.length<5||sourceName.length<2||!sourceUrl||!articleUrl||(req.body?.publishedAt&&!publishedAt)) return res.status(400).json({error:"Headline, source name and valid HTTPS source/article URLs are required."});
+  try {
+    const r=await pool.query(
+      "INSERT INTO dil_news_items(headline,source_name,source_url,article_url,source_published_at) VALUES($1,$2,$3,$4,$5) RETURNING *",
+      [headline,sourceName,sourceUrl,articleUrl,publishedAt]
+    );
+    await audit("DIL_NEWS_ITEM_ADDED","dil_news_item",String(r.rows[0].id),"New item entered as UNVERIFIED / DRAFT");
+    return res.status(201).json({item:r.rows[0]});
+  } catch(error) {
+    if(error.code==="23505") return res.status(409).json({error:"This article URL is already in the newsroom queue."});
+    throw error;
+  }
+}));
+app.patch("/api/control/defence-industry/news/:id", asyncRoute(async (req,res) => {
+  const id=Number(req.params.id),verification=clean(req.body?.verificationStatus,20).toUpperCase();
+  const editorial=clean(req.body?.editorialStatus,20).toUpperCase();
+  const notes=clean(req.body?.evidenceNotes,4000);
+  if(!Number.isSafeInteger(id)||id<1||!["UNVERIFIED","VERIFIED","DISPUTED"].includes(verification)||!["DRAFT","REVIEW","APPROVED","PUBLISHED","REJECTED"].includes(editorial)) return res.status(400).json({error:"Invalid item ID or review status."});
+  if(verification==="VERIFIED"&&notes.length<20) return res.status(400).json({error:"A VERIFIED decision requires at least 20 characters of evidence notes."});
+  if(["APPROVED","PUBLISHED"].includes(editorial)&&verification!=="VERIFIED") return res.status(409).json({error:"Approval and publication are blocked until the editor records VERIFIED with supporting evidence."});
+  const r=await pool.query(
+    "UPDATE dil_news_items SET verification_status=$2,editorial_status=$3,evidence_notes=$4,reviewer='admin',reviewed_at=NOW(),updated_at=NOW() WHERE id=$1 RETURNING id,headline,verification_status,editorial_status,evidence_notes,reviewer,reviewed_at",
+    [id,verification,editorial,notes]
+  );
+  if(!r.rowCount) return res.status(404).json({error:"News item not found."});
+  await audit("DIL_NEWS_EDITORIAL_REVIEW","dil_news_item",String(id),"verification="+verification+"; editorial="+editorial);
+  res.json({item:r.rows[0]});
+}));
+
 
 const allowedAssetMimeByExtension = new Map([
   [".avif","image/avif"],[".gif","image/gif"],[".jpg","image/jpeg"],
