@@ -1003,13 +1003,13 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  const select=panel.querySelector('#dil-language-select'),status=panel.querySelector('#dil-language-status');
  const countryMap={RS:'sr',BA:'sr',ME:'sr',HR:'sr',RU:'ru',BY:'ru',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',MX:'es',AR:'es',IT:'it',PT:'pt',BR:'pt',CN:'zh',TW:'zh',JP:'ja',KR:'ko',SA:'ar',AE:'ar',EG:'ar',IQ:'ar'};
  const getReply=async message=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'AI translation unavailable');if(!data.reply)throw new Error('Empty AI response');return data.reply};
- const interfaceNodes=()=>[...document.querySelectorAll('#mainNav a,.brandline,#dil-main-stream h2,#dil-stream-refresh,#dil-stream-status,#dil-main-stream .feed-status')];
+ const interfaceNodes=()=>[...document.querySelectorAll('#mainNav a,.brandname,.brandline,.topline .wrap span,.hero h1,.hero p,.hero .eyebrow,#news .sectionhead h2,#news .sectionhead p,#dil-main-stream h2,#dil-main-stream .sectionhead p,#dil-stream-refresh,#dil-stream-status,#dil-main-stream .feed-status')];
  async function translateInterface(code){
   if(code==='en'){location.reload();return}
   const nodes=interfaceNodes(),original=nodes.map(n=>n.textContent.trim()),payload=JSON.stringify(original);
   status.textContent='REQUESTING AI TRANSLATION…';
   const prompt='Translate each UI string in this JSON array into '+langs.find(x=>x[0]===code)[1]+'. Preserve acronyms, brand names and technical terms. Return ONLY a JSON array of strings in exactly the same order. Input: '+payload;
-  try{let reply=await getReply(prompt);reply=reply.replace(/^\s*\x60\x60\x60(?:json)?/i,'').replace(/\x60\x60\x60\s*$/,'').trim();const values=JSON.parse(reply);if(!Array.isArray(values)||values.length!==nodes.length)throw new Error('Unexpected translation format');nodes.forEach((n,i)=>{n.textContent=String(values[i]??original[i])});status.textContent='AI TRANSLATION APPLIED · '+langs.find(x=>x[0]===code)[1].toUpperCase();try{localStorage.setItem('dil_language',code);localStorage.setItem('dil_language_mode','manual')}catch(_){}}
+  try{let reply=await getReply(prompt);reply=reply.replace(/^\s*\x60\x60\x60(?:json)?/i,'').replace(/\x60\x60\x60\s*$/,'').trim();const values=JSON.parse(reply);if(!Array.isArray(values)||values.length!==nodes.length)throw new Error('Unexpected translation format');nodes.forEach((n,i)=>{n.textContent=String(values[i]??original[i])});status.textContent='AI TRANSLATION APPLIED · '+langs.find(x=>x[0]===code)[1].toUpperCase();try{localStorage.setItem('dil_language',code);localStorage.setItem('dil_language_mode','manual');localStorage.setItem('dil_ui_translation_'+code,JSON.stringify(values))}catch(_){}}
   catch(e){status.textContent='TRANSLATION UNAVAILABLE · '+e.message}
  }
  window.DILTranslateStory=async(title,summary)=>{
@@ -1029,7 +1029,7 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
    catch(e){status.textContent='LOCATION LANGUAGE UNAVAILABLE · '+e.message}
   },err=>{status.textContent='LOCATION PERMISSION NOT GRANTED · '+err.message},{enableHighAccuracy:false,timeout:10000,maximumAge:3600000});
  });
- try{const saved=localStorage.getItem('dil_language');if(saved&&langs.some(x=>x[0]===saved))select.value=saved}catch(_){}
+ try{const saved=localStorage.getItem('dil_language');if(saved&&langs.some(x=>x[0]===saved)){select.value=saved;const cached=localStorage.getItem('dil_ui_translation_'+saved);if(cached)document.addEventListener('DOMContentLoaded',()=>{try{const nodes=interfaceNodes(),values=JSON.parse(cached);nodes.forEach((n,i)=>{if(values[i]!==undefined)n.textContent=String(values[i])});status.textContent='SAVED AI TRANSLATION · '+saved.toUpperCase()}catch(_){}})}}catch(_){}
 })();
 </script>
 
