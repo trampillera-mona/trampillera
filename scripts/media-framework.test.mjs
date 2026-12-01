@@ -57,9 +57,10 @@ test("footer mini-map routes through the application router and exposes workspac
   assert.ok(map.includes('data-action="open-workspaces"'));
   assert.ok(map.includes('data-action="open-windows"'));
 });
-test("responsive navigation drawer has a single click owner", async () => {
-  assert.ok(!js.includes('$("#mobile-menu").addEventListener("click"'), "duplicate click handler remains in media.js");
-  const homeMedia = await readFile(new URL("assets/js/home-media.js", root), "utf8");
-  assert.ok(homeMedia.includes('menu?.addEventListener("click"'));
-  assert.ok(homeMedia.includes('scrim?.addEventListener("click"'));
+test("responsive navigation drawer has one working controller in the universal shell", () => {
+  const handlers = js.match(/\$\("#mobile-menu"\)\.addEventListener\("click"/g) || [];
+  assert.equal(handlers.length, 1, "mobile menu must have exactly one click handler");
+  assert.ok(js.includes('$("#nav-scrim").addEventListener("click",closeNavigation)'));
+  assert.ok(js.includes('$("#sidebar").addEventListener("click"'));
+  assert.ok(js.includes('closeNavigation();'));
 });
