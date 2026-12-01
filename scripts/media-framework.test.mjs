@@ -8,13 +8,14 @@ const css = await readFile(new URL("assets/css/media.css", root), "utf8");
 const js = await readFile(new URL("assets/js/media.js", root), "utf8");
 
 test("media framework shell exposes the core platform regions", () => {
-  for (const token of ["topbar", "sidebar", "main-area", "right-rail", "window-layer", "window-dock", "overlay"]) {
+  assert.ok(html.includes('class="topbar"'), "missing shell region: topbar");
+  for (const token of ["sidebar", "main-area", "right-rail", "window-layer", "window-dock", "overlay"]) {
     assert.ok(html.includes('id="' + token + '"'), "missing shell region: " + token);
   }
 });
 
 test("CINDERELLA capability studios are represented", () => {
-  for (const token of ["Brand Studio", "Design System Studio", "Web & Portal Studio", "Editorial Studio", "Media Studio", "Integration & Governance"]) {
+  for (const token of ["Brand Studio", "Design System Studio", "Interface & Portal Studio", "Editorial Studio", "Media Studio", "Integration & Governance"]) {
     assert.ok(html.includes(token), "missing capability: " + token);
   }
 });
@@ -35,7 +36,7 @@ test("theme, localization and responsive window styles are present", () => {
 test("all module routes are declared without content claims", () => {
   assert.ok(js.includes("const groups = ["));
   assert.ok(js.includes("NO CONTENT CONNECTED"));
-  assert.ok(js.includes("content, feeds and services have not been connected"));
+  assert.ok(js.includes("Content, feeds and services have not been connected"));
 });
 
 test("universal shell uses reusable window tools rather than a media-specific home player",()=>{assert.ok(html.includes('data-action="open-player"'));assert.ok(html.includes('data-action="open-gallery"'));assert.ok(!html.includes("home-media.js"));});
