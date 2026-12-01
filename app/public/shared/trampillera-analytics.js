@@ -5,6 +5,22 @@
   const consentKey = "trampillera.analytics.consent.v1";
   const banner = document.getElementById("visitor-consent");
   const counter = document.getElementById("visitor-counter-value");
+  let counterTimer = null;
+  const hasConsent = () => {
+    try { return localStorage.getItem(consentKey) === "yes"; }
+    catch (_) { return false; }
+  };
+  const startCounterRefresh = () => {
+    if (counterTimer === null) {
+      counterTimer = window.setInterval(() => { if (hasConsent()) readCounter(); }, 60000);
+    }
+  };
+  const stopCounterRefresh = () => {
+    if (counterTimer !== null) {
+      window.clearInterval(counterTimer);
+      counterTimer = null;
+    }
+  };
   const getVisitorId = () => {
     try {
       let id = localStorage.getItem(storageKey);
@@ -29,9 +45,12 @@
       " · Page views: " + Number(data.pageviews || 0).toLocaleString() +
       ". Pseudonymous first-party audience measurement; raw IP addresses are not stored.";
   };
-  const readCounter = () => fetch(endpoint + "/counter", {
-    credentials: "same-origin", cache: "no-store"
-  }).then(r => r.ok ? r.json() : null).then(render).catch(() => {});
+  const readCounter = () => {
+    if (!hasConsent()) return Promise.resolve();
+    return fetch(endpoint + "/counter", {
+      credentials: "same-origin", cache: "no-store"
+    }).then(r => r.ok ? r.json() : null).then(render).catch(() => {});
+  };
   const track = () => {
     const visitorId = getVisitorId();
     if (!visitorId) return readCounter();
@@ -61,10 +80,13 @@
     }).then(r => r.ok ? r.json() : null).then(render).catch(readCounter);
   };
   const start = () => {
-    readCounter();
     let consent = null;
     try { consent = localStorage.getItem(consentKey); } catch (_) {}
-    if (consent === "yes") track();
+    if (consent === "yes") {
+      readCounter();
+      track();
+      startCounterRefresh();
+    }
     if (banner && consent !== "yes" && consent !== "no") banner.hidden = false;
     const accept = document.getElementById("visitor-consent-accept");
     const decline = document.getElementById("visitor-consent-decline");
@@ -73,11 +95,13 @@
       try { localStorage.setItem(consentKey, "yes"); } catch (_) {}
       if (banner) banner.hidden = true;
       track();
+      startCounterRefresh();
     });
     if (decline) decline.addEventListener("click", () => {
       try { localStorage.setItem(consentKey, "no"); localStorage.removeItem(storageKey); } catch (_) {}
+      stopCounterRefresh();
+      if (counter) { counter.textContent = "—"; counter.removeAttribute("title"); }
       if (banner) banner.hidden = true;
-      readCounter();
     });
     if (settings) settings.addEventListener("click", () => {
       if (banner) banner.hidden = false;
@@ -85,5 +109,5 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
-  window.setInterval(readCounter, 60000);
+
 })();
