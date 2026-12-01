@@ -65,7 +65,7 @@ jobs:
             sleep 2
           done
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '5'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '6'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '\''public'\'' AND table_name IN ('\''org_units'\'','\''positions'\'','\''employee_org_assignments'\'')"' | tr -d '\r' | grep -qx '3'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           docker compose restart app
@@ -79,7 +79,7 @@ jobs:
             fi
             sleep 2
           done
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '5'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '6'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           curl --fail --silent http://127.0.0.1:3000/
           curl --fail --silent http://127.0.0.1:3000/shared/trampillera-global-controls.js | grep -q 'TrampilleraLocaleCore'
@@ -94,6 +94,13 @@ jobs:
           curl --fail --silent http://127.0.0.1:3000/control/ > /dev/null
           curl --fail --silent -H 'Content-Type: application/json' -d '{"visitorId":"11111111-1111-4111-8111-111111111111","path":"/","source":"ci","medium":"test","campaign":""}' http://127.0.0.1:3000/api/analytics/visit | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
           curl --fail --silent http://127.0.0.1:3000/api/analytics/counter | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
+          curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/calendar | jq -e '.items == []'
+          curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/audience | jq -e '.visitors == 0 and .pageviews == 0'
+          DIL_CORS_HEADERS=$(curl --silent --show-error --dump-header - --output /dev/null -X OPTIONS -H 'Origin: https://trampillera-defence-industry-live.onrender.com' -H 'Access-Control-Request-Method: POST' http://127.0.0.1:3000/api/dil/public/visit)
+          printf '%s' "$DIL_CORS_HEADERS" | grep -qi 'Access-Control-Allow-Origin: https://trampillera-defence-industry-live.onrender.com'
+          curl --fail --silent -H 'Content-Type: application/json' -d '{"visitorId":"33333333-3333-4333-8333-333333333333","path":"/","source":"ci"}' http://127.0.0.1:3000/api/dil/public/visit | jq -e '.visitors == 1 and .pageviews == 1'
+          DIL_UNAUTH_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/control/defence-industry/overview)
+          test "$DIL_UNAUTH_STATUS" = "401"
           curl --fail --silent http://127.0.0.1:3000/api/platform/status | jq -e '.status == "available" and .scope == "application_and_postgresql_registry" and .externalIntegrations == "UNKNOWN" and .providerConnectivity == "UNKNOWN"'
           CSRF_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$CSRF_STATUS" = "403"
@@ -101,6 +108,19 @@ jobs:
           test "$MISSING_ORIGIN_STATUS" = "403"
           curl --fail --silent -c /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"password":"ci-temporary-admin-password-123"}' http://127.0.0.1:3000/api/auth/login
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/overview
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/defence-industry/overview | jq -e '.calendar.total == 0 and .news.total == 0'
+          DIL_EVENT_START=$(date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%SZ)
+          DIL_EVENT_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"title\":\"CI DIL Event\",\"eventType\":\"PROGRAMME\",\"startsAt\":\"$DIL_EVENT_START\",\"timezone\":\"UTC\",\"status\":\"PUBLISHED\",\"description\":\"Editorial calendar integration test\"}" http://127.0.0.1:3000/api/control/defence-industry/calendar)
+          DIL_EVENT_ID=$(printf '%s' "$DIL_EVENT_JSON" | jq -r '.item.id')
+          test -n "$DIL_EVENT_ID"
+          curl --fail --silent -H 'Origin: https://trampillera-defence-industry-live.onrender.com' http://127.0.0.1:3000/api/dil/public/calendar | jq -e '.items | any(.title == "CI DIL Event")'
+          DIL_NEWS_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"headline":"CI source headline for DIL review","sourceName":"CI Publisher","sourceUrl":"https://example.com","articleUrl":"https://example.com/ci-dil-article"}' http://127.0.0.1:3000/api/control/defence-industry/news)
+          DIL_NEWS_ID=$(printf '%s' "$DIL_NEWS_JSON" | jq -r '.item.id')
+          printf '%s' "$DIL_NEWS_JSON" | jq -e '.item.verification_status == "UNVERIFIED" and .item.editorial_status == "DRAFT"'
+          DIL_PUBLISH_BLOCK=$(curl --silent --output /dev/null --write-out '%{http_code}' -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"verificationStatus":"UNVERIFIED","editorialStatus":"PUBLISHED","evidenceNotes":""}' "http://127.0.0.1:3000/api/control/defence-industry/news/$DIL_NEWS_ID")
+          test "$DIL_PUBLISH_BLOCK" = "409"
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"verificationStatus":"VERIFIED","editorialStatus":"REVIEW","evidenceNotes":"CI reviewed source URL and corroborating publisher reference."}' "http://127.0.0.1:3000/api/control/defence-industry/news/$DIL_NEWS_ID" | jq -e '.item.verification_status == "VERIFIED"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"verificationStatus":"VERIFIED","editorialStatus":"PUBLISHED","evidenceNotes":"CI reviewed source URL and corroborating publisher reference."}' "http://127.0.0.1:3000/api/control/defence-industry/news/$DIL_NEWS_ID" | jq -e '.item.editorial_status == "PUBLISHED"'
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/analytics/summary?days=7 | jq -e '.totals.visitors == 1 and (.daily | length == 7)'
           CAMPAIGN_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"name":"CI Growth Campaign","channel":"SOCIAL","objective":"Verify campaign attribution","destinationUrl":"https://example.com/landing","budget":0}' http://127.0.0.1:3000/api/control/growth/campaigns)
           CAMPAIGN_ID=$(printf '%s' "$CAMPAIGN_JSON" | jq -r '.item.id')
