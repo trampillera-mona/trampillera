@@ -116,10 +116,10 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 <div class="topline"><div class="wrap"><span>TRAMPILLERA MEDIA NETWORK / INTERNATIONAL DESK</span><span>DIGITAL STUDIO 0.2 · MOBILE-FIRST EDITORIAL SYSTEM · 01 DEC 2026</span></div></div>
 <header class="wrap mast">
  <a class="brand" href="#top" aria-label="TRAMPILLERA MEDIA home"><div class="mark"><b>TM</b></div><div><div class="brandname">TRAMPILLERA MEDIA</div><div class="brandline">INTERNATIONAL DEFENCE INDUSTRY BROADCAST NETWORK</div></div></a>
- <div class="mast-actions"><button class="tool" id="lang" aria-label="Language">EN</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
+ <div class="mast-actions"><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#topics">INDUSTRIES</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a>
 </nav></div>
 <main id="top" class="wrap">
 <section class="hero">
@@ -217,7 +217,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 const $=id=>document.getElementById(id);
 
 $("theme").addEventListener("click",()=>{document.body.classList.toggle("light");$("theme").textContent=document.body.classList.contains("light")?"NIGHT MODE":"DAY MODE";});
-$("lang").addEventListener("click",()=>{const next=document.documentElement.lang==="en"?"ru":"en";document.documentElement.lang=next;$("lang").textContent=next.toUpperCase();$("tickertext").textContent=next==="ru"?"Демонстрационная локализация интерфейса: редакционные решения остаются за человеком. Полный перевод материалов выполняется редакцией.":"Information is not verification. All sample entries are illustrative and remain unverified until reviewed.";});
+$("lang").addEventListener("click",()=>{$("tickertext").textContent="LANGUAGE TOOLS: multilingual interface, translation workflow and localized editorial metadata are planned modules; this prototype is currently in English.";});
 const menuButton=$("mobileMenu"),mainNav=$("mainNav");
 if(menuButton&&mainNav){menuButton.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"CLOSE ×":"MENU ☰";});}
 
