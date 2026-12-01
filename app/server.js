@@ -459,7 +459,18 @@ app.get("/api/analytics/counter", asyncRoute(async (_req,res) => {
 
 // Public JARVISER gateway: anonymous visitor access is deliberately limited.
 // Provider credentials remain server-side; the corporate Control Plane stays protected.
-app.post("/api/ai/chat",
+const DIL_PUBLIC_ORIGIN="https://trampillera-defence-industry-live.onrender.com";
+const publicAICors=(req,res,next)=>{
+  if(req.headers.origin===DIL_PUBLIC_ORIGIN){
+    res.setHeader("Access-Control-Allow-Origin",DIL_PUBLIC_ORIGIN);
+    res.setHeader("Vary","Origin");
+    res.setHeader("Access-Control-Allow-Methods","POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers","Content-Type");
+  }
+  next();
+};
+app.options("/api/ai/chat",publicAICors,(_req,res)=>res.sendStatus(204));
+app.post("/api/ai/chat",publicAICors,
   rateLimit({windowMs:10*60_000,limit:6,standardHeaders:"draft-8",legacyHeaders:false}),
   asyncRoute(async (req,res) => {
     const message=clean(req.body?.message,1600);
