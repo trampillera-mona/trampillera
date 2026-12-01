@@ -3963,7 +3963,7 @@ const Feeds = {
       const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url));
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      return (Array.isArray(data.items) ? data.items : []).slice(0, 5).map(it => ({
+      return (Array.isArray(data.items) ? data.items : []).slice(0, 20).map(it => ({
         title: (it.title || 'Dispatch').trim(),
         description: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
         link: it.link || '',
