@@ -252,7 +252,14 @@
         $(".window-media-placeholder",el)?.remove();toast("Source assigned to player; playback depends on provider access");
       });
     }
-    if(win.type==="translation")$("#window-locale",el).value=locale;
+    if(win.type==="gallery"){
+      $("#gallery-grid",el).addEventListener("click",()=>{$(".window-media-placeholder",el).textContent="GRID VIEW · EMPTY COLLECTION";toast("Gallery grid view selected");});
+      $("#gallery-slide",el).addEventListener("click",()=>{$(".window-media-placeholder",el).textContent="SLIDESHOW MODE · NO ASSETS";toast("Slideshow viewer is ready for media assets");});
+    }
+    if(win.type==="translation"){
+      $("#window-locale",el).value=locale;
+      $("#window-locale",el).addEventListener("change",event=>{locale=event.target.value;storage.set("locale",locale);updateLanguage();toast("Interface language: "+locale);});
+    }
   }
 
   function closeWindow(id){
@@ -301,7 +308,19 @@
     if(action==="open-search")return openSearch();
     if(action==="open-language"||action==="open-translation")return openLanguage();
     if(action==="open-workspaces")return openWorkspaces();
-    if(action==="open-windows")return openDialog("Window Manager",'<p class="dialog-note">Open windows, minimize or restore them, drag their title bars and use the close or maximize controls. Each workspace stores its layout locally.</p><div class="dialog-list" id="window-manager-list"></div>');
+    if(action==="open-windows"){
+      openDialog("Window Manager",'<p class="dialog-note">Open windows, minimize or restore them, drag their title bars and use the close or maximize controls. Each workspace stores its layout locally.</p><div class="dialog-list" id="window-manager-list"></div>');
+      const host=$("#window-manager-list");
+      if(!openWindows.length){host.textContent="No windows are currently open.";}
+      openWindows.forEach(win=>{
+        const row=document.createElement("button");row.innerHTML="<span></span><b></b>";
+        $("span",row).textContent=win.title;
+        $("b",row).textContent=win.minimized?"RESTORE":"FOCUS";
+        row.addEventListener("click",()=>{if(win.minimized){win.minimized=false;renderWindow(win);renderDock();}else activateWindow(win.id);closeDialog();});
+        host.append(row);
+      });
+      return;
+    }
     if(action==="open-bookmarks")return openBookmarks();
     if(action==="open-help")return openHelp();
     if(action==="open-settings")return openSettings();
