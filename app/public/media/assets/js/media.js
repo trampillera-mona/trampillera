@@ -345,7 +345,7 @@
     const routeButton=event.target.closest("[data-route]");if(routeButton){event.preventDefault();route(routeButton.dataset.route);return;}
     const actionButton=event.target.closest("[data-action]");if(actionButton){event.preventDefault();dispatchAction(actionButton.dataset.action);return;}
   });
-  $("#mobile-menu").addEventListener("click",()=>{document.body.classList.toggle("nav-open");$("#mobile-menu").setAttribute("aria-expanded",String(document.body.classList.contains("nav-open")));});
+  // Responsive drawer click handling is owned by home-media.js to prevent double toggles.
   $("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
   $("#language-open").addEventListener("click",openLanguage);$("#search-open").addEventListener("click",openSearch);
   $("#workspace-open").addEventListener("click",openWorkspaces);
