@@ -947,10 +947,10 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  function card(item){
   const el=document.createElement('article');el.className='dil-stream-card';const image=safe(item.thumbnail||item.enclosure?.link||item.enclosure?.url||item.image||'');
   if(image!=='#'){const img=document.createElement('img');img.src=image;img.alt=item.title||'Publisher image';img.loading='lazy';img.referrerPolicy='no-referrer';el.append(img)}
-  const title=document.createElement('h3'),link=document.createElement('a');link.href=safe(item.link);link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'Untitled publisher item';title.append(link);el.append(title);
+  const title=document.createElement('h3'),link=document.createElement('a');link.href=buildArticleUrl({title:item.title||'Untitled publisher item',summary:clean(item.description||item.content).slice(0,1200),source:item._source||'PUBLISHER',sourceUrl:item.link||'',feedUrl:feeds.find(x=>x.name===item._source)?.url||'',date:item.pubDate||'',image:item.thumbnail||item.enclosure?.link||item.enclosure?.url||'',category:'DEFENCE INDUSTRY'});link.textContent=item.title||'Untitled publisher item';title.append(link);el.append(title);
   const summary=document.createElement('p');summary.textContent=clean(item.description||item.content).slice(0,320);el.append(summary);
   const meta=document.createElement('div');meta.className='dil-stream-meta';const dt=item.pubDate?new Date(item.pubDate):null;meta.textContent=(item._source||'PUBLISHER')+' · '+(dt&&!Number.isNaN(dt.getTime())?dt.toLocaleString():'DATE NOT PROVIDED')+' · EXTERNAL SOURCE';el.append(meta);
-  const dossier=document.createElement('button');dossier.type='button';dossier.className='dil-dossier-trigger';dossier.textContent='OPEN SOURCE DOSSIER ↗';dossier.addEventListener('click',()=>window.DILAxisWorkspace?.openDossier({title:item.title||'Publisher item',summary:summary.textContent,source:item._source||'PUBLISHER',sourceUrl:item.link||'',date:meta.textContent,status:'UNVERIFIED · EXTERNAL SOURCE MATERIAL'}));el.append(dossier);return el;
+  const translate=document.createElement('button');translate.type='button';translate.className='filter-reset';translate.textContent='AI TRANSLATE';translate.addEventListener('click',async()=>{translate.disabled=true;translate.textContent='TRANSLATING…';try{const text=await window.DILTranslateStory?.(item.title||'',summary.textContent);if(text){let box=el.querySelector('.dil-ai-translation');if(!box){box=document.createElement('p');box.className='dil-ai-translation';el.append(box)}box.textContent=text;translate.textContent='TRANSLATED';}else translate.textContent='TRY AGAIN'}catch(_){translate.textContent='TRY AGAIN'}finally{translate.disabled=false}});el.append(translate);const dossier=document.createElement('button');dossier.type='button';dossier.className='dil-dossier-trigger';dossier.textContent='OPEN SOURCE DOSSIER ↗';dossier.addEventListener('click',()=>window.DILAxisWorkspace?.openDossier({title:item.title||'Publisher item',summary:summary.textContent,source:item._source||'PUBLISHER',sourceUrl:item.link,date:meta.textContent,status:'UNVERIFIED · EXTERNAL SOURCE MATERIAL'}));el.append(dossier);const original=document.createElement('a');original.href=safe(item.link);original.target='_blank';original.rel='noopener noreferrer';original.className='dil-stream-meta';original.textContent='ORIGINAL PUBLISHER ↗';el.append(original);return el;
  }
  function appendPage(){if(!scrollHost)return;const part=all.slice(shown,shown+PAGE);part.forEach(item=>scrollHost.insertBefore(card(item),scrollHost.querySelector('.dil-stream-sentinel')));shown+=part.length;const sentinel=scrollHost.querySelector('.dil-stream-sentinel');if(sentinel)sentinel.textContent=shown<all.length?'SCROLL INSIDE THIS NEWS WINDOW · '+shown+' / '+all.length:'END OF CURRENT PUBLISHER SNAPSHOT'}
  async function load(force=false){
@@ -973,10 +973,63 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  if(location.hash==='#balkans'||location.hash==='#southern-balkans')revealBalkans();
  document.addEventListener('DOMContentLoaded',()=>{
   const news=document.getElementById('news'),hero=document.querySelector('.hero');
-  if(news&&hero&&hero.parentNode===news.parentNode)hero.parentNode.insertBefore(news,hero);
+  if(news&&hero)hero.parentNode.insertBefore(news,hero);
   if(news)news.insertBefore(stream,news.children[1]||null);
   document.getElementById('dil-stream-refresh')?.addEventListener('click',()=>load(true));load(false);
  });
+})();
+</script>
+
+
+<style id="dil-language-panel-style">
+#dil-language-panel{position:fixed;right:18px;top:88px;z-index:1200;width:min(360px,calc(100vw - 28px));padding:16px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);color:var(--text)}
+#dil-language-panel[hidden]{display:none}
+#dil-language-panel h3{font-size:13px;margin:0 0 8px}
+#dil-language-panel p{font-size:11px;color:var(--muted);margin:0 0 12px}
+#dil-language-panel select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:4px;margin-bottom:9px}
+#dil-language-panel .dil-lang-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#dil-language-panel button{border:1px solid var(--line);padding:9px;border-radius:4px;font:9px ui-monospace,monospace;letter-spacing:.06em}
+#dil-language-panel button.primary{background:#a9232e;color:white;border-color:#a9232e}
+#dil-language-status{display:block;margin-top:10px;color:var(--muted);font:9px ui-monospace,monospace}
+.dil-ai-translation{border-left:2px solid var(--cyan);padding:8px 10px;background:#6fc8d80d;color:var(--text)!important}
+</style>
+<script id="dil-ai-language-runtime">
+(()=>{
+ const API='https://trampillera.com/api/ai/chat';
+ const langs=[['en','English'],['sr','Srpski'],['ru','Русский'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['zh','中文'],['ja','日本語'],['ko','한국어'],['ar','العربية']];
+ const panel=document.createElement('aside');panel.id='dil-language-panel';panel.hidden=true;
+ panel.innerHTML='<h3>LANGUAGE & TRANSLATION</h3><p>English is the default. Choose a language manually, use browser-language detection, or explicitly enable location-based selection. AI translation is provided by the TRAMPILLERA JARVISER public gateway.</p><select id="dil-language-select" aria-label="Choose interface language">'+langs.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('')+'</select><div class="dil-lang-actions"><button id="dil-lang-manual" class="primary">APPLY / AI TRANSLATE</button><button id="dil-lang-browser">AUTO · BROWSER</button><button id="dil-lang-location">AUTO · LOCATION</button><button id="dil-lang-reset">ENGLISH DEFAULT</button></div><small id="dil-language-status">LANGUAGE: ENGLISH · DEFAULT</small>';
+ document.body.append(panel);
+ const select=panel.querySelector('#dil-language-select'),status=panel.querySelector('#dil-language-status');
+ const countryMap={RS:'sr',BA:'sr',ME:'sr',HR:'sr',RU:'ru',BY:'ru',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',MX:'es',AR:'es',IT:'it',PT:'pt',BR:'pt',CN:'zh',TW:'zh',JP:'ja',KR:'ko',SA:'ar',AE:'ar',EG:'ar',IQ:'ar'};
+ const getReply=async message=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'AI translation unavailable');if(!data.reply)throw new Error('Empty AI response');return data.reply};
+ const interfaceNodes=()=>[...document.querySelectorAll('#mainNav a,.brandline,#dil-main-stream h2,#dil-stream-refresh,#dil-stream-status,#dil-main-stream .feed-status')];
+ async function translateInterface(code){
+  if(code==='en'){location.reload();return}
+  const nodes=interfaceNodes(),original=nodes.map(n=>n.textContent.trim()),payload=JSON.stringify(original);
+  status.textContent='REQUESTING AI TRANSLATION…';
+  const prompt='Translate each UI string in this JSON array into '+langs.find(x=>x[0]===code)[1]+'. Preserve acronyms, brand names and technical terms. Return ONLY a JSON array of strings in exactly the same order. Input: '+payload;
+  try{let reply=await getReply(prompt);reply=reply.replace(/^\s*\x60\x60\x60(?:json)?/i,'').replace(/\x60\x60\x60\s*$/,'').trim();const values=JSON.parse(reply);if(!Array.isArray(values)||values.length!==nodes.length)throw new Error('Unexpected translation format');nodes.forEach((n,i)=>{n.textContent=String(values[i]??original[i])});status.textContent='AI TRANSLATION APPLIED · '+langs.find(x=>x[0]===code)[1].toUpperCase();try{localStorage.setItem('dil_language',code);localStorage.setItem('dil_language_mode','manual')}catch(_){}}
+  catch(e){status.textContent='TRANSLATION UNAVAILABLE · '+e.message}
+ }
+ window.DILTranslateStory=async(title,summary)=>{
+  const code=select.value||'en';if(code==='en')throw new Error('Choose a non-English language first');
+  const prompt='Translate this defence-industry news headline and short publisher excerpt into '+langs.find(x=>x[0]===code)[1]+'. Preserve names, dates, figures and uncertainty. Do not add facts. Return only the translation.\nHEADLINE: '+String(title).slice(0,350)+'\nEXCERPT: '+String(summary).slice(0,900);
+  return await getReply(prompt);
+ };
+ document.addEventListener('click',e=>{const button=e.target.closest('#lang');if(button){e.preventDefault();e.stopImmediatePropagation();panel.hidden=!panel.hidden}},true);
+ panel.querySelector('#dil-lang-manual').addEventListener('click',()=>translateInterface(select.value));
+ panel.querySelector('#dil-lang-reset').addEventListener('click',()=>{try{localStorage.removeItem('dil_language');localStorage.removeItem('dil_language_mode')}catch(_){}location.reload()});
+ panel.querySelector('#dil-lang-browser').addEventListener('click',async()=>{const code=(navigator.language||'en').split('-')[0].toLowerCase();select.value=langs.some(x=>x[0]===code)?code:'en';try{localStorage.setItem('dil_language_mode','browser');localStorage.setItem('dil_language',select.value)}catch(_){}await translateInterface(select.value)});
+ panel.querySelector('#dil-lang-location').addEventListener('click',()=>{
+  if(!navigator.geolocation){status.textContent='LOCATION NOT SUPPORTED · USE BROWSER LANGUAGE';return}
+  status.textContent='REQUESTING LOCATION PERMISSION…';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+   try{const url='https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&localityLanguage=en';const r=await fetch(url);if(!r.ok)throw new Error('Location lookup unavailable');const data=await r.json();const code=countryMap[String(data.countryCode||'').toUpperCase()]||((navigator.language||'en').split('-')[0].toLowerCase());select.value=langs.some(x=>x[0]===code)?code:'en';try{localStorage.setItem('dil_language_mode','location');localStorage.setItem('dil_language',select.value)}catch(_){}await translateInterface(select.value)}
+   catch(e){status.textContent='LOCATION LANGUAGE UNAVAILABLE · '+e.message}
+  },err=>{status.textContent='LOCATION PERMISSION NOT GRANTED · '+err.message},{enableHighAccuracy:false,timeout:10000,maximumAge:3600000});
+ });
+ try{const saved=localStorage.getItem('dil_language');if(saved&&langs.some(x=>x[0]===saved))select.value=saved}catch(_){}
 })();
 </script>
 
