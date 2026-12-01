@@ -18,7 +18,7 @@
       <span class="brand-mark">T<span>M</span></span>
       <span class="brand-copy"><strong>TRAMPILLERA <i>MEDIA</i></strong><small>CINDERELLA NEWS INDUSTRIES SYSTEM</small></span>
     </a>
-    <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰ <span>MENU</span></button>
     <nav class="top-links" aria-label="Primary navigation">
       <a href="#home" data-route="home">Home</a>
       <a href="#news" data-route="news">News</a>
@@ -36,6 +36,7 @@
 
   <div class="ticker"><span class="ticker-label">MEDIA FRAME</span><span class="ticker-copy" id="ticker-copy">EMPTY FRAMEWORK · CONTENT NOT CONNECTED · SYSTEM FOUNDATION</span><span class="ticker-state"><i></i> INTERFACE READY</span></div>
 
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="side-scroll">
@@ -80,6 +81,21 @@
           </article>
           <article class="intel-panel"><div class="panel-top"><span>02 / PROFESSIONAL INTELLIGENCE</span><span class="tiny-live">FRAME</span></div><div class="intel-symbol">⌘</div><h3>Information<br>into context.</h3><p>Professional workspaces for monitoring, entity profiles, research, evidence and structured information.</p><button class="outline-button" data-route="intelligence">Open intelligence <b>↗</b></button><div class="intel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
         </div>
+<section class="home-media" aria-label="Media front page">
+<div class="section-title-row"><div><span class="section-index">02 / MEDIA FRONT PAGE</span><h2>Watch. Listen. Explore.</h2></div><span class="section-note">PLAYER · NEWS · GALLERY</span></div>
+<div class="home-media-grid">
+<article class="home-media-card player-card"><div class="home-card-head"><div><span class="section-index">MEDIA PLAYER</span><h3>Now playing</h3></div><span class="empty-badge" id="player-state">PLAYLIST READY</span></div>
+<div class="player-screen"><div class="player-art">▶<small>TRAMPILLERA MEDIA</small></div><div class="player-track"><b id="player-track-title">Select a playlist item</b><span id="player-track-meta">No media source loaded</span></div></div>
+<audio id="home-audio" controls preload="none"></audio><video id="home-video" controls playsinline preload="none" hidden></video>
+<div class="player-controls"><button type="button" id="playlist-prev" aria-label="Previous track">◀</button><button type="button" id="playlist-next" aria-label="Next track">▶|</button><label class="source-button" for="playlist-source">＋ Add media URL</label><input id="playlist-source" type="url" placeholder="https://… audio or video URL" aria-label="Media URL"></div><ol class="playlist" id="home-playlist"><li class="playlist-empty">Your playlist is empty. Add a direct audio or video URL.</li></ol></article>
+<article class="home-media-card news-card"><div class="home-card-head"><div><span class="section-index">NEWS DESK</span><h3>Latest stories</h3></div><span class="empty-badge">FEED NOT CONNECTED</span></div>
+<div class="news-feature"><span class="news-tag">EDITORIAL SLOT 01</span><h4>World & Public Affairs</h4><p>Lead story area reserved for verified newsroom content and source attribution.</p><button type="button" data-route="world">Open world desk ↗</button></div>
+<div class="news-list"><button type="button" data-route="business"><span>02</span><b>Business & Economy</b><small>Awaiting editorial feed</small></button><button type="button" data-route="defence"><span>03</span><b>Defence Industry</b><small>Awaiting editorial feed</small></button><button type="button" data-route="maritime"><span>04</span><b>Maritime & Black Sea</b><small>Awaiting editorial feed</small></button></div>
+<div class="feed-connect"><label for="news-feed-url">REGISTER NEWS FEED SOURCE</label><div><input id="news-feed-url" type="url" placeholder="https://publisher.example/feed.xml"><button type="button" id="news-feed-connect">Connect</button></div><small id="news-feed-status">Source registration only · no feed fetch or verification yet</small></div></article>
+<article class="home-media-card gallery-card"><div class="home-card-head"><div><span class="section-index">MEDIA GALLERY</span><h3>Visual stories</h3></div><span class="empty-badge" id="gallery-state">EMPTY COLLECTION</span></div>
+<div class="gallery-grid" id="home-gallery"><div class="gallery-empty"><span>▧</span><b>Your gallery starts here</b><small>Add direct image URLs or register a gallery source.</small></div></div>
+<div class="gallery-connect"><label for="gallery-source-url">CONNECT IMAGE / GALLERY SOURCE</label><div><input id="gallery-source-url" type="url" placeholder="https://… image URL"><button type="button" id="gallery-source-connect">＋ Add</button></div><small id="gallery-source-status">Direct image URLs only · external gallery APIs are not connected</small></div></article>
+</div></section>
         <div class="quick-strip">
           <button data-action="open-search"><span>⌕</span><b>Global Search</b><small>Search the frame</small></button>
           <button data-action="open-language"><span>文</span><b>Language Desk</b><small>Interface localization</small></button>
@@ -118,7 +134,11 @@
     </aside>
   </div>
 
-  <footer class="footer"><div><b>TRAMPILLERA <i>MEDIA</i></b><span>CINDERELLA NEWS INDUSTRIES SYSTEM · UNIVERSAL MEDIA FRAMEWORK</span></div><nav><a href="#home">Home</a><a href="#newsroom">Newsroom</a><a href="#multimedia">Multimedia</a><a href="#governance">Governance</a></nav><span class="footer-state">EMPTY FRAME · FOUNDATION v1.0</span></footer>
+<footer class="site-footer">
+<div class="footer-brand"><b>TRAMPILLERA <i>MEDIA</i></b><p>CINDERELLA NEWS INDUSTRIES SYSTEM</p><small>Independent media platform · Human editorial authority</small><span class="footer-state">FRAMEWORK FOUNDATION · v1.1</span></div>
+<div class="footer-map"><span class="section-index">MINI SITE MAP</span><div class="footer-map-grid"><a href="#home">Overview</a><a href="#news">Public News</a><a href="#multimedia">Multimedia</a><a href="#intelligence">Professional Intelligence</a><a href="#newsroom">Newsroom</a><a href="#verification">Verification Desk</a><a href="#archive">Media Archive</a><a href="#partners">Partner Center</a><a href="#advertising">Advertising</a><a href="#governance">CINDERELLA</a><a href="#maritime">Black Sea & Maritime</a><a href="#defence">Defence Industry</a></div></div>
+<div class="footer-social"><span class="section-index">SOCIAL CHANNELS</span><div class="social-icons" aria-label="Social media links"><a href="#social-x" aria-label="X profile not configured" title="X · profile not configured">𝕏</a><a href="#social-facebook" aria-label="Facebook profile not configured" title="Facebook · profile not configured">f</a><a href="#social-instagram" aria-label="Instagram profile not configured" title="Instagram · profile not configured">◎</a><a href="#social-youtube" aria-label="YouTube profile not configured" title="YouTube · profile not configured">▶</a><a href="#social-linkedin" aria-label="LinkedIn profile not configured" title="LinkedIn · profile not configured">in</a><a href="mailto:editorial@trampillera.com" aria-label="Email the newsroom" title="Email">✉</a></div><small>Official social profiles will be linked after account verification.</small></div>
+<div class="footer-bottom"><span>© TRAMPILLERA MEDIA · ALL RIGHTS RESERVED</span><span>JARVISER SUPPORTS HUMAN JUDGMENT · THE FINAL WORD BELONGS TO THE EDITOR</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 
   <div class="window-layer" id="window-layer" aria-live="polite"></div>
   <div class="window-dock" id="window-dock" hidden></div>
@@ -132,5 +152,6 @@
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
   <script src="./assets/js/media.js" defer></script>
+  <script src="./assets/js/home-media.js" defer></script>
 </body>
 </html>
