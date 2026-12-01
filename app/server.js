@@ -79,7 +79,7 @@ app.use(express.json({ limit: "256kb" }));
 // No credentials or administrative routes are exposed cross-origin.
 const DIL_PUBLIC_ORIGIN = process.env.DIL_PUBLIC_ORIGIN || "https://trampillera-defence-industry-live.onrender.com";
 app.use((req,res,next) => {
-  const publicPath = /^\/api\/dil\/public\/(calendar|audience|visit)$/.test(req.path);
+  const publicPath = /^\/api\/dil\/public\/(calendar|audience|visit|news)$/.test(req.path);
   const origin = req.get("origin");
   if (publicPath && origin === DIL_PUBLIC_ORIGIN) {
     res.set("Access-Control-Allow-Origin", DIL_PUBLIC_ORIGIN);
@@ -564,6 +564,15 @@ app.get("/api/dil/public/calendar", asyncRoute(async (_req,res) => {
   res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
   res.json({items:result.rows});
 }));
+app.get("/api/dil/public/news", asyncRoute(async (_req,res) => {
+  const result = await pool.query(
+    "SELECT id,headline,source_name,source_url,article_url,source_published_at,reviewed_at " +
+    "FROM dil_news_items WHERE verification_status='VERIFIED' AND editorial_status='PUBLISHED' " +
+    "ORDER BY COALESCE(source_published_at,reviewed_at,created_at) DESC LIMIT 100"
+  );
+  res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
+  res.json({items:result.rows});
+}));
 app.get("/api/dil/public/audience", asyncRoute(async (_req,res) => {
   const result = await dilAudienceCounts();
   res.set("Cache-Control","no-store");
@@ -657,7 +666,7 @@ app.patch("/api/control/defence-industry/news/:id", asyncRoute(async (req,res) =
   const notes=clean(req.body?.evidenceNotes,4000);
   if(!Number.isSafeInteger(id)||id<1||!["UNVERIFIED","VERIFIED","DISPUTED"].includes(verification)||!["DRAFT","REVIEW","APPROVED","PUBLISHED","REJECTED"].includes(editorial)) return res.status(400).json({error:"Invalid item ID or review status."});
   if(verification==="VERIFIED"&&notes.length<20) return res.status(400).json({error:"A VERIFIED decision requires at least 20 characters of evidence notes."});
-  if(editorial==="PUBLISHED"&&verification!=="VERIFIED") return res.status(409).json({error:"Publication is blocked until the editor records VERIFIED with supporting evidence."});
+  if(["APPROVED","PUBLISHED"].includes(editorial)&&verification!=="VERIFIED") return res.status(409).json({error:"Approval and publication are blocked until the editor records VERIFIED with supporting evidence."});
   const r=await pool.query(
     "UPDATE dil_news_items SET verification_status=$2,editorial_status=$3,evidence_notes=$4,reviewer='admin',reviewed_at=NOW(),updated_at=NOW() WHERE id=$1 RETURNING id,headline,verification_status,editorial_status,evidence_notes,reviewer,reviewed_at",
     [id,verification,editorial,notes]
