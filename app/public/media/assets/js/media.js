@@ -51,10 +51,13 @@
   ];
 
   const routeMap = new Map(specialPages.map(page => [page.id, page]));
-  groups.forEach(group => group.pages.forEach((name, index) => {
-    const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    routeMap.set(id,{id,title:name,group:group.title,icon:group.icon,summary:group.summary,groupId:group.id,index});
-  }));
+  groups.forEach(group => {
+    routeMap.set(group.id,{id:group.id,title:group.title,group:"Editorial Verticals",icon:group.icon,summary:group.summary,groupId:group.id,index:0,pages:group.pages});
+    group.pages.forEach((name, index) => {
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      routeMap.set(id,{id,title:name,group:group.title,icon:group.icon,summary:group.summary,groupId:group.id,index:index+1});
+    });
+  });
 
   const translations = {
     EN:{home:"Overview",news:"Public News",multimedia:"Multimedia",intelligence:"Professional Intelligence",newsroom:"Newsroom",search:"Search",language:"Language",theme:"Theme",ready:"FRAMEWORK READY",empty:"NO CONTENT CONNECTED",emptyTitle:"Workspace ready",emptyText:"This section is an empty framework container. Content, feeds and services have not been connected.",openWindow:"Open in window",save:"Save",saved:"Saved",public:"PUBLIC MEDIA",control:"CONTROL DESK"},
@@ -131,12 +134,18 @@
 
   function renderShortcuts(page){
     const host=$("#module-shortcuts");host.innerHTML="";
-    const shortcuts=[
+    const group=groups.find(item=>item.id===page.id);
+    const shortcuts=group?group.pages.map(name=>({title:name,description:"Empty section template · "+group.title,route:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")})):[
       {title:"Open floating window",description:"Keep this section available above your workspace.",action:"open-window"},
       {title:"Open media player",description:"Launch an independent player window.",action:"open-player"},
       {title:"Open gallery viewer",description:"Open the media gallery container.",action:"open-gallery"}
     ];
-    shortcuts.forEach(item=>{const b=document.createElement("button");b.className="shortcut-card";b.dataset.action=item.action;b.innerHTML="<b></b><small></small>";$("b",b).textContent=item.title;$("small",b).textContent=item.description;host.append(b);});
+    shortcuts.forEach(item=>{
+      const b=document.createElement("button");b.className="shortcut-card";b.innerHTML="<b></b><small></small>";
+      $("b",b).textContent=item.title;$("small",b).textContent=item.description;
+      if(item.route)b.addEventListener("click",()=>route(item.route));else if(item.action)b.dataset.action=item.action;
+      host.append(b);
+    });
   }
 
   function renderRecent(){
