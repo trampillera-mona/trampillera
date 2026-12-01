@@ -327,6 +327,35 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @media(max-width:900px){.radio-shell{grid-template-columns:1fr}.radio-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.radio-directory{grid-template-columns:1fr}.radio-player{grid-template-columns:68px 1fr;padding:13px}.radio-art{width:68px}.radio-filters{grid-template-columns:1fr 1fr}}
 
+
+/* SOUTHERN BALKANS DESK — additive regional newsroom */
+.regional-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:14px}
+.regional-brief{padding:18px;border:1px solid var(--line);border-left:3px solid var(--cyan);background:linear-gradient(120deg,#6fc8d810,transparent 65%),var(--panel)}
+.regional-brief strong{display:block;font:11px ui-monospace,monospace;letter-spacing:.14em;color:var(--cyan)}
+.regional-brief p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.regional-sources{padding:16px}
+.regional-sources b{display:block;font:10px ui-monospace,monospace;letter-spacing:.12em;color:var(--amber)}
+.regional-source-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.regional-source-links a{border:1px solid var(--line);padding:7px 9px;border-radius:3px;color:var(--muted);font:9px ui-monospace,monospace}
+.regional-source-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.regional-filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.regional-filter{border:1px solid var(--line);background:#ffffff07;color:var(--muted);padding:8px 10px;border-radius:4px;font:9px ui-monospace,monospace;letter-spacing:.05em}
+.regional-filter[aria-pressed=true]{border-color:var(--cyan);background:#6fc8d81a;color:var(--cyan)}
+.regional-feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.regional-feed-panel{padding:15px;min-width:0}
+.regional-feed-panel h3{margin:5px 0 0;font-size:14px}
+.regional-feed-panel .feed-items{min-height:90px}
+.regional-story{padding:12px 0 14px;border-bottom:1px solid var(--line2)}
+.regional-story:last-child{border-bottom:0}
+.regional-story[hidden]{display:none!important}
+.regional-story img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:4px;margin-bottom:9px;background:#0a1116}
+.regional-story .regional-tag{display:inline-block;margin-bottom:7px;color:var(--cyan);font:8px ui-monospace,monospace;letter-spacing:.1em}
+.regional-story>a{display:block;font-size:12px;line-height:1.4;font-weight:650}
+.regional-story p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.regional-story small{display:block;margin-top:6px;color:var(--muted);font:8px ui-monospace,monospace}
+.regional-status{margin:0 0 10px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:760px){.regional-intro{grid-template-columns:1fr}.regional-feed-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -432,6 +461,40 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
 <article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><span class="pill" id="verifiedNewsStatus">EDITORIAL API</span></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Loading editor-approved newsroom items…</div></div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR ARE DISPLAYED HERE</div></article>
 </section>
+
+<section class="section" id="southern-balkans">
+ <div class="sectionhead"><div><div class="kicker">REGIONAL EDITORIAL DESK / 07</div><h2>SOUTHERN BALKANS DESK</h2></div><p>SOUTHERN SERBIA · KOSOVO & METOHIJA · WESTERN BALKANS</p></div>
+ <div class="regional-intro">
+  <div class="regional-brief"><strong>LOCAL FACTS. MULTIPLE PERSPECTIVES. INDEPENDENT VERIFICATION.</strong><p>A dedicated regional layer within the existing DEFENCE INDUSTRY LIVE newsroom. It does not replace the international industry feeds. Publisher headlines remain attributed source material; claims, official statements and editorial analysis must be distinguished before publication.</p></div>
+  <aside class="glass regional-sources"><b>REGIONAL SOURCE NETWORK / DIRECT ACCESS</b><div class="regional-source-links">
+   <a href="https://bujanovacke.co.rs/" target="_blank" rel="noopener noreferrer">BUJANOVAČKE ↗</a>
+   <a href="https://www.jugpress.com/" target="_blank" rel="noopener noreferrer">JUGPRESS ↗</a>
+   <a href="https://www.kosovo-online.com/en" target="_blank" rel="noopener noreferrer">KOSOVO ONLINE ↗</a>
+   <a href="https://kossev.info/" target="_blank" rel="noopener noreferrer">KOSSEV ↗</a>
+   <a href="https://n1info.rs/" target="_blank" rel="noopener noreferrer">N1 SERBIA ↗</a>
+   <a href="https://balkaninsight.com/" target="_blank" rel="noopener noreferrer">BALKAN INSIGHT ↗</a>
+  </div></aside>
+ </div>
+ <div class="regional-filters" role="group" aria-label="Filter Southern Balkans news by editorial category">
+  <button class="regional-filter" type="button" data-region-filter="all" aria-pressed="true">ALL REGIONAL NEWS</button>
+  <button class="regional-filter" type="button" data-region-filter="southern-serbia" aria-pressed="false">SOUTHERN SERBIA</button>
+  <button class="regional-filter" type="button" data-region-filter="kosovo" aria-pressed="false">KOSOVO & METOHIJA</button>
+  <button class="regional-filter" type="button" data-region-filter="western-balkans" aria-pressed="false">WESTERN BALKANS</button>
+  <button class="regional-filter" type="button" data-region-filter="security" aria-pressed="false">SECURITY & STABILITY</button>
+  <button class="regional-filter" type="button" data-region-filter="defence" aria-pressed="false">DEFENCE & INDUSTRY</button>
+  <button class="regional-filter" type="button" data-region-filter="energy" aria-pressed="false">ENERGY & INFRASTRUCTURE</button>
+  <button class="regional-filter" type="button" data-region-filter="economy" aria-pressed="false">ECONOMY & INVESTMENT</button>
+  <button class="regional-filter" type="button" data-region-filter="society" aria-pressed="false">SOCIETY & COMMUNITIES</button>
+  <button class="regional-filter" type="button" data-region-filter="international" aria-pressed="false">INTERNATIONAL RELATIONS</button>
+ </div>
+ <div class="regional-status" id="regionalFeedStatus">CONNECTING TO REGIONAL PUBLISHER FEEDS</div>
+ <div class="regional-feed-grid">
+  <article class="glass regional-feed-panel"><div class="feed-head"><div><small>01 / SERBIA & LOCAL COMMUNITIES</small><h3>N1 Serbia</h3></div><a href="https://n1info.rs/feed/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="regional-feed-serbia"><div class="feed-loading">Loading regional source headlines…</div></div><div class="feed-foot">PUBLISHER FEED · SERBIAN LANGUAGE · UNVERIFIED SOURCE MATERIAL</div></article>
+  <article class="glass regional-feed-panel"><div class="feed-head"><div><small>02 / REGIONAL INVESTIGATIONS</small><h3>Balkan Insight</h3></div><a href="https://balkaninsight.com/feed/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="regional-feed-balkans"><div class="feed-loading">Loading regional source headlines…</div></div><div class="feed-foot">PUBLISHER FEED · ENGLISH LANGUAGE · UNVERIFIED SOURCE MATERIAL</div></article>
+ </div>
+ <div class="feed-note">Regional categories are editorial navigation labels, not political classifications. The feed sources above are not exhaustive and may not cover every municipality. No headline is promoted to VERIFIED by appearing here. Publisher images are displayed only when supplied in feed metadata; otherwise a neutral fallback is shown.</div>
+</section>
+
 <section class="section" id="media-streams">
 <div class="sectionhead"><div><div class="kicker">03 / MEDIA NETWORK</div><h2>Video channels & media windows</h2></div><p>Official channel playlists · on-demand video · not a live broadcast</p></div>
 <div class="media-layout">
@@ -664,6 +727,85 @@ async function refreshNewsFeeds(force=false){
 }
 document.getElementById("refreshFeeds")?.addEventListener("click",()=>refreshNewsFeeds(true));
 refreshNewsFeeds(false);
+
+/* SOUTHERN BALKANS DESK — independent regional RSS layer */
+const regionalSources=[
+ {id:"serbia",name:"N1 Serbia",url:"https://n1info.rs/feed/"},
+ {id:"balkans",name:"Balkan Insight",url:"https://balkaninsight.com/feed/"}
+];
+const regionalTerms={
+ "southern-serbia":/bujanovac|vranje|presevo|preševo|medvedja|medveđa|pčinja|pcinja|jablanica district|leskovac|niš|nis|surdulica|bosilegrad|trgovište|trgoviste/i,
+ "kosovo":/kosovo|metohija|mitrovic|mitrovica|pristina|prishtina|gračanica|gracanica|zvečan|zvecan|lepосavić|lepосavic|leposavic|zubin potok|ora hovac|rahovec|peć|pec|dečani|decani/i,
+ "western-balkans":/serbia|kosovo|albania|montenegro|bosnia|herzegovina|north macedonia|croatia|western balkans|regional cooperation/i,
+ "security":/security|police|military|army|armed|border|kfor|nato|incident|arrest|detain|protest|stability|defence|defense/i,
+ "defence":/defence|defense|arms|weapon|military industry|aircraft|drone|naval|shipbuilding|munitions|procurement/i,
+ "energy":/energy|electricity|power plant|eps|gas|oil|pipeline|renewable|infrastructure|railway|rail|road|bridge|water supply/i,
+ "economy":/economy|economic|investment|budget|business|industry|factory|jobs|employment|trade|exports|company/i,
+ "society":/society|community|education|school|university|health|hospital|culture|housing|migration|minority|municipal/i,
+ "international":/european union|european commission|brussels|united states|washington|diplom|ambassador|dialogue|accession|international relations/i
+};
+function regionalCategory(item){
+ const text=String(item.title||"")+" "+String(item.description||item.content||"");
+ for(const key of ["southern-serbia","kosovo","security","defence","energy","economy","society","international","western-balkans"]){if(regionalTerms[key].test(text))return key}
+ return "western-balkans";
+}
+function regionalLabel(key){return ({"southern-serbia":"SOUTHERN SERBIA","kosovo":"KOSOVO & METOHIJA","western-balkans":"WESTERN BALKANS","security":"SECURITY & STABILITY","defence":"DEFENCE & INDUSTRY","energy":"ENERGY & INFRASTRUCTURE","economy":"ECONOMY & INVESTMENT","society":"SOCIETY & COMMUNITIES","international":"INTERNATIONAL RELATIONS"})[key]||"WESTERN BALKANS"}
+let regionalItems=[];
+function renderRegionalFeeds(){
+ const selected=document.querySelector(".regional-filter[aria-pressed=true]")?.dataset.regionFilter||"all";
+ ["serbia","balkans"].forEach(id=>{
+  const host=document.getElementById("regional-feed-"+id);if(!host)return;
+  const entries=regionalItems.filter(x=>x.sourceId===id);host.replaceChildren();
+  const visible=entries.filter(x=>selected==="all"||x.category===selected);
+  if(!visible.length){const p=document.createElement("div");p.className="feed-loading";p.textContent=selected==="all"?"No regional headlines returned by this publisher.":"No matching headlines in this publisher feed for the selected category.";host.append(p);return}
+  visible.slice(0,7).forEach(({item,source,feedUrl,category})=>{
+   const row=document.createElement("article");row.className="regional-story";row.dataset.category=category;
+   const imageUrl=safeHttps(item.thumbnail||item.enclosure?.link||item.enclosure?.url||item.image||"");
+   if(imageUrl!=="#"){const img=document.createElement("img");img.src=imageUrl;img.alt=item.title||"Publisher source image";img.loading="lazy";img.referrerPolicy="no-referrer";row.append(img)}
+   const tag=document.createElement("span");tag.className="regional-tag";tag.textContent=regionalLabel(category);row.append(tag);
+   const link=document.createElement("a");link.href=buildArticleUrl({title:item.title||"Untitled regional source item",summary:plainText(item.content||item.description||""),source:item.author||source,sourceUrl:item.link,feedUrl,date:item.pubDate||"",image:imageUrl==="#"?"":imageUrl,category:regionalLabel(category)});link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";row.append(link);
+   const summary=document.createElement("p");summary.textContent=plainText(item.description||item.content||"").slice(0,240);row.append(summary);
+   const date=item.pubDate?new Date(item.pubDate):null;const meta=document.createElement("small");meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED")+" · "+source+" · UNVERIFIED";row.append(meta);
+   const dossier=document.createElement("button");dossier.type="button";dossier.className="dil-dossier-trigger";dossier.textContent="OPEN SOURCE DOSSIER ↗";dossier.addEventListener("click",()=>window.DILAxisWorkspace?.openDossier({title:item.title||"Regional source item",summary:summary.textContent,source,sourceUrl:item.link,date:meta.textContent,status:"UNVERIFIED · REGIONAL PUBLISHER FEED"}));row.append(dossier);
+   host.append(row);
+  });
+ });
+}
+document.querySelectorAll("[data-region-filter]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-region-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+ renderRegionalFeeds();
+}));
+async function loadRegionalFeeds(force=false){
+ const status=document.getElementById("regionalFeedStatus");if(status)status.textContent="UPDATING REGIONAL SOURCE NETWORK";
+ const outcomes=await Promise.allSettled(regionalSources.map(async source=>{
+  const key="dil_regional_"+source.id;let cached=null;
+  try{cached=JSON.parse(sessionStorage.getItem(key)||"null")}catch(e){}
+  if(!force&&cached&&Date.now()-cached.time<900000)return {source,items:cached.items,state:"cached"};
+  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(source.url);
+  const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  if(payload.status!=="ok"||!Array.isArray(payload.items))throw new Error(payload.message||"Feed conversion unavailable");
+  try{sessionStorage.setItem(key,JSON.stringify({time:Date.now(),items:payload.items.slice(0,20)}))}catch(e){}
+  return {source,items:payload.items,state:"live"};
+ }));
+ regionalItems=[];
+ outcomes.forEach((result,index)=>{
+  if(result.status==="fulfilled"){
+   const {source,items}=result.value;
+   items.forEach(item=>regionalItems.push({item,sourceId:source.id,source:source.name,feedUrl:source.url,category:regionalCategory(item)}));
+  }else{
+   const id=regionalSources[index].id,host=document.getElementById("regional-feed-"+id);
+   if(host){host.replaceChildren();const p=document.createElement("div");p.className="feed-loading";p.textContent="Publisher feed temporarily unavailable. Use RSS SOURCE above to open the original feed.";host.append(p)}
+  }
+ });
+ regionalItems.sort((a,b)=>new Date(b.item.pubDate||0)-new Date(a.item.pubDate||0));
+ renderRegionalFeeds();
+ const ok=outcomes.filter(x=>x.status==="fulfilled").length;
+ if(status)status.textContent=ok+"/"+regionalSources.length+" REGIONAL PUBLISHER FEEDS AVAILABLE · "+regionalItems.length+" SOURCE ITEMS";
+}
+loadRegionalFeeds(false);
+
 document.querySelectorAll(".media-choice").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll(".media-choice").forEach(x=>x.classList.remove("active"));button.classList.add("active");
  const frame=document.getElementById("mediaFrame");frame.src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(button.dataset.playlist)+"&rel=0";
