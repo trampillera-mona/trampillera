@@ -925,8 +925,8 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
 #dil-main-stream .dil-stream-card p{font-size:11px;color:var(--muted);margin:0}
 #dil-main-stream .dil-stream-meta{font:9px ui-monospace,monospace;color:var(--muted);margin-top:auto}
 #dil-main-stream .dil-stream-sentinel{grid-column:1/-1;text-align:center;padding:12px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.12em}
-#news .feed-grid{display:none!important}
-#balkans{display:none}
+#news .feed-grid{display:grid!important}
+#balkans{display:block}
 @media(max-width:680px){#dil-main-stream .dil-stream-window{grid-template-columns:1fr;min-height:360px;height:68vh}#dil-main-stream .dil-stream-card img{height:175px}}
 </style>
 <script id="dil-infinite-news-runtime">
@@ -973,7 +973,7 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  if(location.hash==='#balkans'||location.hash==='#southern-balkans')revealBalkans();
  document.addEventListener('DOMContentLoaded',()=>{
   const news=document.getElementById('news'),hero=document.querySelector('.hero');
-  if(news&&hero)hero.parentNode.insertBefore(news,hero);
+  // Preserve the original DIL document flow; keep the unified feed inside the existing Newsroom section.
   if(news)news.insertBefore(stream,news.children[1]||null);
   document.getElementById('dil-stream-refresh')?.addEventListener('click',()=>load(true));load(false);
  });
