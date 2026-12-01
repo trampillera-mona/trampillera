@@ -273,6 +273,8 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-axis-rail:hover a span,.dil-axis-rail:focus-within a span,.dil-axis-rail.is-open a span{opacity:1}
 .dil-axis-rail a:hover,.dil-axis-rail a:focus{border-color:var(--cyan);color:var(--cyan);outline:none;background:#6fc8d812}
 .dil-axis-rail-toggle:hover{border-color:var(--cyan)}
+.dil-axis-rail a:focus-visible,.dil-axis-rail-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dil-axis-rail,.dil-axis-rail a span{transition:none}}
 .dil-axis-layout-vertical #news .feed-grid{grid-template-columns:minmax(0,1fr)}
 .dil-axis-layout-vertical #topics .topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dil-axis-layout-vertical #departments .deptgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
