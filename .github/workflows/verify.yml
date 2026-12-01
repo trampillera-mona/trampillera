@@ -39,6 +39,7 @@ jobs:
           node --test scripts/analytics-growth.test.mjs
           node --test scripts/unified-reality.test.mjs
           node --test scripts/origami-map-planner.test.mjs
+          node --test scripts/dil-news-api.test.mjs
 
       - name: Validate Compose configuration
         run: |
