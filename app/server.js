@@ -123,6 +123,8 @@ app.use((req, res, next) => {
 });
 
 function sameOriginGuard(req, res, next) {
+  // DIL cross-origin visitor telemetry is non-sensitive and restricted to the exact public newsroom origin.
+  if (req.originalUrl.split("?")[0] === "/api/dil/public/visit" && req.method === "POST" && req.get("origin") === DIL_PUBLIC_ORIGIN) return next();
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (req.get("sec-fetch-site") === "cross-site") {
     return res.status(403).json({ error: "Cross-site state-changing requests are not allowed." });
