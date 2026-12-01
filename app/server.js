@@ -539,8 +539,8 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const region = typeof req.query.region === "string" && NEWS_REGIONS.includes(req.query.region) ? req.query.region : "";
   const values = [];
   const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","s.enabled=TRUE","s.rights_status='APPROVED'"];
-  if (category) { values.push(category); filters.push(`i.category=${values.length}`); }
-  if (region) { values.push(region); filters.push(`${values.length} = ANY(i.region_tags)`); }
+  if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
+  if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
   values.push(limit,offset);
   const result = await pool.query(`
     SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
@@ -549,7 +549,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
     FROM news_items i JOIN news_sources s ON s.id=i.source_id
     WHERE ${filters.join(" AND ")}
     ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
-    LIMIT ${values.length-1} OFFSET ${values.length}
+    LIMIT $${values.length-1} OFFSET $${values.length}
   `,values);
   res.set("Cache-Control","public, max-age=60, stale-while-revalidate=120");
   res.json({items:result.rows, count:result.rowCount, limit, offset, editorialGate:"VERIFIED_AND_PUBLISHED", sourceRightsGate:"APPROVED_AND_ENABLED"});
