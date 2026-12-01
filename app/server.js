@@ -8,6 +8,7 @@ import sharp from "sharp";
 import { S3Client, PutObjectCommand, GetObjectCommand, HeadBucketCommand } from "@aws-sdk/client-s3";
 import { runMigrations } from "./migrations.js";
 import { resolveDatabaseSchema, buildDatabaseSearchPath, ensureDatabaseSchema } from "./db-schema.js";
+import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
 import crypto from "node:crypto";
 import path from "node:path";
 import { createReadStream } from "node:fs";
@@ -59,7 +60,6 @@ app.use(helmet({
       "connect-src": ["'self'", "https:", "wss:", "blob:", "data:"],
       "worker-src": ["'self'", "blob:", "https:"],
       "frame-src": ["'self'", "https:"],
-      "media-src": ["'self'", "blob:", "https:"],
       "frame-ancestors": ["'self'"],
       "object-src": ["'none'"],
       "base-uri": ["'self'"]
@@ -79,7 +79,7 @@ app.use(cookieSession({
   keys: [SESSION_SECRET],
   httpOnly: true,
   sameSite: "strict",
-  secure: process.env.COOKIE_SECURE === "true",
+  secure: resolveSecureCookie({ nodeEnv: NODE_ENV, cookieSecure: process.env.COOKIE_SECURE }),
   maxAge: 8 * 60 * 60 * 1000,
   path: "/"
 }));
@@ -1309,7 +1309,7 @@ app.get("/go/:slug", asyncRoute(async (req,res) => {
 
 // Public image delivery: discourage hotlinking and image-search indexing. This is not DRM.
 app.use((req,res,next)=>{
-  if(/\\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(req.path)){
+  if(isPublicImagePath(req.path)){
     res.setHeader("X-Robots-Tag","noimageindex, noarchive");
     res.setHeader("Cross-Origin-Resource-Policy","same-site");
     res.setHeader("X-Content-Type-Options","nosniff");
