@@ -336,6 +336,41 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @media(max-width:900px){.radio-shell{grid-template-columns:1fr}.radio-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.radio-directory{grid-template-columns:1fr}.radio-player{grid-template-columns:68px 1fr;padding:13px}.radio-art{width:68px}.radio-filters{grid-template-columns:1fr 1fr}}
 
+/* GLOBAL NETWORK FOOTER + BALKANS DESK */
+.balkans-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}
+.balkans-lead,.balkans-status{padding:20px;min-width:0}
+.balkans-lead h3{font-size:clamp(21px,3vw,30px);line-height:1.12;margin:12px 0 8px}
+.balkans-lead p,.balkans-status p{color:var(--muted);font-size:12px;line-height:1.7}
+.balkans-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.balkans-status{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.balkans-status strong{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--silver)}
+.balkans-status p{margin:0}
+.balkans-status small{margin-top:auto;padding-top:10px;color:var(--amber);font:9px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+.balkans-regions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.balkans-regions span{padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#ffffff06;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.07em}
+.footgrid{grid-template-columns:1fr 1.1fr 1.2fr 1fr;align-items:start}
+.footer-network{min-width:0;padding:14px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(145deg,#ffffff0b,#ffffff03)}
+.footer-network-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+.footer-network-head b{font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--cyan)}
+.footer-network-head span{font:8px ui-monospace,monospace;color:var(--muted)}
+.footer-map{display:block;width:100%;height:auto;overflow:visible}
+.footer-map .land{fill:#71818a;fill-opacity:.23;stroke:#9aaab2;stroke-opacity:.55;stroke-width:1}
+.footer-map .route{fill:none;stroke:#6fc8d8;stroke-opacity:.58;stroke-width:1.15;stroke-dasharray:3 3}
+.footer-map .node{fill:#6fc8d8;stroke:#d8f7fc;stroke-width:1}
+.footer-map .base-node{fill:#e5b66d;stroke:#fff0cf;stroke-width:1.5}
+.footer-map text{fill:#b9c7ce;font:7px ui-monospace,monospace;letter-spacing:.06em}
+.footer-map .base-label{fill:#e5b66d;font-weight:700}
+.footer-map-note{margin:7px 0 0;color:var(--muted);font:8px/1.55 ui-monospace,monospace}
+.footer-social{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.footer-social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:#ffffff08;color:var(--silver);transition:border-color .15s ease,color .15s ease,background .15s ease}
+.footer-social a:hover,.footer-social a:focus-visible{border-color:var(--cyan);color:var(--cyan);background:#6fc8d812}
+.footer-social a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.footer-social svg{width:16px;height:16px;display:block;fill:currentColor}
+.footer-social-label{margin-top:14px!important;font:9px ui-monospace,monospace!important;letter-spacing:.12em;color:var(--silver)!important}
+@media(max-width:1050px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.balkans-grid{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.footer-network{max-width:520px}}
+@media(max-width:620px){.balkans-lead,.balkans-status{padding:15px}.balkans-actions a{width:100%;text-align:center}.balkans-regions span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}
 </style>
 </head>
 <body>
@@ -367,7 +402,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="mast-actions"><div class="clockline mast-clock"><span>LOCAL <b id="mastLocalClock">--:--:--</b></span><span>UTC <b id="mastUtcClock">--:--:--</b></span></div><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#balkans">BALKANS NEWS</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
 </nav></div>
 <aside class="dil-axis-rail" aria-label="Floating module navigation">
  <button class="dil-axis-rail-toggle" id="dilRailToggle" type="button" aria-expanded="false" aria-label="Expand navigation panel"><b>☰</b><span>NAVIGATION</span></button>
@@ -442,6 +477,28 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
 <article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><span class="pill" id="verifiedNewsStatus">EDITORIAL API</span></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Loading editor-approved newsroom items…</div></div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR ARE DISPLAYED HERE</div></article>
 </section>
+<section class="section" id="balkans">
+ <div class="sectionhead"><div><div class="kicker">REGIONAL DESK / SOUTH-EAST EUROPE</div><h2>Balkans News & Industry Desk</h2></div><p>Regional reporting within an international editorial network</p></div>
+ <div class="balkans-grid">
+  <article class="glass balkans-lead">
+   <div class="eyebrow">BALKANS · SOUTH-EAST EUROPE · INTERNATIONAL CONTEXT</div>
+   <h3>Regional developments. Global consequences.</h3>
+   <p>Coverage across the Western Balkans and wider South-East Europe: security, diplomacy, defence industry, energy, infrastructure, transport, technology, markets and society.</p>
+   <div class="balkans-actions"><a class="secondary" href="#news">EXPLORE INTERNATIONAL NEWSROOM</a><a class="secondary" href="#editorial">SUBMIT MATERIAL FOR REVIEW</a></div>
+  </article>
+  <aside class="glass balkans-status">
+   <span class="pill warn">REGIONAL FEED INTEGRATION PENDING</span>
+   <strong>EDITORIAL DESK STATUS</strong>
+   <p>No dedicated Balkan RSS feed is marked as connected in this build. Regional headlines will appear here only after source integration and editorial review.</p>
+   <small>SERBIA IS THE CURRENT OPERATIONAL BASE · VRANJE</small>
+  </aside>
+ </div>
+ <div class="balkans-regions" aria-label="Balkans regional coverage areas">
+  <span>WESTERN BALKANS</span><span>SERBIA & KOSOVO AND METOHIJA</span><span>BOSNIA & HERZEGOVINA</span><span>MONTENEGRO</span><span>ALBANIA</span><span>NORTH MACEDONIA</span><span>CROATIA & SLOVENIA</span><span>BULGARIA & ROMANIA</span><span>GREECE & AEGEAN</span><span>WIDER SOUTH-EAST EUROPE</span>
+ </div>
+ <div class="feed-note">REGIONAL SCOPE IS AN EDITORIAL ORGANISATION, NOT A POLITICAL POSITION. Claims, borders, institutional relationships and contested terminology are attributed to their sources and reviewed independently. The final word belongs to the editor.</div>
+</section>
+
 <section class="section" id="media-streams">
 <div class="sectionhead"><div><div class="kicker">03 / MEDIA NETWORK</div><h2>Video channels & media windows</h2></div><p>Official channel playlists · on-demand video · not a live broadcast</p></div>
 <div class="media-layout">
@@ -521,7 +578,38 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="dil-depth-head"><div><small>INFORMATION DEPTH / CLASSIC-STYLE DOSSIER</small><div class="muted" style="font-size:10px;margin-top:4px">One item · connected context · traceable source</div></div><button class="dil-depth-close" type="button" id="dilDepthClose" aria-label="Close dossier">✕</button></div>
  <h2 id="dilDepthTitle">Select a material</h2><div class="dil-depth-status" id="dilDepthStatus">SOURCE STATUS NOT YET ASSESSED</div><div class="dil-depth-body" id="dilDepthBody">Open a newsroom source dossier to inspect its title, summary, origin, date and available connections. Source ingestion does not constitute verification.</div><div class="dil-depth-meta" id="dilDepthMeta"></div><a class="dil-depth-source" id="dilDepthSource" href="#" target="_blank" rel="noopener noreferrer" hidden>OPEN ORIGINAL SOURCE ↗</a>
 </aside>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">DEFENCE INDUSTRY LIVE</div><p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p><p>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div><div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p></div></div><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div><div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. The publication backend, social integrations and map data are not connected. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div></div></footer>
+<footer class="footer"><div class="wrap">
+ <div class="footgrid">
+  <div>
+   <div class="brandname">DEFENCE INDUSTRY LIVE</div>
+   <p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p>
+   <p>Independent Media. Verified Information. Human Editorial Authority.</p>
+   <p class="footer-social-label">SHARE THE NETWORK</p>
+   <div class="footer-social" aria-label="Share DEFENCE INDUSTRY LIVE">
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.5v5.9h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2v-11Z"/></svg></a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg></a>
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F&text=DEFENCE%20INDUSTRY%20LIVE" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F&text=DEFENCE%20INDUSTRY%20LIVE" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 3.3-3.2 17.1c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.9 1 12.4c-1.1-.3-1.1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.4-.2Z"/></svg></a>
+    <a href="https://api.whatsapp.com/send?text=DEFENCE%20INDUSTRY%20LIVE%20https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.5-.7-1.8-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.9-.2-.3.2-.3.7-1 .1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.1 1.8-.8 2.8.3 1.2 1.1 2.4 2.2 3.5 1.4 1.4 2.9 2.2 4.2 2.5 1 .3 1.9.1 2.6-.4.5-.4.8-1 .9-1.6.1-.3 0-.5-.3-.6Z"/></svg></a>
+   </div>
+  </div>
+  <div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#balkans">Balkans News</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div>
+  <div class="footer-network">
+   <div class="footer-network-head"><b>GLOBAL EDITORIAL NETWORK</b><span>WORLD VIEW</span></div>
+   <svg class="footer-map" viewBox="0 0 360 176" role="img" aria-labelledby="footerMapTitle footerMapDesc">
+    <title id="footerMapTitle">Schematic global network map</title><desc id="footerMapDesc">A world map showing international regional network nodes and the current operational base in Vranje, Serbia. It does not indicate physical offices or live tracking.</desc>
+    <path class="land" d="M19 35 35 22 62 17 82 25 91 39 82 48 66 50 58 62 44 63 35 76 23 67 15 51Zm45 49 18 5 12 19-5 23-12 18-9-9-2-23-11-15Zm72-75 20-9 22 4 13 12-4 13-18 3-9 13-16-4-12-14Zm33 43 22-13 27 4 17 15 20 1 12 13-8 12-24 1-11 13-19-4-12-18-17-4-14-14Zm36 48 19 2 12 14-4 15-16 3-12-12Zm65-77 24-10 28 7 15 14-10 13-25 0-16 10-17-10-11-12Z"/>
+    <path class="route" d="M188 63 Q135 28 66 48 M188 63 Q235 24 303 46 M188 63 Q112 88 90 115 M188 63 Q239 93 272 113 M188 63 Q187 120 203 137 M188 63 Q305 75 324 89"/>
+    <circle class="node" cx="66" cy="48" r="3.2"/><circle class="node" cx="303" cy="46" r="3.2"/><circle class="node" cx="90" cy="115" r="3.2"/><circle class="node" cx="272" cy="113" r="3.2"/><circle class="node" cx="203" cy="137" r="3.2"/><circle class="node" cx="324" cy="89" r="3.2"/>
+    <circle class="base-node" cx="188" cy="63" r="4.4"/><text class="base-label" x="196" y="58">VRANJE · SERBIA</text>
+    <text x="28" y="12">AMERICAS</text><text x="245" y="12">ASIA-PACIFIC</text><text x="19" y="155">SOUTH AMERICA</text><text x="248" y="153">AFRICA / MENA</text>
+   </svg>
+   <p class="footer-map-note">INTERNATIONAL COVERAGE · CURRENT BASE: VRANJE, SERBIA · SCHEMATIC VIEW, NOT A LIVE MAP</p>
+  </div>
+  <div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div></div>
+ </div>
+ <div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. Publishing backend, regional Balkan feed integration, social account publishing and live map data are not connected. Social icons share the public platform link; they do not represent verified official DIL accounts. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div>
+</div></footer>
 <script>
 
 /* Seven-second armoured-planet ident. Audio is opt-in and reports playback state. */
