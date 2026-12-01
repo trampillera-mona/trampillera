@@ -327,6 +327,29 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @media(max-width:900px){.radio-shell{grid-template-columns:1fr}.radio-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.radio-directory{grid-template-columns:1fr}.radio-player{grid-template-columns:68px 1fr;padding:13px}.radio-art{width:68px}.radio-filters{grid-template-columns:1fr 1fr}}
 
+
+/* SOUTHERN BALKANS DESK */
+.regional-intro{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:13px}
+.regional-code{font:9px ui-monospace,monospace;letter-spacing:.16em;color:var(--cyan)}
+.regional-intro h3{font-size:clamp(18px,2.6vw,25px);margin:8px 0}
+.regional-intro p{max-width:850px;color:var(--muted);font-size:12px;margin:0}
+.regional-stamp{min-width:150px;border:1px solid var(--line);padding:13px;text-align:center;background:#ffffff06}
+.regional-stamp b{display:block;font:24px ui-monospace,monospace;color:var(--silver)}
+.regional-stamp small,.regional-stamp span{display:block;font:8px ui-monospace,monospace;letter-spacing:.1em;color:var(--muted);margin-top:5px}
+.regional-stamp span{color:var(--amber)}
+.regional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.regional-card{padding:17px;display:flex;flex-direction:column;min-width:0}
+.regional-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:9px ui-monospace,monospace;letter-spacing:.08em;color:var(--cyan)}
+.regional-card h3{font-size:16px;line-height:1.25;margin:14px 0 8px}
+.regional-card p{font-size:12px;color:var(--muted);margin:0 0 16px}
+.regional-card footer{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font:9px ui-monospace,monospace;color:var(--muted)}
+.regional-card footer a{color:var(--amber)}
+.regional-footnote{margin-top:13px;padding:13px 15px;border:1px solid var(--line);background:#ffffff06;color:var(--muted);font-size:10px;line-height:1.7}
+.regional-footnote b{color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.regional-topics{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.regional-topics span{border:1px solid var(--line);padding:6px 8px;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:680px){.regional-intro{grid-template-columns:1fr;padding:14px}.regional-stamp{min-width:0;text-align:left}.regional-grid{grid-template-columns:1fr}.regional-card{padding:14px}.regional-card h3{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -358,10 +381,10 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="mast-actions"><div class="clockline mast-clock"><span>LOCAL <b id="mastLocalClock">--:--:--</b></span><span>UTC <b id="mastUtcClock">--:--:--</b></span></div><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#balkans">SOUTHERN BALKANS</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
 </nav></div>
 <aside class="dil-axis-rail" aria-label="Vertical module navigation">
- <a href="#broadcast"><b>◉</b><span>SHOW</span></a><a href="#news"><b>▤</b><span>NEWS</span></a><a href="#radio"><b>♫</b><span>RADIO</span></a><a href="#media-streams"><b>▶</b><span>MEDIA</span></a><a href="#topics"><b>⌘</b><span>ATLAS</span></a><a href="#system"><b>▦</b><span>DESKS</span></a><a href="#editorial"><b>✎</b><span>EDITOR</span></a>
+ <a href="#broadcast"><b>◉</b><span>SHOW</span></a><a href="#news"><b>▤</b><span>NEWS</span></a><a href="#balkans"><b>⌖</b><span>BALKANS</span></a><a href="#radio"><b>♫</b><span>RADIO</span></a><a href="#media-streams"><b>▶</b><span>MEDIA</span></a><a href="#topics"><b>⌘</b><span>ATLAS</span></a><a href="#system"><b>▦</b><span>DESKS</span></a><a href="#editorial"><b>✎</b><span>EDITOR</span></a>
 </aside>
 <main id="top" class="wrap">
 <section class="dil-axis-workspace" aria-label="Classic-inspired three-axis display workspace">
@@ -431,6 +454,53 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </div>
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
 <article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><span class="pill" id="verifiedNewsStatus">EDITORIAL API</span></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Loading editor-approved newsroom items…</div></div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR ARE DISPLAYED HERE</div></article>
+</section>
+<section class="section" id="balkans">
+ <div class="sectionhead"><div><div class="kicker">03 / SOUTHERN BALKANS DESK</div><h2>SOUTHERN SERBIA · KOSOVO &amp; METOHIJA</h2></div><p>Regional reporting · local impact · multiple perspectives</p></div>
+ <div class="regional-intro glass">
+  <div><div class="regional-code">TRAMPILLERA MEDIA / REGIONAL MONITOR</div><h3>Local facts. Multiple perspectives. Independent verification.</h3><p>Coverage across Southern Serbia, Kosovo and Metohija, and the wider Western Balkans. We track public decisions, security developments, infrastructure, industry and the everyday issues affecting communities.</p></div>
+  <div class="regional-stamp"><b>01 DEC</b><small>2026 · EDITORIAL SNAPSHOT</small><span>NOT A LIVE VERIFIED FEED</span></div>
+ </div>
+ <div class="regional-grid">
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>SECURITY &amp; STABILITY</span><span class="pill warn">REASON NOT ESTABLISHED</span></div>
+   <h3>Staro Gracko: reported detention of a local Serb</h3>
+   <p>Kosovo Online reported that police detained a resident identified as C.T. on 1 December. The initial report said the reason had not yet been made public. Belgrade's Office for Kosovo and Metohija described the detention as politically motivated; that is an attributed official position, not an established finding.</p>
+   <footer><span>KOSOVO ONLINE · 01 DEC 2026</span><a href="https://www.kosovo-online.com/en/news/chronicle/kosovo-police-apprehended-serb-ct-staro-gracko-1-12-2026" target="_blank" rel="noopener noreferrer">OPEN REPORT ↗</a></footer>
+  </article>
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>INFRASTRUCTURE &amp; POLITICS</span><span class="pill warn">POSITIONS DIFFER</span></div>
+   <h3>Third new bridge over the Ibar opened</h3>
+   <p>A bridge linking Suvi Do in North Mitrovica with South Mitrovica was opened on 1 December. Kosovo Prime Minister Albin Kurti presented it as a connection for all residents. Serbia's Office for Kosovo and Metohija criticised the opening as unilateral. Both descriptions are attributed positions.</p>
+   <footer><span>KOSOVO ONLINE · 01 DEC 2026</span><a href="https://www.kosovo-online.com/en/news/politics/office-kosovo-and-metohija-opening-third-bridge-over-ibar-kurti-continues-actions" target="_blank" rel="noopener noreferrer">OPEN REPORT ↗</a></footer>
+  </article>
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>LOCAL GOVERNMENT &amp; FINANCE</span><span class="pill good">VOTE REPORTED</span></div>
+   <h3>Bujanovac adopts its proposed 2027 budget</h3>
+   <p>Local reporting says the municipal assembly adopted a budget of 1.25 billion dinars, around 200 million less than the current-year budget. Expected Coordination Body investment funds were not included because an allocation decision had not yet been issued. The detailed budget lines still require document-level review.</p>
+   <footer><span>BUJANOVAČKE · 01 DEC 2026</span><a href="https://bujanovacke.co.rs/2026/12/01/usvojen-budzet-bujanovca-za-2027/" target="_blank" rel="noopener noreferrer">OPEN REPORT ↗</a></footer>
+  </article>
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>PUBLIC SERVICES</span><span class="pill warn">SERVICE IMPACT TO CHECK</span></div>
+   <h3>Water network damage near Levosoje</h3>
+   <p>Komunalac warned of a network failure after works in the South Morava riverbed near the bridge towards Levosoje. A water interruption was possible; the repair timeline was unclear in the report. Follow-up should confirm restoration and the affected area.</p>
+   <footer><span>BUJANOVAČKE · 01 DEC 2026</span><a href="https://bujanovacke.co.rs/2026/12/01/komunalac-havarija-na-mrezi-nece-biti-vode/" target="_blank" rel="noopener noreferrer">OPEN REPORT ↗</a></footer>
+  </article>
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>ECONOMY &amp; INDUSTRY</span><span class="pill warn">PROCEDURE ONLY</span></div>
+   <h3>Vranje begins procedure for a 40-hectare eco-industrial park</h3>
+   <p>Local reports say the city council approved the start of a public-private partnership procedure for a proposed eco-industrial park. This is a project-development step, not a signed investment contract and not an operating industrial park. Key items to track: tender terms, financing, environmental assessment and the future operator.</p>
+   <footer><span>LOCAL REPORTING · 25 NOV 2026</span><span>FOLLOW-UP REQUIRED</span></footer>
+  </article>
+  <article class="glass regional-card">
+   <div class="regional-meta"><span>ADMINISTRATION &amp; MOBILITY</span><span class="pill warn">NO DECISION REPORTED</span></div>
+   <h3>Preševo vehicle registration proposal returns for review</h3>
+   <p>Local reporting says Serbia's Ministry of Interior is prepared to revisit an initiative for a special registration designation for Preševo. This does not mean the proposal has been approved or implemented; the ministry's formal position and applicable rules remain to be checked.</p>
+   <footer><span>BUJANOVAČKE · 01 DEC 2026</span><a href="https://bujanovacke.co.rs/2026/12/01/tablice-presevo-mup/" target="_blank" rel="noopener noreferrer">OPEN REPORT ↗</a></footer>
+  </article>
+ </div>
+ <div class="regional-footnote"><b>EDITORIAL STATUS</b> · This snapshot records what was reported as of 1 December 2026. It is not a claim that every item has been independently verified. Official statements are attributed to their authors; unconfirmed details remain explicitly marked. Corrections and primary documents take priority over repetition.</div>
+ <div class="regional-topics"><span>REGIONAL NEWS</span><span>SECURITY &amp; STABILITY</span><span>ECONOMY &amp; INDUSTRY</span><span>INFRASTRUCTURE &amp; ENERGY</span><span>SOCIETY &amp; COMMUNITIES</span><span>INTERNATIONAL RELATIONS</span></div>
 </section>
 <section class="section" id="media-streams">
 <div class="sectionhead"><div><div class="kicker">03 / MEDIA NETWORK</div><h2>Video channels & media windows</h2></div><p>Official channel playlists · on-demand video · not a live broadcast</p></div>
