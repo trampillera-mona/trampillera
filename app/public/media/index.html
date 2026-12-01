@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1019">
+  <meta name="description" content="TRAMPILLERA MEDIA — a modular, multilingual, multi-window media framework.">
+  <title>TRAMPILLERA MEDIA · Universal Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/media.css">
+</head>
+<body>
+  <div class="ambient-line"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="TRAMPILLERA MEDIA home">
+      <span class="brand-mark">T<span>M</span></span>
+      <span class="brand-copy"><strong>TRAMPILLERA <i>MEDIA</i></strong><small>CINDERELLA NEWS INDUSTRIES SYSTEM</small></span>
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="top-links" aria-label="Primary navigation">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#news" data-route="news">News</a>
+      <a href="#multimedia" data-route="multimedia">Multimedia</a>
+      <a href="#intelligence" data-route="intelligence">Intelligence</a>
+      <a href="#special-projects" data-route="special-projects">Projects</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="search-open" title="Search" aria-label="Search">⌕</button>
+      <button class="icon-button" id="language-open" title="Language" aria-label="Language">文</button>
+      <button class="icon-button" id="theme-toggle" title="Switch theme" aria-label="Switch theme">☼</button>
+      <button class="user-chip" id="workspace-open"><span class="user-dot"></span><span id="workspace-label">WORKSPACE 01</span></button>
+    </div>
+  </header>
+
+  <div class="ticker"><span class="ticker-label">MEDIA FRAME</span><span class="ticker-copy" id="ticker-copy">EMPTY FRAMEWORK · CONTENT NOT CONNECTED · SYSTEM FOUNDATION</span><span class="ticker-state"><i></i> INTERFACE READY</span></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-scroll">
+        <div class="side-heading">PLATFORM</div>
+        <button class="nav-item active" data-route="home"><span class="nav-icon">⌂</span><span data-i18n="home">Overview</span><kbd>01</kbd></button>
+        <button class="nav-item" data-route="news"><span class="nav-icon">▤</span><span data-i18n="news">Public News</span><kbd>02</kbd></button>
+        <button class="nav-item" data-route="multimedia"><span class="nav-icon">▣</span><span data-i18n="multimedia">Multimedia</span><kbd>03</kbd></button>
+        <button class="nav-item" data-route="intelligence"><span class="nav-icon">⌘</span><span data-i18n="intelligence">Professional Intelligence</span><kbd>04</kbd></button>
+        <button class="nav-item" data-route="newsroom"><span class="nav-icon">✎</span><span data-i18n="newsroom">Newsroom</span><kbd>05</kbd></button>
+        <div class="side-divider"></div>
+        <div class="side-heading">EDITORIAL VERTICALS</div>
+        <div id="vertical-nav"></div>
+        <div class="side-divider"></div>
+        <div class="side-heading">MEDIA LIBRARY</div>
+        <button class="nav-item" data-route="photo-gallery"><span class="nav-icon">▧</span><span>Photo Gallery</span></button>
+        <button class="nav-item" data-route="video-gallery"><span class="nav-icon">▷</span><span>Video Gallery</span></button>
+        <button class="nav-item" data-route="audio-library"><span class="nav-icon">♫</span><span>Audio & Podcasts</span></button>
+        <button class="nav-item" data-route="document-library"><span class="nav-icon">▧</span><span>Documents</span></button>
+        <div class="side-divider"></div>
+        <div class="side-heading">WORKSPACE</div>
+        <button class="nav-item" data-action="open-windows"><span class="nav-icon">▣</span><span>Window Manager</span></button>
+        <button class="nav-item" data-action="open-workspaces"><span class="nav-icon">▦</span><span>Workspaces</span></button>
+        <button class="nav-item" data-action="open-bookmarks"><span class="nav-icon">☆</span><span>Bookmarks</span></button>
+        <button class="nav-item" data-action="open-help"><span class="nav-icon">?</span><span>Help & Shortcuts</span></button>
+      </div>
+      <div class="sidebar-foot"><span class="status-led"></span><span>FRAMEWORK FOUNDATION</span><span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="main-area" id="main-area">
+      <div class="breadcrumb" id="breadcrumb"><span>CINDERELLA</span><b>/</b><strong>OVERVIEW</strong></div>
+      <section class="page-heading">
+        <div><div class="eyebrow" id="page-eyebrow">TRAMPILLERA MEDIA · UNIVERSAL FRAME</div><h1 id="page-title">A world of media.<br><em>One connected frame.</em></h1><p id="page-description">A blank, modular environment for news, multimedia, professional intelligence and editorial workspaces.</p></div>
+        <div class="heading-tools"><button class="tool-button" id="open-page-window">↗ Open in window</button><button class="tool-button" id="page-bookmark">☆ Save</button></div>
+      </section>
+
+      <section class="home-view" id="home-view">
+        <div class="hero-grid">
+          <article class="hero-panel">
+            <div class="panel-top"><span>01 / PUBLIC MEDIA</span><span class="empty-badge">EMPTY CONTENT FRAME</span></div>
+            <div class="hero-panel-content"><div class="hero-kicker">TRAMPILLERA MEDIA</div><h2>Stories, formats<br>and <em>perspectives.</em></h2><p>The public-facing media environment. Section fronts, article layouts, live formats and multimedia spaces are ready for future content.</p><button class="accent-button" data-route="news">Explore public news <b>↗</b></button></div>
+            <div class="hero-panel-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">TM</div><span class="art-label art-label-a">NEWS</span><span class="art-label art-label-b">MEDIA</span><span class="art-label art-label-c">WORLD</span></div>
+          </article>
+          <article class="intel-panel"><div class="panel-top"><span>02 / PROFESSIONAL INTELLIGENCE</span><span class="tiny-live">FRAME</span></div><div class="intel-symbol">⌘</div><h3>Information<br>into context.</h3><p>Professional workspaces for monitoring, entity profiles, research, evidence and structured information.</p><button class="outline-button" data-route="intelligence">Open intelligence <b>↗</b></button><div class="intel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+        <div class="quick-strip">
+          <button data-action="open-search"><span>⌕</span><b>Global Search</b><small>Search the frame</small></button>
+          <button data-action="open-language"><span>文</span><b>Language Desk</b><small>Interface localization</small></button>
+          <button data-action="open-gallery"><span>▧</span><b>Media Gallery</b><small>Empty media library</small></button>
+          <button data-action="open-player"><span>▷</span><b>Media Player</b><small>Independent player window</small></button>
+          <button data-action="open-windows"><span>▣</span><b>Window Manager</b><small>Multi-window workspace</small></button>
+        </div>
+        <div class="section-title-row"><div><span class="section-index">03 / CONTENT DOMAINS</span><h2>Explore the framework</h2></div><span class="section-note">ALL SECTIONS · EMPTY BY DESIGN</span></div>
+        <div class="domain-grid" id="domain-grid"></div>
+        <div class="section-title-row"><div><span class="section-index">04 / CINDERELLA PLATFORM</span><h2>Shared foundation</h2></div><span class="section-note">CONNECTED CAPABILITY ENGINES</span></div>
+        <div class="engine-grid">
+          <button class="engine-card" data-route="brand-studio"><span>✳</span><b>Brand Studio</b><small>Identity · visual language · brand assets</small><i>↗</i></button>
+          <button class="engine-card" data-route="design-system"><span>◈</span><b>Design System Studio</b><small>Tokens · components · layout patterns</small><i>↗</i></button>
+          <button class="engine-card" data-route="web-studio"><span>▦</span><b>Web & Portal Studio</b><small>Pages · navigation · experience shells</small><i>↗</i></button>
+          <button class="engine-card" data-route="editorial-studio"><span>✎</span><b>Editorial Studio</b><small>Newsroom · articles · publishing</small><i>↗</i></button>
+          <button class="engine-card" data-route="media-studio"><span>▣</span><b>Media Studio</b><small>Assets · galleries · audio · video</small><i>↗</i></button>
+          <button class="engine-card" data-route="governance"><span>⌘</span><b>Integration & Governance</b><small>Modules · permissions · lifecycle</small><i>↗</i></button>
+        </div>
+      </section>
+
+      <section class="module-view" id="module-view" hidden>
+        <div class="module-toolbar"><div class="view-switch"><button class="view-tab active" data-view="grid">▦ Grid</button><button class="view-tab" data-view="list">☷ List</button></div><div class="module-actions"><button class="tool-button" data-action="open-filter">☷ Filter</button><button class="tool-button" data-action="open-player">▷ Player</button><button class="tool-button" data-action="open-gallery">▧ Gallery</button></div></div>
+        <div class="module-banner"><div class="banner-mark" id="module-mark">TM</div><div><span class="section-index" id="module-code">MODULE / 00</span><h2 id="module-title">Section title</h2><p id="module-summary">Section description</p></div><span class="empty-badge">NO CONTENT CONNECTED</span></div>
+        <div class="empty-workspace" id="empty-workspace"><div class="empty-orbit"><span>+</span></div><h3>Workspace ready</h3><p>This section is an empty framework container. Content, feeds and services have not been connected.</p><div class="empty-actions"><button class="accent-button" data-action="open-window">Open section window ↗</button><button class="tool-button" data-action="open-help">Framework info</button></div></div>
+        <div class="module-shortcuts" id="module-shortcuts"></div>
+      </section>
+    </main>
+
+    <aside class="right-rail" id="right-rail">
+      <div class="rail-head"><span>CONTROL DESK</span><button class="icon-button small" id="rail-collapse" aria-label="Collapse panel">⇥</button></div>
+      <div class="rail-section"><div class="rail-title">WORKSPACE STATUS <span class="status-led"></span></div><div class="status-card"><b>FRAME READY</b><small>Content systems disconnected</small><div class="status-track"><i></i></div><small>Interface layer · local state</small></div></div>
+      <div class="rail-section"><div class="rail-title">QUICK WINDOWS</div><button class="rail-action" data-action="open-player"><span>▷</span> Media Player <b>+</b></button><button class="rail-action" data-action="open-gallery"><span>▧</span> Gallery Viewer <b>+</b></button><button class="rail-action" data-action="open-translation"><span>文</span> Translation Desk <b>+</b></button><button class="rail-action" data-action="open-notes"><span>✎</span> Workspace Notes <b>+</b></button></div>
+      <div class="rail-section"><div class="rail-title">ACTIVE WINDOWS <span id="window-count">0</span></div><div class="active-windows" id="active-windows"><p class="rail-empty">No floating windows open.</p></div></div>
+      <div class="rail-section"><div class="rail-title">RECENTLY VISITED</div><div class="recent-list" id="recent-list"><span class="rail-empty">Your navigation history will appear here.</span></div></div>
+      <div class="rail-bottom"><button data-action="open-settings">⚙ Preferences</button><button data-action="open-help">? Help center</button></div>
+    </aside>
+  </div>
+
+  <footer class="footer"><div><b>TRAMPILLERA <i>MEDIA</i></b><span>CINDERELLA NEWS INDUSTRIES SYSTEM · UNIVERSAL MEDIA FRAMEWORK</span></div><nav><a href="#home">Home</a><a href="#newsroom">Newsroom</a><a href="#multimedia">Multimedia</a><a href="#governance">Governance</a></nav><span class="footer-state">EMPTY FRAME · FOUNDATION v1.0</span></footer>
+
+  <div class="window-layer" id="window-layer" aria-live="polite"></div>
+  <div class="window-dock" id="window-dock" hidden></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-head"><div><span class="section-index">TRAMPILLERA MEDIA / CONTROL</span><h2 id="dialog-title">Control panel</h2></div><button class="icon-button" id="dialog-close" aria-label="Close">×</button></div>
+      <div class="dialog-body" id="dialog-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="./assets/js/media.js" defer></script>
+</body>
+</html>
