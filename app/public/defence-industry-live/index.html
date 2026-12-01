@@ -263,9 +263,16 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-axis-btn[aria-pressed=true],.dil-module-chip[aria-pressed=true]{border-color:var(--cyan);background:#6fc8d81a;color:var(--cyan)}
 .dil-axis-btn:hover,.dil-module-chip:hover{border-color:var(--amber)}
 .dil-module-tools{width:100%;padding-top:9px;border-top:1px solid var(--line)}
-.dil-axis-rail{position:fixed;left:9px;top:50%;transform:translateY(-50%);z-index:55;display:grid;gap:5px;padding:6px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 32px #0005}
-.dil-axis-rail a{display:grid;place-items:center;gap:2px;min-width:42px;padding:8px 4px;border:1px solid transparent;border-radius:4px;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.04em}
-.dil-axis-rail a b{font-size:15px;color:var(--silver)}.dil-axis-rail a:hover,.dil-axis-rail a:focus{border-color:var(--cyan);color:var(--cyan);outline:none}
+.dil-axis-rail{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:120;display:grid;gap:5px;width:50px;padding:6px;border:1px solid var(--line);border-radius:7px;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(18px);box-shadow:0 14px 36px #0007;transition:width .2s ease,background .2s ease;overflow:hidden}
+.dil-axis-rail:hover,.dil-axis-rail:focus-within,.dil-axis-rail.is-open{width:154px}
+.dil-axis-rail-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:36px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:#ffffff0a;color:var(--cyan);font:10px ui-monospace,monospace;cursor:pointer;white-space:nowrap}
+.dil-axis-rail-toggle b{font-size:16px;line-height:1}
+.dil-axis-rail a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-width:0;padding:8px 3px;border:1px solid transparent;border-radius:4px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.05em;white-space:nowrap}
+.dil-axis-rail a b{display:grid;place-items:center;font-size:16px;color:var(--silver)}
+.dil-axis-rail a span{opacity:0;overflow:hidden;transition:opacity .15s ease}
+.dil-axis-rail:hover a span,.dil-axis-rail:focus-within a span,.dil-axis-rail.is-open a span{opacity:1}
+.dil-axis-rail a:hover,.dil-axis-rail a:focus{border-color:var(--cyan);color:var(--cyan);outline:none;background:#6fc8d812}
+.dil-axis-rail-toggle:hover{border-color:var(--cyan)}
 .dil-axis-layout-vertical #news .feed-grid{grid-template-columns:minmax(0,1fr)}
 .dil-axis-layout-vertical #topics .topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dil-axis-layout-vertical #departments .deptgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -292,7 +299,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-depth-meta div{display:flex;justify-content:space-between;gap:12px;font-size:10px}.dil-depth-meta b{color:var(--silver);font:9px ui-monospace,monospace;text-align:right}
 .dil-depth-source{display:inline-flex;margin-top:16px;padding:10px 12px;border:1px solid var(--cyan);border-radius:4px;color:var(--cyan);font:9px ui-monospace,monospace}
 @media(min-width:1100px){main#top.wrap{width:min(1440px,calc(100% - 94px))}}
-@media(max-width:1099px){.dil-axis-rail{top:auto;bottom:8px;left:50%;transform:translateX(-50%);display:flex;max-width:calc(100vw - 16px);overflow:auto}.dil-axis-rail a{min-width:55px;padding:6px 5px}.dil-axis-rail a b{font-size:13px}.dil-axis-rail a span{font-size:7px}}
+@media(max-width:1099px){.dil-axis-rail{left:6px;top:50%;bottom:auto;transform:translateY(-50%);max-height:calc(100vh - 24px);overflow-y:auto}.dil-axis-rail:hover,.dil-axis-rail:focus-within,.dil-axis-rail.is-open{width:min(154px,calc(100vw - 24px))}}
 @media(max-width:680px){.dil-axis-workspace{padding:12px}.dil-axis-heading{width:100%}.dil-axis-controls,.dil-axis-group{width:100%}.dil-axis-btn{flex:1}.dil-module-tools{flex-wrap:nowrap;overflow:auto}.dil-module-chip{white-space:nowrap}.dil-depth-drawer{padding:17px 15px 90px}body{padding-bottom:65px}}
 
 
@@ -360,7 +367,8 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
 <a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
 </nav></div>
-<aside class="dil-axis-rail" aria-label="Vertical module navigation">
+<aside class="dil-axis-rail" aria-label="Floating module navigation">
+ <button class="dil-axis-rail-toggle" id="dilRailToggle" type="button" aria-expanded="false" aria-label="Expand navigation panel"><b>☰</b><span>NAVIGATION</span></button>
  <a href="#broadcast"><b>◉</b><span>SHOW</span></a><a href="#news"><b>▤</b><span>NEWS</span></a><a href="#radio"><b>♫</b><span>RADIO</span></a><a href="#media-streams"><b>▶</b><span>MEDIA</span></a><a href="#topics"><b>⌘</b><span>ATLAS</span></a><a href="#system"><b>▦</b><span>DESKS</span></a><a href="#editorial"><b>✎</b><span>EDITOR</span></a>
 </aside>
 <main id="top" class="wrap">
@@ -749,6 +757,10 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  document.getElementById("dilDepthOpen")?.addEventListener("click",()=>openDossier({title:"Information depth inspector",status:"READY · WAITING FOR SELECTION",summary:"This is the depth layer inspired by TRAMPILLERA CLASSIC. Open a source dossier on any newsroom card to inspect its origin, date, status and available relationships. The inspector does not upgrade source material to verified status."}));
  document.getElementById("dilDepthClose")?.addEventListener("click",close);scrim?.addEventListener("click",close);
  document.getElementById("dilAxisReset")?.addEventListener("click",()=>{modules={};Object.keys(moduleMap).forEach(key=>modules[key]=true);applyModules(modules);setLayout("horizontal");close()});
+ const rail=document.querySelector(".dil-axis-rail"),railToggle=document.getElementById("dilRailToggle");
+ railToggle?.addEventListener("click",()=>{const expanded=rail?.classList.toggle("is-open")||false;railToggle.setAttribute("aria-expanded",String(expanded))});
+ rail?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{rail.classList.remove("is-open");railToggle?.setAttribute("aria-expanded","false")}));
+ document.addEventListener("click",event=>{if(rail&&!rail.contains(event.target)){rail.classList.remove("is-open");railToggle?.setAttribute("aria-expanded","false")}});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&drawer&&!drawer.hidden)close()});
  document.querySelectorAll(".programme").forEach(row=>row.addEventListener("dblclick",()=>openDossier({title:row.querySelector("b")?.textContent||"Programme item",summary:row.querySelector("small")?.textContent||"",source:"DEFENCE INDUSTRY LIVE PROGRAMME DESK",date:row.querySelector("time")?.textContent||"",status:"PROGRAMME TEMPLATE · NOT A CONFIRMED BROADCAST"})));
  window.DILAxisWorkspace={openDossier,setLayout,close};
