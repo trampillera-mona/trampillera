@@ -1081,6 +1081,8 @@
           <option value="ZH">ZH · 中文</option><option value="JA">JA · 日本語</option>
           <option value="KO">KO · 한국어</option><option value="AR">AR · العربية</option>
         </select>
+        <button id="tm-locale-auto" class="ur-plain" type="button" title="Use browser language">AUTO</button>
+        <button id="tm-locale-location" class="ur-plain" type="button" title="Use location to suggest language">LOC</button>
         <button id="theme-toggle-btn" class="ur-plain" type="button">LIGHT / DARK</button>
         <button id="sfx-toggle-btn" class="ur-plain" type="button">🔊 SFX: ON</button>
         <button id="radio-quick-btn" class="ur-plain ur-cyan" type="button">📻 SYNTH: OFF</button>
@@ -5836,6 +5838,28 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
   const p=new URLSearchParams(location.search);
   if(location.pathname==='/classic/'||p.get('view')==='classic'){try{RealmRouter.switchRealm('classic');Router.go('category',{cat:'all'})}catch(e){console.error('International newsroom entry:',e)}}
  },{once:true});
+})();
+</script>
+
+
+<script id="tm-auto-locale-runtime">
+(()=>{
+ const select=document.getElementById('global-lang');if(!select)return;
+ const browserCode=()=>{const code=(navigator.language||'en').split('-')[0].toUpperCase();return [...select.options].some(o=>o.value===code)?code:'EN'};
+ const countryMap={RS:'SR',BA:'SR',ME:'SR',HR:'SR',RU:'RU',BY:'RU',DE:'DE',AT:'DE',CH:'DE',FR:'FR',BE:'FR',ES:'ES',MX:'ES',AR:'ES',IT:'IT',PT:'PT',BR:'PT',CN:'ZH',TW:'ZH',JP:'JA',KR:'KO',SA:'AR',AE:'AR',EG:'AR',IQ:'AR'};
+ const apply=code=>{select.value=code;if(typeof selectGlobalLanguage==='function')selectGlobalLanguage(code);else select.dispatchEvent(new Event('change',{bubbles:true}))};
+ const auto=document.getElementById('tm-locale-auto'),loc=document.getElementById('tm-locale-location');
+ auto?.addEventListener('click',()=>{const code=browserCode();try{localStorage.setItem('trampillera_locale_mode','browser')}catch(_){}apply(code);if(typeof showToast==='function')showToast('Automatic browser language: '+code)});
+ loc?.addEventListener('click',()=>{
+  if(!navigator.geolocation){if(typeof showToast==='function')showToast('Location is not available; using browser language');apply(browserCode());return}
+  if(typeof showToast==='function')showToast('Requesting location permission for language selection…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+   try{const url='https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&localityLanguage=en';const r=await fetch(url);if(!r.ok)throw new Error('Location lookup unavailable');const data=await r.json();const code=countryMap[String(data.countryCode||'').toUpperCase()]||browserCode();try{localStorage.setItem('trampillera_locale_mode','location')}catch(_){}apply(code);if(typeof showToast==='function')showToast('Location-based language suggestion: '+code)}
+   catch(_){apply(browserCode());if(typeof showToast==='function')showToast('Location lookup unavailable; browser language used')}
+  },()=>{apply(browserCode());if(typeof showToast==='function')showToast('Location permission not granted; browser language used')},{enableHighAccuracy:false,timeout:10000,maximumAge:3600000});
+ });
+ select.addEventListener('change',()=>{try{localStorage.removeItem('trampillera_locale_mode')}catch(_){}});
+ try{const mode=localStorage.getItem('trampillera_locale_mode');if(mode==='browser')apply(browserCode());else if(mode==='location')loc?.click()}catch(_){}
 })();
 </script>
 
