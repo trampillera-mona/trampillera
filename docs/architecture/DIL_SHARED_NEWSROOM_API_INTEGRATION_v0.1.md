@@ -34,3 +34,6 @@ The existing six publisher RSS monitoring panels remain unchanged and continue t
 - No feed ingestion, source approval, item verification, publication, or write operation is performed by DIL.
 - No automatic publication or AI editorial decision is introduced.
 - The editor retains final authority.
+
+## Verification
+The DIL prototype branch is included in the pull-request verification workflow. The integration test is part of `npm --prefix app run check` and protects the API gates, regional filters and continued RSS source-monitoring path.
