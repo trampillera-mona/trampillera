@@ -915,4 +915,69 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
 })();
 
 </script>
+
+<style id="dil-infinite-news-style">
+#dil-main-stream{margin:8px auto 24px}
+#dil-main-stream .dil-stream-window{height:min(70vh,900px);min-height:420px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+#dil-main-stream .dil-stream-card{min-width:0;padding:13px;border:1px solid var(--line);background:var(--panel);border-radius:6px;display:flex;flex-direction:column;gap:9px}
+#dil-main-stream .dil-stream-card img{width:100%;height:150px;object-fit:cover;border-radius:4px;background:var(--bg2)}
+#dil-main-stream .dil-stream-card h3{font-size:14px;line-height:1.3;margin:0}
+#dil-main-stream .dil-stream-card p{font-size:11px;color:var(--muted);margin:0}
+#dil-main-stream .dil-stream-meta{font:9px ui-monospace,monospace;color:var(--muted);margin-top:auto}
+#dil-main-stream .dil-stream-sentinel{grid-column:1/-1;text-align:center;padding:12px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.12em}
+#news .feed-grid{display:none!important}
+#balkans{display:none}
+@media(max-width:680px){#dil-main-stream .dil-stream-window{grid-template-columns:1fr;min-height:360px;height:68vh}#dil-main-stream .dil-stream-card img{height:175px}}
+</style>
+<script id="dil-infinite-news-runtime">
+(()=>{
+ const feeds=[
+  {name:'AEROSPACE / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/air/?outputType=xml'},
+  {name:'NAVAL / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/naval/?outputType=xml'},
+  {name:'SPACE / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/space/?outputType=xml'},
+  {name:'UNCREWED SYSTEMS / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/unmanned/?outputType=xml'},
+  {name:'INDUSTRY / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/industry/?outputType=xml'},
+  {name:'GLOBAL / DEFENSE NEWS',url:'https://www.defensenews.com/arc/outboundfeeds/rss/category/global/?outputType=xml'}
+ ];
+ const PAGE=12,stream=document.createElement('section');stream.id='dil-main-stream';stream.className='section wrap';
+ stream.innerHTML='<div class="sectionhead"><div><div class="kicker">LIVE NEWSROOM / INTERNATIONAL DEFENCE INDUSTRY</div><h2>Defence Industry — Latest News</h2></div><p id="dil-stream-status">CONNECTING TO SIX PUBLISHER FEEDS</p></div><div class="feed-toolbar"><button class="filter-reset" id="dil-stream-refresh" type="button">↻ REFRESH NEWS</button><span class="feed-status">PUBLISHER MATERIAL · NOT EDITOR-VERIFIED</span></div><div class="glass dil-stream-window" id="dil-stream-window"><div class="feed-loading">Loading publisher headlines…</div></div>';
+ const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:'#'}catch(_){return '#'}};
+ const clean=v=>{const n=document.createElement('div');n.innerHTML=String(v||'');return(n.textContent||'').replace(/\s+/g,' ').trim()};
+ let all=[],shown=0,scrollHost;
+ function card(item){
+  const el=document.createElement('article');el.className='dil-stream-card';const image=safe(item.thumbnail||item.enclosure?.link||item.enclosure?.url||item.image||'');
+  if(image!=='#'){const img=document.createElement('img');img.src=image;img.alt=item.title||'Publisher image';img.loading='lazy';img.referrerPolicy='no-referrer';el.append(img)}
+  const title=document.createElement('h3'),link=document.createElement('a');link.href=safe(item.link);link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'Untitled publisher item';title.append(link);el.append(title);
+  const summary=document.createElement('p');summary.textContent=clean(item.description||item.content).slice(0,320);el.append(summary);
+  const meta=document.createElement('div');meta.className='dil-stream-meta';const dt=item.pubDate?new Date(item.pubDate):null;meta.textContent=(item._source||'PUBLISHER')+' · '+(dt&&!Number.isNaN(dt.getTime())?dt.toLocaleString():'DATE NOT PROVIDED')+' · EXTERNAL SOURCE';el.append(meta);
+  const dossier=document.createElement('button');dossier.type='button';dossier.className='dil-dossier-trigger';dossier.textContent='OPEN SOURCE DOSSIER ↗';dossier.addEventListener('click',()=>window.DILAxisWorkspace?.openDossier({title:item.title||'Publisher item',summary:summary.textContent,source:item._source||'PUBLISHER',sourceUrl:item.link||'',date:meta.textContent,status:'UNVERIFIED · EXTERNAL SOURCE MATERIAL'}));el.append(dossier);return el;
+ }
+ function appendPage(){if(!scrollHost)return;const part=all.slice(shown,shown+PAGE);part.forEach(item=>scrollHost.insertBefore(card(item),scrollHost.querySelector('.dil-stream-sentinel')));shown+=part.length;const sentinel=scrollHost.querySelector('.dil-stream-sentinel');if(sentinel)sentinel.textContent=shown<all.length?'SCROLL INSIDE THIS NEWS WINDOW · '+shown+' / '+all.length:'END OF CURRENT PUBLISHER SNAPSHOT'}
+ async function load(force=false){
+  const status=document.getElementById('dil-stream-status'),windowHost=document.getElementById('dil-stream-window');if(!windowHost)return;if(status)status.textContent='UPDATING SIX PUBLISHER FEEDS';
+  const key='dil_unified_main_v1';let cached=null;if(!force){try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(_){}}
+  if(cached&&Date.now()-cached.time<600000&&Array.isArray(cached.items))all=cached.items;
+  else{
+   const results=await Promise.allSettled(feeds.map(async feed=>{const response=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url),{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(data.status!=='ok'||!Array.isArray(data.items))throw new Error(data.message||'RSS conversion unavailable');return data.items.slice(0,20).map(item=>({...item,_source:feed.name}))}));
+   all=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
+   try{sessionStorage.setItem(key,JSON.stringify({time:Date.now(),items:all}))}catch(_){}
+   if(status){const ok=results.filter(x=>x.status==='fulfilled').length;status.textContent=ok+'/'+feeds.length+' PUBLISHER FEEDS · '+all.length+' STORIES · '+(feeds.length-ok)+' UNAVAILABLE'}
+  }
+  if(!all.length){windowHost.innerHTML='<div class="feed-loading">No publisher headlines could be loaded. Use the original publisher RSS links in the newsroom.</div>';return}
+  windowHost.replaceChildren();scrollHost=windowHost;shown=0;const sentinel=document.createElement('div');sentinel.className='dil-stream-sentinel';windowHost.append(sentinel);appendPage();
+  windowHost.onscroll=()=>{if(windowHost.scrollTop+windowHost.clientHeight>=windowHost.scrollHeight-180&&shown<all.length)appendPage()};
+  if(status&&cached&&Date.now()-cached.time<600000)status.textContent='CACHED PUBLISHER FEEDS · '+all.length+' STORIES';
+ }
+ function revealBalkans(){const section=document.getElementById('balkans');if(section){section.style.display='block';section.scrollIntoView({behavior:'smooth',block:'start'})}}
+ document.addEventListener('click',event=>{const link=event.target.closest('a[href="#balkans"],a[href="#southern-balkans"]');if(link){event.preventDefault();revealBalkans()}},true);
+ if(location.hash==='#balkans'||location.hash==='#southern-balkans')revealBalkans();
+ document.addEventListener('DOMContentLoaded',()=>{
+  const news=document.getElementById('news'),hero=document.querySelector('.hero');
+  if(news&&hero&&hero.parentNode===news.parentNode)hero.parentNode.insertBefore(news,hero);
+  if(news)news.insertBefore(stream,news.children[1]||null);
+  document.getElementById('dil-stream-refresh')?.addEventListener('click',()=>load(true));load(false);
+ });
+})();
+</script>
+
 </body></html>
