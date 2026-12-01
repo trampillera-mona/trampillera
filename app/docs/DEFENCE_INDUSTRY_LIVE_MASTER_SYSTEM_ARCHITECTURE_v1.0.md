@@ -26,6 +26,42 @@ Editorial principles:
 - TECHNOLOGY ENABLES THE PLATFORM. IT DOES NOT CONTROL THE EDITORIAL VOICE.
 - NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
 
+
+## Editorial independence and source-review standard
+
+**INDEPENDENT EDITORIAL AUTHORITY. TECHNOLOGY-POWERED. HUMAN-LED.**
+
+DEFENCE INDUSTRY LIVE (DIL) is an independent international media project. TRAMPILLERA MEDIA is its technology provider. This relationship does not confer editorial ownership, approval rights, topic-selection authority, source-selection authority, or control over DIL's conclusions to the technology provider.
+
+### Editorial firewall
+- DIL editors retain exclusive authority over commissioning, sourcing, verification, framing, publication, correction, and withdrawal.
+- TRAMPILLERA MEDIA supplies infrastructure and tools. It does not approve or veto editorial content.
+- JARVISER and other AI systems may assist discovery, translation, comparison, summarization, and research. They cannot independently verify a claim, authorize publication, or replace editorial judgment.
+- AI-generated or AI-assisted analysis must be identified where material to the reader's understanding. A model's output is a lead for review, not a source of proof.
+- No material claim is upgraded from allegation, attributed statement, or hypothesis to established fact without appropriate evidence and editorial review.
+
+### News dossier / source review protocol
+Every dossier should distinguish, using explicit labels where relevant:
+1. **Original publication** — publisher, author where available, publication date, canonical URL, and supplied excerpt/media.
+2. **Attributed statements** — who said what, with the exact attribution and context available.
+3. **Documented facts** — claims supported by accessible primary records or independently corroborated evidence.
+4. **Independent corroboration** — sources that are genuinely independent, not merely syndicated copies or rewrites of one origin.
+5. **Analysis / hypothesis** — interpretation, inference, or scenario assessment, clearly labelled as such.
+6. **Unknown / not established** — missing evidence, unresolved discrepancies, and facts not established by the material reviewed.
+
+Search results, AI summaries, social posts, and syndicated duplicates are discovery leads unless separately verified. A citation count is not a corroboration count. Source review must preserve uncertainty and must not imply that absence of evidence proves falsity.
+
+### Required reader-facing identity statement
+"DEFENCE INDUSTRY LIVE is an independent international media project powered by TRAMPILLERA MEDIA technology. Editorial decisions remain exclusively with DIL."
+
+### Non-negotiable principles
+- INDEPENDENT EDITORIAL AUTHORITY. TECHNOLOGY-POWERED. HUMAN-LED.
+- INFORMATION IS NOT VERIFICATION.
+- UNVERIFIED DOES NOT MEAN FALSE.
+- JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.
+- THE FINAL WORD BELONGS TO THE EDITOR.
+- NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
+
 ## 2. Reuse strategy from TRAMPILLERA CLASSIC
 
 The implementation must reuse patterns already established in CLASSIC instead of creating a disconnected second portal.
