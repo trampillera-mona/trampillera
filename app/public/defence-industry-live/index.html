@@ -266,7 +266,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-axis-rail{position:fixed;left:9px;top:50%;transform:translateY(-50%);z-index:55;display:grid;gap:5px;padding:6px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 32px #0005}
 .dil-axis-rail a{display:grid;place-items:center;gap:2px;min-width:42px;padding:8px 4px;border:1px solid transparent;border-radius:4px;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.04em}
 .dil-axis-rail a b{font-size:15px;color:var(--silver)}.dil-axis-rail a:hover,.dil-axis-rail a:focus{border-color:var(--cyan);color:var(--cyan);outline:none}
-.dil-axis-layout-vertical #news .feed-grid{grid-template-columns:minmax(0,1fr)}
+.dil-axis-layout-vertical #news .feed-grid,.dil-axis-layout-vertical #southern-balkans .regional-feed-grid{grid-template-columns:minmax(0,1fr)}
 .dil-axis-layout-vertical #topics .topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dil-axis-layout-vertical #departments .deptgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dil-axis-layout-vertical #media-streams .media-layout,.dil-axis-layout-vertical #system .module-grid{grid-template-columns:minmax(0,1fr)}
@@ -387,10 +387,10 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="mast-actions"><div class="clockline mast-clock"><span>LOCAL <b id="mastLocalClock">--:--:--</b></span><span>UTC <b id="mastUtcClock">--:--:--</b></span></div><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#southern-balkans">SOUTHERN BALKANS</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
 </nav></div>
 <aside class="dil-axis-rail" aria-label="Vertical module navigation">
- <a href="#broadcast"><b>◉</b><span>SHOW</span></a><a href="#news"><b>▤</b><span>NEWS</span></a><a href="#radio"><b>♫</b><span>RADIO</span></a><a href="#media-streams"><b>▶</b><span>MEDIA</span></a><a href="#topics"><b>⌘</b><span>ATLAS</span></a><a href="#system"><b>▦</b><span>DESKS</span></a><a href="#editorial"><b>✎</b><span>EDITOR</span></a>
+ <a href="#broadcast"><b>◉</b><span>SHOW</span></a><a href="#news"><b>▤</b><span>NEWS</span></a><a href="#southern-balkans"><b>⌖</b><span>REGION</span></a><a href="#radio"><b>♫</b><span>RADIO</span></a><a href="#media-streams"><b>▶</b><span>MEDIA</span></a><a href="#topics"><b>⌘</b><span>ATLAS</span></a><a href="#system"><b>▦</b><span>DESKS</span></a><a href="#editorial"><b>✎</b><span>EDITOR</span></a>
 </aside>
 <main id="top" class="wrap">
 <section class="dil-axis-workspace" aria-label="Classic-inspired three-axis display workspace">
@@ -574,7 +574,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="dil-depth-head"><div><small>INFORMATION DEPTH / CLASSIC-STYLE DOSSIER</small><div class="muted" style="font-size:10px;margin-top:4px">One item · connected context · traceable source</div></div><button class="dil-depth-close" type="button" id="dilDepthClose" aria-label="Close dossier">✕</button></div>
  <h2 id="dilDepthTitle">Select a material</h2><div class="dil-depth-status" id="dilDepthStatus">SOURCE STATUS NOT YET ASSESSED</div><div class="dil-depth-body" id="dilDepthBody">Open a newsroom source dossier to inspect its title, summary, origin, date and available connections. Source ingestion does not constitute verification.</div><div class="dil-depth-meta" id="dilDepthMeta"></div><a class="dil-depth-source" id="dilDepthSource" href="#" target="_blank" rel="noopener noreferrer" hidden>OPEN ORIGINAL SOURCE ↗</a>
 </aside>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">DEFENCE INDUSTRY LIVE</div><p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p><p>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div><div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p></div></div><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div><div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. The publication backend, social integrations and map data are not connected. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">DEFENCE INDUSTRY LIVE</div><p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p><p>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#southern-balkans">Southern Balkans Desk</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div><div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p></div></div><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div><div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. The publication backend, social integrations and map data are not connected. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div></div></footer>
 <script>
 
 /* Seven-second armoured-planet ident. Audio is opt-in and reports playback state. */
@@ -744,10 +744,10 @@ const regionalTerms={
  "society":/society|community|education|school|university|health|hospital|culture|housing|migration|minority|municipal/i,
  "international":/european union|european commission|brussels|united states|washington|diplom|ambassador|dialogue|accession|international relations/i
 };
-function regionalCategory(item){
+function regionalCategories(item){
  const text=String(item.title||"")+" "+String(item.description||item.content||"");
- for(const key of ["southern-serbia","kosovo","security","defence","energy","economy","society","international","western-balkans"]){if(regionalTerms[key].test(text))return key}
- return "western-balkans";
+ const matches=["southern-serbia","kosovo","security","defence","energy","economy","society","international","western-balkans"].filter(key=>regionalTerms[key].test(text));
+ return matches.length?matches:["western-balkans"];
 }
 function regionalLabel(key){return ({"southern-serbia":"SOUTHERN SERBIA","kosovo":"KOSOVO & METOHIJA","western-balkans":"WESTERN BALKANS","security":"SECURITY & STABILITY","defence":"DEFENCE & INDUSTRY","energy":"ENERGY & INFRASTRUCTURE","economy":"ECONOMY & INVESTMENT","society":"SOCIETY & COMMUNITIES","international":"INTERNATIONAL RELATIONS"})[key]||"WESTERN BALKANS"}
 let regionalItems=[];
@@ -756,14 +756,14 @@ function renderRegionalFeeds(){
  ["serbia","balkans"].forEach(id=>{
   const host=document.getElementById("regional-feed-"+id);if(!host)return;
   const entries=regionalItems.filter(x=>x.sourceId===id);host.replaceChildren();
-  const visible=entries.filter(x=>selected==="all"||x.category===selected);
+  const visible=entries.filter(x=>selected==="all"||x.categories.includes(selected));
   if(!visible.length){const p=document.createElement("div");p.className="feed-loading";p.textContent=selected==="all"?"No regional headlines returned by this publisher.":"No matching headlines in this publisher feed for the selected category.";host.append(p);return}
-  visible.slice(0,7).forEach(({item,source,feedUrl,category})=>{
-   const row=document.createElement("article");row.className="regional-story";row.dataset.category=category;
+  visible.slice(0,7).forEach(({item,source,feedUrl,categories})=>{
+   const row=document.createElement("article");row.className="regional-story";row.dataset.category=categories.join(" ");
    const imageUrl=safeHttps(item.thumbnail||item.enclosure?.link||item.enclosure?.url||item.image||"");
-   if(imageUrl!=="#"){const img=document.createElement("img");img.src=imageUrl;img.alt=item.title||"Publisher source image";img.loading="lazy";img.referrerPolicy="no-referrer";row.append(img)}
-   const tag=document.createElement("span");tag.className="regional-tag";tag.textContent=regionalLabel(category);row.append(tag);
-   const link=document.createElement("a");link.href=buildArticleUrl({title:item.title||"Untitled regional source item",summary:plainText(item.content||item.description||""),source:item.author||source,sourceUrl:item.link,feedUrl,date:item.pubDate||"",image:imageUrl==="#"?"":imageUrl,category:regionalLabel(category)});link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";row.append(link);
+   if(imageUrl!=="#"){const img=document.createElement("img");img.src=imageUrl;img.alt=item.title||"Publisher source image";img.loading="lazy";img.referrerPolicy="no-referrer";row.append(img)}else{const fallback=document.createElement("div");fallback.className="dil-card-media-fallback";const label=document.createElement("span");label.textContent="SOURCE IMAGE / VIDEO NOT SUPPLIED";const mark=document.createElement("b");mark.textContent="DIL";fallback.append(label,mark);row.append(fallback)}
+   const tag=document.createElement("span");tag.className="regional-tag";tag.textContent=categories.map(regionalLabel).join(" · ");row.append(tag);
+   const link=document.createElement("a");link.href=buildArticleUrl({title:item.title||"Untitled regional source item",summary:plainText(item.content||item.description||""),source:item.author||source,sourceUrl:item.link,feedUrl,date:item.pubDate||"",image:imageUrl==="#"?"":imageUrl,category:categories.map(regionalLabel).join(" · ")});link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";row.append(link);
    const summary=document.createElement("p");summary.textContent=plainText(item.description||item.content||"").slice(0,240);row.append(summary);
    const date=item.pubDate?new Date(item.pubDate):null;const meta=document.createElement("small");meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED")+" · "+source+" · UNVERIFIED";row.append(meta);
    const dossier=document.createElement("button");dossier.type="button";dossier.className="dil-dossier-trigger";dossier.textContent="OPEN SOURCE DOSSIER ↗";dossier.addEventListener("click",()=>window.DILAxisWorkspace?.openDossier({title:item.title||"Regional source item",summary:summary.textContent,source,sourceUrl:item.link,date:meta.textContent,status:"UNVERIFIED · REGIONAL PUBLISHER FEED"}));row.append(dossier);
@@ -793,7 +793,7 @@ async function loadRegionalFeeds(force=false){
  outcomes.forEach((result,index)=>{
   if(result.status==="fulfilled"){
    const {source,items}=result.value;
-   items.forEach(item=>regionalItems.push({item,sourceId:source.id,source:source.name,feedUrl:source.url,category:regionalCategory(item)}));
+   items.forEach(item=>regionalItems.push({item,sourceId:source.id,source:source.name,feedUrl:source.url,categories:regionalCategories(item)}));
   }else{
    const id=regionalSources[index].id,host=document.getElementById("regional-feed-"+id);
    if(host){host.replaceChildren();const p=document.createElement("div");p.className="feed-loading";p.textContent="Publisher feed temporarily unavailable. Use RSS SOURCE above to open the original feed.";host.append(p)}
@@ -872,7 +872,7 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
 (()=> {
  const main=document.getElementById("top"),drawer=document.getElementById("dilDepthDrawer"),scrim=document.getElementById("dilDepthScrim");
  const title=document.getElementById("dilDepthTitle"),status=document.getElementById("dilDepthStatus"),body=document.getElementById("dilDepthBody"),meta=document.getElementById("dilDepthMeta"),source=document.getElementById("dilDepthSource");
- const moduleMap={broadcast:["broadcast","calendar"],news:["news"],radio:["radio"],media:["media-streams","gallery"],industries:["topics","network"],workspaces:["system","departments","workflow"],editorial:["editorial","technology","about"]};
+ const moduleMap={broadcast:["broadcast","calendar"],news:["news","southern-balkans"],radio:["radio"],media:["media-streams","gallery"],industries:["topics","network"],workspaces:["system","departments","workflow"],editorial:["editorial","technology","about"]};
  const safeUrl=value=>{try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}};
  const open=()=>{if(!drawer||!scrim)return;drawer.hidden=false;drawer.setAttribute("aria-hidden","false");scrim.hidden=false;document.body.style.overflow="hidden";document.getElementById("dilDepthOpen")?.setAttribute("aria-pressed","true")};
  const close=()=>{if(!drawer||!scrim)return;drawer.hidden=true;drawer.setAttribute("aria-hidden","true");scrim.hidden=true;document.body.style.overflow="";document.getElementById("dilDepthOpen")?.setAttribute("aria-pressed","false")};
