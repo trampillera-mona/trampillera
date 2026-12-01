@@ -596,8 +596,8 @@ app.patch("/api/control/newsroom/sources/:id", asyncRoute(async (req,res) => {
   const rightsNotes=clean(req.body?.rightsNotes,3000);
   if(!["PENDING_REVIEW","APPROVED","REJECTED"].includes(rightsStatus) || typeof enabled!=="boolean" ||
      (attributionRequired!==undefined && typeof attributionRequired!=="boolean") ||
-     (termsUrl && !validateNewsSourceUrl(termsUrl)) || (enabled && rightsStatus!=="APPROVED")) {
-    return res.status(400).json({error:"Invalid rights review. A source can only be enabled with APPROVED rights status and a valid HTTPS terms URL."});
+     (termsUrl && !validateNewsSourceUrl(termsUrl)) || (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) || (enabled && rightsStatus!=="APPROVED")) {
+    return res.status(400).json({error:"Invalid rights review. A source can only be enabled with APPROVED rights status and a valid HTTPS terms URL or documented rights note."});
   }
   const r=await pool.query(`UPDATE news_sources SET rights_status=$2,enabled=$3,
     attribution_required=COALESCE($4,attribution_required),terms_url=$5,rights_notes=$6,updated_at=NOW()
