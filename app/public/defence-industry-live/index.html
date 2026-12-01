@@ -110,9 +110,51 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  .tag{font-size:8px;padding:5px 6px}
 }
 
+
+/* DEFENCE INDUSTRY LIVE 0.3 — four-second identity sting */
+.intro-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#183044 0%,#0b121a 48%,#05090d 100%);color:#edf5fa;isolation:isolate}
+.intro-splash[hidden]{display:none}
+.intro-splash:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#64c8ec12 1px,transparent 1px),linear-gradient(90deg,#64c8ec12 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 25%,transparent 78%);opacity:.6}
+.intro-splash:after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,transparent 0 13%,#b6d5e009 13.1% 13.25%,transparent 13.4% 25%);transform:translateX(-35%);animation:intro-pan 4s ease-out forwards}
+.intro-core{position:relative;z-index:2;width:min(920px,calc(100% - 34px));text-align:center;animation:intro-rise .7s ease-out both}
+.intro-orb{width:clamp(76px,12vw,116px);aspect-ratio:1;border:1px solid #79cbed88;border-radius:50%;margin:0 auto 22px;position:relative;box-shadow:0 0 38px #168acb35,inset 0 0 24px #168acb22;background:radial-gradient(circle at 35% 30%,#d4efff55,#1c4d6b33 45%,#07111b 72%)}
+.intro-orb:before,.intro-orb:after{content:"";position:absolute;inset:13%;border:1px solid #8edaff66;border-radius:50%;transform:rotate(-28deg) scaleX(1.55)}
+.intro-orb:after{transform:rotate(62deg) scaleX(1.55);border-color:#d8eafc55}
+.intro-kicker{font:10px ui-monospace,monospace;letter-spacing:.28em;color:#80cfee;margin-bottom:12px}
+.intro-title{margin:0;font-size:clamp(27px,6.2vw,66px);line-height:.98;letter-spacing:.025em;font-weight:850;text-shadow:0 5px 35px #000}
+.intro-title span{color:#fff}
+.intro-live{display:inline-block;margin:13px 0 0;padding:5px 17px;background:#a9232e;color:white;font:800 clamp(15px,2.5vw,23px) ui-monospace,monospace;letter-spacing:.2em;transform:skew(-9deg);box-shadow:0 0 24px #a9232e55}
+.intro-tagline{margin:19px 0 0;color:#c4d8e4;font:10px ui-monospace,monospace;letter-spacing:.24em}
+.intro-sweep{position:absolute;z-index:1;left:-15%;right:-15%;top:58%;height:2px;background:linear-gradient(90deg,transparent,#7bdcff,#fff,#7bdcff,transparent);box-shadow:0 0 18px #39bfff,0 0 48px #188bd9;transform:scaleX(0);transform-origin:left;animation:intro-beam 1.05s .55s ease-out forwards}
+.intro-controls{position:absolute;z-index:3;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:0 14px}
+.intro-controls button{border:1px solid #9acde477;background:#0b1722cc;color:#eaf6fc;padding:10px 14px;border-radius:3px;font:10px ui-monospace,monospace;letter-spacing:.12em}
+.intro-controls button:hover{border-color:#8ddcff;background:#173149}
+.intro-splash.leaving{animation:intro-out .42s ease-in forwards;pointer-events:none}
+@keyframes intro-pan{to{transform:translateX(12%);opacity:.25}}
+@keyframes intro-rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes intro-beam{to{transform:scaleX(1)}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro-splash:after,.intro-core,.intro-sweep{animation:none}.intro-sweep{transform:scaleX(1)}.intro-splash.leaving{animation:none;opacity:0}}
+
 </style>
 </head>
 <body>
+
+<div class="intro-splash" id="introSplash" role="dialog" aria-label="DEFENCE INDUSTRY LIVE opening ident">
+ <div class="intro-sweep"></div>
+ <div class="intro-core">
+  <div class="intro-orb" aria-hidden="true"></div>
+  <div class="intro-kicker">TRAMPILLERA MEDIA · INTERNATIONAL BROADCAST NETWORK</div>
+  <h1 class="intro-title">DEFENCE<br><span>INDUSTRY</span></h1>
+  <div class="intro-live">LIVE</div>
+  <p class="intro-tagline">THE ENGINEERING OF SECURITY</p>
+ </div>
+ <div class="intro-controls">
+  <button type="button" id="introSound" aria-pressed="false">♫ ENABLE SOUND</button>
+  <button type="button" id="introSkip">ENTER STUDIO →</button>
+ </div>
+</div>
+
 <div class="topline"><div class="wrap"><span>TRAMPILLERA MEDIA NETWORK / INTERNATIONAL DESK</span><span>DIGITAL STUDIO 0.2 · MOBILE-FIRST EDITORIAL SYSTEM · 01 DEC 2026</span></div></div>
 <header class="wrap mast">
  <a class="brand" href="#top" aria-label="TRAMPILLERA MEDIA home"><div class="mark"><b>TM</b></div><div><div class="brandname">TRAMPILLERA MEDIA</div><div class="brandline">INTERNATIONAL DEFENCE INDUSTRY BROADCAST NETWORK</div></div></a>
@@ -214,6 +256,60 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </main>
 <footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">TRAMPILLERA MEDIA</div><p>DEFENCE INDUSTRY LIVE<br>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">NETWORK MAP / QUICK LINKS</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#topics">Industry Desks</a><a href="#system">Network Workspaces</a><a href="#departments">Studio Departments</a><a href="#workflow">Editorial Workflow</a><a href="#network">Editorial Network</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a></div></div><div><div class="kicker">EDITORIAL PRINCIPLE</div><p>JARVISER STRENGTHENS HUMAN JUDGMENT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p><p>Contact and social destinations will be configured by the publisher.</p></div></div><div class="notice">DIGITAL STUDIO PROTOTYPE 0.2 NOTICE: no live broadcast, external RSS/API ingestion, verified news feed, social account, map service or publication backend is connected in this build. Sample cards are illustrative and unverified.</div></div></footer>
 <script>
+
+/* Four-second visual ident; audio is opt-in and generated locally with Web Audio. */
+(()=>{
+ const splash=document.getElementById("introSplash");
+ if(!splash)return;
+ let soundOn=false,closed=false,audio=null;
+ try{if(sessionStorage.getItem("dil_intro_seen")==="1")splash.hidden=true;}catch(e){}
+ const close=()=>{
+  if(closed)return;closed=true;
+  try{sessionStorage.setItem("dil_intro_seen","1");}catch(e){}
+  splash.classList.add("leaving");
+  window.setTimeout(()=>{splash.hidden=true;},430);
+ };
+ const tone=(ctx,freq,start,duration,type="sine",gain=.08)=>{
+  const osc=ctx.createOscillator(),amp=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  amp.gain.setValueAtTime(.0001,start);
+  amp.gain.exponentialRampToValueAtTime(gain,start+.008);
+  amp.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(amp);amp.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.02);
+ };
+ const click=(ctx,start,brightness=1700)=>{
+  const length=Math.floor(ctx.sampleRate*.045),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,5);
+  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),amp=ctx.createGain();
+  src.buffer=buffer;filter.type="highpass";filter.frequency.value=brightness;
+  amp.gain.setValueAtTime(.17,start);amp.gain.exponentialRampToValueAtTime(.001,start+.045);
+  src.connect(filter);filter.connect(amp);amp.connect(ctx.destination);src.start(start);
+ };
+ const playSignature=()=>{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  audio=audio||new Ctx();
+  audio.resume().then(()=>{
+   const t=audio.currentTime+.025;
+   tone(audio,68,t,.42,"sine",.12);
+   click(audio,t+.12,1250);click(audio,t+.38,2300);
+   tone(audio,92,t+.55,.5,"triangle",.07);
+   tone(audio,392,t+1.02,.28,"sine",.045);
+   tone(audio,523.25,t+1.18,.48,"sine",.055);
+   tone(audio,659.25,t+1.34,.58,"sine",.045);
+  }).catch(()=>{});
+ };
+ const soundButton=document.getElementById("introSound");
+ soundButton?.addEventListener("click",()=>{
+  soundOn=!soundOn;
+  soundButton.setAttribute("aria-pressed",String(soundOn));
+  soundButton.textContent=soundOn?"♫ SOUND REPLAY":"♫ ENABLE SOUND";
+  if(soundOn)playSignature();
+ });
+ document.getElementById("introSkip")?.addEventListener("click",close);
+ if(!splash.hidden)window.setTimeout(close,4000);
+})();
+
 const $=id=>document.getElementById(id);
 
 $("theme").addEventListener("click",()=>{document.body.classList.toggle("light");$("theme").textContent=document.body.classList.contains("light")?"NIGHT MODE":"DAY MODE";});
