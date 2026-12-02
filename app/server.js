@@ -768,9 +768,11 @@ app.get("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   const where=validStatuses.includes(status) ? "WHERE i.verification_status=$1 OR i.publication_status=$1" : "";
   const values=where?[status]:[];
   const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,i.category,i.region_tags,
-    i.verification_status,i.publication_status,i.verification_notes,i.created_at,s.name AS source_name,s.enabled AS source_enabled,s.rights_status
+    i.country_code,i.region_name,i.language_code,i.audience_mode,i.local_relevance,
+    i.verification_status,i.publication_status,i.verification_notes,i.created_at,
+    s.name AS source_name,s.publisher_url AS source_url,s.enabled AS source_enabled,s.rights_status
     FROM news_items i JOIN news_sources s ON s.id=i.source_id ${where}
-    ORDER BY i.created_at DESC LIMIT 200`,values);
+    ORDER BY i.created_at DESC LIMIT 500`,values);
   res.json({items:r.rows});
 }));
 
@@ -1597,6 +1599,7 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
 
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
+app.get("/control/newsroom/",requireAuth,requireAdmin,(_req,res)=>res.sendFile(path.join(__dirname,"public/control/newsroom/index.html")));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
