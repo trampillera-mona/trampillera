@@ -110,7 +110,7 @@ for(const source of sources) {
       const batch=imageCandidates.slice(offset,offset+2);
       await Promise.all(batch.map(async item=>{
         const publisherImage=await lookupArticleImage(item.originalUrl,source.publisher_url);
-        if(publisherImage){item.imageUrl=publisherImage;item.imageOrigin="PUBLISHER_IMAGE";publisherImages++;return;}
+        if(publisherImage){item.imageUrl=publisherImage;item.imageOrigin="PUBLISHER_IMAGE";item.imageCredit="Publisher-provided article image";item.imageLicense="Rights review required";item.imageSourceUrl=item.originalUrl;publisherImages++;return;}
         const reference=await lookupCommonsImage(item.title,item.category);
         if(reference){Object.assign(item,reference);networkReferences++;}
       }));
