@@ -50,6 +50,11 @@ test("dedicated Balkans News page provides multilingual interface and shared app
   assert.match(balkans, /BALKANS NEWS/);
   assert.ok(balkans.includes("https://trampillera.com/api/v1/news?limit=100"));
   assert.match(balkans, /credentials:"omit"/);
+  assert.match(balkans, /id="countryFilter"/);
+  assert.match(balkans, /id="languageFilter"/);
+  assert.match(balkans, /LOCAL IMPACT EDITION/);
+  assert.match(balkans, /item\.language_code/);
+  assert.match(balkans, /item\.country_code/);
   for (const locale of ["en", "sr-Cyrl", "sr-Latn", "sq", "bs", "hr", "cnr", "mk", "sl"]) {
     assert.ok(balkans.includes('value="' + locale + '"'), "missing language option " + locale);
   }
