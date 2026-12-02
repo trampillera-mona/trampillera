@@ -542,7 +542,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const values = [];
   const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
-  if (region) { values.push(region); filters.push(`${values.length} = ANY(i.region_tags)`); }
+  if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
   if (country) { values.push(country); filters.push(`i.country_code=$${values.length}`); }
   if (language) { values.push(language); filters.push(`i.language_code=$${values.length}`); }
   values.push(limit,offset);
