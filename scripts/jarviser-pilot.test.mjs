@@ -13,6 +13,11 @@ test("pilot accepts only public, allowlisted simulation tasks", () => {
   assert.equal(result.value.task_type,"MEDIA_DRAFT");
 });
 
+test("pilot rejects missing data classification", () => {
+  const result = validatePilotTask({ title:"Unclassified task", task_type:"INTELLIGENCE", prompt:"Potentially private text." });
+  assert.deepEqual(result,{valid:false,error:"classification_required"});
+});
+
 test("pilot rejects confidential data", () => {
   const result = validatePilotTask({
     title:"Private task",
