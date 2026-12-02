@@ -43,7 +43,7 @@ export async function requestAIWithFallback({
           ? messages.slice(-12).map(item => ({ role: item.role === "assistant" ? "assistant" : "user", content: String(item.content || "").slice(0, 1600) }))
           : body.messages;
         body.messages = [{ role: "system", content: systemPrompt }, ...conversation];
-        body.max_tokens = 700;
+        body.max_tokens = 1800;
         body.temperature = 0.4;
       } else if (config.protocol === "responses") {
         body.instructions = systemPrompt;

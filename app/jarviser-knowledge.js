@@ -99,4 +99,69 @@ export const JARVISER_KNOWLEDGE = Object.freeze([
     source:"TRAMPILLERA engineering policy; architecture documentation rules",
     text:"TRAMPILLERA follows NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS. Distinguish repository evidence, CI evidence, live observations, model-generated analysis, plans, simulations, DEMO, UNKNOWN and UNVERIFIED. For a live claim provide the source, target, observation time and result. If evidence is missing, say so directly. UNVERIFIED does not mean FALSE."
   }
+
+  {
+    id:"TRP-MEDIA-002",
+    title:"TRAMPILLERA MEDIA product and platform scope",
+    status:"VERIFIED",
+    source:"docs/architecture/TRAMPILLERA_MEDIA_UNIFIED_PLATFORM_ARCHITECTURE_SPEC_v1.0.md; app/server.js; app/migrations/0006_shared_newsroom.sql",
+    text:"TRAMPILLERA MEDIA is an independent editorial and multimodal media platform within the TRAMPILLERA ecosystem, not merely a static news page. Its scope includes public editorial experiences, newsroom intake and review, source and rights management, editorial intelligence, media assets and provenance, regional and specialist desks, broadcasting concepts, archives and distribution. The implemented primary runtime is part of the Node.js/Express modular monolith with PostgreSQL; the logical platform architecture does not mean every media capability is a separate live service."
+  },
+  {
+    id:"TRP-MEDIA-003",
+    title:"TRAMPILLERA MEDIA newsroom data model and workflow",
+    status:"VERIFIED",
+    source:"app/migrations/0006_shared_newsroom.sql; app/migrations/0007_newsroom_local_context.sql; app/server.js",
+    text:"The shared newsroom schema includes news_sources, news_items and news_item_events. Sources carry source_key, publisher/feed URLs, source type, enabled flag, rights_status, attribution requirement, terms and rights notes, country, region, language and monitor_enabled. News items carry title, summary, original URL, publication timestamp, author, image, category, region tags, verification status, publication status, verification notes, verifier and publisher metadata, source snapshot, country, region, language, audience mode and local relevance. Intake is not publication. New feed items may remain UNVERIFIED and DRAFT. The workflow is discovery/intake, source and rights assessment, fact verification, image/provenance review, human editorial review, approval, publication, correction and archive. Event history is stored in news_item_events."
+  },
+  {
+    id:"TRP-MEDIA-004",
+    title:"TRAMPILLERA MEDIA publication and source-rights gates",
+    status:"VERIFIED",
+    source:"app/server.js GET /api/v1/news; app/migrations/0006_shared_newsroom.sql; app/migrations/0010_newsroom_partial_verification_image_gate.sql; app/migrations/0011_newsroom_visual_fallback_pipeline.sql",
+    text:"Public news output is deliberately restrictive: an item must have publication_status PUBLISHED, verification_status VERIFIED, a non-empty HTTPS image URL, image_status REFERENCE_LICENSED or GENERATED, and a joined source that is enabled with rights_status APPROVED. Source monitoring is separate from distribution permission: monitor_enabled does not grant publication rights, and an RSS feed being reachable does not grant republication rights. The public API is GET /api/v1/news with optional category, region, country, language, limit and offset filters. GET /api/v1/news/sources returns only enabled, rights-approved sources. A zero-item response means no records passed these filters at that moment; it does not mean no events or news exist elsewhere."
+  },
+  {
+    id:"TRP-MEDIA-005",
+    title:"TRAMPILLERA MEDIA verification, image and provenance policy",
+    status:"VERIFIED",
+    source:"app/migrations/0010_newsroom_partial_verification_image_gate.sql; app/migrations/0011_newsroom_visual_fallback_pipeline.sql; app/migrations/0012_backfill_legacy_news_image_provenance.sql; app/newsroom-visuals.js",
+    text:"Verification states include UNVERIFIED, PARTIALLY_VERIFIED, VERIFIED and DISPUTED. Publication states include DRAFT, PUBLISHED and ARCHIVED. Images are separately classified by origin UNKNOWN, PUBLISHER_IMAGE, NETWORK_REFERENCE or GENERATED_EDITORIAL_ILLUSTRATION, and image status PENDING, REFERENCE_LICENSED, GENERATED or EDITORIAL_REVIEW. Every public item requires a usable image that has passed the relevant image gate. Publisher images need credit and rights review; generated editorial illustrations must be labelled as illustrations and never represented as documentary photographs. A generated visual is not evidence that the reported event occurred."
+  },
+  {
+    id:"TRP-MEDIA-006",
+    title:"TRAMPILLERA MEDIA regional coverage and specialist desks",
+    status:"VERIFIED",
+    source:"app/newsroom.js; app/migrations/0007_newsroom_local_context.sql; app/migrations/0009_balkans_regional_source_expansion.sql; ecosystem editorial direction",
+    text:"The newsroom supports local, regional and international audience framing. Implemented region and country vocabularies include Serbia, Kosovo and Metohija, Bosnia and Herzegovina, Montenegro, Croatia, Albania, North Macedonia, Slovenia, Bulgaria, Romania, Greece, Turkey, Western Balkans and International. Language codes include Serbian Cyrillic and Latin, Albanian, Bosnian, Croatian, Montenegrin, Macedonian, Slovenian, Bulgarian, Romanian, Greek, Turkish and English. The broader editorial portfolio includes BALKANS NEWS, ON.OD.UA and SDT5D MARITIME as specialist editorial directions, plus Defence Industry coverage. Treat each as a platform/editorial direction; do not claim a separate live newsroom or shared deployment unless separately verified. Regional source candidates such as N1, Balkan Insight, Klix, HRT, RFE/RL, RSE, RTCG and Vijesti are not automatically rights-approved or enabled."
+  },
+  {
+    id:"TRP-MEDIA-007",
+    title:"TRAMPILLERA MEDIA categories and editorial taxonomy",
+    status:"VERIFIED",
+    source:"app/newsroom.js",
+    text:"The newsroom category vocabulary covers aerospace and space, maritime and shipbuilding, defence technology, electronics and robotics, industrial production, defence markets and economics, energy infrastructure, research and innovation, supply chains, international events and strategy analysis. Classification is metadata for routing and discovery; it is not proof of the accuracy or importance of a story. Country, region, language and audience mode should be assigned from evidence and editorial context, not guessed."
+  },
+  {
+    id:"TRP-MEDIA-008",
+    title:"JARVISER role inside TRAMPILLERA MEDIA",
+    status:"VERIFIED",
+    source:"app/jarviser-dispatcher.js; app/server.js public JARVISER gateway; editorial governance",
+    text:"JARVISER assists the newsroom by discovering sources, summarizing documents, comparing reports, identifying duplicate coverage, extracting claims and dates, flagging contradictions, drafting background briefs and proposing questions for human verification. It must distinguish source claims from independently corroborated facts, preserve links and timestamps, disclose uncertainty and avoid fabricating quotes, images, sources or publication status. It cannot approve, publish, silently rewrite or suppress editorial material. THE FINAL WORD BELONGS TO THE EDITOR."
+  },
+  {
+    id:"TRP-MEDIA-009",
+    title:"TRAMPILLERA MEDIA broadcast, library and distribution boundaries",
+    status:"PARTIAL",
+    source:"docs/architecture/TRAMPILLERA_MEDIA_UNIFIED_PLATFORM_ARCHITECTURE_SPEC_v1.0.md; docs/architecture/TRAMPILLERA_MEDIA_MODULE_INVENTORY_v1.0.md",
+    text:"The target media architecture includes newsroom, broadcast and radio/video experiences, media library, editorial intelligence, regional desks and distribution. These are product capabilities and roadmap areas, not proof that a live TV/radio station, streaming origin, contributor network, audience analytics or complete media asset-management backend is currently operating. A player interface is not proof of a live stream. Each feed, broadcast, archive and connector needs its own endpoint probe and evidence."
+  },
+  {
+    id:"TRP-MEDIA-010",
+    title:"TRAMPILLERA MEDIA empty-feed interpretation",
+    status:"VERIFIED",
+    source:"app/jarviser-dispatcher.js NEWS dispatch; app/server.js GET /api/v1/news",
+    text:"When JARVISER says that the internal editorial feed returned no published materials matching verification rules, it is reporting an empty result from a narrow internal query: only PUBLISHED and VERIFIED records with an eligible image and enabled, rights-approved source are returned. It is not a global news search, a statement that no news exists, a claim that RSS intake is empty, or proof that every source connector is working. Explain this distinction plainly and offer to investigate intake, source eligibility, verification queue and publication gates only when the relevant tools and permissions are available."
+  },
+
 ]);
