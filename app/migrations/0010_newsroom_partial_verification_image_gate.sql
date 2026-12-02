@@ -1,21 +1,15 @@
 -- Partial verification is a first-class editorial state.
 -- Public publication additionally requires a usable image URL.
-UPDATE news_items
-SET publication_status='DRAFT',published_by='',published_at_editorial=NULL,updated_at=NOW()
-WHERE publication_status='PUBLISHED' AND BTRIM(COALESCE(image_url,''))='';
-
+WITH downgraded AS (
+  UPDATE news_items
+  SET publication_status='DRAFT',published_by='',published_at_editorial=NULL,updated_at=NOW()
+  WHERE publication_status='PUBLISHED' AND BTRIM(COALESCE(image_url,''))=''
+  RETURNING id
+)
 INSERT INTO news_item_events(news_item_id,event_type,actor,details)
 SELECT id,'PUBLICATION_CHANGED','migration-0010',
        '{"reason":"PUBLICATION_REQUIRES_IMAGE","previousStatus":"PUBLISHED","newStatus":"DRAFT"}'::jsonb
-FROM news_items
-WHERE publication_status='DRAFT'
-  AND BTRIM(COALESCE(image_url,''))=''
-  AND EXISTS (
-    SELECT 1 FROM news_item_events e
-    WHERE e.news_item_id=news_items.id
-      AND e.event_type='PUBLICATION_CHANGED'
-      AND e.details->>'reason'='PUBLICATION_REQUIRES_IMAGE'
-  ) = FALSE;
+FROM downgraded;
 
 ALTER TABLE news_items
   DROP CONSTRAINT IF EXISTS news_items_verification_status_check;
