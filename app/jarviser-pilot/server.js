@@ -2,6 +2,19 @@ import { createServer } from "node:http";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { resolveAIProviderPool } from "../ai-provider.js";
 import { requestAIWithFallback } from "../jarviser-router.js";
+import { validatePilotTask, orderPilotProviders } from "./policy.js";
+
+const PORT = Number(process.env.PORT || 3000);
+const ACCESS_TOKEN = String(process.env.PILOT_ACCESS_TOKEN || "");
+const MAX_BODY_BYTES = 20_000;
+const MAX_TASKS = 100;
+const tasks = new Map();
+const requestTimes = new Map();
+import { createServer } from "node:http";
+import { randomUUID, timingSafeEqual } from "node:crypto";
+import { resolveAIProviderPool } from "../ai-provider.js";
+import { requestAIWithFallback } from "../jarviser-router.js";
+import { validatePilotTask, orderPilotProviders } from "./policy.js";
 
 const PORT = Number(process.env.PORT || 3000);
 const ACCESS_TOKEN = String(process.env.PILOT_ACCESS_TOKEN || "");
