@@ -550,7 +550,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const country = typeof req.query.country === "string" && NEWS_COUNTRIES.includes(req.query.country.toUpperCase()) ? req.query.country.toUpperCase() : "";
   const language = typeof req.query.language === "string" && NEWS_LANGUAGES.includes(req.query.language) ? req.query.language : "";
   const values = [];
-  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","i.image_url <> ''","s.enabled=TRUE","s.rights_status='APPROVED'"];
+  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","i.image_url <> ''","i.image_status IN ('REFERENCE_LICENSED','GENERATED')","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
   if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
   if (country) { values.push(country); filters.push(`i.country_code=$${values.length}`); }
@@ -771,19 +771,36 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
     throw err;
   } finally { client.release(); }
 }));
+app.post("/api/control/newsroom/items/:id/image-review", asyncRoute(async (req,res) => {
+  const license=clean(req.body?.imageLicense,160);
+  const credit=clean(req.body?.imageCredit,500);
+  const sourceUrl=clean(req.body?.imageSourceUrl,2048);
+  let parsed;try{parsed=new URL(sourceUrl);}catch{}
+  if(!license||!credit||!parsed||parsed.protocol!=="https:"||parsed.username||parsed.password) {
+    return res.status(400).json({error:"Provide the image license, credit and HTTPS source page."});
+  }
+  const result=await pool.query(`UPDATE news_items SET image_license=$2,image_credit=$3,image_source_url=$4,
+    image_status='REFERENCE_LICENSED',updated_at=NOW()
+    WHERE id=$1 AND image_origin='PUBLISHER_IMAGE' AND image_url<>'' RETURNING id,image_origin,image_license,image_credit,image_source_url,image_status`,
+    [req.params.id,license,credit,sourceUrl]);
+  if(!result.rowCount)return res.status(409).json({error:"Only publisher-supplied images awaiting rights review can be approved here."});
+  await audit("NEWS_IMAGE_RIGHTS_APPROVED","news_item",String(req.params.id),`license=${license}; source=${sourceUrl}`);
+  res.json({item:result.rows[0],message:"Image rights metadata recorded. Editorial publication gates remain separate."});
+}));
+
 app.post("/api/control/newsroom/items/:id/review", asyncRoute(async (req,res) => {
   const review=normalizeReviewInput(req.body);
   if(!review) return res.status(400).json({error:"Invalid review state. PUBLISHED requires VERIFIED."});
   const client=await pool.connect();
   try {
     await client.query("BEGIN");
-    const existing=await client.query(`SELECT i.id,i.source_id,i.image_url,s.source_key,s.enabled,s.rights_status
+    const existing=await client.query(`SELECT i.id,i.source_id,i.image_url,i.image_status,s.source_key,s.enabled,s.rights_status
       FROM news_items i JOIN news_sources s ON s.id=i.source_id WHERE i.id=$1 FOR UPDATE OF i`,[req.params.id]);
     if(!existing.rowCount) { await client.query("ROLLBACK"); return res.status(404).json({error:"News item not found."}); }
     const item=existing.rows[0];
-    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED" || !item.image_url)) {
+    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED" || !item.image_url || !["REFERENCE_LICENSED","GENERATED"].includes(item.image_status))) {
       await client.query("ROLLBACK");
-      return res.status(409).json({error:"Publishing requires an enabled source, APPROVED rights and a verified image URL."});
+      return res.status(409).json({error:"Publishing requires enabled source rights, a verified image URL and approved image-use status."});
     }
     const actor=req.session.actor||"admin";
     const r=await client.query(`UPDATE news_items SET verification_status=$2,publication_status=$3,
