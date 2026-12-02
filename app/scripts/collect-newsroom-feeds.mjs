@@ -1,0 +1,61 @@
+import { setTimeout as delay } from "node:timers/promises";
+
+const apiBase = String(process.env.NEWSROOM_API_BASE || "").replace(/\/$/, "");
+const token = process.env.NEWSROOM_INGEST_TOKEN || "";
+if (!apiBase || !token) throw new Error("NEWSROOM_API_BASE and NEWSROOM_INGEST_TOKEN are required.");
+
+const decode = (value = "") => value
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/<[^>]*>/g, " ")
+  .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/\s+/g, " ").trim();
+
+function tag(xml, name) {
+  const re = new RegExp("<(?:[\\w.-]+:)?"+name+"\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?"+name+"\\s*>", "i");
+  return decode(xml.match(re)?.[1] || "");
+}
+function parseFeed(xml) {
+  const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
+  return entries.slice(0, 30).map(entry => {
+    const title=tag(entry,"title");
+    const linkTag=entry.match(/<link\b([^>]*)\/?\s*>/i);
+    const href=linkTag?.[1]?.match(/href=["']([^"']+)["']/i)?.[1] || "";
+    const link=tag(entry,"link") || href;
+    const summary=tag(entry,"description") || tag(entry,"summary") || tag(entry,"content");
+    const pub=tag(entry,"pubDate") || tag(entry,"published") || tag(entry,"updated") || tag(entry,"date");
+    const guid=tag(entry,"guid") || tag(entry,"id") || link;
+    const image=entry.match(/<enclosure\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
+      entry.match(/<media:content\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
+      entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image };
+  }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
+}
+
+async function request(path, options={}) {
+  const response=await fetch(apiBase+path,{...options,headers:{authorization:"Bearer "+token,"content-type":"application/json",...(options.headers||{})}});
+  if(!response.ok) throw new Error("Newsroom API "+response.status+": "+(await response.text()).slice(0,300));
+  return response.json();
+}
+
+const {items:sources=[]}=await request("/api/internal/newsroom/sources");
+let fetched=0, stored=0, failed=0;
+for(const source of sources) {
+  try {
+    const response=await fetch(source.feed_url,{headers:{"user-agent":"TRAMPILLERA-Newsroom-FeedMonitor/1.0 (+https://trampillera.com)","accept":"application/rss+xml, application/atom+xml, application/xml, text/xml"}});
+    if(!response.ok) throw new Error("Feed HTTP "+response.status);
+    const xml=await response.text();
+    if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
+    const items=parseFeed(xml);
+    fetched+=items.length;
+    const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
+    stored+=result.inserted||0;
+    await delay(150);
+  } catch(error) {
+    failed++;
+    console.error(JSON.stringify({source:source.source_key,error:error.message}));
+  }
+}
+console.log(JSON.stringify({sources:sources.length,fetched,stored,failed,publication:"UNVERIFIED_DRAFT_ONLY"}));
+if(failed===sources.length && sources.length) process.exitCode=1;
