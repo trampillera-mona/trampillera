@@ -263,6 +263,85 @@ body{
  :root .hero-aside{outline-offset:2px}
 }
 
+
+
+/* CAPITAL — SOFT LIGHT / MERGING SHADOWS / GHOSTED ATLAS v1.4 */
+:root{
+ --glint:rgba(255,250,235,.42);
+ --glint-soft:rgba(255,250,235,.18);
+ --shade-merge:rgba(79,58,38,.075);
+ --ghost-ink:rgba(112,91,66,.055);
+}
+:root[data-theme=night]{
+ --glint:rgba(245,231,210,.13);
+ --glint-soft:rgba(245,231,210,.055);
+ --shade-merge:rgba(0,0,0,.19);
+ --ghost-ink:rgba(222,207,185,.045);
+}
+/* One quiet atmospheric field across the complete editorial surface */
+body{
+ background-image:
+  radial-gradient(ellipse at 18% 16%,var(--glint-soft),transparent 34%),
+  radial-gradient(ellipse at 82% 36%,var(--shade-merge),transparent 38%),
+  radial-gradient(ellipse at 52% 92%,var(--ghost-ink),transparent 42%),
+  repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px);
+}
+/* Each window gets its own light falloff and a barely visible printed trace */
+:root .hero-aside,
+:root .atlas,
+:root .atlas-side,
+:root .card,
+:root .quote,
+:root .map-art{
+ background-image:
+  radial-gradient(ellipse at 8% 0%,var(--glint),transparent 43%),
+  radial-gradient(ellipse at 100% 100%,var(--shade-merge),transparent 52%),
+  linear-gradient(132deg,transparent 0 38%,var(--glint-soft) 49%,transparent 62%);
+ background-blend-mode:soft-light, multiply,screen;
+}
+/* The main atlas carries the faintest suggestion of coastlines / old cartography */
+:root .map-art{
+ background-image:
+  radial-gradient(ellipse at 50% 50%,transparent 0 19%,var(--ghost-ink) 19.2% 19.45%,transparent 19.7% 31%,var(--ghost-ink) 31.2% 31.45%,transparent 31.7% 44%,var(--ghost-ink) 44.2% 44.4%,transparent 44.7%),
+  repeating-linear-gradient(154deg,transparent 0 37px,var(--ghost-ink) 38px,transparent 39px 73px),
+  radial-gradient(ellipse at 8% 0%,var(--glint-soft),transparent 48%);
+}
+/* Softly separated sheets, with highlights that dissolve into their neighbours */
+:root .hero-aside,
+:root .atlas,
+:root .atlas-side,
+:root .card,
+:root .quote{
+ transition:box-shadow .35s ease,background-color .35s ease,transform .35s ease,filter .35s ease;
+ box-shadow:
+  inset 0 1px 0 var(--glint),
+  inset 1px 0 0 var(--glint-soft),
+  1px 2px 0 var(--edge-shadow),
+  4px 7px 0 var(--edge-shadow-deep),
+  0 18px 38px var(--shade-merge);
+}
+/* Narrow reflected light along selected edges — deliberately imperfect */
+:root .hero-aside{border-right-color:color-mix(in srgb,var(--line2) 65%,var(--glint))}
+:root .atlas{border-top-color:color-mix(in srgb,var(--line2) 70%,var(--glint))}
+:root .atlas-side{box-shadow:inset 1px 0 0 var(--glint-soft),inset 0 1px 0 var(--glint),-7px 0 20px var(--shade-merge)}
+:root .card:nth-child(3n+1){background-position:0 0,100% 100%,20% 0}
+:root .card:nth-child(3n+2){background-position:18% 0,100% 100%,70% 0}
+:root .card:nth-child(3n){background-position:100% 0,0 100%,40% 0}
+:root .card:hover{filter:brightness(1.025)}
+:root[data-theme=night] .card:hover{filter:brightness(1.07)}
+/* A low-contrast, almost-forgotten architectural / landscape echo */
+:root .hero-aside,
+:root .quote,
+:root .atlas-side{
+ background-image:
+  radial-gradient(ellipse at 82% 18%,var(--ghost-ink),transparent 36%),
+  radial-gradient(ellipse at 12% 88%,var(--glint-soft),transparent 45%),
+  linear-gradient(145deg,transparent 0 56%,var(--shade-merge) 100%);
+}
+@media(prefers-reduced-motion:reduce){
+ :root .hero-aside,:root .atlas,:root .atlas-side,:root .card,:root .quote{transition:none}
+}
+
 </style>
 </head>
 <body>
