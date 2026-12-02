@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>JARVISER Pilot Console</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#263750;--text:#e8f0fb;--muted:#91a4bd;--cyan:#58d5e8;--amber:#f4b860;--red:#ff7c86;--green:#72d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142943 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:30px 18px 56px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.eyebrow{color:var(--cyan);font:12px ui-monospace,monospace;letter-spacing:.16em}.title{font-size:clamp(25px,5vw,38px);margin:5px 0 0;letter-spacing:-.04em}.sub{color:var(--muted);margin:6px 0 0}.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--amber);font:12px ui-monospace,monospace;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(155deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.wide{grid-column:1/-1}h2{font-size:16px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0a1423;border:1px solid #31445e;border-radius:9px;padding:11px 12px;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:1px solid #3a6073;background:#15364a;color:#eafaff;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer}button.secondary{background:#172235;border-color:var(--line);color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}.hint,.muted{color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#0b1626;border:1px solid var(--line);border-radius:10px;padding:12px}.metric b{display:block;font:13px ui-monospace,monospace;color:var(--cyan);overflow-wrap:anywhere}.metric span{font-size:11px;color:var(--muted)}.notice{margin-top:12px;padding:10px 12px;border-left:2px solid var(--amber);background:#1d2028;color:#c8d3e2;font-size:12px}.message{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1423;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:12px;min-height:44px}.task{border-top:1px solid var(--line);padding:12px 0}.task:first-child{border-top:0}.task strong{display:block}.tag{font:11px ui-monospace,monospace;color:var(--cyan)}.error{color:var(--red)}.ok{color:var(--green)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">TRAMPILLERA / JARVISER</div><h1 class="title">Pilot Console</h1><p class="sub">Controlled public-data task execution</p></div><div id="serviceBadge" class="status">CHECKING SERVICE</div></header>
+<div class="grid">
+<section class="panel wide"><h2>Service status</h2><div class="metrics"><div class="metric"><b id="mode">—</b><span>EXECUTION MODE</span></div><div class="metric"><b id="horde">—</b><span>AI HORDE ROUTE</span></div><div class="metric"><b id="ollama">—</b><span>OLLAMA ROUTE</span></div></div><p id="healthNote" class="hint">Loading live health response…</p></section>
+<section class="panel"><h2>Access</h2><label for="tokenInput">Pilot access token</label><input id="tokenInput" type="password" autocomplete="off" placeholder="Enter PILOT_ACCESS_TOKEN"><div class="actions"><button id="connectBtn" type="button">Unlock console</button><button id="disconnectBtn" type="button" class="secondary" disabled>Lock</button></div><p class="hint">The token is kept only in this tab's memory. It is not stored in browser storage or sent anywhere except this service.</p><div id="accessMessage" class="message" aria-live="polite">Console locked.</div></section>
+<section class="panel"><h2>Safety boundary</h2><div class="tag">SIMULATION_ONLY · PUBLIC DATA ONLY</div><p class="muted">No publication, purchases, payments, messages, infrastructure changes, or other external side effects. Human approval remains required. Outputs are UNVERIFIED until independently reviewed.</p><div class="notice">Do not submit confidential, personal, credential, or otherwise private information.</div></section>
+<section class="panel wide"><h2>Submit a task</h2><form id="taskForm"><div class="grid"><div><label for="taskTitle">Task title</label><input id="taskTitle" maxlength="160" required placeholder="Public research brief"></div><div><label for="taskType">Task type</label><select id="taskType"><option>INTELLIGENCE</option><option>MEDIA_DRAFT</option><option>AUTOMATION_PLAN</option><option>COMMERCE_SIMULATION</option></select></div></div><label for="prompt">Task prompt</label><textarea id="prompt" maxlength="6000" required placeholder="Describe the public-data analysis or draft you want JARVISER to prepare."></textarea><div class="actions"><button id="submitBtn" type="submit" disabled>Run pilot task</button><button id="refreshBtn" type="button" class="secondary" disabled>Refresh task history</button></div></form><div id="result" class="message" aria-live="polite">Unlock the console to submit tasks.</div></section>
+<section class="panel wide"><div class="actions" style="justify-content:space-between;align-items:center;margin:0 0 8px"><h2 style="margin:0">Recent tasks</h2><span class="hint">Latest 100 in-memory records</span></div><div id="taskList" class="muted">Authentication required.</div></section>
+</div>
+</main>
+<script>
+(()=>{
+let accessToken="";
+const $=id=>document.getElementById(id);
+const setMessage=(id,text,kind="")=>{$(id).textContent=text;$(id).className="message "+kind};
+const api=async(path,options={})=>{
+ const headers={...(options.headers||{}),Authorization:"Bearer "+accessToken};
+ if(options.body)headers["Content-Type"]="application/json";
+ const response=await fetch(path,{...options,headers,cache:"no-store"});
+ const data=await response.json().catch(()=>({error:"invalid_server_response"}));
+ if(!response.ok){const error=new Error(data.error||("http_"+response.status));error.data=data;error.status=response.status;throw error;}
+ return data;
+};
+async function loadHealth(){
+ try{
+  const r=await fetch("/api/pilot/health",{cache:"no-store"});
+  const d=await r.json();
+  $("serviceBadge").textContent=d.status==="available"?"SERVICE AVAILABLE":"SERVICE STATUS UNKNOWN";
+  $("serviceBadge").style.color=d.status==="available"?"var(--green)":"var(--amber)";
+  $("mode").textContent=d.execution_mode||"UNKNOWN";
+  $("horde").textContent=d.horde_route||"UNKNOWN";
+  $("ollama").textContent=d.ollama_route||"UNKNOWN";
+  $("healthNote").textContent="Ledger: "+(d.task_ledger||"unknown")+" · Durable queue: "+String(Boolean(d.durable_queue))+" · Human approval: "+String(Boolean(d.human_approval_required));
+ }catch(e){$("serviceBadge").textContent="HEALTH CHECK FAILED";$("healthNote").textContent=e.message}
+}
+function lock(){
+ accessToken="";
+ $("tokenInput").value="";
+ $("connectBtn").disabled=false;
+ $("disconnectBtn").disabled=true;
+ $("submitBtn").disabled=true;
+ $("refreshBtn").disabled=true;
+ $("taskList").textContent="Authentication required.";
+ setMessage("accessMessage","Console locked.");
+ setMessage("result","Unlock the console to submit tasks.");
+}
+async function refreshTasks(){
+ const d=await api("/api/pilot/tasks");
+ const items=d.items||[];
+ $("taskList").replaceChildren();
+ if(!items.length){$("taskList").textContent="No tasks recorded in this service instance.";return}
+ for(const t of items){
+  const el=document.createElement("div");el.className="task";
+  const title=document.createElement("strong");title.textContent=t.title||"Untitled task";
+  const meta=document.createElement("div");meta.className="tag";meta.textContent=[t.status,t.task_type,t.provider,t.verification_status].filter(Boolean).join(" · ");
+  const id=document.createElement("div");id.className="hint";id.textContent="ID: "+t.task_id+" · "+(t.created_at||"");
+  el.append(title,meta,id);$("taskList").append(el);
+ }
+}
+$("connectBtn").addEventListener("click",async()=>{
+ const candidate=$("tokenInput").value.trim();
+ if(!candidate){setMessage("accessMessage","Enter the pilot access token.","error");return}
+ accessToken=candidate;$("tokenInput").value="";$("connectBtn").disabled=true;
+ try{
+  const d=await api("/api/pilot/tasks");
+  $("disconnectBtn").disabled=false;$("submitBtn").disabled=false;$("refreshBtn").disabled=false;
+  setMessage("accessMessage","Access confirmed. Console unlocked.","ok");
+  $("taskList").textContent="";
+  const items=d.items||[];
+  if(!items.length)$("taskList").textContent="No tasks recorded in this service instance.";
+  else await refreshTasks();
+ }catch(e){lock();setMessage("accessMessage",e.message,"error")}
+});
+$("disconnectBtn").addEventListener("click",lock);
+$("refreshBtn").addEventListener("click",async()=>{try{await refreshTasks();setMessage("result","Task history refreshed.","ok")}catch(e){setMessage("result",e.message,"error")}});
+$("taskForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!accessToken){setMessage("result","Unlock the console first.","error");return}
+ const payload={title:$("taskTitle").value.trim(),task_type:$("taskType").value,classification:"PUBLIC",prompt:$("prompt").value.trim()};
+ $("submitBtn").disabled=true;setMessage("result","Task submitted. Waiting for provider response…");
+ try{
+  const d=await api("/api/pilot/tasks",{method:"POST",body:JSON.stringify(payload)});
+  const t=d.task||{};
+  setMessage("result",JSON.stringify({task:t,reply:d.reply},null,2),"ok");
+  await refreshTasks();
+ }catch(e){setMessage("result",JSON.stringify(e.data||{error:e.message},null,2),"error")}
+ finally{$("submitBtn").disabled=!accessToken}
+});
+loadHealth();
+})();
+</script>
+</body>
+</html>
