@@ -89,3 +89,37 @@ export function normalizeReviewInput(body = {}) {
     verificationNotes
   };
 }
+
+export function extractNewsImage(html, articleUrl) {
+  let article;
+  try { article = new URL(articleUrl); } catch { return ""; }
+  if (article.protocol !== "https:" || article.username || article.password) return "";
+  const tags = String(html || "").match(/<meta\\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+      attrs[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
+    }
+    const key = String(attrs.property || attrs.name || "").toLowerCase();
+    if (!["og:image","og:image:url","twitter:image","twitter:image:src"].includes(key)) continue;
+    try {
+      const image = new URL(attrs.content || "", article);
+      if (image.protocol === "https:" && !image.username && !image.password) return image.href;
+    } catch {}
+  }
+  return "";
+}
+
+export function isPublisherArticleUrl(articleUrl, publisherUrl) {
+  try {
+    const article = new URL(articleUrl);
+    const publisher = new URL(publisherUrl);
+    if (article.protocol !== "https:" || publisher.protocol !== "https:" ||
+        article.username || article.password || publisher.username || publisher.password) return false;
+    const a = article.hostname.toLowerCase();
+    const p = publisher.hostname.toLowerCase();
+    return a === p || a.endsWith("." + p) || p.endsWith("." + a);
+  } catch {
+    return false;
+  }
+}
