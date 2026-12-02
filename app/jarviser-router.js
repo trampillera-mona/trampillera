@@ -23,6 +23,7 @@ async function discoverHordeModels(config, fetchImpl) {
 export async function requestAIWithFallback({
   providers,
   message,
+  messages,
   systemPrompt,
   fetchImpl = fetch
 }) {
@@ -38,7 +39,10 @@ export async function requestAIWithFallback({
 
       const body = buildAIRequestBody(config, message);
       if (config.protocol === "chat_completions") {
-        body.messages.unshift({ role: "system", content: systemPrompt });
+        const conversation = Array.isArray(messages) && messages.length
+          ? messages.slice(-12).map(item => ({ role: item.role === "assistant" ? "assistant" : "user", content: String(item.content || "").slice(0, 1600) }))
+          : body.messages;
+        body.messages = [{ role: "system", content: systemPrompt }, ...conversation];
         body.max_tokens = 700;
         body.temperature = 0.4;
       }
