@@ -19,4 +19,4 @@ SELECT id,'DUPLICATE_ARCHIVED','migration-0008',
 FROM duplicates;
 
 CREATE UNIQUE INDEX IF NOT EXISTS news_items_original_url_unique
- ON news_items(original_url) WHERE original_url IS NOT NULL AND original_url<>'';
+ ON news_items(original_url) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED';
