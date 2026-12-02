@@ -16,7 +16,7 @@ function tag(xml, name) {
   const re = new RegExp("<(?:[\\w.-]+:)?"+name+"\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?"+name+"\\s*>", "i");
   return decode(xml.match(re)?.[1] || "");
 }
-function inferCountry(value) {\n  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();\n  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];\n  return rules.find(([,pattern])=>pattern.test(text))?.[0]||"WB";\n}\nfunction parseFeed(xml) {
+function inferCountry(value) {\n  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();\n  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];\n  return rules.find(([,pattern])=>pattern.test(text))?.[0]||"";\n}\nfunction parseFeed(xml, fallbackCountry="WB") {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
     const title=tag(entry,"title");
@@ -29,7 +29,7 @@ function inferCountry(value) {\n  const text=String(value||"").normalize("NFD").
     const image=entry.match(/<enclosure\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:content\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:inferCountry(title+" "+summary) };
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:inferCountry(title+" "+summary)||fallbackCountry };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
@@ -47,7 +47,7 @@ for(const source of sources) {
     if(!response.ok) throw new Error("Feed HTTP "+response.status);
     const xml=await response.text();
     if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
-    const items=parseFeed(xml);
+    const items=parseFeed(xml,source.country_code);
     fetched+=items.length;
     const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
     stored+=result.inserted||0;
