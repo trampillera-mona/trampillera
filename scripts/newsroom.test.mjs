@@ -46,3 +46,13 @@ test("feed intake handles all unique-index conflicts without fragile index infer
   assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
   assert.ok(server.includes("WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id"));
 });
+
+test("authenticated newsroom intake desk exposes per-item local metadata without publishing drafts", async () => {
+  const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/public/control/newsroom/index.html", import.meta.url), "utf8");
+  assert.ok(server.includes('app.get("/control/newsroom/",requireAuth,requireAdmin'));
+  assert.ok(server.includes("i.country_code,i.region_name,i.language_code,i.audience_mode,i.local_relevance"));
+  assert.ok(page.includes("/api/control/newsroom/items"));
+  assert.ok(page.includes("Mark verified · keep unpublished"));
+  assert.ok(page.includes("RSS access does not grant republication rights"));
+});
