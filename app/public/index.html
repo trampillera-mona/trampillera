@@ -4654,6 +4654,7 @@ const MischiefNavigator = {
     const lq = q.toLowerCase();
     let reply = '';
     let pending = null;
+    let routeLabel = '';
     if (lq.includes('игр') || lq.includes('3d') || lq.includes('fui')) {
       RealmRouter.switchRealm('fui'); reply = 'Переключил на режим Игра · 3D FUI конструктор.';
     } else if (lq.includes('классик') || lq.includes('новост') || lq.includes('портал')) {
@@ -4686,6 +4687,7 @@ const MischiefNavigator = {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'JARVISER is temporarily unavailable.');
         reply = data.reply || 'The AI provider returned no text.';
+        routeLabel = [data.provider, data.model].filter(Boolean).join(' · ');
         this.history.push({ role: 'assistant', content: reply });
         this.history = this.history.slice(-12);
         pending.textContent = reply;
@@ -4696,7 +4698,7 @@ const MischiefNavigator = {
       }
     }
     if (reply) {
-      if (pending) pending.textContent = reply;
+      if (pending) pending.textContent = routeLabel ? `${reply}\n\n— JARVISER · ${routeLabel}` : reply;
       else body.innerHTML += `<div class="nav-bubble ai">${esc(reply)}</div>`;
       body.scrollTop = body.scrollHeight;
       if (this.speakOn && 'speechSynthesis' in window) {
