@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { inferNewsCountry, isInternationalFeedItem, buildLocalRelevance } from "../newsroom.js";
+import { inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, extractNewsImage, isPublisherArticleUrl } from "../newsroom.js";
 
 const apiBase = String(process.env.NEWSROOM_API_BASE || "https://trampillera.com").replace(/\/$/, "");
 const token = process.env.NEWSROOM_INGEST_TOKEN || "";
@@ -43,6 +43,26 @@ function parseFeed(xml, fallbackCountry="WB") {
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
+async function lookupArticleImage(articleUrl, publisherUrl) {
+  if (!isPublisherArticleUrl(articleUrl, publisherUrl)) return "";
+  try {
+    const response = await fetch(articleUrl, {
+      redirect: "follow",
+      signal: AbortSignal.timeout(5000),
+      headers: { "user-agent":"TRAMPILLERA-Newsroom-ImageMetadata/1.0 (+https://trampillera.com)", "accept":"text/html" }
+    });
+    if (!response.ok || !String(response.headers.get("content-type") || "").includes("text/html")) return "";
+    if (response.url && !isPublisherArticleUrl(response.url, publisherUrl)) return "";
+    const length = Number(response.headers.get("content-length") || 0);
+    if (length > 1_000_000) return "";
+    const html = await response.text();
+    if (html.length > 1_000_000) return "";
+    return extractNewsImage(html, response.url || articleUrl);
+  } catch {
+    return "";
+  }
+}
+
 async function request(path, options={}) {
   const response=await fetch(apiBase+path,{...options,headers:{authorization:"Bearer "+token,"content-type":"application/json",origin:new URL(apiBase).origin,...(options.headers||{})}});
   if(!response.ok) throw new Error("Newsroom API "+response.status+": "+(await response.text()).slice(0,300));
@@ -59,9 +79,17 @@ for(const source of sources) {
     if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
     const items=parseFeed(xml,source.country_code);
     fetched+=items.length;
+    let imageLookups=0, imagesResolved=0;
+    for (const item of items) {
+      if (item.imageUrl || imageLookups >= 12) continue;
+      imageLookups++;
+      item.imageUrl=await lookupArticleImage(item.originalUrl,source.publisher_url);
+      if (item.imageUrl) imagesResolved++;
+    }
     if(items.length) {
       const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
       stored+=result.inserted||0;
+      console.log(JSON.stringify({source:source.source_key,imageLookups,imagesResolved,itemsWithImages:items.filter(item=>Boolean(item.imageUrl)).length}));
     }
     await delay(150);
   } catch(error) {
