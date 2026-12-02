@@ -801,7 +801,8 @@ app.get("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   const validStatuses=["UNVERIFIED","PARTIALLY_VERIFIED","VERIFIED","DISPUTED","DRAFT","PUBLISHED","ARCHIVED"];
   const where=validStatuses.includes(status) ? "WHERE i.verification_status=$1 OR i.publication_status=$1" : "";
   const values=where?[status]:[];
-  const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,i.category,i.region_tags,
+  const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
+    i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.category,i.region_tags,
     i.verification_status,i.publication_status,i.verification_notes,i.created_at,s.name AS source_name,s.enabled AS source_enabled,s.rights_status
     FROM news_items i JOIN news_sources s ON s.id=i.source_id ${where}
     ORDER BY i.created_at DESC LIMIT 200`,values);
