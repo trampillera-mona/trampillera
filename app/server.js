@@ -544,7 +544,8 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   values.push(limit,offset);
   const result = await pool.query(`
     SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
-      i.category,i.region_tags,s.name AS source_name,s.publisher_url AS source_url,
+      i.category,i.region_tags,i.country_code,i.region_name,i.language_code,i.audience_mode,i.local_relevance,
+      s.name AS source_name,s.publisher_url AS source_url,s.language_code AS source_language,
       s.attribution_required
     FROM news_items i JOIN news_sources s ON s.id=i.source_id
     WHERE ${filters.join(" AND ")}
@@ -558,6 +559,73 @@ app.get("/api/v1/news/sources", newsReadCors, asyncRoute(async (_req,res) => {
   const result=await pool.query("SELECT source_key,name,publisher_url,attribution_required FROM news_sources WHERE enabled=TRUE AND rights_status='APPROVED' ORDER BY name");
   res.set("Cache-Control","public, max-age=300");
   res.json({items:result.rows});
+}));
+
+// Scheduled feed intake is isolated from public publication and source-rights approval.
+const NEWSROOM_INGEST_TOKEN = process.env.NEWSROOM_INGEST_TOKEN || "";
+function requireNewsroomIngestToken(req,res,next) {
+  const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+  const expected=NEWSROOM_INGEST_TOKEN;
+  if(!expected || supplied.length!==expected.length ||
+     !crypto.timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) {
+    return res.status(401).json({error:"Feed intake authentication required."});
+  }
+  next();
+}
+app.get("/api/internal/newsroom/sources", requireNewsroomIngestToken, asyncRoute(async (_req,res) => {
+  const r=await pool.query(`SELECT source_key,name,feed_url,country_code,region_name,language_code
+    FROM news_sources WHERE monitor_enabled=TRUE ORDER BY country_code,name`);
+  res.json({items:r.rows});
+}));
+app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute(async (req,res) => {
+  const sourceKey=clean(req.body?.sourceKey,80).toLowerCase();
+  const items=Array.isArray(req.body?.items)?req.body.items.slice(0,30):[];
+  if(!sourceKey || !items.length) return res.status(400).json({error:"A registered source and feed items are required."});
+  const source=await pool.query(`SELECT id,source_key,country_code,region_name,language_code
+    FROM news_sources WHERE source_key=$1 AND monitor_enabled=TRUE`,[sourceKey]);
+  if(!source.rowCount) return res.status(404).json({error:"Monitored source not found."});
+  const src=source.rows[0];
+  let inserted=0,updated=0,skipped=0;
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    for(const item of items) {
+      const title=clean(item?.title,500), originalUrl=clean(item?.originalUrl,2048);
+      let parsed=null; try { parsed=new URL(originalUrl); } catch {}
+      if(!title || !parsed || parsed.protocol!=="https:" || parsed.username || parsed.password) { skipped++; continue; }
+      const externalId=clean(item?.externalId,2048) || originalUrl;
+      const summary=clean(item?.summary,700);
+      const author=clean(item?.author,200);
+      const imageUrl=clean(item?.imageUrl,2048);
+      let parsedImage=null; if(imageUrl) { try { parsedImage=new URL(imageUrl); } catch {} }
+      const safeImage=parsedImage?.protocol==="https:" && !parsedImage.username && !parsedImage.password ? imageUrl : "";
+      const date=item?.publishedAt ? new Date(item.publishedAt) : null;
+      const publishedAt=date && Number.isFinite(date.getTime()) ? date : null;
+      const countryCode=src.country_code==="WB" ? "WB" : src.country_code;
+      const audienceMode=["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO"].includes(countryCode) ? "LOCAL_IMPACT" : "INTERNATIONAL_CONTEXT";
+      const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
+      const result=await client.query(`INSERT INTO news_items
+        (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
+         country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,'international-events',ARRAY[$9]::text[],$10,$11,$12,$13,'', $14::jsonb,'feed-monitor')
+        ON CONFLICT(source_id,external_id) DO UPDATE SET
+          title=EXCLUDED.title,summary=EXCLUDED.summary,published_at=EXCLUDED.published_at,
+          author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
+        RETURNING (xmax=0) AS inserted`,
+        [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
+         src.country_code==="WB"?"western-balkans":src.country_code.toLowerCase(),
+         countryCode,src.region_name,src.language_code,audienceMode,snapshot]);
+      if(result.rows[0].inserted) {
+        inserted++;
+        const id=await client.query("SELECT id FROM news_items WHERE source_id=$1 AND external_id=$2",[src.id,externalId]);
+        await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED','feed-monitor',$2::jsonb)",
+          [id.rows[0].id,JSON.stringify({origin:"scheduled_feed_monitor",sourceKey,initialState:"UNVERIFIED/DRAFT"})]);
+      } else updated++;
+    }
+    await client.query("COMMIT");
+  } catch(error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+  res.json({sourceKey,inserted,updated,skipped,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
 }));
 
 app.use("/api/control", requireAuth, requireAdmin);
