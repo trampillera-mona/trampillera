@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { resolveAIProviderPool } from "../ai-provider.js";
 import { requestAIWithFallback } from "../jarviser-router.js";
@@ -10,6 +11,7 @@ const MAX_BODY_BYTES = 20_000;
 const MAX_TASKS = 100;
 const tasks = new Map();
 const requestTimes = new Map();
+const CONSOLE_HTML = await readFile(new URL("./index.html", import.meta.url), "utf8");
 const json = (res, status, body) => {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
@@ -167,6 +169,15 @@ async function handleTask(req, res) {
 
 const server = createServer(async (req,res) => {
   const url = new URL(req.url || "/", "http://localhost");
+  if (req.method === "GET" && url.pathname === "/") {
+    res.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer"
+    });
+    return res.end(CONSOLE_HTML);
+  }
   if (req.method === "GET" && (url.pathname === "/ready" || url.pathname === "/api/pilot/health")) {
     return json(res,200,{
       status:"available",
