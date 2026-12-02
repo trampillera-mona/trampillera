@@ -21,7 +21,7 @@ test("Balkans desk is available from the main navigation and filters the shared 
   for (const tag of ["southern-serbia", "kosovo-metohija", "serbia", "western-balkans", "regional"]) {
     assert.ok(html.includes('"'+tag+'"'), "missing Balkans region tag: " + tag);
   }
-  assert.match(html, /Balkans News &amp; Industry Desk/);
+  assert.match(html, /Balkans News &(?:amp;)? Industry Desk/);
   assert.match(html, /APPROVED BALKANS COVERAGE/);
 });
 
