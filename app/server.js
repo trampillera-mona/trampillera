@@ -607,6 +607,8 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const publishedAt=date && Number.isFinite(date.getTime()) ? date : null;
       const countryCode=NEWS_COUNTRIES.includes(String(item?.countryCode||"").toUpperCase()) ? String(item.countryCode).toUpperCase() : src.country_code;
       const audienceMode=normalizeLocalAudience(countryCode);
+      const category=NEWS_CATEGORIES.includes(item?.category) ? item.category : "international-events";
+      const regionTags=Array.isArray(item?.regionTags)?item.regionTags.filter(x=>NEWS_REGIONS.includes(x)).slice(0,5):[countryCode==="WB"?"western-balkans":countryCode.toLowerCase()];
       const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
       const result=await client.query(`INSERT INTO news_items
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
@@ -617,8 +619,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
           author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
         RETURNING (xmax=0) AS inserted`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         countryCode==="WB"?"western-balkans":countryCode.toLowerCase(),
-         countryCode,src.region_name,src.language_code,audienceMode,snapshot]);
+         category,regionTags,countryCode,src.region_name,src.language_code,audienceMode,snapshot]);
       if(result.rows[0].inserted) {
         inserted++;
         const id=await client.query("SELECT id FROM news_items WHERE source_id=$1 AND external_id=$2",[src.id,externalId]);
