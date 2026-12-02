@@ -18,7 +18,7 @@ function tag(xml, name) {
 }
 function inferCountry(value) {
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];
+  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/],["GR",/greece|athens|thessaloniki|patras|larissa/],["TR",/turkey|turkiye|istanbul|edirne|kirklareli/]];
   const matches=rules.filter(([,pattern])=>pattern.test(text));
   return matches.length===1?matches[0][0]:"";
 }
@@ -27,8 +27,8 @@ function classifyCategory(value) {
   const rules=[["aerospace-space",/space|satellite|aerospace|aircraft|aviation/],["maritime-shipbuilding",/naval|maritime|shipyard|shipbuilding|port|adriatic|black sea/],["defence-technology",/defen[cs]e|military|arms|weapon|drone|radar|missile|nato/],["electronics-robotics",/robot|electronics|semiconductor|automation|artificial intelligence|cyber/],["industrial-production",/factory|manufactur|production|industrial|steel|automotive/],["defence-markets-economics",/defence budget|military spending|arms export|defence market/],["energy-infrastructure",/energy|electricity|power plant|gas|oil|pipeline|renewable|railway|highway|infrastructure/],["research-innovation",/research|university|science|innovation|laboratory/],["supply-chains",/supply chain|logistics|freight|export|import|trade corridor/]];
   return rules.find(([,pattern])=>pattern.test(t))?.[0]||"international-events";
 }
-function regionTag(country) { return ({RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",WB:"western-balkans",INT:"international"})[country]||"western-balkans"; }
-function regionName(country) { return ({RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",WB:"Western Balkans",INT:"International"})[country]||"Western Balkans"; }
+function regionTag(country) { return ({RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",GR:"greece",TR:"turkey",WB:"western-balkans",INT:"international"})[country]||"western-balkans"; }
+function regionName(country) { return ({RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",GR:"Greece",TR:"European Turkey",WB:"Western Balkans",INT:"International"})[country]||"Western Balkans"; }
 function parseFeed(xml, fallbackCountry="WB") {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
