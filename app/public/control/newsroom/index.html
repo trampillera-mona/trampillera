@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>Newsroom Intake · TRAMPILLERA Control</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151b;--panel:#17232c;--line:#344651;--text:#e7eef2;--muted:#9eafb9;--cyan:#78d2e0;--amber:#e4b66f;--red:#e07c78;--green:#8ec7a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#25425255,transparent 45%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:24px 18px 64px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+a{color:var(--cyan);text-decoration:none}.eyebrow,.mono{font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:28px 0 8px;letter-spacing:-.04em}h2{font-size:18px;margin:0}
+.lead{color:var(--muted);max-width:850px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0}
+.stat,.filter,.story{border:1px solid var(--line);background:#17232ce8;border-radius:7px}.stat{padding:14px}.num{font:28px ui-monospace,monospace;color:var(--amber)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filters select,.filters button{background:#111a21;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:9px 11px}
+.status{padding:12px 14px;border:1px solid #806b43;background:#32291866;color:#e7d4ad;border-radius:6px;margin:16px 0;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story{padding:16px;min-width:0}.story-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#0b1218;margin-bottom:12px}.image-missing{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#1d2d37,#101820);border:1px dashed #9b7541;border-radius:5px;color:var(--amber);font:11px ui-monospace,monospace;letter-spacing:.1em;margin-bottom:12px}.partial{border-color:#9b7541;color:#f0ca86}.story h3{font-size:17px;line-height:1.35;margin:8px 0}.story p{color:var(--muted);font-size:12px;margin:8px 0;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:9px ui-monospace,monospace;border:1px solid var(--line);border-radius:3px;padding:3px 6px;color:var(--muted)}
+.source{color:var(--cyan);font-size:11px}.relevance{border-left:2px solid var(--amber);padding:8px 10px;background:#e4b66f0b;color:#c9d3d9;font-size:11px;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{border:1px solid #477b68;background:#17372d;color:#b9e6cc;border-radius:4px;padding:8px 10px;cursor:pointer}.actions button:disabled{opacity:.5;cursor:wait}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);text-align:center}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 11px 48px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="eyebrow">TRAMPILLERA · CONTROL PLANE</div><div class="mono">EDITORIAL OPERATIONS / INTAKE</div></div><a href="/control/">← Control Plane</a></header>
+<h1>Newsroom Intake</h1>
+<p class="lead">One card per collected publication. This is the internal review queue, not the public news feed. Headlines and source metadata are collected automatically; verification, local interpretation and publication remain human editorial decisions.</p>
+<div class="status"><strong>PUBLICATION GATE:</strong> All collected records begin as UNVERIFIED / DRAFT. A partially verified item stays labelled as not fully verified. Public release requires completed verification, approved source rights, an enabled source, an editor's publication decision and a valid image. RSS access does not grant republication rights.</div>
+<section class="stats">
+<div class="stat"><div class="eyebrow">Loaded records</div><div class="num" id="total">—</div></div>
+<div class="stat"><div class="eyebrow">Unverified</div><div class="num" id="unverified">—</div></div>
+<div class="stat"><div class="eyebrow">Partially verified</div><div class="num" id="partial">—</div></div>
+<div class="stat"><div class="eyebrow">Rights pending</div><div class="num" id="rights">—</div></div>
+<div class="stat"><div class="eyebrow">Public now</div><div class="num" id="public">—</div></div>
+</section>
+<div class="filters">
+<select id="country"><option value="">All countries / regions</option></select>
+<select id="language"><option value="">All original languages</option></select>
+<select id="source"><option value="">All sources</option></select>
+<select id="verification"><option value="">All verification states</option><option>UNVERIFIED</option><option>PARTIALLY_VERIFIED</option><option>VERIFIED</option><option>DISPUTED</option></select>
+<button id="refresh">Refresh queue</button>
+</div>
+<div class="eyebrow" id="count">LOADING EDITORIAL RECORDS…</div>
+<div class="cards" id="cards" style="margin-top:12px"></div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);let items=[];
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=value=>{if(!value)return"Date not supplied";const d=new Date(value);return Number.isNaN(d.getTime())?"Date not supplied":d.toLocaleString();};
+function fill(id,values,label){const el=$(id),current=el.value;el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if(values.includes(current))el.value=current;}
+function render(){
+ const country=$("country").value,language=$("language").value,source=$("source").value,verification=$("verification").value;
+ const filtered=items.filter(x=>(!country||x.country_code===country)&&(!language||x.language_code===language)&&(!source||x.source_name===source)&&(!verification||x.verification_status===verification));
+ $("count").textContent=filtered.length+" INDIVIDUAL RECORD CARDS · "+items.length+" LOADED";
+ $("cards").innerHTML=filtered.length?filtered.map(x=>'<article class="story">'+(x.image_url?'<img class="story-image" src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'" loading="lazy" referrerpolicy="no-referrer">':'<div class="image-missing">IMAGE REQUIRED · PUBLICATION BLOCKED</div>')+'<div class="tags"><span class="tag">'+esc(x.country_code||"—")+' · '+esc(x.region_name||"")+'</span><span class="tag">'+esc(x.language_code||"und")+'</span><span class="tag">'+esc(x.category||"uncategorized")+'</span><span class="tag '+(x.verification_status==="PARTIALLY_VERIFIED"?"partial":"")+'">'+(x.verification_status==="PARTIALLY_VERIFIED"?"NOT FULLY VERIFIED":esc(x.verification_status))+'</span><span class="tag">'+esc(x.publication_status)+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||"No publisher summary supplied.")+'</p><div class="source">'+esc(x.source_name)+' · '+esc(date(x.published_at))+'</div><p><a href="'+esc(x.original_url)+'" target="_blank" rel="noopener noreferrer">Open original publication ↗</a></p><div class="relevance">'+esc(x.local_relevance||"Local impact has not yet been assessed.")+'</div><div class="tags"><span class="tag">IMAGE: '+(x.image_url?"AVAILABLE":"MISSING")+'</span><span class="tag">SOURCE RIGHTS: '+esc(x.rights_status)+'</span><span class="tag">SOURCE ENABLED: '+(x.source_enabled?"YES":"NO")+'</span></div><div class="actions">'+(x.verification_status==="UNVERIFIED"||x.verification_status==="PARTIALLY_VERIFIED"?'<button data-review-status="PARTIALLY_VERIFIED" data-id="'+esc(x.id)+'">Mark partially verified</button><button data-review-status="VERIFIED" data-id="'+esc(x.id)+'">Complete verification</button>':'')+'</div></article>').join(""):'<div class="empty">No records match these filters.</div>';
+}
+async function load(){
+ $("refresh").disabled=true;$("count").textContent="LOADING…";
+ try{
+  const r=await fetch("/api/control/newsroom/items",{credentials:"same-origin",headers:{accept:"application/json"}});
+  if(r.status===401||r.status===403)throw new Error("Admin session required. Sign in to the Control Plane first.");
+  if(!r.ok)throw new Error("Newsroom API returned "+r.status);
+  const data=await r.json();items=Array.isArray(data.items)?data.items:[];
+  $("total").textContent=items.length;$("unverified").textContent=items.filter(x=>x.verification_status==="UNVERIFIED").length;$("partial").textContent=items.filter(x=>x.verification_status==="PARTIALLY_VERIFIED").length;
+  $("rights").textContent=items.filter(x=>x.rights_status!=="APPROVED").length;
+  $("public").textContent=items.filter(x=>x.publication_status==="PUBLISHED"&&x.verification_status==="VERIFIED"&&x.rights_status==="APPROVED"&&x.source_enabled&&Boolean(x.image_url)).length;
+  fill("country",[...new Set(items.map(x=>x.country_code).filter(Boolean))].sort(),"All countries / regions");
+  fill("language",[...new Set(items.map(x=>x.language_code).filter(Boolean))].sort(),"All original languages");
+  fill("source",[...new Set(items.map(x=>x.source_name).filter(Boolean))].sort(),"All sources");
+  render();
+ }catch(e){$("cards").innerHTML='<div class="empty">'+esc(e.message)+'</div>';$("count").textContent="QUEUE NOT AVAILABLE";}
+ finally{$("refresh").disabled=false;}
+}
+$("refresh").addEventListener("click",load);
+["country","language","source","verification"].forEach(id=>$(id).addEventListener("change",render));
+$("cards").addEventListener("click",async e=>{
+ const button=e.target.closest("[data-review-status]");if(!button)return;
+ const id=button.dataset.id,status=button.dataset.reviewStatus;
+ const label=status==="PARTIALLY_VERIFIED"?"PARTIALLY VERIFIED — NOT FULLY VERIFIED":"VERIFIED — COMPLETED CHECK";
+ if(!confirm("Set editorial verification state to "+label+"? The story will remain unpublished."))return;
+ const notes=prompt(status==="PARTIALLY_VERIFIED"?"Record what is confirmed and what remains unchecked. These notes are required.":"Record the final checks and corroborating sources. Publication remains a separate decision.","");
+ if(notes===null)return;
+ if(status==="PARTIALLY_VERIFIED"&&!notes.trim()){alert("Evidence notes are required for partial verification.");return;}
+ button.disabled=true;
+ try{
+  const r=await fetch("/api/control/newsroom/items/"+encodeURIComponent(id)+"/review",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({verificationStatus:status,publicationStatus:"DRAFT",verificationNotes:notes})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Review update failed");
+  await load();
+ }catch(err){alert(err.message);button.disabled=false;}
+});
+load();
+})();
+</script>
+</body></html>
