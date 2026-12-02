@@ -42,5 +42,5 @@ test("Balkan local editions use local-impact framing without collapsing language
 
 test("feed intake upsert predicate matches the deployed partial unique URL index", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
-  assert.match(server, /ON CONFLICT\\(original_url\\) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED' DO UPDATE SET/);
+  assert.ok(server.includes("ON CONFLICT(original_url) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED' DO UPDATE SET"));
 });
