@@ -77,7 +77,7 @@ export function resolveAIProviderPool(env = process.env) {
   providers.push({
     provider:"ovh-anonymous",
     endpoint:"https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
-    model:textValue(env.OVH_AI_MODEL || "qwen3.6-35b-a3b",120),
+    model:textValue(env.OVH_AI_MODEL || "qwen@latest?input_cost<0.5",120),
     protocol:"chat_completions",
     configured:true,
     anonymous:true
