@@ -62,8 +62,10 @@ for(const source of sources) {
     if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
     const items=parseFeed(xml,source.country_code);
     fetched+=items.length;
-    const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
-    stored+=result.inserted||0;
+    if(items.length) {
+      const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
+      stored+=result.inserted||0;
+    }
     await delay(150);
   } catch(error) {
     failed++;
