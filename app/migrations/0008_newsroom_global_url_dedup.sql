@@ -14,7 +14,7 @@ WITH ranked AS (
  FROM ranked r WHERE i.id=r.id AND r.rn>1 RETURNING i.id
 )
 INSERT INTO news_item_events(news_item_id,event_type,actor,details)
-SELECT id,'DUPLICATE_ARCHIVED','migration-0008',
+SELECT id,'PUBLICATION_CHANGED','migration-0008',
  jsonb_build_object('reason','global_original_url_deduplication','publication_status','ARCHIVED')
 FROM duplicates;
 
