@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   resolveAIProviderConfig,
+  resolveAIProviderPool,
   getAIProviderStatus,
   buildAIRequestBody,
   extractAIReply,
@@ -100,4 +101,53 @@ test("usage parser handles provider field names and rejects invalid counts", () 
   assert.deepEqual(extractAIUsage({usage:{prompt_tokens:14,completion_tokens:8}}),{inputTokens:14,outputTokens:8});
   assert.deepEqual(extractAIUsage({usage:{input_tokens:"12.8",output_tokens:-1}}),{inputTokens:12,outputTokens:0});
   assert.deepEqual(extractAIUsage({}),{inputTokens:0,outputTokens:0});
+});
+
+test("OpenAI-compatible providers accept only their official HTTPS endpoint", () => {
+  const cases = [
+    ["gemini","GEMINI_API_KEY","https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"],
+    ["groq","GROQ_API_KEY","https://api.groq.com/openai/v1/chat/completions"],
+    ["mistral","MISTRAL_API_KEY","https://api.mistral.ai/v1/chat/completions"],
+    ["openrouter","OPENROUTER_API_KEY","https://openrouter.ai/api/v1/chat/completions"],
+    ["cerebras","CEREBRAS_API_KEY","https://api.cerebras.ai/v1/chat/completions"],
+    ["together","TOGETHER_API_KEY","https://api.together.xyz/v1/chat/completions"],
+    ["sambanova","SAMBANOVA_API_KEY","https://api.sambanova.ai/v1/chat/completions"]
+  ];
+  for (const [provider,key,endpoint] of cases) {
+    const config = resolveAIProviderConfig({AI_PROVIDER:provider,[key]:"test-secret"});
+    assert.equal(config.configured,true,provider);
+    assert.equal(config.endpoint,endpoint,provider);
+    assert.equal(config.protocol,"chat_completions",provider);
+  }
+});
+
+test("Cloudflare requires an account-scoped endpoint and token", () => {
+  const missing = resolveAIProviderConfig({AI_PROVIDER:"cloudflare",CLOUDFLARE_AI_API_TOKEN:"test-secret"});
+  assert.equal(missing.configured,false);
+  const valid = resolveAIProviderConfig({
+    AI_PROVIDER:"cloudflare",
+    CLOUDFLARE_AI_API_TOKEN:"test-secret",
+    CLOUDFLARE_AI_API_URL:"https://api.cloudflare.com/client/v4/accounts/account_123/ai/v1/chat/completions"
+  });
+  assert.equal(valid.configured,true);
+  const invalid = resolveAIProviderConfig({
+    AI_PROVIDER:"cloudflare",
+    CLOUDFLARE_AI_API_TOKEN:"test-secret",
+    CLOUDFLARE_AI_API_URL:"https://attacker.example/client/v4/accounts/account_123/ai/v1/chat/completions"
+  });
+  assert.equal(invalid.configured,false);
+  assert.equal(invalid.reason,"invalid_endpoint");
+});
+
+test("automatic pool includes every configured provider in deterministic order", () => {
+  const providers = resolveAIProviderPool({
+    QWEN_API_KEY:"qwen-secret",
+    QWEN_API_URL:"https://ws-123.eu-central-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+    GEMINI_API_KEY:"gemini-secret",
+    GROQ_API_KEY:"groq-secret",
+    OPENROUTER_API_KEY:"router-secret"
+  });
+  assert.deepEqual(providers.map(item => item.provider),[
+    "qwen","gemini","groq","openrouter","ovh-anonymous","aihorde-anonymous"
+  ]);
 });
