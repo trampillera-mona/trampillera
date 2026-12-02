@@ -51,7 +51,8 @@ test("Balkan local editions use local-impact framing without collapsing language
 test("feed intake handles all unique-index conflicts without fragile index inference", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
   assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
-  assert.ok(server.includes("WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id"));
+  assert.ok(server.includes("SELECT id,image_url FROM news_items WHERE original_url=$1 AND publication_status<>'ARCHIVED' FOR UPDATE"));
+  assert.ok(server.includes("GENERATED_EDITORIAL_ILLUSTRATION"));
 });
 
 test("regional feed classification distinguishes local, cross-border and world sections", () => {
