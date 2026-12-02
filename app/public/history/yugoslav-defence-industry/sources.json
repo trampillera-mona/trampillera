@@ -95,6 +95,41 @@
       "caveat": "Authors explicitly note limited archival documentation; interpret conclusions in context of methodology and post-breakup claims."
     },
     {
+      "id": "HRCak-ZINVOJ-TABLE-17",
+      "type": "peer_reviewed_research_with_reproduced_statistical_table",
+      "date": "2006; balance-sheet basis 1988-12-31",
+      "title": "SFRY Military-Industrial Complex — Table 17: ZINVOJ member organisations by republic",
+      "authors": [
+        "Simeon Kovačev",
+        "Zdenko Matijaščić",
+        "Josip Petrović"
+      ],
+      "publisher": "Polemos: Journal of Interdisciplinary Research on War and Peace, Vol. IX, No. 17, p. 163",
+      "url": "https://hrcak.srce.hr/file/26485.pdf",
+      "use": "Reports 53 member factories and 80,133 employees: Serbia 22/35,844; Bosnia and Herzegovina 14/34,457; Croatia 11/5,658; Slovenia 3/1,837; Montenegro 1/177; Macedonia 2/2,160",
+      "caveat": "ZINVOJ member organisations in the study's table, not all defence-sector firms or all subcontractors. Net asset calculations use consolidated balance-sheet data at 31 December 1988."
+    },
+    {
+      "id": "VTG-JOURNAL-HISTORY",
+      "type": "official_specialist_journal_archive",
+      "date": "1953–present",
+      "title": "Vojnotehnički glasnik — journal history",
+      "publisher": "Serbian Ministry of Defence",
+      "url": "https://www.vtg.mod.gov.rs/lat/246/istorijat-casopisa",
+      "use": "Identifies predecessor military technical journals and technical subject areas; a key bibliography route for Yugoslav defence engineering literature",
+      "caveat": "Journal history page, not a complete full-text index of all historical issues."
+    },
+    {
+      "id": "VOJNO-DELO-1987-MILITARY-PUBLISHING",
+      "type": "specialist_periodical_research",
+      "date": "1987",
+      "title": "Vojno delo 3/1987 — military publishing in SFRY, 1974–1984",
+      "publisher": "Vojno delo",
+      "url": "https://www.vojnodelo.mod.gov.rs/pdf_clanci/vojnodelo260/vd-260-1987-39-3-9-Flegar.pdf",
+      "use": "Bibliographic overview of Yugoslav military publishing by republic and publisher",
+      "caveat": "Study maps publication output; it does not directly assess arms production."
+    },
+    {
       "id": "SOKO-MOSTAR-2025",
       "type": "peer_reviewed_review",
       "date": "2025",
@@ -137,6 +172,18 @@
       "url": "https://inslav.ru/publication/istoriya-yugoslavii-t-1-2-m-1963",
       "use": "Broad historical and economic context",
       "caveat": "General history, not a specialist defence-industry study."
+    },
+    {
+      "id": "STAMATOVIC-2001",
+      "type": "specialist_monograph_cited_in_research",
+      "date": "2001",
+      "title": "Vojna privreda druge Jugoslavije (1945–1991)",
+      "authors": [
+        "Aleksandar Stamatović"
+      ],
+      "publisher": "Vojnoizdavački zavod, Belgrade",
+      "use": "Cited by the 2006 SFRY Military-Industrial Complex study as a source for the ZINVOJ industrial structure",
+      "caveat": "Bibliographic lead identified in the paper's footnote; exact RSL holdings and edition details still need catalogue confirmation."
     }
   ],
   "researchQueries": [
