@@ -738,7 +738,7 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   try { parsedOriginal=new URL(originalUrl); } catch {}
   let parsedImage=null;
   if(imageUrl) { try { parsedImage=new URL(imageUrl); } catch {} }
-  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !imageUrl || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
+  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
      parsedOriginal.username || parsedOriginal.password || !NEWS_CATEGORIES.includes(category) ||
      (imageUrl && (!parsedImage || parsedImage.protocol!=="https:" || parsedImage.username || parsedImage.password)) ||
      (publishedAt && !Number.isFinite(publishedAt.getTime()))) {
@@ -753,11 +753,19 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
       RETURNING id,title,summary,original_url,published_at,author,image_url,category,region_tags,verification_status,publication_status,created_at`,
       [sourceId,title,summary,originalUrl,publishedAt,author,imageUrl,category,regionTags,req.session.actor||"admin"]);
+    let item=r.rows[0];
+    if(!imageUrl) {
+      const generatedUrl="https://trampillera.com/api/v1/news/visual/"+item.id+".svg";
+      const generated=await client.query("UPDATE news_items SET image_url=$2,image_origin='GENERATED_EDITORIAL_ILLUSTRATION',image_status='GENERATED' WHERE id=$1 RETURNING *",[item.id,generatedUrl]);
+      item=generated.rows[0];
+    } else {
+      await client.query("UPDATE news_items SET image_origin='PUBLISHER_IMAGE',image_status='EDITORIAL_REVIEW' WHERE id=$1",[item.id]);
+    }
     await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED',$2,$3::jsonb)",
-      [r.rows[0].id,req.session.actor||"admin",JSON.stringify({sourceKey:source.rows[0].source_key,origin:"manual_admin_intake"})]);
-    await auditWithClient(client,"NEWS_ITEM_INTAKED","news_item",String(r.rows[0].id),`source=${source.rows[0].source_key}; initial state UNVERIFIED/DRAFT`);
+      [item.id,req.session.actor||"admin",JSON.stringify({sourceKey:source.rows[0].source_key,origin:"manual_admin_intake",imageOrigin:imageUrl?"PUBLISHER_IMAGE":"GENERATED_EDITORIAL_ILLUSTRATION"})]);
+    await auditWithClient(client,"NEWS_ITEM_INTAKED","news_item",String(item.id),`source=${source.rows[0].source_key}; initial state UNVERIFIED/DRAFT`);
     await client.query("COMMIT");
-    res.status(201).json({item:r.rows[0],message:"Stored as UNVERIFIED / DRAFT. It is not public."});
+    res.status(201).json({item,message:"Stored as UNVERIFIED / DRAFT. It is not public."});
   } catch(err) {
     await client.query("ROLLBACK");
     throw err;
