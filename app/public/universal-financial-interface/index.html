@@ -342,6 +342,105 @@ body{
  :root .hero-aside,:root .atlas,:root .atlas-side,:root .card,:root .quote{transition:none}
 }
 
+
+/* CAPITAL — WORN SABRE / GLOBAL ATLAS ART DIRECTION v1.4 */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+ --paper:#dfcfb4;--paper2:#d1bea0;--paper3:#eadcc4;
+ --ink:#2a211b;--ink2:#514237;--muted:#786653;
+ --line:#b59c7c;--line2:#92795d;
+ --terra:#941c2b;--terra2:#741322;--gold:#a77d43;--green:#526d50;
+ --surface:#e7d7bc;--surface2:#d8c4a3;
+ --shadow:0 14px 34px rgba(44,29,17,.2);
+ --paper-grain:rgba(75,48,26,.085);
+}
+:root[data-theme=night]{
+ --paper:#292521;--paper2:#35302a;--paper3:#211e1a;
+ --ink:#eee2ce;--ink2:#d2c1a7;--muted:#aa967c;
+ --line:rgba(190,164,128,.28);--line2:rgba(202,174,137,.48);
+ --terra:#b84a55;--terra2:#d06a70;--gold:#c09a63;--green:#91a18b;
+ --surface:rgba(67,55,44,.88);--surface2:rgba(83,68,54,.82);
+ --shadow:0 18px 42px rgba(0,0,0,.34);--paper-grain:rgba(236,219,192,.035);
+}
+body{
+ font-family:Manrope,Arial,sans-serif;letter-spacing:.005em;
+ background-color:var(--paper);
+ background-image:radial-gradient(ellipse at 18% 4%,rgba(255,244,218,.28),transparent 40%),repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(94,65,39,.018) 7px 8px);
+}
+.shell{max-width:1500px}
+.topline{height:6px;background:linear-gradient(90deg,var(--terra2),var(--terra),#b58a51,var(--terra2))}
+.masthead{padding:23px 0 20px;border-bottom:3px double var(--line2)}
+.edition,.meta,.brand-sub,.ticker,.kicker,.section-no,.card-top,.status,.nav a,.tool-btn,.lang-select,.map-caption,.pill,.card-link,.footer h4,.footer-bottom{font-family:"IBM Plex Mono",monospace}
+.edition strong{color:var(--terra)}
+.brand-name{font:600 clamp(36px,5vw,64px)/.9 "Bodoni Moda",Georgia,serif;letter-spacing:-.065em;color:var(--ink)}
+.brand-name span{color:var(--terra)}
+.brand-sub{font-size:9px;letter-spacing:.23em;color:var(--muted)}
+.brand:before,.brand:after{background:var(--line2);opacity:.8}
+.tools .tool-btn,.tools .lang-select{background:var(--surface);border-color:var(--line2);border-radius:0}
+.nav-wrap{background:#30231e;color:#ead9bc;border-bottom:3px double #8c6e4d;box-shadow:0 7px 18px rgba(43,27,16,.22)}
+:root[data-theme=night] .nav-wrap{background:#1c1916}
+.nav a{color:#e3d1b3;border-bottom-color:transparent;letter-spacing:.14em}
+.nav a:hover,.nav a:focus{color:#fff0d8;border-color:#b94a4f}
+.mobile-toggle{color:#ead9bc}
+.ticker{border-bottom:1px solid var(--line2);padding:12px 0;letter-spacing:.1em}
+.live{background:var(--terra2);padding:5px 9px}
+.hero{padding:clamp(38px,5vw,68px) 0 40px;gap:clamp(26px,4vw,58px);border-bottom:3px double var(--line2)}
+.hero h1,h2,.aside-title,.atlas-side h3,.card h3,.editorial-item h3,.quote,.footer-brand{font-family:"Bodoni Moda","Source Serif 4",Georgia,serif}
+.hero h1{font-weight:600;font-size:clamp(48px,6.4vw,88px);line-height:.96;letter-spacing:-.055em}
+.hero h1 em{color:var(--terra);font-weight:500}
+.hero-copy{font:400 clamp(17px,1.5vw,20px)/1.62 "Source Serif 4",Georgia,serif;color:var(--ink2)}
+.hero-aside{background:var(--surface);border:1px solid var(--line2);border-top:4px double var(--line2);padding:23px 25px;box-shadow:2px 3px 0 rgba(74,51,30,.12),0 15px 30px rgba(54,37,22,.12)}
+.aside-title{font-size:26px}
+.snap-row{font-family:"Source Serif 4",Georgia,serif;font-size:14px}
+.status{font-size:9px}
+.btn-primary{background:var(--terra2);border-color:var(--terra2);color:#f4e5cb}
+.btn-primary:hover{background:#64101b;border-color:#64101b}
+.btn-secondary{border-color:var(--line2)}
+.section{padding:clamp(30px,4vw,48px) 0;border-bottom:1px solid var(--line2)}
+h2{font-weight:600;letter-spacing:-.035em}
+.section-intro{font:400 15px/1.55 "Source Serif 4",Georgia,serif;color:var(--muted)}
+.atlas{border:2px solid var(--line2);background:var(--surface);box-shadow:3px 4px 0 rgba(57,39,23,.16),0 18px 38px rgba(47,31,17,.2)}
+.map-art{background-color:#342820;background-image:radial-gradient(ellipse at 50% 50%,transparent 0 22%,rgba(195,157,108,.23) 22.2%,transparent 22.5% 34%,rgba(195,157,108,.2) 34.2%,transparent 34.5% 47%,rgba(195,157,108,.18) 47.2%,transparent 47.5%),linear-gradient(90deg,transparent 49.8%,rgba(210,183,143,.2) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,rgba(210,183,143,.2) 50%,transparent 50.2%);background-size:auto,54px 54px,54px 54px}
+.map-art:before{background:radial-gradient(ellipse at 50% 48%,transparent 0 30%,rgba(35,25,19,.56) 95%);opacity:.65}
+.map-art svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.map-art svg g:first-child{stroke:#d6bd97}
+.map-art svg g:nth-child(2){stroke:#c79a5e}
+.map-art svg g:last-child{opacity:.8}
+.map-caption{background:rgba(34,25,20,.82);border:1px solid rgba(220,190,146,.45);color:#e4cfaa}
+.atlas-side{background:var(--paper3);border-left:1px solid var(--line2)}
+.atlas-side h3{font-size:27px}
+.region{font-family:"Source Serif 4",Georgia,serif;font-size:14px}
+.cards{border-top:2px solid var(--ink2);border-left-color:var(--line2)}
+.card{background:var(--surface);border-color:var(--line2);box-shadow:inset 0 1px rgba(255,255,255,.2);padding:23px;min-height:200px}
+.card:before{background:var(--gold);height:3px;width:42px}
+.card h3{font-size:27px;font-weight:600}
+.card p,.editorial-item p{font:400 13px/1.55 "Source Serif 4",Georgia,serif;color:var(--ink2)}
+.card:hover{background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line2),0 10px 22px rgba(53,37,22,.12)}
+.editorial-item h3{font-size:23px;font-weight:600}
+.editorial-item time{font-family:"IBM Plex Mono",monospace}
+.quote{background:var(--paper2);border-left:4px solid var(--terra);font-size:25px;box-shadow:2px 3px 0 rgba(61,41,24,.1)}
+.stage span{font-family:"IBM Plex Mono",monospace}
+.registry th,.registry td{font-family:"Source Serif 4",Georgia,serif}
+.footer{border-top:4px double var(--line2);margin-top:8px}
+.footer-brand{font-size:34px}
+.footer-copy,.footer-links{font-family:"Source Serif 4",Georgia,serif}
+.footer-bottom{border-top:1px solid var(--line);letter-spacing:.1em}
+:root[data-theme=night] body{background-image:radial-gradient(ellipse at 15% 5%,rgba(147,111,75,.14),transparent 42%),repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px)}
+:root[data-theme=night] .hero-aside,:root[data-theme=night] .atlas,:root[data-theme=night] .atlas-side,:root[data-theme=night] .card,:root[data-theme=night] .tool-btn,:root[data-theme=night] .lang-select{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+:root[data-theme=night] .map-art{background-color:#211a16}
+:root[data-theme=night] .map-art:before{background:radial-gradient(ellipse at 50% 48%,transparent 0 30%,rgba(0,0,0,.58) 95%)}
+@media(max-width:650px){
+ .masthead{padding:15px 0 13px}
+ .brand-name{font-size:34px}
+ .brand:before,.brand:after{display:none}
+ .nav-wrap{background:#30231e}
+ .hero h1{font-size:clamp(43px,12vw,58px)}
+ .hero-aside{padding:18px}
+ .atlas{border-width:1px}
+ .card{min-height:0}
+ .quote{font-size:21px}
+}
+
 </style>
 </head>
 <body>
