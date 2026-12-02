@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl } from "../app/newsroom.js";
+import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, NEWS_COUNTRIES, NEWS_LANGUAGES } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
   assert.equal(validateNewsSourceUrl("https://publisher.example/feed.xml"), true);
@@ -25,4 +25,16 @@ test("publication cannot be requested without verified status", () => {
     verificationStatus:"VERIFIED", publicationStatus:"PUBLISHED", verificationNotes:"Checked against two primary sources."
   });
   assert.equal(normalizeReviewInput({ verificationStatus:"UNKNOWN", publicationStatus:"DRAFT" }), null);
+});
+
+test("Balkan local editions use local-impact framing without collapsing language identity", () => {
+  for (const country of ["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO"]) {
+    assert.equal(normalizeLocalAudience(country), "LOCAL_IMPACT");
+    assert.equal(NEWS_COUNTRIES.includes(country), true);
+  }
+  assert.equal(normalizeLocalAudience("WB"), "REGIONAL_CONTEXT");
+  assert.equal(normalizeLocalAudience("INT"), "INTERNATIONAL_CONTEXT");
+  for (const language of ["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","en"]) {
+    assert.equal(NEWS_LANGUAGES.includes(language), true);
+  }
 });
