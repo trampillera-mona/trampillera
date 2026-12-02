@@ -81,9 +81,11 @@ export function normalizeReviewInput(body = {}) {
   if (!["UNVERIFIED", "PARTIALLY_VERIFIED", "VERIFIED", "DISPUTED"].includes(verification)) return null;
   if (!["DRAFT", "PUBLISHED", "ARCHIVED"].includes(publication)) return null;
   if (publication === "PUBLISHED" && verification !== "VERIFIED") return null;
+  const verificationNotes = typeof body.verificationNotes === "string" ? body.verificationNotes.trim().slice(0, 5000) : "";
+  if (verification === "PARTIALLY_VERIFIED" && !verificationNotes) return null;
   return {
     verificationStatus: verification,
     publicationStatus: publication,
-    verificationNotes: typeof body.verificationNotes === "string" ? body.verificationNotes.trim().slice(0, 5000) : ""
+    verificationNotes
   };
 }
