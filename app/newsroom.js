@@ -20,6 +20,40 @@ export function normalizeLocalAudience(countryCode) {
   return "INTERNATIONAL_CONTEXT";
 }
 
+export function inferNewsCountry(value, fallbackCountry = "INT") {
+  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const rules=[
+    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
+    ["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],
+    ["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla|gorazde/],
+    ["ME",/montenegro|podgorica|niksic|bar, montenegro/],
+    ["HR",/croatia|zagreb|split|rijeka|osijek/],
+    ["AL",/albania|tirana|durres|shkoder|vlore/],
+    ["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],
+    ["SI",/slovenia|ljubljana|maribor|koper/],
+    ["BG",/bulgaria|sofia|plovdiv|varna/],
+    ["RO",/romania|bucharest|cluj|timisoara|iasi/],
+    ["GR",/greece|athens|thessaloniki|patras|larissa/],
+    ["TR",/turkey|turkiye|istanbul|edirne|kirklareli/]
+  ];
+  const matches=rules.filter(([,pattern])=>pattern.test(text));
+  return matches.length===1?matches[0][0]:fallbackCountry;
+}
+
+export function isInternationalFeedItem(title, summary, originalUrl) {
+  let pathname="";
+  try { pathname=new URL(originalUrl).pathname.toLowerCase(); } catch {}
+  const internationalPath=/(^|\\/)(svet|svijet|world|international|global)(\\/|$)/.test(pathname);
+  const internationalSection=/(^|[\\s:/-])(svet|svijet|world news|international news|global news)([\\s:/-]|$)/i.test(String(title||"")+" "+String(summary||""));
+  return internationalPath || internationalSection;
+}
+
+export function buildLocalRelevance(audienceMode) {
+  if (audienceMode==="LOCAL_IMPACT") return "EDITORIAL ASSESSMENT PENDING: assess local employment, public spending, procurement, infrastructure, safety, environment and municipal impact. Do not infer impact from the headline alone.";
+  if (audienceMode==="REGIONAL_CONTEXT") return "REGIONAL ASSESSMENT PENDING: assess cross-border effects, supply chains, transport, energy links and regional cooperation. Country-specific impacts must be separated.";
+  return "INTERNATIONAL CONTEXT: assess relevance to Balkan countries before local framing. Do not assign a local impact without evidence.";
+}
+
 export function validateNewsSourceUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
