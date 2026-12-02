@@ -69,7 +69,7 @@ async function load(){
   const data=await r.json();items=Array.isArray(data.items)?data.items:[];
   $("total").textContent=items.length;$("unverified").textContent=items.filter(x=>x.verification_status==="UNVERIFIED").length;$("partial").textContent=items.filter(x=>x.verification_status==="PARTIALLY_VERIFIED").length;
   $("rights").textContent=items.filter(x=>x.rights_status!=="APPROVED").length;
-  $("public").textContent=items.filter(x=>x.publication_status==="PUBLISHED"&&x.verification_status==="VERIFIED"&&x.rights_status==="APPROVED"&&x.source_enabled&&Boolean(x.image_url)&&["REFERENCE_LICENSED","GENERATED"].includes(x.image_status)).length;
+  $("public").textContent=items.filter(x=>x.publication_status==="PUBLISHED"&&x.verification_status==="VERIFIED"&&x.rights_status==="APPROVED"&&x.source_enabled&&Boolean(x.image_url)&&["REFERENCE_LICENSED","GENERATED"].includes(x.image_status)&&["REFERENCE_LICENSED","GENERATED"].includes(x.image_status)).length;
   fill("country",[...new Set(items.map(x=>x.country_code).filter(Boolean))].sort(),"All countries / regions");
   fill("language",[...new Set(items.map(x=>x.language_code).filter(Boolean))].sort(),"All original languages");
   fill("source",[...new Set(items.map(x=>x.source_name).filter(Boolean))].sort(),"All sources");
