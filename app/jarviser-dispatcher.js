@@ -24,7 +24,8 @@ function previousUserText(messages=[]) {
 
 function getWeatherPlace(message, previous) {
   let text = clean(message,400);
-  if (!/(?:в|на|in|at)\s+/i.test(text) && previous) text = clean(previous,400);
+  if (FOLLOW_UP_WORDS.test(text) && previous) text = clean(previous,400);
+  else if (!/(?:в|на|in|at)\\s+(?!данный\\s+момент|сегодня|завтра)/i.test(text) && previous) text = clean(previous,400);
   const match = text.match(/(?:погод\w*|weather|forecast|температур\w*)\s+(?:сейчас\s+)?(?:в|на|in|at)?\s*([^?!.,;]+)/i);
   let place = clean(match?.[1] || "",100)
     .replace(/^(?:сейчас\s+)?(?:в|на|in|at)\s+/i,"")
