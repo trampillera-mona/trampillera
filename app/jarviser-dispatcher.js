@@ -7,7 +7,7 @@ const NEWS_WORDS = /(news|headlines|latest stories|новост|сводк|за�
 const STATUS_WORDS = /(status|health|ready|uptime|operational|работает|состояни|здоров|доступн|сейчас|на данный момент)/i;
 const FOLLOW_UP_WORDS = /^(а\s*)?(сейчас|на данный момент|в данный момент|теперь|а сейчас|что сейчас|и сейчас)[?!.,\s]*$/i;
 
-export function retrieveJARVISERKnowledge(query, limit=4) {
+export function retrieveJARVISERKnowledge(query, limit=6) {
   const terms = [...new Set(tokenize(query))];
   const ranked = JARVISER_KNOWLEDGE.map(item => {
     const haystack = tokenize(item.title + " " + item.text);
