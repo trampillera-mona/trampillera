@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES } from "../app/newsroom.js";
+import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES, extractNewsImage, isPublisherArticleUrl } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
   assert.equal(validateNewsSourceUrl("https://publisher.example/feed.xml"), true);
@@ -59,4 +59,12 @@ test("regional feed classification distinguishes local, cross-border and world s
   assert.equal(isInternationalFeedItem("Local municipal project", "", "https://n1info.rs/srbija/example/"), false);
   assert.match(buildLocalRelevance("LOCAL_IMPACT"), /employment.*public spending.*infrastructure/i);
   assert.match(buildLocalRelevance("REGIONAL_CONTEXT"), /cross-border effects/i);
+});
+
+test("article image metadata is extracted only as HTTPS and image lookups stay on publisher domain", () => {
+  const html = '<html><head><meta property="og:image" content="/media/story.jpg"></head></html>';
+  assert.equal(extractNewsImage(html,"https://publisher.example/story/1"),"https://publisher.example/media/story.jpg");
+  assert.equal(extractNewsImage('<meta name="twitter:image" content="http://cdn.example/story.jpg">',"https://publisher.example/story/1"),"");
+  assert.equal(isPublisherArticleUrl("https://news.publisher.example/story/1","https://publisher.example"),true);
+  assert.equal(isPublisherArticleUrl("https://attacker.example/story/1","https://publisher.example"),false);
 });
