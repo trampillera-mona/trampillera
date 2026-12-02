@@ -5,7 +5,58 @@ const QWEN_LEGACY_HOSTS = new Set([
   "cn-hongkong.dashscope.aliyuncs.com"
 ]);
 
+const OPENAI_COMPATIBLE_PROVIDERS = {
+  gemini: {
+    keyEnv:"GEMINI_API_KEY", urlEnv:"GEMINI_API_URL",
+    endpoint:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    host:"generativelanguage.googleapis.com", modelEnv:"GEMINI_MODEL", model:"gemini-2.5-flash"
+  },
+  groq: {
+    keyEnv:"GROQ_API_KEY", urlEnv:"GROQ_API_URL",
+    endpoint:"https://api.groq.com/openai/v1/chat/completions",
+    host:"api.groq.com", modelEnv:"GROQ_MODEL", model:"llama-3.3-70b-versatile"
+  },
+  mistral: {
+    keyEnv:"MISTRAL_API_KEY", urlEnv:"MISTRAL_API_URL",
+    endpoint:"https://api.mistral.ai/v1/chat/completions",
+    host:"api.mistral.ai", modelEnv:"MISTRAL_MODEL", model:"mistral-small-latest"
+  },
+  openrouter: {
+    keyEnv:"OPENROUTER_API_KEY", urlEnv:"OPENROUTER_API_URL",
+    endpoint:"https://openrouter.ai/api/v1/chat/completions",
+    host:"openrouter.ai", modelEnv:"OPENROUTER_MODEL", model:"qwen/qwen3-30b-a3b:free"
+  },
+  cloudflare: {
+    keyEnv:"CLOUDFLARE_AI_API_TOKEN", urlEnv:"CLOUDFLARE_AI_API_URL",
+    endpoint:"", host:"api.cloudflare.com", modelEnv:"CLOUDFLARE_AI_MODEL", model:"@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  cerebras: {
+    keyEnv:"CEREBRAS_API_KEY", urlEnv:"CEREBRAS_API_URL",
+    endpoint:"https://api.cerebras.ai/v1/chat/completions",
+    host:"api.cerebras.ai", modelEnv:"CEREBRAS_MODEL", model:"llama3.1-8b"
+  },
+  together: {
+    keyEnv:"TOGETHER_API_KEY", urlEnv:"TOGETHER_API_URL",
+    endpoint:"https://api.together.xyz/v1/chat/completions",
+    host:"api.together.xyz", modelEnv:"TOGETHER_MODEL", model:"meta-llama/Llama-3.3-70B-Instruct-Turbo"
+  },
+  sambanova: {
+    keyEnv:"SAMBANOVA_API_KEY", urlEnv:"SAMBANOVA_API_URL",
+    endpoint:"https://api.sambanova.ai/v1/chat/completions",
+    host:"api.sambanova.ai", modelEnv:"SAMBANOVA_MODEL", model:"Meta-Llama-3.3-70B-Instruct"
+  }
+};
+const PROVIDER_ORDER = ["qwen","openai","gemini","groq","mistral","openrouter","cloudflare","cerebras","together","sambanova"];
+
 const textValue = (value, max = 120) => typeof value === "string" ? value.trim().slice(0,max) : "";
+
+function validSecureEndpoint(endpoint, allowedHost, allowedPath) {
+  let parsed;
+  try { parsed = new URL(endpoint); } catch { return null; }
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.port) return null;
+  if (parsed.hostname.toLowerCase() !== allowedHost || parsed.pathname !== allowedPath) return null;
+  return parsed;
+}
 
 export function resolveAIProviderConfig(env = process.env) {
   const provider = textValue(env.AI_PROVIDER || "qwen",32).toLowerCase() || "qwen";
@@ -22,6 +73,11 @@ export function resolveAIProviderConfig(env = process.env) {
     apiKey = textValue(env.OPENAI_API_KEY,4096);
     endpoint = textValue(env.OPENAI_API_URL || "https://api.openai.com/v1/responses",1000);
     model = textValue(env.OPENAI_MODEL || "gpt-4.1-mini");
+  } else if (OPENAI_COMPATIBLE_PROVIDERS[provider]) {
+    const spec = OPENAI_COMPATIBLE_PROVIDERS[provider];
+    apiKey = textValue(env[spec.keyEnv],4096);
+    endpoint = textValue(env[spec.urlEnv] || spec.endpoint,1000);
+    model = textValue(env[spec.modelEnv] || spec.model);
   } else {
     return { provider, model:"", configured:false, reason:"unsupported_provider" };
   }
@@ -42,21 +98,27 @@ export function resolveAIProviderConfig(env = process.env) {
     if ((!workspaceHost && !legacyHost) || parsed.pathname !== "/compatible-mode/v1/chat/completions") {
       return { provider, model, configured:false, reason:"invalid_endpoint" };
     }
-    protocol = "chat_completions";
-  } else {
-    if (!["/v1/responses","/v1/chat/completions"].includes(parsed.pathname)) {
+  } else if (provider === "openai") {
+    if (parsed.hostname !== "api.openai.com" || !["/v1/responses","/v1/chat/completions"].includes(parsed.pathname)) {
       return { provider, model, configured:false, reason:"invalid_endpoint" };
     }
     protocol = parsed.pathname === "/v1/responses" ? "responses" : "chat_completions";
+  } else {
+    const spec = OPENAI_COMPATIBLE_PROVIDERS[provider];
+    const expectedPath = provider === "cloudflare"
+      ? /^\/client\/v4\/accounts\/[a-zA-Z0-9_-]+\/ai\/v1\/chat\/completions$/
+      : new RegExp("^" + new URL(spec.endpoint).pathname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
+    if (parsed.hostname.toLowerCase() !== spec.host || !expectedPath.test(parsed.pathname)) {
+      return { provider, model, configured:false, reason:"invalid_endpoint" };
+    }
   }
 
   return { provider, apiKey, endpoint:parsed.toString(), model, protocol, configured:true };
 }
 
 /**
- * Ordered provider pool. Authenticated providers are preferred when configured;
- * otherwise the public anonymous services are used. The AI Horde model list is
- * discovered at request time because volunteer workers come and go.
+ * Ordered provider pool. Only providers with configured credentials and a
+ * validated HTTPS endpoint are eligible. Anonymous fallbacks remain last.
  */
 export function resolveAIProviderPool(env = process.env) {
   const requested = textValue(env.AI_PROVIDER || "auto",32).toLowerCase() || "auto";
@@ -67,30 +129,23 @@ export function resolveAIProviderPool(env = process.env) {
   };
 
   if (requested === "auto") {
-    addConfigured("qwen");
-    addConfigured("openai");
-  } else if (requested === "qwen") addConfigured("qwen");
-  else if (requested === "openai") addConfigured("openai");
-  else return [];
+    for (const name of PROVIDER_ORDER) addConfigured(name);
+  } else if (PROVIDER_ORDER.includes(requested)) {
+    addConfigured(requested);
+  } else return [];
 
-  // Anonymous/public fallbacks: no personal API key is embedded here.
   providers.push({
     provider:"ovh-anonymous",
     endpoint:"https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
     model:textValue(env.OVH_AI_MODEL || "qwen@latest?input_cost<0.5",120),
-    protocol:"chat_completions",
-    configured:true,
-    anonymous:true
+    protocol:"chat_completions", configured:true, anonymous:true
   });
   providers.push({
     provider:"aihorde-anonymous",
     endpoint:"https://oai.aihorde.net/v1/chat/completions",
     modelsEndpoint:"https://oai.aihorde.net/v1/models",
-    apiKey:"0000000000",
-    model:"online-worker-pool",
-    protocol:"chat_completions",
-    configured:true,
-    anonymous:true
+    apiKey:"0000000000", model:"online-worker-pool",
+    protocol:"chat_completions", configured:true, anonymous:true
   });
   return providers;
 }
