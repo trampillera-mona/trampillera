@@ -1,8 +1,8 @@
 import { setTimeout as delay } from "node:timers/promises";
 
-const apiBase = String(process.env.NEWSROOM_API_BASE || "").replace(/\/$/, "");
+const apiBase = String(process.env.NEWSROOM_API_BASE || "https://trampillera.com").replace(/\/$/, "");
 const token = process.env.NEWSROOM_INGEST_TOKEN || "";
-if (!apiBase || !token) throw new Error("NEWSROOM_API_BASE and NEWSROOM_INGEST_TOKEN are required.");
+if (!token) throw new Error("NEWSROOM_INGEST_TOKEN is required.");
 
 const decode = (value = "") => value
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
