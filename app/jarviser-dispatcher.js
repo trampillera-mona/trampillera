@@ -2,9 +2,9 @@ import { JARVISER_KNOWLEDGE } from "./jarviser-knowledge.js";
 
 const clean = (value, max=240) => typeof value === "string" ? value.trim().slice(0,max) : "";
 const tokenize = value => (String(value||"").toLowerCase().match(/[a-zа-яё0-9]{3,}/giu)||[]);
-const WEATHER_WORDS = /\b(weather|forecast|temperature|погод|температур|осадк|ветер|карпат)\b/i;
-const NEWS_WORDS = /\b(news|headlines|latest stories|новост|сводк|заголовк|медиа)\b/i;
-const STATUS_WORDS = /\b(status|health|ready|uptime|operational|работает|состояни|здоров|доступн|сейчас|на данный момент)\b/i;
+const WEATHER_WORDS = /(weather|forecast|temperature|погод|температур|осадк|ветер|карпат)/i;
+const NEWS_WORDS = /(news|headlines|latest stories|новост|сводк|заголовк|медиа)/i;
+const STATUS_WORDS = /(status|health|ready|uptime|operational|работает|состояни|здоров|доступн|сейчас|на данный момент)/i;
 const FOLLOW_UP_WORDS = /^(а\s*)?(сейчас|на данный момент|в данный момент|теперь|а сейчас|что сейчас|и сейчас)[?!.,\s]*$/i;
 
 export function retrieveJARVISERKnowledge(query, limit=4) {
@@ -25,7 +25,7 @@ function previousUserText(messages=[]) {
 function getWeatherPlace(message, previous) {
   let text = clean(message,400);
   if (FOLLOW_UP_WORDS.test(text) && previous) text = clean(previous,400);
-  else if (!/(?:в|на|in|at)\\s+(?!данный\\s+момент|сегодня|завтра)/i.test(text) && previous) text = clean(previous,400);
+  else if (!/(?:в|на|in|at)\s+(?!данный\s+момент|сегодня|завтра)/i.test(text) && previous) text = clean(previous,400);
   const match = text.match(/(?:погод\w*|weather|forecast|температур\w*)\s+(?:сейчас\s+)?(?:в|на|in|at)?\s*([^?!.,;]+)/i);
   let place = clean(match?.[1] || "",100)
     .replace(/^(?:сейчас\s+)?(?:в|на|in|at)\s+/i,"")
