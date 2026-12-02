@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, NEWS_COUNTRIES, NEWS_LANGUAGES } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
@@ -37,4 +38,9 @@ test("Balkan local editions use local-impact framing without collapsing language
   for (const language of ["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","en"]) {
     assert.equal(NEWS_LANGUAGES.includes(language), true);
   }
+});
+
+test("feed intake upsert predicate matches the deployed partial unique URL index", async () => {
+  const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
+  assert.match(server, /ON CONFLICT\\(original_url\\) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED' DO UPDATE SET/);
 });
