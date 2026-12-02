@@ -17,7 +17,7 @@ function tag(xml, name) {
   return decode(xml.match(re)?.[1] || "");
 }
 function inferCountry(value) {
-  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];
   return rules.find(([,pattern])=>pattern.test(text))?.[0]||"";
 }
