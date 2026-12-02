@@ -43,7 +43,7 @@ export function inferNewsCountry(value, fallbackCountry = "INT") {
 export function isInternationalFeedItem(title, summary, originalUrl) {
   let pathname="";
   try { pathname=new URL(originalUrl).pathname.toLowerCase(); } catch {}
-  const internationalPath=/(^|\\/)(svet|svijet|world|international|global)(\\/|$)/.test(pathname);
+  const internationalPath=/(^|\/)(svet|svijet|world|international|global)(\/|$)/.test(pathname);
   const internationalSection=/(^|[\\s:/-])(svet|svijet|world news|international news|global news)([\\s:/-]|$)/i.test(String(title||"")+" "+String(summary||""));
   return internationalPath || internationalSection;
 }
