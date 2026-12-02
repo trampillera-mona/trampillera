@@ -7,6 +7,7 @@ test("JARVISER defaults to an anonymous multi-provider pool", () => {
   const providers = resolveAIProviderPool({});
   assert.deepEqual(providers.map(item => item.provider), ["ovh-anonymous","aihorde-anonymous"]);
   assert.equal(providers[0].apiKey, undefined);
+  assert.equal(providers[0].model, "qwen@latest?input_cost<0.5");
   assert.equal(providers[1].apiKey, "0000000000");
 });
 
