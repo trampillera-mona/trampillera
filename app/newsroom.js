@@ -6,8 +6,19 @@ export const NEWS_CATEGORIES = Object.freeze([
 ]);
 
 export const NEWS_REGIONS = Object.freeze([
-  "southern-serbia", "kosovo-metohija", "western-balkans", "serbia", "regional"
+  "southern-serbia", "kosovo-metohija", "western-balkans", "serbia", "regional",
+  "bosnia-and-herzegovina", "montenegro", "croatia", "albania", "north-macedonia",
+  "slovenia", "bulgaria", "romania"
 ]);
+
+export const NEWS_COUNTRIES = Object.freeze(["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","WB","INT"]);
+export const NEWS_LANGUAGES = Object.freeze(["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","en","und","mul"]);
+
+export function normalizeLocalAudience(countryCode) {
+  if (["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO"].includes(countryCode)) return "LOCAL_IMPACT";
+  if (countryCode === "WB") return "REGIONAL_CONTEXT";
+  return "INTERNATIONAL_CONTEXT";
+}
 
 export function validateNewsSourceUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return false;
