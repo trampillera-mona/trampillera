@@ -623,7 +623,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
          country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,'',$15::jsonb,'feed-monitor')
-        ON CONFLICT(original_url) WHERE publication_status<>'ARCHIVED' DO UPDATE SET
+        ON CONFLICT(original_url) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED' DO UPDATE SET
           title=EXCLUDED.title,summary=EXCLUDED.summary,published_at=EXCLUDED.published_at,
           author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
         RETURNING id,(xmax=0) AS inserted`,
