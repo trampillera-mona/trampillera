@@ -34,7 +34,7 @@ function parseFeed(xml) {
 }
 
 async function request(path, options={}) {
-  const response=await fetch(apiBase+path,{...options,headers:{authorization:"Bearer "+token,"content-type":"application/json",...(options.headers||{})}});
+  const response=await fetch(apiBase+path,{...options,headers:{authorization:"Bearer "+token,"content-type":"application/json",origin:"https://trampillera.com",...(options.headers||{})}});
   if(!response.ok) throw new Error("Newsroom API "+response.status+": "+(await response.text()).slice(0,300));
   return response.json();
 }
