@@ -471,9 +471,10 @@ app.get("/api/analytics/counter", asyncRoute(async (_req,res) => {
 // Public JARVISER gateway: anonymous visitor access is deliberately limited.
 // Provider credentials remain server-side; the corporate Control Plane stays protected.
 const DIL_PUBLIC_ORIGIN="https://trampillera-defence-industry-live.onrender.com";
+const PUBLIC_AI_ORIGINS=new Set([DIL_PUBLIC_ORIGIN,"https://trampillera-capital.onrender.com"]);
 const publicAICors=(req,res,next)=>{
-  if(req.headers.origin===DIL_PUBLIC_ORIGIN){
-    res.setHeader("Access-Control-Allow-Origin",DIL_PUBLIC_ORIGIN);
+  if(PUBLIC_AI_ORIGINS.has(req.headers.origin)){
+    res.setHeader("Access-Control-Allow-Origin",req.headers.origin);
     res.setHeader("Vary","Origin");
     res.setHeader("Access-Control-Allow-Methods","POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers","Content-Type");
@@ -531,9 +532,10 @@ app.post("/api/ai/chat",publicAICors,
 
 
 const DIL_NEWS_ORIGIN = "https://trampillera-defence-industry-live.onrender.com";
+const NEWS_READ_ORIGINS=new Set([DIL_NEWS_ORIGIN,"https://trampillera-capital.onrender.com"]);
 function newsReadCors(req,res,next) {
-  if (req.headers.origin === DIL_NEWS_ORIGIN) {
-    res.setHeader("Access-Control-Allow-Origin", DIL_NEWS_ORIGIN);
+  if (NEWS_READ_ORIGINS.has(req.headers.origin)) {
+    res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
