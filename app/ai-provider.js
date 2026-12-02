@@ -50,14 +50,6 @@ const PROVIDER_ORDER = ["qwen","openai","gemini","groq","mistral","openrouter","
 
 const textValue = (value, max = 120) => typeof value === "string" ? value.trim().slice(0,max) : "";
 
-function validSecureEndpoint(endpoint, allowedHost, allowedPath) {
-  let parsed;
-  try { parsed = new URL(endpoint); } catch { return null; }
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.port) return null;
-  if (parsed.hostname.toLowerCase() !== allowedHost || parsed.pathname !== allowedPath) return null;
-  return parsed;
-}
-
 export function resolveAIProviderConfig(env = process.env) {
   const provider = textValue(env.AI_PROVIDER || "qwen",32).toLowerCase() || "qwen";
   let apiKey = "";
