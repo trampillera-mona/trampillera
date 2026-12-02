@@ -1,149 +1,2033 @@
 <!doctype html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2ebdd">
-<meta name="description" content="TRAMPILLERA CAPITAL — editorial economic intelligence, opportunity discovery and federated business development.">
-<title>TRAMPILLERA CAPITAL — Global Economic Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18120e">
+<title>CAPITAL — Global Economic Atlas | TRAMPILLERA</title>
 <style>
-:root{color-scheme:light;--paper:#f2ebdd;--paper2:#e8decc;--paper3:#faf7f0;--ink:#252522;--ink2:#46443e;--muted:#77766c;--line:#cfc5b4;--line2:#b9ad9b;--terra:#a64f3c;--terra2:#873c2d;--gold:#b58b4b;--green:#536e5a;--shadow:0 14px 40px #4a3b2412;--surface:#f8f4eb;--surface2:#eee6d8}
-:root[data-theme=night]{color-scheme:dark;--paper:#24231f;--paper2:#302e28;--paper3:#1c1b18;--ink:#eee8dc;--ink2:#d1c8b9;--muted:#aaa294;--line:#514b40;--line2:#6c6254;--terra:#d17a61;--terra2:#e28b70;--gold:#c9a66c;--green:#91a88e;--shadow:0 14px 40px #0004;--surface:#2b2923;--surface2:#353229}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}button,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px}.topline{height:5px;background:var(--terra)}.masthead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:15px 0 13px;border-bottom:1px solid var(--line)}.edition,.meta{font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.edition strong{color:var(--terra);font-weight:700}.brand{text-align:center}.brand-name{font:700 clamp(29px,4vw,48px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.055em}.brand-name span{color:var(--terra)}.brand-sub{font:9px ui-monospace,monospace;letter-spacing:.24em;color:var(--muted);margin-top:8px}.tools{display:flex;justify-content:flex-end;align-items:center;gap:8px}.tool-btn,.lang-select{height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 10px;border-radius:2px;font-size:12px}.tool-btn{display:inline-flex;align-items:center;gap:7px}.tool-btn:hover,.lang-select:hover{border-color:var(--terra)}.tool-btn svg{width:15px;height:15px}.nav-wrap{border-bottom:3px double var(--line2)}.nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,36px);min-height:48px}.nav a{font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:15px 0 12px;border-bottom:2px solid transparent}.nav a:hover,.nav a:focus{color:var(--terra);border-color:var(--terra)}.mobile-toggle{display:none}.ticker{display:flex;align-items:center;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font:10px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.live{background:var(--terra);color:#fff;padding:3px 7px;font-weight:800;letter-spacing:.12em}.ticker strong{color:var(--ink)}.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:34px;padding:42px 0 34px;border-bottom:1px solid var(--line)}.kicker{font:10px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--terra);font-weight:700}.hero h1{font:500 clamp(42px,6vw,78px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:15px 0 18px;max-width:850px}.hero h1 em{font-style:italic;color:var(--terra)}.hero-copy{font:18px/1.6 Georgia,"Times New Roman",serif;color:var(--ink2);max-width:760px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--ink);font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.btn-primary{background:var(--ink);color:var(--paper)}.btn-primary:hover{background:var(--terra);border-color:var(--terra)}.btn-secondary{background:transparent}.btn-secondary:hover{border-color:var(--terra);color:var(--terra)}.hero-aside{border-left:1px solid var(--line);padding-left:25px;display:flex;flex-direction:column;justify-content:space-between}.aside-title{font:italic 21px Georgia,serif}.aside-note{font-size:12px;color:var(--muted);margin-top:8px}.snapshot{margin-top:24px;border-top:1px solid var(--line)}.snap-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.snap-row span:first-child{color:var(--muted)}.status{font:9px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}.section{padding:32px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.section-no{font:10px ui-monospace,monospace;letter-spacing:.15em;color:var(--terra)}h2{font:500 clamp(28px,3.5vw,43px)/1.05 Georgia,serif;letter-spacing:-.025em;margin:5px 0 0}.section-intro{font:14px Georgia,serif;color:var(--muted);max-width:520px;text-align:right}.atlas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);border:1px solid var(--line2);background:var(--surface);box-shadow:var(--shadow)}.map-art{min-height:330px;position:relative;overflow:hidden;background-color:var(--surface2);background-image:linear-gradient(90deg,transparent 49.8%,var(--line) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,var(--line) 50%,transparent 50.2%);background-size:54px 54px}.map-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 49% 48%,transparent 0 23%,var(--surface2) 68%);opacity:.4}.map-art svg{position:absolute;inset:0;width:100%;height:100%}.map-caption{position:absolute;left:17px;bottom:15px;font:9px ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.atlas-side{padding:22px;border-left:1px solid var(--line)}.atlas-side h3{font:italic 22px Georgia,serif;margin:0 0 7px}.atlas-side p{font-size:12px;color:var(--muted);margin:0 0 18px}.region{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px}.region b{font-weight:600}.region small{color:var(--muted);font:9px ui-monospace,monospace}.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.card{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);min-height:185px;transition:background .2s}.card:hover{background:var(--surface2)}.card-top{display:flex;justify-content:space-between;align-items:center;font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--terra);text-transform:uppercase}.card-icon{width:26px;height:26px;color:var(--gold)}.card h3{font:500 25px/1.1 Georgia,serif;margin:18px 0 9px}.card p{font-size:12px;color:var(--muted);margin:0;max-width:340px}.card-link{display:inline-block;margin-top:17px;font:10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--terra);padding-bottom:3px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.editorial-list{border-top:1px solid var(--line)}.editorial-item{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.editorial-item time{font:10px ui-monospace,monospace;color:var(--muted)}.editorial-item h3{font:500 19px/1.2 Georgia,serif;margin:0 0 4px}.editorial-item p{font-size:11px;color:var(--muted);margin:0}.stage{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.stage span{border:1px solid var(--line);padding:6px 8px;font:9px ui-monospace,monospace;color:var(--muted)}.stage span:first-child{border-color:var(--terra);color:var(--terra)}.quote{padding:25px 28px;background:var(--paper2);border-left:3px solid var(--terra);font:italic 23px/1.35 Georgia,serif}.quote small{display:block;margin-top:14px;font:9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.registry{width:100%;border-collapse:collapse;font-size:12px}.registry th,.registry td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.registry th{font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.pill{display:inline-block;padding:4px 7px;border:1px solid var(--line);font:9px ui-monospace,monospace;color:var(--muted)}.pill.pending{border-color:var(--gold);color:var(--gold)}.pill.verified{border-color:var(--green);color:var(--green)}.footer{padding:32px 0 18px}.footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:3px double var(--line2)}.footer-brand{font:700 30px Georgia,serif;letter-spacing:-.04em}.footer-brand span{color:var(--terra)}.footer-copy{font:13px Georgia,serif;color:var(--muted);max-width:360px;margin-top:10px}.footer h4{font:10px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;margin:4px 0 12px}.footer-links{display:grid;gap:7px;font-size:12px;color:var(--muted)}.footer-links a:hover{color:var(--terra)}.socials{display:flex;gap:8px;margin-top:15px}.social{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);background:var(--surface)}.social svg{width:15px;height:15px}.social[aria-disabled=true]{opacity:.65;cursor:default}.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:15px;font:9px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){.shell{padding:0 22px}.masthead{grid-template-columns:1fr auto}.brand{grid-column:1;grid-row:1;text-align:left}.edition{display:none}.tools{grid-column:2;grid-row:1}.nav{gap:14px}.nav a{font-size:9px}.hero{grid-template-columns:1fr .7fr;gap:22px}.hero-aside{padding-left:18px}.cards{grid-template-columns:repeat(2,1fr)}.footer-main{grid-template-columns:1fr 1fr}.footer-main>div:first-child{grid-column:1/-1}}
-@media(max-width:650px){.shell{padding:0 16px}.masthead{padding:12px 0}.brand-name{font-size:31px}.brand-sub{font-size:8px;letter-spacing:.14em}.tools{gap:5px}.tool-btn{width:35px;padding:0;justify-content:center}.tool-btn span{display:none}.lang-select{max-width:70px;padding:0 5px;font-size:10px}.nav-wrap{position:relative}.mobile-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:13px 0;font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}.nav{display:none;align-items:stretch;flex-direction:column;gap:0;padding:4px 0 12px}.nav.open{display:flex}.nav a{padding:11px 0;border-bottom:1px solid var(--line);font-size:10px}.ticker{font-size:9px;gap:9px}.hero{grid-template-columns:1fr;padding:30px 0 26px;gap:24px}.hero h1{font-size:48px}.hero-copy{font-size:16px}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.snapshot{margin-top:12px}.section{padding:25px 0}.section-head{display:block}.section-intro{text-align:left;margin-top:9px}.atlas{grid-template-columns:1fr}.map-art{min-height:250px}.atlas-side{border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:1fr}.card{min-height:0}.columns{grid-template-columns:1fr;gap:24px}.registry{min-width:560px}.table-scroll{overflow-x:auto}.footer-main{grid-template-columns:1fr 1fr;gap:22px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.quote{font-size:20px;padding:20px}.editorial-item{grid-template-columns:70px 1fr}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap');
+
+:root {
+  --bg-obsidian: #15100c;
+  --bg-mahogany: #231812;
+  --bar-leather: #261b14;
+  --parchment-light: #e5d4b7;
+  --parchment-mid: #d3be9c;
+  --parchment-dark: #b9a07a;
+  --parchment-edge: #8d7453;
+  --ink-dark: #1d150f;
+  --ink-mid: #3a2b20;
+  --ink-muted: #5c4838;
+  --gold-bright: #e6c68a;
+  --gold-main: #c7a265;
+  --gold-dim: #8a6c40;
+  --crimson-bright: #9e1b26;
+  --crimson-main: #7c141d;
+  --crimson-dark: #4f0b11;
+  --green-up: #1d6f32;
+  --red-down: #a61e22;
+  --blue-verified: #1e4b8f;
+  --amber-pending: #9e6b1b;
+  --panel-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--parchment-light);
+  font-family: "Source Serif 4", Georgia, serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(74, 52, 34, 0.45), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 50%, rgba(45, 31, 20, 0.35), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 50%, rgba(45, 31, 20, 0.35), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 4px),
+    linear-gradient(180deg, #1b140f 0%, #140f0b 50%, #100c09 100%);
+}
+
+/* Reusable aged parchment card surface */
+.parchment-card {
+  position: relative;
+  border-radius: 5px;
+  color: var(--ink-dark);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255, 249, 236, 0.52), transparent 44%),
+    radial-gradient(ellipse at 88% 92%, rgba(133, 102, 65, 0.34), transparent 52%),
+    radial-gradient(ellipse at 85% 12%, rgba(154, 121, 79, 0.22), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(110, 82, 48, 0.03) 0px, rgba(110, 82, 48, 0.03) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(0deg, rgba(110, 82, 48, 0.03) 0px, rgba(110, 82, 48, 0.03) 1px, transparent 1px, transparent 3px),
+    linear-gradient(160deg, #e5d4b7 0%, #d5c09e 52%, #c2a982 100%);
+  border: 1px solid #9c825e;
+  box-shadow:
+    var(--panel-shadow),
+    inset 0 1px 0 rgba(255, 250, 238, 0.65),
+    inset 0 0 18px rgba(92, 66, 36, 0.24);
+}
+
+/* Inner hairline frame inside parchment cards */
+.parchment-card::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(112, 85, 52, 0.32);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle distressed corner notches */
+.parchment-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, rgba(35, 24, 15, 0.38) 0%, transparent 12px),
+    linear-gradient(225deg, rgba(35, 24, 15, 0.35) 0%, transparent 11px),
+    linear-gradient(315deg, rgba(35, 24, 15, 0.42) 0%, transparent 14px),
+    linear-gradient(45deg, rgba(35, 24, 15, 0.32) 0%, transparent 10px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.parchment-inner {
+  position: relative;
+  z-index: 3;
+  padding: 13px 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= TOP BANNER / HERO MASTHEAD ================= */
+.masthead-banner {
+  position: relative;
+  min-height: 126px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #59442c;
+  background:
+    linear-gradient(90deg, rgba(20, 14, 10, 0.88) 0%, rgba(28, 20, 14, 0.55) 35%, rgba(28, 20, 14, 0.42) 55%, rgba(20, 14, 10, 0.88) 100%),
+    radial-gradient(ellipse 45% 95% at 58% 60%, rgba(164, 132, 92, 0.32), transparent 70%),
+    linear-gradient(180deg, #2a2018 0%, #19120d 100%);
+  overflow: hidden;
+}
+
+/* Detailed fantasy-imperial skyline & mountain backdrop SVG */
+.masthead-skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.masthead-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand-wordmark {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(44px, 4.4vw, 66px);
+  letter-spacing: 0.03em;
+  line-height: 0.92;
+  background: linear-gradient(180deg, #f3dcad 0%, #cca462 52%, #9d773d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+  user-select: none;
+}
+
+.brand-tagline {
+  border-left: 2px solid var(--crimson-bright);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-tagline h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(16px, 1.45vw, 22px);
+  letter-spacing: 0.05em;
+  color: #f3e4c8;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  line-height: 1.15;
+}
+
+.brand-tagline p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.15vw, 17px);
+  color: #dfceb0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+  margin-top: 3px;
+}
+
+.masthead-quote {
+  text-align: right;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.28;
+  color: #f0e2c8;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+  padding-right: 6px;
+}
+
+.masthead-quote cite {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  margin-top: 5px;
+}
+
+.ecosystem-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(201, 162, 101, 0.25);
+}
+
+.ecosystem-globe {
+  width: 44px;
+  height: 44px;
+  color: var(--gold-main);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+  flex-shrink: 0;
+}
+
+.ecosystem-text {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.09em;
+  color: #d6c3a3;
+}
+
+.ecosystem-text strong {
+  display: block;
+  font-size: 11.5px;
+  color: #f3e4c8;
+  font-weight: 600;
+}
+
+/* ================= NAVIGATION RIBBON ================= */
+.nav-ribbon {
+  background:
+    linear-gradient(180deg, #32241b 0%, #231812 50%, #1a110d 100%);
+  border-top: 1px solid #755b3c;
+  border-bottom: 2px solid #4c3925;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+  position: relative;
+  z-index: 10;
+}
+
+.nav-ribbon-inner {
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+}
+
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #e6d6b8;
+  text-decoration: none;
+  border-right: 1px solid rgba(168, 135, 92, 0.22);
+  transition: background 0.18s, color 0.18s;
+}
+
+.nav-item:hover {
+  background: rgba(201, 162, 101, 0.1);
+  color: #fff3dc;
+}
+
+.nav-item .caret {
+  font-size: 9px;
+  color: var(--gold-main);
+  margin-left: 2px;
+}
+
+/* Active ATLAS button styled as embossed crimson seal plate */
+.nav-item.active {
+  background:
+    radial-gradient(ellipse at 50% 25%, #9d1e28 0%, #6d1018 70%, #4d090f 100%);
+  color: #f8ebd2;
+  border: 1px solid #b88b52;
+  border-radius: 3px;
+  margin: -3px 4px -4px -2px;
+  padding: 0 24px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 215, 175, 0.35),
+    inset 0 0 10px rgba(35, 3, 6, 0.65);
+  z-index: 2;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: #e2d1b3;
+  padding-right: 8px;
+}
+
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7cff9b, #28b84c 65%, #136b28 100%);
+  box-shadow: 0 0 8px rgba(56, 217, 96, 0.85);
+}
+
+.utc-clock {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #e6d6b8;
+  padding-left: 18px;
+  border-left: 1px solid rgba(168, 135, 92, 0.28);
+}
+
+/* ================= MAIN WORKSPACE GRID ================= */
+.workspace {
+  flex: 1;
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 14px 20px 12px;
+  display: grid;
+  grid-template-columns: 315px 1fr 330px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.col-left,
+.col-center,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Section Headers inside Parchment Cards */
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.35);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-dark);
+}
+
+.card-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--crimson-main);
+  flex-shrink: 0;
+}
+
+/* ================= LEFT COLUMN: MARKET OVERVIEW ================= */
+.market-hero-metric {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 2px 0 6px;
+}
+
+.market-index-val {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.market-delta-stack {
+  text-align: right;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.delta-pos {
+  color: var(--green-up);
+}
+
+.delta-sub {
+  display: block;
+  color: var(--ink-dark);
+  font-size: 13.5px;
+}
+
+.market-chart-box {
+  height: 92px;
+  margin: 4px 0 10px;
+  position: relative;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.35);
+}
+
+.market-chart-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sector-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.sector-row {
+  display: grid;
+  grid-template-columns: 1fr auto 74px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.16);
+}
+
+.sector-row:last-child {
+  border-bottom: none;
+}
+
+.sector-name {
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.sector-price {
+  font-weight: 600;
+  color: var(--ink-mid);
+  text-align: right;
+}
+
+.sector-change {
+  font-weight: 700;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.sector-change.up {
+  color: var(--green-up);
+}
+
+.sector-change.down {
+  color: var(--red-down);
+}
+
+/* ================= LEFT COLUMN: KEY INDICATORS ================= */
+.indicators-card {
+  flex: 1;
+}
+
+.indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.indicator-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.22);
+}
+
+.indicator-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.indicator-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.indicator-left svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-mid);
+}
+
+.indicator-val {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-dark);
+}
+
+.indicator-val.up {
+  color: var(--green-up);
+}
+
+/* ================= LEFT COLUMN: STABILITY SEAL BANNER ================= */
+.motto-seal-card {
+  position: relative;
+  border-radius: 5px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 22% 50%, rgba(163, 27, 38, 0.65), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 6px),
+    linear-gradient(135deg, #681118 0%, #44090e 55%, #2e0509 100%);
+  border: 1px solid #9e7d4f;
+  box-shadow:
+    var(--panel-shadow),
+    inset 0 1px 0 rgba(255, 210, 175, 0.25),
+    inset 0 0 16px rgba(15, 2, 4, 0.7);
+}
+
+.motto-seal-card::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(214, 176, 118, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.seal-compass {
+  width: 48px;
+  height: 48px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.seal-divider {
+  width: 1px;
+  height: 44px;
+  background: rgba(214, 176, 118, 0.42);
+}
+
+.seal-words {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.42;
+  color: #f2e2c4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* ================= CENTER COLUMN: GLOBAL ATLAS ================= */
+.atlas-frame {
+  flex: 1;
+  position: relative;
+  border-radius: 5px;
+  background: #17110d;
+  border: 1.5px solid #9e825a;
+  box-shadow:
+    var(--panel-shadow),
+    inset 0 0 0 2px #291e16,
+    inset 0 0 0 3px rgba(196, 160, 104, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 405px;
+}
+
+.atlas-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background:
+    linear-gradient(180deg, #2d2118 0%, #1d150f 100%);
+  border-bottom: 1px solid #755b3c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.atlas-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #f3e4c8;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.atlas-heading svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold-bright);
+}
+
+.atlas-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13.5px;
+  color: #e6d6b8;
+}
+
+.atlas-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(158, 27, 38, 0.65);
+  border: 1px solid rgba(224, 186, 128, 0.45);
+  color: #f8ebd2;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.atlas-breadcrumbs a:hover {
+  background: var(--crimson-bright);
+}
+
+.atlas-viewport {
+  position: relative;
+  flex: 1;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 48%, #34251a 0%, #1e150f 62%, #110b08 100%);
+  overflow: hidden;
+}
+
+.atlas-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Map Compass Overlay */
+.atlas-compass {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9));
+}
+
+/* Map Zoom Controls */
+.atlas-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+}
+
+.atlas-ctrl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2d2118 0%, #1a120d 100%);
+  border: 1px solid #8c6f48;
+  color: #ead8b8;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.75);
+  transition: background 0.15s, color 0.15s;
+}
+
+.atlas-ctrl-btn:hover {
+  background: #3d2d20;
+  color: #fff;
+}
+
+/* ================= CENTER COLUMN: STRATEGIC OVERVIEW ================= */
+.strategic-card {
+  min-height: 188px;
+  overflow: hidden;
+}
+
+.strategic-layout {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+}
+
+.strategic-text-col {
+  padding: 14px 12px 15px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.strategic-headline {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(22px, 1.85vw, 28px);
+  font-weight: 700;
+  color: var(--ink-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 4px 0 6px;
+}
+
+.strategic-desc {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--ink-mid);
+  max-width: 340px;
+}
+
+.btn-crimson-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 9px 18px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, #8e1822 0%, #5e0d14 100%);
+  border: 1px solid #9f7948;
+  color: #f6e8cf;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  box-shadow:
+    0 4px 10px rgba(34, 15, 8, 0.45),
+    inset 0 1px 0 rgba(255, 210, 175, 0.3);
+  transition: filter 0.18s;
+}
+
+.btn-crimson-cta:hover {
+  filter: brightness(1.15);
+}
+
+.strategic-illustration {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.85) 18%, #000 34%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.85) 18%, #000 34%);
+}
+
+.strategic-illustration svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ================= RIGHT COLUMN: REGISTRY ================= */
+.registry-card {
+  flex: 1;
+}
+
+.registry-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #8d7250;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: rgba(168, 138, 99, 0.35);
+}
+
+.reg-tab {
+  padding: 6px 4px;
+  border: none;
+  border-right: 1px solid rgba(112, 85, 52, 0.4);
+  background: transparent;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.reg-tab:last-child {
+  border-right: none;
+}
+
+.reg-tab.active {
+  background: linear-gradient(180deg, #8b1721 0%, #5b0c13 100%);
+  color: #f6e8cf;
+  box-shadow: inset 0 1px 0 rgba(255, 210, 175, 0.25);
+}
+
+.registry-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.registry-item {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.28);
+}
+
+.registry-item:last-child {
+  border-bottom: none;
+}
+
+.reg-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-dark);
+}
+
+.reg-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.reg-code {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.15;
+}
+
+.reg-label {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.2;
+}
+
+.reg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.reg-status .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.reg-status.active {
+  color: var(--green-up);
+}
+.reg-status.active .dot {
+  background: var(--green-up);
+}
+
+.reg-status.verified {
+  color: var(--blue-verified);
+}
+.reg-status.verified .dot {
+  background: var(--blue-verified);
+}
+
+.reg-status.pending {
+  color: var(--amber-pending);
+}
+.reg-status.pending .dot {
+  background: #b57c1c;
+}
+
+.registry-footer-link {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(94, 71, 44, 0.28);
+  text-align: right;
+}
+
+.registry-footer-link a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  text-decoration: none;
+}
+
+.registry-footer-link a:hover {
+  color: var(--crimson-main);
+}
+
+/* ================= RIGHT COLUMN: PERFORMANCE ================= */
+.perf-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.perf-chart-wrap {
+  height: 104px;
+}
+
+.perf-chart-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.perf-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.perf-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.perf-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.p-dot.cap { background: #7c141d; }
+.p-dot.res { background: #a8824c; }
+.p-dot.tec { background: #7c7d78; }
+
+.perf-pct {
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.perf-ranges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(94, 71, 44, 0.28);
+}
+
+.range-pill {
+  padding: 3px 10px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  cursor: pointer;
+}
+
+.range-pill.active {
+  background: linear-gradient(180deg, #8b1721 0%, #5b0c13 100%);
+  color: #f6e8cf;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+}
+
+/* ================= FOOTER BAR ================= */
+.bottom-bar {
+  background:
+    linear-gradient(180deg, #211711 0%, #140e0a 100%);
+  border-top: 1px solid #634c32;
+  padding: 11px 26px;
+  margin-top: 4px;
+}
+
+.bottom-bar-inner {
+  max-width: 1760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #dccaa9;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-left a {
+  color: #e6d5b6;
+  text-decoration: none;
+}
+
+.footer-sep {
+  color: #7c6344;
+}
+
+.footer-center {
+  font-size: 12.5px;
+  letter-spacing: 0.09em;
+  color: #e2d1b2;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e6d5b6;
+}
+
+.footer-rule {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9e7d4f, transparent);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1280px) {
+  .workspace {
+    grid-template-columns: 285px 1fr 300px;
+  }
+  .masthead-quote {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .masthead-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .brand-tagline {
+    border-left: none;
+    padding-left: 0;
+  }
+  .ecosystem-badge {
+    border-left: none;
+    padding-left: 0;
+  }
+  .nav-ribbon-inner {
+    flex-wrap: wrap;
+    padding: 6px 12px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .bottom-bar-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header class="shell">
- <div class="masthead">
-  <div class="edition"><strong>Independent economic intelligence</strong><br>Global edition · 2026</div>
-  <a class="brand" href="#home" aria-label="TRAMPILLERA CAPITAL home"><div class="brand-name">TRAMPILLERA <span>CAPITAL</span></div><div class="brand-sub" data-i18n="brandSub">GLOBAL ECONOMIC ATLAS & CAPITAL OPERATIONS</div></a>
-  <div class="tools">
-   <button class="tool-btn" id="themeToggle" type="button" aria-label="Switch to night mode" title="Day / night mode"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span data-i18n="themeDay">Day</span></button>
-   <label class="sr-only" for="language">Language</label><select class="lang-select" id="language" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="sr">SR</option></select>
-   <a class="tool-btn" href="mailto:trampillera@gmail.com" aria-label="Contact by email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+
+  <!-- TOP BANNER -->
+  <header class="masthead-banner">
+    <!-- Etched sepia mountain & gothic citadel skyline illustration -->
+    <svg class="masthead-skyline" viewBox="0 0 1920 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyWarm" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1c140e" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#4e3b28" stop-opacity="0.65"/>
+          <stop offset="60%" stop-color="#6e563c" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#1c140e" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="spireTone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c6346"/>
+          <stop offset="100%" stop-color="#19120c"/>
+        </linearGradient>
+      </defs>
+      <rect width="1920" height="160" fill="url(#skyWarm)"/>
+      <!-- Distant Mountain Peaks -->
+      <path d="M520 160 L720 42 L860 95 L1030 28 L1210 92 L1390 36 L1560 110 L1720 55 L1920 140 L1920 160 Z" fill="#3a2c20" opacity="0.6"/>
+      <path d="M640 160 L820 65 L960 115 L1140 18 L1310 98 L1480 58 L1660 160 Z" fill="#2a1f16" opacity="0.75"/>
+      <!-- Citadel & Gothic Spires Center-Right -->
+      <g fill="url(#spireTone)" opacity="0.92">
+        <rect x="970" y="96" width="26" height="64"/>
+        <polygon points="970,96 983,68 996,96"/>
+        <rect x="1005" y="82" width="34" height="78"/>
+        <polygon points="1005,82 1022,42 1039,82"/>
+        <rect x="1048" y="64" width="30" height="96"/>
+        <polygon points="1048,64 1063,16 1078,64"/>
+        <!-- Main Cathedral Spire -->
+        <rect x="1086" y="48" width="44" height="112"/>
+        <polygon points="1086,48 1108,4 1130,48"/>
+        <polygon points="1078,76 1086,44 1094,76"/>
+        <polygon points="1122,76 1130,44 1138,76"/>
+        <!-- Secondary Towers -->
+        <rect x="1138" y="72" width="32" height="88"/>
+        <polygon points="1138,72 1154,28 1170,72"/>
+        <rect x="1178" y="88" width="42" height="72"/>
+        <polygon points="1178,88 1199,56 1220,88"/>
+        <rect x="1228" y="102" width="54" height="58"/>
+        <polygon points="1228,102 1255,74 1282,102"/>
+        <!-- Lower City Wall & Battlements -->
+        <path d="M910 132 L960 124 L1040 128 L1150 122 L1260 128 L1340 136 L1340 160 L910 160 Z" fill="#17100b"/>
+      </g>
+      <!-- Subtle warm window glints -->
+      <g fill="#f0cf92" opacity="0.55">
+        <rect x="1104" y="66" width="3" height="8"/>
+        <rect x="1111" y="66" width="3" height="8"/>
+        <rect x="1061" y="84" width="3" height="7"/>
+        <rect x="1152" y="90" width="3" height="7"/>
+        <circle cx="1022" cy="108" r="1.5"/>
+        <circle cx="1195" cy="112" r="1.5"/>
+      </g>
+    </svg>
+
+    <div class="masthead-content">
+      <div class="brand-wordmark">CAPITAL</div>
+
+      <div class="brand-tagline">
+        <h1>GLOBAL ECONOMIC ATLAS</h1>
+        <p>Markets. Resources. Opportunities.</p>
+      </div>
+
+      <blockquote class="masthead-quote">
+        “We build not for today,<br>
+        but for the next century.”
+        <cite>— TRAMPILLERA</cite>
+      </blockquote>
+
+      <div class="ecosystem-badge">
+        <svg class="ecosystem-globe" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="24" cy="24" r="20"/>
+          <ellipse cx="24" cy="24" rx="13" ry="20"/>
+          <ellipse cx="24" cy="24" rx="6" ry="20"/>
+          <path d="M4 24h40"/>
+          <path d="M7 14c5 2.5 11 3.8 17 3.8S36 16.5 41 14"/>
+          <path d="M7 34c5-2.5 11-3.8 17-3.8S36 31.5 41 34"/>
+        </svg>
+        <div class="ecosystem-text">
+          <strong>TRAMPILLERA</strong>
+          FEDERATED ENGINE<br>
+          ECOSYSTEM
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION RIBBON -->
+  <div class="nav-ribbon">
+    <div class="nav-ribbon-inner">
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#atlas" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e6c68a" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8.5"/>
+            <polygon points="12,2 14.2,9.8 22,12 14.2,14.2 12,22 9.8,14.2 2,12 9.8,9.8" fill="rgba(230,198,138,0.25)"/>
+            <circle cx="12" cy="12" r="2" fill="#e6c68a"/>
+          </svg>
+          ATLAS
+        </a>
+        <a href="#markets" class="nav-item">MARKETS <span class="caret">⌄</span></a>
+        <a href="#registry" class="nav-item">REGISTRY <span class="caret">⌄</span></a>
+        <a href="#analytics" class="nav-item">ANALYTICS <span class="caret">⌄</span></a>
+        <a href="#reports" class="nav-item">REPORTS <span class="caret">⌄</span></a>
+        <a href="#settings" class="nav-item">SETTINGS <span class="caret">⌄</span></a>
+      </nav>
+
+      <div class="nav-status">
+        <span class="online-badge"><span class="online-dot"></span>SYSTEM ONLINE</span>
+        <span class="utc-clock" id="utcClock">02.12.2026 &nbsp;14:33 UTC</span>
+      </div>
+    </div>
   </div>
- </div>
-</header>
-<div class="nav-wrap"><div class="shell">
- <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mainNav"><span data-i18n="menu">Menu & navigation</span><span>☰</span></button>
- <nav class="nav" id="mainNav" aria-label="Main navigation">
-  <a href="#home" data-i18n="navHome">Home</a><a href="#atlas" data-i18n="navAtlas">Atlas</a><a href="#capital" data-i18n="navCapital">Capital</a><a href="#opportunities" data-i18n="navOpportunities">Opportunities</a><a href="#projects" data-i18n="navProjects">Projects</a><a href="#markets" data-i18n="navMarkets">Markets</a><a href="#jarviser" data-i18n="navJarviser">JARVISER</a><a href="#registry" data-i18n="navRegistry">Registry</a>
- </nav>
-</div></div>
-<main id="home" class="shell">
- <div class="ticker"><span class="live">CAPITAL DESK</span><strong data-i18n="tickerLead">BUILD CAPITAL. CREATE SYSTEMS. EXPAND ECOSYSTEMS.</strong><span>•</span><span data-i18n="tickerStatus">Editorial preview · Operational data not connected</span></div>
- <section class="hero">
-  <div><div class="kicker" data-i18n="heroKicker">A FEDERATED BUSINESS OPERATING ENVIRONMENT</div><h1 data-i18n="heroTitle">Capital is not only money.<br>It is the ability to <em>build.</em></h1><p class="hero-copy" data-i18n="heroCopy">An independent environment for discovering opportunities, developing businesses, connecting resources and building durable economic ecosystems — one verified step at a time.</p>
-   <div class="hero-actions"><a class="btn-primary" href="#atlas" data-i18n="exploreAtlas">Explore the atlas ↗</a><a class="btn-secondary" href="#opportunities" data-i18n="viewOpportunities">View opportunities</a></div>
-  </div>
-  <aside class="hero-aside"><div><div class="aside-title" data-i18n="briefTitle">The capital brief</div><p class="aside-note" data-i18n="briefCopy">A transparent view of the system as it is — separating verified operations from plans, estimates and research.</p></div>
-   <div class="snapshot"><div class="snap-row"><span data-i18n="capitalLedger">Capital ledger</span><b class="status" data-i18n="notConnected">Not connected</b></div><div class="snap-row"><span data-i18n="revenueSources">Revenue sources</span><b class="status" data-i18n="notConnected">Not connected</b></div><div class="snap-row"><span data-i18n="projectsTracked">Projects tracked</span><b class="status" data-i18n="registryPending">Registry pending</b></div><div class="snap-row"><span data-i18n="jarviserCore">JARVISER core</span><b class="status" data-i18n="analysisMode">Analysis mode</b></div></div>
-  </aside>
- </section>
- <section class="section" id="atlas">
-  <div class="section-head"><div><div class="section-no">01 / <span data-i18n="spatialIntelligence">SPATIAL INTELLIGENCE</span></div><h2 data-i18n="atlasTitle">The global economic atlas</h2></div><p class="section-intro" data-i18n="atlasIntro">A geographic index of regions, business initiatives, infrastructure, partners and development pathways.</p></div>
-  <div class="atlas">
-   <div class="map-art" role="img" aria-label="Illustrative economic network map, not live geographic data">
-    <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-     <g fill="none" stroke="var(--line2)" stroke-width="1.2" opacity=".8"><path d="M75 108l45-26 72 8 28 32-18 36-48 11-34 40-42-12-22-42zM228 222l32-26 45 13 24 40-15 57-30 44-29-17-9-58zM340 108l42-27 77 9 29 36-24 29-58-3-29 26-38-26zM407 206l41-22 65 13 28 43-26 46-60 13-48-30zM547 119l44-31 70 9 47 31-13 37-58 6-31 31-50-23zM676 222l42-19 60 21 25 38-40 36-63-7-30-35z"/></g>
-     <g stroke="var(--gold)" stroke-width="1.4" fill="none" stroke-dasharray="5 6" opacity=".85"><path d="M165 151Q315 55 410 235T585 142"/><path d="M410 235Q580 340 730 260"/><path d="M165 151Q400 355 730 260"/></g>
-     <g fill="var(--terra)" stroke="var(--paper3)" stroke-width="4"><circle cx="165" cy="151" r="8"/><circle cx="410" cy="235" r="10"/><circle cx="585" cy="142" r="8"/><circle cx="730" cy="260" r="8"/></g>
-     <g fill="var(--ink)" font-family="monospace" font-size="12" letter-spacing="1.4"><text x="130" y="130">EUROPE</text><text x="370" y="214">JARVISER</text><text x="552" y="120">ASIA</text><text x="695" y="242">NETWORK</text></g>
-     <g fill="var(--gold)"><circle cx="292" cy="112" r="3"/><circle cx="300" cy="284" r="3"/><circle cx="505" cy="95" r="3"/><circle cx="650" cy="335" r="3"/><circle cx="790" cy="110" r="3"/></g>
-    </svg><div class="map-caption" data-i18n="mapCaption">Illustrative network topology · not live location data</div>
-   </div>
-   <aside class="atlas-side"><h3 data-i18n="atlasSideTitle">Regions in focus</h3><p data-i18n="atlasSideCopy">The atlas distinguishes current presence, research areas and prospective expansion.</p>
-    <div class="region"><div><b>Western Balkans</b><br><small data-i18n="researchFocus">Research focus</small></div><span class="pill pending">RESEARCH</span></div>
-    <div class="region"><div><b>Nordic region</b><br><small data-i18n="researchFocus">Research focus</small></div><span class="pill pending">RESEARCH</span></div>
-    <div class="region"><div><b>Black Sea</b><br><small data-i18n="projectContext">Project context</small></div><span class="pill">PLANNING</span></div>
-    <div class="region"><div><b>Global digital</b><br><small data-i18n="digitalOperations">Digital operations</small></div><span class="pill">DEVELOPMENT</span></div>
-   </aside>
-  </div>
- </section>
- <section class="section" id="capital">
-  <div class="section-head"><div><div class="section-no">02 / <span data-i18n="resourceManagement">RESOURCE MANAGEMENT</span></div><h2 data-i18n="capitalTitle">Capital & asset control</h2></div><p class="section-intro" data-i18n="capitalIntro">A wallet-oriented, auditable resource model. No invented balances, no automatic transfers, no hidden custody.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Ledger</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></div><h3 data-i18n="ledgerTitle">Capital ledger</h3><p data-i18n="ledgerCopy">Incoming revenue, operating costs, available resources and evidence-linked transaction records.</p><a class="card-link" href="#registry" data-i18n="openRegistry">Open registry ↗</a></article>
-   <article class="card"><div class="card-top"><span>02 · Wallets</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><path d="M3 9h18M16 14h2"/></svg></div><h3 data-i18n="walletTitle">Wallet infrastructure</h3><p data-i18n="walletCopy">Wallet integration readiness, custody boundaries, signer policies and transaction verification.</p><span class="card-link" data-i18n="integrationNotConfigured">Integration not configured</span></article>
-   <article class="card"><div class="card-top"><span>03 · Allocation</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></div><h3 data-i18n="reinvestmentTitle">Reinvestment planning</h3><p data-i18n="reinvestmentCopy">Scenario modelling for funding products, projects, infrastructure and gradual expansion.</p><a class="card-link" href="#projects" data-i18n="exploreScenarios">Explore scenarios ↗</a></article>
-  </div>
- </section>
- <section class="section" id="opportunities">
-  <div class="section-head"><div><div class="section-no">03 / <span data-i18n="marketDiscovery">MARKET DISCOVERY</span></div><h2 data-i18n="opportunitiesTitle">Opportunity intelligence</h2></div><p class="section-intro" data-i18n="opportunitiesIntro">Research, evidence and human review turn a lead into a development decision.</p></div>
-  <div class="columns">
-   <div class="editorial-list">
-    <article class="editorial-item"><time>01 / DISCOVERED</time><div><h3 data-i18n="oppOneTitle">Regional business opportunities</h3><p data-i18n="oppOneCopy">Local demand, supply gaps, commercial services and potential operating partners.</p></div></article>
-    <article class="editorial-item"><time>02 / RESEARCH</time><div><h3 data-i18n="oppTwoTitle">Infrastructure & industrial projects</h3><p data-i18n="oppTwoCopy">Water, energy, logistics, production and circular-economy initiatives.</p></div></article>
-    <article class="editorial-item"><time>03 / EVALUATE</time><div><h3 data-i18n="oppThreeTitle">Digital products & services</h3><p data-i18n="oppThreeCopy">Software, media, AI-enabled services, licensing and digital distribution.</p></div></article>
-   </div>
-   <div><div class="quote" data-i18n="opportunityQuote">An opportunity is not an asset until its assumptions, counterparties and evidence have been examined.<small>TRAMPILLERA CAPITAL · RESEARCH PRINCIPLE</small></div><div class="stage"><span>DISCOVERED</span><span>RESEARCHED</span><span>VERIFIED</span><span>APPROVED</span><span>DEVELOPMENT</span><span>OPERATIONAL</span></div></div>
-  </div>
- </section>
- <section class="section" id="projects">
-  <div class="section-head"><div><div class="section-no">04 / <span data-i18n="developmentPortfolio">DEVELOPMENT PORTFOLIO</span></div><h2 data-i18n="projectsTitle">Projects & ecosystem expansion</h2></div><p class="section-intro" data-i18n="projectsIntro">A connected portfolio, developed in stages and funded only against available, authorized resources.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Media</span><span class="pill">IN ECOSYSTEM</span></div><h3>TRAMPILLERA MEDIA</h3><p data-i18n="mediaCopy">Independent media platform with specialized editorial and industry directions.</p><a class="card-link" href="https://trampillera.com/" data-i18n="visitPlatform">Visit platform ↗</a></article>
-   <article class="card"><div class="card-top"><span>02 · World building</span><span class="pill">IN DEVELOPMENT</span></div><h3>WORLDS & PLAY</h3><p data-i18n="worldsCopy">Physical-first world building, printable maps, tabletop scenarios and creative tools.</p><a class="card-link" href="/worlds-play/" data-i18n="exploreProject">Explore project ↗</a></article>
-   <article class="card"><div class="card-top"><span>03 · Intelligence</span><span class="pill">FOUNDATION</span></div><h3>JARVISER CORE</h3><p data-i18n="jarviserCopy">AI orchestration, research assistance, scenario analysis and evidence-aware workflows.</p><a class="card-link" href="#jarviser" data-i18n="viewArchitecture">View architecture ↗</a></article>
-  </div>
- </section>
- <section class="section" id="markets">
-  <div class="section-head"><div><div class="section-no">05 / <span data-i18n="marketContext">MARKET CONTEXT</span></div><h2 data-i18n="marketsTitle">Markets & regional intelligence</h2></div><p class="section-intro" data-i18n="marketsIntro">Market information is research context — not a claim of active presence, a signed partnership or a verified investment opportunity.</p></div>
-  <div class="columns"><div class="editorial-list">
-   <article class="editorial-item"><time>REGION 01</time><div><h3 data-i18n="marketBalkans">Western Balkans</h3><p data-i18n="marketBalkansCopy">Regional economic research, municipal initiatives, services and cross-border opportunities.</p></div></article>
-   <article class="editorial-item"><time>REGION 02</time><div><h3 data-i18n="marketNordic">Nordic markets</h3><p data-i18n="marketNordicCopy">Industrial capability, digital services, sustainability and partnership research.</p></div></article>
-   <article class="editorial-item"><time>REGION 03</time><div><h3 data-i18n="marketBlackSea">Black Sea & maritime</h3><p data-i18n="marketBlackSeaCopy">Ports, logistics, water systems and maritime industry intelligence.</p></div></article>
-  </div><div class="card" style="min-height:unset"><div class="card-top"><span>RESEARCH STANDARD</span><span class="pill pending">EVIDENCE FIRST</span></div><h3 data-i18n="marketStandardTitle">From information to decision</h3><p data-i18n="marketStandardCopy">Each regional brief should identify the source, publication date, parties involved, document evidence, uncertainty and next verification step. Unverified does not mean false.</p><div class="stage"><span>SOURCE</span><span>CONTEXT</span><span>EVIDENCE</span><span>REVIEW</span></div></div></div>
- </section>
- <section class="section" id="jarviser">
-  <div class="section-head"><div><div class="section-no">06 / <span data-i18n="intelligenceLayer">INTELLIGENCE LAYER</span></div><h2 data-i18n="jarviserTitle">JARVISER — decision support</h2></div><p class="section-intro" data-i18n="jarviserIntro">An intelligence layer for research, coordination and analysis. Human authority remains explicit.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Research</span><span class="pill">ASSISTIVE</span></div><h3 data-i18n="jarResearchTitle">Opportunity research</h3><p data-i18n="jarResearchCopy">Collect, compare and structure information from declared sources and project records.</p></article>
-   <article class="card"><div class="card-top"><span>02 · Analysis</span><span class="pill">ASSISTIVE</span></div><h3 data-i18n="jarAnalysisTitle">Scenario modelling</h3><p data-i18n="jarAnalysisCopy">Compare assumptions, resource needs, possible outcomes and risk factors.</p></article>
-   <article class="card"><div class="card-top"><span>03 · Governance</span><span class="pill pending">HUMAN REVIEW</span></div><h3 data-i18n="jarGovernanceTitle">Approval & audit</h3><p data-i18n="jarGovernanceCopy">Financial actions require explicit human approval, authorization and an auditable record.</p></article>
-  </div>
- </section>
- <section class="section" id="registry">
-  <div class="section-head"><div><div class="section-no">07 / <span data-i18n="evidenceRegistry">EVIDENCE REGISTRY</span></div><h2 data-i18n="registryTitle">Verification & operational status</h2></div><p class="section-intro" data-i18n="registryIntro">The portal distinguishes published information, working concepts, connected services and verified operations.</p></div>
-  <div class="table-scroll"><table class="registry"><thead><tr><th data-i18n="colDomain">Domain</th><th data-i18n="colCurrentState">Current state</th><th data-i18n="colEvidence">Evidence / next step</th></tr></thead><tbody>
-   <tr><td>Capital ledger</td><td><span class="pill pending" data-i18n="notConnected">NOT CONNECTED</span></td><td data-i18n="evidenceLedger">Connect a verified wallet or accounting source</td></tr>
-   <tr><td>Opportunity registry</td><td><span class="pill pending" data-i18n="researchStage">RESEARCH STAGE</span></td><td data-i18n="evidenceOpp">Record sources, dates and review outcomes</td></tr>
-   <tr><td>Project portfolio</td><td><span class="pill pending" data-i18n="registryPending">REGISTRY PENDING</span></td><td data-i18n="evidenceProjects">Populate project records and responsible owners</td></tr>
-   <tr><td>JARVISER</td><td><span class="pill" data-i18n="analysisMode">ANALYSIS MODE</span></td><td data-i18n="evidenceJarviser">Connect approved data sources and access policies</td></tr>
-   <tr><td>Human authorization</td><td><span class="pill verified" data-i18n="principleDefined">PRINCIPLE DEFINED</span></td><td data-i18n="evidenceApproval">Implement server-side approval and audit workflow</td></tr>
-  </tbody></table></div>
- </section>
- <footer class="footer">
-  <div class="footer-main">
-   <div><div class="footer-brand">TRAMPILLERA <span>CAPITAL</span></div><p class="footer-copy" data-i18n="footerCopy">An independent business operating environment for capital intelligence, opportunity discovery and long-term ecosystem development.</p><div class="socials" aria-label="Social channels — official profile links pending">
-    <span class="social" title="LinkedIn · official profile not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4zm5.8 0h3.4V11h.1a3.8 3.8 0 0 1 3.4-1.8c3.6 0 4.3 2.4 4.3 5.4v5.9h-3.6v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg></span>
-    <span class="social" title="Telegram · official channel not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m21.5 4.2-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 12.8.8 11.3c-1.1-.4-1.1-1.1.2-1.6L20.2 2.2c.9-.3 1.7.2 1.3 2Z"/></svg></span>
-    <span class="social" title="YouTube · official channel not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.5v-7l6 3.5z"/></svg></span>
-    <span class="social" title="X · official profile not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span>
-   </div></div>
-   <div><h4 data-i18n="footerExplore">Explore</h4><div class="footer-links"><a href="#atlas" data-i18n="navAtlas">Economic atlas</a><a href="#capital" data-i18n="navCapital">Capital</a><a href="#opportunities" data-i18n="navOpportunities">Opportunities</a><a href="#projects" data-i18n="navProjects">Projects</a><a href="#markets" data-i18n="navMarkets">Markets</a></div></div>
-   <div><h4 data-i18n="footerConnect">Connect</h4><div class="footer-links"><a href="mailto:trampillera@gmail.com">trampillera@gmail.com</a><a href="https://trampillera.com/">TRAMPILLERA ecosystem ↗</a><a href="#registry" data-i18n="verificationDesk">Verification desk</a></div><p class="meta" style="margin-top:14px" data-i18n="socialNotice">Social profile links will be activated after official channels are confirmed.</p></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 TRAMPILLERA CAPITAL · <span data-i18n="rights">All rights reserved</span></span><span data-i18n="footerMotto">NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.</span></div>
- </footer>
-</main>
+
+  <!-- MAIN 3-COLUMN DASHBOARD -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+      <!-- MARKET OVERVIEW -->
+      <section class="parchment-card">
+        <div class="parchment-inner">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="13" width="3.5" height="7" rx="0.5"/>
+                <rect x="8.5" y="9" width="3.5" height="11" rx="0.5"/>
+                <rect x="14" y="11" width="3.5" height="9" rx="0.5"/>
+                <rect x="19.5" y="5" width="3.5" height="15" rx="0.5"/>
+              </svg>
+              MARKET OVERVIEW
+            </h2>
+          </div>
+
+          <div class="market-hero-metric">
+            <div class="market-index-val">2,847.32</div>
+            <div class="market-delta-stack">
+              <span class="delta-pos">▲ +12.47</span>
+              <span class="delta-sub">+0.44%</span>
+            </div>
+          </div>
+
+          <!-- Line Chart matching image -->
+          <div class="market-chart-box">
+            <svg viewBox="0 0 280 95" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="redArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8a1922" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#8a1922" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <!-- Subtle grid lines -->
+              <g stroke="rgba(94,71,44,0.22)" stroke-width="0.7">
+                <line x1="12" y1="15" x2="274" y2="15"/>
+                <line x1="12" y1="35" x2="274" y2="35"/>
+                <line x1="12" y1="55" x2="274" y2="55"/>
+                <line x1="12" y1="75" x2="274" y2="75"/>
+                <line x1="55" y1="8" x2="55" y2="78"/>
+                <line x1="108" y1="8" x2="108" y2="78"/>
+                <line x1="162" y1="8" x2="162" y2="78"/>
+                <line x1="215" y1="8" x2="215" y2="78"/>
+                <line x1="268" y1="8" x2="268" y2="78"/>
+              </g>
+              <!-- Area under curve -->
+              <path d="M14 68 L36 62 L58 55 L82 44 L106 46 L130 53 L152 44 L174 47 L196 36 L218 32 L242 25 L268 13 L268 78 L14 78 Z" fill="url(#redArea)"/>
+              <!-- Main Line -->
+              <polyline points="14,68 36,62 58,55 82,44 106,46 130,53 152,44 174,47 196,36 218,32 242,25 268,13" fill="none" stroke="#7c141d" stroke-width="2.2"/>
+              <!-- Data Nodes -->
+              <g fill="#7c141d">
+                <circle cx="14" cy="68" r="3"/>
+                <circle cx="36" cy="62" r="2.8"/>
+                <circle cx="58" cy="55" r="2.8"/>
+                <circle cx="82" cy="44" r="3"/>
+                <circle cx="106" cy="46" r="2.8"/>
+                <circle cx="130" cy="53" r="3"/>
+                <circle cx="152" cy="44" r="2.8"/>
+                <circle cx="174" cy="47" r="2.8"/>
+                <circle cx="196" cy="36" r="3"/>
+                <circle cx="218" cy="32" r="2.8"/>
+                <circle cx="242" cy="25" r="2.8"/>
+                <circle cx="268" cy="13" r="3.4" stroke="#e5d4b7" stroke-width="1"/>
+              </g>
+              <!-- Tiny axis labels -->
+              <g fill="#5c4838" font-family="Source Serif 4, serif" font-size="6.5">
+                <text x="51" y="88">01</text>
+                <text x="104" y="88">02</text>
+                <text x="158" y="88">03</text>
+                <text x="211" y="88">04</text>
+                <text x="263" y="88">05</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sector-table">
+            <div class="sector-row">
+              <span class="sector-name">Energy</span>
+              <span class="sector-price">1,024.17</span>
+              <span class="sector-change up">▲ +0.32%</span>
+            </div>
+            <div class="sector-row">
+              <span class="sector-name">Resources</span>
+              <span class="sector-price">867.42</span>
+              <span class="sector-change up">▲ +0.21%</span>
+            </div>
+            <div class="sector-row">
+              <span class="sector-name">Technology</span>
+              <span class="sector-price">942.73</span>
+              <span class="sector-change up">▲ +0.67%</span>
+            </div>
+            <div class="sector-row">
+              <span class="sector-name">Agriculture</span>
+              <span class="sector-price">757.19</span>
+              <span class="sector-change down">▼ -0.12%</span>
+            </div>
+            <div class="sector-row">
+              <span class="sector-name">Real Estate</span>
+              <span class="sector-price">1,203.85</span>
+              <span class="sector-change up">▲ +0.28%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEY INDICATORS -->
+      <section class="parchment-card indicators-card">
+        <div class="parchment-inner">
+          <div class="card-title-row">
+            <h2 class="card-title">KEY INDICATORS</h2>
+          </div>
+
+          <div class="indicator-list">
+            <div class="indicator-row">
+              <span class="indicator-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="9"/>
+                  <path d="M3 12h18"/>
+                </svg>
+                Global GDP
+              </span>
+              <span class="indicator-val up">+2.4%</span>
+            </div>
+
+            <div class="indicator-row">
+              <span class="indicator-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <ellipse cx="9" cy="7" rx="5" ry="2.2"/>
+                  <path d="M4 7v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V7"/>
+                  <path d="M4 11v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4"/>
+                  <ellipse cx="16" cy="12" rx="4.5" ry="2"/>
+                  <path d="M11.5 12v4c0 1.1 2 2 4.5 2s4.5-.9 4.5-2v-4"/>
+                </svg>
+                Trade Volume
+              </span>
+              <span class="indicator-val up">+3.1%</span>
+            </div>
+
+            <div class="indicator-row">
+              <span class="indicator-left">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="7" r="3"/>
+                  <circle cx="6.5" cy="8.5" r="2.3"/>
+                  <circle cx="17.5" cy="8.5" r="2.3"/>
+                  <path d="M7.5 18c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2v1.5h-9V18z"/>
+                  <path d="M3 18c0-1.9 1.3-3.2 3.2-3.2.6 0 1.1.1 1.6.4-.8.8-1.3 1.8-1.3 2.8v1.5H3V18z"/>
+                  <path d="M21 18c0-1.9-1.3-3.2-3.2-3.2-.6 0-1.1.1-1.6.4.8.8 1.3 1.8 1.3 2.8v1.5H21V18z"/>
+                </svg>
+                Population
+              </span>
+              <span class="indicator-val">8.2B</span>
+            </div>
+
+            <div class="indicator-row">
+              <span class="indicator-left">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 4C11 4 6 9 6 16c0 1.5.4 2.8 1 4 1.2-3.5 4.2-6.8 8.5-8.5-3.2 2.5-5.3 5.5-6.2 8.2 1.2.3 2.5.3 3.7 0 5.5-1.4 7-7.2 6-15.7z"/>
+                </svg>
+                Resources
+              </span>
+              <span class="indicator-val up">+1.7%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRIMSON STABILITY SEAL CARD -->
+      <div class="motto-seal-card">
+        <svg class="seal-compass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="32" cy="32" r="26"/>
+          <circle cx="32" cy="32" r="21" stroke-dasharray="2 2"/>
+          <polygon points="32,4 36,26 58,32 36,38 32,60 28,38 6,32 28,26" fill="rgba(230,198,138,0.18)"/>
+          <polygon points="32,12 35,29 52,32 35,35 32,52 29,35 12,32 29,29" fill="currentColor"/>
+          <circle cx="32" cy="32" r="3.5" fill="#44090e"/>
+        </svg>
+        <div class="seal-divider"></div>
+        <div class="seal-words">
+          STABILITY<br>
+          PROSPERITY<br>
+          COOPERATION
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN -->
+    <div class="col-center">
+      <!-- GLOBAL ATLAS INTERACTIVE MAP -->
+      <section class="atlas-frame" id="atlas">
+        <div class="atlas-topbar">
+          <div class="atlas-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9.5"/>
+              <ellipse cx="12" cy="12" rx="5.5" ry="9.5"/>
+              <ellipse cx="12" cy="12" rx="2.2" ry="9.5"/>
+              <path d="M2.5 12h19"/>
+              <path d="M4.5 7.5c2.2 1 4.8 1.5 7.5 1.5s5.3-.5 7.5-1.5"/>
+              <path d="M4.5 16.5c2.2-1 4.8-1.5 7.5-1.5s5.3.5 7.5 1.5"/>
+            </svg>
+            GLOBAL ATLAS
+          </div>
+
+          <div class="atlas-breadcrumbs">
+            <span>Terra · Systems · Multiverse</span>
+            <a href="#explore-atlas" title="Open Full Atlas">→</a>
+          </div>
+        </div>
+
+        <div class="atlas-viewport">
+          <svg class="atlas-map-svg" id="atlasMapSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="oceanGlow" cx="50%" cy="48%" r="58%">
+                <stop offset="0%" stop-color="#3c2b1e"/>
+                <stop offset="65%" stop-color="#1e150f"/>
+                <stop offset="100%" stop-color="#0f0a07"/>
+              </radialGradient>
+              <linearGradient id="continentParchment" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d2ba92"/>
+                <stop offset="50%" stop-color="#ad8f65"/>
+                <stop offset="100%" stop-color="#876b46"/>
+              </linearGradient>
+              <radialGradient id="beaconHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff3b47" stop-opacity="0.85"/>
+                <stop offset="45%" stop-color="#c91e2b" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#c91e2b" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="landShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#090604" flood-opacity="0.85"/>
+              </filter>
+            </defs>
+
+            <!-- Background Ocean -->
+            <rect width="1000" height="470" fill="url(#oceanGlow)"/>
+
+            <!-- Cartographic Latitude / Longitude & Rhumb Lines -->
+            <g stroke="rgba(214, 184, 134, 0.14)" stroke-width="0.7" fill="none">
+              <line x1="0" y1="78" x2="1000" y2="78"/>
+              <line x1="0" y1="156" x2="1000" y2="156"/>
+              <line x1="0" y1="235" x2="1000" y2="235" stroke-dasharray="4 4"/>
+              <line x1="0" y1="314" x2="1000" y2="314"/>
+              <line x1="0" y1="392" x2="1000" y2="392"/>
+              <line x1="166" y1="0" x2="166" y2="470"/>
+              <line x1="333" y1="0" x2="333" y2="470"/>
+              <line x1="500" y1="0" x2="500" y2="470"/>
+              <line x1="666" y1="0" x2="666" y2="470"/>
+              <line x1="833" y1="0" x2="833" y2="470"/>
+              <!-- Faint compass rhumb lines radiating from Atlantic & Indian Ocean -->
+              <line x1="380" y1="295" x2="0" y2="110"/>
+              <line x1="380" y1="295" x2="140" y2="470"/>
+              <line x1="380" y1="295" x2="760" y2="0"/>
+              <line x1="380" y1="295" x2="1000" y2="210"/>
+              <circle cx="380" cy="295" r="145" stroke-dasharray="2 4"/>
+              <circle cx="380" cy="295" r="245"/>
+            </g>
+
+            <!-- Detailed Stylized World Continents -->
+            <g fill="url(#continentParchment)" stroke="#5b4328" stroke-width="0.9" filter="url(#landShadow)">
+              <!-- North America & Arctic Archipelago -->
+              <path d="M55 72 L95 62 L138 55 L178 65 L210 52 L248 64 L276 88 L264 114 L238 124 L256 144 L232 168 L208 184 L194 205 L176 216 L166 232 L154 226 L142 204 L124 184 L112 152 L106 118 L86 98 L54 92 Z"/>
+              <!-- Canadian Arctic Islands -->
+              <path d="M185 38 L215 32 L235 44 L205 50 Z"/>
+              <path d="M242 36 L278 28 L294 45 L260 52 Z"/>
+              <!-- Greenland -->
+              <path d="M304 26 L368 18 L398 34 L382 68 L346 88 L322 76 L312 52 Z"/>
+              <!-- Central America & Caribbean -->
+              <path d="M176 216 L192 228 L208 242 L202 248 L184 234 Z"/>
+              <path d="M214 214 L236 216 L242 222 L220 222 Z"/>
+              <!-- South America -->
+              <path d="M212 246 L246 242 L284 264 L314 294 L304 334 L282 368 L262 398 L248 432 L236 436 L228 402 L222 356 L210 312 L204 274 Z"/>
+              <!-- UK & Ireland -->
+              <path d="M442 104 L454 98 L458 114 L444 118 Z"/>
+              <path d="M432 110 L439 108 L439 116 L432 116 Z"/>
+              <!-- Scandinavia -->
+              <path d="M476 78 L508 52 L542 48 L554 66 L532 88 L508 94 L492 88 Z"/>
+              <!-- Continental Europe -->
+              <path d="M446 136 L474 116 L512 108 L552 104 L574 124 L562 146 L534 152 L514 146 L496 158 L478 148 L454 154 L442 146 Z"/>
+              <!-- Africa -->
+              <path d="M442 168 L484 162 L526 172 L556 184 L574 216 L592 224 L578 256 L558 294 L544 336 L522 362 L498 356 L486 318 L482 276 L456 254 L434 234 L428 198 Z"/>
+              <!-- Madagascar -->
+              <path d="M586 306 L596 302 L594 334 L582 336 Z"/>
+              <!-- Arabian Peninsula -->
+              <path d="M558 176 L596 174 L616 198 L596 222 L568 214 Z"/>
+              <!-- Russia & Northern Asia -->
+              <path d="M554 66 L618 48 L698 44 L784 52 L866 64 L918 78 L894 102 L856 106 L836 132 L814 154 L786 146 L764 166 L732 178 L696 174 L658 186 L622 174 L584 164 L566 136 Z"/>
+              <!-- India & South Asia -->
+              <path d="M648 184 L684 186 L696 212 L674 248 L658 244 L644 208 Z"/>
+              <!-- SE Asia -->
+              <path d="M708 188 L742 192 L754 224 L736 248 L722 234 L714 212 Z"/>
+              <!-- Maritime SE Asia (Sumatra, Java, Borneo, Philippines) -->
+              <path d="M716 254 L738 268 L732 276 L710 262 Z"/>
+              <path d="M748 252 L772 248 L774 268 L750 270 Z"/>
+              <path d="M786 222 L798 222 L802 246 L788 246 Z"/>
+              <path d="M792 268 L826 272 L826 284 L792 280 Z"/>
+              <!-- Japan -->
+              <path d="M844 134 L858 124 L862 146 L846 158 Z"/>
+              <!-- Australia -->
+              <path d="M768 308 L818 298 L858 314 L866 348 L844 378 L802 374 L772 356 L762 332 Z"/>
+              <!-- New Zealand -->
+              <path d="M894 374 L908 366 L912 384 L896 392 Z"/>
+            </g>
+
+            <!-- Interior Cartographic River/Border Etching -->
+            <g stroke="rgba(68, 48, 28, 0.45)" stroke-width="0.65" fill="none">
+              <path d="M126 112 Q158 134 186 158 M168 118 L174 176 M246 276 Q268 310 256 364 M478 132 L538 128 M496 196 Q518 242 512 318 M612 96 Q684 114 768 104 M678 138 Q728 148 784 132"/>
+            </g>
+
+            <!-- Glowing Crimson Network Arcs -->
+            <g fill="none" stroke="#c82634" stroke-width="1.25" opacity="0.88">
+              <!-- West NA to Europe -->
+              <path d="M138 148 Q312 68 492 134"/>
+              <!-- West NA to East Asia -->
+              <path d="M138 148 Q465 34 748 124" stroke-opacity="0.72"/>
+              <!-- West NA to South America -->
+              <path d="M138 148 Q186 226 266 286"/>
+              <!-- South America North to South -->
+              <path d="M266 286 Q248 340 236 392"/>
+              <!-- South America to South Atlantic Relay -->
+              <path d="M266 286 Q328 296 382 292"/>
+              <!-- South Atlantic Relay to Europe -->
+              <path d="M382 292 Q434 206 492 134"/>
+              <!-- South Atlantic Relay to East Asia -->
+              <path d="M382 292 Q574 224 748 124"/>
+              <!-- Europe to East Asia -->
+              <path d="M492 134 Q620 96 748 124"/>
+              <!-- East Asia to SE Asia / Australia -->
+              <path d="M748 124 Q798 228 824 336" stroke-opacity="0.65"/>
+            </g>
+
+            <!-- Active Tactical Beacons (matching exact image placements) -->
+            <!-- 1. West Coast North America (Major Beacon) -->
+            <g transform="translate(138, 148)">
+              <circle r="24" fill="url(#beaconHalo)"/>
+              <circle r="11" fill="none" stroke="#ff5c66" stroke-width="1.2" opacity="0.85"/>
+              <circle r="5.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.4"/>
+              <circle r="2" fill="#ffffff"/>
+            </g>
+
+            <!-- 2. East Asia / Siberia-Mongolia Hub (Major Beacon) -->
+            <g transform="translate(748, 124)">
+              <circle r="26" fill="url(#beaconHalo)"/>
+              <circle r="12" fill="none" stroke="#ff5c66" stroke-width="1.2" opacity="0.85"/>
+              <circle r="6" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.5"/>
+              <circle r="2.2" fill="#ffffff"/>
+            </g>
+
+            <!-- 3. South America East Node -->
+            <g transform="translate(266, 286)">
+              <circle r="15" fill="url(#beaconHalo)"/>
+              <circle r="7.5" fill="none" stroke="#ff5c66" stroke-width="1" opacity="0.8"/>
+              <circle r="4" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.2"/>
+              <circle r="1.5" fill="#ffffff"/>
+            </g>
+
+            <!-- 4. South America South Node -->
+            <g transform="translate(236, 392)">
+              <circle r="12" fill="url(#beaconHalo)"/>
+              <circle r="3.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.1"/>
+              <circle r="1.3" fill="#ffffff"/>
+            </g>
+
+            <!-- 5. South Atlantic Relay Node -->
+            <g transform="translate(382, 292)">
+              <circle r="17" fill="url(#beaconHalo)"/>
+              <circle r="8.5" fill="none" stroke="#ff5c66" stroke-width="1" opacity="0.75"/>
+              <circle r="4.2" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.2"/>
+              <circle r="1.5" fill="#ffffff"/>
+            </g>
+
+            <!-- 6. Central Europe Node -->
+            <g transform="translate(492, 134)">
+              <circle r="12" fill="url(#beaconHalo)"/>
+              <circle r="3.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.1"/>
+              <circle r="1.3" fill="#ffffff"/>
+            </g>
+          </svg>
+
+          <!-- Ornate Golden Compass Rose (Bottom Left of Map) -->
+          <svg class="atlas-compass" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" stroke="#c7a265" stroke-width="1.1" opacity="0.85"/>
+            <circle cx="50" cy="50" r="29" stroke="#8a6c40" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <!-- Diagonal minor points -->
+            <polygon points="50,50 28,28 45,50" fill="#8a6c40"/>
+            <polygon points="50,50 28,28 50,45" fill="#d8b97e"/>
+            <polygon points="50,50 72,28 55,50" fill="#d8b97e"/>
+            <polygon points="50,50 72,28 50,45" fill="#8a6c40"/>
+            <polygon points="50,50 72,72 55,50" fill="#8a6c40"/>
+            <polygon points="50,50 72,72 50,55" fill="#d8b97e"/>
+            <polygon points="50,50 28,72 45,50" fill="#d8b97e"/>
+            <polygon points="50,50 28,72 50,55" fill="#8a6c40"/>
+            <!-- Cardinal major points -->
+            <polygon points="50,6 55,45 50,50" fill="#e6c68a"/>
+            <polygon points="50,6 45,45 50,50" fill="#9d773d"/>
+            <polygon points="50,94 55,55 50,50" fill="#9d773d"/>
+            <polygon points="50,94 45,55 50,50" fill="#e6c68a"/>
+            <polygon points="6,50 45,45 50,50" fill="#e6c68a"/>
+            <polygon points="6,50 45,55 50,50" fill="#9d773d"/>
+            <polygon points="94,50 55,45 50,50" fill="#9d773d"/>
+            <polygon points="94,50 55,55 50,50" fill="#e6c68a"/>
+            <circle cx="50" cy="50" r="3.5" fill="#1a120d" stroke="#e6c68a" stroke-width="1.2"/>
+          </svg>
+
+          <!-- Zoom / Target Controls (Bottom Right of Map) -->
+          <div class="atlas-controls">
+            <button class="atlas-ctrl-btn" id="zoomInBtn" title="Zoom In">+</button>
+            <button class="atlas-ctrl-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+            <button class="atlas-ctrl-btn" id="resetMapBtn" title="Center Atlas">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATEGIC OVERVIEW CARD -->
+      <section class="parchment-card strategic-card">
+        <div class="strategic-layout">
+          <div class="strategic-text-col">
+            <div>
+              <div class="card-title-row" style="margin-bottom:6px; padding-bottom:6px;">
+                <h2 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+                    <path d="M2 13l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M2 18l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  STRATEGIC OVERVIEW
+                </h2>
+              </div>
+              <h3 class="strategic-headline">Growth. Balance. Control.</h3>
+              <p class="strategic-desc">
+                A unified ecosystem for sustainable development, intelligent markets and verified opportunities.
+              </p>
+            </div>
+
+            <a href="#ecosystem" class="btn-crimson-cta">EXPLORE THE ECOSYSTEM &nbsp;→</a>
+          </div>
+
+          <!-- Etched Citadel & Mountain Landscape Illustration -->
+          <div class="strategic-illustration" aria-hidden="true">
+            <svg viewBox="0 0 420 190" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="cardSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5d4b7" stop-opacity="0.2"/>
+                  <stop offset="65%" stop-color="#c3aa82" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="#8b704c" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="citadelDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4e3c2b"/>
+                  <stop offset="100%" stop-color="#19120c"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="190" fill="url(#cardSky)"/>
+              <!-- Distant Mountain Range -->
+              <path d="M40 165 L145 64 L215 112 L295 44 L375 96 L420 75 L420 190 L40 190 Z" fill="#9a805d" opacity="0.72"/>
+              <path d="M110 170 L185 88 L255 128 L335 66 L420 124 L420 190 L110 190 Z" fill="#6f583c" opacity="0.82"/>
+              <!-- Foreground Valley & River -->
+              <path d="M0 155 Q120 138 230 154 T420 148 L420 190 L0 190 Z" fill="#2e2217"/>
+              <path d="M120 172 Q210 162 295 174 T420 170 L420 182 Q300 184 205 174 Z" fill="#b89d74" opacity="0.45"/>
+              <!-- Gothic Citadel Silhouette -->
+              <g fill="url(#citadelDark)">
+                <rect x="212" y="102" width="18" height="62"/>
+                <polygon points="212,102 221,78 230,102"/>
+                <rect x="236" y="88" width="24" height="76"/>
+                <polygon points="236,88 248,54 260,88"/>
+                <!-- Central High Spire -->
+                <rect x="268" y="64" width="32" height="104"/>
+                <polygon points="268,64 284,18 300,64"/>
+                <polygon points="262,92 268,60 274,92"/>
+                <polygon points="294,92 300,60 306,92"/>
+                <!-- Right Wing Towers -->
+                <rect x="306" y="82" width="26" height="86"/>
+                <polygon points="306,82 319,44 332,82"/>
+                <rect x="338" y="96" width="34" height="74"/>
+                <polygon points="338,96 355,66 372,96"/>
+                <rect x="376" y="110" width="44" height="60"/>
+                <!-- Town Buildings Left -->
+                <rect x="135" y="126" width="24" height="36"/>
+                <polygon points="135,126 147,114 159,126"/>
+                <rect x="165" y="118" width="36" height="46"/>
+                <polygon points="165,118 183,104 201,118"/>
+              </g>
+              <!-- Warm Lantern Windows -->
+              <g fill="#f5d598" opacity="0.75">
+                <rect x="282" y="80" width="2.5" height="6"/>
+                <rect x="287" y="80" width="2.5" height="6"/>
+                <rect x="247" y="104" width="2.5" height="6"/>
+                <rect x="318" y="98" width="2.5" height="6"/>
+                <circle cx="182" cy="136" r="1.4"/>
+                <circle cx="290" cy="128" r="1.4"/>
+                <circle cx="352" cy="126" r="1.4"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-right">
+      <!-- REGISTRY CARD -->
+      <section class="parchment-card registry-card" id="registry">
+        <div class="parchment-inner">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 5.5C9.2 4.3 6.8 4 4 4v14c2.8 0 5.2.3 7 1.5V5.5z"/>
+                <path d="M13 5.5c1.8-1.2 4.2-1.5 7-1.5v14c-2.8 0-5.2.3-7 1.5V5.5z"/>
+              </svg>
+              REGISTRY
+            </h2>
+          </div>
+
+          <div class="registry-tabs" role="tablist">
+            <button class="reg-tab active" data-tab="entities">Entities</button>
+            <button class="reg-tab" data-tab="partners">Partners</button>
+            <button class="reg-tab" data-tab="assets">Assets</button>
+            <button class="reg-tab" data-tab="events">Events</button>
+          </div>
+
+          <div class="registry-list" id="registryList">
+            <!-- Item 1 -->
+            <div class="registry-item">
+              <div class="reg-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="6.5" r="2.3"/>
+                  <circle cx="6.5" cy="8.5" r="1.8"/>
+                  <circle cx="17.5" cy="8.5" r="1.8"/>
+                  <path d="M8 16.5c0-2.2 1.8-3.8 4-3.8s4 1.6 4 3.8V18H8v-1.5z"/>
+                  <path d="M3.5 16.5c0-1.7 1.2-2.9 2.8-2.9.6 0 1.1.2 1.5.4-.6.7-1 1.6-1 2.5V18H3.5v-1.5z"/>
+                  <path d="M20.5 16.5c0-1.7-1.2-2.9-2.8-2.9-.6 0-1.1.2-1.5.4.6.7 1 1.6 1 2.5V18h3.3v-1.5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="reg-code">TRP-001-7842</div>
+                <div class="reg-label">Universal Passport</div>
+              </div>
+              <div class="reg-status active"><span class="dot"></span>Active</div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="registry-item">
+              <div class="reg-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 20h16M6 20v-7l6-4 6 4v7"/>
+                  <path d="M12 4v5M10 6h4"/>
+                  <rect x="10.5" y="14" width="3" height="6" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <div class="reg-code">TRP-001-7843</div>
+                <div class="reg-label">Time-Travel Module</div>
+              </div>
+              <div class="reg-status active"><span class="dot"></span>Active</div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="registry-item">
+              <div class="reg-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7m-10 10-2.1 2.1"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <div class="reg-code">TRP-001-7844</div>
+                <div class="reg-label">JARVISER Reactor</div>
+              </div>
+              <div class="reg-status verified"><span class="dot"></span>Verified</div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="registry-item">
+              <div class="reg-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="6.5" r="2.3"/>
+                  <circle cx="6.5" cy="8.5" r="1.8"/>
+                  <circle cx="17.5" cy="8.5" r="1.8"/>
+                  <path d="M8 16.5c0-2.2 1.8-3.8 4-3.8s4 1.6 4 3.8V18H8v-1.5z"/>
+                  <path d="M3.5 16.5c0-1.7 1.2-2.9 2.8-2.9.6 0 1.1.2 1.5.4-.6.7-1 1.6-1 2.5V18H3.5v-1.5z"/>
+                  <path d="M20.5 16.5c0-1.7-1.2-2.9-2.8-2.9-.6 0-1.1.2-1.5.4.6.7 1 1.6 1 2.5V18h3.3v-1.5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="reg-code">TRP-001-7845</div>
+                <div class="reg-label">NeoCube Platform</div>
+              </div>
+              <div class="reg-status active"><span class="dot"></span>Active</div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="registry-item">
+              <div class="reg-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="7.5"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="reg-code">TRP-001-7846</div>
+                <div class="reg-label">Multiverse Gateway</div>
+              </div>
+              <div class="reg-status pending"><span class="dot"></span>Pending</div>
+            </div>
+          </div>
+
+          <div class="registry-footer-link">
+            <a href="#full-registry">View Full Registry →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERFORMANCE CARD -->
+      <section class="parchment-card">
+        <div class="parchment-inner">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="13" width="3.5" height="7" rx="0.5"/>
+                <rect x="8.5" y="9" width="3.5" height="11" rx="0.5"/>
+                <rect x="14" y="11" width="3.5" height="9" rx="0.5"/>
+                <rect x="19.5" y="5" width="3.5" height="15" rx="0.5"/>
+              </svg>
+              PERFORMANCE
+            </h2>
+          </div>
+
+          <div class="perf-body">
+            <div class="perf-chart-wrap">
+              <svg viewBox="0 0 210 105" preserveAspectRatio="none">
+                <!-- Axes & Grid -->
+                <g stroke="rgba(94,71,44,0.32)" stroke-width="0.8">
+                  <line x1="16" y1="8" x2="16" y2="92"/>
+                  <line x1="16" y1="92" x2="205" y2="92"/>
+                  <line x1="16" y1="16" x2="205" y2="16" stroke-width="0.5"/>
+                  <line x1="16" y1="41" x2="205" y2="41" stroke-width="0.5"/>
+                  <line x1="16" y1="66" x2="205" y2="66" stroke-width="0.5"/>
+                </g>
+                <!-- Y-axis ticks -->
+                <g fill="#5c4838" font-family="Source Serif 4, serif" font-size="7" text-anchor="end">
+                  <text x="12" y="18">9</text>
+                  <text x="12" y="43">6</text>
+                  <text x="12" y="68">3</text>
+                  <text x="12" y="92">0</text>
+                </g>
+
+                <!-- Line 1: Capital (Crimson) -->
+                <polyline points="16,52 36,48 56,42 76,34 96,26 116,22 136,19 156,15 176,12 202,9" fill="none" stroke="#7c141d" stroke-width="2"/>
+                <g fill="#7c141d">
+                  <circle cx="16" cy="52" r="2.6"/>
+                  <circle cx="36" cy="48" r="2.4"/>
+                  <circle cx="56" cy="42" r="2.4"/>
+                  <circle cx="76" cy="34" r="2.4"/>
+                  <circle cx="96" cy="26" r="2.4"/>
+                  <circle cx="116" cy="22" r="2.4"/>
+                  <circle cx="136" cy="19" r="2.4"/>
+                  <circle cx="156" cy="15" r="2.4"/>
+                  <circle cx="176" cy="12" r="2.4"/>
+                  <circle cx="202" cy="9" r="2.8"/>
+                </g>
+
+                <!-- Line 2: Resources (Warm Gold) -->
+                <polyline points="16,66 36,63 56,59 76,53 96,47 116,44 136,41 156,37 176,34 202,31" fill="none" stroke="#a67c46" stroke-width="1.8"/>
+                <g fill="#a67c46">
+                  <circle cx="16" cy="66" r="2.2"/>
+                  <circle cx="36" cy="63" r="2"/>
+                  <circle cx="56" cy="59" r="2"/>
+                  <circle cx="76" cy="53" r="2"/>
+                  <circle cx="96" cy="47" r="2"/>
+                  <circle cx="116" cy="44" r="2"/>
+                  <circle cx="136" cy="41" r="2"/>
+                  <circle cx="156" cy="37" r="2"/>
+                  <circle cx="176" cy="34" r="2"/>
+                  <circle cx="202" cy="31" r="2.3"/>
+                </g>
+
+                <!-- Line 3: Technology (Muted Slate) -->
+                <polyline points="16,78 36,76 56,74 76,71 96,68 116,66 136,64 156,62 176,60 202,58" fill="none" stroke="#767670" stroke-width="1.6"/>
+                <g fill="#767670">
+                  <circle cx="16" cy="78" r="2"/>
+                  <circle cx="36" cy="76" r="1.9"/>
+                  <circle cx="56" cy="74" r="1.9"/>
+                  <circle cx="76" cy="71" r="1.9"/>
+                  <circle cx="96" cy="68" r="1.9"/>
+                  <circle cx="116" cy="66" r="1.9"/>
+                  <circle cx="136" cy="64" r="1.9"/>
+                  <circle cx="156" cy="62" r="1.9"/>
+                  <circle cx="176" cy="60" r="1.9"/>
+                  <circle cx="202" cy="58" r="2.2"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="perf-legend">
+              <div class="perf-legend-item">
+                <span class="perf-legend-left"><span class="p-dot cap"></span>Capital</span>
+                <span class="perf-pct">+12.4%</span>
+              </div>
+              <div class="perf-legend-item">
+                <span class="perf-legend-left"><span class="p-dot res"></span>Resources</span>
+                <span class="perf-pct">+7.1%</span>
+              </div>
+              <div class="perf-legend-item">
+                <span class="perf-legend-left"><span class="p-dot tec"></span>Technology</span>
+                <span class="perf-pct">+5.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="perf-ranges">
+            <button class="range-pill">1D</button>
+            <button class="range-pill">1W</button>
+            <button class="range-pill active">1M</button>
+            <button class="range-pill">1Y</button>
+            <button class="range-pill">ALL</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER BAR -->
+  <footer class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="footer-left">
+        <a href="https://trampillera.com">TRAMPILLERA.COM</a>
+        <span>·</span>
+        <span>CAPITAL v1.1.0</span>
+        <span class="footer-sep">|</span>
+        <span class="footer-sep">|</span>
+      </div>
+
+      <div class="footer-center">
+        NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-rule"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a61e22" stroke-width="1.5">
+          <circle cx="12" cy="12" r="8"/>
+          <polygon points="12,1 14,10 23,12 14,14 12,23 10,14 1,12 10,10" fill="rgba(166,30,34,0.35)"/>
+        </svg>
+        <span>TRAMPILLERA</span>
+        <span class="footer-rule"></span>
+      </div>
+    </div>
+  </footer>
+
 <script>
-const translations={
-en:{brandSub:"GLOBAL ECONOMIC ATLAS & CAPITAL OPERATIONS",themeDay:"Day",themeNight:"Night",menu:"Menu & navigation",navHome:"Home",navAtlas:"Atlas",navCapital:"Capital",navOpportunities:"Opportunities",navProjects:"Projects",navMarkets:"Markets",navJarviser:"JARVISER",navRegistry:"Registry",tickerLead:"BUILD CAPITAL. CREATE SYSTEMS. EXPAND ECOSYSTEMS.",tickerStatus:"Editorial preview · Operational data not connected",heroKicker:"A FEDERATED BUSINESS OPERATING ENVIRONMENT",heroTitle:"Capital is not only money.<br>It is the ability to <em>build.</em>",heroCopy:"An independent environment for discovering opportunities, developing businesses, connecting resources and building durable economic ecosystems — one verified step at a time.",exploreAtlas:"Explore the atlas ↗",viewOpportunities:"View opportunities",briefTitle:"The capital brief",briefCopy:"A transparent view of the system as it is — separating verified operations from plans, estimates and research.",capitalLedger:"Capital ledger",revenueSources:"Revenue sources",projectsTracked:"Projects tracked",jarviserCore:"JARVISER core",notConnected:"Not connected",registryPending:"Registry pending",analysisMode:"Analysis mode",spatialIntelligence:"SPATIAL INTELLIGENCE",atlasTitle:"The global economic atlas",atlasIntro:"A geographic index of regions, business initiatives, infrastructure, partners and development pathways.",mapCaption:"Illustrative network topology · not live location data",atlasSideTitle:"Regions in focus",atlasSideCopy:"The atlas distinguishes current presence, research areas and prospective expansion.",researchFocus:"Research focus",projectContext:"Project context",digitalOperations:"Digital operations",resourceManagement:"RESOURCE MANAGEMENT",capitalTitle:"Capital & asset control",capitalIntro:"A wallet-oriented, auditable resource model. No invented balances, no automatic transfers, no hidden custody.",ledgerTitle:"Capital ledger",ledgerCopy:"Incoming revenue, operating costs, available resources and evidence-linked transaction records.",openRegistry:"Open registry ↗",walletTitle:"Wallet infrastructure",walletCopy:"Wallet integration readiness, custody boundaries, signer policies and transaction verification.",integrationNotConfigured:"Integration not configured",reinvestmentTitle:"Reinvestment planning",reinvestmentCopy:"Scenario modelling for funding products, projects, infrastructure and gradual expansion.",exploreScenarios:"Explore scenarios ↗",marketDiscovery:"MARKET DISCOVERY",opportunitiesTitle:"Opportunity intelligence",opportunitiesIntro:"Research, evidence and human review turn a lead into a development decision.",oppOneTitle:"Regional business opportunities",oppOneCopy:"Local demand, supply gaps, commercial services and potential operating partners.",oppTwoTitle:"Infrastructure & industrial projects",oppTwoCopy:"Water, energy, logistics, production and circular-economy initiatives.",oppThreeTitle:"Digital products & services",oppThreeCopy:"Software, media, AI-enabled services, licensing and digital distribution.",opportunityQuote:"An opportunity is not an asset until its assumptions, counterparties and evidence have been examined.",developmentPortfolio:"DEVELOPMENT PORTFOLIO",projectsTitle:"Projects & ecosystem expansion",projectsIntro:"A connected portfolio, developed in stages and funded only against available, authorized resources.",mediaCopy:"Independent media platform with specialized editorial and industry directions.",visitPlatform:"Visit platform ↗",worldsCopy:"Physical-first world building, printable maps, tabletop scenarios and creative tools.",exploreProject:"Explore project ↗",jarviserCopy:"AI orchestration, research assistance, scenario analysis and evidence-aware workflows.",viewArchitecture:"View architecture ↗",marketContext:"MARKET CONTEXT",marketsTitle:"Markets & regional intelligence",marketsIntro:"Market information is research context — not a claim of active presence, a signed partnership or a verified investment opportunity.",marketBalkans:"Western Balkans",marketBalkansCopy:"Regional economic research, municipal initiatives, services and cross-border opportunities.",marketNordic:"Nordic markets",marketNordicCopy:"Industrial capability, digital services, sustainability and partnership research.",marketBlackSea:"Black Sea & maritime",marketBlackSeaCopy:"Ports, logistics, water systems and maritime industry intelligence.",marketStandardTitle:"From information to decision",marketStandardCopy:"Each regional brief should identify the source, publication date, parties involved, document evidence, uncertainty and next verification step. Unverified does not mean false.",intelligenceLayer:"INTELLIGENCE LAYER",jarviserTitle:"JARVISER — decision support",jarviserIntro:"An intelligence layer for research, coordination and analysis. Human authority remains explicit.",jarResearchTitle:"Opportunity research",jarResearchCopy:"Collect, compare and structure information from declared sources and project records.",jarAnalysisTitle:"Scenario modelling",jarAnalysisCopy:"Compare assumptions, resource needs, possible outcomes and risk factors.",jarGovernanceTitle:"Approval & audit",jarGovernanceCopy:"Financial actions require explicit human approval, authorization and an auditable record.",evidenceRegistry:"EVIDENCE REGISTRY",registryTitle:"Verification & operational status",registryIntro:"The portal distinguishes published information, working concepts, connected services and verified operations.",colDomain:"Domain",colCurrentState:"Current state",colEvidence:"Evidence / next step",evidenceLedger:"Connect a verified wallet or accounting source",researchStage:"RESEARCH STAGE",evidenceOpp:"Record sources, dates and review outcomes",evidenceProjects:"Populate project records and responsible owners",evidenceJarviser:"Connect approved data sources and access policies",principleDefined:"PRINCIPLE DEFINED",evidenceApproval:"Implement server-side approval and audit workflow",footerCopy:"An independent business operating environment for capital intelligence, opportunity discovery and long-term ecosystem development.",footerExplore:"Explore",footerConnect:"Connect",verificationDesk:"Verification desk",socialNotice:"Social profile links will be activated after official channels are confirmed.",rights:"All rights reserved",footerMotto:"NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS."},
-ru:{brandSub:"ГЛОБАЛЬНЫЙ ЭКОНОМИЧЕСКИЙ АТЛАС И УПРАВЛЕНИЕ КАПИТАЛОМ",themeDay:"День",themeNight:"Ночь",menu:"Меню и навигация",navHome:"Главная",navAtlas:"Атлас",navCapital:"Капитал",navOpportunities:"Возможности",navProjects:"Проекты",navMarkets:"Рынки",navJarviser:"JARVISER",navRegistry:"Реестр",tickerLead:"СОЗДАВАТЬ КАПИТАЛ. СТРОИТЬ СИСТЕМЫ. РАСШИРЯТЬ ЭКОСИСТЕМЫ.",tickerStatus:"Редакционный предпросмотр · Операционные данные не подключены",heroKicker:"ФЕДЕРАТИВНАЯ СРЕДА УПРАВЛЕНИЯ БИЗНЕСОМ",heroTitle:"Капитал — это не только деньги.<br>Это возможность <em>создавать.</em>",heroCopy:"Независимая среда для поиска возможностей, развития бизнеса, объединения ресурсов и построения устойчивых экономических экосистем — шаг за шагом, с проверкой каждого результата.",exploreAtlas:"Открыть атлас ↗",viewOpportunities:"Возможности",briefTitle:"Обзор капитала",briefCopy:"Прозрачное представление системы: подтверждённые операции отделены от планов, оценок и исследований.",capitalLedger:"Реестр капитала",revenueSources:"Источники дохода",projectsTracked:"Проекты в учёте",jarviserCore:"Ядро JARVISER",notConnected:"Не подключено",registryPending:"Реестр ожидает",analysisMode:"Режим аналитики",spatialIntelligence:"ПРОСТРАНСТВЕННАЯ АНАЛИТИКА",atlasTitle:"Глобальный экономический атлас",atlasIntro:"Географический индекс регионов, бизнес-инициатив, инфраструктуры, партнёров и направлений развития.",mapCaption:"Иллюстративная топология сети · не данные геолокации в реальном времени",atlasSideTitle:"Регионы в фокусе",atlasSideCopy:"Атлас различает текущую деятельность, области исследований и возможную экспансию.",researchFocus:"Область исследования",projectContext:"Контекст проектов",digitalOperations:"Цифровые операции",resourceManagement:"УПРАВЛЕНИЕ РЕСУРСАМИ",capitalTitle:"Капитал и контроль активов",capitalIntro:"Модель ресурсов с кошельками и аудитом. Без вымышленных балансов, автоматических переводов и скрытого хранения средств.",ledgerTitle:"Реестр капитала",ledgerCopy:"Поступления, операционные расходы, доступные ресурсы и записи транзакций с подтверждающими данными.",openRegistry:"Открыть реестр ↗",walletTitle:"Кошельковая инфраструктура",walletCopy:"Готовность интеграции кошельков, границы хранения, правила подписания и проверка транзакций.",integrationNotConfigured:"Интеграция не настроена",reinvestmentTitle:"Планирование реинвестирования",reinvestmentCopy:"Моделирование сценариев финансирования продуктов, проектов, инфраструктуры и постепенного расширения.",exploreScenarios:"Сценарии ↗",marketDiscovery:"ПОИСК ВОЗМОЖНОСТЕЙ",opportunitiesTitle:"Аналитика возможностей",opportunitiesIntro:"Исследование, доказательства и человеческая проверка превращают идею в решение о развитии.",oppOneTitle:"Региональные бизнес-возможности",oppOneCopy:"Локальный спрос, дефицит предложения, коммерческие услуги и потенциальные операционные партнёры.",oppTwoTitle:"Инфраструктурные и промышленные проекты",oppTwoCopy:"Вода, энергетика, логистика, производство и циркулярная экономика.",oppThreeTitle:"Цифровые продукты и услуги",oppThreeCopy:"Программное обеспечение, медиа, AI-сервисы, лицензирование и цифровая дистрибуция.",opportunityQuote:"Возможность ещё не актив: сначала нужно проверить предположения, контрагентов и доказательства.",developmentPortfolio:"ПОРТФЕЛЬ РАЗВИТИЯ",projectsTitle:"Проекты и расширение экосистемы",projectsIntro:"Связанный портфель, развиваемый поэтапно и финансируемый только в пределах доступных и разрешённых ресурсов.",mediaCopy:"Независимая медиаплатформа со специализированными редакционными и отраслевыми направлениями.",visitPlatform:"Открыть платформу ↗",worldsCopy:"Физическое конструирование миров, печатные карты, настольные сценарии и творческие инструменты.",exploreProject:"О проекте ↗",jarviserCopy:"Оркестрация AI, исследовательская помощь, анализ сценариев и рабочие процессы с проверкой данных.",viewArchitecture:"Архитектура ↗",marketContext:"РЫНОЧНЫЙ КОНТЕКСТ",marketsTitle:"Рынки и региональная аналитика",marketsIntro:"Рыночная информация — это исследовательский контекст, а не подтверждение присутствия, подписанного партнёрства или проверенной инвестиционной возможности.",marketBalkans:"Западные Балканы",marketBalkansCopy:"Региональные исследования, муниципальные инициативы, услуги и трансграничные возможности.",marketNordic:"Скандинавские рынки",marketNordicCopy:"Промышленный потенциал, цифровые услуги, устойчивое развитие и поиск партнёров.",marketBlackSea:"Чёрное море и морская отрасль",marketBlackSeaCopy:"Порты, логистика, водные системы и аналитика морской промышленности.",marketStandardTitle:"От информации к решению",marketStandardCopy:"Каждая региональная справка должна содержать источник, дату публикации, участников, документальные подтверждения, неопределённость и следующий шаг проверки. Непроверенное не означает ложное.",intelligenceLayer:"ИНТЕЛЛЕКТУАЛЬНЫЙ СЛОЙ",jarviserTitle:"JARVISER — поддержка решений",jarviserIntro:"Интеллектуальный слой для исследований, координации и анализа. Полномочия человека остаются определяющими.",jarResearchTitle:"Исследование возможностей",jarResearchCopy:"Сбор, сравнение и структурирование информации из заявленных источников и реестров проектов.",jarAnalysisTitle:"Моделирование сценариев",jarAnalysisCopy:"Сравнение предположений, потребностей в ресурсах, возможных результатов и факторов риска.",jarGovernanceTitle:"Согласование и аудит",jarGovernanceCopy:"Финансовые действия требуют явного одобрения человека, авторизации и аудируемой записи.",evidenceRegistry:"РЕЕСТР ДОКАЗАТЕЛЬСТВ",registryTitle:"Проверка и операционные статусы",registryIntro:"Портал различает опубликованную информацию, рабочие концепции, подключённые сервисы и подтверждённые операции.",colDomain:"Направление",colCurrentState:"Текущий статус",colEvidence:"Доказательство / следующий шаг",evidenceLedger:"Подключить проверенный кошелёк или источник учёта",researchStage:"СТАДИЯ ИССЛЕДОВАНИЯ",evidenceOpp:"Зафиксировать источники, даты и результаты проверки",evidenceProjects:"Заполнить карточки проектов и ответственных",evidenceJarviser:"Подключить одобренные источники данных и политики доступа",principleDefined:"ПРИНЦИП ОПРЕДЕЛЁН",evidenceApproval:"Реализовать серверное согласование и аудит",footerCopy:"Независимая операционная среда для аналитики капитала, поиска возможностей и долгосрочного развития экосистемы.",footerExplore:"Разделы",footerConnect:"Связь",verificationDesk:"Стол проверки",socialNotice:"Ссылки на социальные сети появятся после подтверждения официальных каналов.",rights:"Все права защищены",footerMotto:"НИКАКОГО ИМИТИРОВАННОГО УСПЕХА. ТОЛЬКО ПРОВЕРЕННЫЕ РЕЗУЛЬТАТЫ."},
-sr:{brandSub:"GLOBALNI EKONOMSKI ATLAS I UPRAVLJANJE KAPITALOM",themeDay:"Dan",themeNight:"Noć",menu:"Meni i navigacija",navHome:"Početna",navAtlas:"Atlas",navCapital:"Kapital",navOpportunities:"Prilike",navProjects:"Projekti",navMarkets:"Tržišta",navJarviser:"JARVISER",navRegistry:"Registar",tickerLead:"GRADIMO KAPITAL. STVARAMO SISTEME. ŠIRIMO EKOSISTEME.",tickerStatus:"Urednički pregled · Operativni podaci nisu povezani",heroKicker:"FEDERATIVNO POSLOVNO OPERATIVNO OKRUŽENJE",heroTitle:"Kapital nije samo novac.<br>To je sposobnost da <em>stvaramo.</em>",heroCopy:"Nezavisno okruženje za otkrivanje prilika, razvoj poslovanja, povezivanje resursa i izgradnju održivih ekonomskih ekosistema — korak po korak, uz proveru svakog rezultata.",exploreAtlas:"Istraži atlas ↗",viewOpportunities:"Pogledaj prilike",briefTitle:"Pregled kapitala",briefCopy:"Transparentan prikaz sistema — potvrđene operacije odvojene su od planova, procena i istraživanja.",capitalLedger:"Knjiga kapitala",revenueSources:"Izvori prihoda",projectsTracked:"Evidentirani projekti",jarviserCore:"JARVISER jezgro",notConnected:"Nije povezano",registryPending:"Registar na čekanju",analysisMode:"Analitički režim",spatialIntelligence:"PROSTORNA INTELIGENCIJA",atlasTitle:"Globalni ekonomski atlas",atlasIntro:"Geografski indeks regiona, poslovnih inicijativa, infrastrukture, partnera i razvojnih pravaca.",mapCaption:"Ilustrativna topologija mreže · nisu podaci o lokaciji uživo",atlasSideTitle:"Region u fokusu",atlasSideCopy:"Atlas razlikuje trenutno prisustvo, istraživačke oblasti i moguću ekspanziju.",researchFocus:"Istraživački fokus",projectContext:"Projektni kontekst",digitalOperations:"Digitalne operacije",resourceManagement:"UPRAVLJANJE RESURSIMA",capitalTitle:"Kapital i kontrola imovine",capitalIntro:"Model resursa sa novčanicima i revizijom. Bez izmišljenih stanja, automatskih transfera i skrivene kontrole sredstava.",ledgerTitle:"Knjiga kapitala",ledgerCopy:"Prihodi, operativni troškovi, raspoloživi resursi i evidencija transakcija sa dokazima.",openRegistry:"Otvori registar ↗",walletTitle:"Infrastruktura novčanika",walletCopy:"Spremnost integracije novčanika, granice čuvanja, pravila potpisivanja i verifikacija transakcija.",integrationNotConfigured:"Integracija nije podešena",reinvestmentTitle:"Planiranje reinvestiranja",reinvestmentCopy:"Modeliranje scenarija finansiranja proizvoda, projekata, infrastrukture i postepenog širenja.",exploreScenarios:"Istraži scenarije ↗",marketDiscovery:"OTKRIVANJE TRŽIŠTA",opportunitiesTitle:"Obaveštajni pregled prilika",opportunitiesIntro:"Istraživanje, dokazi i ljudska provera pretvaraju potencijal u odluku o razvoju.",oppOneTitle:"Regionalne poslovne prilike",oppOneCopy:"Lokalna potražnja, nedostaci ponude, komercijalne usluge i potencijalni operativni partneri.",oppTwoTitle:"Infrastrukturni i industrijski projekti",oppTwoCopy:"Voda, energija, logistika, proizvodnja i cirkularna ekonomija.",oppThreeTitle:"Digitalni proizvodi i usluge",oppThreeCopy:"Softver, mediji, AI usluge, licence i digitalna distribucija.",opportunityQuote:"Prilika nije imovina dok se ne provere pretpostavke, partneri i dokazi.",developmentPortfolio:"RAZVOJNI PORTFOLIO",projectsTitle:"Projekti i širenje ekosistema",projectsIntro:"Povezan portfolio koji se razvija u fazama i finansira samo iz raspoloživih i odobrenih resursa.",mediaCopy:"Nezavisna medijska platforma sa specijalizovanim uredničkim i industrijskim pravcima.",visitPlatform:"Poseti platformu ↗",worldsCopy:"Fizičko oblikovanje svetova, mape za štampu, društvene scenarije i kreativni alati.",exploreProject:"Istraži projekat ↗",jarviserCopy:"AI orkestracija, istraživačka podrška, analiza scenarija i radni tokovi sa proverom dokaza.",viewArchitecture:"Pogledaj arhitekturu ↗",marketContext:"TRŽIŠNI KONTEKST",marketsTitle:"Tržišta i regionalna inteligencija",marketsIntro:"Tržišne informacije su istraživački kontekst — ne potvrda prisustva, potpisanog partnerstva ili proverene investicione prilike.",marketBalkans:"Zapadni Balkan",marketBalkansCopy:"Regionalna istraživanja, opštinske inicijative, usluge i prekogranične prilike.",marketNordic:"Nordijska tržišta",marketNordicCopy:"Industrijski kapaciteti, digitalne usluge, održivost i istraživanje partnerstava.",marketBlackSea:"Crno more i pomorstvo",marketBlackSeaCopy:"Luke, logistika, vodni sistemi i pomorska industrijska inteligencija.",marketStandardTitle:"Od informacije do odluke",marketStandardCopy:"Svaki regionalni izveštaj treba da navede izvor, datum objave, uključene strane, dokumentarne dokaze, neizvesnost i sledeći korak provere. Nepotvrđeno ne znači netačno.",intelligenceLayer:"INTELIGENTNI SLOJ",jarviserTitle:"JARVISER — podrška odlučivanju",jarviserIntro:"Inteligentni sloj za istraživanje, koordinaciju i analizu. Ljudska nadležnost ostaje izričita.",jarResearchTitle:"Istraživanje prilika",jarResearchCopy:"Prikupljanje, poređenje i strukturiranje informacija iz navedenih izvora i projektnih evidencija.",jarAnalysisTitle:"Modeliranje scenarija",jarAnalysisCopy:"Poređenje pretpostavki, potreba za resursima, mogućih ishoda i faktora rizika.",jarGovernanceTitle:"Odobrenje i revizija",jarGovernanceCopy:"Finansijske aktivnosti zahtevaju izričito ljudsko odobrenje, autorizaciju i revizijski zapis.",evidenceRegistry:"REGISTAR DOKAZA",registryTitle:"Verifikacija i operativni status",registryIntro:"Portal razlikuje objavljene informacije, radne koncepte, povezane servise i potvrđene operacije.",colDomain:"Oblast",colCurrentState:"Trenutno stanje",colEvidence:"Dokaz / sledeći korak",evidenceLedger:"Povezati verifikovan novčanik ili računovodstveni izvor",researchStage:"FAZA ISTRAŽIVANJA",evidenceOpp:"Zabeležiti izvore, datume i rezultate provere",evidenceProjects:"Uneti projektne zapise i odgovorne osobe",evidenceJarviser:"Povezati odobrene izvore podataka i pravila pristupa",principleDefined:"PRINCIP DEFINISAN",evidenceApproval:"Implementirati serversko odobravanje i revizijski tok",footerCopy:"Nezavisno poslovno operativno okruženje za kapitalnu inteligenciju, otkrivanje prilika i dugoročni razvoj ekosistema.",footerExplore:"Istraži",footerConnect:"Kontakt",verificationDesk:"Sto za verifikaciju",socialNotice:"Veze ka društvenim mrežama biće aktivirane nakon potvrde zvaničnih kanala.",rights:"Sva prava zadržana",footerMotto:"BEZ SIMULIRANOG USPEHA. SAMO PROVERENI REZULTATI."}
-};
-const root=document.documentElement,themeButton=document.getElementById('themeToggle'),themeIcon=document.getElementById('themeIcon'),language=document.getElementById('language');
-function applyTheme(theme){root.dataset.theme=theme;const night=theme==='night';themeButton.querySelector('span').textContent=translations[language.value][night?'themeNight':'themeDay'];themeButton.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');themeIcon.innerHTML=night?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';try{localStorage.setItem('tc-capital-theme',theme)}catch(e){}}
-function applyLanguage(lang){const dict=translations[lang]||translations.en;root.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.innerHTML=dict[key]});try{localStorage.setItem('tc-capital-language',lang)}catch(e){}applyTheme(root.dataset.theme)}
-themeButton.addEventListener('click',()=>applyTheme(root.dataset.theme==='night'?'day':'night'));
-language.addEventListener('change',()=>applyLanguage(language.value));
-const mobileToggle=document.getElementById('mobileToggle'),mainNav=document.getElementById('mainNav');mobileToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');mobileToggle.setAttribute('aria-expanded',String(open))});mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')}));
-try{const savedTheme=localStorage.getItem('tc-capital-theme');if(savedTheme==='night'||savedTheme==='day')root.dataset.theme=savedTheme;const savedLang=localStorage.getItem('tc-capital-language');if(['en','ru','sr'].includes(savedLang))language.value=savedLang}catch(e){}applyLanguage(language.value);
+// Interactive zoom on the Global Atlas map
+let mapScale = 1;
+const atlasSvg = document.getElementById('atlasMapSvg');
+document.getElementById('zoomInBtn').addEventListener('click', () => {
+  mapScale = Math.min(1.6, +(mapScale + 0.15).toFixed(2));
+  atlasSvg.style.transform = `scale(${mapScale})`;
+});
+document.getElementById('zoomOutBtn').addEventListener('click', () => {
+  mapScale = Math.max(1, +(mapScale - 0.15).toFixed(2));
+  atlasSvg.style.transform = `scale(${mapScale})`;
+});
+document.getElementById('resetMapBtn').addEventListener('click', () => {
+  mapScale = 1;
+  atlasSvg.style.transform = 'scale(1)';
+});
+
+// Registry tab switching
+document.querySelectorAll('.reg-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.reg-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Performance timeframe pills
+document.querySelectorAll('.range-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.range-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
 </script>
 </body>
 </html>
