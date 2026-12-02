@@ -568,7 +568,7 @@ app.get("/api/v1/news/sources", newsReadCors, asyncRoute(async (_req,res) => {
 // Scheduled feed intake is isolated from public publication and source-rights approval.
 const NEWSROOM_INGEST_TOKEN = process.env.NEWSROOM_INGEST_TOKEN || "";
 function requireNewsroomIngestToken(req,res,next) {
-  const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+  const supplied=String(req.get("authorization")||"").replace(/^Bearer\s+/i,"");
   const expected=NEWSROOM_INGEST_TOKEN;
   if(!expected || supplied.length!==expected.length ||
      !crypto.timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) {
@@ -605,7 +605,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const safeImage=parsedImage?.protocol==="https:" && !parsedImage.username && !parsedImage.password ? imageUrl : "";
       const date=item?.publishedAt ? new Date(item.publishedAt) : null;
       const publishedAt=date && Number.isFinite(date.getTime()) ? date : null;
-      const countryCode=src.country_code==="WB" ? "WB" : src.country_code;
+      const countryCode=NEWS_COUNTRIES.includes(String(item?.countryCode||"").toUpperCase()) ? String(item.countryCode).toUpperCase() : src.country_code;
       const audienceMode=normalizeLocalAudience(countryCode);
       const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
       const result=await client.query(`INSERT INTO news_items
@@ -617,7 +617,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
           author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
         RETURNING (xmax=0) AS inserted`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         src.country_code==="WB"?"western-balkans":src.country_code.toLowerCase(),
+         countryCode==="WB"?"western-balkans":countryCode.toLowerCase(),
          countryCode,src.region_name,src.language_code,audienceMode,snapshot]);
       if(result.rows[0].inserted) {
         inserted++;
