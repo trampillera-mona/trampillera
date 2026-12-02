@@ -45,6 +45,8 @@ export async function requestAIWithFallback({
         body.messages = [{ role: "system", content: systemPrompt }, ...conversation];
         body.max_tokens = 700;
         body.temperature = 0.4;
+      } else if (config.protocol === "responses") {
+        body.instructions = systemPrompt;
       }
 
       const headers = { "Content-Type": "application/json" };
