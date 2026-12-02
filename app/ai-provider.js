@@ -1,4 +1,4 @@
-const QWEN_WORKSPACE_HOST = /^[a-z0-9-]+\\.(?:ap-southeast-1|eu-central-1|us-east-1|cn-beijing|cn-hongkong|ap-northeast-1)\\.maas\\.aliyuncs\\.com$/i;
+const QWEN_WORKSPACE_HOST = /^[a-z0-9-]+\.(?:ap-southeast-1|eu-central-1|us-east-1|cn-beijing|cn-hongkong|ap-northeast-1)\.maas\.aliyuncs\.com$/i;
 const QWEN_LEGACY_HOSTS = new Set([
   "dashscope-intl.aliyuncs.com",
   "dashscope.aliyuncs.com",
@@ -109,11 +109,11 @@ export function extractAIReply(data, protocol) {
   if (protocol === "responses") {
     if (typeof data.output_text === "string") return data.output_text.trim();
     return (data.output || []).flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text").map(item => item.text || "").join("\\n").trim();
+      .filter(item => item.type === "output_text").map(item => item.text || "").join("\n").trim();
   }
   const content = data.choices?.[0]?.message?.content;
   if (typeof content === "string") return content.trim();
-  if (Array.isArray(content)) return content.map(part => typeof part === "string" ? part : (part.text || "")).join("\\n").trim();
+  if (Array.isArray(content)) return content.map(part => typeof part === "string" ? part : (part.text || "")).join("\n").trim();
   return "";
 }
 
