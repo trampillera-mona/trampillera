@@ -79,12 +79,13 @@ for(const source of sources) {
     if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
     const items=parseFeed(xml,source.country_code);
     fetched+=items.length;
-    let imageLookups=0, imagesResolved=0;
-    for (const item of items) {
-      if (item.imageUrl || imageLookups >= 12) continue;
-      imageLookups++;
-      item.imageUrl=await lookupArticleImage(item.originalUrl,source.publisher_url);
-      if (item.imageUrl) imagesResolved++;
+    const imageCandidates=items.filter(item=>!item.imageUrl).slice(0,12);
+    const imageLookups=imageCandidates.length;
+    let imagesResolved=0;
+    for (let offset=0;offset<imageCandidates.length;offset+=3) {
+      const batch=imageCandidates.slice(offset,offset+3);
+      const resolved=await Promise.all(batch.map(item=>lookupArticleImage(item.originalUrl,source.publisher_url)));
+      resolved.forEach((imageUrl,index)=>{batch[index].imageUrl=imageUrl;if(imageUrl)imagesResolved++;});
     }
     if(items.length) {
       const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
