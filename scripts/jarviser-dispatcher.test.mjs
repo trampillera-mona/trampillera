@@ -52,3 +52,17 @@ test("weather adapter uses only Open-Meteo fixed hosts and returns source timest
   assert.deepEqual(calls,["geocoding-api.open-meteo.com","api.open-meteo.com"]);
   assert.equal(result.observedAt,"2026-12-02T20:00");
 });
+
+test("descriptive TRAMPILLERA MEDIA questions use knowledge instead of the live-news feed",async()=>{
+  let newsCalled=false;
+  const result=await dispatchJARVISERRequest({
+    message:"Очень детально об TRAMPILLERA MEDIA",
+    loadNews:async()=>{newsCalled=true;return [];}
+  });
+  assert.equal(result.intent,"KNOWLEDGE");
+  assert.equal(result.needsModel,true);
+  assert.equal(newsCalled,false);
+  assert.ok(result.knowledgeRefs.includes("TRP-MEDIA-002"));
+  assert.ok(result.knowledgeRefs.includes("TRP-MEDIA-003"));
+  assert.ok(result.knowledgeRefs.includes("TRP-MEDIA-010"));
+});
