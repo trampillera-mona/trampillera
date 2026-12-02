@@ -12,12 +12,13 @@ test("source URLs must be HTTPS and cannot target local or credentialed endpoint
 });
 
 test("public distribution requires enabled source, approved rights, verified and published item", () => {
-  const base = { enabled:true, rights_status:"APPROVED", verification_status:"VERIFIED", publication_status:"PUBLISHED" };
+  const base = { enabled:true, rights_status:"APPROVED", verification_status:"VERIFIED", publication_status:"PUBLISHED", image_url:"https://publisher.example/images/story.jpg" };
   assert.equal(publicNewsEligibility(base), true);
   assert.equal(publicNewsEligibility({ ...base, rights_status:"PENDING_REVIEW" }), false);
   assert.equal(publicNewsEligibility({ ...base, verification_status:"UNVERIFIED" }), false);
   assert.equal(publicNewsEligibility({ ...base, publication_status:"DRAFT" }), false);
   assert.equal(publicNewsEligibility({ ...base, enabled:false }), false);
+  assert.equal(publicNewsEligibility({ ...base, image_url:"" }), false);
 });
 
 test("publication cannot be requested without verified status", () => {
@@ -26,6 +27,10 @@ test("publication cannot be requested without verified status", () => {
     verificationStatus:"VERIFIED", publicationStatus:"PUBLISHED", verificationNotes:"Checked against two primary sources."
   });
   assert.equal(normalizeReviewInput({ verificationStatus:"UNKNOWN", publicationStatus:"DRAFT" }), null);
+  assert.equal(normalizeReviewInput({ verificationStatus:"PARTIALLY_VERIFIED", publicationStatus:"DRAFT" }), null);
+  assert.deepEqual(normalizeReviewInput({ verificationStatus:"PARTIALLY_VERIFIED", publicationStatus:"DRAFT", verificationNotes:"One official source checked; independent corroboration pending." }), {
+    verificationStatus:"PARTIALLY_VERIFIED", publicationStatus:"DRAFT", verificationNotes:"One official source checked; independent corroboration pending."
+  });
 });
 
 test("Balkan local editions use local-impact framing without collapsing language identity", () => {
