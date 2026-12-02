@@ -4639,7 +4639,7 @@ const SharedModal = {
 // 9. FLOATING ASSISTANT WIDGET (JARVISER MISCHIEF NAVIGATOR)
 // ============================================================================
 const MischiefNavigator = {
-  isOpen: false, role: 'assistant', speakOn: true,
+  isOpen: false, role: 'assistant', speakOn: true, history: [],
   toggle() { this.isOpen ? this.close() : this.open(); },
   open() { this.isOpen = true; $('#mischief-navigator').classList.add('open'); playTactileSound('snap'); },
   close() { this.isOpen = false; $('#mischief-navigator').classList.remove('open'); },
@@ -4669,6 +4669,8 @@ const MischiefNavigator = {
     } else if (lq.includes('оркестратор') || lq.includes('реактор') || lq.includes('jarviser')) {
       JarvisOrchestrator.open(); reply = 'Открыл оркестратор моделей JARVISER.';
     } else {
+      this.history.push({ role: 'user', content: q });
+      this.history = this.history.slice(-12);
       pending = document.createElement('div');
       pending.className = 'nav-bubble ai';
       pending.textContent = 'JARVISER is contacting the configured AI provider…';
@@ -4679,13 +4681,16 @@ const MischiefNavigator = {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: q })
+          body: JSON.stringify({ message: q, messages: this.history })
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'JARVISER is temporarily unavailable.');
         reply = data.reply || 'The AI provider returned no text.';
+        this.history.push({ role: 'assistant', content: reply });
+        this.history = this.history.slice(-12);
         pending.textContent = reply;
       } catch (error) {
+        this.history = this.history.filter((item, index) => !(index === this.history.length - 1 && item.role === 'user' && item.content === q));
         reply = error.message || 'JARVISER is temporarily unavailable.';
         pending.textContent = reply;
       }
