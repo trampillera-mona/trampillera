@@ -641,7 +641,7 @@ app.get("/api/control/newsroom/overview", asyncRoute(async (_req,res) => {
     pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE enabled AND rights_status='APPROVED')::int AS active,COUNT(*) FILTER (WHERE rights_status='PENDING_REVIEW')::int AS pending_rights FROM news_sources"),
     pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE verification_status='UNVERIFIED')::int AS unverified,COUNT(*) FILTER (WHERE verification_status='DISPUTED')::int AS disputed,COUNT(*) FILTER (WHERE publication_status='PUBLISHED' AND verification_status='VERIFIED')::int AS published_verified FROM news_items")
   ]);
-  res.json({sources:sources.rows[0],items:items.rows[0],ingestion:"MANUAL_INTAKE_ONLY",automaticFeedSync:"NOT_CONFIGURED"});
+  res.json({sources:sources.rows[0],items:items.rows[0],ingestion:"RSS_ATOM_FEED_MONITOR",automaticFeedSync:process.env.NEWSROOM_INGEST_TOKEN && process.env.NEWSROOM_AUTO_SYNC!=="false" ? "BEST_EFFORT_WHILE_SERVICE_AWAKE" : "NOT_CONFIGURED"});
 }));
 app.get("/api/control/newsroom/sources", asyncRoute(async (_req,res) => {
   const r=await pool.query("SELECT id,source_key,name,publisher_url,feed_url,source_type,enabled,rights_status,attribution_required,terms_url,rights_notes,country_code,region_name,language_code,monitor_enabled,created_at,updated_at FROM news_sources ORDER BY country_code,name");
