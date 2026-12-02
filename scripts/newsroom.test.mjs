@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, NEWS_COUNTRIES, NEWS_LANGUAGES } from "../app/newsroom.js";
+import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
   assert.equal(validateNewsSourceUrl("https://publisher.example/feed.xml"), true);
@@ -45,4 +45,13 @@ test("feed intake handles all unique-index conflicts without fragile index infer
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
   assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
   assert.ok(server.includes("WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id"));
+});
+
+test("regional feed classification distinguishes local, cross-border and world sections", () => {
+  assert.equal(inferNewsCountry("Novi Sad Serbia"), "RS");
+  assert.equal(inferNewsCountry("Sarajevo Bosnia and Herzegovina"), "BA");
+  assert.equal(isInternationalFeedItem("World", "", "https://n1info.rs/svet/example/"), true);
+  assert.equal(isInternationalFeedItem("Local municipal project", "", "https://n1info.rs/srbija/example/"), false);
+  assert.match(buildLocalRelevance("LOCAL_IMPACT"), /employment.*public spending.*infrastructure/i);
+  assert.match(buildLocalRelevance("REGIONAL_CONTEXT"), /cross-border effects/i);
 });

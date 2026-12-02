@@ -1,4 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
+import { inferNewsCountry, isInternationalFeedItem, buildLocalRelevance } from "../newsroom.js";
 
 const apiBase = String(process.env.NEWSROOM_API_BASE || "https://trampillera.com").replace(/\/$/, "");
 const token = process.env.NEWSROOM_INGEST_TOKEN || "";
@@ -15,12 +16,6 @@ const decode = (value = "") => value
 function tag(xml, name) {
   const re = new RegExp("<(?:[\\w.-]+:)?"+name+"\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?"+name+"\\s*>", "i");
   return decode(xml.match(re)?.[1] || "");
-}
-function inferCountry(value) {
-  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/],["GR",/greece|athens|thessaloniki|patras|larissa/],["TR",/turkey|turkiye|istanbul|edirne|kirklareli/]];
-  const matches=rules.filter(([,pattern])=>pattern.test(text));
-  return matches.length===1?matches[0][0]:"";
 }
 function classifyCategory(value) {
   const t=String(value||"").toLowerCase();
@@ -42,7 +37,9 @@ function parseFeed(xml, fallbackCountry="WB") {
     const image=entry.match(/<enclosure\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:content\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:(fallbackCountry==="WB"?inferCountry(title+" "+summary):"")||fallbackCountry, regionName:regionName((fallbackCountry==="WB"?inferCountry(title+" "+summary):"")||fallbackCountry), category:classifyCategory(title+" "+summary), regionTags:[regionTag((fallbackCountry==="WB"?inferCountry(title+" "+summary):"")||fallbackCountry)] };
+    const countryCode=isInternationalFeedItem(title,summary,link)?"INT":inferNewsCountry(title+" "+summary,fallbackCountry);
+    const audienceMode=countryCode==="WB"?"REGIONAL_CONTEXT":(["INT"].includes(countryCode)?"INTERNATIONAL_CONTEXT":"LOCAL_IMPACT");
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
