@@ -369,7 +369,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 
 /* Shared Classic Portal newsroom API — read-only, editor-approved distribution */
 .dil-approved-story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
-.dil-approved-story .dil-approved-image{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#101519}
+.dil-approved-story .dil-approved-image{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#101519}.dil-image-caption{grid-column:1/-1;color:var(--muted);font:8px ui-monospace,monospace;line-height:1.5;letter-spacing:.04em;margin-top:-7px}.dil-image-caption a{color:var(--cyan)}
 .dil-approved-copy{min-width:0}.dil-approved-copy .dil-approved-summary{color:var(--muted);font-size:11px;line-height:1.55;margin:7px 0}
 .dil-approved-copy .dil-approved-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace}
 .dil-approved-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.dil-approved-tags span{border:1px solid var(--line);padding:2px 6px;border-radius:3px;color:var(--steel);font:8px ui-monospace,monospace}
@@ -777,7 +777,7 @@ function renderSharedNews(host,items,emptyMessage){
  items.forEach(item=>{
   const row=document.createElement("article");row.className="feed-story dil-approved-story";
   const imageUrl=safeSharedUrl(item.image_url);
-  if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-approved-image";image.src=imageUrl;image.alt=item.title||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}
+  if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-approved-image";image.src=imageUrl;image.alt=item.title||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image);const imageCaption=document.createElement("div");imageCaption.className="dil-image-caption";imageCaption.textContent=item.image_origin==="GENERATED_EDITORIAL_ILLUSTRATION"?"GENERATED EDITORIAL ILLUSTRATION · NOT A DOCUMENTARY PHOTOGRAPH":item.image_origin==="NETWORK_REFERENCE"?"NETWORK REFERENCE · NOT EVIDENCE OF THE REPORTED EVENT":(item.image_credit||"PUBLISHER IMAGE");if(item.image_credit&&item.image_origin==="NETWORK_REFERENCE")imageCaption.textContent+=" · "+item.image_credit;if(item.image_license)imageCaption.textContent+=" · "+item.image_license;if(item.image_source_url){const creditLink=document.createElement("a");creditLink.href=safeSharedUrl(item.image_source_url);creditLink.target="_blank";creditLink.rel="noopener noreferrer";creditLink.textContent=" IMAGE SOURCE ↗";if(creditLink.href!=="#")imageCaption.append(creditLink)}row.append(imageCaption)}
   const copy=document.createElement("div");copy.className="dil-approved-copy";
   const articleUrl=safeSharedUrl(item.original_url);
   const title=document.createElement("a");title.textContent=item.title||"Untitled editorial item";
