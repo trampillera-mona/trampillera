@@ -186,6 +186,83 @@ body{
 :root[data-theme=night] .pill{background:rgba(255,255,255,.025)}
 :root[data-theme=night] .live{color:#f8eee5}
 
+
+/* CAPITAL — PAPER STACK EDGES / PRINTED LAYERS */
+:root{
+ --edge-shadow:rgba(73,58,39,.13);
+ --edge-shadow-deep:rgba(53,42,30,.09);
+ --edge-dash:rgba(103,83,59,.32);
+}
+:root[data-theme=night]{
+ --edge-shadow:rgba(0,0,0,.25);
+ --edge-shadow-deep:rgba(0,0,0,.17);
+ --edge-dash:rgba(198,184,163,.25);
+}
+/* Crisp hairline + offset paper edges */
+:root .hero-aside,
+:root .atlas,
+:root .quote{
+ border:1px solid var(--line2);
+ box-shadow:
+  1px 2px 0 var(--edge-shadow),
+  3px 5px 0 var(--edge-shadow-deep),
+  0 14px 30px var(--edge-shadow);
+ position:relative;
+}
+/* A restrained interrupted edge, like the cut edge of stacked sheets */
+:root .hero-aside:after,
+:root .atlas:after,
+:root .quote:after{
+ content:"";
+ position:absolute;
+ inset:4px;
+ border:1px dashed var(--edge-dash);
+ opacity:.55;
+ pointer-events:none;
+}
+/* Individual cards read as separate sheets, not flat UI tiles */
+:root .card{
+ border-color:var(--line2);
+ box-shadow:
+  1px 2px 0 var(--edge-shadow),
+  3px 4px 0 var(--edge-shadow-deep),
+  0 8px 18px rgba(40,32,22,.045);
+}
+:root .card:hover{
+ transform:translateY(-2px);
+ box-shadow:
+  1px 3px 0 var(--edge-shadow),
+  3px 6px 0 var(--edge-shadow-deep),
+  0 14px 24px var(--edge-shadow);
+}
+/* Sharper panel rules and subtle double registration */
+:root .atlas-side,
+:root .snapshot,
+:root .editorial-list,
+:root .cards{
+ border-color:var(--line2);
+}
+:root .atlas-side{border-left-style:dashed}
+:root .hero-aside{outline:1px dashed var(--edge-dash);outline-offset:3px}
+:root[data-theme=night] .hero-aside,
+:root[data-theme=night] .atlas,
+:root[data-theme=night] .card,
+:root[data-theme=night] .quote{
+ background-clip:padding-box;
+}
+:root[data-theme=night] .card{
+ box-shadow:
+  1px 2px 0 rgba(0,0,0,.25),
+  3px 4px 0 rgba(0,0,0,.18),
+  0 9px 20px rgba(0,0,0,.12);
+}
+@media(max-width:650px){
+ :root .hero-aside:after,
+ :root .atlas:after,
+ :root .quote:after{inset:3px}
+ :root .hero-aside{outline-offset:2px}
+}
+
 </style>
 </head>
 <body>
