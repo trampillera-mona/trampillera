@@ -336,6 +336,45 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 @media(max-width:900px){.radio-shell{grid-template-columns:1fr}.radio-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.radio-directory{grid-template-columns:1fr}.radio-player{grid-template-columns:68px 1fr;padding:13px}.radio-art{width:68px}.radio-filters{grid-template-columns:1fr 1fr}}
 
+/* GLOBAL NETWORK FOOTER + BALKANS DESK */
+.balkans-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}
+.balkans-lead,.balkans-status{padding:20px;min-width:0}
+.balkans-lead h3{font-size:clamp(21px,3vw,30px);line-height:1.12;margin:12px 0 8px}
+.balkans-lead p,.balkans-status p{color:var(--muted);font-size:12px;line-height:1.7}
+.balkans-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.balkans-status{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.balkans-status strong{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--silver)}
+.balkans-status p{margin:0}
+.balkans-status small{margin-top:auto;padding-top:10px;color:var(--amber);font:9px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+.balkans-regions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.balkans-regions span{padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:#ffffff06;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.07em}
+.footgrid{grid-template-columns:1fr 1.1fr 1.2fr 1fr;align-items:start}
+.footer-network{min-width:0;padding:14px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(145deg,#ffffff0b,#ffffff03)}
+.footer-network-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+.footer-network-head b{font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--cyan)}
+.footer-network-head span{font:8px ui-monospace,monospace;color:var(--muted)}
+.footer-map-frame{display:block;width:100%;height:190px;border:1px solid var(--line);border-radius:4px;background:#101519}.footer-map-open{display:inline-block;margin-top:9px;color:var(--cyan)!important;font:9px ui-monospace,monospace;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px}
+
+.footer-map-note{margin:7px 0 0;color:var(--muted);font:8px/1.55 ui-monospace,monospace}
+.footer-social{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.footer-social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:#ffffff08;color:var(--silver);transition:border-color .15s ease,color .15s ease,background .15s ease}
+.footer-social a:hover,.footer-social a:focus-visible{border-color:var(--cyan);color:var(--cyan);background:#6fc8d812}
+.footer-social a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.footer-social svg{width:16px;height:16px;display:block;fill:currentColor}
+.footer-social-label{margin-top:14px!important;font:9px ui-monospace,monospace!important;letter-spacing:.12em;color:var(--silver)!important}
+@media(max-width:1050px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.balkans-grid{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.footer-network{max-width:520px}}
+@media(max-width:620px){.balkans-lead,.balkans-status{padding:15px}.balkans-actions a{width:100%;text-align:center}.balkans-regions span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}
+
+/* Shared Classic Portal newsroom API — read-only, editor-approved distribution */
+.dil-approved-story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.dil-approved-story .dil-approved-image{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#101519}
+.dil-approved-copy{min-width:0}.dil-approved-copy .dil-approved-summary{color:var(--muted);font-size:11px;line-height:1.55;margin:7px 0}
+.dil-approved-copy .dil-approved-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace}
+.dil-approved-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.dil-approved-tags span{border:1px solid var(--line);padding:2px 6px;border-radius:3px;color:var(--steel);font:8px ui-monospace,monospace}
+.dil-api-empty{padding:16px 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:600px){.dil-approved-story{grid-template-columns:1fr}.dil-approved-story .dil-approved-image{max-height:190px}}
 </style>
 </head>
 <body>
@@ -367,7 +406,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="mast-actions"><div class="clockline mast-clock"><span>LOCAL <b id="mastLocalClock">--:--:--</b></span><span>UTC <b id="mastUtcClock">--:--:--</b></span></div><button class="tool" id="lang" aria-label="Language tools">LANGUAGES</button><button class="tool mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><button class="tool" id="theme">DAY / NIGHT</button><a class="tool" href="#editorial">EDITORIAL DESK ↗</a></div>
 </header>
 <div class="navshell"><nav class="wrap nav" id="mainNav" aria-label="Main navigation">
-<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
+<a class="active" href="#top">OVERVIEW</a><a href="#broadcast">LIVE STUDIO</a><a href="#news">NEWSROOM</a><a href="#balkans">BALKANS NEWS</a><a href="#radio">RADIO NETWORK</a><a href="#media-streams">MEDIA</a><a href="#topics">INDUSTRIES</a><a href="#system">WORKSPACES</a><a href="#departments">STUDIO</a><a href="#workflow">WORKFLOW</a><a href="#network">GLOBAL DESKS</a><a href="#schedule">SCHEDULE</a><a href="#gallery">MEDIA LIBRARY</a><a href="#editorial">EDITORIAL INTAKE</a><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY PROVIDER</a>
 </nav></div>
 <aside class="dil-axis-rail" aria-label="Floating module navigation">
  <button class="dil-axis-rail-toggle" id="dilRailToggle" type="button" aria-expanded="false" aria-label="Expand navigation panel"><b>☰</b><span>NAVIGATION</span></button>
@@ -440,8 +479,34 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <article class="glass feed-panel"><div class="feed-head"><div><small>06 / INTERNATIONAL</small><h3>Global Industry & Markets</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-global"><div class="feed-loading">Loading international headlines…</div></div><div class="feed-foot">DEFENSE NEWS · GLOBAL CATEGORY · SOURCE LINKS RETAINED</div></article>
 </div>
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
-<article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><span class="pill" id="verifiedNewsStatus">EDITORIAL API</span></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Loading editor-approved newsroom items…</div></div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR ARE DISPLAYED HERE</div></article>
+<article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="verifiedNewsStatus">SHARED API</span><button class="tool" id="refreshSharedNews" type="button">REFRESH</button></div></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared editorial API…</div></div><div class="sync-state" id="verifiedNewsSources">APPROVED SOURCES: CHECKING</div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR FROM RIGHTS-APPROVED, ENABLED SOURCES ARE DISPLAYED HERE</div></article>
 </section>
+<section class="section" id="balkans">
+ <div class="sectionhead"><div><div class="kicker">REGIONAL DESK / SOUTH-EAST EUROPE</div><h2>Balkans News & Industry Desk</h2></div><p>Regional reporting within an international editorial network</p></div>
+ <div class="balkans-grid">
+  <article class="glass balkans-lead">
+   <div class="eyebrow">BALKANS · SOUTH-EAST EUROPE · INTERNATIONAL CONTEXT</div>
+   <h3>One international newsroom. A regional lens.</h3>
+   <p>The Balkans desk is a regional view within DEFENCE INDUSTRY LIVE, not a separate general-news publication. Its primary coverage follows the platform's core: defence industry, manufacturing, aerospace, maritime, technology, robotics, energy and industrial infrastructure, markets, research, innovation and international supply chains.</p>
+   <p>Regional stories are selected from the shared international newsroom stream and classified by both geography and DIL topic. Political, social and other general developments are included when they materially affect defence industry, security, production, infrastructure, markets or the wider editorial remit.</p>
+   <div class="balkans-actions"><a class="secondary" href="#news">EXPLORE INTERNATIONAL NEWSROOM</a><a class="secondary" href="#topics">BROWSE INDUSTRY RUBRICS</a><a class="secondary" href="#editorial">SUBMIT MATERIAL FOR REVIEW</a></div>
+  </article>
+  <aside class="glass balkans-status">
+   <span class="pill warn" id="balkansBridgeStatus">SHARED API CONNECTION PENDING</span>
+   <strong>SHARED NEWSROOM MODEL</strong>
+   <p>The source layer is the international newsroom API shared with TRAMPILLERA Classic Portal. Balkans News applies a regional filter to that common stream; it does not require a separate Balkan-only RSS feed. The live connection is reported only after the public API responds successfully. Only editor-verified, published items from rights-approved sources may appear.</p>
+   <small>SERBIA IS THE CURRENT OPERATIONAL BASE · VRANJE</small>
+  </aside>
+ </div>
+ <div class="balkans-regions" aria-label="Balkans regional coverage areas">
+  <span>WESTERN BALKANS</span><span>SERBIA & KOSOVO AND METOHIJA</span><span>BOSNIA & HERZEGOVINA</span><span>MONTENEGRO</span><span>ALBANIA</span><span>NORTH MACEDONIA</span><span>CROATIA & SLOVENIA</span><span>BULGARIA & ROMANIA</span><span>GREECE & AEGEAN</span><span>WIDER SOUTH-EAST EUROPE</span>
+ </div>
+ <div class="kicker" style="margin-top:16px">DIL THEMATIC RUBRICS · APPLIED TO BALKAN COVERAGE</div>
+ <div class="balkans-regions" aria-label="DIL thematic categories for regional coverage"><span>AEROSPACE & SPACE</span><span>MARITIME & SHIPBUILDING</span><span>DEFENCE TECHNOLOGY</span><span>ELECTRONICS & ROBOTICS</span><span>INDUSTRIAL PRODUCTION</span><span>DEFENCE MARKETS & ECONOMICS</span><span>ENERGY & INFRASTRUCTURE</span><span>RESEARCH & INNOVATION</span><span>SUPPLY CHAINS</span><span>STRATEGY & ANALYSIS</span></div>
+ <article class="glass ops-panel balkans-api-panel" style="margin-top:14px"><div class="ops-head"><h3>APPROVED BALKANS COVERAGE</h3><span class="pill" id="balkansApiStatus">REGIONAL API FILTER</span></div><div id="balkansNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared newsroom…</div></div><div class="sync-state">REGIONAL TAGS: SOUTHERN SERBIA · KOSOVO & METOHIJA · SERBIA · WESTERN BALKANS</div></article>
+ <div class="feed-note">REGIONAL SCOPE IS AN EDITORIAL FILTER, NOT A SEPARATE EDITORIAL MANDATE OR POLITICAL POSITION. Claims, borders, institutional relationships and contested terminology are attributed to sources and reviewed independently. Every item must meet the same source, verification and human editorial review standards as international coverage. The final word belongs to the editor.</div>
+</section>
+
 <section class="section" id="media-streams">
 <div class="sectionhead"><div><div class="kicker">03 / MEDIA NETWORK</div><h2>Video channels & media windows</h2></div><p>Official channel playlists · on-demand video · not a live broadcast</p></div>
 <div class="media-layout">
@@ -521,7 +586,32 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <div class="dil-depth-head"><div><small>INFORMATION DEPTH / CLASSIC-STYLE DOSSIER</small><div class="muted" style="font-size:10px;margin-top:4px">One item · connected context · traceable source</div></div><button class="dil-depth-close" type="button" id="dilDepthClose" aria-label="Close dossier">✕</button></div>
  <h2 id="dilDepthTitle">Select a material</h2><div class="dil-depth-status" id="dilDepthStatus">SOURCE STATUS NOT YET ASSESSED</div><div class="dil-depth-body" id="dilDepthBody">Open a newsroom source dossier to inspect its title, summary, origin, date and available connections. Source ingestion does not constitute verification.</div><div class="dil-depth-meta" id="dilDepthMeta"></div><a class="dil-depth-source" id="dilDepthSource" href="#" target="_blank" rel="noopener noreferrer" hidden>OPEN ORIGINAL SOURCE ↗</a>
 </aside>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brandname">DEFENCE INDUSTRY LIVE</div><p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p><p>Independent Media. Verified Information. Human Editorial Authority.</p></div><div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div><div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p></div></div><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div><div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. The publication backend, social integrations and map data are not connected. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div></div></footer>
+<footer class="footer"><div class="wrap">
+ <div class="footgrid">
+  <div>
+   <div class="brandname">DEFENCE INDUSTRY LIVE</div>
+   <p>MEDIA DAY · MEDIA NIGHT · LIVE BROADCAST · GLOBAL INDUSTRY</p>
+   <p>Independent Media. Verified Information. Human Editorial Authority.</p>
+   <p class="footer-social-label">SHARE THE NETWORK</p>
+   <div class="footer-social" aria-label="Share DEFENCE INDUSTRY LIVE">
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.5v5.9h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2v-11Z"/></svg></a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg></a>
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F&text=DEFENCE%20INDUSTRY%20LIVE" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F&text=DEFENCE%20INDUSTRY%20LIVE" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 3.3-3.2 17.1c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.9 1 12.4c-1.1-.3-1.1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.4-.2Z"/></svg></a>
+    <a href="https://api.whatsapp.com/send?text=DEFENCE%20INDUSTRY%20LIVE%20https%3A%2F%2Ftrampillera-defence-industry-live.onrender.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.5-.7-1.8-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.9-.2-.3.2-.3.7-1 .1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.1 1.8-.8 2.8.3 1.2 1.1 2.4 2.2 3.5 1.4 1.4 2.9 2.2 4.2 2.5 1 .3 1.9.1 2.6-.4.5-.4.8-1 .9-1.6.1-.3 0-.5-.3-.6Z"/></svg></a>
+   </div>
+  </div>
+  <div><div class="kicker">PLATFORM NAVIGATION</div><div class="footlinks"><a href="#broadcast">Live Studio</a><a href="#news">Newsroom</a><a href="#balkans">Balkans News</a><a href="#radio">Radio Network</a><a href="#topics">Industry Desks</a><a href="#system">Workspaces</a><a href="#workflow">Editorial Workflow</a><a href="#network">Global Desks</a><a href="#schedule">Programme Schedule</a><a href="#gallery">Media Library</a><a href="#editorial">Editorial Desk</a><a href="#technology">Technology Provider</a></div></div>
+  <div class="footer-network">
+   <div class="footer-network-head"><b>GLOBAL EDITORIAL NETWORK</b><span>WORLD VIEW</span></div>
+   <iframe class="footer-map-frame" title="Google Maps — Vranje, Serbia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://maps.google.com/maps?q=Vranje%2C%20Serbia&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe>
+   <a class="footer-map-open" href="https://www.google.com/maps/search/?api=1&query=Vranje%2C%20Serbia" target="_blank" rel="noopener noreferrer">OPEN FULL GOOGLE MAP ↗</a>
+   <p class="footer-map-note">GOOGLE MAPS · VRANJE, SERBIA · OPEN FULL MAP FOR DIRECTIONS AND ZOOM</p>
+  </div>
+  <div><div class="kicker">EDITORIAL CHARTER</div><p>INFORMATION IS NOT VERIFICATION.<br>JARVISER DOES NOT REPLACE HUMAN JUDGMENT. IT STRENGTHENS IT.<br>THE FINAL WORD BELONGS TO THE EDITOR.</p><div class="footer-clock"><span>LOCAL DATE <b id="footerDate">—</b></span><span>LOCAL TIME <b id="footerLocalClock">—</b></span><span>UTC <b id="footerUtcClock">—</b></span><span>VISITORS <b id="footerVisitors">—</b></span><a class="admin-link" href="#technology">CONTROL PLANE CONNECTION PENDING</a></div><div class="provider-footer"><b>TECHNOLOGY SERVICES</b><span>TRAMPILLERA is a technology provider to the platform. It does not exercise editorial control.</span></div></div>
+ </div>
+ <div class="notice">SOURCE TRANSPARENCY: external publisher RSS feeds are accessed through RSS2JSON; official NATO and Airbus Defence & Space YouTube playlists are embedded. These are source-monitoring and on-demand media integrations, not a live broadcast signal. Publishing backend and the live bridge to the shared TRAMPILLERA Classic Portal newsroom stream are not confirmed in this build; no separate Balkan-only feed is assumed. Social account publishing and live map data are not connected. Social icons share the public platform link; they do not represent verified official DIL accounts. Feed ingestion does not constitute verification. Editorial approval remains independent and human-controlled.</div>
+</div></footer>
 <script>
 
 /* Seven-second armoured-planet ident. Audio is opt-in and reports playback state. */
@@ -609,62 +699,7 @@ const DIL_API_BASE="";
  const audienceState=document.getElementById("audienceSync");
  if(!DIL_API_BASE){if(audienceState)audienceState.textContent="STAGING API NOT DEPLOYED · AUDIENCE METRICS NOT CONNECTED";const badge=document.getElementById("verifiedNewsStatus");if(badge)badge.textContent="EDITORIAL API PENDING";const host=document.getElementById("verifiedNewsItems");if(host){host.replaceChildren();const note=document.createElement("div");note.className="feed-loading";note.textContent="Editorial API staging is not deployed yet. No live editorial records are being requested.";host.append(note)}return}
  try{let token=localStorage.getItem("dil_visitor_token");if(!token){token=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24))).map(v=>v.toString(16).padStart(2,"0")).join(""));localStorage.setItem("dil_visitor_token",token)}await fetch(DIL_API_BASE+"/api/dil/public/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visitorId:token,path:location.pathname,referrer:document.referrer,source:new URLSearchParams(location.search).get("utm_source")||"",campaign:new URLSearchParams(location.search).get("utm_campaign")||""})});const r=await fetch(DIL_API_BASE+"/api/dil/public/audience",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v||0).toLocaleString()};set("visitorCount",d.visitors);set("todayCount",d.today);set("pageviewCount",d.pageviews);set("footerVisitors",d.visitors);if(audienceState)audienceState.textContent="DIL AUDIENCE API CONNECTED · "+Number(d.views_24h||0).toLocaleString()+" VIEWS / 24H"}catch(e){if(audienceState)audienceState.textContent="DIL AUDIENCE API NOT CONNECTED · "+e.message}
-
-})();
-
-/* Shared Classic Portal newsroom bridge. This endpoint returns only rights-approved,
-   editor-verified and published records; publisher RSS monitoring remains independent. */
-(async()=>{
- const host=document.getElementById("verifiedNewsItems");
- const badge=document.getElementById("verifiedNewsStatus");
- if(!host)return;
- const endpoint="https://trampillera.com/api/v1/news?limit=20";
- const safeSource=value=>{try{const u=new URL(value);return u.protocol==="https:"?u.href:"#"}catch{return "#"}};
- const categoryLabel=value=>({
-  "aerospace-space":"AEROSPACE & SPACE","maritime-shipbuilding":"MARITIME & SHIPBUILDING",
-  "defence-technology":"DEFENCE TECHNOLOGY","electronics-robotics":"ELECTRONICS & ROBOTICS",
-  "industrial-production":"INDUSTRIAL PRODUCTION","defence-markets-economics":"DEFENCE MARKETS & ECONOMICS",
-  "energy-infrastructure":"ENERGY & INFRASTRUCTURE","research-innovation":"RESEARCH & INNOVATION",
-  "supply-chains":"SUPPLY CHAINS","international-events":"INTERNATIONAL EVENTS",
-  "strategy-analysis":"STRATEGY & ANALYSIS"
- })[value]||"EDITORIAL NEWS";
- try{
-  const response=await fetch(endpoint,{cache:"no-store",credentials:"omit",headers:{Accept:"application/json"}});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data.items))throw new Error("Unexpected API response");
-  host.replaceChildren();
-  if(!data.items.length){
-   const note=document.createElement("div");note.className="feed-loading";
-   note.textContent="No editor-approved news items have been published yet. Publisher RSS monitoring remains available above.";
-   host.append(note);
-  }else{
-   data.items.forEach(item=>{
-    const row=document.createElement("article");row.className="feed-story";
-    const imageUrl=safeSource(item.image_url||"");
-    if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-feed-media";image.src=imageUrl;image.alt=item.title||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}
-    const link=document.createElement("a");
-    link.href=buildArticleUrl({title:item.title||"Editorial item",summary:item.summary||"",source:item.source_name||"EDITORIAL SOURCE",sourceUrl:item.original_url||"",date:item.published_at||"",image:item.image_url||"",category:categoryLabel(item.category),status:"VERIFIED · PUBLISHED"});
-    link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled editorial item";
-    const meta=document.createElement("small");
-    const regions=Array.isArray(item.region_tags)?item.region_tags.join(" · "):"";
-    meta.textContent=[item.source_name||"EDITORIAL SOURCE",item.published_at?new Date(item.published_at).toLocaleString():"DATE NOT PROVIDED",categoryLabel(item.category),regions,"VERIFIED / PUBLISHED"].filter(Boolean).join(" · ");
-    const actions=document.createElement("div");actions.className="news-open-link";
-    const dossier=document.createElement("button");dossier.type="button";dossier.className="news-open-link";dossier.textContent="READ FULL DOSSIER · SOURCES & CROSS-CHECK ↗";
-    dossier.addEventListener("click",()=>window.open(link.href,"_blank","noopener"));
-    actions.append(dossier);
-    const original=safeSource(item.original_url||"");
-    if(original!=="#"){const source=document.createElement("a");source.href=original;source.target="_blank";source.rel="noopener noreferrer";source.textContent="OPEN ORIGINAL SOURCE ↗";source.className="news-open-link";actions.append(source)}
-    row.append(link,meta,actions);host.append(row);
-   });
-  }
-  if(badge)badge.textContent="CLASSIC PORTAL API · "+data.items.length+" VERIFIED";
- }catch(error){
-  if(badge)badge.textContent="CLASSIC PORTAL API UNAVAILABLE";
-  host.replaceChildren();const note=document.createElement("div");note.className="feed-loading";
-  note.textContent="Shared editorial API is temporarily unavailable ("+error.message+"). Publisher RSS monitoring remains separate; no unverified item is promoted here.";
-  host.append(note);
- }
+ try{const r=await fetch(DIL_API_BASE+"/api/dil/public/news",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),host=document.getElementById("verifiedNewsItems"),badge=document.getElementById("verifiedNewsStatus");if(host){host.replaceChildren();if(!Array.isArray(d.items)||!d.items.length){const p=document.createElement("div");p.className="feed-loading";p.textContent="No editor-approved news items have been published yet.";host.append(p)}else d.items.forEach(item=>{const row=document.createElement("article");row.className="feed-story";const link=document.createElement("a");link.href=safeHttps(item.article_url);link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.headline;const meta=document.createElement("small");meta.textContent=(item.source_name||"EDITORIAL SOURCE")+" · "+(item.source_published_at?new Date(item.source_published_at).toLocaleString():"DATE NOT PROVIDED")+" · VERIFIED / PUBLISHED";const mediaUrl=safeHttps(item.image_url||"");if(mediaUrl!=="#"){const image=document.createElement("img");image.className="dil-feed-media";image.src=mediaUrl;image.alt=item.headline||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}else{const fallback=document.createElement("div");fallback.className="dil-card-media-fallback";fallback.textContent="EDITORIAL MEDIA NOT ATTACHED";row.append(fallback)}const dossier=document.createElement("button");dossier.type="button";dossier.className="dil-dossier-trigger";dossier.textContent="READ FULL DOSSIER · SOURCES & CROSS-CHECK ↗";dossier.className="news-open-link";const articleUrl=buildArticleUrl({title:item.headline||"Editorial item",summary:item.full_text||item.summary||"",source:item.source_name||"EDITORIAL SOURCE",sourceUrl:item.article_url,date:item.source_published_at||"",image:item.image_url||"",category:"EDITOR-APPROVED NEWS",status:"VERIFIED · PUBLISHED"});dossier.addEventListener("click",()=>window.open(articleUrl,"_blank","noopener"));link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";row.append(link,meta,dossier);host.append(row)})}if(badge)badge.textContent="VERIFIED · "+(d.items||[]).length}catch(e){const badge=document.getElementById("verifiedNewsStatus");if(badge)badge.textContent="API UNAVAILABLE"}
 })();
 
 $("theme").addEventListener("click",()=>{document.body.classList.toggle("light");$("theme").textContent=document.body.classList.contains("light")?"NIGHT MODE":"DAY MODE";});
@@ -729,6 +764,70 @@ async function refreshNewsFeeds(force=false){
 }
 document.getElementById("refreshFeeds")?.addEventListener("click",()=>refreshNewsFeeds(true));
 refreshNewsFeeds(false);
+
+/* Read-only connection to the shared Classic Portal API. This endpoint exposes only
+   VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
+const SHARED_NEWS_API = "https://trampillera.com/api/v1/news";
+const SHARED_NEWS_SOURCES_API = "https://trampillera.com/api/v1/news/sources";
+const BALKANS_REGION_TAGS = new Set(["southern-serbia","kosovo-metohija","serbia","western-balkans","regional"]);
+function safeSharedUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}}
+function renderSharedNews(host,items,emptyMessage){
+ if(!host)return;host.replaceChildren();
+ if(!items.length){const empty=document.createElement("div");empty.className="dil-api-empty";empty.textContent=emptyMessage;host.append(empty);return}
+ items.forEach(item=>{
+  const row=document.createElement("article");row.className="feed-story dil-approved-story";
+  const imageUrl=safeSharedUrl(item.image_url);
+  if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-approved-image";image.src=imageUrl;image.alt=item.title||"Editorial image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}
+  const copy=document.createElement("div");copy.className="dil-approved-copy";
+  const articleUrl=safeSharedUrl(item.original_url);
+  const title=document.createElement("a");title.textContent=item.title||"Untitled editorial item";
+  if(articleUrl!=="#"){title.href=articleUrl;title.target="_blank";title.rel="noopener noreferrer"}else{title.removeAttribute("href")}
+  const summary=document.createElement("p");summary.className="dil-approved-summary";summary.textContent=plainText(item.summary||"");
+  const meta=document.createElement("div");meta.className="dil-approved-meta";
+  const date=item.published_at?new Date(item.published_at):null;
+  const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED";
+  const sourceName=document.createElement("span");sourceName.textContent=item.source_name||"APPROVED SOURCE";
+  meta.append(dateLabel,sourceName);
+  if(item.source_url){const sourceUrl=safeSharedUrl(item.source_url);if(sourceUrl!=="#"){const source=document.createElement("a");source.href=sourceUrl;source.target="_blank";source.rel="noopener noreferrer";source.textContent="SOURCE ↗";meta.append(source)}}
+  const tags=document.createElement("div");tags.className="dil-approved-tags";
+  [item.category,...(Array.isArray(item.region_tags)?item.region_tags:[])].filter(Boolean).forEach(tag=>{const chip=document.createElement("span");chip.textContent=String(tag).replace(/-/g," ").toUpperCase();tags.append(chip)});
+  copy.append(title,summary,meta,tags);row.append(copy);host.append(row);
+ });
+}
+async function refreshSharedNewsroom(){
+ const globalHost=document.getElementById("verifiedNewsItems"),balkansHost=document.getElementById("balkansNewsItems");
+ const globalStatus=document.getElementById("verifiedNewsStatus"),balkansStatus=document.getElementById("balkansApiStatus"),bridgeStatus=document.getElementById("balkansBridgeStatus"),sourcesStatus=document.getElementById("verifiedNewsSources");
+ if(globalStatus)globalStatus.textContent="CONNECTING TO CLASSIC PORTAL";
+ if(balkansStatus)balkansStatus.textContent="CONNECTING TO SHARED API";
+ try{
+  const [newsResponse,sourcesResponse]=await Promise.all([
+   fetch(SHARED_NEWS_API+"?limit=50",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"}),
+   fetch(SHARED_NEWS_SOURCES_API,{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"})
+  ]);
+  if(!newsResponse.ok)throw new Error("News API HTTP "+newsResponse.status);
+  const payload=await newsResponse.json();
+  if(payload.editorialGate!=="VERIFIED_AND_PUBLISHED"||payload.sourceRightsGate!=="APPROVED_AND_ENABLED"||!Array.isArray(payload.items))throw new Error("Shared newsroom editorial gate contract mismatch");
+  const items=payload.items;
+  const regional=items.filter(item=>Array.isArray(item.region_tags)&&item.region_tags.some(tag=>BALKANS_REGION_TAGS.has(String(tag).toLowerCase())));
+  renderSharedNews(globalHost,items,"The shared API is connected. There are currently no items cleared for public editorial distribution.");
+  renderSharedNews(balkansHost,regional,"The shared API is connected. No published items currently carry the Balkans regional tags.");
+  let sourceCount=null;
+  if(sourcesResponse.ok){const sourcePayload=await sourcesResponse.json();if(Array.isArray(sourcePayload.items))sourceCount=sourcePayload.items.length}
+  if(globalStatus)globalStatus.textContent="SHARED API · "+items.length+" PUBLISHED";
+  if(balkansStatus)balkansStatus.textContent="REGIONAL FILTER · "+regional.length+" ITEMS";
+  if(bridgeStatus){bridgeStatus.className="pill";bridgeStatus.textContent="SHARED API CONNECTED"}
+  if(sourcesStatus)sourcesStatus.textContent="APPROVED SOURCES: "+(sourceCount===null?"UNAVAILABLE":sourceCount);
+ }catch(error){
+  if(globalStatus)globalStatus.textContent="API UNAVAILABLE · RSS MONITORING RETAINED";
+  if(balkansStatus)balkansStatus.textContent="SHARED API UNAVAILABLE";
+  if(bridgeStatus){bridgeStatus.className="pill warn";bridgeStatus.textContent="SHARED API UNAVAILABLE"}
+  renderSharedNews(globalHost,[],"The shared newsroom API is temporarily unavailable. Publisher RSS monitoring remains available above.");
+  renderSharedNews(balkansHost,[],"The regional API view is temporarily unavailable. No RSS headlines are being presented as verified editorial publications.");
+  if(sourcesStatus)sourcesStatus.textContent="APPROVED SOURCES: UNAVAILABLE";
+ }
+}
+document.getElementById("refreshSharedNews")?.addEventListener("click",refreshSharedNewsroom);
+refreshSharedNewsroom();
 document.querySelectorAll(".media-choice").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll(".media-choice").forEach(x=>x.classList.remove("active"));button.classList.add("active");
  const frame=document.getElementById("mediaFrame");frame.src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(button.dataset.playlist)+"&rel=0";
