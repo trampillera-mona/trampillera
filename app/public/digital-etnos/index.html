@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eee9dc">
+<meta name="theme-color" content="#eee9dc" id="theme-color">
 <meta name="author" content="Yurii Ivanovich Zhuk">
 <meta name="description" content="DIGITAL ETNOS ALL SPACE — a universal, adaptive, human-centered architecture for communities, resources, intelligent systems and infrastructures across every environment.">
 <meta property="og:title" content="DIGITAL ETNOS ALL SPACE — One Core. All Space. Humanity First.">
@@ -91,6 +91,55 @@ html{background:#eee9dc}body{background:#eee9dc;color:var(--text)}
 @media(max-width:800px){.water-grid{grid-template-columns:repeat(2,1fr)}.water-flow{grid-template-columns:repeat(2,1fr)}.water-flow div:nth-child(2){border-right:0}.water-flow div:nth-child(-n+2){border-bottom:1px solid rgba(104,190,190,.2)}}
 @media(max-width:600px){.water-grid,.water-flow{grid-template-columns:1fr}.water-flow div{border-right:0;border-bottom:1px solid rgba(104,190,190,.2)}.water-flow div:last-child{border-bottom:0}}
 
+
+/* Accessible day/night themes and sharper structural boundaries. */
+:root[data-theme="light"]{color-scheme:light;--bg:#eee9dc;--bg2:#e4dece;--panel:#f8f5ec;--panel2:#e5e0d2;--line:rgba(38,55,43,.28);--line-strong:rgba(38,55,43,.48);--text:#202d25;--muted:#59665b;--cyan:#426b55;--blue:#597c70;--violet:#a65f45;--amber:#a85d3d;--green:#55744e}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101713;--bg2:#17231c;--panel:#1a2820;--panel2:#223329;--line:rgba(193,214,194,.25);--line-strong:rgba(193,214,194,.52);--text:#edf1e8;--muted:#b3c0b4;--cyan:#a7d2b2;--blue:#91b9aa;--violet:#e0a17e;--amber:#e5b28a;--green:#a9c99c}
+:root[data-theme="dark"] body{background:#101713;color:var(--text)}
+:root[data-theme="dark"] .top{background:rgba(16,23,19,.96);border-color:var(--line-strong)}
+:root[data-theme="dark"] .brand-mark{border-color:var(--cyan);color:var(--cyan)}
+:root[data-theme="dark"] .navlinks{color:var(--muted)}
+:root[data-theme="dark"] .pill,:root[data-theme="dark"] .button{background:#1d2a22;color:var(--text);border-color:var(--line-strong)}
+:root[data-theme="dark"] .button.primary{background:#a7d2b2;color:#142019;border-color:#a7d2b2}
+:root[data-theme="dark"] .hero{background:radial-gradient(ellipse at 78% 42%,#315b4b 0,transparent 43%),linear-gradient(135deg,#111a15,#1b2a21);color:var(--text)}
+:root[data-theme="dark"] .hero:before{background-image:linear-gradient(rgba(190,218,193,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(190,218,193,.075) 1px,transparent 1px)}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .thesis-text,:root[data-theme="dark"] .principle h3,:root[data-theme="dark"] .module h3,:root[data-theme="dark"] .environment h3,:root[data-theme="dark"] .stage h3{color:var(--text)}
+:root[data-theme="dark"] .hero h1 span{color:var(--amber)}
+:root[data-theme="dark"] .hero-copy,:root[data-theme="dark"] .section-head p,:root[data-theme="dark"] .principle p,:root[data-theme="dark"] .module p,:root[data-theme="dark"] .environment p,:root[data-theme="dark"] .stage p,:root[data-theme="dark"] .feature-panel ul{color:var(--muted)}
+:root[data-theme="dark"] .orbit-art svg{background:radial-gradient(circle at 50% 45%,#355846,#17251d 68%)}
+:root[data-theme="dark"] .orbit-caption{background:#17251df5;border-color:var(--line-strong);color:var(--muted)}
+:root[data-theme="dark"] .principle,:root[data-theme="dark"] .module,:root[data-theme="dark"] .environment,:root[data-theme="dark"] .domain,:root[data-theme="dark"] .feature-panel,:root[data-theme="dark"] .stage{background:#1a2820;border-color:var(--line-strong);box-shadow:0 8px 22px #0003}
+:root[data-theme="dark"] .architecture{background:#17251d;border-color:var(--line-strong)}
+:root[data-theme="dark"] .arch-core{background:#294536;border-color:#a7c8a7}
+:root[data-theme="dark"] .arch-node{background:#1e3025;border-color:var(--line-strong)}
+:root[data-theme="dark"] .arch-base{background:#392b25;color:#f0d6c5;border-color:#c58b6b}
+:root[data-theme="dark"] .env-filter{color:var(--muted);border-color:var(--line-strong)}
+:root[data-theme="dark"] .env-filter[aria-pressed=true]{background:#2a4938;color:#eaf2e8;border-color:var(--cyan)}
+:root[data-theme="dark"] .roadmap,:root[data-theme="dark"] .history-card,:root[data-theme="dark"] .history-method article{border-color:var(--line-strong);background:#1a2820}
+:root[data-theme="dark"] .history-visual{background:linear-gradient(135deg,#263b2e,#17251d);border-color:var(--line-strong)}
+:root[data-theme="dark"] .history-body h3{color:var(--text)}
+:root[data-theme="dark"] .history-body p,:root[data-theme="dark"] .history-method span{color:var(--muted)}
+:root[data-theme="dark"] .history-question{color:#dce8dc!important;border-color:var(--line-strong)}
+:root[data-theme="dark"] .history-thesis,:root[data-theme="dark"] .status-note{background:#2b2b20;color:var(--muted);border-color:var(--amber)}
+:root[data-theme="dark"] .water-card{background:linear-gradient(145deg,#203e36,#17231c);border-color:#86b8a1;border-radius:2px;backdrop-filter:none}
+:root[data-theme="dark"] .water-icon,:root[data-theme="dark"] .water-tag,:root[data-theme="dark"] .water-flow b{color:#b9e2c7}
+:root[data-theme="dark"] .water-flow{background:#1a3027;border-color:#86b8a1}
+:root[data-theme="dark"] .water-flow div{border-color:#648b76}
+:root[data-theme="dark"] .water-flow span{color:var(--muted)}
+:root[data-theme="dark"] .footer{color:var(--muted)}
+:root[data-theme="dark"] .backtop{background:#1d3025;border-color:var(--line-strong);color:var(--cyan)}
+/* Stronger, consistent outlines make each information block easy to scan. */
+.principle,.module,.environment,.stage,.domain,.feature-panel,.architecture,.history-card,.history-method article,.water-card,.water-flow{border-width:1.5px;border-color:var(--line-strong);border-radius:2px;box-shadow:0 5px 16px rgba(25,38,28,.07)}
+.principle:before,.module:before{height:3px;width:46px}
+.water-card:before{width:3px}
+.roadmap{border:1.5px solid var(--line-strong)}
+.stage{border-right:1.5px solid var(--line-strong)}
+.water-flow{border:1.5px solid var(--line-strong)}
+.water-flow div{border-right:1.5px solid var(--line-strong)}
+.theme-toggle{cursor:pointer;min-width:104px;font-weight:600}
+.theme-toggle:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(max-width:600px){.nav-actions{gap:5px}.theme-toggle{min-width:auto;padding:9px 10px}.nav-actions .pill:not(.theme-toggle){display:none}}
+
 </style>
 </head>
 <body>
@@ -100,7 +149,7 @@ html{background:#eee9dc}body{background:#eee9dc;color:var(--text)}
   <nav class="navlinks" aria-label="Main navigation">
    <a href="#concept">Concept</a><a href="#history">History</a><a href="#architecture">Architecture</a><a href="#environments">Environments</a><a href="#systems">Systems</a><a href="#water-systems">Water</a><a href="#roadmap">Roadmap</a>
   </nav>
-  <div class="nav-actions"><a class="pill" href="#research">Research framework</a><a class="button primary" href="#framework">Explore the core ↘</a></div>
+  <div class="nav-actions"><button class="pill theme-toggle" type="button" aria-label="Switch to night theme" aria-pressed="false">Night theme</button><a class="pill" href="#research">Research framework</a><a class="button primary" href="#framework">Explore the core ↘</a></div>
  </div>
 </header>
 <main>
@@ -350,5 +399,30 @@ html{background:#eee9dc}body{background:#eee9dc;color:var(--text)}
  });
 })();
 </script>
+
+<script>
+(function(){
+ const root=document.documentElement;
+ const toggle=document.querySelector('.theme-toggle');
+ const meta=document.getElementById('theme-color');
+ function applyTheme(theme){
+  const selected=theme==='dark'?'dark':'light';
+  root.setAttribute('data-theme',selected);
+  if(toggle){
+   toggle.textContent=selected==='dark'?'Day theme':'Night theme';
+   toggle.setAttribute('aria-label',selected==='dark'?'Switch to day theme':'Switch to night theme');
+   toggle.setAttribute('aria-pressed',String(selected==='dark'));
+  }
+  if(meta)meta.setAttribute('content',selected==='dark'?'#101713':'#eee9dc');
+ }
+ try{const saved=localStorage.getItem('digital-etnos-theme');if(saved==='dark'||saved==='light')applyTheme(saved);else applyTheme('light')}catch(error){applyTheme('light')}
+ if(toggle)toggle.addEventListener('click',function(){
+  const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem('digital-etnos-theme',next)}catch(error){}
+ });
+})();
+</script>
+
 </body>
 </html>
