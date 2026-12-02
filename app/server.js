@@ -107,6 +107,9 @@ app.use((req, res, next) => {
 });
 
 function sameOriginGuard(req, res, next) {
+  // Allow the explicitly public JARVISER chat endpoint from approved public frontends only.
+  // All other state-changing API routes remain same-origin protected.
+  if (req.originalUrl.startsWith("/api/ai/chat") && PUBLIC_AI_ORIGINS.has(req.get("origin"))) return next();
   // The newsroom collector is a server-to-server client authenticated by a dedicated
   // high-entropy bearer token; browser-origin checks do not apply to this private API.
   if (req.path.startsWith("/internal/newsroom/")) {
