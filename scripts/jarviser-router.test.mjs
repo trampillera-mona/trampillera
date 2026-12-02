@@ -76,3 +76,24 @@ test("JARVISER reports failure instead of fabricating a response", async () => {
   assert.equal(result.attempts[0].status,503);
   assert.equal(result.reply,undefined);
 });
+
+test("JARVISER forwards bounded multi-turn context to the selected model", async () => {
+  let sent;
+  const result = await requestAIWithFallback({
+    providers:[{provider:"test-provider",endpoint:"https://example.test/chat",model:"test-model",protocol:"chat_completions"}],
+    message:"What was the first subject?",
+    messages:[
+      {role:"user",content:"Remember this: Polar Settlement."},
+      {role:"assistant",content:"I will keep that in this session."},
+      {role:"user",content:"What was the first subject?"}
+    ],
+    systemPrompt:"system",
+    fetchImpl:async (_url,options) => {
+      sent=JSON.parse(options.body);
+      return {ok:true,json:async()=>({choices:[{message:{content:"Polar Settlement."}}]})};
+    }
+  });
+  assert.equal(result.ok,true);
+  assert.deepEqual(sent.messages.map(item=>item.role),["system","user","assistant","user"]);
+  assert.match(sent.messages[1].content,/Polar Settlement/);
+});
