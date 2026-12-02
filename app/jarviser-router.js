@@ -8,10 +8,10 @@ const timeoutSignal = ms => AbortSignal.timeout(ms);
 
 async function discoverHordeModels(config, fetchImpl) {
   const response = await fetchImpl(config.modelsEndpoint, {
-    headers: { Authorization: \`Bearer \${config.apiKey}\` },
+    headers: { Authorization: `Bearer ${config.apiKey}` },
     signal: timeoutSignal(8000)
   });
-  if (!response.ok) throw new Error(\`model_catalog_http_\${response.status}\`);
+  if (!response.ok) throw new Error(`model_catalog_http_${response.status}`);
   const payload = await response.json();
   const models = Array.isArray(payload?.data) ? payload.data : [];
   return models
@@ -44,7 +44,7 @@ export async function requestAIWithFallback({
       }
 
       const headers = { "Content-Type": "application/json" };
-      if (config.apiKey) headers.Authorization = \`Bearer \${config.apiKey}\`;
+      if (config.apiKey) headers.Authorization = `Bearer ${config.apiKey}`;
 
       const response = await fetchImpl(config.endpoint, {
         method: "POST",
