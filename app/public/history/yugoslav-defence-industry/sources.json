@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "SFRY_DEFENCE_INDUSTRY_HISTORICAL_SOURCES",
+  "editorialStatus": "RESEARCH_FOUNDATION",
+  "scope": {
+    "from": 1945,
+    "to": 1995,
+    "focus": "defence industrial capacity, procurement, technology transfer, exports, regional production network and post-1991 fragmentation"
+  },
+  "entries": [
+    {
+      "id": "LOC-COUNTRY-STUDY-1992",
+      "type": "government_reference_study",
+      "date": "1992",
+      "title": "Yugoslavia: A Country Study",
+      "publisher": "Library of Congress, Federal Research Division",
+      "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/yu/yugoslaviacountr00curt_0/yugoslaviacountr00curt_0.pdf",
+      "catalogueUrl": "https://www.loc.gov/item/91040323/",
+      "use": "1979 defence-industry law, fragmented supplier base, domestic production and procurement",
+      "caveat": "Research completed December 1990; reference study, not a post-1991 audit."
+    },
+    {
+      "id": "CIA-PRODUCTION-1968-69",
+      "type": "declassified_intelligence",
+      "date": "1968-1969 estimates",
+      "title": "Estimated Yugoslav Production of Ground Forces Equipment",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/docs/CIA-RDP85T00875R001600040005-2.pdf",
+      "use": "Contemporary estimates of small arms, artillery and selected ground equipment output",
+      "caveat": "Intelligence estimate; compare against Yugoslav production statistics and company records."
+    },
+    {
+      "id": "CIA-MAP-1991",
+      "type": "declassified_intelligence",
+      "date": "1991",
+      "title": "Yugoslavia: Military Dynamics of a Potential Civil War",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/docs/1991-03-01.pdf",
+      "use": "Map of major weapons production facilities and geographic distribution",
+      "caveat": "Map labels are broad categories and should not be treated as a complete company register."
+    },
+    {
+      "id": "CIA-INDUSTRIES-1993",
+      "type": "declassified_intelligence",
+      "date": "1993",
+      "title": "Yugoslav Defense Industries",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/docs/1993-07-01b.pdf",
+      "use": "Supply-chain disruption, regional production capacity after the breakup",
+      "caveat": "Contemporary intelligence assessment with analytical judgments."
+    },
+    {
+      "id": "CIA-BIH-1995",
+      "type": "declassified_intelligence",
+      "date": "1995",
+      "title": "Bosnia industry and defence facilities assessment",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/docs/1995-08-21B.pdf",
+      "use": "Damage, relocation of equipment and remaining industrial capacity in Bosnia and Herzegovina",
+      "caveat": "Intelligence assessment; claims about production and damage need independent corroboration."
+    },
+    {
+      "id": "FRUS-ENGINE-1985",
+      "type": "diplomatic_primary_document",
+      "date": "1985-03-09",
+      "title": "Advanced Aircraft Engine Coproduction in Yugoslavia",
+      "publisher": "US Department of State, FRUS 1981–1988, Vol. X, Document 231",
+      "url": "https://history.state.gov/historicaldocuments/frus1981-88v10/d231",
+      "use": "US-Yugoslav discussions about aircraft-engine co-production, technology transfer and safeguards",
+      "caveat": "Documents the US policy process and proposal; does not by itself prove final production volumes."
+    },
+    {
+      "id": "FRUS-ARMS-EXPORTS",
+      "type": "diplomatic_primary_document",
+      "date": "1980s",
+      "title": "FRUS document on Yugoslav arms exports and non-aligned markets",
+      "publisher": "US Department of State, FRUS 1981–1988, Vol. X, Document 238",
+      "url": "https://history.state.gov/historicaldocuments/frus1981-88v10/d238",
+      "use": "US diplomatic assessment of export markets and arms trade",
+      "caveat": "Contemporary US diplomatic estimate, not an audited Yugoslav export ledger."
+    },
+    {
+      "id": "HRCak-SFRY-MIC-2006",
+      "type": "peer_reviewed_research",
+      "date": "2006",
+      "title": "SFRY Military-Industrial Complex",
+      "authors": [
+        "Simeon Kovačev",
+        "Zdenko Matijaščić",
+        "Josip Petrović"
+      ],
+      "publisher": "Polemos: Journal of Interdisciplinary Research on War and Peace, Vol. IX, No. 17, pp. 127–204",
+      "url": "https://hrcak.srce.hr/en/clanak/26486",
+      "use": "Retrospective inventory, asset valuation and succession questions",
+      "caveat": "Authors explicitly note limited archival documentation; interpret conclusions in context of methodology and post-breakup claims."
+    },
+    {
+      "id": "SOKO-MOSTAR-2025",
+      "type": "peer_reviewed_review",
+      "date": "2025",
+      "title": "The Aviation History of Yugoslavia: Mostar’s Role in War and Industry",
+      "authors": [
+        "Remzo Dedic",
+        "Zdobyslav Goraj"
+      ],
+      "publisher": "Transactions on Aerospace Research, Vol. 278, No. 1, pp. 71–84",
+      "url": "https://sciendo.com/2/v2/download/article/10.2478/tar-2025-0004.pdf",
+      "use": "SOKO Mostar, Yugoslav aviation industry and Novi Avion programme",
+      "caveat": "Review article; cross-check plant-level and programme details with primary technical records."
+    },
+    {
+      "id": "RSL-CATALOGUE",
+      "type": "library_catalogue_gateway",
+      "date": "current catalogue",
+      "title": "Russian State Library electronic catalogue",
+      "publisher": "Russian State Library",
+      "url": "https://www.rsl.ru/elektronnye-resursy/elektronnyy-katalog/",
+      "use": "Search books, journals, dissertations, manuscripts and foreign-language holdings",
+      "caveat": "Catalogue entry point only; no specific title or holding is asserted as located by this record."
+    },
+    {
+      "id": "WIKIPEDIA-DISCOVERY",
+      "type": "discovery_index_only",
+      "date": "continuously updated",
+      "title": "Wikipedia and linked reference bibliographies",
+      "publisher": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Special:Search?search=Yugoslav+defence+industry",
+      "use": "Discover alternate spellings, company names, model names and bibliography leads",
+      "caveat": "Not an authority for publication; all claims must be traced to underlying references."
+    },
+    {
+      "id": "INS-SLAV-HISTORY-1963",
+      "type": "academic_background",
+      "date": "1963",
+      "title": "История Югославии, тома 1–2",
+      "publisher": "Издательство Академии наук СССР; Institute of Slavic Studies RAS digital record",
+      "url": "https://inslav.ru/publication/istoriya-yugoslavii-t-1-2-m-1963",
+      "use": "Broad historical and economic context",
+      "caveat": "General history, not a specialist defence-industry study."
+    }
+  ],
+  "researchQueries": [
+    "ZINVOJ Association of Yugoslav Arms and Equipment Industry membership register",
+    "Vojno-tehnički glasnik Yugoslav defence production SOKO Zastava Bratstvo FAMOS",
+    "Vojno delo Yugoslav defence industry 1970 1980",
+    "ZINVOJ 53 enterprises 80000 employees 1000 subcontractors 1990 source",
+    "Vojnotehnički institut Žarkovo annual reports Yugoslavia",
+    "Vojnoistorijski institut Yugoslav industrial mobilisation",
+    "Yugoslav arms exports non-aligned countries statistical yearbooks"
+  ],
+  "note": "This register is a curated discovery layer, not a claim that all archives or catalogues have been exhaustively searched."
+}
