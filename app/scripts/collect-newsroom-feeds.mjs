@@ -16,7 +16,7 @@ function tag(xml, name) {
   const re = new RegExp("<(?:[\\w.-]+:)?"+name+"\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?"+name+"\\s*>", "i");
   return decode(xml.match(re)?.[1] || "");
 }
-function parseFeed(xml) {
+function inferCountry(value) {\n  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();\n  const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];\n  return rules.find(([,pattern])=>pattern.test(text))?.[0]||"WB";\n}\nfunction parseFeed(xml) {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
     const title=tag(entry,"title");
@@ -29,7 +29,7 @@ function parseFeed(xml) {
     const image=entry.match(/<enclosure\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:content\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image };
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:inferCountry(title+" "+summary) };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
