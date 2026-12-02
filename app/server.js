@@ -1599,7 +1599,8 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
 
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
-app.get("/control/newsroom/",requireAuth,requireAdmin,(_req,res)=>res.sendFile(path.join(__dirname,"public/control/newsroom/index.html")));\napp.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
+app.get("/control/newsroom/",requireAuth,requireAdmin,(_req,res)=>res.sendFile(path.join(__dirname,"public/control/newsroom/index.html")));
+app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
 app.use((req,res)=>res.status(404).json({error:"Route not found."}));
