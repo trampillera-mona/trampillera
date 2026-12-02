@@ -71,13 +71,14 @@ export function publicNewsEligibility(item) {
     item.enabled === true &&
     item.rights_status === "APPROVED" &&
     item.verification_status === "VERIFIED" &&
-    item.publication_status === "PUBLISHED");
+    item.publication_status === "PUBLISHED" &&
+    typeof item.image_url === "string" && item.image_url.trim().length > 0);
 }
 
 export function normalizeReviewInput(body = {}) {
   const verification = body.verificationStatus;
   const publication = body.publicationStatus;
-  if (!["UNVERIFIED", "VERIFIED", "DISPUTED"].includes(verification)) return null;
+  if (!["UNVERIFIED", "PARTIALLY_VERIFIED", "VERIFIED", "DISPUTED"].includes(verification)) return null;
   if (!["DRAFT", "PUBLISHED", "ARCHIVED"].includes(publication)) return null;
   if (publication === "PUBLISHED" && verification !== "VERIFIED") return null;
   return {
