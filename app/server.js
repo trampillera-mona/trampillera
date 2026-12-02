@@ -651,7 +651,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
           image_source_url=CASE WHEN $10<>'' THEN $10 ELSE image_source_url END,
           image_status=CASE WHEN $11<>'' THEN $11 ELSE image_status END,updated_at=NOW() WHERE id=$1`,
           [existingId,title,summary,publishedAt,author,chosenImage,chosenOrigin,imageCredit,imageLicense,safeImageSource,
-           safeImage?"REFERENCE_LICENSED":(chosenOrigin==="GENERATED_EDITORIAL_ILLUSTRATION"?"GENERATED":"")]);
+           safeImage?(chosenOrigin==="NETWORK_REFERENCE"?"REFERENCE_LICENSED":"EDITORIAL_REVIEW"):(chosenOrigin==="GENERATED_EDITORIAL_ILLUSTRATION"?"GENERATED":"")]);
         updated++; continue;
       }
       const result=await client.query(`INSERT INTO news_items
@@ -660,7 +660,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::text[],$16,$17,$18,$19,$20,$21::jsonb,'feed-monitor')
         ON CONFLICT DO NOTHING RETURNING id`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,imageOrigin,imageCredit,imageLicense,safeImageSource,
-         safeImage?"REFERENCE_LICENSED":"PENDING",category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
+         safeImage?(imageOrigin==="NETWORK_REFERENCE"?"REFERENCE_LICENSED":"EDITORIAL_REVIEW"):"PENDING",category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
       if(result.rowCount) {
         inserted++;
         if(!safeImage) {
@@ -759,7 +759,7 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
       const generated=await client.query("UPDATE news_items SET image_url=$2,image_origin='GENERATED_EDITORIAL_ILLUSTRATION',image_status='GENERATED' WHERE id=$1 RETURNING *",[item.id,generatedUrl]);
       item=generated.rows[0];
     } else {
-      await client.query("UPDATE news_items SET image_origin='PUBLISHER_IMAGE',image_status='EDITORIAL_REVIEW' WHERE id=$1",[item.id]);
+      await client.query("UPDATE news_items SET image_origin='PUBLISHER_IMAGE',image_credit='Publisher-provided image',image_license='Rights review required',image_source_url=$2,image_status='EDITORIAL_REVIEW' WHERE id=$1",[item.id,originalUrl]);
     }
     await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED',$2,$3::jsonb)",
       [item.id,req.session.actor||"admin",JSON.stringify({sourceKey:source.rows[0].source_key,origin:"manual_admin_intake",imageOrigin:imageUrl?"PUBLISHER_IMAGE":"GENERATED_EDITORIAL_ILLUSTRATION"})]);
