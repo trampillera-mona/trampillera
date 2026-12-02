@@ -99,7 +99,7 @@ export const JARVISER_KNOWLEDGE = Object.freeze([
     source:"TRAMPILLERA engineering policy; architecture documentation rules",
     text:"TRAMPILLERA follows NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS. Distinguish repository evidence, CI evidence, live observations, model-generated analysis, plans, simulations, DEMO, UNKNOWN and UNVERIFIED. For a live claim provide the source, target, observation time and result. If evidence is missing, say so directly. UNVERIFIED does not mean FALSE."
   }
-
+  },
   {
     id:"TRP-MEDIA-002",
     title:"TRAMPILLERA MEDIA product and platform scope",
