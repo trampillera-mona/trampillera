@@ -11,6 +11,7 @@ import { resolveDatabaseSchema, buildDatabaseSearchPath, ensureDatabaseSchema } 
 import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
 import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normalizeReviewInput, validateNewsSourceUrl, normalizeLocalAudience } from "./newsroom.js";
 import crypto from "node:crypto";
+import { spawn } from "node:child_process";
 import path from "node:path";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
@@ -1598,8 +1599,29 @@ app.use((err,_req,res,_next)=>{
 
 await initializeDatabase();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
+
+// Best-effort feed refresh while the Render web process is awake; no paid cron service required.
+let newsroomFeedChild=null;
+function launchNewsroomFeedSync() {
+  if(!NEWSROOM_INGEST_TOKEN || process.env.NEWSROOM_AUTO_SYNC==="false" || newsroomFeedChild) return;
+  newsroomFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-newsroom-feeds.mjs")],{
+    env:{...process.env,NEWSROOM_API_BASE:process.env.NEWSROOM_API_BASE||"https://trampillera.com"},
+    stdio:"inherit"
+  });
+  newsroomFeedChild.on("error",error=>console.error(JSON.stringify({event:"newsroom_feed_worker_error",message:error.message})));
+  newsroomFeedChild.on("exit",(code,signal)=>{
+    console.log(JSON.stringify({event:"newsroom_feed_worker_exit",code,signal}));
+    newsroomFeedChild=null;
+  });
+}
+if(NEWSROOM_INGEST_TOKEN) {
+  launchNewsroomFeedSync();
+  const newsroomFeedTimer=setInterval(launchNewsroomFeedSync,30*60*1000);
+  newsroomFeedTimer.unref();
+}
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
+  if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
   server.close(async()=>{await pool.end();process.exit(0);});
   setTimeout(()=>process.exit(1),10000).unref();
 }
