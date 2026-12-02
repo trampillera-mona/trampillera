@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../app/public/defence-industry-live/index.html", import.meta.url), "utf8");
+const balkans = readFileSync(new URL("../app/public/defence-industry-live/balkans/index.html", import.meta.url), "utf8");
 
 test("DIL consumes the shared Classic Portal public newsroom API", () => {
   assert.match(html, /https:\/\/trampillera\.com\/api\/v1\/news/);
@@ -15,7 +16,8 @@ test("DIL consumes the shared Classic Portal public newsroom API", () => {
 });
 
 test("Balkans desk is available from the main navigation and filters the shared newsroom", () => {
-  assert.match(html, /href="#balkans">BALKANS NEWS/);
+  assert.match(html, /href="\/balkans\/">BALKANS NEWS/);
+  assert.match(html, /OPEN FULL BALKANS NEWS DESK/);
   assert.match(html, /id="balkans"/);
   assert.match(html, /id="balkansNewsItems"/);
   for (const tag of ["southern-serbia", "kosovo-metohija", "serbia", "western-balkans", "regional"]) {
@@ -42,4 +44,22 @@ test("existing six publisher RSS monitoring panels remain intact and separate", 
   assert.match(html, /api\.rss2json\.com/);
   assert.match(html, /refreshNewsFeeds\(false\)/);
   assert.match(html, /UNVERIFIED/);
+});
+
+test("dedicated Balkans News page provides multilingual interface and shared approved newsroom feed", () => {
+  assert.match(balkans, /BALKANS NEWS/);
+  assert.match(balkans, /https:\\/\\/trampillera\\.com\\/api\\/v1\\/news\\?limit=100/);
+  assert.match(balkans, /credentials:"omit"/);
+  for (const locale of ["en", "sr-Cyrl", "sr-Latn", "sq", "bs", "hr", "cnr", "mk", "sl"]) {
+    assert.ok(balkans.includes('value="' + locale + '"'), "missing language option " + locale);
+  }
+  for (const region of ["southern-serbia", "kosovo-metohija", "western-balkans", "bosnia-herzegovina", "north-macedonia"]) {
+    assert.ok(balkans.includes('data-region="' + region + '"') || balkans.includes('value="' + region + '"'), "missing regional desk " + region);
+  }
+  for (const topic of ["defence", "energy", "industry", "infrastructure", "politics", "security", "technology", "economy", "society", "science"]) {
+    assert.ok(balkans.includes('data-topic="' + topic + '"'), "missing topic desk " + topic);
+  }
+  assert.match(balkans, /UNVERIFIED/);
+  assert.match(balkans, /NO SIMULATED SUCCESS/);
+  assert.match(balkans, /OPEN FULL GOOGLE MAP/);
 });
