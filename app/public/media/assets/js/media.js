@@ -99,7 +99,7 @@
       const payload=await response.json();
       const items=Array.isArray(payload.items)?payload.items:[];
       if(!items.length){ticker.textContent="TRAMPILLERA MEDIA · FEED ONLINE · NO CURRENT HEADLINES RETURNED";ticker.dataset.feedState="online-empty";return;}
-      ticker.textContent=items.slice(0,16).map(item=>String(item.source||"Publisher")+" — "+String(item.title||"").replace(/\\s+/g," ").trim()).filter(Boolean).join("   ·   ")+"   ·   UNVERIFIED UNTIL EDITORIAL REVIEW";
+      ticker.textContent=items.slice(0,16).map(item=>String(item.source||"Publisher")+" — "+String(item.title||"").replace(/\s+/g," ").trim()).filter(Boolean).join("   ·   ")+"   ·   UNVERIFIED UNTIL EDITORIAL REVIEW";
       ticker.dataset.feedState="live";
     }catch(error){
       ticker.textContent="TRAMPILLERA MEDIA · FEED CONNECTION UNAVAILABLE · NO SIMULATED NEWS";
