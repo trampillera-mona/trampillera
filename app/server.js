@@ -106,6 +106,14 @@ app.use((req, res, next) => {
 });
 
 function sameOriginGuard(req, res, next) {
+  // The newsroom collector is a server-to-server client authenticated by a dedicated
+  // high-entropy bearer token; browser-origin checks do not apply to this private API.
+  if (req.path.startsWith("/internal/newsroom/")) {
+    const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+    const expected=process.env.NEWSROOM_INGEST_TOKEN||"";
+    if(expected && supplied.length===expected.length &&
+       crypto.timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) return next();
+  }
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (req.get("sec-fetch-site") === "cross-site") {
     return res.status(403).json({ error: "Cross-site state-changing requests are not allowed." });
@@ -615,17 +623,16 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
          country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
         VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,'',$15::jsonb,'feed-monitor')
-        ON CONFLICT(source_id,external_id) DO UPDATE SET
+        ON CONFLICT DO UPDATE SET
           title=EXCLUDED.title,summary=EXCLUDED.summary,published_at=EXCLUDED.published_at,
           author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
-        RETURNING (xmax=0) AS inserted`,
+        RETURNING id,(xmax=0) AS inserted`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
          category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,snapshot]);
       if(result.rows[0].inserted) {
         inserted++;
-        const id=await client.query("SELECT id FROM news_items WHERE source_id=$1 AND external_id=$2",[src.id,externalId]);
         await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED','feed-monitor',$2::jsonb)",
-          [id.rows[0].id,JSON.stringify({origin:"scheduled_feed_monitor",sourceKey,initialState:"UNVERIFIED/DRAFT"})]);
+          [result.rows[0].id,JSON.stringify({origin:"scheduled_feed_monitor",sourceKey,initialState:"UNVERIFIED/DRAFT"})]);
       } else updated++;
     }
     await client.query("COMMIT");
