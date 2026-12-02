@@ -184,6 +184,16 @@
       "publisher": "Vojnoizdavački zavod, Belgrade",
       "use": "Cited by the 2006 SFRY Military-Industrial Complex study as a source for the ZINVOJ industrial structure",
       "caveat": "Bibliographic lead identified in the paper's footnote; exact RSL holdings and edition details still need catalogue confirmation."
+    },
+    {
+      "id": "VTI-PODACI-NAORUZANJU",
+      "type": "official_technical_institute_bibliography",
+      "date": "series since 1977",
+      "title": "Podaci o naoružanju — monographic fact-sheet series",
+      "publisher": "Vojnotehnički institut, Belgrade",
+      "url": "https://www.vti.mod.gov.rs/fs/index.htm",
+      "use": "Technical fact sheets and monographs on domestic and foreign military equipment; useful for system specifications and tracing Yugoslav technical publications",
+      "caveat": "Current institute catalogue gateway; each historical edition and its date must be verified individually."
     }
   ],
   "researchQueries": [
