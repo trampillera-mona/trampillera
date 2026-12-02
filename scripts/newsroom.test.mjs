@@ -40,7 +40,9 @@ test("Balkan local editions use local-impact framing without collapsing language
   }
 });
 
-test("feed intake upsert predicate matches the deployed partial unique URL index", async () => {
+
+test("feed intake handles all unique-index conflicts without fragile index inference", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
-  assert.ok(server.includes("ON CONFLICT(original_url) WHERE original_url IS NOT NULL AND original_url<>'' AND publication_status<>'ARCHIVED' DO UPDATE SET"));
+  assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
+  assert.ok(server.includes("WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id"));
 });
