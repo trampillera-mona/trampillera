@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validatePilotTask, orderPilotProviders } from "../app/jarviser-pilot/server.js";
+import { validatePilotTask, orderPilotProviders } from "../app/jarviser-pilot/policy.js";
 
 test("pilot accepts only public, allowlisted simulation tasks", () => {
   const result = validatePilotTask({
