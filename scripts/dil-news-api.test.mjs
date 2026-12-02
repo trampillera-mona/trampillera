@@ -48,7 +48,7 @@ test("existing six publisher RSS monitoring panels remain intact and separate", 
 
 test("dedicated Balkans News page provides multilingual interface and shared approved newsroom feed", () => {
   assert.match(balkans, /BALKANS NEWS/);
-  assert.match(balkans, /https:\\/\\/trampillera\\.com\\/api\\/v1\\/news\\?limit=100/);
+  assert.match(balkans, /https:\/\/trampillera\\.com\/api\/v1\/news\\?limit=100/);
   assert.match(balkans, /credentials:"omit"/);
   for (const locale of ["en", "sr-Cyrl", "sr-Latn", "sq", "bs", "hr", "cnr", "mk", "sl"]) {
     assert.ok(balkans.includes('value="' + locale + '"'), "missing language option " + locale);
