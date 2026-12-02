@@ -30,6 +30,7 @@ jobs:
           npm --prefix app run check
           node --test scripts/ai-provider.test.mjs
           node --test scripts/jarviser-pilot.test.mjs
+          node --check app/jarviser-pilot/server.js
           node --test scripts/migrations.test.mjs
           node --test scripts/organization-migration.test.mjs
           node scripts/verify-preservation.mjs
