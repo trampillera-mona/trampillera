@@ -66,7 +66,10 @@ export function resolveAIProviderPool(env = process.env) {
     if (config.configured) providers.push(config);
   };
 
-  if (requested === "auto" || requested === "qwen") addConfigured("qwen");
+  if (requested === "auto") {
+    addConfigured("qwen");
+    addConfigured("openai");
+  } else if (requested === "qwen") addConfigured("qwen");
   else if (requested === "openai") addConfigured("openai");
   else return [];
 
