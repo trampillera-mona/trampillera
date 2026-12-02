@@ -6,7 +6,7 @@ export const JARVISER_KNOWLEDGE = Object.freeze([
     title:"TRAMPILLERA identity",
     status:"VERIFIED",
     source:"repository:app/server.js; repository:app/public/index.html",
-    text:"TRAMPILLERA is a federated digital ecosystem with multiple connected products and workspaces. Its public website and services are distinct from any municipal government or public administration system."
+    text:"TRAMPILLERA (Трампильера) is a federated digital ecosystem with multiple connected products and workspaces. Its public website and services are distinct from any municipal government or public administration system."
   },
   {
     id:"TRP-CORE-001",
