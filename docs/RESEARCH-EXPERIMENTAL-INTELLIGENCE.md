@@ -61,3 +61,57 @@ The catalogue may record an invitation-only lab only after its identity and acce
 ## Current scope
 
 The page is a discovery registry and architecture map. It does not connect to private systems, crawl onion services, collect darknet data, run ternary simulations, or claim university affiliation. Future work should add separate adapters for scholarly metadata, research repositories, approved datasets, simulation runtimes and experimental computing tools. Preserve provenance and reproducibility for all experiments.
+
+
+## Frontier computing and experimental paradigms
+
+- Microsoft Research BitNet b1.58: ternary model weights {-1, 0, +1}; official BitNet.cpp CPU/GPU inference and released 2.4B model. This is ternary weight quantization, not a general three-valued logic engine.
+- Tsetlin Machines: automata-based machine learning using teams of Tsetlin automata and propositional clauses. Keep it separate from neural networks and from balanced ternary arithmetic.
+- Intel Loihi 2 / INRC: neuromorphic hardware access is application-based. Research Member PIs must be affiliated with an established research organization and submit a project proposal. Affiliate membership does not provide hardware access.
+- Intel Lava: public Lava repositories were archived in May 2026. Keep as a legacy research reference, not an assumed actively maintained stack.
+- Liquid AI: Liquid Foundation Models and decision models; open-weight licensing, hosted API prices and trial credits are separate. Current pricing advertises $2 API credit for each new organization; verify before relying on it.
+- Hyperdimensional Computing / Vector Symbolic Architectures: high-dimensional vector representations for compositional and robust computing.
+- Memcomputing / memristor logic: distinguish physical-device experiments, mathematical models and software simulations.
+- CfC / Neural ODE / liquid time-constant networks: related but distinct continuous-time and dynamical neural model families.
+
+## Academic compute and model access
+
+- NERSC: national-lab compute allocations require a PI account and a qualifying application/allocation track; not a public inference API.
+- EuroHPC LUMI: resources are allocated to projects; users need membership in a granted project. Calls and eligibility depend on country, track and current deadlines.
+- Allen Institute for AI (AI2): OLMo/Molmo open research assets; hosted API access is provided through inference partners and is billed. Open weights and self-hosting are separate.
+- Hugging Face: model/dataset discovery and inference-provider routing. Current official pricing documentation should be checked at integration time; it may change. The current pricing page states Free users have no included monthly Inference Provider credits, unlike older documentation snapshots that listed a small credit.
+- Stanford CRFM / FrugalGPT: research on model routing and cost-quality cascades; FrugalGPT is not a hosted API.
+- EleutherAI, LAION and Open Assistant: open research communities, model families and datasets; community membership does not imply a compute allocation.
+- Together and Lambda academic credits: treat as application-based research programs, never as guaranteed account entitlements.
+
+## Decentralized compute and inference networks
+
+- Akash Network: decentralized marketplace for container and GPU compute. Deployments use provider bids and leases and incur cost; not inherently free inference.
+- Bittensor: incentive-based subnets that may offer inference, compute, storage or other digital commodities. Evaluate each subnet, provider, endpoint, quality, token economics and data-handling terms independently. Do not describe the whole network as a free API.
+
+## Verified access classes
+
+Use these classes in the registry:
+- OPEN_WEIGHTS: weights available under a stated license; local compute is still required.
+- PUBLIC_API_PAID: public API with metered or subscription billing.
+- PROMOTIONAL_CREDIT: limited credit for eligible new organizations/accounts.
+- ACADEMIC_ALLOCATION: compute granted after a research proposal or institutional application.
+- HARDWARE_RESEARCH_ACCESS: physical or cloud hardware access after project approval.
+- DECENTRALIZED_MARKETPLACE: compute leased from independent providers, with price and trust checks.
+- RESEARCH_TOOLKIT: software or papers, not a hosted API.
+- LEGACY_ARCHIVED: retained for reproducibility/history but no longer actively maintained by the original project.
+
+## Research references
+
+- Microsoft BitNet: https://github.com/microsoft/BitNet
+- BitNet b1.58 model: https://huggingface.co/microsoft/BitNet-b1.58-2B-4T
+- Intel INRC application: https://intel-ncl.atlassian.net/wiki/spaces/INRC/pages/1784807425/Joining+the+Intel+Neuromorphic+Research+Community
+- Lava archived status: https://github.com/lava-nc/lava
+- Liquid AI pricing: https://www.liquid.ai/pricing
+- NERSC access: https://www.nersc.gov/users/become-a-nersc-user/working-with-us
+- LUMI research access: https://lumi-supercomputer.eu/info-for-researchers/
+- Hugging Face inference pricing: https://huggingface.co/docs/inference-providers/en/pricing
+- AI2 model API: https://docs.allenai.org/quick_start/apis/
+- Akash GPU compute: https://akash.network/docs/learn/core-concepts/gpu-deployments/
+- Bittensor: https://www.bittensor.com/docs
+
