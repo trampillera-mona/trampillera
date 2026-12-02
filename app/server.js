@@ -9,7 +9,7 @@ import { S3Client, PutObjectCommand, GetObjectCommand, HeadBucketCommand } from 
 import { runMigrations } from "./migrations.js";
 import { resolveDatabaseSchema, buildDatabaseSearchPath, ensureDatabaseSchema } from "./db-schema.js";
 import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
-import { NEWS_CATEGORIES, NEWS_REGIONS, normalizeReviewInput, validateNewsSourceUrl } from "./newsroom.js";
+import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normalizeReviewInput, validateNewsSourceUrl, normalizeLocalAudience } from "./newsroom.js";
 import crypto from "node:crypto";
 import path from "node:path";
 import { createReadStream } from "node:fs";
@@ -537,10 +537,14 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const offset = Math.max(0, Number.parseInt(req.query.offset,10) || 0);
   const category = typeof req.query.category === "string" && NEWS_CATEGORIES.includes(req.query.category) ? req.query.category : "";
   const region = typeof req.query.region === "string" && NEWS_REGIONS.includes(req.query.region) ? req.query.region : "";
+  const country = typeof req.query.country === "string" && NEWS_COUNTRIES.includes(req.query.country.toUpperCase()) ? req.query.country.toUpperCase() : "";
+  const language = typeof req.query.language === "string" && NEWS_LANGUAGES.includes(req.query.language) ? req.query.language : "";
   const values = [];
   const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
-  if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
+  if (region) { values.push(region); filters.push(`${values.length} = ANY(i.region_tags)`); }
+  if (country) { values.push(country); filters.push(`i.country_code=${values.length}`); }
+  if (language) { values.push(language); filters.push(`i.language_code=${values.length}`); }
   values.push(limit,offset);
   const result = await pool.query(`
     SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
@@ -602,7 +606,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const date=item?.publishedAt ? new Date(item.publishedAt) : null;
       const publishedAt=date && Number.isFinite(date.getTime()) ? date : null;
       const countryCode=src.country_code==="WB" ? "WB" : src.country_code;
-      const audienceMode=["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO"].includes(countryCode) ? "LOCAL_IMPACT" : "INTERNATIONAL_CONTEXT";
+      const audienceMode=normalizeLocalAudience(countryCode);
       const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
       const result=await client.query(`INSERT INTO news_items
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
@@ -638,7 +642,7 @@ app.get("/api/control/newsroom/overview", asyncRoute(async (_req,res) => {
   res.json({sources:sources.rows[0],items:items.rows[0],ingestion:"MANUAL_INTAKE_ONLY",automaticFeedSync:"NOT_CONFIGURED"});
 }));
 app.get("/api/control/newsroom/sources", asyncRoute(async (_req,res) => {
-  const r=await pool.query("SELECT id,source_key,name,publisher_url,feed_url,source_type,enabled,rights_status,attribution_required,terms_url,rights_notes,created_at,updated_at FROM news_sources ORDER BY name");
+  const r=await pool.query("SELECT id,source_key,name,publisher_url,feed_url,source_type,enabled,rights_status,attribution_required,terms_url,rights_notes,country_code,region_name,language_code,monitor_enabled,created_at,updated_at FROM news_sources ORDER BY country_code,name");
   res.json({items:r.rows});
 }));
 app.post("/api/control/newsroom/sources", asyncRoute(async (req,res) => {
