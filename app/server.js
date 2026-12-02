@@ -619,7 +619,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
           author=EXCLUDED.author,image_url=EXCLUDED.image_url,updated_at=NOW()
         RETURNING (xmax=0) AS inserted`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         category,regionTags,countryCode,src.region_name,src.language_code,audienceMode,snapshot]);
+         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,snapshot]);
       if(result.rows[0].inserted) {
         inserted++;
         const id=await client.query("SELECT id FROM news_items WHERE source_id=$1 AND external_id=$2",[src.id,externalId]);
