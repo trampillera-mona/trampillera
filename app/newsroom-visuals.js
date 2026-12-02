@@ -24,7 +24,10 @@ export function selectCommonsImage(pages, storyTitle) {
     const info = page.imageinfo?.[0];
     const meta = info?.extmetadata || {};
     const license = meta.LicenseShortName?.value || "";
-    if (!info?.thumburl || !isReusableCommonsLicense(license)) continue;
+    if (!info?.thumburl || !info?.descriptionurl || !isReusableCommonsLicense(license)) continue;
+    let thumb, description;
+    try { thumb=new URL(info.thumburl); description=new URL(info.descriptionurl); } catch { continue; }
+    if (thumb.protocol!=="https:" || description.protocol!=="https:") continue;
     const imageTitle = String(page.title || "").replace(/^File:/i,"").toLowerCase();
     const score = [...tokens].filter(token=>imageTitle.includes(token)).length;
     if (score < 1) continue;
