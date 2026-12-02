@@ -62,6 +62,7 @@ test("JARVISER falls through from OVH to an available AI Horde worker", async ()
   const payload = JSON.parse(request.options.body);
   assert.deepEqual(payload.models,["worker/model-a"]);
   assert.equal(payload.messages[0].role,"system");
+  assert.equal(payload.max_tokens,1800);
   assert.equal(payload.messages[1].content,"hello");
 });
 
