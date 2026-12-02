@@ -5,10 +5,11 @@ export function validatePilotTask(input) {
   const title = typeof input.title === "string" ? input.title.trim().slice(0,160) : "";
   const prompt = typeof input.prompt === "string" ? input.prompt.trim().slice(0,6000) : "";
   const taskType = typeof input.task_type === "string" ? input.task_type.trim().toUpperCase() : "";
-  const classification = typeof input.classification === "string" ? input.classification.trim().toUpperCase() : "PUBLIC";
+  const classification = typeof input.classification === "string" ? input.classification.trim().toUpperCase() : "";
   if (!title) return { valid:false, error:"title_required" };
   if (!prompt) return { valid:false, error:"prompt_required" };
   if (!TASK_TYPES.has(taskType)) return { valid:false, error:"task_type_not_allowed" };
+  if (!classification) return { valid:false, error:"classification_required" };
   if (classification !== "PUBLIC") return { valid:false, error:"pilot_accepts_public_data_only" };
   return { valid:true, value:{ title, prompt, task_type:taskType, classification:"PUBLIC" } };
 }
