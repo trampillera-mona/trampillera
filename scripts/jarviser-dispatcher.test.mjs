@@ -22,7 +22,7 @@ test("routes weather follow-up to live weather using the prior location",async()
     if(url.includes("geocoding-api")) return {ok:true,json:async()=>({results:[{name:"Белград",admin1:"Central Serbia",country:"Serbia",latitude:44.8,longitude:20.4}]})};
     return {ok:true,json:async()=>({current:{time:"2026-12-02T20:00",temperature_2m:4,apparent_temperature:1,relative_humidity_2m:70,precipitation:0,weather_code:0,wind_speed_10m:8}})};
   };
-  const result=await dispatchJARVISERRequest({message:"А на данный момент?",messages:[{role:"user",content:"Какая погода в Белграде?"}],fetchImpl});
+  const result=await dispatchJARVISERRequest({message:"А на данный момент?",messages:[{role:"user",content:"Какая погода в Белграде?"},{role:"user",content:"А на данный момент?"}],fetchImpl});
   assert.equal(result.intent,"WEATHER");
   assert.match(result.directReply,/Белград/);
   assert.equal(calls.length,2);
