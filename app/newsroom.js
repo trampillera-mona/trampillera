@@ -94,11 +94,12 @@ export function extractNewsImage(html, articleUrl) {
   let article;
   try { article = new URL(articleUrl); } catch { return ""; }
   if (article.protocol !== "https:" || article.username || article.password) return "";
-  const tags = String(html || "").match(/<meta\\b[^>]*>/gi) || [];
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     const attrs = {};
-    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
-      attrs[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
+    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g)) {
+      const raw = match[2] || "";
+      attrs[match[1].toLowerCase()] = raw.replace(/^["']|["']$/g, "");
     }
     const key = String(attrs.property || attrs.name || "").toLowerCase();
     if (!["og:image","og:image:url","twitter:image","twitter:image:src"].includes(key)) continue;
