@@ -40,7 +40,10 @@ function parseFeed(xml, fallbackCountry="WB") {
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
     const countryCode=isInternationalFeedItem(title,summary,link)?"INT":inferNewsCountry(title+" "+summary,fallbackCountry);
     const audienceMode=countryCode==="WB"?"REGIONAL_CONTEXT":(["INT"].includes(countryCode)?"INTERNATIONAL_CONTEXT":"LOCAL_IMPACT");
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image,
+      imageOrigin:image?"PUBLISHER_IMAGE":"UNKNOWN",imageCredit:image?"Publisher-provided feed image":"",
+      imageLicense:image?"Rights review required":"",imageSourceUrl:image?link:"",
+      countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
