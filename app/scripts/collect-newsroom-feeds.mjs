@@ -19,7 +19,8 @@ function tag(xml, name) {
 function inferCountry(value) {
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const rules=[["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac/],["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla/],["ME",/montenegro|podgorica|niksic|bar, montenegro/],["HR",/croatia|zagreb|split|rijeka|osijek/],["AL",/albania|tirana|durres|shkoder|vlore/],["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],["SI",/slovenia|ljubljana|maribor|koper/],["BG",/bulgaria|sofia|plovdiv|varna/],["RO",/romania|bucharest|cluj|timisoara|iasi/]];
-  return rules.find(([,pattern])=>pattern.test(text))?.[0]||"";
+  const matches=rules.filter(([,pattern])=>pattern.test(text));
+  return matches.length===1?matches[0][0]:"";
 }
 function classifyCategory(value) {
   const t=String(value||"").toLowerCase();
@@ -27,6 +28,7 @@ function classifyCategory(value) {
   return rules.find(([,pattern])=>pattern.test(t))?.[0]||"international-events";
 }
 function regionTag(country) { return ({RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",WB:"western-balkans"})[country]||"western-balkans"; }
+function regionName(country) { return ({RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",WB:"Western Balkans"})[country]||"Western Balkans"; }
 function parseFeed(xml, fallbackCountry="WB") {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
@@ -40,7 +42,7 @@ function parseFeed(xml, fallbackCountry="WB") {
     const image=entry.match(/<enclosure\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:content\b[^>]*url=["']([^"']+)["']/i)?.[1] ||
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:inferCountry(title+" "+summary)||fallbackCountry, category:classifyCategory(title+" "+summary), regionTags:[regionTag(inferCountry(title+" "+summary)||fallbackCountry)] };
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode:inferCountry(title+" "+summary)||fallbackCountry, regionName:regionName(inferCountry(title+" "+summary)||fallbackCountry), category:classifyCategory(title+" "+summary), regionTags:[regionTag(inferCountry(title+" "+summary)||fallbackCountry)] };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
