@@ -21,7 +21,7 @@ export function normalizeLocalAudience(countryCode) {
 }
 
 export function inferNewsCountry(value, fallbackCountry = "INT") {
-  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const rules=[
     ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
     ["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],
