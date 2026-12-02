@@ -90,6 +90,23 @@
   const closeNavigation = () => { document.body.classList.remove("nav-open"); $("#mobile-menu").setAttribute("aria-expanded","false"); $("#mobile-menu").setAttribute("aria-label","Open navigation"); $("#nav-scrim").hidden=true; };
   const pageFor = id => routeMap.get(id) || routeMap.get("home");
 
+  async function refreshMediaFeed(){
+    const ticker=$("#ticker-copy");
+    if(!ticker)return;
+    try{
+      const response=await fetch("https://trampillera-media-feedbridge.onrender.com/api/articles",{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const payload=await response.json();
+      const items=Array.isArray(payload.items)?payload.items:[];
+      if(!items.length){ticker.textContent="TRAMPILLERA MEDIA · FEED ONLINE · NO CURRENT HEADLINES RETURNED";ticker.dataset.feedState="online-empty";return;}
+      ticker.textContent=items.slice(0,16).map(item=>String(item.source||"Publisher")+" — "+String(item.title||"").replace(/\\s+/g," ").trim()).filter(Boolean).join("   ·   ")+"   ·   UNVERIFIED UNTIL EDITORIAL REVIEW";
+      ticker.dataset.feedState="live";
+    }catch(error){
+      ticker.textContent="TRAMPILLERA MEDIA · FEED CONNECTION UNAVAILABLE · NO SIMULATED NEWS";
+      ticker.dataset.feedState="offline";
+    }
+  }
+
   function renderSidebar(){
     const host=$("#vertical-nav");host.innerHTML="";
     groups.forEach(group=>{
@@ -161,6 +178,7 @@
     $("#ticker-copy").textContent=locale==="RU"?"ПУСТАЯ ОБОЛОЧКА · КОНТЕНТ НЕ ПОДКЛЮЧЁН · ОСНОВА СИСТЕМЫ":"EMPTY FRAMEWORK · CONTENT NOT CONNECTED · SYSTEM FOUNDATION";
     $("#theme-toggle").title=t("theme");$("#language-open").title=t("language");$("#search-open").title=t("search");
     navigate(currentRoute,false);
+    refreshMediaFeed();
   }
 
   function setTheme(theme){
