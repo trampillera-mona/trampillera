@@ -29,6 +29,7 @@ const cityTeam=readFileSync(new URL("../app/public/city/team/index.html",import.
 const controlTeam=readFileSync(new URL("../app/public/control/team/index.html",import.meta.url),"utf8");
 const server=readFileSync(new URL("../app/server.js",import.meta.url),"utf8");
 const aiProvider=readFileSync(new URL("../app/ai-provider.js",import.meta.url),"utf8");
+const aiRouter=readFileSync(new URL("../app/jarviser-router.js",import.meta.url),"utf8");
 const compose=readFileSync(new URL("../docker-compose.yml",import.meta.url),"utf8");
 const envExample=readFileSync(new URL("../.env.example",import.meta.url),"utf8");
 for (const route of ["/city/workspace/","/city/campus/","/city/multiverse/","/city/team/"]) assert.ok(city.includes(route),"ITY CITY launcher missing "+route);
@@ -70,9 +71,10 @@ assert.ok(server.includes('externalIntegrations:"UNKNOWN"') && server.includes('
 assert.ok(aiProvider.includes('env.AI_PROVIDER || "qwen"'),"Qwen must be the default AI provider");
 assert.ok(aiProvider.includes("env.QWEN_API_KEY") && aiProvider.includes("env.QWEN_API_URL"),"Qwen credentials and endpoint must be read only by the server");
 assert.ok(server.includes('from "./ai-provider.js"'),"server must use the isolated AI provider module");
-assert.ok(server.includes("AbortSignal.timeout(30_000)"),"AI provider calls must have a bounded timeout");
+assert.ok(aiRouter.includes("AbortSignal.timeout(ms)") && aiRouter.includes("45000") && aiRouter.includes("25000"),"AI provider calls must have bounded provider-specific timeouts");
 assert.ok(server.includes("limit:12"),"AI requests must have a dedicated rate limit");
-assert.ok(server.includes("extractAIReply(data,config.protocol)"),"AI response parsing must be normalized by provider protocol");
+assert.ok(aiRouter.includes("extractAIReply(data, config.protocol)"),"AI response parsing must be normalized by provider protocol");
+assert.ok(server.includes("requestAIWithFallback") && server.includes("resolveAIProviderPool()"),"Control Plane JARVISER must use the governed provider pool");
 assert.ok(server.includes("qwen.model-studio"),"Qwen must exist in the model provider catalogue");
 assert.ok(compose.includes("QWEN_API_KEY") && compose.includes("QWEN_API_URL"),"Docker Compose must pass Qwen configuration to the server");
 assert.ok(envExample.includes("AI_PROVIDER=qwen") && envExample.includes("QWEN_API_KEY"),"environment example must document Qwen-first configuration");
