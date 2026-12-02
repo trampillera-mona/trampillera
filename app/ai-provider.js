@@ -96,10 +96,11 @@ export function resolveAIProviderPool(env = process.env) {
 }
 
 export function getAIProviderPoolStatus(env = process.env) {
+  const preferred = textValue(env.AI_PROVIDER || "qwen",32).toLowerCase() || "qwen";
   const providers = resolveAIProviderPool(env);
   return providers.length
-    ? `model pool · ${providers.map(item => item.provider).join(" → ")}`
-    : `model pool · no configured routes`;
+    ? `${preferred} · model pool → ${providers.map(item => item.provider).join(" → ")}`
+    : `${preferred} · model pool · no configured routes`;
 }
 
 export function getAIProviderStatus(config = resolveAIProviderConfig()) {
