@@ -106,6 +106,14 @@ app.use((req, res, next) => {
 });
 
 function sameOriginGuard(req, res, next) {
+  // The newsroom collector is a server-to-server client authenticated by a dedicated
+  // high-entropy bearer token; browser-origin checks do not apply to this private API.
+  if (req.path.startsWith("/internal/newsroom/")) {
+    const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+    const expected=process.env.NEWSROOM_INGEST_TOKEN||"";
+    if(expected && supplied.length===expected.length &&
+       crypto.timingSafeEqual(Buffer.from(supplied),Buffer.from(expected))) return next();
+  }
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (req.get("sec-fetch-site") === "cross-site") {
     return res.status(403).json({ error: "Cross-site state-changing requests are not allowed." });
