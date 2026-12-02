@@ -20,6 +20,40 @@ export function normalizeLocalAudience(countryCode) {
   return "INTERNATIONAL_CONTEXT";
 }
 
+export function inferNewsCountry(value, fallbackCountry = "INT") {
+  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const rules=[
+    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
+    ["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],
+    ["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla|gorazde/],
+    ["ME",/montenegro|podgorica|niksic|bar, montenegro/],
+    ["HR",/croatia|zagreb|split|rijeka|osijek/],
+    ["AL",/albania|tirana|durres|shkoder|vlore/],
+    ["MK",/north macedonia|skopje|bitola|tetovo|ohrid/],
+    ["SI",/slovenia|ljubljana|maribor|koper/],
+    ["BG",/bulgaria|sofia|plovdiv|varna/],
+    ["RO",/romania|bucharest|cluj|timisoara|iasi/],
+    ["GR",/greece|athens|thessaloniki|patras|larissa/],
+    ["TR",/turkey|turkiye|istanbul|edirne|kirklareli/]
+  ];
+  const matches=rules.filter(([,pattern])=>pattern.test(text));
+  return matches.length===1?matches[0][0]:fallbackCountry;
+}
+
+export function isInternationalFeedItem(title, summary, originalUrl) {
+  let pathname="";
+  try { pathname=new URL(originalUrl).pathname.toLowerCase(); } catch {}
+  const internationalPath=/(^|\/)(svet|svijet|world|international|global)(\/|$)/.test(pathname);
+  const internationalSection=/(^|[\\s:/-])(svet|svijet|world news|international news|global news)([\\s:/-]|$)/i.test(String(title||"")+" "+String(summary||""));
+  return internationalPath || internationalSection;
+}
+
+export function buildLocalRelevance(audienceMode) {
+  if (audienceMode==="LOCAL_IMPACT") return "EDITORIAL ASSESSMENT PENDING: assess local employment, public spending, procurement, infrastructure, safety, environment and municipal impact. Do not infer impact from the headline alone.";
+  if (audienceMode==="REGIONAL_CONTEXT") return "REGIONAL ASSESSMENT PENDING: assess cross-border effects, supply chains, transport, energy links and regional cooperation. Country-specific impacts must be separated.";
+  return "INTERNATIONAL CONTEXT: assess relevance to Balkan countries before local framing. Do not assign a local impact without evidence.";
+}
+
 export function validateNewsSourceUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
@@ -37,18 +71,56 @@ export function publicNewsEligibility(item) {
     item.enabled === true &&
     item.rights_status === "APPROVED" &&
     item.verification_status === "VERIFIED" &&
-    item.publication_status === "PUBLISHED");
+    item.publication_status === "PUBLISHED" &&
+    typeof item.image_url === "string" && item.image_url.trim().length > 0);
 }
 
 export function normalizeReviewInput(body = {}) {
   const verification = body.verificationStatus;
   const publication = body.publicationStatus;
-  if (!["UNVERIFIED", "VERIFIED", "DISPUTED"].includes(verification)) return null;
+  if (!["UNVERIFIED", "PARTIALLY_VERIFIED", "VERIFIED", "DISPUTED"].includes(verification)) return null;
   if (!["DRAFT", "PUBLISHED", "ARCHIVED"].includes(publication)) return null;
   if (publication === "PUBLISHED" && verification !== "VERIFIED") return null;
+  const verificationNotes = typeof body.verificationNotes === "string" ? body.verificationNotes.trim().slice(0, 5000) : "";
+  if (verification === "PARTIALLY_VERIFIED" && !verificationNotes) return null;
   return {
     verificationStatus: verification,
     publicationStatus: publication,
-    verificationNotes: typeof body.verificationNotes === "string" ? body.verificationNotes.trim().slice(0, 5000) : ""
+    verificationNotes
   };
+}
+
+export function extractNewsImage(html, articleUrl) {
+  let article;
+  try { article = new URL(articleUrl); } catch { return ""; }
+  if (article.protocol !== "https:" || article.username || article.password) return "";
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g)) {
+      const raw = match[2] || "";
+      attrs[match[1].toLowerCase()] = raw.replace(/^["']|["']$/g, "");
+    }
+    const key = String(attrs.property || attrs.name || "").toLowerCase();
+    if (!["og:image","og:image:url","twitter:image","twitter:image:src"].includes(key)) continue;
+    try {
+      const image = new URL(attrs.content || "", article);
+      if (image.protocol === "https:" && !image.username && !image.password) return image.href;
+    } catch {}
+  }
+  return "";
+}
+
+export function isPublisherArticleUrl(articleUrl, publisherUrl) {
+  try {
+    const article = new URL(articleUrl);
+    const publisher = new URL(publisherUrl);
+    if (article.protocol !== "https:" || publisher.protocol !== "https:" ||
+        article.username || article.password || publisher.username || publisher.password) return false;
+    const a = article.hostname.toLowerCase();
+    const p = publisher.hostname.toLowerCase();
+    return a === p || a.endsWith("." + p) || p.endsWith("." + a);
+  } catch {
+    return false;
+  }
 }

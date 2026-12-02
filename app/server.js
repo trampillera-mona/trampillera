@@ -549,7 +549,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const country = typeof req.query.country === "string" && NEWS_COUNTRIES.includes(req.query.country.toUpperCase()) ? req.query.country.toUpperCase() : "";
   const language = typeof req.query.language === "string" && NEWS_LANGUAGES.includes(req.query.language) ? req.query.language : "";
   const values = [];
-  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","s.enabled=TRUE","s.rights_status='APPROVED'"];
+  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","i.image_url <> ''","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
   if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
   if (country) { values.push(country); filters.push(`i.country_code=$${values.length}`); }
@@ -586,7 +586,7 @@ function requireNewsroomIngestToken(req,res,next) {
   next();
 }
 app.get("/api/internal/newsroom/sources", requireNewsroomIngestToken, asyncRoute(async (_req,res) => {
-  const r=await pool.query(`SELECT source_key,name,feed_url,country_code,region_name,language_code
+  const r=await pool.query(`SELECT source_key,name,publisher_url,feed_url,country_code,region_name,language_code
     FROM news_sources WHERE monitor_enabled=TRUE ORDER BY country_code,name`);
   res.json({items:r.rows});
 }));
@@ -627,10 +627,10 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const result=await client.query(`INSERT INTO news_items
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
          country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,'',$15::jsonb,'feed-monitor')
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,$15,$16::jsonb,'feed-monitor')
         ON CONFLICT DO NOTHING RETURNING id`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,snapshot]);
+         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
       if(result.rowCount) {
         inserted++;
         await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED','feed-monitor',$2::jsonb)",
@@ -704,11 +704,11 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   try { parsedOriginal=new URL(originalUrl); } catch {}
   let parsedImage=null;
   if(imageUrl) { try { parsedImage=new URL(imageUrl); } catch {} }
-  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
+  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !imageUrl || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
      parsedOriginal.username || parsedOriginal.password || !NEWS_CATEGORIES.includes(category) ||
      (imageUrl && (!parsedImage || parsedImage.protocol!=="https:" || parsedImage.username || parsedImage.password)) ||
      (publishedAt && !Number.isFinite(publishedAt.getTime()))) {
-    return res.status(400).json({error:"Invalid candidate. Supply a source, title, HTTPS original URL, supported category and valid optional date/image URL."});
+    return res.status(400).json({error:"A publication candidate requires a source, title, HTTPS original URL, supported category, valid date and HTTPS image URL."});
   }
   const source=await pool.query("SELECT id,source_key FROM news_sources WHERE id=$1",[sourceId]);
   if(!source.rowCount) return res.status(404).json({error:"Registered source not found."});
@@ -735,13 +735,13 @@ app.post("/api/control/newsroom/items/:id/review", asyncRoute(async (req,res) =>
   const client=await pool.connect();
   try {
     await client.query("BEGIN");
-    const existing=await client.query(`SELECT i.id,i.source_id,s.source_key,s.enabled,s.rights_status
+    const existing=await client.query(`SELECT i.id,i.source_id,i.image_url,s.source_key,s.enabled,s.rights_status
       FROM news_items i JOIN news_sources s ON s.id=i.source_id WHERE i.id=$1 FOR UPDATE OF i`,[req.params.id]);
     if(!existing.rowCount) { await client.query("ROLLBACK"); return res.status(404).json({error:"News item not found."}); }
     const item=existing.rows[0];
-    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED")) {
+    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED" || !item.image_url)) {
       await client.query("ROLLBACK");
-      return res.status(409).json({error:"Publishing is blocked until the source is enabled and its rights status is APPROVED."});
+      return res.status(409).json({error:"Publishing requires an enabled source, APPROVED rights and a verified image URL."});
     }
     const actor=req.session.actor||"admin";
     const r=await client.query(`UPDATE news_items SET verification_status=$2,publication_status=$3,
@@ -764,15 +764,13 @@ app.post("/api/control/newsroom/items/:id/review", asyncRoute(async (req,res) =>
 }));
 app.get("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   const status=typeof req.query.status==="string"?req.query.status.toUpperCase():"";
-  const validStatuses=["UNVERIFIED","VERIFIED","DISPUTED","DRAFT","PUBLISHED","ARCHIVED"];
+  const validStatuses=["UNVERIFIED","PARTIALLY_VERIFIED","VERIFIED","DISPUTED","DRAFT","PUBLISHED","ARCHIVED"];
   const where=validStatuses.includes(status) ? "WHERE i.verification_status=$1 OR i.publication_status=$1" : "";
   const values=where?[status]:[];
   const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,i.category,i.region_tags,
-    i.country_code,i.region_name,i.language_code,i.audience_mode,i.local_relevance,
-    i.verification_status,i.publication_status,i.verification_notes,i.created_at,
-    s.name AS source_name,s.publisher_url AS source_url,s.enabled AS source_enabled,s.rights_status
+    i.verification_status,i.publication_status,i.verification_notes,i.created_at,s.name AS source_name,s.enabled AS source_enabled,s.rights_status
     FROM news_items i JOIN news_sources s ON s.id=i.source_id ${where}
-    ORDER BY i.created_at DESC LIMIT 500`,values);
+    ORDER BY i.created_at DESC LIMIT 200`,values);
   res.json({items:r.rows});
 }));
 
@@ -1599,7 +1597,6 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
 
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
-app.get("/control/newsroom/",requireAuth,requireAdmin,(_req,res)=>res.sendFile(path.join(__dirname,"public/control/newsroom/index.html")));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
