@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2ebdd">
+<meta name="theme-color" content="#e8ddc9">
 <meta name="description" content="TRAMPILLERA CAPITAL — editorial economic intelligence, opportunity discovery and federated business development.">
 <title>TRAMPILLERA CAPITAL — Global Economic Atlas</title>
 <style>
@@ -75,6 +75,52 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
  .hero-aside{padding:18px}
  .map-art{background-size:auto,42px 42px,42px 42px}
 }
+
+
+/* CAPITAL WARM IVORY, SCARLET & TACTILE PAPER v1.3 */
+:root{
+ --paper:#e8ddc9;
+ --paper2:#d9cbb2;
+ --paper3:#f0e7d7;
+ --ink:#28221f;
+ --ink2:#494039;
+ --muted:#75695d;
+ --line:#c7b79f;
+ --line2:#ad9b81;
+ --terra:#a7192d;
+ --terra2:#851326;
+ --surface:#eee3d0;
+ --surface2:#dfd0b8;
+ --paper-grain:rgba(76,52,31,.075);
+}
+:root[data-theme=night]{
+ --paper:#25201d;
+ --paper2:#332923;
+ --paper3:#1d1917;
+ --ink:#f0e5d3;
+ --ink2:#d5c6b1;
+ --muted:#aa9985;
+ --line:#514238;
+ --line2:#705a49;
+ --terra:#cf5965;
+ --terra2:#e1787d;
+ --gold:#c7a16a;
+ --surface:#2d2521;
+ --surface2:#392d26;
+ --paper-grain:rgba(239,220,193,.045);
+}
+body{
+ background-color:var(--paper);
+ background-image:
+  radial-gradient(ellipse at 16% 12%,rgba(255,250,235,.34),transparent 42%),
+  radial-gradient(ellipse at 82% 76%,rgba(111,78,45,.055),transparent 48%),
+  repeating-linear-gradient(0deg,transparent 0 2px,var(--paper-grain) 2px 3px),
+  repeating-linear-gradient(91deg,transparent 0 4px,rgba(104,77,48,.018) 4px 5px);
+}
+.topline,.live{background:var(--terra)}
+.hero h1 em,.brand-name span,.footer-brand span,.kicker,.section-no,.card-top{color:var(--terra)}
+.nav a:hover,.nav a:focus,.tool-btn:hover,.lang-select:hover{border-color:var(--terra)}
+.btn-primary:hover{background:var(--terra);border-color:var(--terra)}
 
 </style>
 </head>
