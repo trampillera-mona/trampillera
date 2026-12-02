@@ -627,10 +627,10 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const result=await client.query(`INSERT INTO news_items
         (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
          country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,'',$15::jsonb,'feed-monitor')
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,$15,$16::jsonb,'feed-monitor')
         ON CONFLICT DO NOTHING RETURNING id`,
         [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,snapshot]);
+         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
       if(result.rowCount) {
         inserted++;
         await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED','feed-monitor',$2::jsonb)",
