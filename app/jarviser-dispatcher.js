@@ -3,11 +3,11 @@ import { JARVISER_KNOWLEDGE } from "./jarviser-knowledge.js";
 const clean = (value, max=240) => typeof value === "string" ? value.trim().slice(0,max) : "";
 const tokenize = value => (String(value||"").toLowerCase().match(/[a-zа-яё0-9]{3,}/giu)||[]);
 const WEATHER_WORDS = /(weather|forecast|temperature|погод|температур|осадк|ветер|карпат)/i;
-const NEWS_WORDS = /(news|headlines|latest stories|новост|сводк|заголовк|медиа)/i;
+const NEWS_WORDS = /(latest news|latest headlines|breaking news|news today|последние новости|сводка новостей|новостная лента|покажи новости|заголовки новостей|что произошло сегодня)/i;
 const STATUS_WORDS = /(status|health|ready|uptime|operational|работает|состояни|здоров|доступн|сейчас|на данный момент)/i;
 const FOLLOW_UP_WORDS = /^(а\s*)?(сейчас|на данный момент|в данный момент|теперь|а сейчас|что сейчас|и сейчас)[?!.,\s]*$/i;
 
-export function retrieveJARVISERKnowledge(query, limit=6) {
+export function retrieveJARVISERKnowledge(query, limit=12) {
   const terms = [...new Set(tokenize(query))];
   const ranked = JARVISER_KNOWLEDGE.map(item => {
     const haystack = tokenize(item.title + " " + item.text);
