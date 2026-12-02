@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { isReusableCommonsLicense, selectCommonsImage, visualSearchTerms, buildEditorialVisualSvg } from "../app/newsroom-visuals.js";
 import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES, extractNewsImage, isPublisherArticleUrl } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
@@ -12,13 +13,14 @@ test("source URLs must be HTTPS and cannot target local or credentialed endpoint
 });
 
 test("public distribution requires enabled source, approved rights, verified and published item", () => {
-  const base = { enabled:true, rights_status:"APPROVED", verification_status:"VERIFIED", publication_status:"PUBLISHED", image_url:"https://publisher.example/images/story.jpg" };
+  const base = { enabled:true, rights_status:"APPROVED", verification_status:"VERIFIED", publication_status:"PUBLISHED", image_url:"https://publisher.example/images/story.jpg", image_status:"GENERATED" };
   assert.equal(publicNewsEligibility(base), true);
   assert.equal(publicNewsEligibility({ ...base, rights_status:"PENDING_REVIEW" }), false);
   assert.equal(publicNewsEligibility({ ...base, verification_status:"UNVERIFIED" }), false);
   assert.equal(publicNewsEligibility({ ...base, publication_status:"DRAFT" }), false);
   assert.equal(publicNewsEligibility({ ...base, enabled:false }), false);
   assert.equal(publicNewsEligibility({ ...base, image_url:"" }), false);
+  assert.equal(publicNewsEligibility({ ...base, image_status:"EDITORIAL_REVIEW" }), false);
 });
 
 test("publication cannot be requested without verified status", () => {
@@ -49,7 +51,8 @@ test("Balkan local editions use local-impact framing without collapsing language
 test("feed intake handles all unique-index conflicts without fragile index inference", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
   assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
-  assert.ok(server.includes("WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id"));
+  assert.ok(server.includes("SELECT id,image_url FROM news_items WHERE original_url=$1 AND publication_status<>'ARCHIVED' FOR UPDATE"));
+  assert.ok(server.includes("GENERATED_EDITORIAL_ILLUSTRATION"));
 });
 
 test("regional feed classification distinguishes local, cross-border and world sections", () => {
@@ -67,4 +70,27 @@ test("article image metadata is extracted only as HTTPS and image lookups stay o
   assert.equal(extractNewsImage('<meta name="twitter:image" content="http://cdn.example/story.jpg">',"https://publisher.example/story/1"),"");
   assert.equal(isPublisherArticleUrl("https://news.publisher.example/story/1","https://publisher.example"),true);
   assert.equal(isPublisherArticleUrl("https://attacker.example/story/1","https://publisher.example"),false);
+});
+
+test("Commons image selection requires reusable licenses and a title-relevant match", () => {
+  assert.equal(isReusableCommonsLicense("CC BY-SA 4.0"),true);
+  assert.equal(isReusableCommonsLicense("CC BY-NC 4.0"),false);
+  assert.equal(isReusableCommonsLicense("CC BY-ND 4.0"),false);
+  assert.equal(isReusableCommonsLicense("Public domain"),true);
+  const pages=[
+    {title:"File:Serbia defence factory.jpg",imageinfo:[{thumburl:"https://upload.wikimedia.org/factory.jpg",descriptionurl:"https://commons.wikimedia.org/wiki/File:Serbia_defence_factory.jpg",extmetadata:{LicenseShortName:{value:"CC BY-SA 4.0"},Artist:{value:"Photographer A"},LicenseUrl:{value:"https://creativecommons.org/licenses/by-sa/4.0/"}}}]},
+    {title:"File:Unrelated beach.jpg",imageinfo:[{thumburl:"https://upload.wikimedia.org/beach.jpg",extmetadata:{LicenseShortName:{value:"CC0"}}}]},
+    {title:"File:Defence plant restricted.jpg",imageinfo:[{thumburl:"https://upload.wikimedia.org/restricted.jpg",extmetadata:{LicenseShortName:{value:"All rights reserved"}}}]}
+  ];
+  const selected=selectCommonsImage(pages,"Serbia defence factory expansion");
+  assert.equal(selected.imageUrl,"https://upload.wikimedia.org/factory.jpg");
+  assert.equal(selected.license,"CC BY-SA 4.0");
+  assert.match(visualSearchTerms("Serbia defence factory expansion"),/defence factory/);
+});
+
+test("generated editorial visual is labelled and safely escapes headline markup", () => {
+  const svg=buildEditorialVisualSvg({title:'Factory <script>alert("x")</script>',category:"industrial-production",region:"RS"});
+  assert.match(svg,/GENERATED EDITORIAL ILLUSTRATION · NOT A PHOTOGRAPH/);
+  assert.doesNotMatch(svg,/<script>/i);
+  assert.match(svg,/&lt;script&gt;/);
 });

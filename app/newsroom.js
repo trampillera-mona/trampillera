@@ -72,7 +72,8 @@ export function publicNewsEligibility(item) {
     item.rights_status === "APPROVED" &&
     item.verification_status === "VERIFIED" &&
     item.publication_status === "PUBLISHED" &&
-    typeof item.image_url === "string" && item.image_url.trim().length > 0);
+    typeof item.image_url === "string" && item.image_url.trim().length > 0 &&
+    ["REFERENCE_LICENSED","GENERATED"].includes(item.image_status));
 }
 
 export function normalizeReviewInput(body = {}) {

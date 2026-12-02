@@ -10,6 +10,7 @@ import { runMigrations } from "./migrations.js";
 import { resolveDatabaseSchema, buildDatabaseSearchPath, ensureDatabaseSchema } from "./db-schema.js";
 import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
 import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normalizeReviewInput, validateNewsSourceUrl, normalizeLocalAudience } from "./newsroom.js";
+import { buildEditorialVisualSvg } from "./newsroom-visuals.js";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -549,7 +550,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   const country = typeof req.query.country === "string" && NEWS_COUNTRIES.includes(req.query.country.toUpperCase()) ? req.query.country.toUpperCase() : "";
   const language = typeof req.query.language === "string" && NEWS_LANGUAGES.includes(req.query.language) ? req.query.language : "";
   const values = [];
-  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","i.image_url <> ''","s.enabled=TRUE","s.rights_status='APPROVED'"];
+  const filters = ["i.publication_status='PUBLISHED'","i.verification_status='VERIFIED'","i.image_url <> ''","i.image_status IN ('REFERENCE_LICENSED','GENERATED')","s.enabled=TRUE","s.rights_status='APPROVED'"];
   if (category) { values.push(category); filters.push(`i.category=$${values.length}`); }
   if (region) { values.push(region); filters.push(`$${values.length} = ANY(i.region_tags)`); }
   if (country) { values.push(country); filters.push(`i.country_code=$${values.length}`); }
@@ -557,6 +558,7 @@ app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
   values.push(limit,offset);
   const result = await pool.query(`
     SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
+      i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,
       i.category,i.region_tags,i.country_code,i.region_name,i.language_code,i.audience_mode,i.local_relevance,
       s.name AS source_name,s.publisher_url AS source_url,s.language_code AS source_language,
       s.attribution_required
@@ -572,6 +574,17 @@ app.get("/api/v1/news/sources", newsReadCors, asyncRoute(async (_req,res) => {
   const result=await pool.query("SELECT source_key,name,publisher_url,attribution_required FROM news_sources WHERE enabled=TRUE AND rights_status='APPROVED' ORDER BY name");
   res.set("Cache-Control","public, max-age=300");
   res.json({items:result.rows});
+}));
+
+app.get("/api/v1/news/visual/:id.svg", asyncRoute(async (req,res) => {
+  const id=Number(req.params.id);
+  if(!Number.isSafeInteger(id)||id<1) return res.sendStatus(404);
+  const result=await pool.query("SELECT title,category,country_code FROM news_items WHERE id=$1 AND image_origin='GENERATED_EDITORIAL_ILLUSTRATION'",[id]);
+  if(!result.rowCount) return res.sendStatus(404);
+  const item=result.rows[0];
+  const svg=buildEditorialVisualSvg({title:item.title,category:item.category,region:item.country_code||"BALKANS"});
+  res.set({"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=3600","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; sandbox"});
+  res.send(svg);
 }));
 
 // Scheduled feed intake is isolated from public publication and source-rights approval.
@@ -612,6 +625,12 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const imageUrl=clean(item?.imageUrl,2048);
       let parsedImage=null; if(imageUrl) { try { parsedImage=new URL(imageUrl); } catch {} }
       const safeImage=parsedImage?.protocol==="https:" && !parsedImage.username && !parsedImage.password ? imageUrl : "";
+      const imageOrigin=["PUBLISHER_IMAGE","NETWORK_REFERENCE"].includes(item?.imageOrigin)?item.imageOrigin:"UNKNOWN";
+      const imageCredit=clean(item?.imageCredit,500);
+      const imageLicense=clean(item?.imageLicense,160);
+      const imageSourceUrl=clean(item?.imageSourceUrl,2048);
+      let parsedImageSource=null; if(imageSourceUrl){try{parsedImageSource=new URL(imageSourceUrl);}catch{}}
+      const safeImageSource=parsedImageSource?.protocol==="https:"?imageSourceUrl:"";
       const date=item?.publishedAt ? new Date(item.publishedAt) : null;
       const publishedAt=date && Number.isFinite(date.getTime()) ? date : null;
       const countryCode=NEWS_COUNTRIES.includes(String(item?.countryCode||"").toUpperCase()) ? String(item.countryCode).toUpperCase() : src.country_code;
@@ -619,22 +638,37 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const category=NEWS_CATEGORIES.includes(item?.category) ? item.category : "international-events";
       const regionTags=Array.isArray(item?.regionTags)?item.regionTags.filter(x=>NEWS_REGIONS.includes(x)).slice(0,5):[countryCode==="WB"?"western-balkans":countryCode.toLowerCase()];
       const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
-      const existing=await client.query(`UPDATE news_items SET title=$2,summary=$3,published_at=$4,
-        author=$5,image_url=$6,updated_at=NOW()
-        WHERE original_url=$1 AND publication_status<>'ARCHIVED' RETURNING id`,
-        [originalUrl,title,summary,publishedAt,author,safeImage]);
-      if(existing.rowCount) { updated++; continue; }
+      const existing=await client.query("SELECT id,image_url FROM news_items WHERE original_url=$1 AND publication_status<>'ARCHIVED' FOR UPDATE",[originalUrl]);
+      if(existing.rowCount) {
+        const existingId=existing.rows[0].id;
+        const generatedUrl="https://trampillera.com/api/v1/news/visual/"+existingId+".svg";
+        const chosenImage=safeImage || existing.rows[0].image_url || generatedUrl;
+        const chosenOrigin=safeImage?imageOrigin:(existing.rows[0].image_url?"UNKNOWN":"GENERATED_EDITORIAL_ILLUSTRATION");
+        await client.query(`UPDATE news_items SET title=$2,summary=$3,published_at=$4,author=$5,
+          image_url=$6,image_origin=CASE WHEN $7<>'UNKNOWN' THEN $7 ELSE image_origin END,
+          image_credit=CASE WHEN $8<>'' THEN $8 ELSE image_credit END,
+          image_license=CASE WHEN $9<>'' THEN $9 ELSE image_license END,
+          image_source_url=CASE WHEN $10<>'' THEN $10 ELSE image_source_url END,
+          image_status=CASE WHEN $11<>'' THEN $11 ELSE image_status END,updated_at=NOW() WHERE id=$1`,
+          [existingId,title,summary,publishedAt,author,chosenImage,chosenOrigin,imageCredit,imageLicense,safeImageSource,
+           safeImage?(chosenOrigin==="NETWORK_REFERENCE"?"REFERENCE_LICENSED":"EDITORIAL_REVIEW"):(chosenOrigin==="GENERATED_EDITORIAL_ILLUSTRATION"?"GENERATED":"")]);
+        updated++; continue;
+      }
       const result=await client.query(`INSERT INTO news_items
-        (source_id,external_id,title,summary,original_url,published_at,author,image_url,category,region_tags,
-         country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text[],$11,$12,$13,$14,$15,$16::jsonb,'feed-monitor')
+        (source_id,external_id,title,summary,original_url,published_at,author,image_url,image_origin,image_credit,image_license,image_source_url,image_status,
+         category,region_tags,country_code,region_name,language_code,audience_mode,local_relevance,source_snapshot,created_by)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::text[],$16,$17,$18,$19,$20,$21::jsonb,'feed-monitor')
         ON CONFLICT DO NOTHING RETURNING id`,
-        [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,
-         category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
+        [src.id,externalId,title,summary,originalUrl,publishedAt,author,safeImage,imageOrigin,imageCredit,imageLicense,safeImageSource,
+         safeImage?(imageOrigin==="NETWORK_REFERENCE"?"REFERENCE_LICENSED":"EDITORIAL_REVIEW"):"PENDING",category,regionTags,countryCode,clean(item?.regionName,120)||src.region_name,src.language_code,audienceMode,clean(item?.localRelevance,1000),snapshot]);
       if(result.rowCount) {
         inserted++;
+        if(!safeImage) {
+          const generatedUrl="https://trampillera.com/api/v1/news/visual/"+result.rows[0].id+".svg";
+          await client.query("UPDATE news_items SET image_url=$2,image_origin='GENERATED_EDITORIAL_ILLUSTRATION',image_status='GENERATED' WHERE id=$1",[result.rows[0].id,generatedUrl]);
+        }
         await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED','feed-monitor',$2::jsonb)",
-          [result.rows[0].id,JSON.stringify({origin:"scheduled_feed_monitor",sourceKey,initialState:"UNVERIFIED/DRAFT"})]);
+          [result.rows[0].id,JSON.stringify({origin:"scheduled_feed_monitor",sourceKey,initialState:"UNVERIFIED/DRAFT",imageOrigin:safeImage?imageOrigin:"GENERATED_EDITORIAL_ILLUSTRATION"})]);
       } else skipped++;
     }
     await client.query("COMMIT");
@@ -704,7 +738,7 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   try { parsedOriginal=new URL(originalUrl); } catch {}
   let parsedImage=null;
   if(imageUrl) { try { parsedImage=new URL(imageUrl); } catch {} }
-  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !imageUrl || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
+  if(!Number.isSafeInteger(sourceId) || sourceId<1 || !title || !parsedOriginal || parsedOriginal.protocol!=="https:" ||
      parsedOriginal.username || parsedOriginal.password || !NEWS_CATEGORIES.includes(category) ||
      (imageUrl && (!parsedImage || parsedImage.protocol!=="https:" || parsedImage.username || parsedImage.password)) ||
      (publishedAt && !Number.isFinite(publishedAt.getTime()))) {
@@ -719,29 +753,54 @@ app.post("/api/control/newsroom/items", asyncRoute(async (req,res) => {
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
       RETURNING id,title,summary,original_url,published_at,author,image_url,category,region_tags,verification_status,publication_status,created_at`,
       [sourceId,title,summary,originalUrl,publishedAt,author,imageUrl,category,regionTags,req.session.actor||"admin"]);
+    let item=r.rows[0];
+    if(!imageUrl) {
+      const generatedUrl="https://trampillera.com/api/v1/news/visual/"+item.id+".svg";
+      const generated=await client.query("UPDATE news_items SET image_url=$2,image_origin='GENERATED_EDITORIAL_ILLUSTRATION',image_status='GENERATED' WHERE id=$1 RETURNING *",[item.id,generatedUrl]);
+      item=generated.rows[0];
+    } else {
+      await client.query("UPDATE news_items SET image_origin='PUBLISHER_IMAGE',image_credit='Publisher-provided image',image_license='Rights review required',image_source_url=$2,image_status='EDITORIAL_REVIEW' WHERE id=$1",[item.id,originalUrl]);
+    }
     await client.query("INSERT INTO news_item_events(news_item_id,event_type,actor,details) VALUES($1,'INTAKED',$2,$3::jsonb)",
-      [r.rows[0].id,req.session.actor||"admin",JSON.stringify({sourceKey:source.rows[0].source_key,origin:"manual_admin_intake"})]);
-    await auditWithClient(client,"NEWS_ITEM_INTAKED","news_item",String(r.rows[0].id),`source=${source.rows[0].source_key}; initial state UNVERIFIED/DRAFT`);
+      [item.id,req.session.actor||"admin",JSON.stringify({sourceKey:source.rows[0].source_key,origin:"manual_admin_intake",imageOrigin:imageUrl?"PUBLISHER_IMAGE":"GENERATED_EDITORIAL_ILLUSTRATION"})]);
+    await auditWithClient(client,"NEWS_ITEM_INTAKED","news_item",String(item.id),`source=${source.rows[0].source_key}; initial state UNVERIFIED/DRAFT`);
     await client.query("COMMIT");
-    res.status(201).json({item:r.rows[0],message:"Stored as UNVERIFIED / DRAFT. It is not public."});
+    res.status(201).json({item,message:"Stored as UNVERIFIED / DRAFT. It is not public."});
   } catch(err) {
     await client.query("ROLLBACK");
     throw err;
   } finally { client.release(); }
 }));
+app.post("/api/control/newsroom/items/:id/image-review", asyncRoute(async (req,res) => {
+  const license=clean(req.body?.imageLicense,160);
+  const credit=clean(req.body?.imageCredit,500);
+  const sourceUrl=clean(req.body?.imageSourceUrl,2048);
+  let parsed;try{parsed=new URL(sourceUrl);}catch{}
+  if(!license||!credit||!parsed||parsed.protocol!=="https:"||parsed.username||parsed.password) {
+    return res.status(400).json({error:"Provide the image license, credit and HTTPS source page."});
+  }
+  const result=await pool.query(`UPDATE news_items SET image_license=$2,image_credit=$3,image_source_url=$4,
+    image_status='REFERENCE_LICENSED',updated_at=NOW()
+    WHERE id=$1 AND image_origin='PUBLISHER_IMAGE' AND image_url<>'' RETURNING id,image_origin,image_license,image_credit,image_source_url,image_status`,
+    [req.params.id,license,credit,sourceUrl]);
+  if(!result.rowCount)return res.status(409).json({error:"Only publisher-supplied images awaiting rights review can be approved here."});
+  await audit("NEWS_IMAGE_RIGHTS_APPROVED","news_item",String(req.params.id),`license=${license}; source=${sourceUrl}`);
+  res.json({item:result.rows[0],message:"Image rights metadata recorded. Editorial publication gates remain separate."});
+}));
+
 app.post("/api/control/newsroom/items/:id/review", asyncRoute(async (req,res) => {
   const review=normalizeReviewInput(req.body);
   if(!review) return res.status(400).json({error:"Invalid review state. PUBLISHED requires VERIFIED."});
   const client=await pool.connect();
   try {
     await client.query("BEGIN");
-    const existing=await client.query(`SELECT i.id,i.source_id,i.image_url,s.source_key,s.enabled,s.rights_status
+    const existing=await client.query(`SELECT i.id,i.source_id,i.image_url,i.image_status,s.source_key,s.enabled,s.rights_status
       FROM news_items i JOIN news_sources s ON s.id=i.source_id WHERE i.id=$1 FOR UPDATE OF i`,[req.params.id]);
     if(!existing.rowCount) { await client.query("ROLLBACK"); return res.status(404).json({error:"News item not found."}); }
     const item=existing.rows[0];
-    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED" || !item.image_url)) {
+    if(review.publicationStatus==="PUBLISHED" && (!item.enabled || item.rights_status!=="APPROVED" || !item.image_url || !["REFERENCE_LICENSED","GENERATED"].includes(item.image_status))) {
       await client.query("ROLLBACK");
-      return res.status(409).json({error:"Publishing requires an enabled source, APPROVED rights and a verified image URL."});
+      return res.status(409).json({error:"Publishing requires enabled source rights, a verified image URL and approved image-use status."});
     }
     const actor=req.session.actor||"admin";
     const r=await client.query(`UPDATE news_items SET verification_status=$2,publication_status=$3,
@@ -767,7 +826,8 @@ app.get("/api/control/newsroom/items", asyncRoute(async (req,res) => {
   const validStatuses=["UNVERIFIED","PARTIALLY_VERIFIED","VERIFIED","DISPUTED","DRAFT","PUBLISHED","ARCHIVED"];
   const where=validStatuses.includes(status) ? "WHERE i.verification_status=$1 OR i.publication_status=$1" : "";
   const values=where?[status]:[];
-  const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,i.category,i.region_tags,
+  const r=await pool.query(`SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.author,i.image_url,
+    i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.category,i.region_tags,
     i.verification_status,i.publication_status,i.verification_notes,i.created_at,s.name AS source_name,s.enabled AS source_enabled,s.rights_status
     FROM news_items i JOIN news_sources s ON s.id=i.source_id ${where}
     ORDER BY i.created_at DESC LIMIT 200`,values);

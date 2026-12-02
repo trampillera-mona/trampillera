@@ -1,5 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, extractNewsImage, isPublisherArticleUrl } from "../newsroom.js";
+import { visualSearchTerms, selectCommonsImage } from "../newsroom-visuals.js";
 
 const apiBase = String(process.env.NEWSROOM_API_BASE || "https://trampillera.com").replace(/\/$/, "");
 const token = process.env.NEWSROOM_INGEST_TOKEN || "";
@@ -39,7 +40,10 @@ function parseFeed(xml, fallbackCountry="WB") {
       entry.match(/<media:thumbnail\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
     const countryCode=isInternationalFeedItem(title,summary,link)?"INT":inferNewsCountry(title+" "+summary,fallbackCountry);
     const audienceMode=countryCode==="WB"?"REGIONAL_CONTEXT":(["INT"].includes(countryCode)?"INTERNATIONAL_CONTEXT":"LOCAL_IMPACT");
-    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image, countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
+    return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image,
+      imageOrigin:image?"PUBLISHER_IMAGE":"UNKNOWN",imageCredit:image?"Publisher-provided feed image":"",
+      imageLicense:image?"Rights review required":"",imageSourceUrl:image?link:"",
+      countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
@@ -63,6 +67,26 @@ async function lookupArticleImage(articleUrl, publisherUrl) {
   }
 }
 
+async function lookupCommonsImage(title,category) {
+  try {
+    const url=new URL("https://commons.wikimedia.org/w/api.php");
+    url.search=new URLSearchParams({
+      action:"query",generator:"search",gsrsearch:visualSearchTerms(title,category),
+      gsrnamespace:"6",gsrlimit:"8",prop:"imageinfo",iiprop:"url|extmetadata",
+      iiurlwidth:"1200",format:"json",formatversion:"2"
+    }).toString();
+    const response=await fetch(url,{signal:AbortSignal.timeout(7000),headers:{
+      "user-agent":"TRAMPILLERA-Media-Newsroom/1.0 (https://trampillera.com; editorial image discovery)",
+      "accept":"application/json"
+    }});
+    if(!response.ok)return null;
+    const data=await response.json();
+    const selected=selectCommonsImage(data.query?.pages||[],title);
+    return selected?{imageUrl:selected.imageUrl,imageOrigin:"NETWORK_REFERENCE",
+      imageCredit:selected.credit,imageLicense:selected.license,imageSourceUrl:selected.sourceUrl}:null;
+  } catch { return null; }
+}
+
 async function request(path, options={}) {
   const response=await fetch(apiBase+path,{...options,headers:{authorization:"Bearer "+token,"content-type":"application/json",origin:new URL(apiBase).origin,...(options.headers||{})}});
   if(!response.ok) throw new Error("Newsroom API "+response.status+": "+(await response.text()).slice(0,300));
@@ -79,18 +103,23 @@ for(const source of sources) {
     if(xml.length>2_000_000) throw new Error("Feed exceeds 2 MB safety limit");
     const items=parseFeed(xml,source.country_code);
     fetched+=items.length;
-    const imageCandidates=items.filter(item=>!item.imageUrl).slice(0,12);
+    const imageCandidates=items.filter(item=>!item.imageUrl).slice(0,8);
     const imageLookups=imageCandidates.length;
-    let imagesResolved=0;
-    for (let offset=0;offset<imageCandidates.length;offset+=3) {
-      const batch=imageCandidates.slice(offset,offset+3);
-      const resolved=await Promise.all(batch.map(item=>lookupArticleImage(item.originalUrl,source.publisher_url)));
-      resolved.forEach((imageUrl,index)=>{batch[index].imageUrl=imageUrl;if(imageUrl)imagesResolved++;});
+    let publisherImages=0,networkReferences=0;
+    for (let offset=0;offset<imageCandidates.length;offset+=2) {
+      const batch=imageCandidates.slice(offset,offset+2);
+      await Promise.all(batch.map(async item=>{
+        const publisherImage=await lookupArticleImage(item.originalUrl,source.publisher_url);
+        if(publisherImage){item.imageUrl=publisherImage;item.imageOrigin="PUBLISHER_IMAGE";item.imageCredit="Publisher-provided article image";item.imageLicense="Rights review required";item.imageSourceUrl=item.originalUrl;publisherImages++;return;}
+        const reference=await lookupCommonsImage(item.title,item.category);
+        if(reference){Object.assign(item,reference);networkReferences++;}
+      }));
     }
+    const imagesResolved=publisherImages+networkReferences;
     if(items.length) {
       const result=await request("/api/internal/newsroom/ingest",{method:"POST",body:JSON.stringify({sourceKey:source.source_key,items})});
       stored+=result.inserted||0;
-      console.log(JSON.stringify({source:source.source_key,imageLookups,imagesResolved,itemsWithImages:items.filter(item=>Boolean(item.imageUrl)).length}));
+      console.log(JSON.stringify({source:source.source_key,imageLookups,publisherImages,networkReferences,generatedFallbacks:items.filter(item=>!item.imageUrl).length,imagesResolved,itemsWithImages:items.filter(item=>Boolean(item.imageUrl)).length}));
     }
     await delay(150);
   } catch(error) {
