@@ -55,6 +55,8 @@ test("dedicated Balkans News page provides multilingual interface and shared app
   assert.match(balkans, /LOCAL IMPACT EDITION/);
   assert.match(balkans, /item\.language_code/);
   assert.match(balkans, /item\.country_code/);
+  for (const code of ["GR","TR"]) assert.ok(balkans.includes(`value="${code}"`));
+  for (const language of ["el","tr"]) assert.ok(balkans.includes(`value="${language}"`));
   for (const locale of ["en", "sr-Cyrl", "sr-Latn", "sq", "bs", "hr", "cnr", "mk", "sl"]) {
     assert.ok(balkans.includes('value="' + locale + '"'), "missing language option " + locale);
   }
