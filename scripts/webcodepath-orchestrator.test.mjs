@@ -14,7 +14,7 @@ test("learning orchestrator routes require administrator authentication", async 
   const requireAdmin = (_req, _res, next) => { authCalls += 1; next(); };
   createWebCodePathOrchestratorRouter(express, pool, requireAdmin);
   assert.deepEqual(Object.keys(handlers).sort(), [
-    "GET /artifacts", "GET /cycles", "GET /overview", "POST /cycles"
+    "GET /artifacts", "GET /cycles", "GET /overview", "GET /tasks", "POST /cycles", "POST /cycles/:cycleId/enable", "POST /cycles/:cycleId/pause", "POST /tasks/:taskId/material"
   ]);
   let nextCalled = false;
   handlers["GET /overview"][0]({}, {}, () => { nextCalled = true; });
@@ -30,4 +30,8 @@ test("learning orchestrator migration creates governed cycle, task, artifact and
   assert.match(sql, /CREATE TABLE IF NOT EXISTS webcodepath_skill_catalog/);
   assert.match(sql, /WAITING_FOR_WORKER/);
   assert.match(sql, /ON CONFLICT\(skill_key\) DO NOTHING/);
+  const authorized = await readFile(new URL("../app/migrations/0017_webcodepath_authorized_learning_materials.sql", import.meta.url), "utf8");
+  assert.match(authorized, /CREATE TABLE IF NOT EXISTS webcodepath_learning_materials/);
+  assert.match(authorized, /CREATE TABLE IF NOT EXISTS webcodepath_worker_heartbeats/);
+  assert.match(authorized, /content_sha256/);
 });

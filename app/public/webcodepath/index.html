@@ -111,6 +111,14 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
   </div>
  </div>
  <div class="manage-box" style="margin-top:16px"><div class="eyebrow">Recent learning cycles</div><div id="orchCycleList" class="notice">Sign in as administrator to inspect cycle records.</div></div>
+ <div class="manage-box" style="margin-top:16px"><div class="eyebrow">Authorized source material</div><h3>Give the worker material it is allowed to study.</h3><p>Paste a transcript, captions or notes you own, received from the creator, or are explicitly licensed to use. The worker will not scrape or download video content.</p>
+  <label class="field-label">Learning task<select class="field" id="orchTaskSelect"><option value="">Choose a task after loading a cycle</option></select></label>
+  <label class="field-label">Authorized material<textarea class="field" id="orchMaterialText" rows="6" maxlength="50000" placeholder="Paste authorized transcript, captions or source notes (100–50,000 characters)"></textarea></label>
+  <label class="field-label">Rights basis<select class="field" id="orchRightsBasis"><option value="USER_OWNED">I own this material</option><option value="CREATOR_PROVIDED">Provided by the creator</option><option value="OPEN_LICENSE">Open licence permits this use</option><option value="PLATFORM_AUTHORIZED">Platform-authorized access</option></select></label>
+  <label class="field-label">Rights attestation<input class="field" id="orchRightsAttestation" maxlength="2000" placeholder="Describe why this material may be processed for learning"></label>
+  <div class="action-row"><button class="primary" id="orchSubmitMaterial">Submit authorized material</button><button class="secondary-btn" id="orchEnableCycle">Enable selected cycle</button></div>
+  <div class="notice" id="orchMaterialMessage">The worker only processes tasks after a cycle is enabled and the dedicated Render worker is online.</div>
+ </div>
 </div>
 </section>
 <section id="mentor"><div class="section-head"><div><div class="eyebrow">06 · Learning companion</div><h2>AI mentor</h2></div><p>A future connection point for guided explanations, practice suggestions and learning plans.</p></div><div class="panel"><div class="eyebrow">Ask a learning question</div><h3 style="font:600 21px var(--display);margin:7px 0">What are you trying to understand?</h3><p style="font-size:10px;color:var(--muted)">This interface is a placeholder for the governed JARVISER mentor integration. It does not send prompts to an AI service yet.</p><textarea class="field" id="mentorPrompt" rows="3" placeholder="Example: Explain how an API works, using a simple practical example."></textarea><div class="action-row"><button class="primary" id="mentorAsk">Prepare question</button><span class="tiny-status">CONNECTION NOT CONFIGURED</span></div><div class="notice" id="mentorResult">Your question will remain in this browser. No AI response is simulated.</div></div></section>
@@ -246,9 +254,45 @@ async function loadOrchestrator(){
   document.getElementById("orchTasks").textContent=data.tasks.waiting;
   document.getElementById("orchArtifacts").textContent=data.artifacts.total;
   message.textContent="Orchestrator foundation connected. Worker: "+data.worker.status+". Learning plans are recorded; no background processing is claimed.";
-  list.innerHTML=cycles.items.length?cycles.items.map(item=>'<div class="manager-item"><div>'+esc(item.title)+'<small>'+esc(item.status)+' · '+esc(item.task_count)+' tasks · '+esc(item.waiting_tasks)+' waiting</small></div><span class="tiny-status">'+esc(item.worker_status)+'</span></div>').join(""):'No learning cycles have been planned yet.';
+  const workerLabel=data.worker.enabled?"RUNNING · "+data.worker.provider+"/"+data.worker.model:data.worker.status;
+  message.textContent="Orchestrator connected. Worker: "+workerLabel+". Human review remains mandatory.";
+  list.innerHTML=cycles.items.length?cycles.items.map(item=>'<div class="manager-item"><div>'+esc(item.title)+'<small>'+esc(item.status)+' · '+esc(item.task_count)+' tasks · '+esc(item.waiting_tasks)+' waiting</small><small>'+esc(item.cycle_id)+'</small></div><div class="action-row"><button class="secondary-btn orch-load-tasks" data-cycle-id="'+esc(item.cycle_id)+'">Load tasks</button><button class="secondary-btn orch-enable-cycle" data-cycle-id="'+esc(item.cycle_id)+'">Enable</button><span class="tiny-status">'+esc(item.worker_status)+'</span></div></div>').join(""):'No learning cycles have been planned yet.';
  }catch(error){message.textContent="Orchestrator data unavailable: "+error.message;list.textContent="Cycle records could not be loaded."}
 }
+document.getElementById("orchCycleList").addEventListener("click",async event=>{
+ const loadButton=event.target.closest(".orch-load-tasks"),enableButton=event.target.closest(".orch-enable-cycle");
+ if(loadButton){
+  const cycleId=loadButton.dataset.cycleId,select=document.getElementById("orchTaskSelect"),status=document.getElementById("orchMaterialMessage");
+  try{
+   const response=await fetch("/api/webcodepath/orchestrator/tasks?cycleId="+encodeURIComponent(cycleId));
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"task_list_failed");
+   select.innerHTML='<option value="">Choose a source task</option>'+data.items.map(item=>'<option value="'+esc(item.task_id)+'">'+esc(item.video_title||item.video_id)+' · '+esc(item.status)+' · '+esc(item.task_type)+'</option>').join("");
+   select.dataset.cycleId=cycleId;status.textContent="Loaded "+data.items.length+" tasks. Select one to attach authorized learning material.";
+  }catch(error){status.textContent="Could not load tasks: "+error.message}
+ }
+ if(enableButton){
+  const cycleId=enableButton.dataset.cycleId,status=document.getElementById("orchMaterialMessage");
+  try{
+   const response=await fetch("/api/webcodepath/orchestrator/cycles/"+encodeURIComponent(cycleId)+"/enable",{method:"POST",headers:{accept:"application/json"}});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"cycle_enable_failed");
+   status.textContent="Cycle enabled. It will process eligible tasks only when the dedicated worker is online.";
+   await loadOrchestrator();
+  }catch(error){status.textContent="Could not enable cycle: "+error.message}
+ }
+});
+document.getElementById("orchSubmitMaterial").addEventListener("click",async()=>{
+ const taskId=document.getElementById("orchTaskSelect").value,status=document.getElementById("orchMaterialMessage"),button=document.getElementById("orchSubmitMaterial");
+ if(!taskId){status.textContent="Choose a learning task first.";return}
+ button.disabled=true;
+ try{
+  const response=await fetch("/api/webcodepath/orchestrator/tasks/"+encodeURIComponent(taskId)+"/material",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({materialText:document.getElementById("orchMaterialText").value,rightsBasis:document.getElementById("orchRightsBasis").value,attestation:document.getElementById("orchRightsAttestation").value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"material_submission_failed");
+  status.textContent="Material accepted. SHA-256: "+data.materialSha256+". Task is waiting for an enabled cycle and a live worker.";
+  document.getElementById("orchMaterialText").value="";
+  await loadOrchestrator();
+ }catch(error){status.textContent="Material not accepted: "+error.message}
+ finally{button.disabled=false}
+});
 document.getElementById("orchCreateCycle").addEventListener("click",async()=>{
  const button=document.getElementById("orchCreateCycle"),message=document.getElementById("orchMessage");
  const title=document.getElementById("orchCycleTitle").value.trim(),category=document.getElementById("orchCategory").value;
