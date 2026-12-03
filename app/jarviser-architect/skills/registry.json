@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "JARVISER_CORE_SKILL_REGISTRY",
+  "registry_status": "foundation",
+  "skills": [
+    {
+      "skill_id": "social-media-manager",
+      "name": "JARVISER Social Media Manager",
+      "version": "0.1.0",
+      "specification": "./social-media-manager/SKILL.md",
+      "status": "saved",
+      "runtime_activation": "pending_integration",
+      "learning_policy": "../learning/continuous-learning-policy.json",
+      "capability_domains": [
+        "strategy_research",
+        "editorial_planning",
+        "copywriting",
+        "short_form_video_production",
+        "publishing_operations",
+        "community_management",
+        "analytics_reporting",
+        "advertising_support"
+      ],
+      "instance_inheritance": {
+        "eligible": true,
+        "requires_explicit_assignment": true,
+        "client_scope_required": true,
+        "permissions_inherited": false
+      },
+      "safety": {
+        "human_approval_for_publication": true,
+        "human_approval_for_spend": true,
+        "client_data_isolation": true,
+        "secret_values_in_skill_files": false
+      }
+    }
+  ]
+}
