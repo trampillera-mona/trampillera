@@ -1,0 +1,31 @@
+name: Media Framework Checks
+
+on:
+  pull_request:
+    paths:
+      - "app/public/media/**"
+      - "scripts/media-framework.test.mjs"
+      - ".github/workflows/media-framework.yml"
+  push:
+    branches:
+      - "feat/trampillera-media-cinderella-framework"
+    paths:
+      - "app/public/media/**"
+      - "scripts/media-framework.test.mjs"
+      - ".github/workflows/media-framework.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  media-framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app/public/media/assets/js/media.js
+      - name: Run universal framework regression tests
+        run: node --test scripts/media-framework.test.mjs
