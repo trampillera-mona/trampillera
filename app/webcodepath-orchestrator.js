@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 const clean = (value, max = 500) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
 export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin) {
@@ -6,18 +7,19 @@ export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin)
 
   router.get("/overview", admin, async (_req, res, next) => {
     try {
-      const [videos, cycles, tasks, artifacts, skills] = await Promise.all([
+      const [videos, cycles, tasks, artifacts, skills, worker] = await Promise.all([
         pool.query("SELECT COUNT(*)::int AS total FROM webcodepath_video_catalog WHERE active=TRUE"),
         pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE status='PLANNED')::int AS planned FROM webcodepath_learning_cycles"),
         pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE status='WAITING_FOR_WORKER')::int AS waiting, COUNT(*) FILTER (WHERE status='NEEDS_REVIEW')::int AS review FROM webcodepath_learning_tasks"),
         pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE review_status='NEEDS_REVIEW')::int AS review, COUNT(*) FILTER (WHERE review_status='PUBLISHED')::int AS published FROM webcodepath_learning_artifacts"),
-        pool.query("SELECT COUNT(*)::int AS total FROM webcodepath_skill_catalog WHERE status='ACTIVE'")
+        pool.query("SELECT COUNT(*)::int AS total FROM webcodepath_skill_catalog WHERE status='ACTIVE'"),
+        pool.query("SELECT state,provider,model,last_seen FROM webcodepath_worker_heartbeats WHERE worker_key='webcodepath-learning-worker' AND last_seen > NOW() - INTERVAL '2 minutes' ORDER BY last_seen DESC LIMIT 1")
       ]);
       res.set("Cache-Control", "no-store");
       res.json({
         status: "FOUNDATION_READY",
         orchestrator: "JARVISER_WEBCodePath_ORCHESTRATOR",
-        worker: { enabled: false, status: "DISABLED", reason: "A separately reviewed worker and provider execution policy are required before autonomous processing." },
+        worker: worker.rows[0] ? { enabled: worker.rows[0].state === "RUNNING", ...worker.rows[0] } : { enabled: false, status: "NOT_DEPLOYED", reason: "No live worker heartbeat has been received in the last two minutes." },
         learning: { mode: "EVIDENCE_DRIVEN_CONTINUOUS_IMPROVEMENT", automaticCandidateDrafting: "PLANNED", automaticProductionPromotion: false, humanApprovalRequired: true },
         videos: videos.rows[0], cycles: cycles.rows[0], tasks: tasks.rows[0], artifacts: artifacts.rows[0], skills: skills.rows[0]
       });
@@ -68,6 +70,85 @@ export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin)
       await client.query("ROLLBACK");
       next(error);
     } finally { client.release(); }
+  });
+
+
+  router.get("/tasks", admin, async (req, res, next) => {
+    try {
+      const cycleId = clean(req.query.cycleId, 64);
+      if (!/^[0-9a-f-]{36}$/i.test(cycleId)) return res.status(400).json({ error: "cycle_id_invalid" });
+      const result = await pool.query(
+        "SELECT t.task_id,t.task_type,t.status,t.video_id,t.attempt_count,t.last_error,v.title AS video_title,EXISTS(SELECT 1 FROM webcodepath_learning_materials m WHERE m.task_id=t.task_id) AS has_material FROM webcodepath_learning_tasks t LEFT JOIN webcodepath_video_catalog v ON v.video_id=t.video_id WHERE t.cycle_id=$1 ORDER BY t.created_at",
+        [cycleId]
+      );
+      res.set("Cache-Control", "no-store");
+      res.json({ items: result.rows });
+    } catch (error) { next(error); }
+  });
+
+  router.post("/tasks/:taskId/material", admin, async (req, res, next) => {
+    const taskId = clean(req.params.taskId, 64);
+    const materialText = typeof req.body?.materialText === "string" ? req.body.materialText.trim() : "";
+    const rightsBasis = clean(req.body?.rightsBasis, 40);
+    const attestation = clean(req.body?.attestation, 2000);
+    const allowedBases = new Set(["USER_OWNED","CREATOR_PROVIDED","OPEN_LICENSE","PLATFORM_AUTHORIZED"]);
+    if (!/^[0-9a-f-]{36}$/i.test(taskId)) return res.status(400).json({ error: "task_id_invalid" });
+    if (materialText.length < 100 || materialText.length > 50000) return res.status(400).json({ error: "material_text_length_invalid" });
+    if (!allowedBases.has(rightsBasis) || attestation.length < 20) return res.status(400).json({ error: "rights_attestation_required" });
+    try {
+      const task = await pool.query(
+        "SELECT t.task_id,t.cycle_id,t.video_id,t.task_type,t.status,v.video_url,v.source_id,s.source_status,s.rights_status,sc.connector_status " +
+        "FROM webcodepath_learning_tasks t JOIN webcodepath_video_catalog v ON v.video_id=t.video_id " +
+        "JOIN jarviser_sources s ON s.id=v.source_id " +
+        "JOIN jarviser_source_connectors sc ON sc.source_id=s.id AND sc.connector_key=s.source_key||'-oembed' " +
+        "WHERE t.task_id=$1 LIMIT 1",
+        [taskId]
+      );
+      if (!task.rowCount) return res.status(404).json({ error: "learning_task_not_found" });
+      const row = task.rows[0];
+      if (row.source_status !== "ACTIVE" || row.rights_status !== "APPROVED" || row.connector_status !== "ACTIVE") {
+        return res.status(409).json({ error: "source_not_eligible_for_learning" });
+      }
+      if (row.task_type !== "SOURCE_QUALIFICATION" || row.status !== "WAITING_FOR_WORKER") {
+        return res.status(409).json({ error: "task_not_accepting_material" });
+      }
+      const digest = createHash("sha256").update(materialText, "utf8").digest("hex");
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        await client.query(
+          "INSERT INTO webcodepath_learning_materials(task_id,material_text,rights_basis,rights_attestation,source_url,content_sha256,submitted_by) VALUES($1,$2,$3,$4,$5,$6,'admin')",
+          [taskId, materialText, rightsBasis, attestation, row.video_url, digest]
+        );
+        await client.query(
+          "UPDATE webcodepath_learning_tasks SET task_type='LESSON_OUTLINE',status='WAITING_FOR_WORKER',task_payload=task_payload||jsonb_build_object('materialProvided',true,'rightsBasis',$2::text),updated_at=NOW() WHERE task_id=$1",
+          [taskId, rightsBasis]
+        );
+        await client.query("COMMIT");
+      } catch (error) { await client.query("ROLLBACK"); throw error; }
+      finally { client.release(); }
+      res.status(201).json({ accepted: true, taskId, materialSha256: digest, rightsBasis, execution: "WAITING_FOR_CYCLE_ENABLE_AND_WORKER" });
+    } catch (error) { next(error); }
+  });
+
+  router.post("/cycles/:cycleId/enable", admin, async (req, res, next) => {
+    const cycleId = clean(req.params.cycleId, 64);
+    if (!/^[0-9a-f-]{36}$/i.test(cycleId)) return res.status(400).json({ error: "cycle_id_invalid" });
+    try {
+      const result = await pool.query("UPDATE webcodepath_learning_cycles SET worker_status='ENABLED',status=CASE WHEN status='PLANNED' THEN 'RUNNING' ELSE status END,updated_at=NOW() WHERE cycle_id=$1 RETURNING cycle_id,title,status,worker_status", [cycleId]);
+      if (!result.rowCount) return res.status(404).json({ error: "learning_cycle_not_found" });
+      res.json({ cycle: result.rows[0], note: "The cycle is eligible for processing when the dedicated worker is online." });
+    } catch (error) { next(error); }
+  });
+
+  router.post("/cycles/:cycleId/pause", admin, async (req, res, next) => {
+    const cycleId = clean(req.params.cycleId, 64);
+    if (!/^[0-9a-f-]{36}$/i.test(cycleId)) return res.status(400).json({ error: "cycle_id_invalid" });
+    try {
+      const result = await pool.query("UPDATE webcodepath_learning_cycles SET worker_status='PAUSED',updated_at=NOW() WHERE cycle_id=$1 RETURNING cycle_id,title,status,worker_status", [cycleId]);
+      if (!result.rowCount) return res.status(404).json({ error: "learning_cycle_not_found" });
+      res.json({ cycle: result.rows[0] });
+    } catch (error) { next(error); }
   });
 
   router.get("/artifacts", admin, async (req, res, next) => {
