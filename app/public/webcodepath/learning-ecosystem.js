@@ -13,24 +13,54 @@ function applyLanguage(code){
 let initial="en";try{initial=localStorage.getItem("webcodepath-language")||"en"}catch{}
 applyLanguage(initial);
 selector&&selector.addEventListener("change",event=>applyLanguage(event.target.value));
-document.getElementById("suitePrepare")?.addEventListener("click",()=>{
- const question=document.getElementById("suiteQuestion")?.value.trim()||"";
+const JARVISER_API="https://webcodepath-jarviser-api.onrender.com";
+let chatHistory=[];
+const assistantStatus={
+ en:{loading:"JARVISER is thinking…",empty:"Enter a question first.",failed:"JARVISER could not complete this request. No answer was fabricated.",network:"Could not reach the JARVISER service. Check the API deployment and try again."},
+ ru:{loading:"JARVISER анализирует вопрос…",empty:"Сначала введите вопрос.",failed:"JARVISER не смог выполнить запрос. Ответ не был выдуман.",network:"Не удалось связаться с JARVISER. Проверьте сервер API и повторите попытку."},
+ sr:{loading:"JARVISER obrađuje pitanje…",empty:"Prvo unesite pitanje.",failed:"JARVISER nije uspeo da obradi zahtev. Odgovor nije izmišljen.",network:"JARVISER servis nije dostupan. Proverite API i pokušajte ponovo."},
+ uk:{loading:"JARVISER аналізує запитання…",empty:"Спочатку введіть запитання.",failed:"JARVISER не зміг виконати запит. Відповідь не вигадувалася.",network:"Не вдалося зв’язатися з JARVISER. Перевірте API та повторіть спробу."},
+ de:{loading:"JARVISER verarbeitet die Frage…",empty:"Bitte zuerst eine Frage eingeben.",failed:"JARVISER konnte die Anfrage nicht abschließen. Es wurde keine Antwort erfunden.",network:"Der JARVISER-Dienst ist nicht erreichbar. Bitte API prüfen und erneut versuchen."},
+ fr:{loading:"JARVISER analyse la question…",empty:"Saisissez d’abord une question.",failed:"JARVISER n’a pas pu traiter la demande. Aucune réponse n’a été inventée.",network:"Le service JARVISER est inaccessible. Vérifiez l’API et réessayez."},
+ es:{loading:"JARVISER está analizando la pregunta…",empty:"Escribe primero una pregunta.",failed:"JARVISER no pudo completar la solicitud. No se inventó ninguna respuesta.",network:"No se pudo conectar con JARVISER. Comprueba la API e inténtalo de nuevo."},
+ it:{loading:"JARVISER sta analizzando la domanda…",empty:"Inserisci prima una domanda.",failed:"JARVISER non ha completato la richiesta. Nessuna risposta è stata inventata.",network:"Impossibile raggiungere JARVISER. Controlla l’API e riprova."},
+ pt:{loading:"JARVISER está a analisar a pergunta…",empty:"Introduza primeiro uma pergunta.",failed:"JARVISER não conseguiu concluir o pedido. Nenhuma resposta foi inventada.",network:"Não foi possível contactar o JARVISER. Verifique a API e tente novamente."},
+ zh:{loading:"JARVISER 正在分析问题…",empty:"请先输入问题。",failed:"JARVISER 未能完成请求。没有编造答案。",network:"无法连接 JARVISER 服务。请检查 API 后重试。"},
+ ja:{loading:"JARVISER が質問を分析しています…",empty:"先に質問を入力してください。",failed:"JARVISER はリクエストを完了できませんでした。回答は捏造していません。",network:"JARVISER サービスに接続できません。API を確認して再試行してください。"},
+ ar:{loading:"يقوم JARVISER بتحليل السؤال…",empty:"أدخل سؤالاً أولاً.",failed:"تعذر على JARVISER إكمال الطلب. لم يتم اختلاق إجابة.",network:"تعذر الاتصال بخدمة JARVISER. تحقق من واجهة API ثم أعد المحاولة."}
+};
+document.getElementById("suitePrepare")?.addEventListener("click",async()=>{
+ const field=document.getElementById("suiteQuestion");
+ const button=document.getElementById("suitePrepare");
+ const output=document.getElementById("suiteOutput");
+ const question=field?.value.trim()||"";
  const lang=selector?.value||"en";
- const messages={
- en:[question?"Question prepared locally. AI is not connected; no answer was generated.":"Enter a question first."],
- ru:[question?"Вопрос подготовлен локально. ИИ не подключён, ответ не генерировался.":"Сначала введите вопрос."],
- sr:[question?"Pitanje je pripremljeno lokalno. AI nije povezan; odgovor nije generisan.":"Prvo unesite pitanje."],
- uk:[question?"Запитання підготовлено локально. ШІ не підключений, відповідь не створювалася.":"Спочатку введіть запитання."],
- de:[question?"Frage lokal vorbereitet. KI nicht verbunden; keine Antwort erstellt.":"Bitte zuerst eine Frage eingeben."],
- fr:[question?"Question préparée localement. IA non connectée ; aucune réponse générée.":"Saisissez d’abord une question."],
- es:[question?"Pregunta preparada localmente. IA no conectada; no se generó respuesta.":"Escribe primero una pregunta."],
- it:[question?"Domanda preparata localmente. IA non connessa; nessuna risposta generata.":"Inserisci prima una domanda."],
- pt:[question?"Pergunta preparada localmente. IA não ligada; nenhuma resposta gerada.":"Introduza primeiro uma pergunta."],
- zh:[question?"问题已在本地准备。AI 未连接，因此没有生成答案。":"请先输入问题。"],
- ja:[question?"質問をローカルで準備しました。AI未接続のため回答は生成されていません。":"先に質問を入力してください。"],
- ar:[question?"تم تجهيز السؤال محلياً. الذكاء الاصطناعي غير متصل ولم تُنشأ إجابة.":"أدخل سؤالاً أولاً."]
- };
- const output=document.getElementById("suiteOutput");if(output)output.textContent=messages[lang]?.[0]||messages.en[0];
+ const status=assistantStatus[lang]||assistantStatus.en;
+ if(!question){if(output)output.textContent=status.empty;return}
+ if(button)button.disabled=true;
+ if(output)output.textContent=status.loading;
+ try{
+  const response=await fetch(JARVISER_API+"/api/ai/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:question,messages:[...chatHistory,{role:"user",content:question}].slice(-12)}),
+   signal:AbortSignal.timeout(60000)
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||typeof data.reply!=="string"||!data.reply.trim()){
+   const detail=typeof data.error==="string"?data.error:status.failed;
+   if(output)output.textContent=detail;
+   return;
+  }
+  chatHistory=[...chatHistory,{role:"user",content:question},{role:"assistant",content:data.reply}].slice(-12);
+  if(output){
+   output.textContent=data.reply+(data.provider?"\n\n"+data.provider+(data.model?" · "+data.model:""):"");
+  }
+ }catch(error){
+  if(output)output.textContent=error?.name==="TimeoutError"?status.failed:status.network;
+ }finally{
+  if(button)button.disabled=false;
+ }
 });
 document.getElementById("suiteQuestion")?.addEventListener("keydown",event=>{if(event.key==="Enter")document.getElementById("suitePrepare")?.click()});
 })();
