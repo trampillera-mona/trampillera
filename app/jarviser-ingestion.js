@@ -15,7 +15,7 @@ const clean = (value, max = 500) => typeof value === "string" ? value.trim().sli
 const validDate = value => Number.isFinite(Date.parse(value || ""));
 
 function isNonPublicAddress(hostname) {
-  const host = hostname.replace(/^\\[|\\]$/g, "").toLowerCase();
+  const host = hostname.replace(/^\[|\]$/g, "").toLowerCase();
   const version = isIP(host);
   if (!version) return false;
   if (version === 4) {
