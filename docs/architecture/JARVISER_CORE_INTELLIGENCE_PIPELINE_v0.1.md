@@ -113,21 +113,23 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 |---|---|
 | Simulation-only task policy | REAL in source; existing tests cover the contract |
 | Provider routing | REAL in source; runtime depends on credentials and provider availability |
-| Curated knowledge retrieval | REAL in source; lexical retrieval is basic |
+| Curated knowledge retrieval | REAL in source; default retrieval admits VERIFIED records only |
 | Newsroom RSS/Atom intake and editorial gate | PARTIAL/REAL within newsroom scope |
 | Generic source payload parser | IMPLEMENTED as a pure module; deterministic tests added |
 | Provenance envelope and content hash | IMPLEMENTED and persisted with captured documents |
-| PostgreSQL source registry | IMPLEMENTED in migration 0013; not yet applied to production |\n| Source visibility scopes | IMPLEMENTED: INTERNAL by default; PUBLIC requires explicit source review |
+| PostgreSQL source registry | IMPLEMENTED in migration 0013; not yet applied to production |
+| Source visibility scopes | IMPLEMENTED: INTERNAL by default; PUBLIC requires explicit source review |
 | Authenticated source registry API | IMPLEMENTED in branch; runtime deployment pending |
 | Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |
 | Human evidence review and audit API | IMPLEMENTED in branch; runtime verification pending |
 | Claim, evidence-link and claim-level review records | IMPLEMENTED in branch; model extraction is not connected |
 | Sources & Verification Desk UI | IMPLEMENTED in branch; browser verification pending |
+| Verified evidence retrieval | IMPLEMENTED for authenticated Control Plane assistant; requires VERIFIED document, approved capture-time and current rights, ACTIVE source, summarize permission and allowed visibility scope |
 | Generic web crawler / scheduled refresh | NOT IMPLEMENTED |
 | YouTube API/captions connector | NOT IMPLEMENTED |
 | Live video understanding | NOT IMPLEMENTED |
 | Model fine-tuning | NOT IMPLEMENTED |
-| Public-chat retrieval of registered source documents | NOT IMPLEMENTED; public chat remains on curated verified knowledge only |
+| Public-chat retrieval of registered source documents | NOT IMPLEMENTED; public chat remains on curated VERIFIED knowledge only |
 
 The source desk is currently an admin-only, manual-ingestion workflow. It does not publish material and does not mark facts true automatically. Both document-level and claim-level VERIFIED decisions require two evidence documents from distinct registered source records and explicit human confirmation of independence. Review history is retained so a previously verified document or claim can be reopened as disputed when new evidence appears. These checks are review gates, not automated guarantees that publishers are independent or truthful.
 
