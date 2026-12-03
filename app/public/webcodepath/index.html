@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 <div class="toolbar" aria-label="Learning stream filters"><button class="chip active" data-filter="all">For you</button><button class="chip" data-filter="programming">Programming</button><button class="chip" data-filter="web">Web development</button><button class="chip" data-filter="webcoder">WebCoder</button><button class="chip" data-filter="ai">AI & automation</button><button class="chip" data-filter="data">Data</button><button class="chip" data-filter="devops">DevOps</button><button class="chip" data-filter="product">Product</button><select class="sort-select" id="levelFilter" aria-label="Filter by level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
 <section id="stream"><div class="section-head"><div><div class="eyebrow">Your discovery stream</div><h2>Watch. Understand. Make.</h2></div><div class="stream-tools"><span class="tiny-status" id="catalogStatus">CONNECTING TO VIDEO CATALOGUE</span><button class="secondary-btn" id="syncVideos" type="button">↻ Sync video sources</button></div></div>
 <div class="featured"><div class="feature-art"><span class="art-label">FEATURED LEARNING ROUTE · WEB DEVELOPMENT</span><span class="play-circle">▶</span></div><div class="feature-info"><div class="eyebrow">Start here · Build a foundation</div><h3>From first line of code to your first live website.</h3><p>A guided route through HTML, CSS, JavaScript, Git, APIs and deployment. Learn the pieces, then connect them in a real project.</p><div class="meta-row"><span class="meta">6 STAGES</span><span class="meta">BEGINNER → APPLIED</span><span class="meta">PROJECT-BASED</span></div><div class="action-row"><a class="primary" href="#paths">Explore the route ↗</a></div></div></div>
-<div class="feed" id="feed" aria-live="polite"></div><div class="load-wrap"><button class="load-btn" id="loadMore">Load more lessons ↓</button><div id="feedSentinel" style="height:2px"></div></div>
+<div class="feed" id="feed" aria-live="polite"></div><div class="load-wrap"><button class="load-btn" id="loadMore">Load more lessons ↓</button></div><div id="feedSentinel" aria-hidden="true" style="height:2px"></div>
 </section>
 <section id="paths"><div class="section-head"><div><div class="eyebrow">01 · Guided journeys</div><h2>Choose your direction</h2></div><p>Structured routes turn a stream of discoveries into progressive skills.</p></div><div class="path-grid">
 <article class="path-card"><div class="path-no">PATH 01 · STARTER</div><h3>Programming foundations</h3><p>Logic, variables, data structures, functions, debugging and first projects.</p><div class="path-bar"><i></i></div><div class="path-foot"><span>6 modules</span><span>Beginner</span></div></article>
@@ -135,13 +135,14 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 const lessons=[];
 const paths=["Programming Foundations","Full-stack Web Developer","AI-assisted Development","AI & Workflow Engineering","Data & Intelligence","Responsible Digital Systems"];
 let filter="all",shown=0,cycle=0,draggingId=null;
-const feed=document.getElementById("feed"),saved=new Set(readStore("webcodepath-saved",[])),metaStore=readStore("webcodepath-meta",{});
+const feed=document.getElementById("feed"),feedSentinel=document.getElementById("feedSentinel"),saved=new Set(readStore("webcodepath-saved",[])),metaStore=readStore("webcodepath-meta",{});
 function readStore(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function itemById(id){return lessons.find(x=>x.id===id)}
 const CATALOG_PAGE_SIZE=6;
-let catalogOffset=0,catalogHasMore=false,catalogLoading=false,catalogRequestId=0,catalogController=null,catalogFailed=false;
+let catalogOffset=0,catalogHasMore=false,catalogLoading=false,catalogRequestId=0,catalogController=null,catalogFailed=false,feedObserver=null,feedScrollCheck=null;
+function rearmFeedObserver(){if(feedObserver){feedObserver.unobserve(feedSentinel);feedObserver.observe(feedSentinel)}else if(feedScrollCheck)feedScrollCheck()}
 async function loadCatalog(reset=true){
  const status=document.getElementById("catalogStatus");
  if(reset){
@@ -174,9 +175,12 @@ async function loadCatalog(reset=true){
    thumbnailUrl:item.thumbnail_url||"",watchUrl:item.video_url,metadataStatus:item.metadata_status,
    rightsStatus:item.rights_status,transcriptStatus:item.transcript_status
   }));
+  const previousOffset=catalogOffset;
+  const nextOffset=Number(payload.nextOffset??(catalogOffset+incoming.length));
+  if(payload.hasMore&&(!incoming.length||!Number.isFinite(nextOffset)||nextOffset<=previousOffset))throw new Error("catalog_pagination_stalled");
   const known=new Set(lessons.map(item=>item.id));
   incoming.forEach(item=>{if(!known.has(item.id))lessons.push(item)});
-  catalogOffset=Number(payload.nextOffset??(catalogOffset+incoming.length));
+  catalogOffset=nextOffset;
   catalogHasMore=Boolean(payload.hasMore);
   document.getElementById("videoCount").textContent=String(lessons.length).padStart(2,"0");
   status.textContent=lessons.length+" LOADED · JARVISER REGISTRY"+(catalogHasMore?" · MORE AVAILABLE":" · END OF CATALOGUE");
@@ -186,7 +190,7 @@ async function loadCatalog(reset=true){
   status.textContent="VIDEO CATALOGUE UNAVAILABLE";
   if(!lessons.length)feed.innerHTML='<div class="notice">The server video catalogue could not be loaded. No placeholder lessons are being shown. Retry after the service is available.</div>';
   button.classList.remove("hidden");button.textContent="Retry loading lessons";
- }finally{if(requestId===catalogRequestId){catalogLoading=false;button.disabled=false;}}
+ }finally{if(requestId===catalogRequestId){catalogLoading=false;button.disabled=false;rearmFeedObserver();}}
 }
 function metaFor(item){return metaStore[item.id]||{subject:item.category,level:item.level,audience:"Everyone",goal:"Understand",language:"English",status:"New",path:"Unassigned"}}
 function renderCard(item){
@@ -203,13 +207,14 @@ function renderFeed(reset=false){
   if(!lessons.length||!filtered.length)feed.innerHTML='<div class="notice">No registered video lessons match this filter. Try another topic or sync the catalogue.</div>';
   const button=document.getElementById("loadMore");
   button.classList.toggle("hidden",!catalogHasMore);
-  button.textContent="Load more lessons ↓";return;
+  button.textContent="Load more lessons ↓";rearmFeedObserver();return;
  }
  feed.insertAdjacentHTML("beforeend",batch.map(renderCard).join(""));
  shown+=batch.length;
  const moreInLoaded=shown<filtered.length;
  document.getElementById("loadMore").classList.toggle("hidden",!moreInLoaded&&!catalogHasMore);
  document.getElementById("loadMore").textContent=catalogHasMore?"Load more lessons ↓":"You reached the end";
+ rearmFeedObserver();
 }
 function renderSaved(){const box=document.getElementById("savedFeed"),chosen=lessons.filter(item=>saved.has(item.id));box.innerHTML=chosen.length?chosen.map(renderCard).join(""):'<div class="notice">Your library is ready. Save any lesson from the stream to keep it here in this browser.</div>'}
 function persistMeta(){writeStore("webcodepath-meta",metaStore)}
@@ -239,11 +244,15 @@ document.getElementById("syncVideos").addEventListener("click",async event=>{
  finally{button.disabled=false;}
 });
 if("IntersectionObserver" in window){
- const sentinel=document.getElementById("feedSentinel");
- const observer=new IntersectionObserver(entries=>{
+ feedObserver=new IntersectionObserver(entries=>{
   if(entries.some(entry=>entry.isIntersecting))requestMoreFeed(true);
  },{rootMargin:"700px 0px",threshold:0});
- observer.observe(sentinel);
+ feedObserver.observe(feedSentinel);
+}else{
+ feedScrollCheck=()=>{if(feedSentinel.getBoundingClientRect().top<=window.innerHeight+700)requestMoreFeed(true)};
+ window.addEventListener("scroll",feedScrollCheck,{passive:true});
+ window.addEventListener("resize",feedScrollCheck);
+ feedScrollCheck();
 }
 document.addEventListener("click",event=>{
 const playButton=event.target.closest("[data-play]");
