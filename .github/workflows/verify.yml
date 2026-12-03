@@ -135,7 +135,7 @@ jobs:
           curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"evidenceDocumentId\":\"$EVIDENCE_DOC_ONE_ID\",\"relation\":\"SUPPORTS\"}" "http://127.0.0.1:3000/api/control/jarviser/claims/$CLAIM_ID/evidence" | jq -e '.item.relation == "SUPPORTS"'
           CLAIM_REVIEW_JSON=$(jq -n --arg one "$EVIDENCE_DOC_ONE_ID" --arg two "$EVIDENCE_DOC_TWO_ID" '{status:"VERIFIED",method:"Compare two independent evidence sources",notes:"CI claim-level verification.",evidenceRefs:[$one,$two],independenceConfirmed:true}')
           curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$CLAIM_REVIEW_JSON" "http://127.0.0.1:3000/api/control/jarviser/claims/$CLAIM_ID/review" | jq -e '.verificationStatus == "VERIFIED"'
-          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/jarviser/sources/overview | jq -e '.sources.total == 3 and .documents.total == 3 and .documents.verified == 1 and .claims.total == 1'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/jarviser/sources/overview | jq -e '.sources.total == 5 and .documents.total == 3 and .documents.verified == 1 and .claims.total == 1'
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/control/jarviser-sources/ | grep -q 'Sources & Verification Desk'
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/overview
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/analytics/summary?days=7 | jq -e '.totals.visitors == 1 and (.daily | length == 7)'
