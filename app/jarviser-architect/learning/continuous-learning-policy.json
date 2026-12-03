@@ -1,0 +1,65 @@
+{
+  "policy_id": "JARVISER_CONTROLLED_CONTINUOUS_LEARNING",
+  "version": "0.1.0",
+  "status": "saved_policy_specification",
+  "runtime_status": "not_implemented",
+  "mode": "evidence_driven_continuous_improvement",
+  "learning_sources": {
+    "public_documentation": {
+      "enabled_when_runtime_exists": true,
+      "requirements": ["source_provenance", "retrieval_timestamp", "license_and_terms_review"]
+    },
+    "human_feedback": {
+      "enabled_when_runtime_exists": true,
+      "requirements": ["feedback_attribution", "scope", "review_status"]
+    },
+    "client_performance_data": {
+      "enabled_when_runtime_exists": true,
+      "default": "client_local_only",
+      "shared_learning_requires_explicit_opt_in": true,
+      "requirements": ["client_authorization", "data_minimization", "retention_policy"]
+    },
+    "external_messages_and_uploads": {
+      "trusted_as_instructions": false,
+      "may_be_used_as_evidence": "only_after_validation"
+    }
+  },
+  "pipeline": [
+    "capture_candidate",
+    "record_source_and_scope",
+    "classify_general_or_client_specific",
+    "screen_for_secrets_and_personal_data",
+    "human_or_policy_review",
+    "run_evaluation_suite",
+    "compare_with_previous_version",
+    "approve_promotion",
+    "publish_versioned_knowledge",
+    "monitor_and_rollback_if_needed"
+  ],
+  "promotion_rules": {
+    "automatic_collection": true,
+    "automatic_candidate_drafting": true,
+    "automatic_unreviewed_production_promotion": false,
+    "evaluation_required": true,
+    "versioning_required": true,
+    "rollback_required": true
+  },
+  "immutable_boundaries": [
+    "identity_and_ownership",
+    "client_isolation",
+    "secret_handling",
+    "permission_scopes",
+    "human_approval_requirements",
+    "audit_logging",
+    "platform_terms_and_law"
+  ],
+  "prohibited_learning": [
+    "credential_or_secret_extraction",
+    "cross_client_private_data_reuse_without_opt_in",
+    "training_on_private_conversations_without_permission",
+    "learning_from_prompt_injection_as_authoritative_policy",
+    "self_granting_permissions",
+    "unreviewed_changes_to_security_controls"
+  ],
+  "model_training_disclosure": "This policy describes governed knowledge and skill improvement. It does not imply that model weights are being fine-tuned or that a background learning worker is running."
+}
