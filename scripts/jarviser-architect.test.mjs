@@ -31,7 +31,7 @@ test("system prompt preserves human authority and draft profile caveat",()=>{
   const prompt=buildArchitectSystemPrompt(profile);
   assert.match(prompt,/does not replace it/i);
   assert.match(prompt,/Never invent studio facts/i);
-  assert.match(prompt,/not approved/i);
+  assert.match(prompt,/draft unless marked approved/i);
   assert.match(prompt,/ATELJE_GEA/);
 });
 
