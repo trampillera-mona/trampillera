@@ -60,17 +60,18 @@ a{color:var(--cyan)}button,input,textarea,select{font:inherit}button{cursor:poin
 <script>
 const $=id=>document.getElementById(id);
 const messages=$("messages");
+const conversation=[];
 function addMessage(role,text){const node=document.createElement("div");node.className="msg "+(role==="assistant"?"bot":"user");const label=document.createElement("small");label.textContent=role==="assistant"?"JARVISER · UNVERIFIED RESPONSE":"YOU";const body=document.createElement("div");body.textContent=text;node.append(label,body);messages.append(node);messages.scrollTop=messages.scrollHeight;return node;}
 $("chatForm").addEventListener("submit",async event=>{
  event.preventDefault();const message=$("message").value.trim();if(!message)return;
- addMessage("user",message);$("message").value="";$("send").disabled=true;$("status").textContent="MODEL STATUS: REQUESTING";
+ addMessage("user",message);conversation.push({role:"user",content:message});$("message").value="";$("send").disabled=true;$("status").textContent="MODEL STATUS: REQUESTING";
  const pending=addMessage("assistant","Thinking…");
  try{
-  const response=await fetch("/api/jarviser-architect/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,locale:$("locale").value})});
+  const response=await fetch("/api/jarviser-architect/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,locale:$("locale").value,messages:conversation})});
   const data=await response.json();pending.remove();
   if(!response.ok)throw new Error(data.error||"Assistant unavailable.");
   addMessage("assistant",data.reply+"\n\n[UNVERIFIED MODEL OUTPUT · "+data.provider+" / "+data.model+"]");
-  $("status").textContent="MODEL STATUS: RESPONSE RECEIVED";
+  conversation.push({role:"assistant",content:data.reply});$("status").textContent="MODEL STATUS: RESPONSE RECEIVED";
  }catch(error){pending.remove();addMessage("assistant","I could not obtain a response. "+error.message);$("status").textContent="MODEL STATUS: UNAVAILABLE";}
  finally{$("send").disabled=false;$("message").focus();}
 });
