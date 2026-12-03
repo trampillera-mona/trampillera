@@ -29,47 +29,6 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 @media(max-width:760px){.nav{height:60px;padding:0 15px;gap:12px}.nav-search{max-width:none}.nav-search input{padding:9px 10px 9px 33px}.search-icon{left:11px;top:5px}.nav-actions .profile-btn{display:none}.shell{display:block;padding:0 14px 55px}.left{position:static;height:auto;padding:11px 0 4px;overflow:visible}.left>.eyebrow,.left-note{display:none}.nav-group{display:flex;overflow:auto;white-space:nowrap;margin:0;scrollbar-width:none}.nav-group a{padding:8px 10px;font-size:10px}.nav-group .ico{display:none}.hero{min-height:245px;padding:25px 22px}.hero-orbit{width:135px;height:135px;right:-12px;top:45px;opacity:.3}.hero h1{font-size:43px;max-width:430px}.hero p{font-size:11px;max-width:420px}.stats{margin:10px 0 17px}.stat{padding:9px}.stat b{font-size:15px}.stat span{font-size:7px}.toolbar{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.sort-select{display:none}.section-head{display:block}.section-head p{margin-top:6px}.featured{grid-template-columns:1fr}.feature-art{min-height:190px}.feature-info{padding:17px}.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.thumb{height:115px}.thumb .glyph{font-size:36px}.lesson-body{padding:11px}.lesson h3{font-size:14px}.lesson p{font-size:9px}.lesson-foot .meta{display:none}.path-grid{grid-template-columns:1fr 1fr}.panel-grid,.manage-grid{grid-template-columns:1fr}.right{display:none}main{padding-top:12px}}
 @media(max-width:430px){.feed{grid-template-columns:1fr}.thumb{height:165px}.path-grid{grid-template-columns:1fr}.hero h1{font-size:38px}.hero-orbit{display:none}.brand{font-size:17px}.nav{gap:8px}.nav-actions{gap:5px}.icon-btn{padding:8px}.manage-fields{grid-template-columns:1fr 1fr}}
 .orchestrator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.orchestrator-grid .manage-box{margin:0}.orchestrator-grid h3{font:650 28px var(--display);margin:8px 0;color:var(--ink)}@media(max-width:900px){.orchestrator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.orchestrator-grid{grid-template-columns:1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-
-/* Infinite video stream: one substantial video per row, never a course-card grid. */
-#stream .featured{display:none!important}
-#stream .feed{display:flex!important;flex-direction:column;gap:18px;max-width:1120px;margin:0 auto}
-#stream .lesson{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);min-height:250px;border-radius:16px;overflow:hidden}
-#stream .thumb{height:auto;min-height:250px;aspect-ratio:16/9;align-self:stretch;position:relative}
-#stream .thumb img{object-fit:cover;transition:transform .35s}
-#stream .lesson:hover .thumb img{transform:scale(1.035)}
-#stream .thumb .play-small{width:48px;height:48px;font-size:17px;right:20px;bottom:20px;box-shadow:0 0 0 9px #07131e66}
-#stream .thumb .duration{font-size:10px;padding:5px 8px}
-#stream .thumb .source-label{font-size:9px}
-#stream .lesson-body{padding:22px 24px;min-width:0}
-#stream .lesson-kicker{font-size:9px}
-#stream .lesson h3{font-size:clamp(20px,2vw,27px);line-height:1.12;margin:11px 0}
-#stream .lesson p{font-size:12px;line-height:1.6}
-#stream .lesson-foot{gap:10px;flex-wrap:wrap}
-#stream .lesson-foot .meta{font-size:9px}
-#stream .watch-link{font-size:9px}
-#stream .thumb.is-playing{background:#03070c}
-#stream .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#stream .feed .lesson:focus-within{border-color:var(--cyan)}
-#stream .load-wrap{padding:28px 12px 36px}
-#stream .load-btn{min-width:190px;padding:13px 20px}
-#stream .section-head{max-width:1120px;margin-left:auto;margin-right:auto}
-#stream .stream-tools{justify-content:flex-end}
-@media(max-width:760px){
- #stream .feed{gap:13px}
- #stream .lesson{display:flex;flex-direction:column;min-height:0}
- #stream .thumb{width:100%;min-height:0;aspect-ratio:16/9}
- #stream .lesson-body{padding:14px 15px 15px}
- #stream .lesson h3{font-size:18px}
- #stream .lesson p{font-size:11px;margin-bottom:12px}
- #stream .thumb .play-small{width:42px;height:42px;right:14px;bottom:14px}
- #stream .lesson-foot{padding-top:9px}
-}
-@media(min-width:761px) and (max-width:1050px){
- #stream .lesson{grid-template-columns:minmax(0,1fr) minmax(230px,.9fr)}
- #stream .thumb{min-height:220px}
- #stream .lesson-body{padding:17px}
-}
-
 </style>
 </head>
 <body>
@@ -233,7 +192,7 @@ function metaFor(item){return metaStore[item.id]||{subject:item.category,level:i
 function renderCard(item){
  const savedNow=saved.has(item.id);
  const image=item.thumbnailUrl?'<img src="'+esc(item.thumbnailUrl)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="glyph">'+esc(item.glyph)+'</span>';
- return '<article class="lesson" draggable="true" data-id="'+esc(item.id)+'"><button type="button" class="thumb '+esc(item.tone)+'" data-play="'+esc(item.id)+'" aria-label="Play '+esc(item.title)+'">'+image+'<span class="thumb-orb"></span><span class="source-label">'+esc(item.source||"VIDEO SOURCE")+'</span><span class="duration">'+esc(item.duration)+'</span><span class="play-small">▶</span></button><div class="lesson-body"><div class="lesson-kicker">'+esc(item.category.toUpperCase())+' · '+esc(item.level)+' · '+esc(item.type)+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(item.desc)+'</p><div class="lesson-foot"><span class="meta">'+esc(item.tags)+'</span><a class="watch-link" href="'+esc(item.watchUrl)+'" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL ↗</a><button class="save-btn '+(savedNow?"saved":"")+'" data-save="'+esc(item.id)+'" aria-label="Save '+esc(item.title)+'">'+(savedNow?"♥ SAVED":"＋ SAVE")+'</button></div></div></article>';
+ return '<article class="lesson" draggable="true" data-id="'+esc(item.id)+'"><button type="button" class="thumb '+esc(item.tone)+'" data-play="'+esc(item.id)+'" aria-label="Play '+esc(item.title)+'">'+image+'<span class="thumb-orb"></span><span class="source-label">'+esc(item.type)+'</span><span class="duration">'+esc(item.duration)+'</span><span class="play-small">▶</span></button><div class="lesson-body"><div class="lesson-kicker">'+esc(item.level)+' · '+esc(item.source)+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(item.desc)+'</p><div class="lesson-foot"><span class="meta">'+esc(item.tags)+'</span><a class="watch-link" href="'+esc(item.watchUrl)+'" target="_blank" rel="noopener noreferrer">OPEN SOURCE ↗</a><button class="save-btn '+(savedNow?"saved":"")+'" data-save="'+esc(item.id)+'" aria-label="Save '+esc(item.title)+'">'+(savedNow?"♥ SAVED":"＋ SAVE")+'</button></div></div></article>';
 }
 function currentItems(){const query=document.getElementById("search").value.trim().toLowerCase(),level=document.getElementById("levelFilter").value;return lessons.filter(item=>(filter==="all"||item.category===filter)&&(level==="all"||item.level===level)&&(!query||(item.title+" "+item.desc+" "+item.tags+" "+item.category).toLowerCase().includes(query)))}
 function renderFeed(reset=false){
@@ -288,7 +247,7 @@ if("IntersectionObserver" in window){
 }
 document.addEventListener("click",event=>{
 const playButton=event.target.closest("[data-play]");
-if(playButton){const item=itemById(playButton.dataset.play);if(item&&!playButton.classList.contains("is-playing")){const frame=document.createElement("div");frame.className="thumb is-playing";frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.videoId)+'?autoplay=1&rel=0" title="'+esc(item.title)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';playButton.replaceWith(frame);}return}
+if(playButton){const item=itemById(playButton.dataset.play);if(item){document.getElementById("videoUrl").value=item.watchUrl;document.getElementById("videoFrame").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.videoId)+'?rel=0" title="'+esc(item.title)+'" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.getElementById("videoMessage").textContent="Playing the original YouTube video by "+item.source+". Metadata status: "+item.metadataStatus+". Transcript extraction is not connected.";document.getElementById("video-lab").scrollIntoView({behavior:"smooth"});}return}
 const saveButton=event.target.closest("[data-save]");if(saveButton){const id=saveButton.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);writeStore("webcodepath-saved",[...saved]);renderFeed(true);renderSaved();return}
 const pick=event.target.closest("[data-pick]");if(pick){document.getElementById("manualItem").value=pick.dataset.pick;document.getElementById("manualItem").dispatchEvent(new Event("change"));document.getElementById("organize").scrollIntoView({behavior:"smooth"});return}
 const practice=event.target.closest("[data-practice]");if(practice){document.getElementById("commandResult").textContent="Practice task selected: "+practice.dataset.practice+". A connected exercise engine is not active yet.";document.getElementById("organize").scrollIntoView({behavior:"smooth"});return}
