@@ -787,11 +787,11 @@ app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
      allowed_uses,language_code,refresh_after_hours,terms_url,rights_notes,created_by)
     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15)
     RETURNING id,source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,
-      rights_status,trust_tier,allowed_uses,source_status,created_at`,
+      rights_status,trust_tier,visibility_scope,allowed_uses,source_status,created_at`,
     [sourceKey,publisherName,publisherDomain,canonicalUrl,sourceType,accessBasis,trustTier,trustRationale,
       visibilityScope,JSON.stringify(allowedUses),languageCode,refreshAfterHours,termsUrl,rightsNotes,req.session.actor||"admin"]);
   await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REGISTERED','SOURCE',$1,$2,$3::jsonb)",
-    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({sourceKey,rightsStatus:"PENDING_REVIEW",sourceStatus:"DISABLED"})]);
+    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({sourceKey,rightsStatus:"PENDING_REVIEW",sourceStatus:"DISABLED",visibilityScope})]);
   res.status(201).json({item:r.rows[0],message:"Source registered disabled with PENDING_REVIEW rights. No crawler has been started."});
 }));
 
@@ -826,7 +826,7 @@ app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res)
     [req.params.id,rightsStatus,sourceStatus,trustTier,visibilityScope,termsUrl,rightsNotes,trustRationale]);
   if(!r.rowCount) return res.status(404).json({error:"Source not found."});
   await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REVIEWED','SOURCE',$1,$2,$3::jsonb)",
-    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({rightsStatus,sourceStatus,trustTier})]);
+    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({rightsStatus,sourceStatus,trustTier,visibilityScope})]);
   res.json({item:r.rows[0]});
 }));
 
