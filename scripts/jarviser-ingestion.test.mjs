@@ -108,3 +108,14 @@ test("partial and disputed reviews require explanatory notes", () => {
     notes: "Two records conflict.", checkedAt: "2026-12-03T16:30:00Z"
   }).ok, true);
 });
+
+test("a verified record can be reopened as disputed with an auditable review", () => {
+  const record = { ...createEvidenceRecord(base).value, verificationStatus: "VERIFIED" };
+  const reviewed = evaluateEvidenceReview(record, {
+    status: "DISPUTED", reviewerId: "editor-2", method: "Reassess after contradictory primary evidence",
+    notes: "A newly discovered record conflicts with the earlier conclusion.",
+    checkedAt: "2026-12-03T17:30:00Z", evidenceRefs: ["SRC-004"]
+  });
+  assert.equal(reviewed.ok, true);
+  assert.equal(reviewed.value.verificationStatus, "DISPUTED");
+});
