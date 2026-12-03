@@ -40,7 +40,7 @@ document.getElementById("suitePrepare")?.addEventListener("click",async()=>{
  if(button)button.disabled=true;
  if(output)output.textContent=status.loading;
  try{
-  const response=await fetch(JARVISER_API+"/api/ai/chat",{
+  const response=await fetch(JARVISER_API+"/api/webcodepath/ai/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({message:question,messages:[...chatHistory,{role:"user",content:question}].slice(-12)}),
