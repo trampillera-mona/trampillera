@@ -39,3 +39,36 @@ test("catalogue migration links registered videos to JARVISER and records metada
   assert.match(sql, /https:\/\/www\.youtube\.com\/oembed/);
   assert.doesNotMatch(sql, /jarviser_intelligence_events/);
 });
+
+test("catalogue API applies filters and returns a stable next-page cursor", async () => {
+  const { createWebCodePathRouter } = await import("../app/webcodepath-videos.js");
+  const handlers = {};
+  const express = { Router: () => ({
+    get(path, handler) { handlers["GET " + path] = handler; },
+    post() {}
+  }) };
+  let capturedSql = "";
+  let capturedValues = [];
+  const rows = Array.from({ length: 7 }, (_, index) => ({ video_id: "video-" + index }));
+  const pool = { query: async (sql, values) => {
+    capturedSql = sql;
+    capturedValues = values;
+    return { rows };
+  } };
+  const router = createWebCodePathRouter(express, pool);
+  let payload;
+  let status;
+  await handlers["GET /videos"](
+    { query: { limit: "6", offset: "6", category: "web", level: "Beginner", q: "css" } },
+    { set(name, value) { status = [name, value]; }, json(value) { payload = value; } },
+    error => { throw error; }
+  );
+  assert.match(capturedSql, /v\.category=\$1/);
+  assert.match(capturedSql, /v\.level=\$2/);
+  assert.match(capturedSql, /v\.title ILIKE \$3/);
+  assert.deepEqual(capturedValues, ["web", "Beginner", "%css%", 7, 6]);
+  assert.equal(payload.items.length, 6);
+  assert.equal(payload.hasMore, true);
+  assert.equal(payload.nextOffset, 12);
+  assert.deepEqual(status, ["Cache-Control", "public, max-age=30, stale-while-revalidate=60"]);
+});
