@@ -134,3 +134,13 @@ Store source URL, creator/channel, title, publication metadata, available captio
 - All changes are auditable and reversible.
 - Unverified content is never automatically promoted to verified/published.
 - Browser-local prototype state is clearly distinguished from server-persisted records.
+
+## 9. Connected video catalogue foundation
+
+The WEBCodePath stream now reads its curated starter catalogue from `GET /api/webcodepath/videos`. The catalogue is persisted in PostgreSQL and each video reference is linked to a JARVISER source record and `jarviser_media_assets` entry.
+
+The first catalogue contains nine original-source embeds across programming foundations, HTML/CSS, full-stack web development, Git/GitHub, Docker, AI agents and AI-assisted coding. Video playback uses YouTube's privacy-enhanced embed player; the application does not download or rehost video files.
+
+The `POST /api/webcodepath/videos/sync` action refreshes title, creator and thumbnail metadata through the official YouTube oEmbed endpoint. It is rate-limited and restricted to the registered, active metadata-only connectors. The connector does not retrieve captions or transcripts. Transcript ingestion and multimodal analysis remain separate authorised workflows and must not be represented as complete.
+
+The source registry records metadata-only scope and disallows training or redistribution. Metadata sync events are recorded in `jarviser_intelligence_events`; each video remains linked to its JARVISER media asset. If oEmbed metadata is unavailable, the catalogue preserves its curated record and reports the sync limitation rather than fabricating a result.
