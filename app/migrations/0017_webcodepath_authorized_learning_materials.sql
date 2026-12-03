@@ -17,3 +17,11 @@ CREATE TABLE IF NOT EXISTS webcodepath_learning_materials (
 );
 CREATE INDEX IF NOT EXISTS webcodepath_learning_materials_created_idx
   ON webcodepath_learning_materials(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS webcodepath_worker_heartbeats (
+  worker_key TEXT PRIMARY KEY,
+  state TEXT NOT NULL CHECK (state IN ('RUNNING','STOPPED','ERROR')),
+  provider TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
