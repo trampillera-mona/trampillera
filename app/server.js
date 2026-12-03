@@ -13,6 +13,7 @@ import { resolveDatabaseSchema, buildDatabaseSearchPath, ensureDatabaseSchema } 
 import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
 import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normalizeReviewInput, validateNewsSourceUrl, normalizeLocalAudience } from "./newsroom.js";
 import { buildEditorialVisualSvg } from "./newsroom-visuals.js";
+import { SOURCE_TYPES, ACCESS_BASES, RIGHTS_STATES, createEvidenceRecord, evaluateEvidenceReview, validateSourceUrl } from "./jarviser-ingestion.js";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -712,6 +713,271 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
 }));
 
 app.use("/api/control", requireAuth, requireAdmin);
+
+// JARVISER source registry, capture, evidence review and claim provenance desk.
+
+app.get("/api/control/jarviser/sources/overview", asyncRoute(async (_req,res) => {
+  const [sources,documents,claims] = await Promise.all([
+    pool.query(`SELECT COUNT(*)::int AS total,
+      COUNT(*) FILTER (WHERE source_status='ACTIVE')::int AS active,
+      COUNT(*) FILTER (WHERE rights_status='PENDING_REVIEW')::int AS pending_rights,
+      COUNT(*) FILTER (WHERE source_status='QUARANTINED')::int AS quarantined
+      FROM jarviser_sources`),
+    pool.query(`SELECT COUNT(*)::int AS total,
+      COUNT(*) FILTER (WHERE verification_status='UNVERIFIED')::int AS unverified,
+      COUNT(*) FILTER (WHERE verification_status='PARTIALLY_VERIFIED')::int AS partial,
+      COUNT(*) FILTER (WHERE verification_status='VERIFIED')::int AS verified,
+      COUNT(*) FILTER (WHERE verification_status='DISPUTED')::int AS disputed
+      FROM jarviser_documents`),
+    pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE claim_status='UNVERIFIED')::int AS unverified FROM jarviser_claims")
+  ]);
+  res.set("Cache-Control","no-store");
+  res.json({sources:sources.rows[0],documents:documents.rows[0],claims:claims.rows[0],pipeline:"REGISTER → CAPTURE → PARSE → EVIDENCE → HUMAN REVIEW",modelTraining:"NOT_CONNECTED"});
+}));
+
+app.get("/api/control/jarviser/sources", asyncRoute(async (_req,res) => {
+  const r=await pool.query(`SELECT id,source_key,publisher_name,publisher_domain,canonical_url,source_type,
+    access_basis,rights_status,trust_tier,trust_rationale,allowed_uses,language_code,refresh_after_hours,
+    source_status,terms_url,rights_notes,created_by,created_at,updated_at
+    FROM jarviser_sources ORDER BY created_at DESC LIMIT 500`);
+  res.json({items:r.rows});
+}));
+
+app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
+  const sourceKey=clean(req.body?.sourceKey,80).toLowerCase();
+  const publisherName=clean(req.body?.publisherName,200);
+  const canonicalUrl=clean(req.body?.canonicalUrl,2048);
+  const sourceType=clean(req.body?.sourceType,40).toUpperCase();
+  const accessBasis=clean(req.body?.accessBasis,40).toUpperCase();
+  const trustTier=clean(req.body?.trustTier,40).toUpperCase() || "UNASSESSED";
+  const trustRationale=clean(req.body?.trustRationale,2000);
+  const languageCode=clean(req.body?.languageCode,20) || "und";
+  const refreshAfterHours=Number(req.body?.refreshAfterHours ?? 24);
+  const allowedUses=Array.isArray(req.body?.allowedUses) ? [...new Set(req.body.allowedUses.filter(x=>["read","summarize","quote","index","train","redistribute"].includes(x)))].slice(0,6) : ["read","summarize"];
+  const termsUrl=clean(req.body?.termsUrl,2048);
+  const rightsNotes=clean(req.body?.rightsNotes,3000);
+  let parsed;
+  try { parsed=new URL(canonicalUrl); } catch {}
+  const publisherDomain=parsed?.hostname.toLowerCase() || "";
+  if(!/^[a-z0-9][a-z0-9._-]{1,79}$/.test(sourceKey) || !publisherName ||
+     !validateSourceUrl(canonicalUrl) || !SOURCE_TYPES.includes(sourceType) ||
+     !ACCESS_BASES.includes(accessBasis) ||
+     !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
+     !Number.isInteger(refreshAfterHours) || refreshAfterHours<1 || refreshAfterHours>8760 ||
+     (termsUrl && !validateSourceUrl(termsUrl))) {
+    return res.status(400).json({error:"Invalid source registry fields. Source must use a public HTTPS URL and an explicit access basis."});
+  }
+  const r=await pool.query(`INSERT INTO jarviser_sources
+    (source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,trust_tier,trust_rationale,
+     allowed_uses,language_code,refresh_after_hours,terms_url,rights_notes,created_by)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14)
+    RETURNING id,source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,
+      rights_status,trust_tier,allowed_uses,source_status,created_at`,
+    [sourceKey,publisherName,publisherDomain,canonicalUrl,sourceType,accessBasis,trustTier,trustRationale,
+      JSON.stringify(allowedUses),languageCode,refreshAfterHours,termsUrl,rightsNotes,req.session.actor||"admin"]);
+  await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REGISTERED','SOURCE',$1,$2,$3::jsonb)",
+    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({sourceKey,rightsStatus:"PENDING_REVIEW",sourceStatus:"DISABLED"})]);
+  res.status(201).json({item:r.rows[0],message:"Source registered disabled with PENDING_REVIEW rights. No crawler has been started."});
+}));
+
+app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res) => {
+  const rightsStatus=clean(req.body?.rightsStatus,40).toUpperCase();
+  const sourceStatus=clean(req.body?.sourceStatus,40).toUpperCase();
+  const trustTier=clean(req.body?.trustTier,40).toUpperCase();
+  const termsUrl=clean(req.body?.termsUrl,2048);
+  const rightsNotes=clean(req.body?.rightsNotes,3000);
+  const trustRationale=clean(req.body?.trustRationale,2000);
+  if(!RIGHTS_STATES.includes(rightsStatus) ||
+     !["ACTIVE","DISABLED","QUARANTINED"].includes(sourceStatus) ||
+     !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
+     (termsUrl && !validateSourceUrl(termsUrl)) ||
+     (sourceStatus==="ACTIVE" && rightsStatus!=="APPROVED") ||
+     (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) ||
+     (rightsStatus==="RESTRICTED" && sourceStatus==="ACTIVE")) {
+    return res.status(400).json({error:"Invalid source review. ACTIVE requires APPROVED rights and documented terms or rights notes."});
+  }
+  const r=await pool.query(`UPDATE jarviser_sources SET rights_status=$2,source_status=$3,trust_tier=$4,
+    terms_url=$5,rights_notes=$6,trust_rationale=$7,updated_at=NOW()
+    WHERE id=$1 RETURNING id,source_key,publisher_name,rights_status,source_status,trust_tier,terms_url,rights_notes`,
+    [req.params.id,rightsStatus,sourceStatus,trustTier,termsUrl,rightsNotes,trustRationale]);
+  if(!r.rowCount) return res.status(404).json({error:"Source not found."});
+  await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REVIEWED','SOURCE',$1,$2,$3::jsonb)",
+    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({rightsStatus,sourceStatus,trustTier})]);
+  res.json({item:r.rows[0]});
+}));
+
+app.post("/api/control/jarviser/sources/:id/capture", asyncRoute(async (req,res) => {
+  const sourceId=Number(req.params.id);
+  if(!Number.isSafeInteger(sourceId)||sourceId<1) return res.status(400).json({error:"Invalid source ID."});
+  const sourceResult=await pool.query("SELECT * FROM jarviser_sources WHERE id=$1",[sourceId]);
+  if(!sourceResult.rowCount) return res.status(404).json({error:"Source not found."});
+  const source=sourceResult.rows[0];
+  if(source.source_status==="QUARANTINED" || source.rights_status==="RESTRICTED") {
+    return res.status(409).json({error:"Quarantined or restricted sources cannot be captured."});
+  }
+  const capturedAt=new Date().toISOString();
+  const record=createEvidenceRecord({
+    sourceId:String(source.id),sourceType:source.source_type,sourceUrl:source.canonical_url,
+    sourceTitle:source.publisher_name,accessBasis:source.access_basis,rightsStatus:source.rights_status,
+    capturedAt,content:req.body?.content,title:req.body?.title,summary:req.body?.summary
+  });
+  if(!record.ok) return res.status(400).json({error:"Source payload failed validation.",details:record.errors});
+  const d=record.value;
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const existing=await client.query("SELECT id,verification_status,captured_at FROM jarviser_documents WHERE source_id=$1 AND content_hash=$2 FOR UPDATE",[sourceId,d.contentHash]);
+    if(existing.rowCount) {
+      await client.query("COMMIT");
+      return res.status(200).json({item:existing.rows[0],duplicate:true,message:"Identical source content already exists; prior record preserved."});
+    }
+    const inserted=await client.query(`INSERT INTO jarviser_documents
+      (id,source_id,source_url,source_title,source_type,access_basis,rights_status_snapshot,captured_at,
+       content_hash,parser_version,title,summary,text_content,verification_status,metadata,created_by)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'UNVERIFIED',$14::jsonb,$15)
+      RETURNING id,source_id,source_url,title,summary,source_type,access_basis,rights_status_snapshot,
+        captured_at,content_hash,parser_version,verification_status,created_at`,
+      [d.documentId,sourceId,d.sourceUrl,d.sourceTitle,d.sourceType,d.accessBasis,d.rightsStatus,d.capturedAt,
+       d.contentHash,d.parserVersion,d.title,d.summary,d.text,JSON.stringify({captureMode:"ADMIN_SUPPLIED",sourceKey:source.source_key}),req.session.actor||"admin"]);
+    await client.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('DOCUMENT_CAPTURED','DOCUMENT',$1,$2,$3::jsonb)",
+      [d.documentId,req.session.actor||"admin",JSON.stringify({sourceId,contentHash:d.contentHash,initialStatus:"UNVERIFIED"})]);
+    await client.query("COMMIT");
+    res.status(201).json({item:inserted.rows[0],message:"Captured and parsed. Verification remains UNVERIFIED."});
+  } catch(error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally { client.release(); }
+}));
+
+app.get("/api/control/jarviser/documents", asyncRoute(async (req,res) => {
+  const status=clean(req.query.status,40).toUpperCase();
+  const valid=["UNVERIFIED","PARTIALLY_VERIFIED","VERIFIED","DISPUTED"];
+  const limit=Math.min(100,Math.max(1,Number.parseInt(req.query.limit,10)||50));
+  const values=[];
+  const where=valid.includes(status) ? "WHERE d.verification_status=$1" : "";
+  if(where) values.push(status);
+  values.push(limit);
+  const r=await pool.query(`SELECT d.id,d.source_id,s.source_key,s.publisher_name,d.source_url,d.title,d.summary,
+    d.source_type,d.access_basis,d.rights_status_snapshot,d.captured_at,d.content_hash,d.parser_version,
+    d.verification_status,d.created_at
+    FROM jarviser_documents d JOIN jarviser_sources s ON s.id=d.source_id ${where}
+    ORDER BY d.captured_at DESC LIMIT ${values.length}`,values);
+  res.json({items:r.rows});
+}));
+
+app.get("/api/control/jarviser/documents/:id", asyncRoute(async (req,res) => {
+  const r=await pool.query(`SELECT d.*,s.source_key,s.publisher_name,s.trust_tier,s.trust_rationale
+    FROM jarviser_documents d JOIN jarviser_sources s ON s.id=d.source_id WHERE d.id=$1`,[req.params.id]);
+  if(!r.rowCount) return res.status(404).json({error:"Document not found."});
+  const reviews=await pool.query("SELECT id,verification_status,reviewer_id,method,notes,evidence_refs,checked_at,created_at FROM jarviser_evidence_reviews WHERE document_id=$1 ORDER BY created_at DESC",[req.params.id]);
+  res.json({item:r.rows[0],reviews:reviews.rows});
+}));
+
+app.post("/api/control/jarviser/documents/:id/review", asyncRoute(async (req,res) => {
+  const documentId=clean(req.params.id,36);
+  const status=clean(req.body?.status,40).toUpperCase();
+  const method=clean(req.body?.method,1000);
+  const notes=clean(req.body?.notes,5000);
+  const evidenceRefs=Array.isArray(req.body?.evidenceRefs)?[...new Set(req.body.evidenceRefs.filter(x=>typeof x==="string" && /^[0-9a-f-]{36}$/i.test(x)))].slice(0,20):[];
+  const independenceConfirmed=req.body?.independenceConfirmed===true;
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const found=await client.query("SELECT id,source_id,verification_status,rights_status_snapshot FROM jarviser_documents WHERE id=$1 FOR UPDATE",[documentId]);
+    if(!found.rowCount) { await client.query("ROLLBACK"); return res.status(404).json({error:"Document not found."}); }
+    const document={...found.rows[0],verificationStatus:found.rows[0].verification_status};
+    const evidence=await client.query(`SELECT id,source_id FROM jarviser_documents
+      WHERE id=ANY($1::uuid[]) AND id<>$2`,[evidenceRefs,documentId]);
+    const independentSourceCount=new Set(evidence.rows.map(row=>String(row.source_id))).size;
+    const review=evaluateEvidenceReview(document,{
+      status,reviewerId:req.session.actor||"admin",method,notes,evidenceRefs,
+      checkedAt:new Date().toISOString()
+    });
+    if(!review.ok) { await client.query("ROLLBACK"); return res.status(400).json({error:"Evidence review is incomplete.",details:review.errors}); }
+    if(status==="VERIFIED" && (!independenceConfirmed || evidence.rowCount<2 || independentSourceCount<2)) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({error:"VERIFIED requires explicit independence confirmation and at least two evidence documents from distinct registered sources."});
+    }
+    if(evidence.rowCount!==evidenceRefs.length) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({error:"One or more evidence references do not exist."});
+    }
+    const checkedAt=new Date().toISOString();
+    await client.query(`INSERT INTO jarviser_evidence_reviews
+      (document_id,verification_status,reviewer_id,method,notes,evidence_refs,checked_at)
+      VALUES($1,$2,$3,$4,$5,$6::jsonb,$7)`,
+      [documentId,status,req.session.actor||"admin",method,notes,JSON.stringify(evidenceRefs),checkedAt]);
+    await client.query("UPDATE jarviser_documents SET verification_status=$2 WHERE id=$1",[documentId,status]);
+    await client.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('DOCUMENT_REVIEWED','DOCUMENT',$1,$2,$3::jsonb)",
+      [documentId,req.session.actor||"admin",JSON.stringify({status,evidenceRefs,independenceConfirmed})]);
+    await client.query("COMMIT");
+    res.json({documentId,verificationStatus:status,rightsStatus:found.rows[0].rights_status_snapshot,publicationAllowed:false,message:"Review recorded. This endpoint never publishes content."});
+  } catch(error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally { client.release(); }
+}));
+
+app.get("/api/control/jarviser/claims", asyncRoute(async (req,res) => {
+  const status=clean(req.query.status,40).toUpperCase();
+  const valid=["UNVERIFIED","PARTIALLY_VERIFIED","VERIFIED","DISPUTED"];
+  const values=[];
+  const where=valid.includes(status)?"WHERE c.claim_status=$1":"";
+  if(where) values.push(status);
+  values.push(Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||100)));
+  const r=await pool.query(`SELECT c.id,c.document_id,c.claim_text,c.extraction_method,c.extraction_model,c.confidence,
+    c.claim_status,c.reviewer_notes,c.created_at,d.title AS document_title,s.source_key,s.publisher_name
+    FROM jarviser_claims c JOIN jarviser_documents d ON d.id=c.document_id
+    JOIN jarviser_sources s ON s.id=d.source_id ${where}
+    ORDER BY c.created_at DESC LIMIT ${values.length}`,values);
+  res.json({items:r.rows});
+}));
+
+app.post("/api/control/jarviser/documents/:id/claims", asyncRoute(async (req,res) => {
+  const documentId=clean(req.params.id,36);
+  const claimText=clean(req.body?.claimText,3000);
+  const extractionMethod=clean(req.body?.extractionMethod,40).toUpperCase()||"MANUAL";
+  const extractionModel=clean(req.body?.extractionModel,120);
+  const confidence=req.body?.confidence===undefined?null:Number(req.body.confidence);
+  if(!/^[0-9a-f-]{36}$/i.test(documentId)||!claimText||
+     !["MANUAL","MODEL_SUGGESTED","RULE_EXTRACTED"].includes(extractionMethod)||
+     (confidence!==null&&(!Number.isFinite(confidence)||confidence<0||confidence>1))) {
+    return res.status(400).json({error:"Invalid claim fields."});
+  }
+  const r=await pool.query(`INSERT INTO jarviser_claims(document_id,claim_text,extraction_method,extraction_model,confidence)
+    SELECT id,$2,$3,$4,$5 FROM jarviser_documents WHERE id=$1
+    RETURNING id,document_id,claim_text,extraction_method,extraction_model,confidence,claim_status,created_at`,
+    [documentId,claimText,extractionMethod,extractionModel,confidence]);
+  if(!r.rowCount) return res.status(404).json({error:"Document not found."});
+  await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('CLAIM_ADDED','CLAIM',$1,$2,$3::jsonb)",
+    [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({documentId,extractionMethod,confidence})]);
+  res.status(201).json({item:r.rows[0],message:"Claim stored as UNVERIFIED. Model extraction is a suggestion, not evidence."});
+}));
+
+app.post("/api/control/jarviser/claims/:id/evidence", asyncRoute(async (req,res) => {
+  const claimId=Number(req.params.id);
+  const evidenceDocumentId=clean(req.body?.evidenceDocumentId,36);
+  const relation=clean(req.body?.relation,20).toUpperCase()||"SUPPORTS";
+  const notes=clean(req.body?.notes,1000);
+  if(!Number.isSafeInteger(claimId)||claimId<1||!/^[0-9a-f-]{36}$/i.test(evidenceDocumentId)||
+     !["SUPPORTS","CONTRADICTS","CONTEXT"].includes(relation)) return res.status(400).json({error:"Invalid claim evidence link."});
+  const r=await pool.query(`INSERT INTO jarviser_claim_evidence(claim_id,evidence_document_id,relation,notes)
+    SELECT c.id,d.id,$3,$4 FROM jarviser_claims c CROSS JOIN jarviser_documents d
+    WHERE c.id=$1 AND d.id=$2 AND c.document_id<>d.id
+    ON CONFLICT DO NOTHING RETURNING claim_id,evidence_document_id,relation,notes`,
+    [claimId,evidenceDocumentId,relation,notes]);
+  if(!r.rowCount) return res.status(409).json({error:"Claim or evidence document missing, duplicate, or self-referential."});
+  await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('CLAIM_EVIDENCE_LINKED','CLAIM',$1,$2,$3::jsonb)",
+    [String(claimId),req.session.actor||"admin",JSON.stringify({evidenceDocumentId,relation})]);
+  res.status(201).json({item:r.rows[0]});
+}));
+
+app.get("/api/control/jarviser/events", asyncRoute(async (req,res) => {
+  const limit=Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||50));
+  const r=await pool.query("SELECT id,event_type,entity_type,entity_id,actor,details,created_at FROM jarviser_intelligence_events ORDER BY created_at DESC LIMIT $1",[limit]);
+  res.json({items:r.rows});
+}));
+
 
 app.get("/api/control/newsroom/overview", asyncRoute(async (_req,res) => {
   const [sources,items]=await Promise.all([
