@@ -27,7 +27,7 @@ async function requestOllama(pathname, payload) {
   const base = resolveOllamaBaseUrl();
   if (!base) throw new Error(OLLAMA_BASE_URL ? "ollama_configuration_invalid" : "ollama_not_configured");
   const root = base.href.endsWith("/") ? base.href : base.href + "/";
-  const url = new URL(String(pathname).replace(/^\\//, ""), root);
+  const url = new URL(String(pathname).replace(/^\//, ""), root);
   const headers = { Accept:"application/json" };
   if (payload) headers["Content-Type"] = "application/json";
   if (OLLAMA_API_KEY) headers.Authorization = "Bearer " + OLLAMA_API_KEY;
