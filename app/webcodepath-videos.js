@@ -63,7 +63,7 @@ export function createWebCodePathRouter(express, pool) {
         SELECT v.video_id,v.title,v.summary,v.category,v.level,v.language_code,v.duration_label,
           v.creator_name,v.video_url,v.thumbnail_url,v.published_at,v.metadata_status,v.last_metadata_check,
           s.publisher_name AS source_name,s.canonical_url AS source_url,s.rights_status,
-          m.rights_status_snapshot,m.asset_status,
+          c.connector_status,m.rights_status_snapshot,m.asset_status,
           COALESCE(v.metadata->>'transcriptStatus','NOT_CONNECTED') AS transcript_status
         FROM webcodepath_video_catalog v
         JOIN jarviser_sources s ON s.id=v.source_id
