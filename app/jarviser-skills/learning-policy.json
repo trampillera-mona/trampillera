@@ -1,0 +1,63 @@
+{
+  "policy_id": "JARVISER_CONTROLLED_CONTINUOUS_LEARNING",
+  "version": "0.1.0",
+  "status": "policy_specification",
+  "runtime_status": "not_implemented",
+  "mode": "evidence_driven_continuous_improvement",
+  "sources": {
+    "public_documentation": {
+      "allowed": true,
+      "requirements": [
+        "source_provenance",
+        "retrieval_timestamp",
+        "license_and_terms_review"
+      ]
+    },
+    "human_feedback": {
+      "allowed": true,
+      "requirements": [
+        "feedback_attribution",
+        "scope",
+        "review_status"
+      ]
+    },
+    "client_performance_data": {
+      "default": "client_local_only",
+      "shared_learning_requires_explicit_opt_in": true,
+      "requirements": [
+        "client_authorization",
+        "data_minimization",
+        "retention_policy"
+      ]
+    }
+  },
+  "pipeline": [
+    "capture_candidate",
+    "record_source_and_scope",
+    "classify_general_or_client_specific",
+    "screen_secrets_and_personal_data",
+    "review",
+    "evaluate",
+    "compare_versions",
+    "approve_promotion",
+    "publish_versioned_knowledge",
+    "monitor_and_rollback"
+  ],
+  "promotion_rules": {
+    "automatic_candidate_drafting": true,
+    "automatic_unreviewed_production_promotion": false,
+    "evaluation_required": true,
+    "versioning_required": true,
+    "rollback_required": true
+  },
+  "immutable_boundaries": [
+    "identity_and_ownership",
+    "client_isolation",
+    "secret_handling",
+    "permission_scopes",
+    "human_approval",
+    "audit_logging",
+    "platform_terms_and_law"
+  ],
+  "disclosure": "This is a governed knowledge policy only. It does not fine-tune model weights or run a background learning worker."
+}
