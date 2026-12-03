@@ -35,4 +35,4 @@ jobs:
           node --check app/jarviser-ingestion.js
       - name: Run JARVISER regression tests
         run: |
-          node --test scripts/jarviser-core.test.mjs scripts/jarviser-dispatcher.test.mjs scripts/jarviser-ingestion.test.mjs
+          node --test scripts/jarviser-core.test.mjs scripts/jarviser-dispatcher.test.mjs scripts/jarviser-ingestion.test.mjs scripts/jarviser-registry.test.mjs
