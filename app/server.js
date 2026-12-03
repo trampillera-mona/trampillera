@@ -15,6 +15,7 @@ import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normaliz
 import { buildEditorialVisualSvg } from "./newsroom-visuals.js";
 import { SOURCE_TYPES, ACCESS_BASES, RIGHTS_STATES, createEvidenceRecord, evaluateEvidenceReview, validateSourceUrl } from "./jarviser-ingestion.js";
 import { createWebCodePathRouter } from "./webcodepath-videos.js";
+import { createWebCodePathOrchestratorRouter } from "./webcodepath-orchestrator.js";
 import { retrieveJARVISEREvidence, formatJARVISEREvidenceContext } from "./jarviser-evidence.js";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -2029,6 +2030,7 @@ app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirnam
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
+app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
 app.use((req,res)=>res.status(404).json({error:"Route not found."}));
 app.use((err,_req,res,_next)=>{
   console.error(JSON.stringify({level:"error",message:err.message,stack:NODE_ENV==="development"?err.stack:undefined}));
