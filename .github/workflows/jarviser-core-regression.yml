@@ -1,0 +1,43 @@
+name: JARVISER Core Regression
+
+on:
+  pull_request:
+    paths:
+      - "app/jarviser-*.js"
+      - "scripts/jarviser-*.test.mjs"
+      - ".github/workflows/jarviser-core-regression.yml"
+  push:
+    branches:
+      - main
+      - "feat/jarviser-intelligence-pipeline-v01"
+    paths:
+      - "app/jarviser-*.js"
+      - "scripts/jarviser-*.test.mjs"
+      - ".github/workflows/jarviser-core-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  jarviser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check app/server.js
+          node --check app/jarviser-core.js
+          node --check app/jarviser-dispatcher.js
+          node --check app/jarviser-ingestion.js
+          node --check app/jarviser-evidence.js
+      - name: Run JARVISER regression tests
+        run: |
+          node --test scripts/jarviser-core.test.mjs scripts/jarviser-dispatcher.test.mjs scripts/jarviser-ingestion.test.mjs scripts/jarviser-registry.test.mjs scripts/jarviser-evidence.test.mjs
+      - name: Check inline browser scripts
+        working-directory: app
+        run: node ../scripts/check-inline-scripts.mjs

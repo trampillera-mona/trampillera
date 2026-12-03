@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/origami-maps-planner-foundation, feat/trampillera-pay-lab-openreceive, feat/classic-portal-news-api-foundation, feat/defence-industry-live-prototype]
+    branches: [main, feat/origami-maps-planner-foundation, feat/trampillera-pay-lab-openreceive, feat/classic-portal-news-api-foundation, feat/defence-industry-live-prototype, feat/jarviser-intelligence-pipeline-v01]
 
 permissions:
   contents: read
@@ -67,7 +67,7 @@ jobs:
             sleep 2
           done
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '12'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '13'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '\''public'\'' AND table_name IN ('\''org_units'\'','\''positions'\'','\''employee_org_assignments'\'')"' | tr -d '\r' | grep -qx '3'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           docker compose restart app
@@ -81,7 +81,7 @@ jobs:
             fi
             sleep 2
           done
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '12'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '13'
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           curl --fail --silent http://127.0.0.1:3000/
           curl --fail --silent http://127.0.0.1:3000/api/v1/news | jq -e '.items == [] and .editorialGate == "VERIFIED_AND_PUBLISHED" and .sourceRightsGate == "APPROVED_AND_ENABLED"'
@@ -107,6 +107,34 @@ jobs:
           MISSING_ORIGIN_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$MISSING_ORIGIN_STATUS" = "403"
           curl --fail --silent -c /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"password":"ci-temporary-admin-password-123"}' http://127.0.0.1:3000/api/auth/login
+          echo "CI: verify JARVISER source registry, capture, evidence review and claim provenance"
+          SOURCE_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"ci.jarviser.target","publisherName":"CI Target Source","canonicalUrl":"https://example.com/ci-target","sourceType":"WEB_PAGE","accessBasis":"USER_PROVIDED","trustTier":"UNASSESSED","languageCode":"en","refreshAfterHours":24}' http://127.0.0.1:3000/api/control/jarviser/sources)
+          TARGET_SOURCE_ID=$(printf '%s' "$SOURCE_JSON" | jq -r '.item.id')
+          test -n "$TARGET_SOURCE_ID"
+          EVIDENCE_ONE_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"ci.jarviser.evidence.one","publisherName":"CI Evidence Publisher One","canonicalUrl":"https://example.net/ci-evidence-one","sourceType":"WEB_PAGE","accessBasis":"USER_PROVIDED","trustTier":"UNASSESSED","languageCode":"en","refreshAfterHours":24}' http://127.0.0.1:3000/api/control/jarviser/sources)
+          EVIDENCE_ONE_SOURCE_ID=$(printf '%s' "$EVIDENCE_ONE_JSON" | jq -r '.item.id')
+          EVIDENCE_TWO_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"ci.jarviser.evidence.two","publisherName":"CI Evidence Publisher Two","canonicalUrl":"https://example.org/ci-evidence-two","sourceType":"WEB_PAGE","accessBasis":"USER_PROVIDED","trustTier":"UNASSESSED","languageCode":"en","refreshAfterHours":24}' http://127.0.0.1:3000/api/control/jarviser/sources)
+          EVIDENCE_TWO_SOURCE_ID=$(printf '%s' "$EVIDENCE_TWO_JSON" | jq -r '.item.id')
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -X PATCH -H 'Content-Type: application/json' -d '{"rightsStatus":"APPROVED","sourceStatus":"ACTIVE","trustTier":"UNASSESSED","visibilityScope":"INTERNAL","rightsNotes":"CI-only user-provided source material"}' "http://127.0.0.1:3000/api/control/jarviser/sources/$TARGET_SOURCE_ID/review" | jq -e '.item.rights_status == "APPROVED" and .item.source_status == "ACTIVE"'
+          TARGET_CAPTURE=$(jq -n --arg content '<html><head><title>CI Target Evidence</title></head><body><p>Claim under review.</p></body></html>' '{content:$content}')
+          TARGET_DOC=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$TARGET_CAPTURE" "http://127.0.0.1:3000/api/control/jarviser/sources/$TARGET_SOURCE_ID/capture")
+          TARGET_DOC_ID=$(printf '%s' "$TARGET_DOC" | jq -r '.item.id')
+          EVIDENCE_CAPTURE_ONE=$(jq -n --arg content '<html><head><title>Independent Source One</title></head><body><p>Corroborating evidence one.</p></body></html>' '{content:$content}')
+          EVIDENCE_DOC_ONE=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$EVIDENCE_CAPTURE_ONE" "http://127.0.0.1:3000/api/control/jarviser/sources/$EVIDENCE_ONE_SOURCE_ID/capture")
+          EVIDENCE_DOC_ONE_ID=$(printf '%s' "$EVIDENCE_DOC_ONE" | jq -r '.item.id')
+          EVIDENCE_CAPTURE_TWO=$(jq -n --arg content '<html><head><title>Independent Source Two</title></head><body><p>Corroborating evidence two.</p></body></html>' '{content:$content}')
+          EVIDENCE_DOC_TWO=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$EVIDENCE_CAPTURE_TWO" "http://127.0.0.1:3000/api/control/jarviser/sources/$EVIDENCE_TWO_SOURCE_ID/capture")
+          EVIDENCE_DOC_TWO_ID=$(printf '%s' "$EVIDENCE_DOC_TWO" | jq -r '.item.id')
+          REVIEW_JSON=$(jq -n --arg one "$EVIDENCE_DOC_ONE_ID" --arg two "$EVIDENCE_DOC_TWO_ID" '{status:"VERIFIED",method:"Compare two independently registered source records",notes:"CI-only evidence review.",evidenceRefs:[$one,$two],independenceConfirmed:true}')
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$REVIEW_JSON" "http://127.0.0.1:3000/api/control/jarviser/documents/$TARGET_DOC_ID/review" | jq -e '.verificationStatus == "VERIFIED" and .publicationAllowed == false'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt "http://127.0.0.1:3000/api/control/jarviser/evidence/search?q=Claim%20under%20review&scope=INTERNAL" | jq -e --arg id "$TARGET_DOC_ID" '.count == 1 and .items[0].id == $id and .items[0].visibilityScope == "INTERNAL"'
+          CLAIM_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"claimText":"CI verifies that claims are stored separately from source documents.","extractionMethod":"MANUAL"}' "http://127.0.0.1:3000/api/control/jarviser/documents/$TARGET_DOC_ID/claims")
+          CLAIM_ID=$(printf '%s' "$CLAIM_JSON" | jq -r '.item.id')
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"evidenceDocumentId\":\"$EVIDENCE_DOC_ONE_ID\",\"relation\":\"SUPPORTS\"}" "http://127.0.0.1:3000/api/control/jarviser/claims/$CLAIM_ID/evidence" | jq -e '.item.relation == "SUPPORTS"'
+          CLAIM_REVIEW_JSON=$(jq -n --arg one "$EVIDENCE_DOC_ONE_ID" --arg two "$EVIDENCE_DOC_TWO_ID" '{status:"VERIFIED",method:"Compare two independent evidence sources",notes:"CI claim-level verification.",evidenceRefs:[$one,$two],independenceConfirmed:true}')
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "$CLAIM_REVIEW_JSON" "http://127.0.0.1:3000/api/control/jarviser/claims/$CLAIM_ID/review" | jq -e '.verificationStatus == "VERIFIED"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/jarviser/sources/overview | jq -e '.sources.total == 3 and .documents.total == 3 and .documents.verified == 1 and .claims.total == 1'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/control/jarviser-sources/ | grep -q 'Sources & Verification Desk'
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/overview
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/analytics/summary?days=7 | jq -e '.totals.visitors == 1 and (.daily | length == 7)'
           CAMPAIGN_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"name":"CI Growth Campaign","channel":"SOCIAL","objective":"Verify campaign attribution","destinationUrl":"https://example.com/landing","budget":0}' http://127.0.0.1:3000/api/control/growth/campaigns)

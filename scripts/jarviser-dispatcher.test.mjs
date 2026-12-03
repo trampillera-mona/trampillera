@@ -66,3 +66,14 @@ test("descriptive TRAMPILLERA MEDIA questions use knowledge instead of the live-
   assert.ok(result.knowledgeRefs.includes("TRP-MEDIA-003"));
   assert.ok(result.knowledgeRefs.includes("TRP-MEDIA-010"));
 });
+
+test("default knowledge retrieval excludes non-verified records while Control Plane can inspect labelled states",()=>{
+  const query="JARVISER Social Media Manager skill and publishing APIs";
+  const publicFacts=retrieveJARVISERKnowledge(query,12);
+  assert.ok(publicFacts.every(item=>item.status==="VERIFIED"));
+  assert.equal(publicFacts.some(item=>item.id==="TRP-MEDIA-SMM-001"),false);
+  const controlFacts=retrieveJARVISERKnowledge(query,12,{includeNonVerified:true});
+  const skill=controlFacts.find(item=>item.id==="TRP-MEDIA-SMM-001");
+  assert.ok(skill);
+  assert.equal(skill.status,"DEFINED");
+});

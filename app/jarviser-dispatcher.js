@@ -7,13 +7,13 @@ const NEWS_WORDS = /(latest news|latest headlines|breaking news|news today|по�
 const STATUS_WORDS = /(status|health|ready|uptime|operational|работает|состояни|здоров|доступн|сейчас|на данный момент)/i;
 const FOLLOW_UP_WORDS = /^(а\s*)?(сейчас|на данный момент|в данный момент|теперь|а сейчас|что сейчас|и сейчас)[?!.,\s]*$/i;
 
-export function retrieveJARVISERKnowledge(query, limit=12) {
+export function retrieveJARVISERKnowledge(query, limit=12, options={}) {
   const terms = [...new Set(tokenize(query))];
   const ranked = JARVISER_KNOWLEDGE.map(item => {
     const haystack = tokenize(item.title + " " + item.text);
     const score = terms.reduce((sum,term) => sum + (haystack.includes(term) ? 1 : 0),0);
     return {item,score};
-  }).filter(row => row.score>0).sort((a,b)=>b.score-a.score).slice(0,Math.max(1,limit));
+  }).filter(row => row.score>0 && (options.includeNonVerified===true || row.item.status==="VERIFIED")).sort((a,b)=>b.score-a.score).slice(0,Math.max(1,limit));
   return ranked.map(({item})=>item);
 }
 
