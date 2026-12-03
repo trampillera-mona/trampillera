@@ -25,7 +25,7 @@ test("documents preserve immutable content identity and begin unverified", () =>
 test("evidence review and claim relations preserve provenance", () => {
   assert.match(migration, /CREATE TABLE IF NOT EXISTS jarviser_evidence_reviews/);
   assert.match(migration, /CREATE TABLE IF NOT EXISTS jarviser_claims/);
-  assert.match(migration, /CREATE TABLE IF NOT EXISTS jarviser_claim_evidence/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS jarviser_claim_evidence/);\n  assert.match(migration, /CREATE TABLE IF NOT EXISTS jarviser_claim_reviews/);
   assert.match(migration, /SUPPORTS/);
   assert.match(migration, /CONTRADICTS/);
 });
