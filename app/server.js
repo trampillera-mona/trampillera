@@ -980,6 +980,53 @@ app.post("/api/control/jarviser/claims/:id/evidence", asyncRoute(async (req,res)
   res.status(201).json({item:r.rows[0]});
 }));
 
+app.post("/api/control/jarviser/claims/:id/review", asyncRoute(async (req,res) => {
+  const claimId=Number(req.params.id);
+  const status=clean(req.body?.status,40).toUpperCase();
+  const method=clean(req.body?.method,1000);
+  const notes=clean(req.body?.notes,5000);
+  const evidenceRefs=Array.isArray(req.body?.evidenceRefs)?[...new Set(req.body.evidenceRefs.filter(x=>typeof x==="string" && /^[0-9a-f-]{36}$/i.test(x)))].slice(0,20):[];
+  const independenceConfirmed=req.body?.independenceConfirmed===true;
+  if(!Number.isSafeInteger(claimId)||claimId<1) return res.status(400).json({error:"Invalid claim ID."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const found=await client.query(`SELECT c.id,c.claim_status,c.document_id,d.source_id
+      FROM jarviser_claims c JOIN jarviser_documents d ON d.id=c.document_id
+      WHERE c.id=$1 FOR UPDATE OF c`,[claimId]);
+    if(!found.rowCount) { await client.query("ROLLBACK"); return res.status(404).json({error:"Claim not found."}); }
+    const evidence=await client.query(`SELECT id,source_id FROM jarviser_documents
+      WHERE id=ANY($1::uuid[]) AND id<>$2`,[evidenceRefs,found.rows[0].document_id]);
+    const independentSourceCount=new Set(evidence.rows.map(row=>String(row.source_id))).size;
+    const review=evaluateEvidenceReview({verificationStatus:found.rows[0].claim_status},{
+      status,reviewerId:req.session.actor||"admin",method,notes,evidenceRefs,checkedAt:new Date().toISOString()
+    });
+    if(!review.ok) { await client.query("ROLLBACK"); return res.status(400).json({error:"Claim review is incomplete.",details:review.errors}); }
+    if(evidence.rowCount!==evidenceRefs.length) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({error:"One or more evidence references do not exist or refer to the claim's own document."});
+    }
+    if(status==="VERIFIED" && (!independenceConfirmed || evidence.rowCount<2 || independentSourceCount<2)) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({error:"VERIFIED claim requires explicit independence confirmation and at least two evidence documents from distinct registered sources."});
+    }
+    const checkedAt=new Date().toISOString();
+    await client.query(`INSERT INTO jarviser_claim_reviews
+      (claim_id,verification_status,reviewer_id,method,notes,evidence_refs,independence_confirmed,checked_at)
+      VALUES($1,$2,$3,$4,$5,$6::jsonb,$7,$8)`,
+      [claimId,status,req.session.actor||"admin",method,notes,JSON.stringify(evidenceRefs),independenceConfirmed,checkedAt]);
+    await client.query("UPDATE jarviser_claims SET claim_status=$2,reviewer_notes=$3,updated_at=NOW() WHERE id=$1",
+      [claimId,status,notes]);
+    await client.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('CLAIM_REVIEWED','CLAIM',$1,$2,$3::jsonb)",
+      [String(claimId),req.session.actor||"admin",JSON.stringify({status,evidenceRefs,independenceConfirmed})]);
+    await client.query("COMMIT");
+    res.json({claimId,verificationStatus:status,message:"Claim review recorded with evidence references. No publication or model training occurred."});
+  } catch(error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally { client.release(); }
+}));
+
 app.get("/api/control/jarviser/events", asyncRoute(async (req,res) => {
   const limit=Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||50));
   const r=await pool.query("SELECT id,event_type,entity_type,entity_id,actor,details,created_at FROM jarviser_intelligence_events ORDER BY created_at DESC LIMIT $1",[limit]);
