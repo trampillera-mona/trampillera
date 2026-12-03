@@ -2066,9 +2066,31 @@ if(NEWSROOM_INGEST_TOKEN) {
   const newsroomFeedTimer=setInterval(launchNewsroomFeedSync,30*60*1000);
   newsroomFeedTimer.unref();
 }
+
+// Discover new videos from already-approved official YouTube channels.
+// This stores metadata and original links only; it never downloads or rehosts video.
+let webCodePathFeedChild=null;
+function launchWebCodePathFeedSync() {
+  if(process.env.WEBCODEPATH_AUTO_SYNC==="false" || webCodePathFeedChild) return;
+  webCodePathFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-webcodepath-feeds.mjs")],{
+    env:{...process.env},
+    stdio:"inherit"
+  });
+  webCodePathFeedChild.on("error",error=>console.error(JSON.stringify({event:"webcodepath_feed_worker_error",message:error.message})));
+  webCodePathFeedChild.on("exit",(code,signal)=>{
+    console.log(JSON.stringify({event:"webcodepath_feed_worker_exit",code,signal}));
+    webCodePathFeedChild=null;
+  });
+}
+if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
+  launchWebCodePathFeedSync();
+  const webCodePathFeedTimer=setInterval(launchWebCodePathFeedSync,6*60*60*1000);
+  webCodePathFeedTimer.unref();
+}
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
+  if(webCodePathFeedChild) webCodePathFeedChild.kill("SIGTERM");
   server.close(async()=>{await pool.end();process.exit(0);});
   setTimeout(()=>process.exit(1),10000).unref();
 }
