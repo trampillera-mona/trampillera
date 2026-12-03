@@ -164,6 +164,7 @@ async function loadCatalog(reset=true){
   if(!response.ok)throw new Error("catalog_http_"+response.status);
   const payload=await response.json();
   if(requestId!==catalogRequestId)return;
+  catalogFailed=false;
   const incoming=(payload.items||[]).map(item=>({
    id:item.video_id,videoId:item.video_id,category:item.category,type:"VIDEO LESSON",
    duration:item.duration_label||"Video lesson",level:item.level||"All levels",
