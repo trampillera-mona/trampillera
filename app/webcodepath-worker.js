@@ -155,13 +155,19 @@ export async function processNextLearningTask({ pool, providerConfig, fetchImpl 
   }
 }
 
+async function writeHeartbeat(pool, state, providerConfig) {
+  await pool.query("INSERT INTO webcodepath_worker_heartbeats(worker_key,state,provider,model,last_seen) VALUES('webcodepath-learning-worker',$1,$2,$3,NOW()) ON CONFLICT(worker_key) DO UPDATE SET state=EXCLUDED.state,provider=EXCLUDED.provider,model=EXCLUDED.model,last_seen=NOW()", [state, providerConfig.provider, providerConfig.model]);
+}
+
 export async function startLearningWorker({ pool, providerConfig, pollMs = POLL_MS, logger = console, signal }) {
   let stopped = false;
   const stop = () => { stopped = true; };
   signal?.addEventListener("abort", stop, { once: true });
+  await writeHeartbeat(pool, "RUNNING", providerConfig);
   logger.info(JSON.stringify({ event: "webcodepath_worker_started", pollMs, provider: providerConfig.provider, model: providerConfig.model }));
   while (!stopped) {
     try {
+      await writeHeartbeat(pool, "RUNNING", providerConfig);
       const result = await processNextLearningTask({ pool, providerConfig });
       if (result.processed) logger.info(JSON.stringify({ event: "webcodepath_task_processed", ...result }));
       else await new Promise(resolve => setTimeout(resolve, pollMs));
@@ -170,6 +176,7 @@ export async function startLearningWorker({ pool, providerConfig, pollMs = POLL_
       await new Promise(resolve => setTimeout(resolve, pollMs));
     }
   }
+  await writeHeartbeat(pool, "STOPPED", providerConfig).catch(() => {});
   logger.info(JSON.stringify({ event: "webcodepath_worker_stopped" }));
 }
 
