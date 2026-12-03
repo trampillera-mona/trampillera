@@ -67,8 +67,9 @@ export function createWebCodePathRouter(express, pool) {
           COALESCE(v.metadata->>'transcriptStatus','NOT_CONNECTED') AS transcript_status
         FROM webcodepath_video_catalog v
         JOIN jarviser_sources s ON s.id=v.source_id
+        JOIN jarviser_source_connectors c ON c.source_id=s.id AND c.connector_key=s.source_key||'-oembed'
         JOIN jarviser_media_assets m ON m.id=v.media_asset_id
-        WHERE ${filters.join(" AND ")}
+        WHERE ${filters.join(" AND ")} AND c.connector_status='ACTIVE'
         ORDER BY CASE v.category WHEN 'web' THEN 1 WHEN 'programming' THEN 2 WHEN 'webcoder' THEN 3 WHEN 'ai' THEN 4 WHEN 'data' THEN 5 WHEN 'devops' THEN 6 ELSE 7 END,
           v.created_at DESC
         LIMIT $${values.length - 1} OFFSET $${values.length}
