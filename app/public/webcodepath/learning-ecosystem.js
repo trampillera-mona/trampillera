@@ -63,4 +63,54 @@ document.getElementById("suitePrepare")?.addEventListener("click",async()=>{
  }
 });
 document.getElementById("suiteQuestion")?.addEventListener("keydown",event=>{if(event.key==="Enter")document.getElementById("suitePrepare")?.click()});
+
+/* JARVISER floating chat: shared API + browser-native voice */
+const chatOverlay=document.getElementById("jarviserChatOverlay");
+const chatOpen=document.getElementById("jarviserChatOpen");
+const chatClose=document.getElementById("jarviserChatClose");
+const chatInput=document.getElementById("jarviserChatInput");
+const chatMessages=document.getElementById("jarviserChatMessages");
+const chatStatus=document.getElementById("jarviserChatStatus");
+const chatSend=document.getElementById("jarviserChatSend");
+const chatMic=document.getElementById("jarviserChatMic");
+const chatSpeak=document.getElementById("jarviserChatSpeak");
+let speakReplies=false,activeRecognition=null,chatBusy=false;
+const speechLocales={en:"en-US",ru:"ru-RU",sr:"sr-RS",uk:"uk-UA",de:"de-DE",fr:"fr-FR",es:"es-ES",it:"it-IT",pt:"pt-PT",zh:"zh-CN",ja:"ja-JP",ar:"ar-SA"};
+function addChatMessage(role,value){const node=document.createElement("div");node.className="jarviser-message "+role;node.textContent=value;chatMessages.appendChild(node);chatMessages.scrollTop=chatMessages.scrollHeight;return node}
+function openJarviserChat(){chatOverlay.classList.add("open");chatInput.focus()}
+function closeJarviserChat(){chatOverlay.classList.remove("open");if(activeRecognition){activeRecognition.stop();activeRecognition=null}window.speechSynthesis?.cancel();chatOpen.focus()}
+chatOpen?.addEventListener("click",openJarviserChat);
+chatClose?.addEventListener("click",closeJarviserChat);
+chatOverlay?.addEventListener("click",event=>{if(event.target===chatOverlay)closeJarviserChat()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&chatOverlay?.classList.contains("open"))closeJarviserChat()});
+chatSpeak?.addEventListener("click",()=>{speakReplies=!speakReplies;chatSpeak.classList.toggle("active",speakReplies);chatSpeak.setAttribute("aria-pressed",String(speakReplies));if(!speakReplies)window.speechSynthesis?.cancel();chatStatus.textContent=speakReplies?"Spoken replies enabled.":"Spoken replies disabled."});
+chatMic?.addEventListener("click",()=>{
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){chatStatus.textContent="Voice input is not supported by this browser. You can still type.";return}
+ if(activeRecognition){activeRecognition.stop();activeRecognition=null;chatMic.classList.remove("active");chatStatus.textContent="Voice input stopped.";return}
+ const recognition=new Recognition();activeRecognition=recognition;recognition.lang=speechLocales[selector?.value||"en"]||"en-US";recognition.interimResults=true;recognition.continuous=false;
+ chatMic.classList.add("active");chatStatus.textContent="Listening… Allow microphone access if asked.";
+ recognition.onresult=event=>{let transcript="";for(let i=0;i<event.results.length;i++)transcript+=event.results[i][0].transcript;chatInput.value=transcript};
+ recognition.onerror=event=>{chatStatus.textContent="Microphone: "+event.error+". You can type your message.";};
+ recognition.onend=()=>{activeRecognition=null;chatMic.classList.remove("active");if(chatInput.value.trim())chatStatus.textContent="Voice input captured. Press send to submit."};
+ try{recognition.start()}catch(error){activeRecognition=null;chatMic.classList.remove("active");chatStatus.textContent="Could not start microphone. Please type your message."}
+});
+async function sendJarviserChat(){
+ const question=chatInput.value.trim();if(!question||chatBusy)return;
+ chatBusy=true;chatSend.disabled=true;chatMic.disabled=true;addChatMessage("user",question);chatInput.value="";chatStatus.textContent="JARVISER is thinking…";
+ const pending=addChatMessage("assistant","…");
+ try{
+  const response=await fetch(JARVISER_API+"/api/webcodepath/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,messages:[...chatHistory,{role:"user",content:question}].slice(-12)}),signal:AbortSignal.timeout(60000)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||typeof data.reply!=="string"||!data.reply.trim()){pending.textContent=typeof data.error==="string"?data.error:"JARVISER could not complete this request. No answer was fabricated.";chatStatus.textContent="Request not completed.";return}
+  chatHistory=[...chatHistory,{role:"user",content:question},{role:"assistant",content:data.reply}].slice(-12);
+  pending.textContent=data.reply+(data.provider?"\n\n"+data.provider+(data.model?" · "+data.model:""):"");
+  chatStatus.textContent="Response received"+(data.provider?" · "+data.provider:"")+".";
+  if(speakReplies&&"speechSynthesis" in window){const utterance=new SpeechSynthesisUtterance(data.reply);utterance.lang=speechLocales[selector?.value||"en"]||"en-US";window.speechSynthesis.speak(utterance)}
+ }catch(error){pending.textContent=error?.name==="TimeoutError"?"JARVISER timed out. No answer was generated.":"Could not reach the JARVISER service. Check the API deployment and try again.";chatStatus.textContent="Connection error."}
+ finally{chatBusy=false;chatSend.disabled=false;chatMic.disabled=false;chatMessages.scrollTop=chatMessages.scrollHeight}
+}
+chatSend?.addEventListener("click",sendJarviserChat);
+chatInput?.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendJarviserChat()}});
+
 })();
