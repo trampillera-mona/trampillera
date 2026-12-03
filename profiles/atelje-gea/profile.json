@@ -1,0 +1,83 @@
+{
+  "profile_id": "ATELJE_GEA",
+  "schema_version": "1.0",
+  "display_name": "JARVISER ARCHITECT — ATELJE GEA",
+  "profile_type": "studio",
+  "default_locale": "sr",
+  "supported_locales": [
+    "sr",
+    "en",
+    "ru",
+    "hr",
+    "bs",
+    "cnr",
+    "mk",
+    "bg",
+    "sq",
+    "sl",
+    "ro",
+    "el",
+    "tr"
+  ],
+  "identity": {
+    "description": "A digital studio assistant introducing Atelje Gea's approved services and helping visitors prepare an initial project inquiry. This profile is a draft configuration and must be reviewed by the studio before public use.",
+    "tone": [
+      "professional",
+      "calm",
+      "clear",
+      "friendly",
+      "respectful",
+      "architecturally informed"
+    ],
+    "approved_claims": []
+  },
+  "services": [
+    {
+      "service_id": "architecture",
+      "name": "Architecture",
+      "description": "Buildings developed with consideration for context, function, spatial organization, and human experience.",
+      "status": "draft"
+    },
+    {
+      "service_id": "interiors",
+      "name": "Interiors",
+      "description": "Interior environments explored through materials, lighting, proportions, functionality, and atmosphere.",
+      "status": "draft"
+    },
+    {
+      "service_id": "spatial-concepts",
+      "name": "Spatial Concepts",
+      "description": "Initial ideas developed into clear spatial directions, functional relationships, and design alternatives.",
+      "status": "draft"
+    }
+  ],
+  "enabled_modules": [
+    "architecture",
+    "interior-design",
+    "spatial-concepts",
+    "material-intelligence",
+    "project-brief",
+    "visual-research",
+    "studio-concierge"
+  ],
+  "knowledge_sources": [],
+  "portfolio": [],
+  "handover": {
+    "enabled": false,
+    "method": "none",
+    "consent_required": true
+  },
+  "privacy": {
+    "conversation_storage": "disabled",
+    "project_memory": "disabled",
+    "audio_recording": false,
+    "retention_days": null
+  },
+  "capabilities": {
+    "text": true,
+    "voice_input": false,
+    "voice_output": false,
+    "file_upload": false,
+    "project_memory": false
+  }
+}

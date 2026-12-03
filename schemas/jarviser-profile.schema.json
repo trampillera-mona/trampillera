@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/jarviser-profile.schema.json",
+  "title": "JARVISER Organization Profile",
+  "description": "Configuration contract for a tenant-scoped JARVISER ARCHITECT profile. Secrets and authorization grants are intentionally excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_id",
+    "schema_version",
+    "display_name",
+    "profile_type",
+    "default_locale",
+    "supported_locales",
+    "identity",
+    "services",
+    "enabled_modules",
+    "knowledge_sources",
+    "portfolio",
+    "handover",
+    "privacy",
+    "capabilities"
+  ],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "profile_type": {
+      "enum": [
+        "studio",
+        "independent_professional",
+        "developer",
+        "education",
+        "custom"
+      ]
+    },
+    "default_locale": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 20
+    },
+    "supported_locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 20
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "tone"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "tone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "approved_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service_id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "service_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "approved"
+            ]
+          }
+        }
+      }
+    },
+    "enabled_modules": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "architecture",
+          "interior-design",
+          "spatial-concepts",
+          "material-intelligence",
+          "sustainability",
+          "project-brief",
+          "visual-research",
+          "studio-concierge"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "knowledge_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "kind",
+          "trust_status"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "document",
+              "url",
+              "database",
+              "manual-entry"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "trust_status": {
+            "enum": [
+              "draft",
+              "approved",
+              "expired",
+              "revoked"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "portfolio": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "title",
+          "publication_status"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "publication_status": {
+            "enum": [
+              "draft",
+              "approved",
+              "hidden"
+            ]
+          },
+          "image_classification": {
+            "enum": [
+              "verified_project_image",
+              "illustrative_reference",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    },
+    "handover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "method"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "method": {
+          "enum": [
+            "contact_form",
+            "email",
+            "crm",
+            "manual_copy",
+            "none"
+          ]
+        },
+        "destination_reference": {
+          "type": "string"
+        },
+        "consent_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conversation_storage",
+        "project_memory",
+        "audio_recording",
+        "retention_days"
+      ],
+      "properties": {
+        "conversation_storage": {
+          "enum": [
+            "disabled",
+            "session_only",
+            "consent_required"
+          ]
+        },
+        "project_memory": {
+          "enum": [
+            "disabled",
+            "consent_required"
+          ]
+        },
+        "audio_recording": {
+          "const": false
+        },
+        "retention_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3650
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "voice_input",
+        "voice_output",
+        "file_upload",
+        "project_memory"
+      ],
+      "properties": {
+        "text": {
+          "type": "boolean"
+        },
+        "voice_input": {
+          "type": "boolean"
+        },
+        "voice_output": {
+          "type": "boolean"
+        },
+        "file_upload": {
+          "type": "boolean"
+        },
+        "project_memory": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
