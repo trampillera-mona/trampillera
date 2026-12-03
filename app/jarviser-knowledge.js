@@ -162,5 +162,12 @@ export const JARVISER_KNOWLEDGE = Object.freeze([
     source:"app/jarviser-dispatcher.js NEWS dispatch; app/server.js GET /api/v1/news",
     text:"When JARVISER says that the internal editorial feed returned no published materials matching verification rules, it is reporting an empty result from a narrow internal query: only PUBLISHED and VERIFIED records with an eligible image and enabled, rights-approved source are returned. It is not a global news search, a statement that no news exists, a claim that RSS intake is empty, or proof that every source connector is working. Explain this distinction plainly and offer to investigate intake, source eligibility, verification queue and publication gates only when the relevant tools and permissions are available."
   },
+  {
+    id:"TRP-MEDIA-SMM-001",
+    title:"JARVISER Social Media Manager skill for TRAMPILLERA MEDIA",
+    status:"DEFINED",
+    source:"app/jarviser-skills/social-media-manager/SKILL.md; app/jarviser-skills/registry.json; app/jarviser-skills/learning-policy.json",
+    text:"JARVISER has a versioned Social Media Manager skill specification for client-scoped social strategy, public-source research, channel audits, editorial calendars, post and caption copy, Reels/Stories/Shorts scripts, shot lists, video-editing briefs, community-message classification and draft replies, authorized analytics reports, and advertising campaign planning. This is a defined knowledge and planning competency, not proof of connected Instagram, TikTok, YouTube or Meta publishing APIs, video-rendering tools, inbox access, scheduling, autonomous publishing or live analytics. Publishing, scheduling, paid campaigns, account changes, bulk messaging, sensitive replies and data exports require explicit human/client approval and verified authorized integrations. Client assets, credentials, conversations and analytics remain isolated per client; private client data is excluded from shared learning without explicit opt-in. Learning is evidence-driven, versioned, evaluated and rollback-capable; no model fine-tuning or background learning worker is claimed. JARVISER prepares and recommends; humans authorize; connected systems verify. For TRAMPILLERA MEDIA editorial work, THE FINAL WORD BELONGS TO THE EDITOR."
+  },
 
 ]);
