@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS jarviser_sources (
   allowed_uses JSONB NOT NULL DEFAULT '["read","summarize"]'::jsonb CHECK (jsonb_typeof(allowed_uses)='array'),
   language_code TEXT NOT NULL DEFAULT 'und',
   refresh_after_hours INTEGER NOT NULL DEFAULT 24 CHECK (refresh_after_hours BETWEEN 1 AND 8760),
+  visibility_scope TEXT NOT NULL DEFAULT 'INTERNAL' CHECK (visibility_scope IN ('INTERNAL','PUBLIC')),
   source_status TEXT NOT NULL DEFAULT 'DISABLED' CHECK (source_status IN ('ACTIVE','DISABLED','QUARANTINED')),
   terms_url TEXT NOT NULL DEFAULT '',
   rights_notes TEXT NOT NULL DEFAULT '',
