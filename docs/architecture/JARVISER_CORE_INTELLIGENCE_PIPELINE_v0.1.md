@@ -1,6 +1,6 @@
 # JARVISER Core — Intelligence, Parsing & Evidence Pipeline v0.1
 
-**Status:** Foundation module and deterministic tests added; application/API integration is not yet implemented.  
+**Status:** Source parser, versioned PostgreSQL schema, authenticated Control Plane API and Sources & Verification Desk UI are implemented in this branch. Runtime database migration and live browser/API verification remain pending.  
 **Branch:** `feat/jarviser-intelligence-pipeline-v01`  
 **Principle:** NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.
 
@@ -15,7 +15,7 @@ This is not a claim that the model has been fine-tuned or that a universal crawl
 - `app/jarviser-core.js` defines a simulation-only task contract, a bounded capability allowlist and explicit task transitions.
 - `app/jarviser-router.js` routes requests through configured model providers and records provider attempts in the returned result.
 - `app/jarviser-dispatcher.js` provides narrow direct routes for weather, approved newsroom items, system status and repository knowledge.
-- `app/jarviser-knowledge.js` contains version-controlled, human-reviewed knowledge records with status and source references.
+- `app/jarviser-knowledge.js` contains version-controlled, human-reviewed knowledge records with status and source references.\n- The new `app/migrations/0013_jarviser_source_evidence_registry.sql` adds source, document, claim, evidence-link, review and event tables.\n- `/control/jarviser-sources/` is an authenticated Control Plane desk backed by `/api/control/jarviser/*` routes.
 - The newsroom already has RSS/Atom intake, source-rights checks and publication gates. RSS intake is not equivalent to fact verification or publication.
 
 ## 3. Ingestion stages
@@ -115,7 +115,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 | Provider routing | REAL in source; runtime depends on credentials and provider availability |
 | Curated knowledge retrieval | REAL in source; lexical retrieval is basic |
 | Newsroom RSS/Atom intake and editorial gate | PARTIAL/REAL within newsroom scope |
-| Generic source payload parser | REAL as a pure module; deterministic tests added |
+| Generic source payload parser | REAL as a pure module; deterministic tests added |\n| Persistent source registry schema | IMPLEMENTED in migration 0013; migration not yet applied to production |\n| Authenticated source registry API | IMPLEMENTED in branch; runtime not yet deployed |\n| Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |\n| Evidence review and audit API | IMPLEMENTED in branch; human review only |\n| Claim and evidence-link records | IMPLEMENTED in branch; model extraction remains manual/suggested only |\n| Sources & Verification Desk UI | IMPLEMENTED in branch; browser verification pending |
 | Provenance envelope and content hash | REAL in pure module; not persisted |
 | Human evidence-review validator | REAL as a pure module; not wired to UI/API |
 | Persistent source registry | NOT IMPLEMENTED in this change |
@@ -133,4 +133,4 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 
 ## 12. Next implementation phase
 
-Wire the pure parser into a server-side ingestion API, add a PostgreSQL source registry and versioned evidence table, create an authenticated JARVISER Sources & Verification Desk, and connect approved evidence bundles to dispatcher/model prompts. Keep the first release read-only and simulation-safe; do not add arbitrary crawling, background workers or publication authority in the same step.
+Next: apply migration 0013 in an isolated preview database, exercise source registration/capture/review end-to-end, then add a read-only evidence retrieval adapter for JARVISER dispatcher/model prompts. Keep arbitrary crawling, background workers, automatic training and publication authority out of this release.
