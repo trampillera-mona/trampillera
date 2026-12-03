@@ -13,7 +13,7 @@ function applyLanguage(code){
 let initial="en";try{initial=localStorage.getItem("webcodepath-language")||"en"}catch{}
 applyLanguage(initial);
 selector&&selector.addEventListener("change",event=>applyLanguage(event.target.value));
-const JARVISER_API="https://webcodepath-jarviser-api.onrender.com";
+const JARVISER_API="https://trampillera-jarviser-pilot.onrender.com";
 let chatHistory=[];
 const assistantStatus={
  en:{loading:"JARVISER is thinking…",empty:"Enter a question first.",failed:"JARVISER could not complete this request. No answer was fabricated.",network:"Could not reach the JARVISER service. Check the API deployment and try again."},
