@@ -21,6 +21,9 @@ test("source URL policy rejects insecure, credentialed and local targets", () =>
   assert.equal(validateSourceUrl("https://user:pass@publisher.example/a"), false);
   assert.equal(validateSourceUrl("https://localhost/a"), false);
   assert.equal(validateSourceUrl("https://host.local/a"), false);
+  assert.equal(validateSourceUrl("https://10.0.0.8/a"), false);
+  assert.equal(validateSourceUrl("https://192.168.1.5/a"), false);
+  assert.equal(validateSourceUrl("https://[fd00::1]/a"), false);
 });
 
 test("HTML parser extracts title and text while removing executable content", () => {
