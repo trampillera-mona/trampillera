@@ -19,7 +19,7 @@ export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin)
       res.json({
         status: "FOUNDATION_READY",
         orchestrator: "JARVISER_WEBCodePath_ORCHESTRATOR",
-        worker: worker.rows[0] ? { enabled: worker.rows[0].state === "RUNNING", ...worker.rows[0] } : { enabled: false, status: "NOT_DEPLOYED", reason: "No live worker heartbeat has been received in the last two minutes." },
+        worker: worker.rows[0] ? { enabled: worker.rows[0].state === "RUNNING", status: worker.rows[0].state, ...worker.rows[0] } : { enabled: false, status: "NOT_DEPLOYED", reason: "No live worker heartbeat has been received in the last two minutes." },
         learning: { mode: "EVIDENCE_DRIVEN_CONTINUOUS_IMPROVEMENT", automaticCandidateDrafting: "PLANNED", automaticProductionPromotion: false, humanApprovalRequired: true },
         videos: videos.rows[0], cycles: cycles.rows[0], tasks: tasks.rows[0], artifacts: artifacts.rows[0], skills: skills.rows[0]
       });
