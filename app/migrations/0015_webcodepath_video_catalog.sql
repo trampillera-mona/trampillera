@@ -27,6 +27,18 @@ CREATE INDEX IF NOT EXISTS webcodepath_video_catalog_category_idx
 CREATE INDEX IF NOT EXISTS webcodepath_video_catalog_source_idx
   ON webcodepath_video_catalog(source_id, active);
 
+CREATE TABLE IF NOT EXISTS webcodepath_video_sync_events (
+  id BIGSERIAL PRIMARY KEY,
+  video_id TEXT NOT NULL REFERENCES webcodepath_video_catalog(video_id) ON DELETE RESTRICT,
+  source_id BIGINT NOT NULL REFERENCES jarviser_sources(id) ON DELETE RESTRICT,
+  connector_id BIGINT NOT NULL REFERENCES jarviser_source_connectors(id) ON DELETE RESTRICT,
+  event_status TEXT NOT NULL CHECK (event_status IN ('SYNCED','UNAVAILABLE')),
+  details JSONB NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(details)='object'),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS webcodepath_video_sync_events_video_idx
+  ON webcodepath_video_sync_events(video_id, created_at DESC);
+
 INSERT INTO jarviser_sources
   (source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,
    rights_status,trust_tier,trust_rationale,allowed_uses,language_code,refresh_after_hours,
