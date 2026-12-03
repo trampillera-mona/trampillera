@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { normalizeYouTubeOEmbed } from "../app/webcodepath-videos.js";
 
 test("normalizes official YouTube oEmbed metadata", () => {
@@ -26,4 +27,15 @@ test("rejects non-YouTube author and thumbnail URLs", () => {
     thumbnail_url: "https://example.com/image.jpg"
   }, "abcdefghijk");
   assert.equal(result.ok, false);
+});
+
+test("catalogue migration links registered videos to JARVISER and records metadata sync outcomes", async () => {
+  const sql = await readFile(new URL("../app/migrations/0015_webcodepath_video_catalog.sql", import.meta.url), "utf8");
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS webcodepath_video_catalog/);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS webcodepath_video_sync_events/);
+  assert.match(sql, /REFERENCES jarviser_sources\(id\)/);
+  assert.match(sql, /REFERENCES jarviser_media_assets\(id\)/);
+  assert.match(sql, /REFERENCES jarviser_source_connectors\(id\)/);
+  assert.match(sql, /https:\/\/www\.youtube\.com\/oembed/);
+  assert.doesNotMatch(sql, /jarviser_intelligence_events/);
 });
