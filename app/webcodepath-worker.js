@@ -7,7 +7,6 @@ const DATABASE_URL = process.env.DATABASE_URL;
 const DB_SCHEMA = resolveDatabaseSchema(process.env.DB_SCHEMA || "public");
 const POLL_MS = Math.max(2000, Math.min(60000, Number(process.env.WEBCODEPATH_WORKER_POLL_MS || 8000)));
 const MAX_ATTEMPTS = 3;
-const MAX_MATERIAL_CHARS = 50000;
 
 export function parseLearningOutput(raw) {
   const text = String(raw || "").trim().replace(/^\uFEFF/, "");
@@ -20,8 +19,18 @@ export function parseLearningOutput(raw) {
   const value = JSON.parse(normalized.slice(start, end + 1));
   const required = ["title","summary","objectives","concepts","lesson","practice","quiz","uncertainties"];
   for (const key of required) if (!(key in value)) throw new Error("model_output_missing_" + key);
-  if (typeof value.title !== "string" || !Array.isArray(value.objectives) || !Array.isArray(value.concepts) || !Array.isArray(value.quiz)) {
-    throw new Error("model_output_schema_invalid");
+  if (
+    typeof value.title !== "string" || !value.title.trim() ||
+    typeof value.summary !== "string" ||
+    typeof value.lesson !== "string" ||
+    !Array.isArray(value.objectives) || !value.objectives.length || value.objectives.length > 20 ||
+    !Array.isArray(value.concepts) || value.concepts.length > 40 ||
+    !Array.isArray(value.practice) || value.practice.length > 30 ||
+    !Array.isArray(value.quiz) || !value.quiz.length || value.quiz.length > 30 ||
+    !Array.isArray(value.uncertainties) || value.uncertainties.length > 30
+  ) throw new Error("model_output_schema_invalid");
+  if (value.quiz.some(item => !item || typeof item.question !== "string" || !Array.isArray(item.options) || item.options.length < 2 || !Number.isInteger(item.answerIndex) || item.answerIndex < 0 || item.answerIndex >= item.options.length)) {
+    throw new Error("model_output_quiz_invalid");
   }
   return value;
 }
@@ -62,7 +71,7 @@ async function claimNextTask(pool) {
       "JOIN jarviser_sources s ON s.id=v.source_id AND s.source_status='ACTIVE' AND s.rights_status='APPROVED' " +
       "JOIN jarviser_source_connectors sc ON sc.source_id=s.id AND sc.connector_key=s.source_key||'-oembed' AND sc.connector_status='ACTIVE' " +
       "WHERE t.task_type='LESSON_OUTLINE' AND t.status='WAITING_FOR_WORKER' AND t.attempt_count < $1 " +
-      "ORDER BY t.created_at FOR UPDATE OF t SKIP LOCKED LIMIT 1",
+      "ORDER BY t.created_at LIMIT 1 FOR UPDATE OF t SKIP LOCKED",
       [MAX_ATTEMPTS]
     );
     if (!claimed.rowCount) {
