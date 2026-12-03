@@ -12,6 +12,48 @@ const MAX_TASKS = 100;
 const tasks = new Map();
 const requestTimes = new Map();
 const CONSOLE_HTML = await readFile(new URL("./index.html", import.meta.url), "utf8");
+const STATION_HTML = await readFile(new URL("./station/index.html", import.meta.url), "utf8");
+const OLLAMA_BASE_URL = String(process.env.OLLAMA_BASE_URL || "").trim();
+const OLLAMA_API_KEY = String(process.env.OLLAMA_API_KEY || "");
+function resolveOllamaBaseUrl() {
+  if (!OLLAMA_BASE_URL) return null;
+  try {
+    const url = new URL(OLLAMA_BASE_URL);
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return null;
+    return url;
+  } catch { return null; }
+}
+async function requestOllama(pathname, payload) {
+  const base = resolveOllamaBaseUrl();
+  if (!base) throw new Error(OLLAMA_BASE_URL ? "ollama_configuration_invalid" : "ollama_not_configured");
+  const root = base.href.endsWith("/") ? base.href : base.href + "/";
+  const url = new URL(String(pathname).replace(/^\\//, ""), root);
+  const headers = { Accept:"application/json" };
+  if (payload) headers["Content-Type"] = "application/json";
+  if (OLLAMA_API_KEY) headers.Authorization = "Bearer " + OLLAMA_API_KEY;
+  const response = await fetch(url, {
+    method: payload ? "POST" : "GET",
+    headers,
+    body: payload ? JSON.stringify(payload) : undefined,
+    signal: AbortSignal.timeout(15000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error("ollama_http_" + response.status);
+  return data;
+}
+async function inspectOllama() {
+  if (!OLLAMA_BASE_URL) return { status:"NOT_CONFIGURED", connected:false, endpoint:null, models:[], message:"OLLAMA_BASE_URL is not configured on this Render service." };
+  const base = resolveOllamaBaseUrl();
+  if (!base) return { status:"INVALID_CONFIGURATION", connected:false, endpoint:null, models:[], message:"OLLAMA_BASE_URL must be a valid HTTPS URL without embedded credentials, query, or fragment." };
+  try {
+    const data = await requestOllama("api/tags");
+    const models = Array.isArray(data.models) ? data.models.map(model => ({ name:String(model.name || model.model || "").slice(0,120), size:Number(model.size || 0) })).filter(model => model.name) : [];
+    return { status:"CONNECTED", connected:true, endpoint:base.host, models, message:"Live Ollama API check succeeded." };
+  } catch (error) {
+    const code = error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : String(error?.message || "").startsWith("ollama_http_") ? error.message : "connection_failed";
+    return { status:"UNREACHABLE", connected:false, endpoint:base.host, models:[], message:"Ollama endpoint could not be verified (" + code + ")." };
+  }
+}
 const json = (res, status, body) => {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
@@ -169,6 +211,16 @@ async function handleTask(req, res) {
 
 const server = createServer(async (req,res) => {
   const url = new URL(req.url || "/", "http://localhost");
+  if (req.method === "GET" && (url.pathname === "/station" || url.pathname === "/station/")) {
+    res.writeHead(200, {
+      "Content-Type":"text/html; charset=utf-8",
+      "Cache-Control":"no-store",
+      "X-Content-Type-Options":"nosniff",
+      "Referrer-Policy":"no-referrer",
+      "Content-Security-Policy":"default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    });
+    return res.end(STATION_HTML);
+  }
   if (req.method === "GET" && url.pathname === "/") {
     res.writeHead(200, {
       "Content-Type": "text/html; charset=utf-8",
@@ -184,13 +236,52 @@ const server = createServer(async (req,res) => {
       service:"JARVISER × AI HORDE PILOT",
       execution_mode:"SIMULATION_ONLY",
       horde_route:"CONFIGURED_NOT_LIVE_CHECKED",
-      ollama_route:"NOT_CONNECTED",
+      ollama_route:OLLAMA_BASE_URL ? "CONFIGURED_NOT_LIVE_CHECKED" : "NOT_CONFIGURED",
       task_ledger:"IN_MEMORY_AND_RENDER_LOGS",
       durable_queue:false,
       confidential_data:"REJECTED",
       external_side_effects:false,
       human_approval_required:true
     });
+  }
+  if (req.method === "GET" && url.pathname === "/api/pilot/ollama/status") {
+    if (!ACCESS_TOKEN) return json(res,503,{ error:"pilot_access_not_configured" });
+    if (!authorized(req)) return json(res,401,{ error:"unauthorized" });
+    if (!rateAllowed(req)) return json(res,429,{ error:"rate_limit_exceeded" });
+    return json(res,200,await inspectOllama());
+  }
+  if (req.method === "POST" && url.pathname === "/api/pilot/ollama/chat") {
+    if (!ACCESS_TOKEN) return json(res,503,{ error:"pilot_access_not_configured" });
+    if (!authorized(req)) return json(res,401,{ error:"unauthorized" });
+    if (!rateAllowed(req)) return json(res,429,{ error:"rate_limit_exceeded" });
+    let input;
+    try { input = await readBody(req); }
+    catch (error) { return json(res,error.status || 400,{ error:error.message }); }
+    const model = typeof input.model === "string" ? input.model.trim().slice(0,120) : "";
+    const prompt = typeof input.prompt === "string" ? input.prompt.trim().slice(0,4000) : "";
+    if (input.classification !== "PUBLIC") return json(res,400,{ error:"pilot_accepts_public_data_only" });
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(model)) return json(res,400,{ error:"valid_model_required" });
+    if (!prompt) return json(res,400,{ error:"prompt_required" });
+    const startedAt = Date.now();
+    try {
+      const tags = await requestOllama("api/tags");
+      const available = Array.isArray(tags.models) ? tags.models.some(item => String(item.name || item.model || "") === model) : false;
+      if (!available) return json(res,400,{ error:"ollama_model_not_found" });
+      const result = await requestOllama("api/chat",{
+        model,
+        messages:[{ role:"user", content:prompt }],
+        stream:false
+      });
+      const reply = String(result?.message?.content || "").slice(0,16000);
+      if (!reply) return json(res,502,{ error:"ollama_empty_reply", verification_status:"UNVERIFIED" });
+      const duration = Date.now() - startedAt;
+      console.log(JSON.stringify({ event:"JARVISER_OLLAMA_LOCAL_CORE_TEST", provider:"OLLAMA_LOCAL_CORE", model, duration_ms:duration, prompt_chars:prompt.length, reply_chars:reply.length, classification:"PUBLIC", verification_status:"UNVERIFIED" }));
+      return json(res,200,{ status:"COMPLETED", provider:"OLLAMA_LOCAL_CORE", model, duration_ms:duration, reply, verification_status:"UNVERIFIED", human_review_required:true });
+    } catch (error) {
+      const code = String(error?.message || "").startsWith("ollama_http_") ? error.message : "ollama_request_failed";
+      console.error(JSON.stringify({ event:"JARVISER_OLLAMA_LOCAL_CORE_FAILED", model, error:code, duration_ms:Date.now()-startedAt }));
+      return json(res,502,{ error:code, verification_status:"UNVERIFIED", human_review_required:true });
+    }
   }
   if (req.method === "POST" && url.pathname === "/api/pilot/tasks") return handleTask(req,res);
   if (req.method === "GET" && url.pathname === "/api/pilot/tasks") {

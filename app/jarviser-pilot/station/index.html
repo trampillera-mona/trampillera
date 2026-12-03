@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>TRAMPILLERA Virtual Station · OLLAMA LOCAL CORE</title>
+<style>
+:root{color-scheme:dark;--bg:#090f1b;--panel:rgba(12,22,37,.94);--line:#29415b;--text:#e8f0fb;--muted:#91a4bd;--cyan:#58d5e8;--violet:#ad8cff;--amber:#f4b860;--green:#72d6a0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#182844 0,#0b1424 48%,#080d17 100%);color:var(--text);font:13px/1.45 Inter,system-ui,sans-serif}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
+.brand,.telemetry{background:rgba(8,15,26,.84);border:1px solid var(--line);border-radius:10px;padding:9px 11px;backdrop-filter:blur(10px)}
+.brand b{display:block;color:#d8c7ff;font:700 11px ui-monospace,monospace;letter-spacing:.12em}.brand span,.telemetry span{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px}
+.telemetry{text-align:right}.telemetry strong{color:var(--amber);font:11px ui-monospace,monospace}
+.controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,15,26,.92);border:1px solid var(--line);border-radius:12px;padding:10px;backdrop-filter:blur(12px)}
+button{border:1px solid #3a6073;background:#15364a;color:#eafaff;border-radius:8px;padding:9px 11px;font:700 10px ui-monospace,monospace;letter-spacing:.04em;cursor:pointer}
+button.secondary{background:#172235;border-color:var(--line);color:var(--text)}button:disabled{opacity:.42;cursor:not-allowed}
+#moduleLabel{color:var(--cyan);font:10px ui-monospace,monospace;margin-left:auto}
+@media(max-width:520px){.hud{inset:8px 8px auto}.brand,.telemetry{padding:7px}.controls{left:8px;right:8px;bottom:8px;padding:8px;gap:6px}button{padding:8px;font-size:9px}#moduleLabel{width:100%;margin:2px 0 0}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div class="hud">
+ <div class="brand"><b>TRAMPILLERA VIRTUAL STATION</b><span>MODULAR EDGE AI · OPEN HARDWARE VIRTUAL CONCEPT</span></div>
+ <div class="telemetry"><strong id="coreState">CORE NOT INSTALLED</strong><span id="linkState">OLLAMA · LOCKED</span></div>
+</div>
+<div class="controls">
+ <button id="bayBtn" class="secondary">OPEN HARDWARE BAY</button>
+ <button id="insertBtn" disabled>INSERT OLLAMA LOCAL CORE</button>
+ <button id="removeBtn" class="secondary" disabled>REMOVE CORE</button>
+ <button id="resetBtn" class="secondary">RESET VIEW</button>
+ <span id="moduleLabel">VIRTUAL CARTRIDGE · NOT A PHYSICAL DEVICE</span>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const host=document.getElementById("stage");
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1424,2.8,7);
+const camera=new THREE.PerspectiveCamera(42,1,.1,50);camera.position.set(.9,.62,1.65);
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement)}catch(e){document.getElementById("coreState").textContent="3D RENDERER UNAVAILABLE"}
+const controls=renderer?new OrbitControls(camera,renderer.domElement):null;
+if(controls){controls.enableDamping=true;controls.dampingFactor=.06;controls.target.set(0,.27,0);controls.minDistance=.7;controls.maxDistance=3.4}
+scene.add(new THREE.HemisphereLight(0xcbdcff,0x1a1730,1.15));
+const key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(2,3,3);key.castShadow=true;scene.add(key);
+const fill=new THREE.PointLight(0x9166ff,1.4,4);fill.position.set(-1,.9,-1);scene.add(fill);
+const bodyGroup=new THREE.Group();scene.add(bodyGroup);
+const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;const ctx=canvas.getContext("2d");ctx.fillStyle="#292c36";ctx.fillRect(0,0,256,256);
+for(let i=0;i<9000;i++){ctx.fillStyle="rgba(255,255,255,"+(Math.random()*.11)+")";ctx.fillRect(Math.random()*256,Math.random()*256,1,1)}
+ctx.strokeStyle="rgba(0,0,0,.18)";for(let y=0;y<256;y+=3){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(256,y);ctx.stroke()}
+const fabric=new THREE.CanvasTexture(canvas);fabric.wrapS=fabric.wrapT=THREE.RepeatWrapping;fabric.repeat.set(2.2,3.5);
+const body=new THREE.Mesh(new THREE.BoxGeometry(.3,.5,.3),new THREE.MeshStandardMaterial({map:fabric,color:0x42424b,roughness:.92,metalness:.03}));body.position.y=.25;body.castShadow=true;body.receiveShadow=true;bodyGroup.add(body);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(.142,.142,.028,64),new THREE.MeshStandardMaterial({color:0x1b1b25,roughness:.25,metalness:.65}));top.position.y=.514;bodyGroup.add(top);
+const ringMat=new THREE.MeshStandardMaterial({color:0xb68cff,emissive:0x743dcc,emissiveIntensity:1.4,roughness:.15});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.115,.009,20,80),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=.528;bodyGroup.add(ring);
+const doorGroup=new THREE.Group();doorGroup.position.set(.151,.18,0);bodyGroup.add(doorGroup);
+const door=new THREE.Mesh(new THREE.BoxGeometry(.012,.14,.18),new THREE.MeshStandardMaterial({color:0x252b39,roughness:.4,metalness:.5}));door.castShadow=true;doorGroup.add(door);
+const slot=new THREE.Mesh(new THREE.BoxGeometry(.08,.12,.16),new THREE.MeshStandardMaterial({color:0x050912,roughness:.85,metalness:.15}));slot.position.x=-.04;doorGroup.add(slot);
+const cartridge=new THREE.Group();cartridge.position.set(.12,.18,0);cartridge.visible=false;bodyGroup.add(cartridge);
+const cartBody=new THREE.Mesh(new THREE.BoxGeometry(.045,.075,.115),new THREE.MeshStandardMaterial({color:0x161f32,metalness:.8,roughness:.25,emissive:0x142e50,emissiveIntensity:.45}));cartBody.castShadow=true;cartridge.add(cartBody);
+const cartTop=new THREE.Mesh(new THREE.BoxGeometry(.047,.008,.117),new THREE.MeshStandardMaterial({color:0x6d5ca7,metalness:.7,roughness:.2,emissive:0x5635a8,emissiveIntensity:1.2}));cartTop.position.y=.041;cartridge.add(cartTop);
+for(let i=0;i<3;i++){const pin=new THREE.Mesh(new THREE.BoxGeometry(.004,.012,.008),new THREE.MeshStandardMaterial({color:0x75dbe8,metalness:.8}));pin.position.set(.025,-.015,-.03+i*.03);cartridge.add(pin)}
+const glow=new THREE.PointLight(0x7e66ff,0,1.2);glow.position.set(.13,.18,0);bodyGroup.add(glow);
+let open=false,installed=false,elapsed=0,access=false,link="LOCKED";
+const $=id=>document.getElementById(id);
+const send=(type,extra={})=>parent.postMessage({source:"TRAMPILLERA_VIRTUAL_STATION",type,...extra},location.origin);
+function renderState(){ $("bayBtn").textContent=open?"CLOSE HARDWARE BAY":"OPEN HARDWARE BAY";$("insertBtn").disabled=!open||installed;$("removeBtn").disabled=!installed;$("coreState").textContent=installed?"OLLAMA CORE INSTALLED":"CORE NOT INSTALLED";$("linkState").textContent="OLLAMA · "+link;$("linkState").style.color=link==="CONNECTED"?"var(--green)":link==="LOCKED"?"var(--muted)":"var(--amber)"}
+$("bayBtn").addEventListener("click",()=>{open=!open;renderState()});
+$("insertBtn").addEventListener("click",()=>{if(!open)return;installed=true;cartridge.visible=true;glow.intensity=2;renderState();send("CORE_INSERTED")});
+$("removeBtn").addEventListener("click",()=>{installed=false;cartridge.visible=false;glow.intensity=0;link=access?"NOT VERIFIED":"LOCKED";renderState();send("CORE_REMOVED")});
+$("resetBtn").addEventListener("click",()=>{if(controls){camera.position.set(.9,.62,1.65);controls.target.set(0,.27,0);controls.update()}});
+window.addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==parent)return;const d=event.data||{};if(d.source!=="TRAMPILLERA_JARVISER_PILOT")return;
+ if(d.type==="PILOT_ACCESS"){access=Boolean(d.unlocked);if(!access)link="LOCKED";renderState()}
+ if(d.type==="OLLAMA_STATUS"){link=d.status||"NOT VERIFIED";renderState()}
+});
+renderState();send("STATION_READY");
+function resize(){if(!renderer)return;const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+if(renderer){resize();window.addEventListener("resize",resize);function animate(){requestAnimationFrame(animate);elapsed+=.016;ringMat.emissiveIntensity=1.35+Math.sin(elapsed*2.4)*.35;doorGroup.rotation.y+=( (open?-.72*Math.PI:0)-doorGroup.rotation.y)*.09;if(installed){cartridge.rotation.y=Math.sin(elapsed*1.2)*.025;glow.intensity=1.1+Math.sin(elapsed*3)*.3}controls.update();renderer.render(scene,camera)}animate()}
+</script>
+</body>
+</html>

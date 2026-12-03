@@ -11,6 +11,18 @@
 main{max-width:1040px;margin:0 auto;padding:30px 18px 56px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.eyebrow{color:var(--cyan);font:12px ui-monospace,monospace;letter-spacing:.16em}.title{font-size:clamp(25px,5vw,38px);margin:5px 0 0;letter-spacing:-.04em}.sub{color:var(--muted);margin:6px 0 0}.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--amber);font:12px ui-monospace,monospace;white-space:nowrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(155deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.wide{grid-column:1/-1}h2{font-size:16px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0a1423;border:1px solid #31445e;border-radius:9px;padding:11px 12px;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:1px solid #3a6073;background:#15364a;color:#eafaff;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer}button.secondary{background:#172235;border-color:var(--line);color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}.hint,.muted{color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#0b1626;border:1px solid var(--line);border-radius:10px;padding:12px}.metric b{display:block;font:13px ui-monospace,monospace;color:var(--cyan);overflow-wrap:anywhere}.metric span{font-size:11px;color:var(--muted)}.notice{margin-top:12px;padding:10px 12px;border-left:2px solid var(--amber);background:#1d2028;color:#c8d3e2;font-size:12px}.message{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1423;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:12px;min-height:44px}.task{border-top:1px solid var(--line);padding:12px 0}.task:first-child{border-top:0}.task strong{display:block}.tag{font:11px ui-monospace,monospace;color:var(--cyan)}.error{color:var(--red)}.ok{color:var(--green)}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr}}
+
+.edge-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:14px;align-items:stretch;margin-top:14px}
+.station-shell{min-width:0;min-height:520px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#080f1b}
+.station-frame{display:block;width:100%;height:520px;border:0;background:#080f1b}
+.edge-console{min-width:0;background:#0b1626;border:1px solid var(--line);border-radius:12px;padding:14px}
+.edge-console h3{font-size:13px;margin:0 0 8px;color:var(--cyan)}
+.edge-console .actions{margin:10px 0}
+.edge-console textarea{min-height:105px}
+.edge-console .message{min-height:72px}
+.edge-status{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);background:#0a1423;border-radius:9px;padding:10px;margin:8px 0 12px;font:11px ui-monospace,monospace}
+@media(max-width:800px){.edge-layout{grid-template-columns:1fr}.station-shell{min-height:420px}.station-frame{height:420px}}
+
 </style>
 </head>
 <body>
@@ -20,6 +32,33 @@ main{max-width:1040px;margin:0 auto;padding:30px 18px 56px}.top{display:flex;jus
 <section class="panel wide"><h2>Service status</h2><div class="metrics"><div class="metric"><b id="mode">—</b><span>EXECUTION MODE</span></div><div class="metric"><b id="horde">—</b><span>AI HORDE ROUTE</span></div><div class="metric"><b id="ollama">—</b><span>OLLAMA ROUTE</span></div></div><p id="healthNote" class="hint">Loading live health response…</p></section>
 <section class="panel"><h2>Access</h2><label for="tokenInput">Pilot access token</label><input id="tokenInput" type="password" autocomplete="off" placeholder="Enter PILOT_ACCESS_TOKEN"><div class="actions"><button id="connectBtn" type="button">Unlock console</button><button id="disconnectBtn" type="button" class="secondary" disabled>Lock</button></div><p class="hint">The token is kept only in this tab's memory. It is not stored in browser storage or sent anywhere except this service.</p><div id="accessMessage" class="message" aria-live="polite">Console locked.</div></section>
 <section class="panel"><h2>Safety boundary</h2><div class="tag">SIMULATION_ONLY · PUBLIC DATA ONLY</div><p class="muted">No publication, purchases, payments, messages, infrastructure changes, or other external side effects. Human approval remains required. Outputs are UNVERIFIED until independently reviewed.</p><div class="notice">Do not submit confidential, personal, credential, or otherwise private information.</div></section>
+
+<section class="panel wide" id="modularEdgeAI">
+  <div class="eyebrow">TRAMPILLERA · MODULAR EDGE AI</div>
+  <h2>OLLAMA LOCAL CORE</h2>
+  <p class="hint">OPEN HARDWARE VIRTUAL CONCEPT · The cartridge is a virtual hardware interface. Ollama is reported connected only after a live API check.</p>
+  <div class="edge-layout">
+    <div class="station-shell"><iframe id="stationFrame" class="station-frame" src="/station/" title="TRAMPILLERA Virtual Station 3D hardware bay" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+    <div class="edge-console">
+      <h3>LOCAL MODEL LINK</h3>
+      <div class="edge-status"><span>OLLAMA CONNECTIVITY</span><strong id="ollamaStatus">LOCKED</strong></div>
+      <div class="metrics">
+        <div class="metric"><b id="ollamaModelCount">—</b><span>AVAILABLE MODELS</span></div>
+        <div class="metric"><b id="ollamaEndpoint">—</b><span>ENDPOINT</span></div>
+        <div class="metric"><b id="ollamaVerification">UNVERIFIED</b><span>CONNECTION CHECK</span></div>
+      </div>
+      <div class="actions"><button id="ollamaCheckBtn" type="button" disabled>Verify Ollama link</button></div>
+      <label for="ollamaModelSelect">Installed model</label>
+      <select id="ollamaModelSelect" disabled><option value="">Verify endpoint first</option></select>
+      <label for="ollamaPrompt">Public test prompt</label>
+      <textarea id="ollamaPrompt" maxlength="4000" disabled placeholder="Enter a non-confidential test prompt. Public data only."></textarea>
+      <div class="actions"><button id="ollamaRunBtn" type="button" disabled>Run local model test</button></div>
+      <div id="ollamaResult" class="message" aria-live="polite">Unlock the pilot console to verify Ollama.</div>
+      <p class="hint">Endpoint is configured only through Render environment variables. Use a private HTTPS tunnel with access control; never expose an unauthenticated Ollama port. Model output remains UNVERIFIED and requires human review.</p>
+    </div>
+  </div>
+</section>
+
 <section class="panel wide"><h2>Submit a task</h2><form id="taskForm"><div class="grid"><div><label for="taskTitle">Task title</label><input id="taskTitle" maxlength="160" required placeholder="Public research brief"></div><div><label for="taskType">Task type</label><select id="taskType"><option>INTELLIGENCE</option><option>MEDIA_DRAFT</option><option>AUTOMATION_PLAN</option><option>COMMERCE_SIMULATION</option></select></div></div><label for="prompt">Task prompt</label><textarea id="prompt" maxlength="6000" required placeholder="Describe the public-data analysis or draft you want JARVISER to prepare."></textarea><div class="actions"><button id="submitBtn" type="submit" disabled>Run pilot task</button><button id="refreshBtn" type="button" class="secondary" disabled>Refresh task history</button></div></form><div id="result" class="message" aria-live="polite">Unlock the console to submit tasks.</div></section>
 <section class="panel wide"><div class="actions" style="justify-content:space-between;align-items:center;margin:0 0 8px"><h2 style="margin:0">Recent tasks</h2><span class="hint">Latest 100 in-memory records</span></div><div id="taskList" class="muted">Authentication required.</div></section>
 </div>
@@ -49,6 +88,23 @@ async function loadHealth(){
   $("healthNote").textContent="Ledger: "+(d.task_ledger||"unknown")+" · Durable queue: "+String(Boolean(d.durable_queue))+" · Human approval: "+String(Boolean(d.human_approval_required));
  }catch(e){$("serviceBadge").textContent="HEALTH CHECK FAILED";$("healthNote").textContent=e.message}
 }
+function stationMessage(type, data={}) {
+ const frame=$("stationFrame");
+ if(frame&&frame.contentWindow) frame.contentWindow.postMessage({source:"TRAMPILLERA_JARVISER_PILOT",type,...data},location.origin);
+}
+function setOllamaLocked() {
+ $("ollamaCheckBtn").disabled=true;
+ $("ollamaModelSelect").disabled=true;
+ $("ollamaRunBtn").disabled=true;
+ $("ollamaStatus").textContent="LOCKED";
+ $("ollamaModelCount").textContent="—";
+ $("ollamaEndpoint").textContent="—";
+ $("ollamaVerification").textContent="UNVERIFIED";
+ $("ollamaModelSelect").replaceChildren(new Option("Unlock and verify endpoint",""));
+ setMessage("ollamaResult","Unlock the pilot console to verify Ollama.");
+ stationMessage("PILOT_ACCESS",{unlocked:false});
+ stationMessage("OLLAMA_STATUS",{status:"LOCKED"});
+}
 function lock(){
  accessToken="";
  $("tokenInput").value="";
@@ -59,6 +115,7 @@ function lock(){
  $("taskList").textContent="Authentication required.";
  setMessage("accessMessage","Console locked.");
  setMessage("result","Unlock the console to submit tasks.");
+ setOllamaLocked();
 }
 async function refreshTasks(){
  const d=await api("/api/pilot/tasks");
@@ -81,6 +138,9 @@ $("connectBtn").addEventListener("click",async()=>{
   const d=await api("/api/pilot/tasks");
   $("disconnectBtn").disabled=false;$("submitBtn").disabled=false;$("refreshBtn").disabled=false;
   setMessage("accessMessage","Access confirmed. Console unlocked.","ok");
+  stationMessage("PILOT_ACCESS",{unlocked:true});
+  $("ollamaCheckBtn").disabled=false;
+  $("ollamaPrompt").disabled=false;
   $("taskList").textContent="";
   const items=d.items||[];
   if(!items.length)$("taskList").textContent="No tasks recorded in this service instance.";
@@ -101,6 +161,73 @@ $("taskForm").addEventListener("submit",async event=>{
   await refreshTasks();
  }catch(e){setMessage("result",JSON.stringify(e.data||{error:e.message},null,2),"error")}
  finally{$("submitBtn").disabled=!accessToken}
+});
+
+async function checkOllama(){
+ if(!accessToken){setMessage("ollamaResult","Unlock the pilot console first.","error");return}
+ $("ollamaCheckBtn").disabled=true;
+ $("ollamaStatus").textContent="CHECKING";
+ setMessage("ollamaResult","Checking the configured Ollama endpoint…");
+ try{
+  const d=await api("/api/pilot/ollama/status");
+  $("ollamaStatus").textContent=d.status||"UNKNOWN";
+  $("ollamaStatus").style.color=d.connected?"var(--green)":"var(--amber)";
+  $("ollamaModelCount").textContent=String((d.models||[]).length);
+  $("ollamaEndpoint").textContent=d.endpoint||"—";
+  $("ollamaVerification").textContent=d.connected?"LIVE CHECK OK":"NOT VERIFIED";
+  $("ollamaModelSelect").replaceChildren();
+  const models=d.models||[];
+  if(models.length){
+   for(const m of models){const name=m.name||m.model;if(name)$("ollamaModelSelect").add(new Option(name,name))}
+   $("ollamaModelSelect").disabled=false;
+   $("ollamaRunBtn").disabled=false;
+   setMessage("ollamaResult","Ollama API responded. Model list retrieved. No model has been run yet.","ok");
+  }else{
+   $("ollamaModelSelect").add(new Option("No models reported",""));
+   $("ollamaModelSelect").disabled=true;
+   $("ollamaRunBtn").disabled=true;
+   setMessage("ollamaResult",d.message||"Ollama is not configured or is not reachable. Set OLLAMA_BASE_URL on the pilot Render service, then verify again.", "error");
+  }
+  stationMessage("OLLAMA_STATUS",{status:d.status||"NOT VERIFIED"});
+ }catch(e){
+  $("ollamaStatus").textContent="CHECK FAILED";
+  $("ollamaModelCount").textContent="—";
+  $("ollamaEndpoint").textContent="—";
+  $("ollamaVerification").textContent="UNVERIFIED";
+  $("ollamaRunBtn").disabled=true;
+  setMessage("ollamaResult",e.message||"Ollama check failed.","error");
+  stationMessage("OLLAMA_STATUS",{status:"UNREACHABLE"});
+ }finally{$("ollamaCheckBtn").disabled=!accessToken}
+}
+async function runOllamaTest(){
+ const model=$("ollamaModelSelect").value;
+ const prompt=$("ollamaPrompt").value.trim();
+ if(!model||!prompt){setMessage("ollamaResult","Choose an installed model and enter a public test prompt.","error");return}
+ $("ollamaRunBtn").disabled=true;
+ setMessage("ollamaResult","Running a real Ollama generation request…");
+ try{
+  const d=await api("/api/pilot/ollama/chat",{method:"POST",body:JSON.stringify({classification:"PUBLIC",model,prompt})});
+  setMessage("ollamaResult","UNVERIFIED · HUMAN REVIEW REQUIRED\nModel: "+d.model+" · "+d.duration_ms+" ms\n\n"+(d.reply||"No reply returned."),"ok");
+ }catch(e){setMessage("ollamaResult",JSON.stringify(e.data||{error:e.message},null,2),"error")}
+ finally{$("ollamaRunBtn").disabled=!accessToken||!$("ollamaModelSelect").value}
+}
+$("ollamaCheckBtn").addEventListener("click",checkOllama);
+$("ollamaRunBtn").addEventListener("click",runOllamaTest);
+window.addEventListener("message",event=>{
+ const frame=$("stationFrame");
+ if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;
+ const d=event.data||{};
+ if(d.source!=="TRAMPILLERA_VIRTUAL_STATION")return;
+ if(d.type==="STATION_READY"){
+  stationMessage("PILOT_ACCESS",{unlocked:Boolean(accessToken)});
+ }
+ if(d.type==="CORE_INSERTED"){
+  if(accessToken)checkOllama();
+  else setMessage("ollamaResult","Virtual cartridge inserted. Unlock the pilot console to verify a real Ollama connection.");
+ }
+ if(d.type==="CORE_REMOVED"){
+  setMessage("ollamaResult","Virtual cartridge removed. The Ollama endpoint has not been changed.");
+ }
 });
 loadHealth();
 })();

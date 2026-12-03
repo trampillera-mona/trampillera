@@ -33,3 +33,15 @@ Example request:
 ```
 
 The response is not editorial approval. Content remains UNVERIFIED until independently reviewed.
+
+ 
+## OLLAMA LOCAL CORE · Modular Edge AI virtual concept
+
+- The JARVISER Pilot Console embeds the Three.js Virtual Station and its removable OLLAMA LOCAL CORE cartridge.
+- Cartridge insertion is a virtual UI action; it does not install software or add physical hardware.
+- The Ollama connector is disabled until `OLLAMA_BASE_URL` is configured on the isolated Render pilot service.
+- `OLLAMA_BASE_URL` must be an HTTPS endpoint reachable from Render. For a computer on a private LAN, use a private, access-controlled HTTPS tunnel or VPN gateway; do not expose Ollama's unauthenticated port to the public internet.
+- Optional `OLLAMA_API_KEY` is sent only server-to-server as a Bearer credential and is never sent to the browser.
+- Authenticated endpoints: `GET /api/pilot/ollama/status` performs a live `/api/tags` check; `POST /api/pilot/ollama/chat` runs a single PUBLIC-classified, non-streaming generation against an installed model.
+- The browser keeps the pilot token in tab memory. It is not passed to the embedded station frame, persisted, or exposed to the Ollama endpoint.
+- Model output is always UNVERIFIED and requires human review. No tools, publication, purchases, messages, or infrastructure actions are enabled.
