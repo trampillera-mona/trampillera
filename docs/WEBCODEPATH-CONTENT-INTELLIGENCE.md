@@ -49,7 +49,7 @@ All interactions must call the same validated operation service:
 - Voice: speech-to-text, then the exact same intent parser and confirmation flow as text.
 - JARVISER WebCoder: scoped agent that reads schemas and proposes operations using the same API.
 
-The current static prototype only supports browser-local metadata, a small set of text commands and browser-native speech recognition where available. It does not yet have server persistence, cross-device sync, a production speech service, or a connected WebCoder agent.
+Content Operations metadata, text commands and browser-native speech recognition remain browser-local in the current interface. The video catalogue is server-backed as described in section 9; learning-path edits, cross-device learner progress, production speech and connected WebCoder operations are not yet server-backed.
 
 ## 5. WebCoder responsibilities
 
