@@ -934,10 +934,13 @@ app.get("/api/control/jarviser/claims", asyncRoute(async (req,res) => {
   if(where) values.push(status);
   values.push(Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||100)));
   const r=await pool.query(`SELECT c.id,c.document_id,c.claim_text,c.extraction_method,c.extraction_model,c.confidence,
-    c.claim_status,c.reviewer_notes,c.created_at,d.title AS document_title,s.source_key,s.publisher_name
+    c.claim_status,c.reviewer_notes,c.created_at,d.title AS document_title,s.source_key,s.publisher_name,
+    COALESCE(rv.reviews,'[]'::json) AS reviews
     FROM jarviser_claims c JOIN jarviser_documents d ON d.id=c.document_id
-    JOIN jarviser_sources s ON s.id=d.source_id ${where}
-    ORDER BY c.created_at DESC LIMIT ${values.length}`,values);
+    JOIN jarviser_sources s ON s.id=d.source_id
+    LEFT JOIN LATERAL (SELECT json_agg(json_build_object('verificationStatus',cr.verification_status,'reviewerId',cr.reviewer_id,'method',cr.method,'notes',cr.notes,'evidenceRefs',cr.evidence_refs,'checkedAt',cr.checked_at) ORDER BY cr.created_at DESC) AS reviews
+      FROM jarviser_claim_reviews cr WHERE cr.claim_id=c.id) rv ON TRUE
+    ${where} ORDER BY c.created_at DESC LIMIT ${values.length}`,values);
   res.json({items:r.rows});
 }));
 
