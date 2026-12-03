@@ -11,11 +11,11 @@ export function parseYouTubeFeed(xml, expectedChannelId = "") {
   }
   const entries = [];
   const seen = new Set();
-  for (const match of xml.matchAll(/<entry\\b[^>]*>([\\s\\S]*?)<\\/entry>/gi)) {
+  for (const match of xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)) {
     const body = match[1];
-    const id = body.match(/<yt:videoId>([^<]+)<\\/yt:videoId>/i)?.[1]?.trim() || "";
-    const channelId = body.match(/<yt:channelId>([^<]+)<\\/yt:channelId>/i)?.[1]?.trim() || "";
-    const published = body.match(/<published>([^<]+)<\\/published>/i)?.[1]?.trim() || "";
+    const id = body.match(/<yt:videoId>([^<]+)<\/yt:videoId>/i)?.[1]?.trim() || "";
+    const channelId = body.match(/<yt:channelId>([^<]+)<\/yt:channelId>/i)?.[1]?.trim() || "";
+    const published = body.match(/<published>([^<]+)<\/published>/i)?.[1]?.trim() || "";
     if (!VIDEO_ID_PATTERN.test(id) || seen.has(id)) continue;
     if (expectedChannelId && channelId !== expectedChannelId) continue;
     const date = new Date(published);
@@ -29,11 +29,11 @@ export function parseYouTubeFeed(xml, expectedChannelId = "") {
 
 export function classifyVideoCategory(title) {
   const value = String(title || "").toLowerCase();
-  if (/\\b(agentic? ai|ai agent|artificial intelligence|machine learning|deep learning|llm|generative ai|neural network)\\b/.test(value)) return "ai";
-  if (/\\b(sql|database|data science|data analysis|statistics|pandas|numpy|visuali[sz]ation|analytics)\\b/.test(value)) return "data";
-  if (/\\b(docker|kubernetes|devops|linux|git|github|ci\\/cd|deployment|cloud infrastructure)\\b/.test(value)) return "devops";
-  if (/\\b(html|css|javascript|typescript|react|next\\.js|node\\.js|frontend|front-end|web development|full.?stack|express|vue|angular)\\b/.test(value)) return "web";
-  if (/\\b(webcoder|coding agent|code agent|programming agent)\\b/.test(value)) return "webcoder";
+  if (/\b(agentic? ai|ai agent|artificial intelligence|machine learning|deep learning|llm|generative ai|neural network)\b/.test(value)) return "ai";
+  if (/\b(sql|database|data science|data analysis|statistics|pandas|numpy|visuali[sz]ation|analytics)\b/.test(value)) return "data";
+  if (/\b(docker|kubernetes|devops|linux|git|github|ci\/cd|deployment|cloud infrastructure)\b/.test(value)) return "devops";
+  if (/\b(html|css|javascript|typescript|react|next\.js|node\.js|frontend|front-end|web development|full.?stack|express|vue|angular)\b/.test(value)) return "web";
+  if (/\b(webcoder|coding agent|code agent|programming agent)\b/.test(value)) return "webcoder";
   return "programming";
 }
 
