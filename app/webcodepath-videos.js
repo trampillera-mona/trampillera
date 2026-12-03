@@ -107,9 +107,9 @@ export function createWebCodePathRouter(express, pool) {
           `, [item.source_id, JSON.stringify({ oembed: metadata, embedOnly: true }), "youtube:" + item.video_id]);
           await pool.query("UPDATE jarviser_source_connectors SET last_checked_at=NOW(),updated_at=NOW() WHERE id=$1", [item.connector_id]);
           await pool.query(`
-            INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details)
-            VALUES('VIDEO_METADATA_SYNCED','VIDEO',$1,'webcodepath-oembed',$2::jsonb)
-          `, [item.video_id, JSON.stringify({ provider: "YouTube oEmbed", metadataOnly: true, transcriptExtracted: false })]);
+            INSERT INTO webcodepath_video_sync_events(video_id,source_id,connector_id,event_status,details)
+            VALUES($1,$2,$3,'SYNCED',$4::jsonb)
+          `, [item.video_id, item.source_id, item.connector_id, JSON.stringify({ provider: "YouTube oEmbed", metadataOnly: true, transcriptExtracted: false })]);
           return { videoId: item.video_id, status: "SYNCED" };
         } catch (error) {
           await pool.query(`
@@ -118,6 +118,10 @@ export function createWebCodePathRouter(express, pool) {
                 last_metadata_check=NOW(),updated_at=NOW()
             WHERE video_id=$1
           `, [item.video_id]);
+          await pool.query(`
+            INSERT INTO webcodepath_video_sync_events(video_id,source_id,connector_id,event_status,details)
+            VALUES($1,$2,$3,'UNAVAILABLE',$4::jsonb)
+          `, [item.video_id, item.source_id, item.connector_id, JSON.stringify({ provider: "YouTube oEmbed", reason: clean(error.message, 100) })]);
           return { videoId: item.video_id, status: "UNAVAILABLE", reason: clean(error.message, 100) };
         }
       }));
