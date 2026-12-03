@@ -6,9 +6,13 @@ import { loadMigrations } from "../app/migrations.js";
 const migrationPath = new URL("../app/migrations/0014_jarviser_multimodal_registry_foundation.sql", import.meta.url);
 const contractPath = new URL("../docs/JARVISER-MULTIMODAL-REGISTRY-FOUNDATION.md", import.meta.url);
 
-test("multimodal foundation is the next additive migration", async () => {
+test("multimodal foundation remains canonical before later additive migrations", async () => {
   const migrations = await loadMigrations();
-  assert.equal(migrations.at(-1).version, "0014_jarviser_multimodal_registry_foundation");
+  const multimodal = migrations.find(item => item.version === "0014_jarviser_multimodal_registry_foundation");
+  const next = migrations.find(item => item.version === "0015_webcodepath_video_catalog");
+  assert.ok(multimodal, "the JARVISER multimodal foundation migration must remain present");
+  assert.ok(next, "later additive migrations must not replace the multimodal foundation");
+  assert.equal(next.sequence, multimodal.sequence + 1);
 });
 
 test("multimodal records extend the canonical source, document and claim registry", async () => {
