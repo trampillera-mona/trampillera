@@ -90,3 +90,18 @@ CREATE TABLE IF NOT EXISTS jarviser_intelligence_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS jarviser_intelligence_events_created_idx ON jarviser_intelligence_events(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS jarviser_claim_reviews (
+  id BIGSERIAL PRIMARY KEY,
+  claim_id BIGINT NOT NULL REFERENCES jarviser_claims(id) ON DELETE RESTRICT,
+  verification_status TEXT NOT NULL CHECK (verification_status IN ('PARTIALLY_VERIFIED','VERIFIED','DISPUTED')),
+  reviewer_id TEXT NOT NULL,
+  method TEXT NOT NULL,
+  notes TEXT NOT NULL DEFAULT '',
+  evidence_refs JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(evidence_refs)='array'),
+  independence_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+  checked_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (verification_status <> 'VERIFIED' OR (jsonb_array_length(evidence_refs) >= 2 AND independence_confirmed=TRUE))
+);
+CREATE INDEX IF NOT EXISTS jarviser_claim_reviews_claim_idx ON jarviser_claim_reviews(claim_id, created_at DESC);
