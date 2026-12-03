@@ -794,7 +794,8 @@ app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res)
      !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
      (termsUrl && !validateSourceUrl(termsUrl)) ||
      (sourceStatus==="ACTIVE" && rightsStatus!=="APPROVED") ||
-     (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) ||\n     (trustTier!=="UNASSESSED" && !trustRationale) ||
+     (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) ||
+     (trustTier!=="UNASSESSED" && !trustRationale) ||
      (rightsStatus==="RESTRICTED" && sourceStatus==="ACTIVE")) {
     return res.status(400).json({error:"Invalid source review. ACTIVE requires APPROVED rights and documented terms or rights notes."});
   }
