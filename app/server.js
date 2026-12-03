@@ -763,6 +763,8 @@ app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
      !validateSourceUrl(canonicalUrl) || !SOURCE_TYPES.includes(sourceType) ||
      !ACCESS_BASES.includes(accessBasis) ||
      !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
+     (trustTier!=="UNASSESSED" && !trustRationale) ||
+     (allowedUses.includes("train") && !["LICENSED","USER_PROVIDED"].includes(accessBasis)) ||
      !Number.isInteger(refreshAfterHours) || refreshAfterHours<1 || refreshAfterHours>8760 ||
      (termsUrl && !validateSourceUrl(termsUrl))) {
     return res.status(400).json({error:"Invalid source registry fields. Source must use a public HTTPS URL and an explicit access basis."});
@@ -795,6 +797,12 @@ app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res)
      (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) ||
      (rightsStatus==="RESTRICTED" && sourceStatus==="ACTIVE")) {
     return res.status(400).json({error:"Invalid source review. ACTIVE requires APPROVED rights and documented terms or rights notes."});
+  }
+  const existing=await pool.query("SELECT id,access_basis,allowed_uses FROM jarviser_sources WHERE id=$1",[req.params.id]);
+  if(!existing.rowCount) return res.status(404).json({error:"Source not found."});
+  if(rightsStatus==="APPROVED" && existing.rows[0].allowed_uses.includes("train") &&
+     !["LICENSED","USER_PROVIDED"].includes(existing.rows[0].access_basis)) {
+    return res.status(409).json({error:"Training use requires a licensed or explicitly user-provided source and separate documented permission."});
   }
   const r=await pool.query(`UPDATE jarviser_sources SET rights_status=$2,source_status=$3,trust_tier=$4,
     terms_url=$5,rights_notes=$6,trust_rationale=$7,updated_at=NOW()
