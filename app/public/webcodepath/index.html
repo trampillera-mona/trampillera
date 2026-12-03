@@ -104,12 +104,18 @@ function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function itemById(id){return lessons.find(x=>x.id===id)}
 const CATALOG_PAGE_SIZE=6;
-let catalogOffset=0,catalogHasMore=false,catalogLoading=false;
+let catalogOffset=0,catalogHasMore=false,catalogLoading=false,catalogRequestId=0,catalogController=null;
 async function loadCatalog(reset=true){
  const status=document.getElementById("catalogStatus");
- if(catalogLoading)return;
- if(reset){lessons.splice(0);catalogOffset=0;catalogHasMore=true;shown=0;feed.innerHTML="";}
- if(!catalogHasMore&&!reset)return;
+ if(reset){
+  if(catalogController)catalogController.abort();
+  catalogController=new AbortController();catalogRequestId++;catalogLoading=false;
+  lessons.splice(0);catalogOffset=0;catalogHasMore=true;shown=0;feed.innerHTML="";
+ }else{
+  if(catalogLoading||!catalogHasMore)return;
+  catalogController=new AbortController();catalogRequestId++;
+ }
+ const requestId=catalogRequestId,controller=catalogController;
  catalogLoading=true;
  const button=document.getElementById("loadMore");button.disabled=true;
  try{
@@ -117,9 +123,9 @@ async function loadCatalog(reset=true){
   if(filter!=="all")params.set("category",filter);
   const query=document.getElementById("search").value.trim();if(query)params.set("q",query);
   const level=document.getElementById("levelFilter").value;if(level!=="all")params.set("level",level);
-  const response=await fetch("/api/webcodepath/videos?"+params.toString(),{headers:{accept:"application/json"}});
+  const response=await fetch("/api/webcodepath/videos?"+params.toString(),{headers:{accept:"application/json"},signal:controller.signal});
   if(!response.ok)throw new Error("catalog_http_"+response.status);
-  const payload=await response.json();
+  const payload=await response.json();\n  if(requestId!==catalogRequestId)return;
   const incoming=(payload.items||[]).map(item=>({
    id:item.video_id,videoId:item.video_id,category:item.category,type:"VIDEO LESSON",
    duration:item.duration_label||"Video lesson",level:item.level||"All levels",
@@ -140,7 +146,7 @@ async function loadCatalog(reset=true){
   status.textContent="VIDEO CATALOGUE UNAVAILABLE";
   if(!lessons.length)feed.innerHTML='<div class="notice">The server video catalogue could not be loaded. No placeholder lessons are being shown. Retry after the service is available.</div>';
   button.classList.remove("hidden");button.textContent="Retry loading lessons";
- }finally{catalogLoading=false;button.disabled=false;}
+ }finally{if(requestId===catalogRequestId){catalogLoading=false;button.disabled=false;}}
 }
 function metaFor(item){return metaStore[item.id]||{subject:item.category,level:item.level,audience:"Everyone",goal:"Understand",language:"English",status:"New",path:"Unassigned"}}
 function renderCard(item){
@@ -154,9 +160,10 @@ function renderFeed(reset=false){
  const filtered=currentItems();
  const batch=filtered.slice(shown,shown+CATALOG_PAGE_SIZE);
  if(!batch.length){
-  if(catalogHasMore){loadCatalog(false);return}
   if(!lessons.length||!filtered.length)feed.innerHTML='<div class="notice">No registered video lessons match this filter. Try another topic or sync the catalogue.</div>';
-  document.getElementById("loadMore").classList.add("hidden");return;
+  const button=document.getElementById("loadMore");
+  button.classList.toggle("hidden",!catalogHasMore);
+  button.textContent="Load more lessons ↓";return;
  }
  feed.insertAdjacentHTML("beforeend",batch.map(renderCard).join(""));
  shown+=batch.length;
