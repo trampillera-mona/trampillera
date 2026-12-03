@@ -111,19 +111,25 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 
 | Capability | Status |
 |---|---|
-| Simulation-only task policy | REAL in source; tests exist |
+| Simulation-only task policy | REAL in source; existing tests cover the contract |
 | Provider routing | REAL in source; runtime depends on credentials and provider availability |
 | Curated knowledge retrieval | REAL in source; lexical retrieval is basic |
 | Newsroom RSS/Atom intake and editorial gate | PARTIAL/REAL within newsroom scope |
-| Generic source payload parser | REAL as a pure module; deterministic tests added |\n| Persistent source registry schema | IMPLEMENTED in migration 0013; migration not yet applied to production |\n| Authenticated source registry API | IMPLEMENTED in branch; runtime not yet deployed |\n| Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |\n| Evidence review and audit API | IMPLEMENTED in branch; human review only |\n| Claim and evidence-link records | IMPLEMENTED in branch; model extraction remains manual/suggested only |\n| Sources & Verification Desk UI | IMPLEMENTED in branch; browser verification pending |
-| Provenance envelope and content hash | REAL in pure module; not persisted |
-| Human evidence-review validator | REAL as a pure module; not wired to UI/API |
-| Persistent source registry | NOT IMPLEMENTED in this change |
+| Generic source payload parser | IMPLEMENTED as a pure module; deterministic tests added |
+| Provenance envelope and content hash | IMPLEMENTED and persisted with captured documents |
+| PostgreSQL source registry | IMPLEMENTED in migration 0013; not yet applied to production |
+| Authenticated source registry API | IMPLEMENTED in branch; runtime deployment pending |
+| Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |
+| Human evidence review and audit API | IMPLEMENTED in branch; runtime verification pending |
+| Claim and evidence-link records | IMPLEMENTED in branch; model extraction is not connected |
+| Sources & Verification Desk UI | IMPLEMENTED in branch; browser verification pending |
 | Generic web crawler / scheduled refresh | NOT IMPLEMENTED |
 | YouTube API/captions connector | NOT IMPLEMENTED |
 | Live video understanding | NOT IMPLEMENTED |
 | Model fine-tuning | NOT IMPLEMENTED |
-| JARVISER source desk UI and API | NOT IMPLEMENTED |
+| Read-only evidence retrieval into JARVISER prompts | NOT IMPLEMENTED |
+
+The source desk is currently an admin-only, manual-ingestion workflow. It does not publish material and does not mark facts true automatically. A document-level VERIFIED status requires two evidence documents from distinct registered source records and explicit human confirmation of independence. That check is a review gate, not an automated guarantee that the publishers are independent or truthful.
 
 ## 11. References
 
