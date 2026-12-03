@@ -14,6 +14,7 @@ import { isPublicImagePath, resolveSecureCookie } from "./security-config.js";
 import { NEWS_CATEGORIES, NEWS_REGIONS, NEWS_COUNTRIES, NEWS_LANGUAGES, normalizeReviewInput, validateNewsSourceUrl, normalizeLocalAudience } from "./newsroom.js";
 import { buildEditorialVisualSvg } from "./newsroom-visuals.js";
 import { SOURCE_TYPES, ACCESS_BASES, RIGHTS_STATES, createEvidenceRecord, evaluateEvidenceReview, validateSourceUrl } from "./jarviser-ingestion.js";
+import { createWebCodePathRouter } from "./webcodepath-videos.js";
 import { retrieveJARVISEREvidence, formatJARVISEREvidenceContext } from "./jarviser-evidence.js";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
