@@ -113,7 +113,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 |---|---|
 | Simulation-only task policy | REAL in source; existing tests cover the contract |
 | Provider routing | REAL in source; runtime depends on credentials and provider availability |
-| Curated knowledge retrieval | REAL in source; default retrieval admits VERIFIED records only |
+| Curated knowledge retrieval | REAL in source; public/default retrieval admits VERIFIED records only; authenticated Control Plane can inspect explicit status labels |
 | Newsroom RSS/Atom intake and editorial gate | PARTIAL/REAL within newsroom scope |
 | Generic source payload parser | IMPLEMENTED as a pure module; deterministic tests added |
 | Provenance envelope and content hash | IMPLEMENTED and persisted with captured documents |
