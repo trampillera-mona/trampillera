@@ -121,7 +121,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 | Authenticated source registry API | IMPLEMENTED in branch; runtime deployment pending |
 | Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |
 | Human evidence review and audit API | IMPLEMENTED in branch; runtime verification pending |
-| Claim and evidence-link records | IMPLEMENTED in branch; model extraction is not connected |
+| Claim, evidence-link and claim-level review records | IMPLEMENTED in branch; model extraction is not connected |
 | Sources & Verification Desk UI | IMPLEMENTED in branch; browser verification pending |
 | Generic web crawler / scheduled refresh | NOT IMPLEMENTED |
 | YouTube API/captions connector | NOT IMPLEMENTED |
@@ -129,7 +129,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 | Model fine-tuning | NOT IMPLEMENTED |
 | Read-only evidence retrieval into JARVISER prompts | NOT IMPLEMENTED |
 
-The source desk is currently an admin-only, manual-ingestion workflow. It does not publish material and does not mark facts true automatically. A document-level VERIFIED status requires two evidence documents from distinct registered source records and explicit human confirmation of independence. That check is a review gate, not an automated guarantee that the publishers are independent or truthful.
+The source desk is currently an admin-only, manual-ingestion workflow. It does not publish material and does not mark facts true automatically. Both document-level and claim-level VERIFIED decisions require two evidence documents from distinct registered source records and explicit human confirmation of independence. Review history is retained so a previously verified document or claim can be reopened as disputed when new evidence appears. These checks are review gates, not automated guarantees that publishers are independent or truthful.
 
 ## 11. References
 
