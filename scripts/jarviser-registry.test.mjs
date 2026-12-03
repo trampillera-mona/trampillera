@@ -37,7 +37,7 @@ test("all source and review endpoints are mounted behind administrator middlewar
   const nextPublicRoute = server.indexOf('app.get("/api/control/newsroom/overview"');
   assert.ok(firstRoute > gate);
   assert.ok(nextPublicRoute > firstRoute);
-  assert.match(server, /app\.post\("\/api\/control\/jarviser\/documents\/:id\/review"/);
+  assert.match(server, /app\.post\("\/api\/control\/jarviser\/documents\/:id\/review"/);\n  assert.match(server, /app\.post\("\/api\/control\/jarviser\/claims\/:id\/review"/);
 });
 
 test("source registration and capture do not imply crawling, training or publication", () => {
