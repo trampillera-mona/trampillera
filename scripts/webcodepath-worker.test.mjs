@@ -18,5 +18,5 @@ test("worker accepts complete JSON learning packages", () => {
 
 test("worker rejects incomplete or malformed model output", () => {
   assert.throws(() => parseLearningOutput("not json"), /model_output_not_json/);
-  assert.throws(() => parseLearningOutput(JSON.stringify({ title: "Incomplete" })), /model_output_missing_objectives/);
+  assert.throws(() => parseLearningOutput(JSON.stringify({ title: "Incomplete" })), /model_output_missing_summary/);
 });
