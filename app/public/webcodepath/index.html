@@ -103,13 +103,31 @@ function readStore(key,fallback){try{const value=JSON.parse(localStorage.getItem
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function itemById(id){return lessons.find(x=>x.id===id)}
-async function loadCatalog(){
+const CATALOG_PAGE_SIZE=6;
+let catalogOffset=0,catalogHasMore=false,catalogLoading=false,catalogRequestId=0,catalogController=null;
+async function loadCatalog(reset=true){
  const status=document.getElementById("catalogStatus");
+ if(reset){
+  if(catalogController)catalogController.abort();
+  catalogController=new AbortController();catalogRequestId++;catalogLoading=false;
+  lessons.splice(0);catalogOffset=0;catalogHasMore=true;shown=0;feed.innerHTML="";
+ }else{
+  if(catalogLoading||!catalogHasMore)return;
+  catalogController=new AbortController();catalogRequestId++;
+ }
+ const requestId=catalogRequestId,controller=catalogController;
+ catalogLoading=true;
+ const button=document.getElementById("loadMore");button.disabled=true;
  try{
-  const response=await fetch("/api/webcodepath/videos?limit=100",{headers:{accept:"application/json"}});
+  const params=new URLSearchParams({limit:String(CATALOG_PAGE_SIZE),offset:String(catalogOffset)});
+  if(filter!=="all")params.set("category",filter);
+  const query=document.getElementById("search").value.trim();if(query)params.set("q",query);
+  const level=document.getElementById("levelFilter").value;if(level!=="all")params.set("level",level);
+  const response=await fetch("/api/webcodepath/videos?"+params.toString(),{headers:{accept:"application/json"},signal:controller.signal});
   if(!response.ok)throw new Error("catalog_http_"+response.status);
   const payload=await response.json();
-  lessons.splice(0,lessons.length,...(payload.items||[]).map(item=>({
+  if(requestId!==catalogRequestId)return;
+  const incoming=(payload.items||[]).map(item=>({
    id:item.video_id,videoId:item.video_id,category:item.category,type:"VIDEO LESSON",
    duration:item.duration_label||"Video lesson",level:item.level||"All levels",
    title:item.title,desc:item.summary||"Open the original lesson from its publisher.",
@@ -117,15 +135,19 @@ async function loadCatalog(){
    tags:item.category+" · "+item.creator_name,source:item.creator_name||item.source_name,
    thumbnailUrl:item.thumbnail_url||"",watchUrl:item.video_url,metadataStatus:item.metadata_status,
    rightsStatus:item.rights_status,transcriptStatus:item.transcript_status
-  })));
+  }));
+  const known=new Set(lessons.map(item=>item.id));
+  incoming.forEach(item=>{if(!known.has(item.id))lessons.push(item)});
+  catalogOffset=Number(payload.nextOffset??(catalogOffset+incoming.length));
+  catalogHasMore=Boolean(payload.hasMore);
   document.getElementById("videoCount").textContent=String(lessons.length).padStart(2,"0");
-  status.textContent=lessons.length+" REGISTERED VIDEOS · JARVISER REGISTRY";
-  refreshManager();renderFeed(true);renderSaved();
+  status.textContent=lessons.length+" LOADED · JARVISER REGISTRY"+(catalogHasMore?" · MORE AVAILABLE":" · END OF CATALOGUE");
+  refreshManager();renderFeed(false);renderSaved();
  }catch(error){
   status.textContent="VIDEO CATALOGUE UNAVAILABLE";
-  document.getElementById("feed").innerHTML='<div class="notice">The server video catalogue could not be loaded. No placeholder lessons are being shown. Retry after the service is available.</div>';
-  document.getElementById("loadMore").classList.add("hidden");
- }
+  if(!lessons.length)feed.innerHTML='<div class="notice">The server video catalogue could not be loaded. No placeholder lessons are being shown. Retry after the service is available.</div>';
+  button.classList.remove("hidden");button.textContent="Retry loading lessons";
+ }finally{if(requestId===catalogRequestId){catalogLoading=false;button.disabled=false;}}
 }
 function metaFor(item){return metaStore[item.id]||{subject:item.category,level:item.level,audience:"Everyone",goal:"Understand",language:"English",status:"New",path:"Unassigned"}}
 function renderCard(item){
@@ -135,25 +157,31 @@ function renderCard(item){
 }
 function currentItems(){const query=document.getElementById("search").value.trim().toLowerCase(),level=document.getElementById("levelFilter").value;return lessons.filter(item=>(filter==="all"||item.category===filter)&&(level==="all"||item.level===level)&&(!query||(item.title+" "+item.desc+" "+item.tags+" "+item.category).toLowerCase().includes(query)))}
 function renderFeed(reset=false){
- if(reset){shown=0;cycle=0;feed.innerHTML=""}
+ if(reset){shown=0;feed.innerHTML=""}
  const filtered=currentItems();
- if(!filtered.length){feed.innerHTML='<div class="notice">No registered video lessons match this filter. Try another topic or sync the catalogue.</div>';document.getElementById("loadMore").classList.add("hidden");return}
- const batch=filtered.slice(shown,shown+6);
- if(!batch.length){document.getElementById("loadMore").classList.add("hidden");return}
+ const batch=filtered.slice(shown,shown+CATALOG_PAGE_SIZE);
+ if(!batch.length){
+  if(!lessons.length||!filtered.length)feed.innerHTML='<div class="notice">No registered video lessons match this filter. Try another topic or sync the catalogue.</div>';
+  const button=document.getElementById("loadMore");
+  button.classList.toggle("hidden",!catalogHasMore);
+  button.textContent="Load more lessons ↓";return;
+ }
  feed.insertAdjacentHTML("beforeend",batch.map(renderCard).join(""));
  shown+=batch.length;
- document.getElementById("loadMore").classList.toggle("hidden",shown>=filtered.length);
+ const moreInLoaded=shown<filtered.length;
+ document.getElementById("loadMore").classList.toggle("hidden",!moreInLoaded&&!catalogHasMore);
+ document.getElementById("loadMore").textContent=catalogHasMore?"Load more lessons ↓":"You reached the end";
 }
 function renderSaved(){const box=document.getElementById("savedFeed"),chosen=lessons.filter(item=>saved.has(item.id));box.innerHTML=chosen.length?chosen.map(renderCard).join(""):'<div class="notice">Your library is ready. Save any lesson from the stream to keep it here in this browser.</div>'}
 function persistMeta(){writeStore("webcodepath-meta",metaStore)}
 function refreshManager(){const select=document.getElementById("manualItem"),list=document.getElementById("managerList");select.innerHTML=lessons.map(item=>'<option value="'+esc(item.id)+'">'+esc(item.title)+'</option>').join("");list.innerHTML=lessons.map(item=>'<div class="manager-item" draggable="true" data-manage-drag="'+esc(item.id)+'"><div>'+esc(item.title)+'<small>'+esc(metaFor(item).subject)+' · '+esc(metaFor(item).level)+' · '+esc(metaFor(item).path)+'</small></div><button data-pick="'+esc(item.id)+'">EDIT</button></div>').join("")}
 function applyMeta(id,patch){const item=itemById(id);if(!item)return false;metaStore[id]={...metaFor(item),...patch};persistMeta();refreshManager();renderFeed(true);renderSaved();return true}
-function setFilter(value){filter=value;document.querySelectorAll("[data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===value));renderFeed(true)}
+function setFilter(value){filter=value;document.querySelectorAll("[data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===value));loadCatalog(true)}
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>setFilter(button.dataset.filter)));
 document.querySelectorAll("[data-topic]").forEach(button=>button.addEventListener("click",()=>{setFilter(button.dataset.topic);document.getElementById("stream").scrollIntoView({behavior:"smooth"})}));
-document.getElementById("search").addEventListener("input",()=>renderFeed(true));
-document.getElementById("levelFilter").addEventListener("change",()=>renderFeed(true));
-document.getElementById("loadMore").addEventListener("click",()=>{cycle++;renderFeed()});
+document.getElementById("search").addEventListener("input",()=>loadCatalog(true));
+document.getElementById("levelFilter").addEventListener("change",()=>loadCatalog(true));
+document.getElementById("loadMore").addEventListener("click",()=>{if(shown<currentItems().length)renderFeed();else loadCatalog(false)});
 document.getElementById("syncVideos").addEventListener("click",async event=>{
  const button=event.currentTarget,status=document.getElementById("catalogStatus");
  button.disabled=true;status.textContent="SYNCING OFFICIAL VIDEO METADATA…";
