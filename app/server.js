@@ -2027,6 +2027,7 @@ app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control
 app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/jarviser-sources.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
+app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use((req,res)=>res.status(404).json({error:"Route not found."}));
 app.use((err,_req,res,_next)=>{
   console.error(JSON.stringify({level:"error",message:err.message,stack:NODE_ENV==="development"?err.stack:undefined}));
