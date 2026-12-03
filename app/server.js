@@ -737,7 +737,7 @@ app.get("/api/control/jarviser/sources/overview", asyncRoute(async (_req,res) =>
 
 app.get("/api/control/jarviser/sources", asyncRoute(async (_req,res) => {
   const r=await pool.query(`SELECT id,source_key,publisher_name,publisher_domain,canonical_url,source_type,
-    access_basis,rights_status,trust_tier,trust_rationale,allowed_uses,language_code,refresh_after_hours,
+    access_basis,rights_status,trust_tier,trust_rationale,visibility_scope,allowed_uses,language_code,refresh_after_hours,
     source_status,terms_url,rights_notes,created_by,created_at,updated_at
     FROM jarviser_sources ORDER BY created_at DESC LIMIT 500`);
   res.json({items:r.rows});
@@ -750,6 +750,7 @@ app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
   const sourceType=clean(req.body?.sourceType,40).toUpperCase();
   const accessBasis=clean(req.body?.accessBasis,40).toUpperCase();
   const trustTier=clean(req.body?.trustTier,40).toUpperCase() || "UNASSESSED";
+  const visibilityScope=clean(req.body?.visibilityScope,20).toUpperCase() || "INTERNAL";
   const trustRationale=clean(req.body?.trustRationale,2000);
   const languageCode=clean(req.body?.languageCode,20) || "und";
   const refreshAfterHours=Number(req.body?.refreshAfterHours ?? 24);
@@ -763,6 +764,7 @@ app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
      !validateSourceUrl(canonicalUrl) || !SOURCE_TYPES.includes(sourceType) ||
      !ACCESS_BASES.includes(accessBasis) ||
      !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
+     !["INTERNAL","PUBLIC"].includes(visibilityScope) ||
      (trustTier!=="UNASSESSED" && !trustRationale) ||
      (allowedUses.includes("train") && !["LICENSED","USER_PROVIDED"].includes(accessBasis)) ||
      !Number.isInteger(refreshAfterHours) || refreshAfterHours<1 || refreshAfterHours>8760 ||
@@ -770,13 +772,13 @@ app.post("/api/control/jarviser/sources", asyncRoute(async (req,res) => {
     return res.status(400).json({error:"Invalid source registry fields. Source must use a public HTTPS URL and an explicit access basis."});
   }
   const r=await pool.query(`INSERT INTO jarviser_sources
-    (source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,trust_tier,trust_rationale,
+    (source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,trust_tier,trust_rationale,visibility_scope,
      allowed_uses,language_code,refresh_after_hours,terms_url,rights_notes,created_by)
-    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15)
     RETURNING id,source_key,publisher_name,publisher_domain,canonical_url,source_type,access_basis,
       rights_status,trust_tier,allowed_uses,source_status,created_at`,
     [sourceKey,publisherName,publisherDomain,canonicalUrl,sourceType,accessBasis,trustTier,trustRationale,
-      JSON.stringify(allowedUses),languageCode,refreshAfterHours,termsUrl,rightsNotes,req.session.actor||"admin"]);
+      visibilityScope,JSON.stringify(allowedUses),languageCode,refreshAfterHours,termsUrl,rightsNotes,req.session.actor||"admin"]);
   await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REGISTERED','SOURCE',$1,$2,$3::jsonb)",
     [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({sourceKey,rightsStatus:"PENDING_REVIEW",sourceStatus:"DISABLED"})]);
   res.status(201).json({item:r.rows[0],message:"Source registered disabled with PENDING_REVIEW rights. No crawler has been started."});
@@ -786,12 +788,14 @@ app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res)
   const rightsStatus=clean(req.body?.rightsStatus,40).toUpperCase();
   const sourceStatus=clean(req.body?.sourceStatus,40).toUpperCase();
   const trustTier=clean(req.body?.trustTier,40).toUpperCase();
+  const visibilityScope=clean(req.body?.visibilityScope,20).toUpperCase() || "INTERNAL";
   const termsUrl=clean(req.body?.termsUrl,2048);
   const rightsNotes=clean(req.body?.rightsNotes,3000);
   const trustRationale=clean(req.body?.trustRationale,2000);
   if(!RIGHTS_STATES.includes(rightsStatus) ||
      !["ACTIVE","DISABLED","QUARANTINED"].includes(sourceStatus) ||
      !["UNASSESSED","PRIMARY","INSTITUTIONAL","ESTABLISHED_MEDIA","SPECIALIST","COMMUNITY","UNKNOWN"].includes(trustTier) ||
+     !["INTERNAL","PUBLIC"].includes(visibilityScope) ||
      (termsUrl && !validateSourceUrl(termsUrl)) ||
      (sourceStatus==="ACTIVE" && rightsStatus!=="APPROVED") ||
      (rightsStatus==="APPROVED" && !termsUrl && !rightsNotes) ||
@@ -805,10 +809,10 @@ app.patch("/api/control/jarviser/sources/:id/review", asyncRoute(async (req,res)
      !["LICENSED","USER_PROVIDED"].includes(existing.rows[0].access_basis)) {
     return res.status(409).json({error:"Training use requires a licensed or explicitly user-provided source and separate documented permission."});
   }
-  const r=await pool.query(`UPDATE jarviser_sources SET rights_status=$2,source_status=$3,trust_tier=$4,
-    terms_url=$5,rights_notes=$6,trust_rationale=$7,updated_at=NOW()
-    WHERE id=$1 RETURNING id,source_key,publisher_name,rights_status,source_status,trust_tier,terms_url,rights_notes`,
-    [req.params.id,rightsStatus,sourceStatus,trustTier,termsUrl,rightsNotes,trustRationale]);
+  const r=await pool.query(`UPDATE jarviser_sources SET rights_status=$2,source_status=$3,trust_tier=$4,visibility_scope=$5,
+    terms_url=$6,rights_notes=$7,trust_rationale=$8,updated_at=NOW()
+    WHERE id=$1 RETURNING id,source_key,publisher_name,rights_status,source_status,trust_tier,visibility_scope,terms_url,rights_notes`,
+    [req.params.id,rightsStatus,sourceStatus,trustTier,visibilityScope,termsUrl,rightsNotes,trustRationale]);
   if(!r.rowCount) return res.status(404).json({error:"Source not found."});
   await pool.query("INSERT INTO jarviser_intelligence_events(event_type,entity_type,entity_id,actor,details) VALUES('SOURCE_REVIEWED','SOURCE',$1,$2,$3::jsonb)",
     [String(r.rows[0].id),req.session.actor||"admin",JSON.stringify({rightsStatus,sourceStatus,trustTier})]);
