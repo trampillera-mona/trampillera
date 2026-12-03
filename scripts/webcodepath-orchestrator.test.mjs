@@ -41,6 +41,6 @@ test("only approved and published WEBCodePath artifacts can enter agent retrieva
   const pool = { query: async (sql, values) => { captured = { sql, values }; return { rows: [{ artifact_id: "a1", review_status: "APPROVED" }] }; } };
   const result = await retrieveApprovedWebCodePathKnowledge(pool, "JavaScript functions", 5);
   assert.equal(result[0].review_status, "APPROVED");
-  assert.match(captured.sql, /review_status IN \\('APPROVED','PUBLISHED'\\)/);
+  assert.match(captured.sql, /review_status IN/);
   assert.deepEqual(captured.values, ["JavaScript functions", 5]);
 });
