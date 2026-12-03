@@ -167,8 +167,7 @@ export function createEvidenceRecord(input = {}) {
 }
 
 export function evaluateEvidenceReview(record, review = {}) {
-  if (!record || record.verificationStatus !== "UNVERIFIED" &&
-      record.verificationStatus !== "PARTIALLY_VERIFIED") {
+  if (!record || !EVIDENCE_STATES.includes(record.verificationStatus)) {
     return { ok: false, errors: ["record_not_reviewable"] };
   }
   const status = clean(review.status, 40).toUpperCase();
