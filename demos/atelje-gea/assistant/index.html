@@ -3,76 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
-<title>JARVISER ARCHITECT — Atelje Gea</title>
+<meta name="theme-color" content="#eeeae1">
+<meta name="description" content="JARVISER — the Atelje Gea architectural project assistant.">
+<title>JARVISER — Atelje Gea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101820;--panel:#17242d;--panel2:#1d2d37;--line:#31434e;--text:#edf2f2;--muted:#a7b6bc;--cyan:#8bc6d5;--amber:#d8b47a;--danger:#e9a29a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#233b46 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-a{color:var(--cyan)}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:700;letter-spacing:.08em}.eyebrow{font:11px/1.4 ui-monospace,monospace;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}.brand h1{font-size:16px;margin:2px 0 0;letter-spacing:.08em}.top select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}.hero{padding:30px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.hero h2{font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-.04em;max-width:760px;margin:12px 0}.hero p{max-width:700px;color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:#d5e3e6;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:18px;margin-top:22px}.panel{background:linear-gradient(155deg,rgba(29,45,55,.96),rgba(19,31,39,.96));border:1px solid var(--line);border-radius:18px;overflow:hidden}.panel-head{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head strong{font-size:13px;letter-spacing:.08em}.status{font:10px ui-monospace,monospace;color:var(--amber);letter-spacing:.1em}.messages{height:390px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:14px;white-space:pre-wrap}.msg.bot{background:#223640;border:1px solid #344c57;align-self:flex-start}.msg.user{background:#34515c;align-self:flex-end}.msg small{display:block;color:#a8c6ce;font:10px ui-monospace,monospace;margin-bottom:5px}.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:9px}.composer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#101b22;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}.primary{background:var(--cyan);color:#10212a;border:0;border-radius:12px;padding:0 18px;font-weight:700}.primary:disabled{opacity:.45;cursor:wait}.side{padding:18px}.side h3{font-size:13px;letter-spacing:.08em;margin:0 0 12px}.side p,.side li{color:var(--muted);font-size:13px}.side ul{padding-left:18px}.divider{height:1px;background:var(--line);margin:18px 0}.formgrid{display:grid;gap:9px}.formgrid input,.formgrid textarea{width:100%;background:#101b22;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.formgrid textarea{min-height:85px}.brief-output{white-space:pre-wrap;background:#101b22;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:#d9e5e8;margin-top:12px;display:none}.notice{font-size:11px;color:var(--muted);margin-top:14px}.error{color:var(--danger)}.foot{font-size:11px;color:var(--muted);margin-top:20px;text-align:center}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.messages{height:340px}.top{align-items:flex-start}.hero{padding:24px 0}.shell{padding:18px 13px 40px}.composer{align-items:stretch}.primary{padding:0 13px}}
+:root{color-scheme:light;--paper:#eeeae1;--ink:#20251f;--muted:#74786e;--line:rgba(32,37,31,.18);--green:#31483b;--lime:#d6df9a;--surface:#e5e2d8;--surface-strong:#f5f2eb;--danger:#9b5147;--gutter:clamp(20px,5.2vw,76px);--sans:"DM Sans",Arial,sans-serif;--display:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#171c18;--ink:#edf0e8;--muted:#aab2a5;--line:rgba(237,240,232,.17);--green:#a8b99e;--lime:#dce6a8;--surface:#242d26;--surface-strong:#202820;--danger:#e9a29a}
+*{box-sizing:border-box}html{min-height:100%;background:var(--paper)}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}.shell{max-width:1680px;margin:auto;padding:0 var(--gutter) 44px}.site-header{height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px;min-width:0}.mark{width:42px;height:42px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:22px Georgia,serif;position:relative;flex:none}.mark:after{content:"";position:absolute;width:6px;height:6px;right:2px;top:2px;border-radius:50%;background:var(--green)}.brand-copy{min-width:0}.brand-name{font:700 13px var(--display);letter-spacing:.17em}.brand-sub{font:9px var(--mono);letter-spacing:.15em;color:var(--muted);margin-top:3px}.header-actions{display:flex;align-items:center;gap:9px}.eyebrow{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.language{appearance:none;max-width:180px;border:1px solid var(--line);border-radius:2px;background:transparent;padding:9px 28px 9px 11px;font:10px var(--mono);cursor:pointer}.theme-toggle,.back-link{min-height:36px;border:1px solid var(--line);border-radius:2px;background:transparent;padding:8px 11px;font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px}.theme-toggle:hover,.back-link:hover{background:var(--surface)}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:clamp(40px,6vw,78px) 0 30px;border-bottom:1px solid var(--line)}.hero h1{font:500 clamp(42px,6.6vw,88px)/.98 var(--display);letter-spacing:-.075em;margin:14px 0 16px}.hero h1 em{font:italic 500 1em Georgia,serif;color:var(--green)}.hero p{max-width:650px;margin:0;color:var(--muted);font-size:14px;line-height:1.85}.hero-index{font:10px var(--mono);letter-spacing:.13em;color:var(--muted);text-align:right;align-self:start;padding-top:8px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{border:1px solid var(--line);padding:5px 10px;font-size:10px;letter-spacing:.06em;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);gap:clamp(16px,2.5vw,30px);padding-top:26px;align-items:start}.panel{background:var(--surface-strong);border:1px solid var(--line);min-width:0}.panel-head{min-height:58px;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.panel-title{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}.status{display:flex;align-items:center;gap:8px;font:9px var(--mono);letter-spacing:.08em;color:var(--muted);text-align:right}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#a18b58;flex:none}.status[data-state="ready"]:before{background:#6e8c68}.status[data-state="error"]:before{background:var(--danger)}.messages{height:min(54vh,560px);min-height:330px;overflow:auto;padding:22px clamp(15px,2.5vw,28px);display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}.msg{max-width:min(88%,720px);padding:13px 16px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.msg.bot{align-self:flex-start;background:var(--surface)}.msg.user{align-self:flex-end;background:var(--green);border-color:var(--green);color:#fff}.msg small{display:block;margin-bottom:6px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.msg.user small{color:rgba(255,255,255,.72)}.composer{padding:15px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.composer textarea,.formgrid input,.formgrid textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--paper);padding:12px 13px;outline:none;transition:border-color .2s,box-shadow .2s}.composer textarea{min-height:52px;max-height:150px;resize:vertical;line-height:1.55}.composer textarea:focus,.formgrid input:focus,.formgrid textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 12%,transparent)}.primary{min-height:48px;border:1px solid var(--green);border-radius:0;background:var(--green);color:#fff;padding:0 22px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}.primary:hover{background:var(--lime);border-color:var(--lime);color:#20251f}.primary:disabled{opacity:.5;cursor:wait}.side{padding:20px}.side h2{font:500 23px/1.1 var(--display);letter-spacing:-.045em;margin:0 0 10px}.side p,.side li{font-size:12px;line-height:1.8;color:var(--muted)}.side-intro{margin:0 0 18px}.formgrid{display:grid;gap:9px}.formgrid input,.formgrid textarea{font-size:12px}.formgrid textarea{min-height:86px;resize:vertical}.formgrid .primary{margin-top:3px}.brief-output{display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);padding:13px;font-size:11px;margin:13px 0 0}.divider{height:1px;background:var(--line);margin:22px 0}.side h3{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px}.side ul{padding-left:17px;margin:0}.notice{border-left:2px solid var(--green);padding-left:12px;margin:0}.foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase}.foot strong{font-weight:500;color:var(--ink)}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.messages{height:420px}.side{padding:18px}.hero{padding-top:42px}}
+@media(max-width:600px){.shell{padding-inline:16px}.site-header{height:auto;min-height:74px;padding:12px 0;align-items:flex-start}.brand{gap:9px}.mark{width:36px;height:36px;font-size:19px}.brand-name{font-size:10px;letter-spacing:.12em}.brand-sub{font-size:7px}.header-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.language{max-width:112px;padding:8px 5px;font-size:9px}.theme-toggle{padding:8px}.theme-label{display:none}.back-link{display:none}.hero{grid-template-columns:1fr;padding:38px 0 24px;gap:0}.hero-index{display:none}.hero h1{font-size:clamp(40px,12vw,64px)}.hero p{font-size:13px}.workspace{padding-top:16px}.panel-head{padding:12px}.messages{min-height:300px;height:48vh;padding:15px 12px}.msg{max-width:94%;padding:11px 12px}.composer{padding:10px;grid-template-columns:minmax(0,1fr) auto;gap:7px}.composer textarea{padding:10px;min-height:48px}.primary{padding:0 13px}.side{padding:15px}.foot{flex-direction:column;gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="top">
-<a class="brand" href="/" style="color:inherit;text-decoration:none"><div class="mark">J</div><div><div class="eyebrow">TRAMPILLERA · ARCHITECTURAL INTELLIGENCE</div><h1>JARVISER ARCHITECT / ATELJE GEA</h1></div></a>
-<label><span class="eyebrow" style="display:block;margin-bottom:5px">LANGUAGE</span><select id="locale" aria-label="Language"><option value="sr">Srpski</option><option value="en" selected>English</option><option value="ru">Русский</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="mk">Македонски</option><option value="bg">Български</option><option value="sq">Shqip</option><option value="sl">Slovenščina</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option></select></label>
+<header class="site-header">
+<a class="brand" href="/" aria-label="Atelje Gea home"><span class="mark">G</span><span class="brand-copy"><span class="brand-name">ATELJE GEA</span><span class="brand-sub">ARCHITECTURE & SPACE</span></span></a>
+<div class="header-actions">
+<a class="back-link" href="/">← <span>Studio website</span></a>
+<label><span class="eyebrow" style="display:block;margin-bottom:4px">Language</span><select class="language" id="locale" aria-label="Language"><option value="sr">Srpski</option><option value="en" selected>English</option><option value="ru">Русский</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="cnr">Crnogorski</option><option value="mk">Македонски</option><option value="bg">Български</option><option value="sq">Shqip</option><option value="sl">Slovenščina</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option></select></label>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+</div>
 </header>
 <section class="hero">
-<div class="eyebrow">ONE CORE · MANY PROFILES</div>
-<h2>How can we help you shape your space?</h2>
-<p>A digital assistant for exploring architecture, interiors and spatial concepts — and for organizing your first project brief before speaking with the studio.</p>
-<div class="chips"><span class="chip">Architecture</span><span class="chip">Interiors</span><span class="chip">Spatial Concepts</span><span class="chip">Human-led decisions</span></div>
+<div><div class="eyebrow">ATELJE GEA / DIGITAL STUDIO ASSISTANT</div><h1>Shape space.<br><em>Explore possibilities.</em></h1><p>A thoughtful starting point for architecture, interiors and spatial concepts. Explore an idea, clarify your requirements and prepare for a conversation with the studio.</p><div class="chips"><span class="chip">Architecture</span><span class="chip">Interiors</span><span class="chip">Spatial concepts</span><span class="chip">Human-led decisions</span></div></div>
+<div class="hero-index">JARVISER<br>STUDIO DESK / 01</div>
 </section>
-<div class="layout">
-<section class="panel" aria-label="Text assistant">
-<div class="panel-head"><strong>TEXT ASSISTANT</strong><span class="status" id="status">MODEL STATUS: NOT CHECKED</span></div>
+<div class="workspace">
+<section class="panel" aria-label="JARVISER text assistant">
+<div class="panel-head"><strong class="panel-title">JARVISER / Conversation</strong><span class="status" id="status" data-state="idle" role="status">MODEL STATUS: NOT CHECKED</span></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg bot"><small>JARVISER · ATELJE GEA</small>Hello. Tell me what kind of space or project you are considering. I can help you explore an initial direction or organize your requirements.</div></div>
-<form class="composer" id="chatForm"><textarea id="message" maxlength="1600" placeholder="Describe your idea or ask a question..." required></textarea><button class="primary" id="send" type="submit">Send</button></form>
+<form class="composer" id="chatForm"><textarea id="message" maxlength="1600" placeholder="Describe your idea or ask a question..." aria-label="Your message" required></textarea><button class="primary" id="send" type="submit">Send ↗</button></form>
 </section>
-<aside class="panel">
+<aside class="panel" aria-label="Project brief tools">
+<div class="panel-head"><strong class="panel-title">Project / Brief</strong><span class="eyebrow">01 — 08</span></div>
 <div class="side">
-<h3>PREPARE A PROJECT BRIEF</h3>
-<p>Enter only the details you are comfortable sharing. The draft stays in this browser response and is not submitted to the studio.</p>
+<h2>Prepare a project brief.</h2>
+<p class="side-intro">Share only what you are comfortable providing. This draft is prepared in your browser and is not submitted to the studio.</p>
 <form class="formgrid" id="briefForm">
-<input name="projectType" placeholder="Project type (required)" required maxlength="240">
-<input name="location" placeholder="Location (optional)" maxlength="240">
-<input name="intendedUse" placeholder="Intended use" maxlength="240">
-<input name="approximateScale" placeholder="Approximate size or scale" maxlength="240">
-<textarea name="requirements" placeholder="Main requirements" maxlength="1200"></textarea>
-<input name="budget" placeholder="Budget expectation (optional)" maxlength="240">
-<input name="timeline" placeholder="Desired timeline (optional)" maxlength="240">
-<input name="contactPreference" placeholder="Preferred contact method (optional)" maxlength="240">
-<button class="primary" type="submit" style="min-height:44px">Create draft</button>
+<input name="projectType" placeholder="Project type (required)" aria-label="Project type" required maxlength="240">
+<input name="location" placeholder="Location (optional)" aria-label="Location" maxlength="240">
+<input name="intendedUse" placeholder="Intended use" aria-label="Intended use" maxlength="240">
+<input name="approximateScale" placeholder="Approximate size or scale" aria-label="Approximate size or scale" maxlength="240">
+<textarea name="requirements" placeholder="Main requirements" aria-label="Main requirements" maxlength="1200"></textarea>
+<input name="budget" placeholder="Budget expectation (optional)" aria-label="Budget expectation" maxlength="240">
+<input name="timeline" placeholder="Desired timeline (optional)" aria-label="Desired timeline" maxlength="240">
+<input name="contactPreference" placeholder="Preferred contact method (optional)" aria-label="Preferred contact method" maxlength="240">
+<button class="primary" type="submit">Create brief draft ↗</button>
 </form>
 <pre class="brief-output" id="briefOutput"></pre>
 <div class="divider"></div>
-<h3>STUDIO DIRECTIONS</h3>
-<ul><li>Architecture — context, function and human experience.</li><li>Interiors — materials, light and proportions.</li><li>Spatial Concepts — turning initial ideas into clear design directions.</li></ul>
+<h3>Studio directions</h3>
+<ul><li>Architecture — context, function and human experience.</li><li>Interiors — materials, light and proportions.</li><li>Spatial concepts — turning initial ideas into clear design directions.</li></ul>
 <div class="divider"></div>
-<h3>IMPORTANT</h3>
-<p>This is an early prototype. It does not store conversations, submit inquiries, provide voice interaction, or verify professional and regulatory decisions. AI responses are unverified and require human review.</p>
+<h3>Professional note</h3>
+<p class="notice">JARVISER supports professional judgment. AI responses are unverified and require human review. The architect remains the author and decision-maker.</p>
 </div>
 </aside>
 </div>
-<p class="foot">JARVISER strengthens professional judgment. The architect remains the author and decision-maker. · TRAMPILLERA</p>
+<footer class="foot"><span><strong>ATELJE GEA</strong> · Architecture & Space</span><span>JARVISER · TRAMPILLERA</span></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const messages=$("messages");
 const conversation=[];
 function addMessage(role,text){const node=document.createElement("div");node.className="msg "+(role==="assistant"?"bot":"user");const label=document.createElement("small");label.textContent=role==="assistant"?"JARVISER · UNVERIFIED RESPONSE":"YOU";const body=document.createElement("div");body.textContent=text;node.append(label,body);messages.append(node);messages.scrollTop=messages.scrollHeight;return node;}
+function setStatus(text,state="idle"){$("status").textContent=text;$("status").dataset.state=state;}
 $("chatForm").addEventListener("submit",async event=>{
  event.preventDefault();const message=$("message").value.trim();if(!message)return;
- addMessage("user",message);conversation.push({role:"user",content:message});$("message").value="";$("send").disabled=true;$("status").textContent="MODEL STATUS: REQUESTING";
+ addMessage("user",message);conversation.push({role:"user",content:message});$("message").value="";$("send").disabled=true;setStatus("MODEL STATUS: REQUESTING");
  const pending=addMessage("assistant","Thinking…");
  try{
   const response=await fetch("https://atelje-gea-jarviser.onrender.com/api/jarviser-architect/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,locale:$("locale").value,messages:conversation})});
   const data=await response.json();pending.remove();
   if(!response.ok)throw new Error(data.error||"Assistant unavailable.");
   addMessage("assistant",data.reply+"\n\n[UNVERIFIED MODEL OUTPUT · "+data.provider+" / "+data.model+"]");
-  conversation.push({role:"assistant",content:data.reply});$("status").textContent="MODEL STATUS: RESPONSE RECEIVED";
- }catch(error){pending.remove();addMessage("assistant","I could not obtain a response. "+error.message);$("status").textContent="MODEL STATUS: UNAVAILABLE";}
+  conversation.push({role:"assistant",content:data.reply});setStatus("MODEL STATUS: RESPONSE RECEIVED","ready");
+ }catch(error){pending.remove();addMessage("assistant","I could not obtain a response. "+error.message);setStatus("MODEL STATUS: UNAVAILABLE","error");}
  finally{$("send").disabled=false;$("message").focus();}
 });
 $("briefForm").addEventListener("submit",async event=>{
@@ -80,6 +90,10 @@ $("briefForm").addEventListener("submit",async event=>{
  try{const response=await fetch("https://atelje-gea-jarviser.onrender.com/api/jarviser-architect/brief",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not prepare brief.");$("briefOutput").style.display="block";$("briefOutput").textContent=data.text;}
  catch(error){$("briefOutput").style.display="block";$("briefOutput").textContent=error.message;}
 });
+const themeToggle=$("theme-toggle"),themeIcon=themeToggle.querySelector(".theme-icon"),themeLabel=themeToggle.querySelector(".theme-label"),themeMeta=document.querySelector('meta[name="theme-color"]');
+function setTheme(theme){const dark=theme==="dark";document.documentElement.dataset.theme=dark?"dark":"light";themeIcon.textContent=dark?"☀":"☾";themeLabel.textContent=dark?"Light":"Dark";themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");themeMeta.content=dark?"#171c18":"#eeeae1";try{localStorage.setItem("atgea-theme",theme)}catch(error){}}
+themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+try{const saved=localStorage.getItem("atgea-theme");setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(error){setTheme("light");}
 </script>
 </body>
 </html>
