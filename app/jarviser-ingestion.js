@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { isIP } from "node:net";
 
 export const SOURCE_TYPES = Object.freeze([
   "WEB_PAGE", "RSS_ITEM", "ATOM_ITEM", "VIDEO_METADATA",
@@ -13,6 +14,26 @@ export const EVIDENCE_STATES = Object.freeze(["UNVERIFIED", "PARTIALLY_VERIFIED"
 const clean = (value, max = 500) => typeof value === "string" ? value.trim().slice(0, max) : "";
 const validDate = value => Number.isFinite(Date.parse(value || ""));
 
+function isNonPublicAddress(hostname) {
+  const host = hostname.replace(/^\\[|\\]$/g, "").toLowerCase();
+  const version = isIP(host);
+  if (!version) return false;
+  if (version === 4) {
+    const octets = host.split(".").map(Number);
+    const [a,b] = octets;
+    return a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 198 && (b === 18 || b === 19));
+  }
+  return host === "::" || host === "::1" || host.startsWith("fc") ||
+    host.startsWith("fd") || host.startsWith("fe8") ||
+    host.startsWith("fe9") || host.startsWith("fea") ||
+    host.startsWith("feb") || host.startsWith("::ffff:");
+}
+
 export function validateSourceUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
@@ -20,7 +41,8 @@ export function validateSourceUrl(value) {
     return url.protocol === "https:" &&
       !url.username && !url.password && !url.port && !url.hash &&
       !["localhost", "127.0.0.1", "::1"].includes(url.hostname.toLowerCase()) &&
-      !url.hostname.endsWith(".local");
+      !url.hostname.endsWith(".local") &&
+      !isNonPublicAddress(url.hostname);
   } catch {
     return false;
   }
