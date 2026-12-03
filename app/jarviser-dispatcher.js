@@ -13,7 +13,7 @@ export function retrieveJARVISERKnowledge(query, limit=12) {
     const haystack = tokenize(item.title + " " + item.text);
     const score = terms.reduce((sum,term) => sum + (haystack.includes(term) ? 1 : 0),0);
     return {item,score};
-  }).filter(row => row.score>0).sort((a,b)=>b.score-a.score).slice(0,Math.max(1,limit));
+  }).filter(row => row.score>0 && row.item.status==="VERIFIED").sort((a,b)=>b.score-a.score).slice(0,Math.max(1,limit));
   return ranked.map(({item})=>item);
 }
 
