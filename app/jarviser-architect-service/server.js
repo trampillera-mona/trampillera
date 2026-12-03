@@ -1,0 +1,43 @@
+import express from "express";
+import { createArchitectAssistantRouter } from "../jarviser-architect/router.js";
+
+const app = express();
+const port = Number(process.env.PORT || 10000);
+const allowedOrigins = new Set([
+  "https://atelje-gea-showcase.onrender.com"
+]);
+
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (origin && !allowedOrigins.has(origin)) {
+    return res.status(403).json({ error: "Origin is not allowed." });
+  }
+  if (origin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "600");
+  }
+  if (req.method === "OPTIONS") return res.status(204).end();
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  next();
+});
+app.use(express.json({ limit: "32kb" }));
+app.get("/ready", (_req, res) => res.json({
+  ok: true,
+  service: "atelje-gea-jarviser",
+  profile: "ATELJE_GEA",
+  persistence: "disabled"
+}));
+app.use("/api/jarviser-architect", createArchitectAssistantRouter());
+app.use((err, _req, res, _next) => {
+  res.status(500).json({ error: "The assistant service encountered an unexpected error." });
+});
+app.listen(port, "0.0.0.0", () => {
+  console.log(JSON.stringify({ event: "service_started", service: "atelje-gea-jarviser", port }));
+});
