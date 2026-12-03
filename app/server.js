@@ -2,6 +2,7 @@ import express from "express";
 import { resolveAIProviderConfig, getAIProviderStatus, buildAIRequestBody, extractAIReply, extractAIUsage, resolveAIProviderPool, getAIProviderPoolStatus } from "./ai-provider.js";
 import { requestAIWithFallback } from "./jarviser-router.js";
 import { dispatchJARVISERRequest, retrieveJARVISERKnowledge } from "./jarviser-dispatcher.js";
+import { createArchitectAssistantRouter } from "./jarviser-architect/router.js";
 import helmet from "helmet";
 import cookieSession from "cookie-session";
 import rateLimit from "express-rate-limit";
@@ -79,6 +80,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "256kb" }));
+app.use("/api/jarviser-architect", createArchitectAssistantRouter());
 app.use(cookieSession({
   name: "trampillera_session",
   keys: [SESSION_SECRET],
