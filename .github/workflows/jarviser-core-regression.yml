@@ -30,9 +30,12 @@ jobs:
           node-version: "22"
       - name: Syntax checks
         run: |
+          node --check app/server.js
           node --check app/jarviser-core.js
           node --check app/jarviser-dispatcher.js
           node --check app/jarviser-ingestion.js
       - name: Run JARVISER regression tests
         run: |
           node --test scripts/jarviser-core.test.mjs scripts/jarviser-dispatcher.test.mjs scripts/jarviser-ingestion.test.mjs scripts/jarviser-registry.test.mjs
+      - name: Check inline browser scripts
+        run: node scripts/check-inline-scripts.mjs
