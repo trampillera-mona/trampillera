@@ -117,7 +117,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 | Newsroom RSS/Atom intake and editorial gate | PARTIAL/REAL within newsroom scope |
 | Generic source payload parser | IMPLEMENTED as a pure module; deterministic tests added |
 | Provenance envelope and content hash | IMPLEMENTED and persisted with captured documents |
-| PostgreSQL source registry | IMPLEMENTED in migration 0013; not yet applied to production |
+| PostgreSQL source registry | IMPLEMENTED in migration 0013; not yet applied to production |\n| Source visibility scopes | IMPLEMENTED: INTERNAL by default; PUBLIC requires explicit source review |
 | Authenticated source registry API | IMPLEMENTED in branch; runtime deployment pending |
 | Manual capture and parse endpoint | IMPLEMENTED for admin-supplied payloads; no outbound fetching |
 | Human evidence review and audit API | IMPLEMENTED in branch; runtime verification pending |
@@ -127,7 +127,7 @@ Fine-tuning requires a separate approved dataset, rights review, privacy review,
 | YouTube API/captions connector | NOT IMPLEMENTED |
 | Live video understanding | NOT IMPLEMENTED |
 | Model fine-tuning | NOT IMPLEMENTED |
-| Read-only evidence retrieval into JARVISER prompts | NOT IMPLEMENTED |
+| Public-chat retrieval of registered source documents | NOT IMPLEMENTED; public chat remains on curated verified knowledge only |
 
 The source desk is currently an admin-only, manual-ingestion workflow. It does not publish material and does not mark facts true automatically. Both document-level and claim-level VERIFIED decisions require two evidence documents from distinct registered source records and explicit human confirmation of independence. Review history is retained so a previously verified document or claim can be reopened as disputed when new evidence appears. These checks are review gates, not automated guarantees that publishers are independent or truthful.
 
@@ -139,4 +139,4 @@ The source desk is currently an admin-only, manual-ingestion workflow. It does n
 
 ## 12. Next implementation phase
 
-Next: apply migration 0013 in an isolated preview database, exercise source registration/capture/review end-to-end, then add a read-only evidence retrieval adapter for JARVISER dispatcher/model prompts. Keep arbitrary crawling, background workers, automatic training and publication authority out of this release.
+Next: apply migration 0013 in an isolated preview database and exercise the full Control Plane workflow. Then build authorized capture adapters with DNS/IP and redirect validation, rate limits, timeouts, content limits and per-source refresh policies. Keep arbitrary crawling, background workers, automatic training and publication authority out of this release.
