@@ -478,7 +478,7 @@ app.get("/api/analytics/counter", asyncRoute(async (_req,res) => {
 // Public JARVISER gateway: anonymous visitor access is deliberately limited.
 // Provider credentials remain server-side; the corporate Control Plane stays protected.
 const DIL_PUBLIC_ORIGIN="https://trampillera-defence-industry-live.onrender.com";
-const PUBLIC_AI_ORIGINS=new Set([DIL_PUBLIC_ORIGIN,"https://trampillera-capital.onrender.com"]);
+const PUBLIC_AI_ORIGINS=new Set([DIL_PUBLIC_ORIGIN,"https://trampillera-capital.onrender.com","https://webcodepath-learning-ecosystem.onrender.com"]);
 const publicAICors=(req,res,next)=>{
   if(PUBLIC_AI_ORIGINS.has(req.headers.origin)){
     res.setHeader("Access-Control-Allow-Origin",req.headers.origin);
