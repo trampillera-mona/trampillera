@@ -28,7 +28,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 @media(max-width:1250px){.shell{grid-template-columns:180px minmax(0,1fr)}.right{display:none}.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orbit{right:5%;opacity:.55}}
 @media(max-width:760px){.nav{height:60px;padding:0 15px;gap:12px}.nav-search{max-width:none}.nav-search input{padding:9px 10px 9px 33px}.search-icon{left:11px;top:5px}.nav-actions .profile-btn{display:none}.shell{display:block;padding:0 14px 55px}.left{position:static;height:auto;padding:11px 0 4px;overflow:visible}.left>.eyebrow,.left-note{display:none}.nav-group{display:flex;overflow:auto;white-space:nowrap;margin:0;scrollbar-width:none}.nav-group a{padding:8px 10px;font-size:10px}.nav-group .ico{display:none}.hero{min-height:245px;padding:25px 22px}.hero-orbit{width:135px;height:135px;right:-12px;top:45px;opacity:.3}.hero h1{font-size:43px;max-width:430px}.hero p{font-size:11px;max-width:420px}.stats{margin:10px 0 17px}.stat{padding:9px}.stat b{font-size:15px}.stat span{font-size:7px}.toolbar{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.sort-select{display:none}.section-head{display:block}.section-head p{margin-top:6px}.featured{grid-template-columns:1fr}.feature-art{min-height:190px}.feature-info{padding:17px}.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.thumb{height:115px}.thumb .glyph{font-size:36px}.lesson-body{padding:11px}.lesson h3{font-size:14px}.lesson p{font-size:9px}.lesson-foot .meta{display:none}.path-grid{grid-template-columns:1fr 1fr}.panel-grid,.manage-grid{grid-template-columns:1fr}.right{display:none}main{padding-top:12px}}
 @media(max-width:430px){.feed{grid-template-columns:1fr}.thumb{height:165px}.path-grid{grid-template-columns:1fr}.hero h1{font-size:38px}.hero-orbit{display:none}.brand{font-size:17px}.nav{gap:8px}.nav-actions{gap:5px}.icon-btn{padding:8px}.manage-fields{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.orchestrator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.orchestrator-grid .manage-box{margin:0}.orchestrator-grid h3{font:650 28px var(--display);margin:8px 0;color:var(--ink)}@media(max-width:900px){.orchestrator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.orchestrator-grid{grid-template-columns:1fr}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 <aside class="left">
 <div class="eyebrow">Explore workspace</div>
 <nav class="nav-group">
-<a class="active" href="#home"><span class="ico">⌂</span>For you</a><a href="#stream"><span class="ico">▤</span>Video stream</a><a href="#paths"><span class="ico">◎</span>Learning paths</a><a href="#video-lab"><span class="ico">▶</span>Video lab</a><a href="#organize"><span class="ico">⌘</span>Content operations</a><a href="#practice"><span class="ico">✳</span>Practice lab</a><a href="#saved"><span class="ico">♡</span>My library</a><a href="#mentor"><span class="ico">✧</span>AI mentor</a>
+<a class="active" href="#home"><span class="ico">⌂</span>For you</a><a href="#stream"><span class="ico">▤</span>Video stream</a><a href="#paths"><span class="ico">◎</span>Learning paths</a><a href="#video-lab"><span class="ico">▶</span>Video lab</a><a href="#organize"><span class="ico">⌘</span>Content operations</a><a href="#orchestrator"><span class="ico">◈</span>JARVISER Orchestrator</a><a href="#practice"><span class="ico">✳</span>Practice lab</a><a href="#saved"><span class="ico">♡</span>My library</a><a href="#mentor"><span class="ico">✧</span>AI mentor</a>
 </nav>
 <div class="left-note"><div class="eyebrow">Learning philosophy</div><strong>Learn a little. Build a lot.</strong><p>Discover a lesson. Connect the idea. Try it in practice. Keep what matters.</p></div>
 <div class="left-note"><div class="eyebrow">Platform status</div><span class="tiny-status">FOUNDATION PREVIEW</span><p>Curated videos and official YouTube metadata sync are connected. Transcript extraction and AI analysis require separate authorised integrations.</p></div>
@@ -84,6 +84,35 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var
 <article class="lesson"><div class="thumb amber"><span class="thumb-orb"></span><span class="glyph">git</span><span class="source-label">PRACTICE · DELIVERY</span></div><div class="lesson-body"><div class="lesson-kicker">25 MIN · APPLIED</div><h3>Make a safe Git change</h3><p>Work in a branch, inspect the diff, commit one focused change and define a rollback point.</p><div class="lesson-foot"><span class="meta">GIT · GITHUB</span><button class="save-btn" data-practice="Make a safe Git change">OPEN TASK ↗</button></div></div></article>
 </div></section>
 <section id="saved"><div class="section-head"><div><div class="eyebrow">05 · Your collection</div><h2>My library</h2></div><p>Save useful lessons and return to them later in this browser.</p></div><div class="feed" id="savedFeed"><div class="notice">Save a lesson to add it to your local library.</div></div></section>
+<section id="orchestrator">
+<div class="section-head"><div><div class="eyebrow">04 · Governed learning engine</div><h2>JARVISER Learning Orchestrator</h2></div><p>Turn approved source material into structured lessons, practice, assessments and teaching packs.</p></div>
+<div class="panel" style="padding:18px">
+ <div class="orchestrator-grid" id="orchestratorMetrics">
+  <div class="manage-box"><div class="eyebrow">Video sources</div><h3 id="orchVideos">—</h3><p>Active catalogue records</p></div>
+  <div class="manage-box"><div class="eyebrow">Learning cycles</div><h3 id="orchCycles">—</h3><p>Planned learning cycles</p></div>
+  <div class="manage-box"><div class="eyebrow">Waiting tasks</div><h3 id="orchTasks">—</h3><p>Awaiting a reviewed worker</p></div>
+  <div class="manage-box"><div class="eyebrow">Teaching artifacts</div><h3 id="orchArtifacts">—</h3><p>Drafts and reviewed outputs</p></div>
+ </div>
+ <div class="manage-grid" style="margin-top:16px">
+  <div class="manage-box"><div class="eyebrow">Learning cycle planner</div><h3>Create a knowledge cycle.</h3><p>Select active catalogue sources with approved rights and active connectors. This creates an auditable plan, not a claim of completed analysis.</p>
+   <label class="field-label">Cycle name<input class="field" id="orchCycleTitle" maxlength="180" placeholder="Example: Web development foundations"></label>
+   <label class="field-label">Topic<select class="field" id="orchCategory"><option value="">All approved topics</option><option value="programming">Programming</option><option value="web">Web development</option><option value="webcoder">WebCoder</option><option value="ai">AI & automation</option><option value="data">Data & intelligence</option><option value="devops">DevOps</option></select></label>
+   <div class="action-row"><button class="primary" id="orchCreateCycle">Plan learning cycle</button><a class="secondary-btn" href="/control/">Open Control Plane ↗</a></div>
+   <div class="notice" id="orchMessage">Administrator session required. The worker remains disabled until its execution policy and provider integration are separately approved.</div>
+  </div>
+  <div class="manage-box"><div class="eyebrow">Learning and teaching loop</div><h3>One knowledge base. Many teachers.</h3>
+   <div class="notice">01 · Source qualification — rights, provenance and reliability</div>
+   <div class="notice">02 · Knowledge extraction — concepts, prerequisites and evidence</div>
+   <div class="notice">03 · Lesson generation — explanations, examples and practical work</div>
+   <div class="notice">04 · Evaluation — correctness, coverage and uncertainty</div>
+   <div class="notice">05 · Human review — approve, revise or reject</div>
+   <div class="notice">06 · Teaching distribution — WEBCodePath, WebCoder and scoped JARVISER instances</div>
+   <span class="tiny-status">AUTONOMOUS WORKER: DISABLED · HUMAN PROMOTION GATE: ON</span>
+  </div>
+ </div>
+ <div class="manage-box" style="margin-top:16px"><div class="eyebrow">Recent learning cycles</div><div id="orchCycleList" class="notice">Sign in as administrator to inspect cycle records.</div></div>
+</div>
+</section>
 <section id="mentor"><div class="section-head"><div><div class="eyebrow">06 · Learning companion</div><h2>AI mentor</h2></div><p>A future connection point for guided explanations, practice suggestions and learning plans.</p></div><div class="panel"><div class="eyebrow">Ask a learning question</div><h3 style="font:600 21px var(--display);margin:7px 0">What are you trying to understand?</h3><p style="font-size:10px;color:var(--muted)">This interface is a placeholder for the governed JARVISER mentor integration. It does not send prompts to an AI service yet.</p><textarea class="field" id="mentorPrompt" rows="3" placeholder="Example: Explain how an API works, using a simple practical example."></textarea><div class="action-row"><button class="primary" id="mentorAsk">Prepare question</button><span class="tiny-status">CONNECTION NOT CONFIGURED</span></div><div class="notice" id="mentorResult">Your question will remain in this browser. No AI response is simulated.</div></div></section>
 </main>
 <aside class="right">
@@ -202,6 +231,39 @@ const saveButton=event.target.closest("[data-save]");if(saveButton){const id=sav
 const pick=event.target.closest("[data-pick]");if(pick){document.getElementById("manualItem").value=pick.dataset.pick;document.getElementById("manualItem").dispatchEvent(new Event("change"));document.getElementById("organize").scrollIntoView({behavior:"smooth"});return}
 const practice=event.target.closest("[data-practice]");if(practice){document.getElementById("commandResult").textContent="Practice task selected: "+practice.dataset.practice+". A connected exercise engine is not active yet.";document.getElementById("organize").scrollIntoView({behavior:"smooth"});return}
 });
+async function loadOrchestrator(){
+ const message=document.getElementById("orchMessage"),list=document.getElementById("orchCycleList");
+ try{
+  const [overviewResponse,cyclesResponse]=await Promise.all([
+   fetch("/api/webcodepath/orchestrator/overview",{headers:{accept:"application/json"}}),
+   fetch("/api/webcodepath/orchestrator/cycles",{headers:{accept:"application/json"}})
+  ]);
+  if(overviewResponse.status===401||cyclesResponse.status===401){message.textContent="Administrator sign-in required. Open the Control Plane, sign in, then refresh this page.";return}
+  if(!overviewResponse.ok||!cyclesResponse.ok)throw new Error("orchestrator_api_unavailable");
+  const data=await overviewResponse.json(),cycles=await cyclesResponse.json();
+  document.getElementById("orchVideos").textContent=data.videos.total;
+  document.getElementById("orchCycles").textContent=data.cycles.total;
+  document.getElementById("orchTasks").textContent=data.tasks.waiting;
+  document.getElementById("orchArtifacts").textContent=data.artifacts.total;
+  message.textContent="Orchestrator foundation connected. Worker: "+data.worker.status+". Learning plans are recorded; no background processing is claimed.";
+  list.innerHTML=cycles.items.length?cycles.items.map(item=>'<div class="manager-item"><div>'+esc(item.title)+'<small>'+esc(item.status)+' · '+esc(item.task_count)+' tasks · '+esc(item.waiting_tasks)+' waiting</small></div><span class="tiny-status">'+esc(item.worker_status)+'</span></div>').join(""):'No learning cycles have been planned yet.';
+ }catch(error){message.textContent="Orchestrator data unavailable: "+error.message;list.textContent="Cycle records could not be loaded."}
+}
+document.getElementById("orchCreateCycle").addEventListener("click",async()=>{
+ const button=document.getElementById("orchCreateCycle"),message=document.getElementById("orchMessage");
+ const title=document.getElementById("orchCycleTitle").value.trim(),category=document.getElementById("orchCategory").value;
+ if(!title){message.textContent="Enter a learning cycle name first.";return}
+ button.disabled=true;message.textContent="Creating an auditable learning plan…";
+ try{
+  const response=await fetch("/api/webcodepath/orchestrator/cycles",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({title,categories:category?[category]:[]})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"cycle_creation_failed");
+  message.textContent="Plan created: "+result.plannedTasks+" source tasks. Execution: "+(result.executed?"started":"not started")+" · worker "+result.workerStatus+".";
+  await loadOrchestrator();
+ }catch(error){message.textContent="Could not create learning plan: "+error.message}
+ finally{button.disabled=false}
+});
+loadOrchestrator();
 document.getElementById("theme").addEventListener("click",()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";writeStore("webcodepath-theme",root.dataset.theme)});
 const savedTheme=readStore("webcodepath-theme","dark");document.documentElement.dataset.theme=savedTheme;
 document.getElementById("manualItem").addEventListener("change",event=>{const item=itemById(event.target.value);if(!item)return;const meta=metaFor(item);for(const [key,id] of Object.entries({subject:"metaSubject",level:"metaLevel",audience:"metaAudience",goal:"metaGoal",language:"metaLanguage",status:"metaStatus"})){const element=document.getElementById(id);if([...element.options].some(option=>option.value===meta[key]))element.value=meta[key]}});
