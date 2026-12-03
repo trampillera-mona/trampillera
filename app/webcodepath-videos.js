@@ -49,7 +49,23 @@ export function createWebCodePathRouter(express, pool) {
 
   router.get("/videos", async (req, res, next) => {
     try {
-      const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 50));
+      const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 12));
+      const offset = Math.max(0, Number.parseInt(req.query.offset, 10) || 0);
+      const category = clean(req.query.category, 30).toLowerCase();
+      const level = clean(req.query.level, 30);
+      const search = clean(req.query.q, 120);
+      const values = [];
+      const filters = ["v.active=TRUE", "s.source_status='ACTIVE'", "s.rights_status='APPROVED'"];
+      if (category && ["programming", "web", "webcoder", "ai", "data", "devops", "product"].includes(category)) {
+        values.push(category);
+        filters.push("v.category=$" + values.length);
+      }
+      if (level && ["Beginner", "Intermediate", "Advanced"].includes(level)) {
+        values.push(level);
+        filters.push("v.level=$" + values.length);
+      }
+      if (search) {
+        values.push("%" + search.replace(/[\\%_]/g, "\\      const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 50));
       const offset = Math.max(0, Number.parseInt(req.query.offset, 10) || 0);
       const category = clean(req.query.category, 30).toLowerCase();
       const values = [];
@@ -75,7 +91,30 @@ export function createWebCodePathRouter(express, pool) {
         LIMIT $${values.length - 1} OFFSET $${values.length}
       `, values);
       res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
-      res.json({ items: result.rows, count: result.rowCount, limit, offset, source: "JARVISER_REGISTRY", parser: "YOUTUBE_OEMBED_METADATA_ONLY", transcriptExtraction: "NOT_CONNECTED" });
+      res.json({ items: result.rows, count: result.rowCount, limit, offset, source: "JARVISER_REGISTRY", parser: "YOUTUBE_OEMBED_METADATA_ONLY", transcriptExtraction: "NOT_CONNECTED" });") + "%");
+        const searchParam = "$" + values.length;
+        filters.push("(v.title ILIKE " + searchParam + " ESCAPE '\\\\' OR COALESCE(v.summary,'') ILIKE " + searchParam + " ESCAPE '\\\\' OR v.creator_name ILIKE " + searchParam + " ESCAPE '\\\\' OR v.category ILIKE " + searchParam + " ESCAPE '\\\\')");
+      }
+      values.push(limit + 1, offset);
+      const result = await pool.query(`
+        SELECT v.video_id,v.title,v.summary,v.category,v.level,v.language_code,v.duration_label,
+          v.creator_name,v.video_url,v.thumbnail_url,v.published_at,v.metadata_status,v.last_metadata_check,
+          s.publisher_name AS source_name,s.canonical_url AS source_url,s.rights_status,
+          c.connector_status,m.rights_status_snapshot,m.asset_status,
+          COALESCE(v.metadata->>'transcriptStatus','NOT_CONNECTED') AS transcript_status
+        FROM webcodepath_video_catalog v
+        JOIN jarviser_sources s ON s.id=v.source_id
+        JOIN jarviser_source_connectors c ON c.source_id=s.id AND c.connector_key=s.source_key||'-oembed'
+        JOIN jarviser_media_assets m ON m.id=v.media_asset_id
+        WHERE ${filters.join(" AND ")} AND c.connector_status='ACTIVE'
+        ORDER BY CASE v.category WHEN 'web' THEN 1 WHEN 'programming' THEN 2 WHEN 'webcoder' THEN 3 WHEN 'ai' THEN 4 WHEN 'data' THEN 5 WHEN 'devops' THEN 6 ELSE 7 END,
+          v.created_at DESC
+        LIMIT ${values.length - 1} OFFSET ${values.length}
+      `, values);
+      const hasMore = result.rows.length > limit;
+      const items = hasMore ? result.rows.slice(0, limit) : result.rows;
+      res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+      res.json({ items, count: items.length, limit, offset, hasMore, nextOffset: offset + items.length, source: "JARVISER_REGISTRY", parser: "YOUTUBE_OEMBED_METADATA_ONLY", transcriptExtraction: "NOT_CONNECTED" });
     } catch (error) { next(error); }
   });
 
