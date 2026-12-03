@@ -125,7 +125,8 @@ async function loadCatalog(reset=true){
   const level=document.getElementById("levelFilter").value;if(level!=="all")params.set("level",level);
   const response=await fetch("/api/webcodepath/videos?"+params.toString(),{headers:{accept:"application/json"},signal:controller.signal});
   if(!response.ok)throw new Error("catalog_http_"+response.status);
-  const payload=await response.json();\n  if(requestId!==catalogRequestId)return;
+  const payload=await response.json();
+  if(requestId!==catalogRequestId)return;
   const incoming=(payload.items||[]).map(item=>({
    id:item.video_id,videoId:item.video_id,category:item.category,type:"VIDEO LESSON",
    duration:item.duration_label||"Video lesson",level:item.level||"All levels",
