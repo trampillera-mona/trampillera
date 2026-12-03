@@ -1,6 +1,20 @@
 import { createHash } from "node:crypto";
 const clean = (value, max = 500) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
+export async function retrieveApprovedWebCodePathKnowledge(pool, query, limit = 5) {
+  const search = clean(query, 500);
+  const safeLimit = Math.max(1, Math.min(12, Number.isInteger(Number(limit)) ? Number(limit) : 5));
+  const result = await pool.query(
+    "SELECT artifact_id,artifact_type,title,content,source_refs,provenance,review_status,version,updated_at " +
+    "FROM webcodepath_learning_artifacts " +
+    "WHERE review_status IN ('APPROVED','PUBLISHED') " +
+    "AND ($1='' OR to_tsvector('simple',title||' '||content::text) @@ plainto_tsquery('simple',$1)) " +
+    "ORDER BY CASE WHEN $1='' THEN 0 ELSE ts_rank(to_tsvector('simple',title||' '||content::text),plainto_tsquery('simple',$1)) END DESC,updated_at DESC LIMIT $2",
+    [search, safeLimit]
+  );
+  return result.rows;
+}
+
 export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin) {
   const router = express.Router();
   const admin = (req, res, next) => requireAdmin(req, res, next);
@@ -148,6 +162,14 @@ export function createWebCodePathOrchestratorRouter(express, pool, requireAdmin)
       const result = await pool.query("UPDATE webcodepath_learning_cycles SET worker_status='PAUSED',updated_at=NOW() WHERE cycle_id=$1 RETURNING cycle_id,title,status,worker_status", [cycleId]);
       if (!result.rowCount) return res.status(404).json({ error: "learning_cycle_not_found" });
       res.json({ cycle: result.rows[0] });
+    } catch (error) { next(error); }
+  });
+
+  router.get("/knowledge", admin, async (req, res, next) => {
+    try {
+      const items = await retrieveApprovedWebCodePathKnowledge(pool, req.query.q, req.query.limit);
+      res.set("Cache-Control", "no-store");
+      res.json({ items, policy: "APPROVED_OR_PUBLISHED_ONLY" });
     } catch (error) { next(error); }
   });
 
