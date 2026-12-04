@@ -25,6 +25,7 @@ import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createLuximmoIngestionService } from "./luximmo-ingestion-service.js";
+import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -391,6 +392,7 @@ app.get("/api/luximmo/ingestion/jobs/:id", requireAdmin, (req,res) => {
   res.json({job});
 });
 app.get("/luximmo/ingestion/", requireAdmin, (_req,res) => res.sendFile(path.join(PUBLIC_DIR,"luximmo","ingestion.html")));
+app.get("/luximmo/data-governance/", requireAdmin, (_req,res) => res.sendFile(path.join(__dirname,"private","luximmo-data-governance.html")));
 
 app.get("/api/health", asyncRoute(async (_req,res) => {
   await pool.query("SELECT 1");
@@ -2069,6 +2071,7 @@ app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control
 app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/jarviser-sources.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
+app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
 app.use((req,res)=>res.status(404).json({error:"Route not found."}));
