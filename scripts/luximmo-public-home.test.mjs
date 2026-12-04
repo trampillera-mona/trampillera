@@ -72,3 +72,17 @@ test("LUXIMMO spatial intelligence is integrated into the public portal", () => 
   assert.equal(spatial.includes("Math.random("), false);
   assert.equal(spatial.includes("unpkg.com"), false);
 });
+
+test("the complete original spatial platform is transferred and connected", () => {
+  for (const feature of ["id=\"map\"","id=\"place-query\"","id=\"search-place\"","data-region=\"Europe\"","data-region=\"Middle East\"","data-region=\"Americas\"","data-region=\"Asia Pacific\"","nominatim.openstreetmap.org","tile.openstreetmap.org","id=\"feed-file\"","id=\"download-report\"","UNVERIFIED","5 MB"]) {
+    assert.ok(home.includes(feature), "missing transferred platform feature: "+feature);
+  }
+  for (const route of ["/luximmo/discover.html","/luximmo/spatial.html","/luximmo/workspace.html?view=investment","/luximmo/property.html","/luximmo/services.html","/luximmo/account.html","/luximmo/workspace.html?view=agency","/luximmo/workspace.html?view=jarviser","/luximmo/ingestion/"]) {
+    assert.ok(home.includes(route), "missing connected LUXIMMO route: "+route);
+  }
+  assert.match(home,/id="open-discovery"/);
+  assert.match(home,/window\.location\.href='\/luximmo\/discover\.html'/);
+  assert.match(home,/cdn\.jsdelivr\.net\/npm\/maplibre-gl@5\.6\.1/);
+  assert.equal(home.includes("unpkg.com"),false);
+  assert.equal(home.includes("Math.random("),false);
+});
