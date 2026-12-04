@@ -34,6 +34,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_API_URL: ${OPENAI_API_URL:-https://api.openai.com/v1/responses}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      NEWSROOM_AUTO_SYNC: ${NEWSROOM_AUTO_SYNC:-true}
+      WEBCODEPATH_AUTO_SYNC: ${WEBCODEPATH_AUTO_SYNC:-true}
     depends_on:
       db:
         condition: service_healthy

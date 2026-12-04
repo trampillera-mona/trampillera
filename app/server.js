@@ -2030,6 +2030,14 @@ button{margin-top:14px;padding:11px 16px;border:1px solid #7fc9dd;border-radius:
 const CAPITAL_INDEX = path.join(__dirname,"public","capital","index.html");
 app.get(["/capital","/capital/","/capital/index.html"],(_req,res,next)=>res.sendFile(CAPITAL_INDEX,err=>{if(err)next(err);}));
 
+// Route the dedicated LUXIMMO hostname to its own landing page without changing the main portal root.
+app.get(["/","/index.html"],(req,res,next)=>{
+  if(String(req.hostname||"").toLowerCase()!=="realty.trampillera.com") return next();
+  res.set("X-Robots-Tag","index, follow");
+  res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.sendFile(path.join(PUBLIC_DIR,"luximmo","index.html"),err=>{if(err)next(err);});
+});
+
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
