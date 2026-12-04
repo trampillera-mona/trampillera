@@ -32,9 +32,34 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
 <div class="hud footer">STATUS: VISUAL SIMULATION ONLY · NO PHYSICAL QUANTUM COMPUTATION</div>
 <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div>
 <div class="hud controls"><button id="toggle-flow">PAUSE FLOWS</button><button id="reset-view">RESET VIEW</button></div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+window.addEventListener('error', event => {
+  const panel = document.getElementById('load-error');
+  if (panel) {
+    panel.hidden = false;
+    panel.textContent = '3D INITIALIZATION ERROR: ' + (event.message || 'Unable to load a required module.');
+  }
+});
+window.addEventListener('unhandledrejection', event => {
+  const panel = document.getElementById('load-error');
+  if (panel) {
+    panel.hidden = false;
+    panel.textContent = '3D INITIALIZATION ERROR: ' + String(event.reason || 'Module loading failed.');
+  }
+});
+</script>
+<div id="load-error" role="alert" hidden style="position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(90vw,560px);padding:16px 20px;border:1px solid #ff6c9d;border-radius:10px;background:#24101dcc;color:#ffd6e3;font:12px ui-monospace,monospace"></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const mount=document.querySelector('#scene'),scene=new THREE.Scene();
 scene.background=new THREE.Color('#050b14');scene.fog=new THREE.FogExp2('#050b14',.035);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(10,8,13);
