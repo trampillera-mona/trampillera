@@ -393,7 +393,7 @@ app.get("/api/luximmo/ingestion/jobs/:id", requireAdmin, (req,res) => {
   res.json({job});
 });
 app.get("/luximmo/ingestion/", requireAdmin, (_req,res) => res.sendFile(path.join(PUBLIC_DIR,"luximmo","ingestion.html")));
-app.get("/luximmo/data-governance/", requireAdmin, (_req,res) => res.sendFile(path.join(__dirname,"private","luximmo-data-governance.html")));
+app.get("/luximmo/data-governance/", (req,res) => { if(req.session?.role!=="admin") return res.redirect("/control/"); return requireAdmin(req,res,()=>{res.set("Cache-Control","no-store");res.sendFile(path.join(__dirname,"private","luximmo-data-governance.html"));}); });
 
 app.get("/api/health", asyncRoute(async (_req,res) => {
   await pool.query("SELECT 1");
