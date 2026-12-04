@@ -24,14 +24,14 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   const args=[];let where="";
   if(geo){args.push(geo);where="WHERE geography_code=$1";}
   args.push(limit);
-  const sql="SELECT indicator_key,geography_code,geography_name,period,value,unit,price_basis,methodology,observation_flags,source_updated_at,retrieved_at FROM luximmo_market_observations "+where+" ORDER BY period DESC,id DESC LIMIT $"+args.length;
+  const sql="SELECT m.indicator_key,m.geography_code,m.geography_name,m.period,m.value,m.unit,m.price_basis,m.methodology,m.observation_flags,m.source_updated_at,m.retrieved_at FROM luximmo_market_observations m JOIN luximmo_source_registry s ON s.id=m.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' "+(geo?"AND m.geography_code=$1 ":"")+"ORDER BY m.period DESC,m.id DESC LIMIT $"+args.length;
   const r=await pool.query(sql,args);
   res.json({items:r.rows,notice:"Official statistical index observations are not listing prices or individual transaction records."});
  }));
- router.get("/spatial/context",requireAdmin,asyncRoute(async(req,res)=>{
+ router.get("/spatial/context",asyncRoute(async(req,res)=>{
   const south=Number(req.query.south),west=Number(req.query.west),north=Number(req.query.north),east=Number(req.query.east);
   if(![south,west,north,east].every(Number.isFinite)||south>=north||west>=east||north-south>3||east-west>3)return res.status(400).json({error:"A valid bounding box of at most 3 degrees is required."});
-  const r=await pool.query("SELECT feature_type,name,latitude,longitude,properties,retrieved_at FROM luximmo_spatial_features WHERE latitude BETWEEN $1 AND $3 AND longitude BETWEEN $2 AND $4 ORDER BY name LIMIT 2000",[south,west,north,east]);
+  const r=await pool.query("SELECT f.feature_type,f.name,f.latitude,f.longitude,f.properties,f.retrieved_at FROM luximmo_spatial_features f JOIN luximmo_source_registry s ON s.id=f.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' AND f.latitude BETWEEN $1 AND $3 AND f.longitude BETWEEN $2 AND $4 ORDER BY f.name LIMIT 2000",[south,west,north,east]);
   res.json({items:r.rows,attribution:"© OpenStreetMap contributors"});
  }));
  router.post("/sync/eurostat-hpi",requireAdmin,asyncRoute(async(req,res)=>{
