@@ -31,13 +31,14 @@ export function createLuximmoIngestionService({ workerPath, spawnProcess = spawn
     job.status = "RUNNING";
     job.startedAt = new Date().toISOString();
     let child;
+    let timeout = null;
     let stdout = "";
     let stderr = "";
     let settled = false;
     const finish = (status, error = null, result = null) => {
       if (settled) return;
       settled = true;
-      clearTimeout(timeout);
+      if (timeout) clearTimeout(timeout);
       job.status = status;
       job.error = error;
       job.result = result;
@@ -55,10 +56,11 @@ export function createLuximmoIngestionService({ workerPath, spawnProcess = spawn
       finish("FAILED", "WORKER_SPAWN_FAILED: " + String(error.message).slice(0,300));
       return;
     }
-    const timeout = setTimeout(() => {
+    timeout = setTimeout(() => {
       child.kill("SIGKILL");
       finish("FAILED", "WORKER_TIMEOUT");
     }, JOB_TIMEOUT_MS);
+    job.child = child;
     child.stdout.setEncoding("utf8");
     child.stderr.setEncoding("utf8");
     child.stdout.on("data", chunk => {
