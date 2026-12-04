@@ -20,7 +20,7 @@ const SYNONYMS={
  "агент":["agent","agency"],"клиент":["client","consent"],"источник":["source","provenance"]
 };
 function tokenize(value){
- const tokens=String(value||"").toLowerCase().normalize("NFKC").match(/[\\p{L}\\p{N}]{3,}/gu)||[];
+ const tokens=String(value||"").toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{3,}/gu)||[];
  const expanded=new Set(tokens);
  for(const token of tokens)for(const [prefix,terms] of Object.entries(SYNONYMS))if(token.startsWith(prefix))for(const term of terms)expanded.add(term);
  return expanded;
