@@ -1,0 +1,48 @@
+name: LUXIMMO Product Source Archive
+
+on:
+  push:
+    branches:
+      - archive/luximmo-product-source
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@v4
+      - name: Build LUXIMMO source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          SHORT_SHA="${GITHUB_SHA::12}"
+          ARCHIVE="LUXIMMO-by-TRAMPILLERA-MEDIA-${SHORT_SHA}.zip"
+          zip -qr "dist/${ARCHIVE}" \
+            app \
+            scripts/luximmo-feature-audit.test.mjs \
+            scripts/luximmo-ingestion-worker.test.mjs \
+            scripts/luximmo-ingestion.test.mjs \
+            scripts/luximmo-public-home.test.mjs \
+            docs/architecture/LUXIMMO_INGESTION_WORKER_RUNTIME_V1.md \
+            docs/architecture/LUXIMMO_JARVISER_REALTOR_PRODUCT_SCOPE_v0.2.md \
+            docs/architecture/LUXIMMO_LISTING_INGESTION_MEDIA_CONTRACT_V1.md \
+            docs/audits/LUXIMMO_CINDERELLA_REACTIVE_WORKSPACE_2026-12-04.md \
+            docs/audits/LUXIMMO_CONTROL_PLANE_AND_MULTIWINDOW_RELEASE_2026-12-04.md \
+            docs/audits/LUXIMMO_FEATURE_COVERAGE_AUDIT_2026-12-04.md \
+            docs/audits/LUXIMMO_PUBLIC_HOME_V3_2026-12-04.md \
+            LICENSE LICENSE-NOTICE.md LICENSING.md
+          sha256sum "dist/${ARCHIVE}" > "dist/${ARCHIVE}.sha256"
+          echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
+      - name: Publish downloadable archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUXIMMO-product-source
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 14
