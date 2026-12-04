@@ -60,7 +60,9 @@ test("professional workspaces remain separate from the public storefront", () =>
 
 test("LUXIMMO spatial intelligence is integrated into the public portal", () => {
   const spatial = readFileSync(new URL("spatial.html", root), "utf8");
-  assert.ok(home.includes("/luximmo/spatial.html"));\n  assert.ok(home.includes("cdn.jsdelivr.net/npm/maplibre-gl@5.6.1"));\n  assert.equal(home.includes("unpkg.com"), false);
+  assert.ok(home.includes("/luximmo/spatial.html"));
+  assert.ok(home.includes("cdn.jsdelivr.net/npm/maplibre-gl@5.6.1"));
+  assert.equal(home.includes("unpkg.com"), false);
   assert.ok(spatial.includes("maplibre-gl@5.6.1"));
   assert.ok(spatial.includes("tile.openstreetmap.org"));
   assert.ok(spatial.includes("nominatim.openstreetmap.org"));
