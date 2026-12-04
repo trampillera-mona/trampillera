@@ -34,6 +34,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#06111c;padding:14px;
 <textarea id="b" spellcheck="false" aria-label="Snapshot B candidate"></textarea>
 <div>
 <button class="primary" id="load-sample" type="button" disabled>LOAD SAMPLE + RUN ANALYSIS</button>
+<button id="load-station-scenario" type="button" disabled>LOAD JARVISER + YANDEX STATION TEST</button>
 </div>
 <div>
 <button id="compare" type="button" disabled>COMPARE SNAPSHOTS</button>
@@ -64,7 +65,7 @@ function showError(error) {
 }
 try {
   const engine=await import("./src/intelligence-engine.mjs");
-  const {compareSnapshots,analyzeDependencies,analyzeCompatibility,suggestMissingComponents,createHistory,exportReport}=engine;
+  const {compareSnapshots,analyzeDependencies,analyzeCompatibility,analyzeModuleFit,suggestMissingComponents,createHistory,exportReport}=engine;
   const sample={project:"Nextimmo",nodes:[
     {id:"world-registry",label:"World Registry",type:"registry",version:"1.0",interfaces:["registry.v1"],dependencies:[]},
     {id:"asset-registry",label:"Asset Registry",type:"registry",version:"1.0",interfaces:["asset.v1"],dependencies:["world-registry"]},
@@ -92,7 +93,27 @@ try {
     b.value=JSON.stringify(candidate,null,2);
     runAnalysis("load sample + compare snapshots", (before,after)=>({comparison:compareSnapshots(before,after)}));
   }
+  async function loadStationScenario(){
+    try {
+      const response=await fetch("./tests/fixtures/jarviser-yandex-station.json",{cache:"no-store"});
+      if(!response.ok) throw new Error("Station test fixture unavailable (HTTP "+response.status+").");
+      const fixture=await response.json();
+      a.value=JSON.stringify(fixture.stationBaseline,null,2);
+      b.value=JSON.stringify(fixture.stationCandidate,null,2);
+      const analysis={
+        comparison:compareSnapshots(fixture.stationBaseline,fixture.stationCandidate),
+        dependencies:analyzeDependencies(fixture.stationCandidate),
+        crossProject:analyzeCompatibility([fixture.jarviser,fixture.stationCandidate]),
+        physicalFit:analyzeModuleFit(fixture.stationCandidate,"module-bay")
+      };
+      output.textContent=exportReport({status:"UNVERIFIED",scenario:fixture.scenario,evidenceBoundary:fixture.evidenceBoundary,analysis});
+      history.append("JARVISER + Yandex Station integration test",fixture.stationCandidate);
+      renderHistory();
+      setStatus("SCENARIO COMPLETE · MESH FIT UNKNOWN WITHOUT MEASUREMENTS","ok");
+    } catch(error) { showError(error); }
+  }
   document.querySelector("#load-sample").addEventListener("click",loadSample);
+  document.querySelector("#load-station-scenario").addEventListener("click",loadStationScenario);
   document.querySelector("#compare").addEventListener("click",()=>runAnalysis("compare snapshots",(before,after)=>({comparison:compareSnapshots(before,after)})));
   document.querySelector("#dependencies").addEventListener("click",()=>runAnalysis("analyze dependencies",(_before,after)=>({dependencies:analyzeDependencies(after)})));
   document.querySelector("#compatibility").addEventListener("click",()=>runAnalysis("cross-project compatibility",(before,after)=>({crossProject:analyzeCompatibility([before,after])})));
@@ -108,7 +129,7 @@ try {
     } catch(error) { showError(new Error("Run an analysis before exporting. "+(error?.message||""))); }
   });
   controls.forEach(button=>button.disabled=false);
-  setStatus("ENGINE READY · 5 ACTIONS AVAILABLE","ok");
+  setStatus("ENGINE READY · SAMPLE + INTEGRATION SCENARIOS AVAILABLE","ok");
   loadSample();
 } catch(error) {
   controls.forEach(button=>button.disabled=true);
