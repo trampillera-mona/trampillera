@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OLAMAQ v0.6 product guide: compare architecture snapshots, inspect dependencies, review cross-project overlaps and export reproducible structural reports.">
+<title>OLAMAQ v0.6 — Product Guide</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07111e;color:#e7f0fb;--panel:#0d1b2a;--line:#24435c;--muted:#9bb0c5;--cyan:#54d6e8;--amber:#ffc56b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.65}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #1b3449}.brand{font-weight:800;letter-spacing:.12em;color:#e7f0fb}.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.hero{padding:64px 0 42px}.eyebrow{color:var(--cyan);font:700 12px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.05;max-width:850px;margin:14px 0}.lead{font-size:clamp(17px,2vw,21px);color:#b5c8d9;max-width:780px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:11px 17px;border-radius:9px;border:1px solid #2c526b;font-weight:700}.btn.primary{background:#087f9b;border-color:#087f9b;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:0 0 8px}.card p,.muted{color:var(--muted)}.section{margin:18px 0;padding:clamp(18px,3vw,30px)}h2{font-size:clamp(23px,3vw,30px);margin:0 0 14px}h3{margin:20px 0 8px}.section p{color:#c0d0df}.section li{margin:7px 0;color:#c0d0df}.pill{display:inline-block;border:1px solid #31516a;border-radius:999px;padding:3px 9px;color:var(--cyan);font:12px ui-monospace,monospace}.callout{border-left:3px solid var(--amber);padding:12px 16px;background:#182334;border-radius:0 9px 9px 0;color:#e6d3ad;margin:16px 0}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;padding:12px 12px 12px 52px;position:relative;border-bottom:1px solid #20384d}.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:4px;top:12px;color:var(--cyan);font:700 13px ui-monospace,monospace}
+code{font: .92em ui-monospace,monospace;background:#071321;border:1px solid #20384d;padding:2px 6px;border-radius:5px;color:#bcecf3}footer{padding:30px 0 48px;border-top:1px solid #1b3449;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:42px}.navlinks{gap:10px}.wrap{width:min(100% - 24px,1080px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main navigation"><a class="brand" href="/">OLAMAQ / v0.6</a><div class="navlinks"><a href="#capabilities">Capabilities</a><a href="#workflow">Workflow</a><a href="#evidence">Evidence limits</a><a href="/">Open workbench</a></div></nav>
+<header class="hero">
+<div class="eyebrow">Universal Architecture Intelligence Engine · Product Guide</div>
+<h1>Understand architecture changes before they become operational problems.</h1>
+<p class="lead">OLAMAQ v0.6 is a browser-based structural analysis workbench for comparing architecture snapshots, inspecting declared dependencies, identifying cross-project overlaps and producing portable JSON reports.</p>
+<div class="actions"><a class="btn primary" href="/">Open OLAMAQ Workbench</a><a class="btn" href="#workflow">Read the quick-start guide</a></div>
+</header>
+<div class="grid" id="capabilities">
+<article class="card"><span class="pill">01 / DIFF</span><h3>Snapshot comparison</h3><p>Compare a baseline with a candidate and inspect added, removed or changed architecture elements.</p></article>
+<article class="card"><span class="pill">02 / GRAPH</span><h3>Dependency inspection</h3><p>Review declared dependencies, detect references to missing components and identify dependency cycles.</p></article>
+<article class="card"><span class="pill">03 / FEDERATION</span><h3>Cross-project review</h3><p>Find repeated identifiers across project snapshots and inspect declared interface compatibility heuristically.</p></article>
+<article class="card"><span class="pill">04 / ADVISORY</span><h3>Component suggestions</h3><p>Receive heuristic suggestions for capabilities that may be missing from the supplied architecture description.</p></article>
+<article class="card"><span class="pill">05 / HISTORY</span><h3>Session trace</h3><p>Record analysis events in sequence with UTC timestamps and SHA-256 hashes of the candidate snapshot.</p></article>
+<article class="card"><span class="pill">06 / EXPORT</span><h3>Portable JSON report</h3><p>Export the currently displayed analysis result as a JSON file for review, archiving or further processing.</p></article>
+</div>
+<section class="section" id="workflow">
+<h2>Quick start</h2>
+<ol class="steps">
+<li><strong>Open the workbench.</strong> Use the <a href="/">OLAMAQ v0.6 application</a>. The analysis engine initializes in the browser.</li>
+<li><strong>Load the sample.</strong> Select <code>LOAD SAMPLE + RUN ANALYSIS</code> to populate Snapshot A (baseline) and Snapshot B (candidate) with a small Nextimmo example.</li>
+<li><strong>Inspect the comparison.</strong> Select <code>COMPARE SNAPSHOTS</code> to review structural differences between the two snapshots.</li>
+<li><strong>Inspect dependencies.</strong> Select <code>ANALYZE DEPENDENCIES</code> to review declared dependency relationships and missing references or cycles.</li>
+<li><strong>Review project overlap.</strong> Select <code>CHECK CROSS-PROJECT</code> to compare identifiers and declared interfaces across the two snapshots.</li>
+<li><strong>Review suggestions.</strong> Select <code>SUGGEST COMPONENTS</code>. Treat recommendations as ideas for human review, not automatic design decisions.</li>
+<li><strong>Export the result.</strong> Select <code>EXPORT JSON</code> to download the currently displayed report. Run the analysis you want to preserve before exporting.</li>
+</ol>
+<div class="callout"><strong>Tip:</strong> Replace the JSON in Snapshot A and Snapshot B with your own architecture descriptions. Keep a baseline unchanged and edit the candidate to make the comparison meaningful.</div>
+</section>
+<section class="section">
+<h2>Input model</h2>
+<p>Each snapshot is a JSON object describing one project. The current sample uses a project name, a collection of nodes and a collection of edges.</p>
+<h3>Typical node fields</h3>
+<ul><li><code>id</code> — stable component identifier.</li><li><code>label</code> — human-readable component name.</li><li><code>type</code> — component category, such as registry or gateway.</li><li><code>version</code> — declared component version.</li><li><code>interfaces</code> — declared interface identifiers.</li><li><code>dependencies</code> — identifiers of components this node depends on.</li></ul>
+<h3>Typical edge fields</h3>
+<ul><li><code>from</code> and <code>to</code> — identifiers of connected nodes.</li><li><code>interface</code> — declared interface associated with the relationship.</li></ul>
+<p class="muted">Use consistent, unique identifiers. The engine evaluates the metadata you provide; it does not discover undocumented services or infer hidden runtime connections.</p>
+</section>
+<section class="section" id="evidence">
+<h2>Evidence boundaries</h2>
+<p><span class="pill">STRUCTURAL / HEURISTIC</span></p>
+<p>OLAMAQ v0.6 evaluates architecture descriptions supplied as JSON. It is an analysis aid, not a live infrastructure scanner, deployment orchestrator, property registry or certification authority.</p>
+<ul><li><strong>Structural comparison:</strong> reports differences in the supplied snapshots; it does not prove that a component is deployed or operational.</li><li><strong>Dependencies:</strong> checks declared references and graph relationships; it cannot discover undeclared dependencies.</li><li><strong>Cross-project compatibility:</strong> identifier overlaps and interface checks are heuristic. A result marked <code>UNVERIFIED</code> is not proof of interoperability.</li><li><strong>Suggestions:</strong> recommendations are generated from structural patterns and require human assessment.</li><li><strong>History:</strong> the current history is append-only within the active browser session. It is in-memory and is not durable audit storage.</li><li><strong>Export:</strong> JSON export preserves the displayed report; it does not independently validate the truth of its contents.</li></ul>
+<div class="callout"><strong>Operating principle:</strong> NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS. OLAMAQ distinguishes an observed structural result from an unverified assumption. Human review remains essential before implementation or operational decisions.</div>
+</section>
+<section class="section">
+<h2>Intended use</h2>
+<p>Use OLAMAQ to review architecture revisions, compare project manifests, find inconsistent identifiers, inspect declared dependencies, prepare design discussions and create a reproducible snapshot of an analysis session.</p>
+<p>It is suitable as an early architecture-review instrument for federated systems and multi-project ecosystems. It should be paired with real integration tests, service health checks, security reviews and domain-specific validation before production decisions.</p>
+</section>
+<footer><strong>OLAMAQ v0.6</strong> · Universal Architecture Intelligence Engine<br>Product documentation for the current structural-analysis workbench. Feature scope and evidence limits are specific to this version.<br><a href="/">Return to the workbench</a></footer>
+</div>
+</body>
+</html>
