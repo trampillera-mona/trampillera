@@ -84,6 +84,17 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
   <section class="intelligence-section" aria-label="Configuration intelligence">
     <h3>CONFIGURATION INTELLIGENCE / 0.4</h3>
     <p class="tiny">Deterministic heuristic analysis of declared visual capabilities. Not a runtime or performance test.</p>
+    <div class="lab-row">
+      <select id="preset-scenario" aria-label="Predefined configuration scenario">
+        <option value="hybrid">PRESET · HYBRID BASELINE</option>
+        <option value="edge">PRESET · EDGE COMPUTE</option>
+        <option value="security">PRESET · SECURITY CONTROL</option>
+        <option value="distributed">PRESET · DISTRIBUTED COMPUTE</option>
+        <option value="quantum">PRESET · QUANTUM RESEARCH</option>
+        <option value="negative">TEST · INCOMPATIBLE CONNECTION</option>
+      </select>
+    </div>
+    <div class="lab-row"><button id="load-preset" type="button">LOAD PRESET</button><button id="run-preset-suite" type="button">RUN PRESET TEST SUITE</button></div>
     <select id="analysis-objective" aria-label="Analysis objective">
       <option value="HYBRID">HYBRID</option><option value="EDGE">EDGE</option><option value="SPEED">SPEED</option><option value="SECURITY">SECURITY</option><option value="AUTONOMOUS">AUTONOMOUS</option><option value="DISTRIBUTED">DISTRIBUTED</option><option value="QUANTUM-RESEARCH">QUANTUM-RESEARCH</option>
     </select>
@@ -420,6 +431,47 @@ function analyzeConfiguration(){
  });
  return {objective,score,activeModules:active.map(item=>item.id),connections:connections.map(item=>({from:item.from.moduleId,to:item.to.moduleId,type:item.type})),findings,recommendations:lastIntelligenceRecommendations};
 }
+
+// Predefined, reproducible configurations for functional connection checks.
+const presetScenarios={
+ hybrid:{objective:'HYBRID',enabled:['energy','compute-1','memory','jarviser'],links:[['energy','compute-1','energy'],['compute-1','memory','data'],['memory','jarviser','data']],expected:'DESIGNED'},
+ edge:{objective:'EDGE',enabled:['energy','compute-1','compute-2','memory','jarviser'],links:[['energy','compute-1','energy'],['energy','compute-2','energy'],['compute-1','memory','data'],['compute-2','jarviser','data'],['memory','jarviser','data']],expected:'DESIGNED'},
+ security:{objective:'SECURITY',enabled:['energy','compute-2','memory','jarviser'],links:[['energy','compute-2','energy'],['compute-2','memory','data'],['memory','jarviser','data']],expected:'DESIGNED'},
+ distributed:{objective:'DISTRIBUTED',enabled:['energy','compute-1','compute-2','compute-3','compute-4','memory','jarviser'],links:[['energy','compute-1','energy'],['energy','compute-2','energy'],['energy','compute-3','energy'],['energy','compute-4','energy'],['compute-1','memory','data'],['compute-2','memory','data'],['compute-3','jarviser','data'],['compute-4','jarviser','data'],['memory','jarviser','data']],expected:'DESIGNED'},
+ quantum:{objective:'QUANTUM-RESEARCH',enabled:['energy','compute-3','memory','quantum','jarviser'],links:[['energy','compute-3','energy'],['compute-3','quantum','data'],['quantum','jarviser','research'],['compute-3','memory','data'],['memory','jarviser','data']],expected:'DESIGNED'},
+ negative:{objective:'HYBRID',enabled:['energy','memory','jarviser'],links:[['energy','memory','energy']],expected:'FAILED'}
+};
+function makePresetConfiguration(name){
+ const scenario=presetScenarios[name];if(!scenario)throw new Error('Unknown preset scenario');
+ return {schemaVersion:1,createdAt:new Date().toISOString(),modules:moduleRegistry.map(entry=>({id:entry.id,enabled:scenario.enabled.includes(entry.id)})),connections:scenario.links.map(([from,to,type])=>({from:{moduleId:from,direction:'output'},to:{moduleId:to,direction:'input'},type}))};
+}
+function runPresetSuite(){
+ const previous=currentConfiguration(),results=[];
+ try{
+  Object.entries(presetScenarios).forEach(([name,scenario])=>{
+   applyConfiguration(makePresetConfiguration(name));
+   const actual=validateConfiguration().status;
+   results.push({name,expected:scenario.expected,actual,passed:actual===scenario.expected});
+  });
+ }finally{applyConfiguration(previous);}
+ const passed=results.filter(item=>item.passed).length;
+ const lines=results.map(item=>(item.passed?'PASS':'FAIL')+' · '+item.name.toUpperCase()+' · expected '+item.expected+' / got '+item.actual);
+ document.querySelector('#intelligence-summary').textContent='PRESET TEST SUITE: '+passed+'/'+results.length+' PASSED\n'+lines.join('\n')+'\nRESTORED: previous working configuration · PERFORMANCE NOT MEASURED';
+ document.querySelector('#intelligence-recommendations').innerHTML='<li>Suite checks declared port compatibility only. No real workload or hardware was executed.</li>';
+ return {passed,total:results.length,results};
+}
+document.querySelector('#load-preset').addEventListener('click',()=>{
+ try{
+  const name=document.querySelector('#preset-scenario').value,scenario=presetScenarios[name];
+  applyConfiguration(makePresetConfiguration(name));
+  document.querySelector('#analysis-objective').value=scenario.objective;
+  const validation=validateConfiguration();
+  const analysis=analyzeConfiguration();
+  document.querySelector('#intelligence-summary').textContent='PRESET LOADED: '+name.toUpperCase()+'\nEXPECTED: '+scenario.expected+' · ACTUAL: '+validation.status+'\nHEURISTIC SCORE: '+analysis.score+'/100 · '+scenario.objective+'\n'+(validation.issues.join('; ')||'Declared visual port rules satisfied')+'\nRUNTIME / PERFORMANCE: UNVERIFIED';
+ }catch(error){document.querySelector('#intelligence-summary').textContent='PRESET LOAD FAILED · '+error.message;}
+});
+document.querySelector('#run-preset-suite').addEventListener('click',runPresetSuite);
+
 document.querySelector('#analyze-configuration').addEventListener('click',analyzeConfiguration);
 document.querySelector('#set-baseline').addEventListener('click',()=>{
  try{localStorage.setItem('olamaq.v04.baseline',JSON.stringify(currentConfiguration()));document.querySelector('#intelligence-summary').textContent='BASELINE SAVED LOCALLY · Browser storage only · No verification implied.';}
