@@ -64,7 +64,7 @@ test("module fit analyzer checks all rotations against the clearance envelope",(
   const local=snapshot.nodes.find(node=>node.id==="local-llm-cartridge");
   local.metadata.dimensionsMm=[154,74,114];
   const vision=snapshot.nodes.find(node=>node.id==="vision-core-cartridge");
-  vision.metadata.dimensionsMm=[78,114,154];
+  vision.metadata.dimensionsMm=[78,114,161];
   const result=analyzeModuleFit(snapshot,"module-bay");
   assert.equal(result.modules.find(module=>module.id==="local-llm-cartridge").status,"FITS_DECLARED_ENVELOPE");
   assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").orientation,["y","z","x"]);
