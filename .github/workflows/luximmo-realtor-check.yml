@@ -19,9 +19,15 @@ jobs:
           node-version: 22
       - name: Check Realtor panel JavaScript syntax
         run: node --check app/public/luximmo/luximmo-realtor.js
+      - name: Check local decision tools
+        run: node --check app/public/luximmo/luximmo-tools.js
       - name: Verify public page loads the panel
-        run: grep -q 'src="/luximmo/luximmo-realtor.js"' app/public/luximmo/index.html
+        run: grep -q 'src="luximmo-realtor.js"' app/public/luximmo/index.html
+      - name: Verify local tools and feature catalogue
+        run: grep -q 'id="capabilities"' app/public/luximmo/index.html && grep -q 'src="luximmo-tools.js"' app/public/luximmo/index.html
       - name: Verify LUXIMMO brand is present
         run: grep -q 'LUXIMMO' app/public/luximmo/index.html
       - name: Verify honest runtime status is visible
         run: grep -q 'AI SERVICE NOT VERIFIED' app/public/luximmo/luximmo-realtor.js
+      - name: Run LUXIMMO feature coverage checks
+        run: node --test scripts/luximmo-feature-audit.test.mjs
