@@ -737,14 +737,21 @@
       if (event.target !== oldSearchForm) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      $("#lux-op-q").value = $("#destination").value.trim();
-      $("#lux-op-purpose").value = $("#purpose").value.toUpperCase();
-      $("#lux-op-type").value = $("#type").value;
-      currentFiltersFromControls();
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-      showNotice(state.records.length ? "Search applied to your device-local records. No public inventory is connected." : "Filters are active. Add local property records or connect a verified inventory source in a future release.", "info");
+      const params = new URLSearchParams({
+        view: "search",
+        location: $("#destination").value.trim(),
+        intent: $("#purpose").value.toUpperCase(),
+        type: $("#type").value,
+        budget: $("#budget").value
+      });
+      window.open("/luximmo/workspace.html?" + params.toString(), "_blank", "noopener");
     }, true);
   }
+  window.addEventListener("luximmo:theme-change", event => {
+    if (!event.detail || !["day", "night"].includes(event.detail.theme)) return;
+    state.theme = event.detail.theme;
+    applyTheme();
+  });
 
   bus.on("search:changed", renderResults);
   bus.on("listing:created", renderStats);
@@ -764,7 +771,7 @@
     shortcut.type = "button";
     shortcut.className = "lang";
     shortcut.textContent = "Property Desk";
-    shortcut.addEventListener("click", () => section.scrollIntoView({ behavior: "smooth", block: "start" }));
+    shortcut.addEventListener("click", () => window.open("/luximmo/workspace.html?view=portfolio", "_blank", "noopener"));
     navTools.append(shortcut);
   }
 
