@@ -72,3 +72,16 @@ test("JARVISER Realtor uses the platform gateway, domain context and browser voi
  assert.match(spatial,/luximmo-osm-context-points/);
  assert.match(spatial,/api\/luximmo\/platform\/spatial\/context/);
 });
+
+test("role enforcement is server-side and employee grants are tenant-scoped",()=>{
+ const access=readFileSync(new URL("../app/luximmo-platform/access-control.js",import.meta.url),"utf8");
+ const service=readFileSync(new URL("../app/luximmo-platform/service.js",import.meta.url),"utf8");
+ const adminDesk=readFileSync(new URL("../app/private/luximmo-data-governance.html",import.meta.url),"utf8");
+ assert.match(access,/luximmo_user_role_assignments/);
+ assert.match(access,/luximmo_role_permissions/);
+ assert.match(access,/expires_at IS NULL OR a.expires_at>NOW\(\)/);
+ assert.match(service,/requirePermission\("sync.run"\)/);
+ assert.match(service,/requirePermission\("source.read"\)/);
+ assert.match(service,/router.post\("\/roles\/assign",requireAdmin/);
+ assert.match(adminDesk,/employee role assignment/i);
+});
