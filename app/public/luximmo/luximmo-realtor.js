@@ -97,6 +97,7 @@
     .lux-r-form{display:flex;gap:8px;margin-top:13px}
     .lux-r-form input{min-width:0;flex:1;border:1px solid #d7dfd9;border-radius:9px;padding:12px;font-size:11px;background:white;color:#142d35}
     .lux-r-form button{border:0;border-radius:9px;background:#102b35;color:white;padding:0 15px;font-size:10px;font-weight:700;cursor:pointer}
+    .lux-r-form .lux-r-voice{border:1px solid #b8c8c0;background:#e8eee8;color:#18333a;border-radius:9px;padding:0 10px;cursor:pointer}
     .lux-r-foot{padding:11px 16px;border-top:1px solid #dfe4df;background:#fff;color:#7a8988;font-size:9px;line-height:1.5}
     .lux-r-cards{display:grid;gap:8px}
     .lux-r-card{border:1px solid #dfe4df;border-radius:10px;background:#fff;padding:12px}
@@ -151,7 +152,7 @@
   let locale = "en";
   let chat = [];
   let serviceStatus = "unverified";
-  const API_URL = "https://atelje-gea-jarviser.onrender.com/api/jarviser-realtor/chat";
+  const API_URL = "/api/ai/chat";
   const tabViews = ["chat","clients","agents","market","operations"];
   const t = () => copy[locale];
   const tabs = panel.querySelector(".lux-r-tabs");
@@ -162,7 +163,7 @@
     return '<div class="lux-r-cards">'+data.items.map(item=>'<article class="lux-r-card"><strong>'+item+'</strong><p>Planned capability. Requires its data source, workflow and access controls before production use.</p><span class="lux-r-tag">PLANNED / NOT CONNECTED</span></article>').join("")+'</div>';
   }
   function drawChat() {
-    view.innerHTML = '<div class="lux-r-promptrow">'+t().prompts.map((p,i)=>'<button class="lux-r-prompt" type="button" data-prompt="'+i+'">'+p+'</button>').join("")+'</div><div class="lux-r-chat" id="lux-r-chat"></div><form class="lux-r-form" id="lux-r-form"><input id="lux-r-input" maxlength="700" autocomplete="off" placeholder="'+t().placeholder+'"><button type="submit">'+t().send+'</button></form>';
+    view.innerHTML = '<div class="lux-r-promptrow">'+t().prompts.map((p,i)=>'<button class="lux-r-prompt" type="button" data-prompt="'+i+'">'+p+'</button>').join("")+'</div><div class="lux-r-chat" id="lux-r-chat"></div><form class="lux-r-form" id="lux-r-form"><input id="lux-r-input" maxlength="700" autocomplete="off" placeholder="'+t().placeholder+'"><button type="button" class="lux-r-voice" id="lux-r-mic" aria-label="Voice input" title="Voice input">🎙</button><button type="button" class="lux-r-voice" id="lux-r-speak" aria-label="Read answer aloud" title="Read answer aloud">◖))</button><button type="submit">'+t().send+'</button></form>';
     const history = view.querySelector("#lux-r-chat");
     chat.forEach(item=>{
       const node=document.createElement("div"); node.className="lux-r-msg "+item.role;
@@ -198,7 +199,7 @@
       const response=await fetch(API_URL,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({message:question,locale,messages:history}),
+        body:JSON.stringify({message:question,locale,messages:history,domain:"LUXIMMO_REALTOR"}),
         cache:"no-store"
       });
       const payload=await response.json().catch(()=>({}));
@@ -221,6 +222,25 @@
     if(box) box.scrollTop=box.scrollHeight;
   }
 
+  let voiceRecognition=null;
+  document.addEventListener("click",event=>{
+    if(event.target.closest("#lux-r-mic")){
+      const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!Recognition){chat.push({role:"assistant",text:locale==="ru"?"Голосовой ввод не поддерживается этим браузером.":"Voice input is not supported by this browser."});renderTab();return;}
+      try{
+        if(voiceRecognition)voiceRecognition.abort();
+        voiceRecognition=new Recognition();voiceRecognition.lang=locale==="ru"?"ru-RU":"en-US";voiceRecognition.interimResults=false;voiceRecognition.maxAlternatives=1;
+        voiceRecognition.onresult=event=>{const input=view.querySelector("#lux-r-input");if(input){input.value=event.results[0][0].transcript;view.querySelector("#lux-r-form").requestSubmit();}};
+        voiceRecognition.onerror=()=>{chat.push({role:"assistant",text:locale==="ru"?"Не удалось распознать речь. Проверьте разрешение микрофона.":"Speech recognition failed. Check microphone permission."});renderTab();};
+        voiceRecognition.start();
+      }catch(error){chat.push({role:"assistant",text:String(error.message||"Voice input unavailable")});renderTab();}
+    }
+    if(event.target.closest("#lux-r-speak")){
+      const latest=[...chat].reverse().find(item=>item.role==="assistant");
+      if(!latest||!window.speechSynthesis||!window.SpeechSynthesisUtterance){chat.push({role:"assistant",text:locale==="ru"?"Голосовой вывод недоступен.":"Voice output is unavailable."});renderTab();return;}
+      window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(latest.text);utterance.lang=locale==="ru"?"ru-RU":"en-US";window.speechSynthesis.speak(utterance);
+    }
+  });
   launcher.addEventListener("click",()=>{panel.classList.add("open");launcher.setAttribute("aria-expanded","true");});
   panel.querySelector(".lux-r-close").addEventListener("click",()=>{panel.classList.remove("open");launcher.setAttribute("aria-expanded","false");launcher.focus();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");launcher.setAttribute("aria-expanded","false");}});
