@@ -111,10 +111,11 @@ export function analyzeArchitecture(architecture) {
   }
   const unique = [...byKey.keys()];
   const tokenSimilarity = (left, right) => {
-    const a = new Set(left.split(" ").filter(Boolean));
-    const b = new Set(right.split(" ").filter(Boolean));
-    const intersection = [...a].filter(token => b.has(token)).length;
-    return intersection / Math.max(1, new Set([...a, ...b]).size);
+    const a = left.split(" ").map(token => token.endsWith("ies") ? token.slice(0, -3) + "y" : token.endsWith("s") && token.length > 3 ? token.slice(0, -1) : token);
+    const b = right.split(" ").map(token => token.endsWith("ies") ? token.slice(0, -3) + "y" : token.endsWith("s") && token.length > 3 ? token.slice(0, -1) : token);
+    const setA = new Set(a), setB = new Set(b);
+    const intersection = [...setA].filter(token => setB.has(token)).length;
+    return intersection / Math.max(1, new Set([...setA, ...setB]).size);
   };
   for (let i = 0; i < unique.length; i++) for (let j = i + 1; j < unique.length; j++) {
     const a = unique[i], b = unique[j];
