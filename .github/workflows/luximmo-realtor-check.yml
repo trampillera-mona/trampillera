@@ -1,4 +1,4 @@
-name: LUXIMMO Realtor frontend checks
+name: LUXIMMO Public Portal and Workspace checks
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - feat/nextimmo-international-marketplace-foundation
       - feat/luximmo-cinderella-reactive-workspace
       - feat/luximmo-multiwindow-workspaces-v2
+      - feat/luximmo-public-home-v3
   pull_request:
     branches:
       - main
@@ -19,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check public portal JavaScript syntax
+        run: node --check app/public/luximmo/luximmo-public.js && node --check app/public/luximmo/luximmo-discovery.js
       - name: Check Realtor panel JavaScript syntax
         run: node --check app/public/luximmo/luximmo-realtor.js
       - name: Check local decision tools
@@ -31,11 +34,13 @@ jobs:
         run: test -f app/public/luximmo/workspace.html && grep -q 'luximmo-workspaces.js' app/public/luximmo/workspace.html
       - name: Verify public page loads the panel
         run: grep -q 'src="/luximmo/luximmo-realtor.js"' app/public/luximmo/index.html
-      - name: Verify local tools and feature catalogue
-        run: grep -q 'id="capabilities"' app/public/luximmo/index.html && grep -q 'src="/luximmo/luximmo-tools.js"' app/public/luximmo/index.html
+      - name: Verify separate internal tools page
+        run: test -f app/public/luximmo/internal-tools.html && grep -q 'id="capabilities"' app/public/luximmo/internal-tools.html && grep -q 'luximmo-tools.js' app/public/luximmo/internal-tools.html
+      - name: Verify public discovery route
+        run: test -f app/public/luximmo/discover.html && grep -q 'LIVE INVENTORY' app/public/luximmo/discover.html
       - name: Verify LUXIMMO brand is present
         run: grep -q 'LUXIMMO' app/public/luximmo/index.html
       - name: Verify honest runtime status is visible
         run: grep -q 'AI SERVICE NOT VERIFIED' app/public/luximmo/luximmo-realtor.js
       - name: Run LUXIMMO feature coverage checks
-        run: node --test scripts/luximmo-feature-audit.test.mjs
+        run: node --test scripts/luximmo-feature-audit.test.mjs scripts/luximmo-public-home.test.mjs
