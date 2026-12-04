@@ -1,0 +1,23 @@
+name: OLAMAQ v0.5 Architecture Import Tests
+on:
+  push:
+    branches: [feat/olamaq-architecture-import-v0.5]
+    paths:
+      - 'olamaq-3d-preview-v0-5/**'
+      - '.github/workflows/olamaq-v05-tests.yml'
+  pull_request:
+    paths:
+      - 'olamaq-3d-preview-v0-5/**'
+      - '.github/workflows/olamaq-v05-tests.yml'
+jobs:
+  architecture-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: olamaq-3d-preview-v0-5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
