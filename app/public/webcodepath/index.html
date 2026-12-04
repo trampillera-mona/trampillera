@@ -15,6 +15,30 @@
 @media(max-width:950px){.links{gap:14px}.links a{font-size:11px}.search-grid{grid-template-columns:repeat(2,1fr)}.search-grid .btn{grid-column:span 2}.market-grid{grid-template-columns:1fr 1fr}.market:first-child{grid-row:auto;min-height:300px}.market:nth-child(4),.market:nth-child(5){grid-column:auto}.workspace-layout{grid-template-columns:220px 1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.shell{width:min(100% - 32px,1240px)}.topline .shell{font-size:9px}.topline .shell span:last-child{display:none}.nav{height:66px}.links{display:none}.menu{display:block}.navtools .btn{display:none}.brand{min-width:0}.brandname{font-size:17px}.hero{min-height:580px}.hero-inner{padding:78px 0 115px}.hero h1{font-size:46px}.hero p{font-size:14px}.search-wrap{margin-top:-42px}.search-card{padding:17px}.search-title span{display:none}.search-grid{grid-template-columns:1fr 1fr}.search-grid .field:first-child{grid-column:span 2}.section{padding:68px 0}.section-head{display:block}.section-head p{margin-top:15px}.market-grid{grid-template-columns:1fr 1fr;gap:10px}.market:first-child{grid-column:span 2;min-height:290px}.market:nth-child(n+2){min-height:180px}.market-copy{left:15px;right:12px;bottom:15px}.market-copy h3{font-size:18px}.workspace{padding:65px 0}.workspace-layout{grid-template-columns:1fr}.workspace-aside{position:static;padding:20px}.workspace-tabs{display:flex;overflow:auto;gap:6px}.workspace-tabs button{white-space:nowrap}.panel-top{padding:18px}.panel-content{padding:19px}.panel-content h4{font-size:22px}.module-grid{grid-template-columns:1fr}.trust{padding:65px 0}.trust-grid{gap:18px}.statement-inner{display:block}.statement p{margin-top:20px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:span 2}.legal{display:block;line-height:1.8}.mobile-links.open{display:grid;position:absolute;top:66px;left:0;right:0;background:#fff;padding:16px 24px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);gap:15px}.mobile-links a{font-size:13px;padding:5px 0}}
 @media(max-width:390px){.hero h1{font-size:39px}.search-grid{grid-template-columns:1fr}.search-grid .field:first-child,.search-grid .btn{grid-column:auto}.market-grid{grid-template-columns:1fr}.market:first-child{grid-column:auto}.market:nth-child(n){min-height:190px}.trust-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}}
+
+/* NEXTIMMO theme system: accessible, persisted day/night modes */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e7eeec;--muted:#a3b3b0;--paper:#101b20;--white:#17272d;--line:#2b4148;--teal:#76bdb3;--teal2:#203d3b;--dark:#08171d;--dark2:#132c34;--shadow:0 18px 55px rgba(0,0,0,.32)}
+:root[data-theme="dark"] .header{background:rgba(17,31,37,.96)}
+:root[data-theme="dark"] .links{color:#bdcbc8}
+:root[data-theme="dark"] .lang,:root[data-theme="dark"] .btn-light{background:#1a3037;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .search-card,:root[data-theme="dark"] .workspace-panel,:root[data-theme="dark"] .module{background:#17272d;border-color:var(--line)}
+:root[data-theme="dark"] .workspace{background:#0d1b20}
+:root[data-theme="dark"] .trust{background:#14242a}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{background:#102027;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .field label{color:#a7b8b5}
+:root[data-theme="dark"] .notice{background:#2a2a22;color:#e2d9c5;border-color:#b99c66}
+:root[data-theme="dark"] .window-status{background:#203d3b;color:#a9ded4}
+:root[data-theme="dark"] .mobile-links.open{background:#14242a;border-color:var(--line)}
+:root[data-theme="dark"] .menu{color:var(--ink)}
+:root[data-theme="dark"] .panel-top{border-color:var(--line)}
+:root[data-theme="dark"] .trust-item{border-color:var(--line)}
+:root[data-theme="dark"] .hero:before{filter:brightness(.78)}
+.theme-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;transition:background .2s,border-color .2s}
+.theme-toggle:hover{background:var(--teal2);border-color:var(--teal)}
+.theme-toggle:focus-visible{outline:3px solid #b99558;outline-offset:3px}
+.theme-toggle .theme-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -22,7 +46,7 @@
 <header class="header"><div class="shell nav">
 <a class="brand" href="#home" aria-label="NEXTIMMO home"><span class="brandmark"><span>N</span></span><span class="brandname">NEXTIMMO<small>INTERNATIONAL REALTY</small></span></a>
 <nav class="links" aria-label="Main navigation"><a href="#markets" data-i="markets">Markets</a><a href="#workspace" data-i="workspace">Platform</a><a href="#approach" data-i="approach">Our approach</a><a href="#contact" data-i="contact">Contact</a></nav>
-<div class="navtools"><select class="lang" id="language" aria-label="Select language"><option value="EN">EN</option><option value="RU">RU</option><option value="DE">DE</option><option value="FR">FR</option><option value="ES">ES</option><option value="IT">IT</option><option value="PT">PT</option><option value="NL">NL</option><option value="PL">PL</option><option value="SR">SR</option><option value="ZH">中文</option><option value="AR">العربية</option></select><a class="btn btn-dark" href="#contact" data-i="partner">Become a partner ↗</a></div>
+<div class="navtools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span aria-hidden="true" id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Switch to dark mode</span></button><select class="lang" id="language" aria-label="Select language"><option value="EN">EN</option><option value="RU">RU</option><option value="DE">DE</option><option value="FR">FR</option><option value="ES">ES</option><option value="IT">IT</option><option value="PT">PT</option><option value="NL">NL</option><option value="PL">PL</option><option value="SR">SR</option><option value="ZH">中文</option><option value="AR">العربية</option></select><a class="btn btn-dark" href="#contact" data-i="partner">Become a partner ↗</a></div>
 <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div class="mobile-links" id="mobileLinks"><a href="#markets">Markets</a><a href="#workspace">Platform</a><a href="#approach">Our approach</a><a href="#contact">Contact</a><a href="#contact">Become a partner ↗</a></div>
 </div></header>
@@ -72,6 +96,16 @@ development:{title:"Development workspace",head:"From land to delivery.",desc:"A
 management:{title:"Property operations",head:"Care for the whole asset.",desc:"Bring operational records, maintenance, inspections and service-provider coordination into a clear property management workflow.",items:[["Asset records","Property, unit and equipment context."],["Maintenance","Requests, assignments and completion evidence."],["Inspections","Dated reports, findings and follow-up actions."],["Service network","Coordinate qualified local service partners."]]},
 spatial:{title:"Spatial experiences",head:"Understand the space.",desc:"A future-ready spatial layer for floor plans, panoramas, 360-degree tours and HOPPER-powered 3D experiences when connected and verified.",items:[["Floor plans","Organised plans and room-level information."],["360° experiences","Immersive media with clear capture context."],["HOPPER spatial layer","Building, floor and unit relationships."],["Digital twins","Spatial models labelled by evidence and version."]]}
 };
+const themeToggle=document.getElementById("themeToggle");
+const themeIcon=document.getElementById("themeIcon");
+const themeLabel=document.getElementById("themeLabel");
+const themeMeta=document.querySelector('meta[name="theme-color"]');
+const systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+let activeTheme="light";
+try{activeTheme=localStorage.getItem("nextimmo-theme")|| (systemDark?"dark":"light")}catch(_){activeTheme=systemDark?"dark":"light"}
+function applyTheme(theme){activeTheme=theme;document.documentElement.dataset.theme=theme;const dark=theme==="dark";themeIcon.textContent=dark?"☀":"☾";themeLabel.textContent=dark?"Switch to day mode":"Switch to night mode";themeToggle.setAttribute("aria-label",themeLabel.textContent);themeToggle.title=themeLabel.textContent;themeToggle.setAttribute("aria-pressed",String(dark));if(themeMeta)themeMeta.setAttribute("content",dark?"#101b20":"#102b35");}
+applyTheme(activeTheme);
+themeToggle.addEventListener("click",()=>{const next=activeTheme==="dark"?"light":"dark";applyTheme(next);try{localStorage.setItem("nextimmo-theme",next)}catch(_){}});
 const language=document.getElementById("language");
 language.addEventListener("change",()=>{const c=language.value;document.documentElement.lang=({EN:"en",RU:"ru",DE:"de",FR:"fr",ES:"es",IT:"it",PT:"pt",NL:"nl",PL:"pl",SR:"sr",ZH:"zh-CN",AR:"ar"}[c]||"en");document.documentElement.dir=c==="AR"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(copy[c]&&copy[c][k])el.innerHTML=copy[c][k];else if(copy.EN[k])el.innerHTML=copy.EN[k]});});
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));const key=btn.dataset.tab,t=tabs[key];document.getElementById("panelTitle").textContent=t.title;document.getElementById("panelHeadline").textContent=t.head;document.getElementById("panelDescription").textContent=t.desc;document.querySelector(".panel-top small").textContent="ACTIVE WORKSPACE / "+String(Object.keys(tabs).indexOf(key)+1).padStart(2,"0");document.getElementById("moduleGrid").innerHTML=t.items.map(([a,b])=>'<div class="module"><b>'+a+'</b><span>'+b+'</span><span class="mini">PLANNED WORKSPACE</span></div>').join("");}));
