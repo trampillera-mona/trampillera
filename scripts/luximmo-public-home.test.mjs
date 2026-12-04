@@ -21,7 +21,7 @@ test("public homepage presents customer journeys rather than internal admin tool
 test("public navigation opens independent customer and professional pages", () => {
   assert.match(home,/discover\.html\?intent=BUY" target="_blank"/);
   assert.match(home,/workspace\.html\?view=contact" target="_blank"/);
-  assert.match(homeApp,/window\.open\("/luximmo\/discover\.html/);
+  assert.ok(homeApp.includes('window.open("/luximmo/discover.html'));
 });
 
 test("search criteria are carried into a separate discovery workspace", () => {
