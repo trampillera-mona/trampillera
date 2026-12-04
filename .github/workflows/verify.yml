@@ -117,20 +117,20 @@ jobs:
           curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/market?geo=RS | jq -e '.items == []'
           LUXIMMO_UNAUTH_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/luximmo/platform/sources)
           test "$LUXIMMO_UNAUTH_STATUS" = "403"
-          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources | jq -e '.items | length >= 5'
-          PROPERTY_IMPORT=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"licensed-listing-feeds","items":[{"source_record_id":"CI-LUX-0001","title":"CI placeholder property","transaction_type":"SALE","country_code":"RS","latitude":null,"longitude":null,"asking_price":null,"currency":null,"area_sqm":null,"bedrooms":null,"bathrooms":null,"location_precision":"UNKNOWN","attributes":{},"media":[]}]}' http://127.0.0.1:3000/api/luximmo/platform/properties/import)
-          printf '%s' "$PROPERTY_IMPORT" | jq -e '.imported == 1 and .items[0].verification_status == "UNVERIFIED" and .items[0].publication_status == "DRAFT" and .items[0].rights_status == "UNCONFIRMED"'
-          curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/properties?country=RS | jq -e '.items == []'
 
-          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/roles | jq -e '.items | length >= 8'
-          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/luximmo/data-governance/ | grep -q 'DATA GOVERNANCE DESK'
-          curl --fail --silent http://127.0.0.1:3000/luximmo/spatial.html | grep -q 'luximmo-osm-context-points'
 
           CSRF_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$CSRF_STATUS" = "403"
           MISSING_ORIGIN_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$MISSING_ORIGIN_STATUS" = "403"
           curl --fail --silent -c /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"password":"ci-temporary-admin-password-123"}' http://127.0.0.1:3000/api/auth/login
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources | jq -e '.items | length >= 5'
+          PROPERTY_IMPORT=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"licensed-listing-feeds","items":[{"source_record_id":"CI-LUX-0001","title":"CI placeholder property","transaction_type":"SALE","country_code":"RS","latitude":null,"longitude":null,"asking_price":null,"currency":null,"area_sqm":null,"bedrooms":null,"bathrooms":null,"location_precision":"UNKNOWN","attributes":{},"media":[]}]}' http://127.0.0.1:3000/api/luximmo/platform/properties/import)
+          printf '%s' "$PROPERTY_IMPORT" | jq -e '.imported == 1 and .items[0].verification_status == "UNVERIFIED" and .items[0].publication_status == "DRAFT" and .items[0].rights_status == "UNCONFIRMED"'
+          curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/properties?country=RS | jq -e '.items == []'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/roles | jq -e '.items | length >= 8'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/luximmo/data-governance/ | grep -q 'DATA GOVERNANCE DESK'
+          curl --fail --silent http://127.0.0.1:3000/luximmo/spatial.html | grep -q 'luximmo-osm-context-points'
           echo "CI: verify JARVISER source registry, capture, evidence review and claim provenance"
           SOURCE_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"ci.jarviser.target","publisherName":"CI Target Source","canonicalUrl":"https://example.com/ci-target","sourceType":"WEB_PAGE","accessBasis":"USER_PROVIDED","trustTier":"UNASSESSED","languageCode":"en","refreshAfterHours":24}' http://127.0.0.1:3000/api/control/jarviser/sources)
           TARGET_SOURCE_ID=$(printf '%s' "$SOURCE_JSON" | jq -r '.item.id')
