@@ -36,6 +36,12 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
 #connection-list,#experiment-list{padding-left:16px;margin:6px 0;color:#a9c6d9;line-height:1.55}#experiment-notes{width:100%;min-height:48px;resize:vertical;background:#06111d;color:#e8f4ff;border:1px solid #31516b;border-radius:7px;padding:7px;font:10px ui-monospace,monospace}
 .port-help{color:#75d8f5;font-size:10px}.lab-panel .tiny{font-size:9px;color:#7594aa}
 @media(max-width:760px){.lab-panel{top:auto;bottom:58px;right:10px;width:min(290px,calc(100vw - 20px));max-height:31vh;padding:9px}.lab-panel h2{font-size:10px}.lab-panel p{margin:3px 0 6px}.lab-row{margin:4px 0}.lab-status{margin:5px 0;padding:5px}#experiment-notes{min-height:34px}}
+
+.intelligence-section{margin-top:12px;padding-top:10px;border-top:1px solid #31516b}
+.intelligence-section h3{margin:0 0 7px;color:#8deaff;font-size:10px;letter-spacing:.1em}
+.intelligence-section select{width:100%;padding:7px;background:#06111d;color:#e8f4ff;border:1px solid #31516b;border-radius:7px;font:10px ui-monospace,monospace}
+.intelligence-output{padding:7px;margin:7px 0;border:1px solid #31516b;border-radius:7px;color:#a9c6d9;line-height:1.45;white-space:pre-wrap}
+.intelligence-section ul{padding-left:16px;margin:6px 0;color:#a9c6d9;line-height:1.5}
 </style>
 </head>
 <body>
@@ -75,6 +81,18 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
   <div class="lab-row"><button id="record-experiment" type="button">RECORD EXPERIMENT</button></div>
   <ul id="experiment-list"><li>No local experiment records</li></ul>
   <p class="tiny">VISUAL ONLY · SIMULATION ONLY · Local browser records are not an immutable audit log.</p>
+  <section class="intelligence-section" aria-label="Configuration intelligence">
+    <h3>CONFIGURATION INTELLIGENCE / 0.4</h3>
+    <p class="tiny">Deterministic heuristic analysis of declared visual capabilities. Not a runtime or performance test.</p>
+    <select id="analysis-objective" aria-label="Analysis objective">
+      <option value="HYBRID">HYBRID</option><option value="EDGE">EDGE</option><option value="SPEED">SPEED</option><option value="SECURITY">SECURITY</option><option value="AUTONOMOUS">AUTONOMOUS</option><option value="DISTRIBUTED">DISTRIBUTED</option><option value="QUANTUM-RESEARCH">QUANTUM-RESEARCH</option>
+    </select>
+    <div class="lab-row"><button id="analyze-configuration" type="button">ANALYZE SCHEME</button><button id="set-baseline" type="button">SET BASELINE</button></div>
+    <div class="lab-row"><button id="compare-baseline" type="button">COMPARE WITH BASELINE</button><button id="apply-top-suggestion" type="button">APPLY TOP SUGGESTION</button></div>
+    <div id="intelligence-summary" class="intelligence-output" aria-live="polite">UNVERIFIED · No analysis run</div>
+    <ul id="intelligence-recommendations"><li>No recommendations yet</li></ul>
+    <div class="tiny">HEURISTIC RANKING ONLY · NO PERFORMANCE CLAIMS · LOCAL DATA ONLY</div>
+  </section>
 </aside>
 
 <div class="hud footer">STATUS: VISUAL SIMULATION ONLY · NO PHYSICAL QUANTUM COMPUTATION</div>
@@ -335,6 +353,102 @@ document.querySelector('#record-experiment').addEventListener('click',()=>{
  catch(error){compatibilityStatus.textContent='FAILED · Could not record locally: '+error.message;}
 });
 renderExperiments();
+
+
+// v0.4 Configuration Intelligence: deterministic analysis of declared metadata only.
+const objectiveWeights={
+ HYBRID:{energy:2,compute:3,memory:2,quantum:1,jarviser:2},
+ EDGE:{energy:1,compute:3,memory:1,quantum:0,jarviser:1},
+ SPEED:{energy:2,compute:4,memory:1,quantum:0,jarviser:1},
+ SECURITY:{energy:1,compute:1,memory:2,quantum:0,jarviser:3},
+ AUTONOMOUS:{energy:2,compute:2,memory:2,quantum:0,jarviser:4},
+ DISTRIBUTED:{energy:2,compute:3,memory:2,quantum:1,jarviser:2},
+ 'QUANTUM-RESEARCH':{energy:1,compute:2,memory:1,quantum:4,jarviser:2}
+};
+let lastIntelligenceRecommendations=[];
+function analyzeConfiguration(){
+ const objective=document.querySelector('#analysis-objective').value;
+ const weights=objectiveWeights[objective]||objectiveWeights.HYBRID;
+ const active=moduleRegistry.filter(entry=>entry.enabled);
+ const activeIds=new Set(active.map(entry=>entry.id));
+ const findings=[];
+ let score=100;
+ if(!activeIds.has('energy')){findings.push('Energy Core is disabled.');score-=18;}
+ if(!active.some(entry=>entry.id.startsWith('compute-'))){findings.push('No compute node is enabled.');score-=24;}
+ if(!activeIds.has('memory')){findings.push('Memory Core is disabled.');score-=12;}
+ if(!activeIds.has('jarviser')){findings.push('JARVISER Control is disabled.');score-=10;}
+ if(objective==='QUANTUM-RESEARCH'&&!activeIds.has('quantum')){findings.push('Quantum Interface is disabled for this research objective.');score-=16;}
+ const invalid=[];
+ connections.forEach((connection,index)=>{
+  const from=portDefinitions[connection.from.moduleId]?.output;
+  const to=portDefinitions[connection.to.moduleId]?.input;
+  if(!from||!to){invalid.push('Connection '+(index+1)+' has missing capability metadata.');return;}
+  if(!activeIds.has(connection.from.moduleId)||!activeIds.has(connection.to.moduleId))invalid.push('Connection '+(index+1)+' uses a disabled module.');
+  if(!from.includes(connection.type)||!to.includes(connection.type))invalid.push('Connection '+(index+1)+' violates declared port types.');
+ });
+ if(invalid.length){score-=Math.min(45,invalid.length*15);findings.push(...invalid);}
+ const edgeSet=new Set(connections.map(item=>item.from.moduleId+'>'+item.to.moduleId));
+ const candidates=[];
+ active.forEach(source=>{
+  const out=portDefinitions[source.id]?.output||[];
+  active.forEach(target=>{
+   if(source.id===target.id||edgeSet.has(source.id+'>'+target.id))return;
+   const input=portDefinitions[target.id]?.input||[];
+   const type=out.find(item=>input.includes(item));
+   if(!type)return;
+   let relevance=1;
+   if(objective==='SECURITY'&&(source.id==='jarviser'||target.id==='jarviser'))relevance+=3;
+   if(objective==='AUTONOMOUS'&&(source.id==='jarviser'||target.id==='jarviser'))relevance+=4;
+   if(objective==='QUANTUM-RESEARCH'&&(source.id==='quantum'||target.id==='quantum'))relevance+=4;
+   if(['EDGE','SPEED'].includes(objective)&&source.id.startsWith('compute-'))relevance+=2;
+   if(target.id==='memory')relevance+=weights.memory||0;
+   candidates.push({from:source.id,to:target.id,type,relevance});
+  });
+ });
+ candidates.sort((a,b)=>b.relevance-a.relevance||a.from.localeCompare(b.from)||a.to.localeCompare(b.to));
+ lastIntelligenceRecommendations=candidates.slice(0,4);
+ score=Math.max(0,Math.min(100,score));
+ const summary=document.querySelector('#intelligence-summary');
+ summary.textContent='HEURISTIC SCORE: '+score+'/100 · OBJECTIVE: '+objective+'\nACTIVE MODULES: '+active.length+'/8 · CONNECTIONS: '+connections.length+'\nDECLARED-RULE CHECK: '+(invalid.length?'ISSUES FOUND':'NO DECLARED-RULE ISSUES')+'\nRUNTIME / PERFORMANCE: UNVERIFIED\n'+(findings.length?findings.join('\n'):'No heuristic warnings for the selected objective.');
+ const list=document.querySelector('#intelligence-recommendations');
+ list.innerHTML='';
+ if(!lastIntelligenceRecommendations.length){list.innerHTML='<li>No additional compatible links suggested from current active modules.</li>';}
+ lastIntelligenceRecommendations.forEach((item,index)=>{
+  const li=document.createElement('li');
+  li.textContent=(index+1)+'. '+item.from+' → '+item.to+' · '+item.type+' · relevance '+item.relevance;
+  list.appendChild(li);
+ });
+ return {objective,score,activeModules:active.map(item=>item.id),connections:connections.map(item=>({from:item.from.moduleId,to:item.to.moduleId,type:item.type})),findings,recommendations:lastIntelligenceRecommendations};
+}
+document.querySelector('#analyze-configuration').addEventListener('click',analyzeConfiguration);
+document.querySelector('#set-baseline').addEventListener('click',()=>{
+ try{localStorage.setItem('olamaq.v04.baseline',JSON.stringify(currentConfiguration()));document.querySelector('#intelligence-summary').textContent='BASELINE SAVED LOCALLY · Browser storage only · No verification implied.';}
+ catch(error){document.querySelector('#intelligence-summary').textContent='FAILED · '+error.message;}
+});
+document.querySelector('#compare-baseline').addEventListener('click',()=>{
+ try{
+  const raw=localStorage.getItem('olamaq.v04.baseline');if(!raw)throw new Error('Set a baseline first');
+  const baseline=JSON.parse(raw),current=currentConfiguration();
+  const baseModules=new Map((baseline.modules||[]).map(item=>[item.id,item.enabled]));
+  const currentModules=new Map(current.modules.map(item=>[item.id,item.enabled]));
+  const changes=[];
+  current.modules.forEach(item=>{if(baseModules.get(item.id)!==item.enabled)changes.push(item.id+': '+(baseModules.get(item.id)?'ON':'OFF')+' → '+(item.enabled?'ON':'OFF'));});
+  const key=item=>item.from.moduleId+'>'+item.to.moduleId+':'+item.type;
+  const before=new Set((baseline.connections||[]).map(key)),after=new Set(current.connections.map(key));
+  const added=[...after].filter(item=>!before.has(item)),removed=[...before].filter(item=>!after.has(item));
+  document.querySelector('#intelligence-summary').textContent='LOCAL STRUCTURAL COMPARISON\nMODULE CHANGES: '+(changes.join('; ')||'none')+'\nCONNECTIONS ADDED: '+(added.join(', ')||'none')+'\nCONNECTIONS REMOVED: '+(removed.join(', ')||'none')+'\nPERFORMANCE DELTA: NOT MEASURED · UNVERIFIED';
+ }catch(error){document.querySelector('#intelligence-summary').textContent='UNVERIFIED · '+error.message;}
+});
+document.querySelector('#apply-top-suggestion').addEventListener('click',()=>{
+ const suggestion=lastIntelligenceRecommendations[0];
+ if(!suggestion){document.querySelector('#intelligence-summary').textContent='UNVERIFIED · Analyze the current scheme first; no suggestion is available.';return;}
+ const source=portDefinitions[suggestion.from]?.output||[],target=portDefinitions[suggestion.to]?.input||[];
+ if(!source.includes(suggestion.type)||!target.includes(suggestion.type)){document.querySelector('#intelligence-summary').textContent='UNVERIFIED · Suggestion no longer matches declared metadata.';return;}
+ connections.push({from:{moduleId:suggestion.from,direction:'output'},to:{moduleId:suggestion.to,direction:'input'},type:suggestion.type,line:null});
+ redrawConnections();
+ compatibilityStatus.textContent='DESIGNED · Suggested visual connection added. Runtime compatibility remains UNVERIFIED.';
+ analyzeConfiguration();
+});
 
 let pointerStart=null;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
