@@ -89,4 +89,4 @@
 
 ## Current release boundary
 
-The current release is an international brand/front-end foundation with local browser tools and a JARVISER integration point. It is not yet a live multi-country property marketplace or a connected agency CRM. The next delivery increments should be: (1) listing schema and verified inventory ingestion, (2) search/filter/map and saved-search accounts, (3) agency CRM/lead pipeline with tenant isolation, (4) market data and valuation evidence, (5) media/spatial integrations, then (6) regulated finance/registry and portal partners.
+The current release is an international brand/front-end foundation with local browser tools and a JARVISER integration point. There is no live property inventory. It is not yet a live multi-country property marketplace or a connected agency CRM. The next delivery increments should be: (1) listing schema and verified inventory ingestion, (2) search/filter/map and saved-search accounts, (3) agency CRM/lead pipeline with tenant isolation, (4) market data and valuation evidence, (5) media/spatial integrations, then (6) regulated finance/registry and portal partners.
