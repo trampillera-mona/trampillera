@@ -206,7 +206,7 @@
         throw new Error(payload.code||payload.error||"JARVISER_MODEL_UNAVAILABLE");
       }
       serviceStatus="active";
-      const route=payload.provider&&payload.model?"\\n\\nModel route: "+payload.provider+" / "+payload.model+" · output not independently verified.":"\\n\\nModel output not independently verified.";
+      const route=payload.provider&&payload.model?"\n\nModel route: "+payload.provider+" / "+payload.model+" · output not independently verified.":"\n\nModel output not independently verified.";
       chat[answerIndex].text=payload.reply.trim()+route;
     } catch(error) {
       serviceStatus="unavailable";
