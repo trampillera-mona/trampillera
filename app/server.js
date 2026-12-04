@@ -24,6 +24,7 @@ import path from "node:path";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { createLuximmoIngestionService } from "./luximmo-ingestion-service.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -366,6 +367,30 @@ function validateBody(fields) {
     next();
   };
 }
+
+const luximmoIngestion = createLuximmoIngestionService({ workerPath: path.join(__dirname, "luximmo-ingestion-worker.js") });
+app.get("/api/luximmo/ingestion/status", requireAdmin, (_req,res) => {
+  res.set("Cache-Control","no-store");
+  res.json(luximmoIngestion.status());
+});
+app.post("/api/luximmo/ingestion/jobs", requireAdmin, asyncRoute(async (req,res) => {
+  const payload=req.body?.payload;
+  if(!payload || typeof payload!=="object" || Array.isArray(payload)) return res.status(400).json({error:"A JSON-LD object or array payload is required."});
+  const sourceName=clean(req.body?.sourceName,120);
+  const sourceUrl=clean(req.body?.sourceUrl,2048);
+  if(sourceUrl){let parsed;try{parsed=new URL(sourceUrl);}catch{} if(!parsed || !["http:","https:"].includes(parsed.protocol) || parsed.username || parsed.password) return res.status(400).json({error:"Source URL must be a valid HTTP(S) URL without embedded credentials."});}
+  try {
+    const job=luximmoIngestion.enqueue(payload,{sourceName,sourceUrl});
+    res.status(202).json({job,message:"Queued for isolated parsing. Records remain unverified and are not published or persisted."});
+  } catch(error) { res.status(error.statusCode||400).json({error:error.message}); }
+}));
+app.get("/api/luximmo/ingestion/jobs/:id", requireAdmin, (req,res) => {
+  const job=luximmoIngestion.get(req.params.id);
+  if(!job) return res.sendStatus(404);
+  res.set("Cache-Control","no-store");
+  res.json({job});
+});
+app.get("/luximmo/ingestion/", requireAdmin, (_req,res) => res.sendFile(path.join(PUBLIC_DIR,"luximmo","ingestion.html")));
 
 app.get("/api/health", asyncRoute(async (_req,res) => {
   await pool.query("SELECT 1");
@@ -2097,6 +2122,7 @@ if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
 }
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
+  luximmoIngestion.stop();
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
   if(webCodePathFeedChild) webCodePathFeedChild.kill("SIGTERM");
   server.close(async()=>{await pool.end();process.exit(0);});
