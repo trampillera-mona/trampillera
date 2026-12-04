@@ -1980,7 +1980,7 @@
             ...columns.map((column) => property[column[0]]),
             'ILLUSTRATIVE_SAMPLE_NOT_VERIFIED'
           ].map(csvCell).join(','))
-        ].join('\\r\\n');
+        ].join('\r\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
