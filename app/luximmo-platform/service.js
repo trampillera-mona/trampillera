@@ -42,7 +42,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   try{
    const result=await fetchEurostatHousePriceIndex({geo});let written=0;
    for(const row of result.rows){
-    await pool.query("INSERT INTO luximmo_market_observations(source_id,indicator_key,geography_code,geography_name,period,value,unit,price_basis,methodology,observation_flags,dimensions,source_updated_at) VALUES($1,'HOUSE_PRICE_INDEX',$2,$2,$3,$4,$5,'INDEX','Eurostat quarterly house price index; not a per-square-metre price or individual sale price.',$6,$7::jsonb,NOW()) ON CONFLICT(source_id,indicator_key,geography_code,period,dimensions) DO UPDATE SET value=EXCLUDED.value,unit=EXCLUDED.unit,observation_flags=EXCLUDED.observation_flags,retrieved_at=NOW()",
+    await pool.query("INSERT INTO luximmo_market_observations(source_id,indicator_key,geography_code,geography_name,period,value,unit,price_basis,methodology,observation_flags,dimensions,source_updated_at) VALUES($1,'HOUSE_PRICE_INDEX',$2,$2,$3,$4,$5,'INDEX','Eurostat quarterly house price index; not a per-square-metre price or individual sale price.',$6,$7::jsonb,NULL) ON CONFLICT(source_id,indicator_key,geography_code,period,dimensions) DO UPDATE SET value=EXCLUDED.value,unit=EXCLUDED.unit,observation_flags=EXCLUDED.observation_flags,retrieved_at=NOW()",
      [sourceId,row.geographyCode,row.period,row.value,row.unit,clean(row.dimensions.obs_status||"",40),JSON.stringify(row.dimensions)]);
     written++;
    }
