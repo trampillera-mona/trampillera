@@ -4,7 +4,8 @@ import { createArchitectAssistantRouter } from "../jarviser-architect/router.js"
 const app = express();
 const port = Number(process.env.PORT || 10000);
 const allowedOrigins = new Set([
-  "https://atelje-gea-showcase.onrender.com"
+  "https://atelje-gea-showcase.onrender.com",
+  "https://realty.trampillera.com"
 ]);
 
 app.disable("x-powered-by");
@@ -32,9 +33,11 @@ app.get("/ready", (_req, res) => res.json({
   ok: true,
   service: "atelje-gea-jarviser",
   profile: "ATELJE_GEA",
+  profiles: ["ATELJE_GEA","LUXIMMO_REALTOR"],
   persistence: "disabled"
 }));
-app.use("/api/jarviser-architect", createArchitectAssistantRouter());
+app.use("/api/jarviser-architect", createArchitectAssistantRouter("atelje-gea"));
+app.use("/api/jarviser-realtor", createArchitectAssistantRouter("luximmo-realtor"));
 app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "The assistant service encountered an unexpected error." });
 });
