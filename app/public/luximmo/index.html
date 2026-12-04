@@ -138,4 +138,5 @@ $('feed-file').addEventListener('change',async e=>{const f=e.target.files&&e.tar
 $('download-report').addEventListener('click',()=>{if(!lastReport){toast('Inspect a JSON feed before exporting a report.');return}const blob=new Blob([JSON.stringify({reportVersion:'1.0',generatedAt:new Date().toISOString(),file:lastReport.file,totalRecords:lastReport.total,verification:'UNVERIFIED',publishing:'DISABLED',records:lastReport.inspected},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luximmo-feed-inspection.json';a.click();URL.revokeObjectURL(a.href);toast('Inspection report exported.')});
 })();
 </script>
+<script src="/luximmo/luximmo-realtor.js" defer></script>
 </body></html>
