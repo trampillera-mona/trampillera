@@ -68,7 +68,7 @@ jobs:
           done
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
           echo "CI checkpoint: migration count"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '18'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '19'
           echo "CI checkpoint: seeded video count"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM webcodepath_video_catalog WHERE active=TRUE"' | tr -d '\r' | grep -qx '11'
           echo "CI checkpoint: WEBCodePath video API"
@@ -90,7 +90,7 @@ jobs:
             sleep 2
           done
           echo "CI checkpoint: migration count"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '18'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '19'
           echo "CI checkpoint: empty organization assignments"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           curl --fail --silent http://127.0.0.1:3000/
@@ -112,11 +112,25 @@ jobs:
           curl --fail --silent -H 'Content-Type: application/json' -d '{"visitorId":"11111111-1111-4111-8111-111111111111","path":"/","source":"ci","medium":"test","campaign":""}' http://127.0.0.1:3000/api/analytics/visit | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
           curl --fail --silent http://127.0.0.1:3000/api/analytics/counter | jq -e '.visitors == 1 and .today == 1 and .pageviews == 1'
           curl --fail --silent http://127.0.0.1:3000/api/platform/status | jq -e '.status == "available" and .scope == "application_and_postgresql_registry" and .externalIntegrations == "UNKNOWN" and .providerConnectivity == "UNKNOWN"'
+          echo "CI: verify LUXIMMO data platform registry and public read boundaries"
+          curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/status | jq -e '.scope == "LUXIMMO_DATA_PLATFORM" and .publishedVerifiedProperties == 0'
+          curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/market?geo=RS | jq -e '.items == []'
+          LUXIMMO_UNAUTH_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/luximmo/platform/sources)
+          test "$LUXIMMO_UNAUTH_STATUS" = "403"
+
+
           CSRF_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$CSRF_STATUS" = "403"
           MISSING_ORIGIN_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$MISSING_ORIGIN_STATUS" = "403"
           curl --fail --silent -c /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"password":"ci-temporary-admin-password-123"}' http://127.0.0.1:3000/api/auth/login
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources | jq -e '.items | length >= 5'
+          PROPERTY_IMPORT=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"licensed-listing-feeds","items":[{"source_record_id":"CI-LUX-0001","title":"CI placeholder property","transaction_type":"SALE","country_code":"RS","latitude":null,"longitude":null,"asking_price":null,"currency":null,"area_sqm":null,"bedrooms":null,"bathrooms":null,"location_precision":"UNKNOWN","attributes":{},"media":[]}]}' http://127.0.0.1:3000/api/luximmo/platform/properties/import)
+          printf '%s' "$PROPERTY_IMPORT" | jq -e '.imported == 1 and .items[0].verification_status == "UNVERIFIED" and .items[0].publication_status == "DRAFT" and .items[0].rights_status == "UNCONFIRMED"'
+          curl --fail --silent http://127.0.0.1:3000/api/luximmo/platform/properties?country=RS | jq -e '.items == []'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/roles | jq -e '.items | length >= 8'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/luximmo/data-governance/ | grep -q 'DATA GOVERNANCE DESK'
+          curl --fail --silent http://127.0.0.1:3000/luximmo/spatial.html | grep -q 'luximmo-osm-context-points'
           echo "CI: verify JARVISER source registry, capture, evidence review and claim provenance"
           SOURCE_JSON=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"ci.jarviser.target","publisherName":"CI Target Source","canonicalUrl":"https://example.com/ci-target","sourceType":"WEB_PAGE","accessBasis":"USER_PROVIDED","trustTier":"UNASSESSED","languageCode":"en","refreshAfterHours":24}' http://127.0.0.1:3000/api/control/jarviser/sources)
           TARGET_SOURCE_ID=$(printf '%s' "$SOURCE_JSON" | jq -r '.item.id')
@@ -191,6 +205,12 @@ jobs:
           LOGIN2_JSON=$(curl --fail --silent -c /tmp/ity-employee-two-cookies.txt -H 'Content-Type: application/json' -d "{\"email\":\"ci-teammate-two@example.test\",\"password\":\"$TEMP_PASSWORD2\"}" http://127.0.0.1:3000/api/auth/employee-login)
           printf '%s' "$LOGIN2_JSON" | jq -e '.mustChangePassword == true'
           curl --fail --silent -b /tmp/ity-employee-two-cookies.txt -c /tmp/ity-employee-two-cookies.txt -H 'Content-Type: application/json' -d '{"newPassword":"ci-test-personal-password-456"}' http://127.0.0.1:3000/api/auth/change-password
+          echo "CI: verify LUXIMMO employee role enforcement"
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"employeeId\":$EMPLOYEE2_ID,\"roleKey\":\"data_steward\",\"tenantKey\":\"platform\"}" http://127.0.0.1:3000/api/luximmo/platform/roles/assign | jq -e '.item.role_key == "data_steward"'
+          curl --fail --silent -b /tmp/ity-employee-two-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources | jq -e '.items | length >= 5'
+          EMPLOYEE_UNGRANTED_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' -b /tmp/ity-employee-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources)
+          test "$EMPLOYEE_UNGRANTED_STATUS" = "403"
+
           echo "CI: publish shared mission"
           MISSION_JSON=$(curl --silent --show-error -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"title\":\"CI cooperative mission\",\"description\":\"Verify the complete employee mission lifecycle in CI.\",\"category\":\"QA\",\"xpReward\":75,\"employeeIds\":[$EMPLOYEE_ID,$EMPLOYEE2_ID]}" http://127.0.0.1:3000/api/control/team/missions)
           echo "CI mission API response: $MISSION_JSON"

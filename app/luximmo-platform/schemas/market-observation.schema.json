@@ -1,0 +1,16 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://trampillera.com/schemas/luximmo/market-observation.schema.json",
+ "title":"LUXIMMO Market Observation","type":"object",
+ "required":["source","indicator_key","geography_code","period","value","unit","price_basis","retrieved_at"],
+ "properties":{
+  "source":{"type":"string"},"indicator_key":{"type":"string"},"geography_code":{"type":"string"},
+  "geography_name":{"type":"string"},"period":{"type":"string"},"value":{"type":"number"},
+  "unit":{"type":"string"},"currency":{"type":["string","null"],"pattern":"^[A-Z]{3}$"},
+  "price_basis":{"enum":["ASKING","TRANSACTION","RENT","INDEX","MACRO","NOT_APPLICABLE"]},
+  "sample_size":{"type":["integer","null"],"minimum":0},"methodology":{"type":"string"},
+  "observation_flags":{"type":"string"},"source_updated_at":{"type":["string","null"],"format":"date-time"},
+  "retrieved_at":{"type":"string","format":"date-time"}
+ },
+ "additionalProperties":false
+}

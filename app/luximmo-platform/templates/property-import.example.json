@@ -1,0 +1,7 @@
+{
+ "source":"agency-partner-demo","source_record_id":"AGENCY-000001","source_url":"https://partner.example/listings/AGENCY-000001",
+ "title":"Example apartment — replace with authorized source data","description":"","property_type":"APARTMENT","transaction_type":"SALE",
+ "country_code":"RS","country_name":"Serbia","region":"Pcinja District","locality":"Vranje","address_display":"Approximate location only",
+ "latitude":null,"longitude":null,"location_precision":"UNKNOWN","asking_price":null,"currency":"EUR","area_sqm":null,"bedrooms":null,"bathrooms":null,
+ "attributes":{},"verification_status":"UNVERIFIED","publication_status":"DRAFT","rights_status":"UNCONFIRMED","media":[]
+}
