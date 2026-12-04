@@ -53,3 +53,16 @@ test("professional workspaces remain separate from the public storefront", () =>
   assert.match(workspaceApp,/not a shared, multi-user CRM/i);
   assert.match(home,/workspace\.html\?view=agency" target="_blank"/);
 });
+
+test("LUXIMMO spatial intelligence is integrated into the public portal", () => {
+  const spatial = readFileSync(new URL("spatial.html", root), "utf8");
+  assert.ok(home.includes("/luximmo/spatial.html"));
+  assert.ok(spatial.includes("maplibre-gl@5.6.1"));
+  assert.ok(spatial.includes("tile.openstreetmap.org"));
+  assert.ok(spatial.includes("nominatim.openstreetmap.org"));
+  for (const region of ["Europe", "Middle East", "Americas", "Asia Pacific"]) assert.ok(spatial.includes(region));
+  assert.ok(spatial.includes("UNVERIFIED"));
+  assert.ok(spatial.includes("/luximmo/ingestion/"));
+  assert.equal(spatial.includes("Math.random("), false);
+  assert.equal(spatial.includes("unpkg.com"), false);
+});
