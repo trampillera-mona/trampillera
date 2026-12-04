@@ -124,6 +124,54 @@ export function analyzeCompatibility(snapshots) {
   return {overlaps,incompatible,heuristic:true,status:"UNVERIFIED"};
 }
 
+
+const DIMENSION_ORIENTATIONS = [
+  [0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]
+];
+
+/**
+ * Metadata-only cartridge envelope check.
+ * Dimensions must be measured from the source 3D mesh and expressed in mm.
+ * This does not replace collision, connector, latch, thermal or physical tests.
+ */
+export function analyzeModuleFit(input, bayId) {
+  const snapshot = normalizeSnapshot(input);
+  const bay = snapshot.nodes.find(node => node.id === bayId);
+  if (!bay) throw new Error(`Unknown module bay: ${bayId}`);
+  const envelope = bay.metadata?.envelopeDimensionsMm || bay.metadata?.innerDimensionsMm;
+  if (!Array.isArray(envelope) || envelope.length !== 3 || envelope.some(value => !Number.isFinite(value) || value <= 0)) {
+    throw new Error(`Module bay ${bayId} requires positive envelopeDimensionsMm [x,y,z].`);
+  }
+  const clearance = bay.metadata?.clearancePerSideMm ?? 0;
+  const clearances = Array.isArray(clearance) ? clearance : [clearance,clearance,clearance];
+  if (clearances.length !== 3 || clearances.some(value => !Number.isFinite(value) || value < 0)) {
+    throw new Error(`Module bay ${bayId} has invalid clearancePerSideMm.`);
+  }
+  const usable = envelope.map((value,index) => value - 2 * clearances[index]);
+  if (usable.some(value => value <= 0)) throw new Error(`Module bay ${bayId} has no usable envelope after clearance.`);
+  const modules = snapshot.nodes.filter(node => node.metadata?.cartridge === true).map(node => {
+    const dimensions = node.metadata?.dimensionsMm;
+    if (!Array.isArray(dimensions) || dimensions.length !== 3 || dimensions.some(value => !Number.isFinite(value) || value <= 0)) {
+      return {id:node.id,status:"UNKNOWN",reason:"Measured dimensionsMm are missing from the 3D mesh metadata."};
+    }
+    const orientation = DIMENSION_ORIENTATIONS.find(order =>
+      order.every((sourceAxis,targetAxis) => dimensions[sourceAxis] <= usable[targetAxis])
+    );
+    return orientation
+      ? {id:node.id,status:"FITS_DECLARED_ENVELOPE",orientation:orientation.map(index=>["x","y","z"][index]),dimensionsMm:dimensions,usableDimensionsMm:usable}
+      : {id:node.id,status:"DOES_NOT_FIT_DECLARED_ENVELOPE",dimensionsMm:dimensions,usableDimensionsMm:usable};
+  });
+  return {
+    status:"METADATA_CHECK_ONLY",
+    bayId,
+    declaredEnvelopeDimensionsMm:envelope,
+    clearancePerSideMm:clearances,
+    usableDimensionsMm:usable,
+    modules,
+    limitations:["Not a 3D mesh collision test.","A declared Three.js BoxGeometry envelope is not proof of physical internal clearance.","Connector, latch, cable, thermal and material clearances are not evaluated.","FIT status only means the supplied dimensions fit the declared rectangular envelope."]
+  };
+}
+
 export function suggestMissingComponents(input) {
   const snapshot=normalizeSnapshot(input);
   const existing=new Set(snapshot.nodes.map(n=>n.type));

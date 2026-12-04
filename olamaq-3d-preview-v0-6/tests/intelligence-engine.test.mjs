@@ -19,3 +19,54 @@ test("incompatible cross-project interfaces are detected",()=>{const a={project:
 test("missing-component suggestions are explicitly heuristic and unverified",()=>{const r=suggestMissingComponents({nodes:[{id:"api",type:"gateway"}]});assert.ok(r.length);assert.ok(r.every(x=>x.heuristic&&x.status==="UNVERIFIED"));});
 test("history is append-only and records snapshot hashes",()=>{const h=createHistory();h.append("created",base);h.append("updated",base);assert.equal(h.list().length,2);assert.equal(h.list()[0].sequence,1);assert.match(h.list()[0].snapshotHash,/^[a-f0-9]{64}$/);});
 test("report exports as valid JSON",()=>{const value={status:"UNVERIFIED",report:compareSnapshots(base,base)};assert.deepEqual(JSON.parse(exportReport(value)),value);});
+
+import { readFileSync } from "node:fs";
+import { analyzeModuleFit } from "../src/intelligence-engine.mjs";
+
+const integrationFixture = JSON.parse(readFileSync(new URL("./fixtures/jarviser-yandex-station.json", import.meta.url), "utf8"));
+
+test("JARVISER and Yandex Station candidate adds six modular cartridges",()=>{
+  const diff=compareSnapshots(integrationFixture.stationBaseline,integrationFixture.stationCandidate);
+  assert.equal(diff.nodes.added.length,6);
+  assert.deepEqual(diff.nodes.added.map(node=>node.id).sort(),[
+    "jarviser-core-cartridge","local-llm-cartridge","knowledge-ssd-cartridge",
+    "voice-engine-cartridge","vision-core-cartridge","network-bridge-cartridge"
+  ].sort());
+});
+
+test("JARVISER and Station share declared contracts without claiming runtime verification",()=>{
+  const result=analyzeCompatibility([integrationFixture.jarviser,integrationFixture.stationCandidate]);
+  assert.equal(result.overlaps.length,3);
+  assert.equal(result.incompatible.length,0);
+  assert.equal(result.status,"UNVERIFIED");
+});
+
+test("Station dependency analysis isolates the not-connected local Ollama runtime",()=>{
+  const result=analyzeDependencies(integrationFixture.stationCandidate);
+  assert.deepEqual(result.missingDependencies,[{nodeId:"local-llm-cartridge",dependency:"ollama-local-runtime"}]);
+  assert.equal(result.acyclic,true);
+  assert.equal(result.complete,false);
+});
+
+test("source-derived virtual OLLAMA cassette fits the nominal slot envelope; five concept cassettes remain UNKNOWN",()=>{
+  const result=analyzeModuleFit(integrationFixture.stationCandidate,"module-bay");
+  assert.equal(result.status,"METADATA_CHECK_ONLY");
+  assert.deepEqual(result.declaredEnvelopeDimensionsMm,[80,120,160]);
+  assert.deepEqual(result.usableDimensionsMm,[80,120,160]);
+  assert.equal(result.modules.length,6);
+  assert.equal(result.modules.find(module=>module.id==="local-llm-cartridge").status,"FITS_DECLARED_ENVELOPE");
+  assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").dimensionsMm,[47,82.5,117]);
+  assert.equal(result.modules.filter(module=>module.status==="UNKNOWN").length,5);
+});
+
+test("module fit analyzer checks all rotations against the clearance envelope",()=>{
+  const snapshot=JSON.parse(JSON.stringify(integrationFixture.stationCandidate));
+  const local=snapshot.nodes.find(node=>node.id==="local-llm-cartridge");
+  local.metadata.dimensionsMm=[154,74,114];
+  const vision=snapshot.nodes.find(node=>node.id==="vision-core-cartridge");
+  vision.metadata.dimensionsMm=[78,114,161];
+  const result=analyzeModuleFit(snapshot,"module-bay");
+  assert.equal(result.modules.find(module=>module.id==="local-llm-cartridge").status,"FITS_DECLARED_ENVELOPE");
+  assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").orientation,["y","z","x"]);
+  assert.equal(result.modules.find(module=>module.id==="vision-core-cartridge").status,"DOES_NOT_FIT_DECLARED_ENVELOPE");
+});
