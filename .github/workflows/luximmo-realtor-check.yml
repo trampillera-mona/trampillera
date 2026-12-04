@@ -1,0 +1,25 @@
+name: LUXIMMO Realtor frontend checks
+
+on:
+  push:
+    branches:
+      - feat/nextimmo-international-marketplace-foundation
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  realtor-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Realtor panel JavaScript syntax
+        run: node --check app/public/nextimmo/luximmo-realtor.js
+      - name: Verify public page loads the panel
+        run: grep -q 'src="/nextimmo/luximmo-realtor.js"' app/public/nextimmo/index.html
+      - name: Verify honest runtime status is visible
+        run: grep -q 'AI MODEL NOT CONNECTED' app/public/nextimmo/luximmo-realtor.js
