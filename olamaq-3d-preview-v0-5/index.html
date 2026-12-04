@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLAMAQ v0.5 | Architecture Import & Validation</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d2e;--panel2:#14253a;--line:#29415d;--cyan:#5edcf2;--amber:#f4bd67;--muted:#91a7bd;--text:#e8f2fa;--red:#ff7777;--green:#7ce0b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142b43 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.eyebrow{color:var(--cyan);font:11px ui-monospace,monospace;letter-spacing:.18em}.brand{font-size:clamp(20px,3vw,29px);font-weight:750;letter-spacing:.04em}.sub{color:var(--muted);margin-top:4px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;color:var(--cyan);font:11px ui-monospace,monospace}
+main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,36px) 50px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button,.button{background:#183149;color:var(--text);border:1px solid #315575;border-radius:8px;padding:9px 13px;font:600 12px inherit;cursor:pointer}button:hover{border-color:var(--cyan);background:#1c3d58}button.primary{background:#0c596b;border-color:#278ca0}button.warn{border-color:#8a6335;color:#ffd28d}
+input,textarea,select{width:100%;background:#091626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px ui-monospace,monospace}textarea{min-height:190px;resize:vertical}.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.2fr) minmax(280px,1fr);gap:14px}.panel{background:linear-gradient(160deg,#13243a,#0d1929);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.panel h2{font-size:13px;letter-spacing:.1em;color:var(--cyan);margin:0 0 12px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{background:#0a1727;border:1px solid var(--line);padding:12px;border-radius:9px}.stat strong{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.tree{max-height:650px;overflow:auto;padding-right:4px}.tree ul{list-style:none;margin:3px 0 3px 13px;padding-left:11px;border-left:1px solid #29445d}.tree li{margin:3px 0}.node{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:6px;cursor:pointer}.node:hover,.node.selected{background:#1b3952}.node .label{flex:1;overflow-wrap:anywhere}.toggle{color:var(--cyan);width:14px}.tag{font:9px ui-monospace,monospace;border:1px solid #35506c;border-radius:4px;padding:2px 4px;color:#b6c9d9;white-space:nowrap}.tag.warn{color:#ffd28d;border-color:#896338}.tag.bad{color:#ff9b9b;border-color:#874b53}.tag.good{color:#8be3bd;border-color:#347b69}
+.finding{border-left:3px solid var(--line);padding:9px 10px;margin:8px 0;background:#0a1727;border-radius:0 7px 7px 0}.finding.warning{border-color:var(--amber)}.finding.error{border-color:var(--red)}.finding.info{border-color:var(--cyan)}.finding strong{display:block;font-size:12px}.finding p{margin:4px 0 0;color:#b3c4d3;font-size:11px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.section{margin-top:14px}.hidden{display:none!important}.notice{border:1px solid #755a35;background:#302619;color:#f8d49d;padding:10px;border-radius:8px;font-size:11px;margin:14px 0}.small{font-size:10px}.node-detail{background:#091626;padding:11px;border-radius:8px;border:1px solid var(--line);min-height:100px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.grid .report{grid-column:1/-1}}
+@media(max-width:680px){header{align-items:flex-start}.grid{grid-template-columns:1fr}.grid .report{grid-column:auto}.tree{max-height:420px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">OLAMAQ / CONFIGURATION INTELLIGENCE</div><div class="brand">ARCHITECTURE IMPORT & VALIDATION</div><div class="sub">Nextimmo.lu · Global Real Estate & Metaverse Architecture</div></div><div class="pill">ISOLATED PREVIEW · v0.5.0</div></header>
+<main>
+<div class="notice"><b>EVIDENCE BOUNDARY</b> — This workbench analyzes the structure you provide. It does not verify property ownership, legal status, external registries, live APIs, blockchain transactions, or quantum execution. Heuristic findings require human review.</div>
+<div class="toolbar"><button id="loadSample" class="primary">LOAD NEXTIMMO SAMPLE</button><button id="expandAll">EXPAND ALL</button><button id="collapseAll">COLLAPSE ALL</button><button id="exportJson">EXPORT NORMALIZED JSON</button><button id="exportReport">EXPORT REPORT</button></div>
+<div class="grid">
+<section class="panel">
+<h2>01 / IMPORT SOURCE</h2>
+<div class="row"><select id="format"><option value="json">Structured JSON</option><option value="outline">Indented Markdown outline</option></select><button id="analyze" class="primary">ANALYZE</button></div>
+<textarea id="source" spellcheck="false" aria-label="Architecture source"></textarea>
+<div id="importError" class="finding error hidden"></div>
+<div class="section"><h2>SELECTED NODE</h2><div id="detail" class="node-detail muted">Select a node in the architecture tree.</div></div>
+</section>
+<section class="panel">
+<h2>02 / ARCHITECTURE TREE</h2>
+<div class="stats"><div class="stat"><strong id="rootCount">—</strong><span>ROOTS</span></div><div class="stat"><strong id="nodeCount">—</strong><span>NODES</span></div><div class="stat"><strong id="moduleCount">—</strong><span>MODULES</span></div></div>
+<input id="search" placeholder="Search nodes, classes, labels…">
+<div id="tree" class="tree section muted">Load or import an architecture to inspect its structure.</div>
+</section>
+<section class="panel report">
+<h2>03 / VALIDATION REPORT</h2>
+<div class="stats"><div class="stat"><strong id="errors">—</strong><span>ERRORS</span></div><div class="stat"><strong id="warnings">—</strong><span>WARNINGS</span></div><div class="stat"><strong id="unverified">—</strong><span>UNVERIFIED</span></div></div>
+<div id="report" class="muted">No report generated yet.</div>
+<div class="section"><h2>STATUS LEGEND</h2><div class="small muted">DESIGNED · REGISTERED · CONNECTED · CONFORMANCE_PASSED · FUNCTION_VERIFIED · PERFORMANCE_VERIFIED · FAILED · UNVERIFIED · SIMULATION_ONLY</div></div>
+</section>
+</div>
+<div class="section panel"><h2>04 / REALITY CLASSIFICATION</h2><div id="classes" class="row" style="flex-wrap:wrap"></div><p class="small muted">Classification is a starting suggestion, not a factual verification. Preserve source evidence and require human review before a record enters a commercial inventory.</p></div>
+<div class="section panel"><h2>05 / CONTRACT CHECKS</h2><p class="small muted">Static metadata-only check. A matching declared type can pass conformance metadata; it does not mean a service is connected or operational.</p><div id="contracts" class="small muted">No interface contracts supplied.</div></div>
+</main>
+<script type="module">
+import {parseArchitectureJSON,parseOutline,analyzeArchitecture,flattenTree,validateContracts} from "./src/architecture-engine.mjs";
+const $=id=>document.getElementById(id);let architecture=null,report=null,selected=null,expanded=new Set();
+const sample=await fetch("./data/nextimmo-sample.json").then(r=>r.json());
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function walk(nodes,fn){nodes.forEach(n=>{fn(n);walk(n.children||[],fn);});}
+function render(){
+ if(!architecture)return;
+ const flat=flattenTree(architecture);$("rootCount").textContent=architecture.roots.length;$("nodeCount").textContent=flat.length;$("moduleCount").textContent=architecture.roots.filter(n=>n.children.length).length;
+ $("errors").textContent=report.summary.errors;$("warnings").textContent=report.summary.warnings;$("unverified").textContent=report.summary.unverifiedNodes;
+ const counts=report.summary.realityClasses;$("classes").innerHTML=Object.entries(counts).filter(([,v])=>v).map(([k,v])=>'<span class="tag">'+escapeHtml(k)+' · '+v+'</span>').join("");
+ $("report").innerHTML=report.findings.length?report.findings.map(f=>'<div class="finding '+f.severity+'"><strong>'+escapeHtml(f.severity.toUpperCase())+' · '+escapeHtml(f.title)+'</strong><p>'+escapeHtml(f.message)+'</p></div>').join(""):'<div class="finding info"><strong>No structural findings</strong><p>This is not a legal or factual verification.</p></div>';
+ $("report").innerHTML+='<p class="small muted">Limitations: '+report.limitations.map(escapeHtml).join(" · ")+'</p>';
+ const query=$("search").value.toLowerCase();
+ function draw(nodes){return '<ul>'+nodes.map(n=>{const hay=(n.label+" "+n.realityClass).toLowerCase();const visible=!query||hay.includes(query)||(n.children||[]).some(c=>JSON.stringify(c).toLowerCase().includes(query));if(!visible)return "";const has=n.children?.length,open=expanded.has(n.id)||!!query;return '<li><div class="node '+(selected?.id===n.id?'selected':'')+'" data-id="'+escapeHtml(n.id)+'"><span class="toggle">'+(has?(open?'▾':'▸'):'·')+'</span><span class="label">'+escapeHtml(n.label)+'</span><span class="tag">'+escapeHtml(n.realityClass)+'</span></div>'+(has&&open?draw(n.children):"")+'</li>';}).join("")+'</ul>';}
+ $("tree").innerHTML=draw(architecture.roots);
+ document.querySelectorAll(".node").forEach(el=>el.addEventListener("click",e=>{const n=flat.find(x=>x.id===el.dataset.id);if(!n)return;if(n.children?.length)expanded.has(n.id)?expanded.delete(n.id):expanded.add(n.id);selected=n;const d=n;$("detail").innerHTML='<b>'+escapeHtml(d.label)+'</b><p class="small">Reality class: '+escapeHtml(d.realityClass)+'</p><p class="small">Status: '+escapeHtml(d.status)+'</p><p class="small">Source: '+escapeHtml(d.source)+'</p><p class="small">'+escapeHtml(d.notes||"No additional notes.")+'</p>';render();}));
+}
+function analyze(){try{const raw=$("source").value;architecture=$("format").value==="json"?parseArchitectureJSON(raw):parseOutline(raw);report=analyzeArchitecture(architecture);expanded=new Set(architecture.roots.map(n=>n.id));selected=null;$("importError").classList.add("hidden");$("detail").textContent="Select a node in the architecture tree.";render();}catch(e){$("importError").textContent=e.message;$("importError").classList.remove("hidden");}}
+function download(name,content,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$("loadSample").onclick=()=>{$("format").value="json";$("source").value=JSON.stringify(sample,null,2);analyze();};
+$("analyze").onclick=analyze;$("search").oninput=render;
+$("expandAll").onclick=()=>{if(!architecture)return;walk(architecture.roots,n=>expanded.add(n.id));render();};
+$("collapseAll").onclick=()=>{expanded.clear();render();};
+$("exportJson").onclick=()=>{if(architecture)download("nextimmo-normalized-v05.json",JSON.stringify(architecture,null,2),"application/json");};
+$("exportReport").onclick=()=>{if(report)download("nextimmo-validation-report-v05.json",JSON.stringify(report,null,2),"application/json");};
+$("contracts").textContent=validateContracts([{id:"geo-api-to-map",producerType:"geojson",consumerType:"geojson"},{id:"quantum-socket",producerType:"quantum-state",consumerType:"websocket"}]).map(x=>x.id+": "+x.status+" — "+x.evidence).join("\n");
+$("loadSample").click();
+</script>
+</body></html>
