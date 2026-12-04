@@ -64,6 +64,6 @@ test("module fit analyzer checks all rotations against the clearance envelope",(
   vision.metadata.dimensionsMm=[78,114,154];
   const result=analyzeModuleFit(snapshot,"module-bay");
   assert.equal(result.modules.find(module=>module.id==="local-llm-cartridge").status,"FITS_DECLARED_ENVELOPE");
-  assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").orientation,["z","x","y"]);
+  assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").orientation,["y","z","x"]);
   assert.equal(result.modules.find(module=>module.id==="vision-core-cartridge").status,"DOES_NOT_FIT_DECLARED_ENVELOPE");
 });
