@@ -4,7 +4,7 @@ This package establishes a source-aware property data lifecycle, market observat
 
 ## Runtime
 - Node.js 22+, existing Express service and Render Postgres.
-- Additive migration: 0005_luximmo_property_data_platform.sql.
+- Additive migration: 0019_luximmo_property_data_platform.sql.
 - Open data adapters: Eurostat quarterly House Price Index (prc_hpi_q) and bounded OSM Overpass context.
 - No PostGIS extension, new service, paid provider, or portal crawler is introduced.
 
