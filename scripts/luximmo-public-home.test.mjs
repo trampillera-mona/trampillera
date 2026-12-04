@@ -56,16 +56,13 @@ test("professional workspaces remain separate from the public storefront", () =>
 
 test("LUXIMMO spatial intelligence is integrated into the public portal", () => {
   const spatial = readFileSync(new URL("spatial.html", root), "utf8");
-  assert.match(home, /luximmo\\/spatial\\.html/);
-  assert.match(spatial, /maplibre-gl@5\\.6\\.1/);
-  assert.match(spatial, /tile\\.openstreetmap\\.org/);
-  assert.match(spatial, /nominatim\\.openstreetmap\\.org/);
-  assert.match(spatial, /Europe/);
-  assert.match(spatial, /Middle East/);
-  assert.match(spatial, /Americas/);
-  assert.match(spatial, /Asia Pacific/);
-  assert.match(spatial, /UNVERIFIED/);
-  assert.match(spatial, /luximmo\\/ingestion\\//);
-  assert.doesNotMatch(spatial, /Math\\.random\\s*\\(/);
-  assert.doesNotMatch(spatial, /unpkg\\.com/);
+  assert.ok(home.includes("/luximmo/spatial.html"));
+  assert.ok(spatial.includes("maplibre-gl@5.6.1"));
+  assert.ok(spatial.includes("tile.openstreetmap.org"));
+  assert.ok(spatial.includes("nominatim.openstreetmap.org"));
+  for (const region of ["Europe", "Middle East", "Americas", "Asia Pacific"]) assert.ok(spatial.includes(region));
+  assert.ok(spatial.includes("UNVERIFIED"));
+  assert.ok(spatial.includes("/luximmo/ingestion/"));
+  assert.equal(spatial.includes("Math.random("), false);
+  assert.equal(spatial.includes("unpkg.com"), false);
 });
