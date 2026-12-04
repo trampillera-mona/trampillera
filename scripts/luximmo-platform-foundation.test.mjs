@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { flattenEurostatJsonStat, fetchEurostatHousePriceIndex } from "../app/luximmo-platform/adapters/eurostat.js";
 import { validateBoundingBox, fetchOsmContext } from "../app/luximmo-platform/adapters/osm.js";
+import { retrieveLuximmoKnowledge } from "../app/luximmo-platform/knowledge.js";
 
 test("Eurostat JSON-stat values are flattened with geography and period dimensions",()=>{
  const rows=flattenEurostatJsonStat({
@@ -84,4 +85,12 @@ test("role enforcement is server-side and employee grants are tenant-scoped",()=
  assert.match(service,/requirePermission\("source.read"\)/);
  assert.match(service,/router.post\("\/roles\/assign",requireAdmin/);
  assert.match(adminDesk,/employee role assignment/i);
+});
+
+test("JARVISER retrieves only approved knowledge and expands Russian domain keywords",async()=>{
+ const market=await retrieveLuximmoKnowledge("Как отличить цену объявления от цены сделки?");
+ assert.ok(market.some(item=>item.file.includes("MARKET-DATA-METHODOLOGY")));
+ assert.ok(market.every(item=>!item.file.includes("07-evaluation")));
+ const rights=await retrieveLuximmoKnowledge("права на фото и медиа для объекта недвижимости");
+ assert.ok(rights.some(item=>item.file.includes("MEDIA-RIGHTS-CHECKLIST")));
 });
