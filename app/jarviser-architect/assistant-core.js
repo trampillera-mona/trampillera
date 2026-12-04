@@ -76,7 +76,7 @@ export function buildProjectBrief(input, profileId = "ATELJE_GEA") {
       status:"DRAFT_NOT_SUBMITTED",
       profileId,
       title:"Preliminary project brief",
-      text:["Preliminary project brief","",...lines,"","This is a visitor-prepared draft. It has not been sent to Atelje Gea, reviewed by an architect, or stored by the service."].join("\n"),
+      text:["Preliminary project brief","",...lines,"",`This is a visitor-prepared draft for ${owner}. It has not been sent, reviewed or stored by the service.`].join("\n"),
       fields:values
     }
   };
