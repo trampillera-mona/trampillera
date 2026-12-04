@@ -28,7 +28,7 @@ export function createArchitectAssistantRouter(profileKey = "atelje-gea") {
       services:profile.services.map(({service_id,name,description,status})=>({id:service_id,name,description,status})),
       capabilities:profile.capabilities,
       privacy:profile.privacy,
-      notice:"Draft profile. Studio descriptions require approval; this endpoint does not expose private knowledge or portfolio data."
+      notice:profile.public_notice || "Profile preview. Public claims require verification; private knowledge is not exposed."
     });
   });
 
