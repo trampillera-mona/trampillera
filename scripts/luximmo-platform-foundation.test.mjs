@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { flattenEurostatJsonStat, fetchEurostatHousePriceIndex } from "../app/luximmo-platform/adapters/eurostat.js";
 import { validateBoundingBox, fetchOsmContext } from "../app/luximmo-platform/adapters/osm.js";
 
@@ -41,4 +42,33 @@ test("OSM adapter issues a fixed amenity query and retains attribution",async()=
  assert.match(body,/public_transport/);
  assert.equal(result.features[0].name,"Example School");
  assert.equal(result.attribution,"© OpenStreetMap contributors");
+});
+
+test("platform migration, schemas and access policy are present and conservative",()=>{
+ const migration=readFileSync(new URL("../app/migrations/0005_luximmo_property_data_platform.sql",import.meta.url),"utf8");
+ const propertySchema=JSON.parse(readFileSync(new URL("../app/luximmo-platform/schemas/property-record.schema.json",import.meta.url),"utf8"));
+ const marketSchema=JSON.parse(readFileSync(new URL("../app/luximmo-platform/schemas/market-observation.schema.json",import.meta.url),"utf8"));
+ const access=readFileSync(new URL("../app/luximmo-platform/ACCESS-CONTROL-MATRIX.md",import.meta.url),"utf8");
+ for(const table of ["luximmo_source_registry","luximmo_properties","luximmo_property_history","luximmo_property_media","luximmo_market_observations","luximmo_spatial_features","luximmo_sync_runs","luximmo_role_permissions","luximmo_orchestration_jobs"]) assert.match(migration,new RegExp("CREATE TABLE IF NOT EXISTS "+table));
+ assert.equal(propertySchema.properties.verification_status.default,undefined);
+ assert.equal(propertySchema.properties.media.type,"array");
+ assert.equal(marketSchema.properties.price_basis.enum.includes("TRANSACTION"),true);
+ assert.match(access,/deny-by-default/i);
+ assert.match(access,/JARVISER REALTOR/);
+ assert.match(access,/administrator-only/);
+});
+
+test("JARVISER Realtor uses the platform gateway, domain context and browser voice APIs",()=>{
+ const server=readFileSync(new URL("../app/server.js",import.meta.url),"utf8");
+ const widget=readFileSync(new URL("../app/public/luximmo/luximmo-realtor.js",import.meta.url),"utf8");
+ const spatial=readFileSync(new URL("../app/public/luximmo/spatial.html",import.meta.url),"utf8");
+ assert.match(server,/createLuximmoPlatformRouter/);
+ assert.match(server,/domain==="LUXIMMO_REALTOR"/);
+ assert.match(server,/LUXIMMO DATA CONTEXT/);
+ assert.match(widget,/const API_URL = "\/api\/ai\/chat"/);
+ assert.match(widget,/domain:"LUXIMMO_REALTOR"/);
+ assert.match(widget,/SpeechRecognition/);
+ assert.match(widget,/speechSynthesis/);
+ assert.match(spatial,/luximmo-osm-context-points/);
+ assert.match(spatial,/api\/luximmo\/platform\/spatial\/context/);
 });
