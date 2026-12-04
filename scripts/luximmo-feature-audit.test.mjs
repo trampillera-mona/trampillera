@@ -51,7 +51,7 @@ test("day/night preference is shared across public, internal and professional pa
 test("professional workspace and JARVISER remain separate from the public storefront", () => {
   assert.match(workspaceHtml, /id="workspace-nav"/);
   assert.match(workspaceHtml, /luximmo-workspaces\.js/);
-  assert.match(workspaceHtml, /internal-tools\.html#property-desk/);
+  assert.match(workspaceApp, /internal-tools\.html#property-desk/);
   assert.match(workspaceApp, /not a shared, multi-user CRM/i);
   assert.match(workspaceApp, /Export local CSV/);
   assert.match(workspaceHtml, /luximmo-realtor\.js/);
