@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/nextimmo-international-marketplace-foundation
+      - feat/luximmo-cinderella-reactive-workspace
   pull_request:
     branches:
       - main
@@ -21,6 +22,8 @@ jobs:
         run: node --check app/public/luximmo/luximmo-realtor.js
       - name: Check local decision tools
         run: node --check app/public/luximmo/luximmo-tools.js
+      - name: Check reactive property workspace
+        run: node --check app/public/luximmo/luximmo-platform.js
       - name: Verify public page loads the panel
         run: grep -q 'src="/luximmo/luximmo-realtor.js"' app/public/luximmo/index.html
       - name: Verify local tools and feature catalogue

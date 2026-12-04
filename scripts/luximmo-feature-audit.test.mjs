@@ -33,3 +33,34 @@ test("realty hostname serves LUXIMMO only at its own root path", () => {
   assert.match(html, /src="\/luximmo\/luximmo-tools\.js"/);
   assert.match(html, /src="\/luximmo\/luximmo-realtor\.js"/);
 });
+
+
+const platform = readFileSync(new URL("../app/public/luximmo/luximmo-platform.js", import.meta.url), "utf8");
+
+test("CINDERELLA-inspired property desk uses a typed reactive event bus and local state machine", () => {
+  assert.match(html, /src="\/luximmo\/luximmo-platform\.js"/);
+  assert.match(platform, /class ReactiveEventBus/);
+  assert.match(platform, /EVENT_TYPES/);
+  assert.match(platform, /TRANSITIONS/);
+  assert.match(platform, /READY_FOR_REVIEW/);
+  assert.match(platform, /listing:created/);
+  assert.match(platform, /search:changed/);
+  assert.match(platform, /workspace:changed/);
+});
+
+test("property desk filters and cross-element summaries are explicitly device-local", () => {
+  assert.match(platform, /luximmo\.platform\.workspace\.v1/);
+  assert.match(platform, /localStorage/);
+  assert.match(platform, /Copy shareable search URL/);
+  assert.match(platform, /Export local records/);
+  assert.match(platform, /liveInventory: false/);
+  assert.match(platform, /mapProvider: false/);
+  assert.match(platform, /sharedCRM: false/);
+  assert.match(platform, /No external listings are being simulated/);
+});
+
+test("property desk escapes user-entered values by rendering them as text nodes", () => {
+  assert.match(platform, /heading\.textContent = record\.title/);
+  assert.match(platform, /document\.createTextNode\(text\(value\)\)/);
+  assert.match(platform, /Source URL must be a valid HTTP or HTTPS address/);
+});
