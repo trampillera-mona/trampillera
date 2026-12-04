@@ -29,6 +29,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b14;col
 button{border:1px solid #2c5875;color:#dff5ff;background:#0a2031dd;border-radius:8px;padding:9px 12px;cursor:pointer;font:11px ui-monospace,monospace}
 button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);color:#6f91aa;font:10px ui-monospace,monospace;pointer-events:none}
 @media(max-width:650px){.legend{top:auto;bottom:65px;right:12px;width:170px}.header{left:14px;top:14px}.footer{left:14px;bottom:14px}.hint{display:none}}
+
+.lab-panel{position:fixed;z-index:4;right:18px;top:112px;width:min(330px,calc(100vw - 36px));max-height:calc(100vh - 150px);overflow:auto;padding:14px;border:1px solid #31516b;border-radius:12px;background:#071522f2;backdrop-filter:blur(12px);font:11px ui-monospace,monospace;color:#dff5ff}
+.lab-panel h2{margin:0 0 8px;color:#8deaff;font-size:11px;letter-spacing:.12em}.lab-panel p{color:#8ca9be;line-height:1.45;margin:5px 0 10px}
+.lab-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.lab-row button{padding:7px 9px;font-size:10px}.lab-status{padding:7px;border:1px solid #37536a;border-radius:7px;color:#ffd18a;line-height:1.45;margin:8px 0}
+#connection-list,#experiment-list{padding-left:16px;margin:6px 0;color:#a9c6d9;line-height:1.55}#experiment-notes{width:100%;min-height:48px;resize:vertical;background:#06111d;color:#e8f4ff;border:1px solid #31516b;border-radius:7px;padding:7px;font:10px ui-monospace,monospace}
+.port-help{color:#75d8f5;font-size:10px}.lab-panel .tiny{font-size:9px;color:#7594aa}
+@media(max-width:760px){.lab-panel{top:auto;bottom:58px;right:10px;width:min(290px,calc(100vw - 20px));max-height:31vh;padding:9px}.lab-panel h2{font-size:10px}.lab-panel p{margin:3px 0 6px}.lab-row{margin:4px 0}.lab-status{margin:5px 0;padding:5px}#experiment-notes{min-height:34px}}
 </style>
 </head>
 <body>
@@ -47,6 +54,29 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
   <div id="module-list" class="module-list"></div>
   <div id="module-details" aria-live="polite"><strong>NO MODULE SELECTED</strong><br>Select one of the eight system objects to inspect its role and state.</div>
 </aside>
+
+<aside class="lab-panel" aria-label="Modular configuration workspace">
+  <h2>CONFIGURATION WORKSPACE / 0.3</h2>
+  <p>Choose an output port, then an input port. Connections are a local visual configuration only.</p>
+  <div class="port-help" id="port-selection">PORT SELECTION: NONE</div>
+  <div class="lab-row">
+    <button id="remove-connection" type="button">REMOVE LAST</button>
+    <button id="validate-config" type="button">CHECK COMPATIBILITY</button>
+  </div>
+  <div class="lab-status" id="compatibility-status">UNVERIFIED · No configuration checked yet</div>
+  <div class="tiny">CONNECTIONS</div><ul id="connection-list"><li>No connections</li></ul>
+  <div class="lab-row">
+    <button id="save-config" type="button">SAVE LOCAL</button>
+    <button id="load-config" type="button">LOAD LOCAL</button>
+  </div>
+  <div class="tiny">Saved in this browser only · schema v1</div>
+  <div class="tiny" style="margin-top:10px">EXPERIMENT NOTES</div>
+  <textarea id="experiment-notes" placeholder="Add a note about this configuration..."></textarea>
+  <div class="lab-row"><button id="record-experiment" type="button">RECORD EXPERIMENT</button></div>
+  <ul id="experiment-list"><li>No local experiment records</li></ul>
+  <p class="tiny">VISUAL ONLY · SIMULATION ONLY · Local browser records are not an immutable audit log.</p>
+</aside>
+
 <div class="hud footer">STATUS: VISUAL SIMULATION ONLY · NO PHYSICAL QUANTUM COMPUTATION</div>
 <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div>
 <div class="hud controls"><button id="toggle-flow">PAUSE FLOWS</button><button id="reset-view">RESET VIEW</button></div>
@@ -170,6 +200,142 @@ function renderModuleControls(){
  });
 }
 renderModuleControls();
+
+const portDefinitions={
+ energy:{input:[],output:['energy']},
+ 'compute-1':{input:['energy','data'],output:['data']},
+ 'compute-2':{input:['energy','data'],output:['data']},
+ 'compute-3':{input:['energy','data'],output:['data']},
+ 'compute-4':{input:['energy','data'],output:['data']},
+ memory:{input:['data'],output:['data']},
+ quantum:{input:['data'],output:['research']},
+ jarviser:{input:['data','research'],output:['control','data']}
+};
+const portMeshes=[],connections=[];
+let activePort=null;
+function addModulePorts(){
+ moduleRegistry.forEach(entry=>{
+  const definition=portDefinitions[entry.id];
+  if(!definition){entry.portMetadata=null;return;}
+  entry.portMetadata=definition;
+  const positions={input:new THREE.Vector3(-1.22,.15,0),output:new THREE.Vector3(1.22,.15,0)};
+  ['input','output'].forEach(direction=>{
+   const types=definition[direction];
+   if(!types.length)return;
+   const mesh=new THREE.Mesh(new THREE.SphereGeometry(.17,16,16),new THREE.MeshBasicMaterial({
+    color:direction==='output'?'#70e8ff':'#ffc477',transparent:true,opacity:.96
+   }));
+   mesh.position.copy(positions[direction]);
+   mesh.userData.portData={moduleId:entry.id,direction,type:types[0]};
+   mesh.userData.moduleId=entry.id;
+   entry.group.add(mesh);portMeshes.push(mesh);
+  });
+ });
+}
+addModulePorts();
+const portSelection=document.querySelector('#port-selection');
+const compatibilityStatus=document.querySelector('#compatibility-status');
+const connectionList=document.querySelector('#connection-list');
+const experimentList=document.querySelector('#experiment-list');
+function portWorldPosition(port){
+ const mesh=portMeshes.find(item=>item.userData.portData.moduleId===port.moduleId&&item.userData.portData.direction===port.direction);
+ if(!mesh)return null;
+ return mesh.getWorldPosition(new THREE.Vector3());
+}
+function redrawConnections(){
+ connections.forEach(connection=>{if(connection.line)root.remove(connection.line);});
+ connections.forEach(connection=>{
+  const start=portWorldPosition(connection.from),end=portWorldPosition(connection.to);
+  if(!start||!end)return;
+  const geometry=new THREE.BufferGeometry().setFromPoints([start,end]);
+  connection.line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:'#65e6ff',transparent:true,opacity:.82}));
+  root.add(connection.line);
+ });
+ connectionList.innerHTML='';
+ if(!connections.length){connectionList.innerHTML='<li>No connections</li>';return;}
+ connections.forEach((connection,index)=>{
+  const item=document.createElement('li');
+  item.textContent=(index+1)+'. '+connection.from.moduleId+' OUT → '+connection.to.moduleId+' IN · '+connection.type;
+  connectionList.appendChild(item);
+ });
+}
+function handlePortClick(data){
+ if(data.direction!=='output'&&data.direction!=='input')return;
+ if(!activePort){
+  if(data.direction!=='output'){portSelection.textContent='Select an OUTPUT port first';return;}
+  activePort=data;portSelection.textContent='SOURCE: '+data.moduleId+' / '+data.type+' — now choose a compatible INPUT';
+  return;
+ }
+ if(data.direction!=='input'){activePort=data;portSelection.textContent='SOURCE: '+data.moduleId+' / '+data.type+' — choose an INPUT';return;}
+ const source=activePort;activePort=null;
+ if(source.moduleId===data.moduleId){portSelection.textContent='UNVERIFIED · Self-connections are not allowed';return;}
+ const sourceTypes=portDefinitions[source.moduleId]?.output||[];
+ const targetTypes=portDefinitions[data.moduleId]?.input||[];
+ if(!sourceTypes.length||!targetTypes.length){portSelection.textContent='UNVERIFIED · Port metadata missing';return;}
+ const shared=sourceTypes.find(type=>targetTypes.includes(type));
+ if(!shared){portSelection.textContent='INCOMPATIBLE · No matching port capability';return;}
+ if(connections.some(item=>item.from.moduleId===source.moduleId&&item.to.moduleId===data.moduleId&&item.type===shared)){
+  portSelection.textContent='Connection already exists';return;
+ }
+ connections.push({from:{moduleId:source.moduleId,direction:'output'},to:{moduleId:data.moduleId,direction:'input'},type:shared,line:null});
+ redrawConnections();portSelection.textContent='CONNECTED · '+source.moduleId+' → '+data.moduleId+' · VISUAL ONLY';
+ compatibilityStatus.textContent='UNVERIFIED · Run compatibility check for this configuration';
+}
+function validateConfiguration(){
+ if(!connections.length){compatibilityStatus.textContent='UNVERIFIED · No connections to inspect';return {status:'UNVERIFIED',issues:['No connections defined']};}
+ const issues=[];
+ connections.forEach((item,index)=>{
+  const from=portDefinitions[item.from.moduleId]?.output;
+  const to=portDefinitions[item.to.moduleId]?.input;
+  if(!from||!to){issues.push('Connection '+(index+1)+': missing port metadata');return;}
+  if(!from.includes(item.type)||!to.includes(item.type))issues.push('Connection '+(index+1)+': capability mismatch');
+ });
+ if(issues.length){compatibilityStatus.textContent='FAILED · '+issues.join('; ');return {status:'FAILED',issues};}
+ compatibilityStatus.textContent='DESIGNED · '+connections.length+' connection(s) satisfy declared visual port rules. Runtime compatibility remains UNVERIFIED.';
+ return {status:'DESIGNED',issues:[]};
+}
+function currentConfiguration(){
+ return {schemaVersion:1,createdAt:new Date().toISOString(),modules:moduleRegistry.map(entry=>({id:entry.id,enabled:entry.enabled})),connections:connections.map(item=>({from:item.from,to:item.to,type:item.type}))};
+}
+function applyConfiguration(config){
+ if(!config||config.schemaVersion!==1||!Array.isArray(config.modules)||!Array.isArray(config.connections))throw new Error('Unsupported or invalid configuration schema');
+ const known=new Set(moduleRegistry.map(entry=>entry.id));
+ if(config.modules.some(item=>!known.has(item.id)||typeof item.enabled!=='boolean'))throw new Error('Configuration contains an unknown module');
+ if(config.connections.some(item=>!known.has(item.from?.moduleId)||!known.has(item.to?.moduleId)||item.from?.direction!=='output'||item.to?.direction!=='input'||typeof item.type!=='string'))throw new Error('Configuration contains an invalid connection');
+ moduleRegistry.forEach(entry=>{const saved=config.modules.find(item=>item.id===entry.id);if(saved){entry.enabled=saved.enabled;entry.group.visible=saved.enabled;}});
+ connections.splice(0,connections.length,...config.connections.map(item=>({...item,line:null})));
+ renderModuleControls();redrawConnections();compatibilityStatus.textContent='LOADED · Local configuration · compatibility UNVERIFIED';
+}
+function readLocalArray(key){
+ try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}
+}
+function renderExperiments(){
+ const records=readLocalArray('olamaq.v03.experiments');
+ experimentList.innerHTML='';
+ if(!records.length){experimentList.innerHTML='<li>No local experiment records</li>';return;}
+ records.slice(-5).reverse().forEach(record=>{const item=document.createElement('li');item.textContent=new Date(record.timestamp).toLocaleString()+' · '+record.outcome+' · '+record.note;experimentList.appendChild(item);});
+}
+document.querySelector('#remove-connection').addEventListener('click',()=>{
+ const removed=connections.pop();redrawConnections();
+ compatibilityStatus.textContent=removed?'UNVERIFIED · Last connection removed':'UNVERIFIED · No connection to remove';
+});
+document.querySelector('#validate-config').addEventListener('click',validateConfiguration);
+document.querySelector('#save-config').addEventListener('click',()=>{
+ try{localStorage.setItem('olamaq.v03.configuration',JSON.stringify(currentConfiguration()));compatibilityStatus.textContent='SAVED LOCALLY · Browser storage only';}
+ catch(error){compatibilityStatus.textContent='FAILED · Local save unavailable: '+error.message;}
+});
+document.querySelector('#load-config').addEventListener('click',()=>{
+ try{const raw=localStorage.getItem('olamaq.v03.configuration');if(!raw)throw new Error('No saved configuration found');applyConfiguration(JSON.parse(raw));}
+ catch(error){compatibilityStatus.textContent='FAILED · '+error.message;}
+});
+document.querySelector('#record-experiment').addEventListener('click',()=>{
+ const validation=validateConfiguration(),records=readLocalArray('olamaq.v03.experiments');
+ records.push({timestamp:new Date().toISOString(),configuration:currentConfiguration(),outcome:validation.status,note:document.querySelector('#experiment-notes').value.trim()||'No notes'});
+ try{localStorage.setItem('olamaq.v03.experiments',JSON.stringify(records));renderExperiments();}
+ catch(error){compatibilityStatus.textContent='FAILED · Could not record locally: '+error.message;}
+});
+renderExperiments();
+
 let pointerStart=null;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
@@ -181,6 +347,8 @@ renderer.domElement.addEventListener('pointerup',event=>{
  pointer.y=-((event.clientY-bounds.top)/bounds.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
  const hits=raycaster.intersectObjects(root.children,true);
+ const portHit=hits.find(item=>item.object.userData.portData);
+ if(portHit){handlePortClick(portHit.object.userData.portData);return;}
  const hit=hits.find(item=>item.object.userData.moduleId);
  if(hit){
   const entry=moduleRegistry.find(item=>item.id===hit.object.userData.moduleId);
