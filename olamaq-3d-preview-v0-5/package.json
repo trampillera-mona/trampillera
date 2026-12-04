@@ -1,0 +1,7 @@
+{
+  "name": "olamaq-architecture-import-v0-5",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "start": "node server.mjs" }
+}
