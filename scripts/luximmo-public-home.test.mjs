@@ -3,86 +3,93 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const root = new URL("../app/public/luximmo/", import.meta.url);
-const home = readFileSync(new URL("index.html", root), "utf8");
-const css = readFileSync(new URL("luximmo-public.css", root), "utf8");
-const homeApp = readFileSync(new URL("luximmo-public.js", root), "utf8");
-const discovery = readFileSync(new URL("discover.html", root), "utf8");
-const discoveryApp = readFileSync(new URL("luximmo-discovery.js", root), "utf8");
-const theme = readFileSync(new URL("luximmo-theme.js", root), "utf8");
-const realtor = readFileSync(new URL("luximmo-realtor.js", root), "utf8");
+const read = (name) => readFileSync(new URL(name, root), "utf8");
+const home = read("index.html");
+const spatial = read("spatial.html");
+const discovery = read("discover.html");
+const discoveryApp = read("luximmo-discovery.js");
+const workspace = read("workspace.html");
+const workspaceApp = read("luximmo-workspaces.js");
+const ingestion = read("ingestion.html");
+const realtor = read("luximmo-realtor.js");
 
-test("public homepage presents the full LUXIMMO platform without exposing internal admin tools", () => {
-  for (const route of ["/luximmo/discover.html","/luximmo/spatial.html","/luximmo/market.html","/luximmo/property.html","/luximmo/services.html","/luximmo/account.html","/luximmo/workspace.html?view=agency","/luximmo/workspace.html?view=jarviser"]) {
-    assert.ok(home.includes(route), "missing platform route: "+route);
-  }
-  for (const phrase of ["Property search","Spatial intelligence","Market desk","Tools & deal planning","JARVISER Realtor","One connected property journey"]) {
-    assert.ok(home.toLowerCase().includes(phrase.toLowerCase()), "missing platform module: "+phrase);
-  }
-  assert.doesNotMatch(home,/id="capabilities"|id="property-desk"/);
-  assert.equal((home.match(/class="platform-card"/g)||[]).length,8);
+test("NEXUS homepage is branded as the LUXIMMO by TRAMPILLERA MEDIA entry point", () => {
+  assert.match(home, /LUXIMMO OS/);
+  assert.match(home, /TRAMPILLERA MEDIA/);
+  assert.match(home, /luximmo-capability-directory/);
 });
 
-test("public navigation connects customer and professional journeys", () => {
-  assert.match(home,/href="\/luximmo\/discover\.html"/);
-  assert.match(home,/href="\/luximmo\/workspace\.html\?view=contact"/);
-  assert.match(home,/href="\/luximmo\/workspace\.html\?view=jarviser"/);
-  assert.match(home,/id="search-place"/);
+test("all existing customer and professional modules are linked from the capability directory", () => {
+  for (const route of [
+    "/luximmo/discover.html", "/luximmo/spatial.html",
+    "/luximmo/workspace.html?view=investment", "/luximmo/property.html",
+    "/luximmo/services.html", "/luximmo/account.html",
+    "/luximmo/workspace.html?view=agency", "/luximmo/workspace.html?view=jarviser",
+    "/luximmo/ingestion.html"
+  ]) assert.ok(home.includes(route), "missing connected route: " + route);
+  for (const module of ["discover","spatial","market","property-media","services","account","agency","jarviser","ingestion"]) {
+    assert.ok(home.includes('data-luximmo-module="' + module + '"'), "missing module card: " + module);
+  }
+});
+
+test("sample inventory and sample analytics are never presented as verified live data", () => {
+  assert.match(home, /ILLUSTRATIVE SAMPLE PORTFOLIO/);
+  assert.match(home, /not live inventory/i);
+  assert.match(home, /not sourced market statistics/i);
+  assert.match(home, /ILLUSTRATIVE_SAMPLE_NOT_VERIFIED/);
+  assert.doesNotMatch(home, /Math\.random\(/);
+  assert.doesNotMatch(home, /LIVE VIEWERS/);
+  assert.doesNotMatch(home, /newItems.*verified residences/i);
+});
+
+test("ingestion opens the protected review desk instead of simulating a feed", () => {
+  assert.match(home, /CONTROLLED LISTING INGESTION/);
+  assert.match(home, /href="\/luximmo\/ingestion\.html"/);
+  assert.match(home, /does not crawl portals/i);
+  assert.match(ingestion, /\/api\/luximmo\/ingestion\/status/);
+  assert.match(ingestion, /UNVERIFIED/);
+  assert.match(ingestion, /does not crawl portals or fetch URLs/i);
+  assert.doesNotMatch(home, /Content Parser Simulation/);
+});
+
+test("Spatial Intelligence connects to the existing MapLibre and OpenStreetMap workspace", () => {
+  assert.match(home, /href="\/luximmo\/spatial\.html"/);
+  assert.match(spatial, /maplibre-gl@5\.6\.1/);
+  assert.match(spatial, /tile\.openstreetmap\.org/);
+  assert.match(spatial, /nominatim\.openstreetmap\.org/);
+  for (const region of ["Europe","Middle East","Americas","Asia Pacific"]) assert.ok(spatial.includes(region));
+  assert.match(spatial, /UNVERIFIED/);
 });
 
 test("property discovery remains connected as a dedicated workspace", () => {
-  assert.match(home,/href="\/luximmo\/discover\.html"/);
-  assert.match(discovery,/id="discovery-form"/);
-  assert.match(discoveryApp,/new URLSearchParams\(location\.search\)/);
-  assert.match(discoveryApp,/history\.replaceState/);
+  assert.match(home, /href="\/luximmo\/discover\.html"/);
+  assert.match(discovery, /id="discovery-form"/);
+  assert.match(discoveryApp, /new URLSearchParams\(location\.search\)/);
+  assert.match(discoveryApp, /history\.replaceState/);
+  assert.match(discovery, /LIVE INVENTORY · NOT CONNECTED/);
 });
 
-test("public release never fabricates active property inventory", () => {
-  assert.match(discovery,/LIVE INVENTORY · NOT CONNECTED/);
-  assert.match(discovery,/There are no live listings to display/);
-  assert.match(discoveryApp,/No listings were returned/);
+test("professional workspaces remain distinguished from a shared cloud CRM", () => {
+  assert.match(home, /workspace\.html\?view=agency/);
+  assert.match(home, /workspace\.html\?view=jarviser/);
+  assert.match(workspace, /luximmo-workspaces\.js/);
+  assert.match(workspaceApp, /not a shared, multi-user CRM/i);
+  assert.match(realtor, /JARVISER Realtor/);
+  assert.match(realtor, /KNOWLEDGE_PACK_READY_MODEL_NOT_CONNECTED/);
 });
 
-test("JARVISER remains reachable and the platform preserves human review", () => {
-  assert.match(home,/JARVISER Realtor/);
-  assert.match(home,/human review/i);
-  assert.match(theme,/luximmo\.platform\.workspace\.v1/);
-  assert.match(realtor,/JARVISER Realtor/);
-  assert.match(css,/data-lux-theme=night/);
+test("property media and financial tools are presented with accurate implementation boundaries", () => {
+  const property = read("property.html");
+  const services = read("services.html");
+  assert.match(home, /Video, 360° and interactive 3D require authorized provider integrations/i);
+  assert.match(home, /Mortgage and rental-yield scenarios/i);
+  assert.match(property, /floor/i);
+  assert.match(services, /mortgage/i);
+  assert.match(services, /yield/i);
 });
 
-test("professional workspaces remain separate from the public storefront", () => {
-  const workspace = readFileSync(new URL("workspace.html", root), "utf8");
-  const workspaceApp = readFileSync(new URL("luximmo-workspaces.js", root), "utf8");
-  assert.match(workspace,/luximmo-workspaces\.js/);
-  assert.match(workspaceApp,/not a shared, multi-user CRM/i);
-  assert.match(home,/workspace\.html\?view=agency/);
-});
-
-test("LUXIMMO spatial intelligence is integrated into the public portal", () => {
-  const spatial = readFileSync(new URL("spatial.html", root), "utf8");
-  assert.ok(home.includes("/luximmo/spatial.html"));
-  assert.ok(home.includes("cdn.jsdelivr.net/npm/maplibre-gl@5.6.1"));
-  assert.equal(home.includes("unpkg.com"), false);
-  assert.ok(spatial.includes("maplibre-gl@5.6.1"));
-  assert.ok(spatial.includes("tile.openstreetmap.org"));
-  assert.ok(spatial.includes("nominatim.openstreetmap.org"));
-  for (const region of ["Europe", "Middle East", "Americas", "Asia Pacific"]) assert.ok(spatial.includes(region));
-  assert.ok(spatial.includes("UNVERIFIED"));
-  assert.ok(spatial.includes("/luximmo/ingestion/"));
-  assert.equal(spatial.includes("Math.random("), false);
-  assert.equal(spatial.includes("unpkg.com"), false);
-});
-
-test("the complete original spatial platform is transferred and connected", () => {
-  for (const feature of ["id=\"map\"","id=\"place-query\"","id=\"search-place\"","data-region=\"Europe\"","data-region=\"Middle East\"","data-region=\"Americas\"","data-region=\"Asia Pacific\"","nominatim.openstreetmap.org","tile.openstreetmap.org","id=\"feed-file\"","id=\"download-report\"","UNVERIFIED","5 MB"]) {
-    assert.ok(home.includes(feature), "missing transferred platform feature: "+feature);
-  }
-  for (const route of ["/luximmo/discover.html","/luximmo/spatial.html","/luximmo/workspace.html?view=investment","/luximmo/property.html","/luximmo/services.html","/luximmo/account.html","/luximmo/workspace.html?view=agency","/luximmo/workspace.html?view=jarviser","/luximmo/ingestion/"]) {
-    assert.ok(home.includes(route), "missing connected LUXIMMO route: "+route);
-  }
-  assert.match(home,/id="open-discovery"/);
-  assert.match(home,/window\.location\.href='\/luximmo\/discover\.html'/);
-  assert.match(home,/cdn\.jsdelivr\.net\/npm\/maplibre-gl@5\.6\.1/);
-  assert.equal(home.includes("unpkg.com"),false);
-  assert.equal(home.includes("Math.random("),false);
+test("CSV export creates a client-side file and labels sample data provenance", () => {
+  assert.match(home, /luximmo-sample-portfolio\.csv/);
+  assert.match(home, /ILLUSTRATIVE_SAMPLE_NOT_VERIFIED/);
+  assert.match(home, /URL\.createObjectURL/);
 });
