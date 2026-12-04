@@ -6,10 +6,15 @@ import { resolveAIProviderPool } from "../ai-provider.js";
 import { requestAIWithFallback } from "../jarviser-router.js";
 import { buildArchitectSystemPrompt, buildProjectBrief, validateArchitectChatInput } from "./assistant-core.js";
 
-const profileUrl = new URL("./profiles/atelje-gea.json", import.meta.url);
-const profile = JSON.parse(readFileSync(fileURLToPath(profileUrl), "utf8"));
-
-export function createArchitectAssistantRouter() {
+export function createArchitectAssistantRouter(profileKey = "atelje-gea") {
+  const profileFiles = new Map([
+    ["atelje-gea","atelje-gea.json"],
+    ["luximmo-realtor","luximmo-realtor.json"]
+  ]);
+  const profileFile = profileFiles.get(profileKey);
+  if (!profileFile) throw new Error("Unknown JARVISER assistant profile.");
+  const profileUrl = new URL(`./profiles/${profileFile}`, import.meta.url);
+  const profile = JSON.parse(readFileSync(fileURLToPath(profileUrl), "utf8"));
   const router = express.Router();
   const chatLimit = rateLimit({windowMs:10*60_000,limit:6,standardHeaders:"draft-8",legacyHeaders:false});
   const briefLimit = rateLimit({windowMs:10*60_000,limit:10,standardHeaders:"draft-8",legacyHeaders:false});
@@ -62,7 +67,7 @@ export function createArchitectAssistantRouter() {
   });
 
   router.post("/brief",briefLimit,(req,res) => {
-    const result = buildProjectBrief(req.body);
+    const result = buildProjectBrief(req.body, profile.profile_id);
     if (!result.ok) return res.status(400).json({error:result.error});
     res.set("Cache-Control","no-store");
     return res.json(result.brief);
