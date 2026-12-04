@@ -1,5 +1,5 @@
 const MAX_MESSAGE = 1600;
-const SUPPORTED_LOCALES = new Set(["sr","en","ru","hr","bs","cnr","mk","bg","sq","sl","ro","el","tr"]);
+const SUPPORTED_LOCALES = new Set(["sr","en","ru","hr","bs","cnr","mk","bg","sq","sl","ro","el","tr","de","fr","es","it","pt","nl","pl","zh","ar"]);
 const SAFE_MODULES = new Set(["architecture","interior-design","spatial-concepts","material-intelligence","project-brief","visual-research","studio-concierge","property-discovery","valuation-intelligence","mortgage-affordability","agency-crm","listing-operations","property-marketing","social-media-management","media-production","architecture-development","spatial-experiences","due-diligence","viewings-collaboration","controlled-learning"]);
 
 export function validateArchitectChatInput(input) {
@@ -69,6 +69,7 @@ export function buildProjectBrief(input, profileId = "ATELJE_GEA") {
     contactPreference:"Preferred contact method"
   };
   const lines = Object.entries(values).filter(([,value]) => value).map(([key,value]) => `- ${labels[key]}: ${value}`);
+  const owner = profileId === "LUXIMMO_REALTOR" ? "LUXIMMO" : "Atelje Gea";
   return {
     ok:true,
     brief:{
