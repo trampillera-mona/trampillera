@@ -768,9 +768,9 @@
     navTools.append(shortcut);
   }
 
+  if (state.selectedId && !state.records.some(item => item.id === state.selectedId)) state.selectedId = null;
   applyTheme();
   renderAll();
-  if (state.selectedId && !state.records.some(item => item.id === state.selectedId)) state.selectedId = null;
   bus.emit("workspace:changed", { records: state.records.length });
   if (!state.persistence) showNotice("Browser storage is unavailable. This workspace may not persist after closing the page.", "warning");
   window.LUXIMMOPlatform = Object.freeze({
