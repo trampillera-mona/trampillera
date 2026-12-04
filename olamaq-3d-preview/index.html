@@ -15,6 +15,17 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b14;col
 .dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px currentColor}
 .footer{left:24px;bottom:18px;color:#7896ae;font:10px ui-monospace,monospace}
 .controls{right:20px;bottom:18px;display:flex;gap:8px;pointer-events:auto}
+.module-panel{position:fixed;z-index:3;left:20px;top:112px;width:min(300px,calc(100vw - 40px));max-height:calc(100vh - 190px);overflow:auto;padding:14px;border:1px solid #24445e;border-radius:12px;background:#071522eF;backdrop-filter:blur(12px);color:#dff5ff;font:11px ui-monospace,monospace}
+.module-panel h2{margin:0 0 8px;color:#8ab6d7;font-size:11px;letter-spacing:.13em}
+.module-panel p{margin:5px 0 10px;color:#86a6bd;line-height:1.5}
+.module-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.module-toggle{padding:8px 6px;font-size:10px;text-align:left}
+.module-toggle[aria-pressed="false"]{opacity:.5;border-style:dashed}
+#module-details{margin-top:12px;padding-top:10px;border-top:1px solid #24445e;line-height:1.55;min-height:92px}
+#module-details strong{color:#8deaff}
+#module-details .state{color:#61f0b0}
+@media(max-width:650px){.module-panel{top:86px;left:10px;width:calc(100vw - 20px);max-height:34vh;padding:10px}.module-list{grid-template-columns:repeat(4,minmax(0,1fr))}.module-toggle{font-size:9px;padding:7px 3px}.legend{display:none}.controls{right:10px;bottom:10px}.footer{bottom:12px}.hint{display:none}}
+
 button{border:1px solid #2c5875;color:#dff5ff;background:#0a2031dd;border-radius:8px;padding:9px 12px;cursor:pointer;font:11px ui-monospace,monospace}
 button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);color:#6f91aa;font:10px ui-monospace,monospace;pointer-events:none}
 @media(max-width:650px){.legend{top:auto;bottom:65px;right:12px;width:170px}.header{left:14px;top:14px}.footer{left:14px;bottom:14px}.hint{display:none}}
@@ -29,6 +40,13 @@ button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:5
 <div><span class="dot" style="color:#b38cff;background:#b38cff"></span>Memory Core</div>
 <div><span class="dot" style="color:#61f0b0;background:#61f0b0"></span>Quantum Interface</div>
 <div><span class="dot" style="color:#ff6c9d;background:#ff6c9d"></span>JARVISER Control</div></aside>
+
+<aside class="module-panel" aria-label="OLAMAQ module combination lab">
+  <h2>MODULAR COMBINATION LAB / 0.2</h2>
+  <p>Select a module in the scene or use the switches below. These controls change the visual configuration only.</p>
+  <div id="module-list" class="module-list"></div>
+  <div id="module-details" aria-live="polite"><strong>NO MODULE SELECTED</strong><br>Select one of the eight system objects to inspect its role and state.</div>
+</aside>
 <div class="hud footer">STATUS: VISUAL SIMULATION ONLY · NO PHYSICAL QUANTUM COMPUTATION</div>
 <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div>
 <div class="hud controls"><button id="toggle-flow">PAUSE FLOWS</button><button id="reset-view">RESET VIEW</button></div>
@@ -70,6 +88,13 @@ scene.add(new THREE.HemisphereLight(0x9acfff,0x101827,1.7));
 const keyLight=new THREE.PointLight(0x48cfff,55,30);keyLight.position.set(4,7,5);scene.add(keyLight);
 const warmLight=new THREE.PointLight(0xffa94d,38,22);warmLight.position.set(-5,1,-3);scene.add(warmLight);
 const root=new THREE.Group();scene.add(root);const flowObjects=[],nodeMeshes=[];
+const moduleRegistry=[];
+function registerModule(group,id,name,role,layer){
+ const entry={id,name,role,layer,group,enabled:true};
+ group.traverse(object=>{object.userData.moduleId=id;});
+ moduleRegistry.push(entry);
+}
+
 function material(color,emissive=color,intensity=.45,metalness=.55,roughness=.28){return new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity,metalness,roughness});}
 function addLabel(text,position,color='#d9f3ff'){
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;const ctx=canvas.getContext('2d');
@@ -83,6 +108,7 @@ energyGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,3),material('#
 energyGroup.add(new THREE.Mesh(new THREE.SphereGeometry(.72,32,32),new THREE.MeshBasicMaterial({color:'#fff0b0',transparent:true,opacity:.22})));
 const ringA=new THREE.Mesh(new THREE.TorusGeometry(1.65,.035,12,120),material('#ffb454','#ff8c36',1.2));ringA.rotation.x=Math.PI/2.5;energyGroup.add(ringA);
 const ringB=new THREE.Mesh(new THREE.TorusGeometry(1.9,.018,8,120),material('#ffcf80','#ff9a40',.8));ringB.rotation.y=Math.PI/2.8;energyGroup.add(ringB);
+registerModule(energyGroup,'energy','Energy Core','Central conceptual energy and orchestration hub.','ENERGY');
 addLabel('ENERGY CORE',new THREE.Vector3(0,2.55,0),'#ffc77e');
 // Four modular compute nodes.
 const computePositions=[new THREE.Vector3(4.2,.3,0),new THREE.Vector3(-4.2,.3,0),new THREE.Vector3(0,.3,4.2),new THREE.Vector3(0,.3,-4.2)];
@@ -92,23 +118,24 @@ computePositions.forEach((position,index)=>{
  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),material('#6ceaff','#25d7ff',1.5,.2,.2));group.add(core);
  const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.18,.025,8,80),material('#48d9ff','#20bfff',1.1));orbit.rotation.x=Math.PI/2;group.add(orbit);
  root.add(group);nodeMeshes.push({group,core,index});
+ registerModule(group,'compute-'+(index+1),'Compute Node '+String(index+1).padStart(2,'0'),'Modular compute capacity node. No workload is executed by this visual prototype.','COMPUTATION');
  addLabel('COMPUTE NODE '+String(index+1).padStart(2,'0'),position.clone().add(new THREE.Vector3(0,1.55,0)),'#8deaff');
 });
 // Memory module.
 const memory=new THREE.Group();memory.position.set(-3.2,-.1,3.2);
 memory.add(new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,1.35,8),material('#67469a','#a67aff',.9)));
 for(let i=0;i<3;i++){const band=new THREE.Mesh(new THREE.TorusGeometry(.84,.035,8,64),material('#c3a4ff','#9e73ff',1.2));band.position.y=-.42+i*.42;memory.add(band);}
-root.add(memory);addLabel('MEMORY CORE',memory.position.clone().add(new THREE.Vector3(0,1.45,0)),'#c9adff');
+root.add(memory);registerModule(memory,'memory','Memory Core','Conceptual memory and data persistence layer. No data is stored by this visual prototype.','MEMORY');addLabel('MEMORY CORE',memory.position.clone().add(new THREE.Vector3(0,1.45,0)),'#c9adff');
 // Conceptual quantum research interface; not physical quantum hardware.
 const quantum=new THREE.Group();quantum.position.set(3.2,-.1,-3.2);
 const qSphere=new THREE.Mesh(new THREE.SphereGeometry(.68,32,32),material('#174f3f','#48e5a2',1.2));quantum.add(qSphere);
 const qRing1=new THREE.Mesh(new THREE.TorusGeometry(1.05,.025,8,80),material('#61f0b0','#32e89a',1.3));qRing1.rotation.x=1.1;quantum.add(qRing1);
-const qRing2=qRing1.clone();qRing2.rotation.y=1.1;quantum.add(qRing2);root.add(quantum);
+const qRing2=qRing1.clone();qRing2.rotation.y=1.1;quantum.add(qRing2);root.add(quantum);registerModule(quantum,'quantum','Quantum Interface','Research interface concept only; no quantum hardware or quantum channel is connected.','RESEARCH');
 addLabel('QUANTUM INTERFACE',quantum.position.clone().add(new THREE.Vector3(0,1.5,0)),'#80f6c0');
 // JARVISER controller.
 const controller=new THREE.Group();controller.position.set(0,-.25,-6.1);
 controller.add(new THREE.Mesh(new THREE.DodecahedronGeometry(.75,1),material('#6b2449','#ff6c9d',1.15)));
-const controllerRing=new THREE.Mesh(new THREE.TorusGeometry(1.05,.035,8,80),material('#ff6c9d','#ff4d91',1.2));controllerRing.rotation.x=Math.PI/2;controller.add(controllerRing);root.add(controller);
+const controllerRing=new THREE.Mesh(new THREE.TorusGeometry(1.05,.035,8,80),material('#ff6c9d','#ff4d91',1.2));controllerRing.rotation.x=Math.PI/2;controller.add(controllerRing);root.add(controller);registerModule(controller,'jarviser','JARVISER Control','Conceptual control and coordination layer. No live JARVISER API is connected.','CONTROL');
 addLabel('JARVISER CONTROL',controller.position.clone().add(new THREE.Vector3(0,1.5,0)),'#ff9fc0');
 const grid=new THREE.GridHelper(22,44,0x1b4762,0x10283a);grid.position.y=-1.55;root.add(grid);
 // Animated particles visualize conceptual routed tasks.
@@ -120,6 +147,47 @@ endpoints.forEach(([start,end],index)=>{
  const particle=new THREE.Mesh(new THREE.SphereGeometry(.085,12,12),new THREE.MeshBasicMaterial({color:index===6?'#ff91b7':'#9cecff'}));root.add(particle);
  flowObjects.push({curve,particle,offset:index/endpoints.length});
 });
+
+const listElement=document.querySelector('#module-list');
+const detailsElement=document.querySelector('#module-details');
+function selectModule(entry){
+ detailsElement.innerHTML='<strong>'+entry.name.toUpperCase()+'</strong><br>Layer: '+entry.layer+
+ '<br>Role: '+entry.role+'<br>State: <span class="state">'+(entry.enabled?'ENABLED':'DISABLED')+
+ ' · VISUAL ONLY</span><br>Verification: UNVERIFIED';
+}
+function renderModuleControls(){
+ listElement.innerHTML='';
+ moduleRegistry.forEach(entry=>{
+  const button=document.createElement('button');button.className='module-toggle';
+  button.type='button';button.textContent=entry.name.replace('Compute Node ','NODE ');
+  button.setAttribute('aria-pressed',String(entry.enabled));
+  button.addEventListener('click',()=>{
+   entry.enabled=!entry.enabled;entry.group.visible=entry.enabled;
+   button.setAttribute('aria-pressed',String(entry.enabled));
+   selectModule(entry);
+  });
+  listElement.appendChild(button);
+ });
+}
+renderModuleControls();
+let pointerStart=null;
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
+renderer.domElement.addEventListener('pointerup',event=>{
+ if(!pointerStart||Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y)>5){pointerStart=null;return;}
+ pointerStart=null;
+ const bounds=renderer.domElement.getBoundingClientRect();
+ pointer.x=((event.clientX-bounds.left)/bounds.width)*2-1;
+ pointer.y=-((event.clientY-bounds.top)/bounds.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(root.children,true);
+ const hit=hits.find(item=>item.object.userData.moduleId);
+ if(hit){
+  const entry=moduleRegistry.find(item=>item.id===hit.object.userData.moduleId);
+  if(entry)selectModule(entry);
+ }
+});
+
 let flowsRunning=true;const clock=new THREE.Clock();
 function animate(){
  requestAnimationFrame(animate);const elapsed=clock.getElapsedTime();
