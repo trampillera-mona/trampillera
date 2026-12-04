@@ -64,3 +64,34 @@ test("property desk escapes user-entered values by rendering them as text nodes"
   assert.match(platform, /document\.createTextNode\(text\(value\)\)/);
   assert.match(platform, /Source URL must be a valid HTTP or HTTPS address/);
 });
+
+
+const workspaceHtml = readFileSync(new URL("../app/public/luximmo/workspace.html", import.meta.url), "utf8");
+const workspaceApp = readFileSync(new URL("../app/public/luximmo/luximmo-workspaces.js", import.meta.url), "utf8");
+const theme = readFileSync(new URL("../app/public/luximmo/luximmo-theme.js", import.meta.url), "utf8");
+
+test("LUXIMMO restores global day/night mode and persists the selected theme", () => {
+  assert.match(html, /data-lux-theme-toggle/);
+  assert.match(html, /html\[data-lux-theme="night"\]/);
+  assert.match(html, /src="\/luximmo\/luximmo-theme\.js"/);
+  assert.match(theme, /luximmo\.platform\.workspace\.v1/);
+  assert.match(theme, /luximmo:theme-change/);
+});
+
+test("navigation opens independent LUXIMMO workspace windows instead of scrolling the landing page", () => {
+  assert.match(html, /workspace\.html\?view=search" target="_blank"/);
+  assert.match(html, /workspace\.html\?view=agency" target="_blank"/);
+  assert.match(html, /workspace\.html\?view=jarviser" target="_blank"/);
+  assert.match(html, /workspace\.html\?view=investment" target="_blank"/);
+  assert.match(workspaceHtml, /id="workspace-nav"/);
+  assert.match(workspaceHtml, /luximmo-workspaces\.js/);
+  assert.match(platform, /window\.open\("\/luximmo\/workspace\.html\?/);
+});
+
+test("standalone agency workspace provides a device-local lead pipeline with explicit boundaries", () => {
+  assert.match(workspaceApp, /luximmo\.crm\.local\.v1/);
+  assert.match(workspaceApp, /NEW.*CONTACTED.*QUALIFIED.*VIEWING.*OFFER.*WON.*LOST/);
+  assert.match(workspaceApp, /Export local CSV/);
+  assert.match(workspaceApp, /not a shared, multi-user CRM/i);
+  assert.match(workspaceHtml, /luximmo-realtor\.js/);
+});
