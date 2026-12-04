@@ -21,5 +21,7 @@ jobs:
         run: node --check app/public/luximmo/luximmo-realtor.js
       - name: Verify public page loads the panel
         run: grep -q 'src="/luximmo/luximmo-realtor.js"' app/public/luximmo/index.html
+      - name: Verify LUXIMMO brand is present
+        run: grep -q 'LUXIMMO' app/public/luximmo/index.html
       - name: Verify honest runtime status is visible
         run: grep -q 'AI MODEL NOT CONNECTED' app/public/luximmo/luximmo-realtor.js
