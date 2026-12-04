@@ -1,19 +1,120 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OLAMAQ v0.6 — Architecture Intelligence</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLAMAQ v0.6 — Architecture Intelligence</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07111e;color:#e7f0fb}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1180px;margin:auto}header{border:1px solid #24435c;border-radius:16px;padding:22px;background:linear-gradient(120deg,#10283b,#10182c)}h1{margin:0 0 8px;font-size:clamp(24px,5vw,38px)}p,.muted{color:#9bb0c5}main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.panel{background:#0d1b2a;border:1px solid #233b50;border-radius:14px;padding:16px}textarea{width:100%;min-height:240px;background:#071321;color:#d9edff;border:1px solid #29445b;border-radius:10px;padding:12px;font:13px ui-monospace,monospace}button{background:#0b8ca7;color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;margin:8px 8px 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#06111c;padding:14px;border-radius:10px;max-height:420px;overflow:auto}.status{color:#ffc56b;font-weight:700}@media(max-width:760px){main{grid-template-columns:1fr}body{padding:14px}}
-</style></head><body>
-<header><h1>OLAMAQ v0.6</h1><strong>UNIVERSAL ARCHITECTURE INTELLIGENCE ENGINE</strong><p>Compare architecture snapshots · inspect dependencies · record reproducible changes</p><span class="status">ANALYSIS ONLY · VERIFICATION UNVERIFIED</span></header>
-<main><section class="panel"><h2>Snapshot A — baseline</h2><textarea id="a" spellcheck="false"></textarea><h2>Snapshot B — candidate</h2><textarea id="b" spellcheck="false"></textarea><button id="compare">COMPARE SNAPSHOTS</button><button id="dependencies">ANALYZE DEPENDENCIES</button><button id="compatibility">CHECK CROSS-PROJECT</button><button id="suggest">SUGGEST COMPONENTS</button><button id="export">EXPORT JSON</button></section><section class="panel"><h2>Intelligence report</h2><p class="muted">Results are structural and heuristic. No live service, legal title, market fact, or runtime interface is verified.</p><pre id="output">Load the sample and run an analysis.</pre><h2>Append-only session history</h2><pre id="history">No events recorded.</pre></section></main>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07111e;color:#e7f0fb}
+*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1180px;margin-inline:auto}
+header{border:1px solid #24435c;border-radius:16px;padding:22px;background:linear-gradient(120deg,#10283b,#10182c)}
+h1{margin:0 0 8px;font-size:clamp(24px,5vw,38px)}p,.muted{color:#9bb0c5}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:#0d1b2a;border:1px solid #233b50;border-radius:14px;padding:16px}
+textarea{width:100%;min-height:220px;background:#071321;color:#d9edff;border:1px solid #29445b;border-radius:10px;padding:12px;font:13px ui-monospace,monospace}
+button{background:#0b8ca7;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:700;margin:8px 8px 0 0;cursor:pointer}
+button:disabled{opacity:.45;cursor:wait}button.primary{background:#087f5b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#06111c;padding:14px;border-radius:10px;max-height:420px;overflow:auto}
+.status{color:#ffc56b;font-weight:700}.status.ok{color:#69db9b}.status.error{color:#ff8585}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<h1>OLAMAQ v0.6</h1>
+<strong>UNIVERSAL ARCHITECTURE INTELLIGENCE ENGINE</strong>
+<p>Compare architecture snapshots · inspect dependencies · record reproducible changes</p>
+<span class="status" id="app-status" role="status" aria-live="polite">INITIALIZING ANALYSIS ENGINE…</span>
+</header>
+<main>
+<section class="panel">
+<h2>Snapshot A — baseline</h2>
+<textarea id="a" spellcheck="false" aria-label="Snapshot A baseline"></textarea>
+<h2>Snapshot B — candidate</h2>
+<textarea id="b" spellcheck="false" aria-label="Snapshot B candidate"></textarea>
+<div>
+<button class="primary" id="load-sample" type="button" disabled>LOAD SAMPLE + RUN ANALYSIS</button>
+</div>
+<div>
+<button id="compare" type="button" disabled>COMPARE SNAPSHOTS</button>
+<button id="dependencies" type="button" disabled>ANALYZE DEPENDENCIES</button>
+<button id="compatibility" type="button" disabled>CHECK CROSS-PROJECT</button>
+<button id="suggest" type="button" disabled>SUGGEST COMPONENTS</button>
+<button id="export" type="button" disabled>EXPORT JSON</button>
+</div>
+</section>
+<section class="panel">
+<h2>Intelligence report</h2>
+<p class="muted">Results are structural and heuristic. No live service, legal title, market fact, or runtime interface is verified.</p>
+<pre id="output">Engine is loading. Controls will become active when initialization succeeds.</pre>
+<h2>Append-only session history</h2>
+<pre id="history">No events recorded.</pre>
+</section>
+</main>
 <script type="module">
-import {compareSnapshots,analyzeDependencies,analyzeCompatibility,suggestMissingComponents,createHistory,exportReport} from "./src/intelligence-engine.mjs";
-const sample={project:"Nextimmo",nodes:[{id:"world-registry",label:"World Registry",type:"registry",version:"1.0",interfaces:["registry.v1"],dependencies:[]},{id:"asset-registry",label:"Asset Registry",type:"registry",version:"1.0",interfaces:["asset.v1"],dependencies:["world-registry"]},{id:"universal-gateway",label:"Universal I.Gate",type:"gateway",version:"1.0",interfaces:["http.v1"],dependencies:["world-registry","identity-service"]}],edges:[{from:"asset-registry",to:"world-registry",interface:"registry.v1"}]};
-const candidate=structuredClone(sample);candidate.nodes.push({id:"audit-log",label:"Audit Log",type:"audit-log",version:"0.1",interfaces:["events.v1"],dependencies:["world-registry"]});candidate.edges.push({from:"universal-gateway",to:"audit-log",interface:"events.v1"});
-const a=document.querySelector("#a"),b=document.querySelector("#b"),out=document.querySelector("#output"),hist=document.querySelector("#history");a.value=JSON.stringify(sample,null,2);b.value=JSON.stringify(candidate,null,2);const history=createHistory();
-function read(el){return JSON.parse(el.value)}function show(result,event){out.textContent=exportReport({status:"UNVERIFIED",...result});history.append(event,read(b));hist.textContent=JSON.stringify(history.list(),null,2)}
-document.querySelector("#compare").onclick=()=>{try{show({comparison:compareSnapshots(read(a),read(b))},"compare snapshots")}catch(e){out.textContent=e.message}};
-document.querySelector("#dependencies").onclick=()=>{try{show({dependencies:analyzeDependencies(read(b))},"analyze dependencies")}catch(e){out.textContent=e.message}};
-document.querySelector("#compatibility").onclick=()=>{try{show({crossProject:analyzeCompatibility([read(a),read(b)])},"cross-project compatibility")}catch(e){out.textContent=e.message}};
-document.querySelector("#suggest").onclick=()=>{try{show({suggestions:suggestMissingComponents(read(b))},"suggest missing components")}catch(e){out.textContent=e.message}};
-document.querySelector("#export").onclick=()=>{const blob=new Blob([out.textContent],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="olamaq-v0.6-report.json";link.click();URL.revokeObjectURL(url)};
-</script></body></html>
+const statusEl=document.querySelector("#app-status");
+const output=document.querySelector("#output");
+const historyOutput=document.querySelector("#history");
+const controls=[...document.querySelectorAll("button")];
+function setStatus(message,kind="") { statusEl.textContent=message; statusEl.className="status"+(kind?" "+kind:""); }
+function showError(error) {
+  const message=error instanceof Error?error.message:String(error);
+  output.textContent="ANALYSIS ERROR\n"+message;
+  setStatus("ANALYSIS FAILED — CHECK INPUT OR ENGINE","error");
+}
+try {
+  const engine=await import("./src/intelligence-engine.mjs");
+  const {compareSnapshots,analyzeDependencies,analyzeCompatibility,suggestMissingComponents,createHistory,exportReport}=engine;
+  const sample={project:"Nextimmo",nodes:[
+    {id:"world-registry",label:"World Registry",type:"registry",version:"1.0",interfaces:["registry.v1"],dependencies:[]},
+    {id:"asset-registry",label:"Asset Registry",type:"registry",version:"1.0",interfaces:["asset.v1"],dependencies:["world-registry"]},
+    {id:"universal-gateway",label:"Universal I.Gate",type:"gateway",version:"1.0",interfaces:["http.v1"],dependencies:["world-registry","identity-service"]}
+  ],edges:[{from:"asset-registry",to:"world-registry",interface:"registry.v1"}]};
+  const candidate=JSON.parse(JSON.stringify(sample));
+  candidate.nodes.push({id:"audit-log",label:"Audit Log",type:"audit-log",version:"0.1",interfaces:["events.v1"],dependencies:["world-registry"]});
+  candidate.edges.push({from:"universal-gateway",to:"audit-log",interface:"events.v1"});
+  const a=document.querySelector("#a"),b=document.querySelector("#b");
+  const history=createHistory();
+  function readSnapshot(element){return JSON.parse(element.value);}
+  function renderHistory(){historyOutput.textContent=JSON.stringify(history.list(),null,2);}
+  function runAnalysis(eventName,analyzer){
+    try {
+      const before=readSnapshot(a),after=readSnapshot(b);
+      const result=analyzer(before,after);
+      output.textContent=exportReport({status:"UNVERIFIED",event:eventName,...result});
+      history.append(eventName,after);
+      renderHistory();
+      setStatus("ANALYSIS COMPLETE · STRUCTURAL ONLY","ok");
+    } catch(error) { showError(error); }
+  }
+  function loadSample(){
+    a.value=JSON.stringify(sample,null,2);
+    b.value=JSON.stringify(candidate,null,2);
+    runAnalysis("load sample + compare snapshots", (before,after)=>({comparison:compareSnapshots(before,after)}));
+  }
+  document.querySelector("#load-sample").addEventListener("click",loadSample);
+  document.querySelector("#compare").addEventListener("click",()=>runAnalysis("compare snapshots",(before,after)=>({comparison:compareSnapshots(before,after)})));
+  document.querySelector("#dependencies").addEventListener("click",()=>runAnalysis("analyze dependencies",(_before,after)=>({dependencies:analyzeDependencies(after)})));
+  document.querySelector("#compatibility").addEventListener("click",()=>runAnalysis("cross-project compatibility",(before,after)=>({crossProject:analyzeCompatibility([before,after])})));
+  document.querySelector("#suggest").addEventListener("click",()=>runAnalysis("suggest components",(_before,after)=>({suggestions:suggestMissingComponents(after)})));
+  document.querySelector("#export").addEventListener("click",()=>{
+    try {
+      const report=JSON.parse(output.textContent);
+      const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download="olamaq-v0.6-report.json";document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setStatus("JSON EXPORT PREPARED","ok");
+    } catch(error) { showError(new Error("Run an analysis before exporting. "+(error?.message||""))); }
+  });
+  controls.forEach(button=>button.disabled=false);
+  setStatus("ENGINE READY · 5 ACTIONS AVAILABLE","ok");
+  loadSample();
+} catch(error) {
+  controls.forEach(button=>button.disabled=true);
+  showError(new Error("The analysis engine could not load. "+(error?.message||String(error))));
+  setStatus("ENGINE LOAD FAILED","error");
+}
+</script>
+</body>
+</html>
