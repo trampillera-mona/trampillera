@@ -173,8 +173,8 @@
     panel.querySelector("#lux-r-intro").textContent=t().intro;
     panel.querySelector("#lux-r-foot").textContent=t().footer;
     if(activeTab===0) drawChat();
-    if(activeTab===1) view.innerHTML=cardsFor("CLIENTS");
-    if(activeTab===2) view.innerHTML=cardsFor("AGENCIES");
+    if(activeTab===1) view.innerHTML=cardsFor("AGENCIES");
+    if(activeTab===2) view.innerHTML='<div class="lux-r-cards">'+PACK.topics.map(item=>'<article class="lux-r-card"><strong>'+item.title+'</strong><p>'+item.answer+'</p><span class="lux-r-tag">DOMAIN KNOWLEDGE</span></article>').join("")+'</div>';
     if(activeTab===3) view.innerHTML=cardsFor("OPERATIONS");
   }
   function ask(raw) {
