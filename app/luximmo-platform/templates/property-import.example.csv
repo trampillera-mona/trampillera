@@ -1,0 +1,2 @@
+source,source_record_id,source_url,title,property_type,transaction_type,country_code,region,locality,latitude,longitude,location_precision,asking_price,currency,area_sqm,bedrooms,verification_status,publication_status,rights_status
+agency-partner-demo,AGENCY-000001,https://partner.example/listings/AGENCY-000001,Example apartment,APARTMENT,SALE,RS,Pcinja District,Vranje,,,UNKNOWN,,,EUR,,UNVERIFIED,DRAFT,UNCONFIRMED
