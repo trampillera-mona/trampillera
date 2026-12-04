@@ -5,7 +5,9 @@ const app = express();
 const port = Number(process.env.PORT || 10000);
 const allowedOrigins = new Set([
   "https://atelje-gea-showcase.onrender.com",
-  "https://realty.trampillera.com"
+  "https://realty.trampillera.com",
+  "https://trampillera.onrender.com",
+  "https://trampillera.com"
 ]);
 
 app.disable("x-powered-by");
