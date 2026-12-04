@@ -138,16 +138,16 @@ export function analyzeModuleFit(input, bayId) {
   const snapshot = normalizeSnapshot(input);
   const bay = snapshot.nodes.find(node => node.id === bayId);
   if (!bay) throw new Error(`Unknown module bay: ${bayId}`);
-  const inner = bay.metadata?.innerDimensionsMm;
-  if (!Array.isArray(inner) || inner.length !== 3 || inner.some(value => !Number.isFinite(value) || value <= 0)) {
-    throw new Error(`Module bay ${bayId} requires positive innerDimensionsMm [x,y,z].`);
+  const envelope = bay.metadata?.envelopeDimensionsMm || bay.metadata?.innerDimensionsMm;
+  if (!Array.isArray(envelope) || envelope.length !== 3 || envelope.some(value => !Number.isFinite(value) || value <= 0)) {
+    throw new Error(`Module bay ${bayId} requires positive envelopeDimensionsMm [x,y,z].`);
   }
   const clearance = bay.metadata?.clearancePerSideMm ?? 0;
   const clearances = Array.isArray(clearance) ? clearance : [clearance,clearance,clearance];
   if (clearances.length !== 3 || clearances.some(value => !Number.isFinite(value) || value < 0)) {
     throw new Error(`Module bay ${bayId} has invalid clearancePerSideMm.`);
   }
-  const usable = inner.map((value,index) => value - 2 * clearances[index]);
+  const usable = envelope.map((value,index) => value - 2 * clearances[index]);
   if (usable.some(value => value <= 0)) throw new Error(`Module bay ${bayId} has no usable envelope after clearance.`);
   const modules = snapshot.nodes.filter(node => node.metadata?.cartridge === true).map(node => {
     const dimensions = node.metadata?.dimensionsMm;
@@ -164,11 +164,11 @@ export function analyzeModuleFit(input, bayId) {
   return {
     status:"METADATA_CHECK_ONLY",
     bayId,
-    innerDimensionsMm:inner,
+    declaredEnvelopeDimensionsMm:envelope,
     clearancePerSideMm:clearances,
     usableDimensionsMm:usable,
     modules,
-    limitations:["Not a 3D mesh collision test.","Connector, latch, cable, thermal and material clearances are not evaluated.","FIT status only means the supplied dimensions fit the declared rectangular envelope."]
+    limitations:["Not a 3D mesh collision test.","A declared Three.js BoxGeometry envelope is not proof of physical internal clearance.","Connector, latch, cable, thermal and material clearances are not evaluated.","FIT status only means the supplied dimensions fit the declared rectangular envelope."]
   };
 }
 
