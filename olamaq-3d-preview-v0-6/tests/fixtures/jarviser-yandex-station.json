@@ -1,6 +1,6 @@
 {
   "scenario": "JARVISER + Yandex Station 3D modular edge terminal",
-  "evidenceBoundary": "The bay dimensions below come from the prior project specification. Cartridge dimensions are intentionally absent because the original 3D mesh/archive has not been supplied in this repository. This fixture tests architecture contracts and correctly reports physical fit as UNKNOWN.",
+  "evidenceBoundary": "The virtual station source is app/jarviser-pilot/station/index.html at commit e8cc45d2e5d7bf148292bc2fe3cf2efdc4ba7cb6. Its slot is Three.js BoxGeometry(0.08,0.12,0.16), nominal envelope 80x120x160 mm assuming 1 unit = 1 m. The only cassette currently modelled is derived from cartBody(0.045,0.075,0.115) plus cartTop(0.047,0.008,0.117) offset +0.041 m, giving a conservative combined envelope 47x82.5x117 mm. These are virtual scene dimensions, not manufacturer or physical cavity measurements. The other five cassette roles remain conceptual and have no source geometry.",
   "jarviser": {
     "project": "JARVISER CORE",
     "nodes": [
@@ -95,12 +95,13 @@
           "data-bus"
         ],
         "metadata": {
-          "innerDimensionsMm": [
+          "envelopeDimensionsMm": [
             80,
             120,
             160
           ],
-          "clearancePerSideMm": 2
+          "clearancePerSideMm": 0,
+          "geometryBasis": "Three.js BoxGeometry(0.08,0.12,0.16); nominal visual slot envelope, not measured physical cavity."
         }
       },
       {
@@ -211,12 +212,13 @@
           "data-bus"
         ],
         "metadata": {
-          "innerDimensionsMm": [
+          "envelopeDimensionsMm": [
             80,
             120,
             160
           ],
-          "clearancePerSideMm": 2
+          "clearancePerSideMm": 0,
+          "geometryBasis": "Three.js BoxGeometry(0.08,0.12,0.16); nominal visual slot envelope, not measured physical cavity."
         }
       },
       {
@@ -325,7 +327,13 @@
           "cartridge": true,
           "moduleRole": "local-inference",
           "lifecycle": "DESIGNED",
-          "runtimeState": "NOT_CONNECTED"
+          "runtimeState": "NOT_CONNECTED",
+          "dimensionsMm": [
+            47,
+            82.5,
+            117
+          ],
+          "geometryBasis": "Derived from cartBody 45x75x115mm plus cartTop 47x8x117mm offset +41mm; combined virtual envelope; assumes 1 Three.js unit = 1m."
         }
       },
       {
