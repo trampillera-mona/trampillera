@@ -110,11 +110,18 @@ export function analyzeArchitecture(architecture) {
     if (byKey.has(key)) byKey.get(key).push(node); else byKey.set(key, [node]);
   }
   const unique = [...byKey.keys()];
+  const tokenSimilarity = (left, right) => {
+    const a = new Set(left.split(" ").filter(Boolean));
+    const b = new Set(right.split(" ").filter(Boolean));
+    const intersection = [...a].filter(token => b.has(token)).length;
+    return intersection / Math.max(1, new Set([...a, ...b]).size);
+  };
   for (let i = 0; i < unique.length; i++) for (let j = i + 1; j < unique.length; j++) {
     const a = unique[i], b = unique[j];
-    if (a.length > 4 && b.length > 4 && (a.includes(b) || b.includes(a)) && Math.min(a.length,b.length)/Math.max(a.length,b.length) > 0.72) {
+    const similarity = tokenSimilarity(a, b);
+    if (a.length > 4 && b.length > 4 && similarity >= 0.75) {
       fuzzy.push([a,b]);
-      findings.push({ severity: "info", code: "NEAR_DUPLICATE", title: "Possible near-duplicate", message: `"${a}" and "${b}" may refer to the same concept. Human review required.` });
+      findings.push({ severity: "info", code: "NEAR_DUPLICATE", title: "Possible near-duplicate", message: `"${a}" and "${b}" have similar wording (${Math.round(similarity * 100)}% token overlap). Human review required.` });
     }
   }
   const rootLabels = nodes.filter(n => n.depth === 0).map(n => n.label);
