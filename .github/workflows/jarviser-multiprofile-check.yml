@@ -1,0 +1,30 @@
+name: JARVISER multi-profile checks
+
+on:
+  push:
+    branches:
+      - feat/atelje-gea-jarviser-service
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JARVISER server syntax
+        run: |
+          node --check app/jarviser-architect/assistant-core.js
+          node --check app/jarviser-architect/router.js
+          node --check app/jarviser-architect-service/server.js
+      - name: Validate profile JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('app/jarviser-architect/profiles/atelje-gea.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('app/jarviser-architect/profiles/luximmo-realtor.json','utf8'))"
+      - name: Test profile isolation and skill guidance
+        run: node --test scripts/jarviser-profile.test.mjs scripts/ai-provider.test.mjs scripts/jarviser-router.test.mjs
