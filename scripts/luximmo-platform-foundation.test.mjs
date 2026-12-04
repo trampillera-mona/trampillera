@@ -94,3 +94,11 @@ test("JARVISER retrieves only approved knowledge and expands Russian domain keyw
  const rights=await retrieveLuximmoKnowledge("права на фото и медиа для объекта недвижимости");
  assert.ok(rights.some(item=>item.file.includes("MEDIA-RIGHTS-CHECKLIST")));
 });
+
+test("property lifecycle import is persistent and public reads are review-gated",()=>{
+ const service=readFileSync(new URL("../app/luximmo-platform/service.js",import.meta.url),"utf8");
+ assert.match(service,/router.post\("\/properties\/import",requirePermission\("sync.run"\)/);
+ assert.match(service,/UNVERIFIED','DRAFT','UNCONFIRMED'/);
+ assert.match(service,/publication_status='PUBLISHED'/);
+ assert.match(service,/luximmo_property_history/);
+});
