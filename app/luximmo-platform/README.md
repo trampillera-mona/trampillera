@@ -12,6 +12,8 @@ This package establishes a source-aware property data lifecycle, market observat
 - GET /api/luximmo/platform/status — public aggregate status, no secrets.
 - GET /api/luximmo/platform/market?geo=RS — imported statistical observations.
 - GET /api/luximmo/platform/sources — admin-only source registry.
+- GET /api/luximmo/platform/roles and /roles/assignments — admin-only role catalog and assignments.
+- POST /api/luximmo/platform/roles/assign — admin-only assignment of an approved employee role to an active employee.
 - GET /api/luximmo/platform/sync/runs — admin-only sync history.
 - POST /api/luximmo/platform/sync/eurostat-hpi — admin-only Eurostat HPI sync; body {"geo":"RS"}.
 - POST /api/luximmo/platform/sync/osm-context — admin-only bounded OSM context sync; body {"bbox":[south,west,north,east]}.
