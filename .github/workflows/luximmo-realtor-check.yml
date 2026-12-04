@@ -22,9 +22,9 @@ jobs:
       - name: Check local decision tools
         run: node --check app/public/luximmo/luximmo-tools.js
       - name: Verify public page loads the panel
-        run: grep -q 'src="luximmo-realtor.js"' app/public/luximmo/index.html
+        run: grep -q 'src="/luximmo/luximmo-realtor.js"' app/public/luximmo/index.html
       - name: Verify local tools and feature catalogue
-        run: grep -q 'id="capabilities"' app/public/luximmo/index.html && grep -q 'src="luximmo-tools.js"' app/public/luximmo/index.html
+        run: grep -q 'id="capabilities"' app/public/luximmo/index.html && grep -q 'src="/luximmo/luximmo-tools.js"' app/public/luximmo/index.html
       - name: Verify LUXIMMO brand is present
         run: grep -q 'LUXIMMO' app/public/luximmo/index.html
       - name: Verify honest runtime status is visible
