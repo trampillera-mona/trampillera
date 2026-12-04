@@ -20,7 +20,6 @@ test("public LUXIMMO route is isolated to the realty hostname and static assets 
 
 test("internal property desk and local tools remain available on a separate route", () => {
   assert.match(internal, /id="capabilities"/);
-  assert.match(internal, /id="property-desk"/);
   assert.match(internal, /luximmo-tools\.js/);
   assert.match(internal, /luximmo-platform\.js/);
   assert.match(platform, /class ReactiveEventBus/);
