@@ -46,7 +46,7 @@ test("OSM adapter issues a fixed amenity query and retains attribution",async()=
 });
 
 test("platform migration, schemas and access policy are present and conservative",()=>{
- const migration=readFileSync(new URL("../app/migrations/0005_luximmo_property_data_platform.sql",import.meta.url),"utf8");
+ const migration=readFileSync(new URL("../app/migrations/0019_luximmo_property_data_platform.sql",import.meta.url),"utf8");
  const propertySchema=JSON.parse(readFileSync(new URL("../app/luximmo-platform/schemas/property-record.schema.json",import.meta.url),"utf8"));
  const marketSchema=JSON.parse(readFileSync(new URL("../app/luximmo-platform/schemas/market-observation.schema.json",import.meta.url),"utf8"));
  const access=readFileSync(new URL("../app/luximmo-platform/ACCESS-CONTROL-MATRIX.md",import.meta.url),"utf8");
