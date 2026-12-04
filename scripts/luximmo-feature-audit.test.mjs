@@ -39,8 +39,9 @@ test("property desk local state and evidence-safe rendering are preserved", () =
   assert.match(platform, /Source URL must be a valid HTTP or HTTPS address/);
 });
 
-test("day/night preference is shared across public, internal and professional pages", () => {
-  assert.match(home, /data-lux-theme-toggle/);
+test("spatial-intelligence home adopts the dark visual system while workspaces retain shared theme preference", () => {
+  assert.match(home, /color-scheme:dark/);
+  assert.match(home, /--bg:#080d16/);
   assert.match(internal, /data-lux-theme-toggle/);
   assert.match(workspaceHtml, /theme-toggle/);
   assert.match(theme, /luximmo\.platform\.workspace\.v1/);

@@ -11,21 +11,26 @@ const discoveryApp = readFileSync(new URL("luximmo-discovery.js", root), "utf8")
 const theme = readFileSync(new URL("luximmo-theme.js", root), "utf8");
 const realtor = readFileSync(new URL("luximmo-realtor.js", root), "utf8");
 
-test("public homepage presents customer journeys rather than internal admin tools", () => {
-  for (const phrase of ["Buy property","Rent property","Sell or let","Invest","Develop","What are you looking for?","For the people who make it happen"]) {
-    assert.ok(home.toLowerCase().includes(phrase.toLowerCase()), "missing public journey: "+phrase);
+test("public homepage presents the full LUXIMMO platform without exposing internal admin tools", () => {
+  for (const route of ["/luximmo/discover.html","/luximmo/spatial.html","/luximmo/market.html","/luximmo/property.html","/luximmo/services.html","/luximmo/account.html","/luximmo/workspace.html?view=agency","/luximmo/workspace.html?view=jarviser"]) {
+    assert.ok(home.includes(route), "missing platform route: "+route);
+  }
+  for (const phrase of ["Property search","Spatial intelligence","Market desk","Tools & deal planning","JARVISER Realtor","One connected property journey"]) {
+    assert.ok(home.toLowerCase().includes(phrase.toLowerCase()), "missing platform module: "+phrase);
   }
   assert.doesNotMatch(home,/id="capabilities"|id="property-desk"/);
+  assert.equal((home.match(/class="platform-card"/g)||[]).length,8);
 });
 
-test("public navigation opens independent customer and professional pages", () => {
-  assert.match(home,/discover\.html\?intent=BUY" target="_blank"/);
-  assert.match(home,/workspace\.html\?view=contact" target="_blank"/);
-  assert.ok(homeApp.includes('window.open("/luximmo/discover.html'));
+test("public navigation connects customer and professional journeys", () => {
+  assert.match(home,/href="\/luximmo\/discover\.html"/);
+  assert.match(home,/href="\/luximmo\/workspace\.html\?view=contact"/);
+  assert.match(home,/href="\/luximmo\/workspace\.html\?view=jarviser"/);
+  assert.match(home,/id="search-place"/);
 });
 
-test("search criteria are carried into a separate discovery workspace", () => {
-  assert.match(home,/id="public-search"/);
+test("property discovery remains connected as a dedicated workspace", () => {
+  assert.match(home,/href="\/luximmo\/discover\.html"/);
   assert.match(discovery,/id="discovery-form"/);
   assert.match(discoveryApp,/new URLSearchParams\(location\.search\)/);
   assert.match(discoveryApp,/history\.replaceState/);
@@ -37,10 +42,9 @@ test("public release never fabricates active property inventory", () => {
   assert.match(discoveryApp,/No listings were returned/);
 });
 
-test("day/night theme and JARVISER remain available without exposing internal control tools", () => {
-  assert.match(home,/data-lux-theme-toggle/);
-  assert.match(home,/luximmo-theme\.js/);
-  assert.match(home,/luximmo-realtor\.js/);
+test("JARVISER remains reachable and the platform preserves human review", () => {
+  assert.match(home,/JARVISER Realtor/);
+  assert.match(home,/human review/i);
   assert.match(theme,/luximmo\.platform\.workspace\.v1/);
   assert.match(realtor,/JARVISER Realtor/);
   assert.match(css,/data-lux-theme=night/);
@@ -51,12 +55,14 @@ test("professional workspaces remain separate from the public storefront", () =>
   const workspaceApp = readFileSync(new URL("luximmo-workspaces.js", root), "utf8");
   assert.match(workspace,/luximmo-workspaces\.js/);
   assert.match(workspaceApp,/not a shared, multi-user CRM/i);
-  assert.match(home,/workspace\.html\?view=agency" target="_blank"/);
+  assert.match(home,/workspace\.html\?view=agency/);
 });
 
 test("LUXIMMO spatial intelligence is integrated into the public portal", () => {
   const spatial = readFileSync(new URL("spatial.html", root), "utf8");
   assert.ok(home.includes("/luximmo/spatial.html"));
+  assert.ok(home.includes("cdn.jsdelivr.net/npm/maplibre-gl@5.6.1"));
+  assert.equal(home.includes("unpkg.com"), false);
   assert.ok(spatial.includes("maplibre-gl@5.6.1"));
   assert.ok(spatial.includes("tile.openstreetmap.org"));
   assert.ok(spatial.includes("nominatim.openstreetmap.org"));
