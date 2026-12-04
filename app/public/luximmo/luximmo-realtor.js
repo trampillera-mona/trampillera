@@ -42,7 +42,7 @@
       subtitle:"Real-estate intelligence for clients and professionals",
       intro:"Research a property decision, organise a client brief or understand the next step.",
       ready:"KNOWLEDGE PACK READY",
-      model:"AI MODEL NOT CONNECTED",
+      model:"AI SERVICE NOT VERIFIED",
       placeholder:"Ask about property search, valuation, CRM, mortgage or due diligence…",
       send:"Ask",
       preview:"Knowledge retrieval preview",
@@ -56,7 +56,7 @@
       subtitle:"Интеллект недвижимости для клиентов и специалистов",
       intro:"Разберите выбор недвижимости, подготовьте запрос клиента или определите следующий шаг.",
       ready:"БАЗА ЗНАНИЙ ГОТОВА",
-      model:"ИИ-МОДЕЛЬ НЕ ПОДКЛЮЧЕНА",
+      model:"СВЯЗЬ С ИИ НЕ ПРОВЕРЕНА",
       placeholder:"Спросите о поиске, оценке, CRM, ипотеке или проверке документов…",
       send:"Спросить",
       preview:"Предпросмотр поиска по базе знаний",
@@ -149,6 +149,8 @@
   let activeTab = 0;
   let locale = "en";
   let chat = [];
+  let serviceStatus = "unverified";
+  const API_URL = "https://atelje-gea-jarviser.onrender.com/api/jarviser-realtor/chat";
   const tabViews = ["chat","clients","agents","market","operations"];
   const t = () => copy[locale];
   const tabs = panel.querySelector(".lux-r-tabs");
@@ -175,7 +177,7 @@
     tabs.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeTab=Number(btn.dataset.tab);renderTab();}));
     panel.querySelector("#lux-r-sub").textContent=t().subtitle;
     panel.querySelector("#lux-r-ready").textContent=t().ready;
-    panel.querySelector("#lux-r-model").textContent=t().model;
+    panel.querySelector("#lux-r-model").textContent=serviceStatus==="active"?(locale==="ru"?"МАРШРУТ МОДЕЛИ АКТИВЕН":"MODEL ROUTE ACTIVE"):serviceStatus==="unavailable"?(locale==="ru"?"МОДЕЛЬ НЕДОСТУПНА":"MODEL ROUTE UNAVAILABLE"):t().model;
     panel.querySelector("#lux-r-intro").textContent=t().intro;
     panel.querySelector("#lux-r-foot").textContent=t().footer;
     if(activeTab===0) drawChat();
@@ -184,19 +186,40 @@
     if(activeTab===3) view.innerHTML='<div class="lux-r-cards">'+PACK.topics.map(item=>'<article class="lux-r-card"><strong>'+item.title+'</strong><p>'+item.answer+'</p><span class="lux-r-tag">DOMAIN KNOWLEDGE</span></article>').join("")+'</div>';
     if(activeTab===4) view.innerHTML=cardsFor("OPERATIONS");
   }
-  function ask(raw) {
+  async function ask(raw) {
     const question=String(raw||"").trim();
     if(!question) return;
     chat.push({role:"user",text:question});
-    const q=question.toLowerCase();
-    const topic=PACK.topics.find(item=>item.terms.some(term=>q.includes(term)));
-    const answer=topic ? topic.answer : "I can help structure property discovery, valuation evidence, mortgage affordability, agency CRM, listings, media, due diligence and viewings. Tell me the country, transaction type and the question you need to resolve. This preview retrieves from a curated domain knowledge pack; it is not a live AI model or connected property database.";
-    chat.push({role:"assistant",text:answer+"\n\nEvidence status: KNOWLEDGE GUIDANCE — not a live property-data check. Verify local rules and source records before acting."});
-    if(chat.length>12) chat=chat.slice(-12);
+    const answerIndex=chat.push({role:"assistant",text:locale==="ru"?"Подключаю профиль JARVISER REALTOR…":"Connecting to the JARVISER REALTOR profile…"})-1;
     drawChat();
+    const history=chat.slice(0,answerIndex).slice(-8).map(item=>({role:item.role,content:item.text}));
+    try {
+      const response=await fetch(API_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:question,locale,messages:history}),
+        cache:"no-store"
+      });
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok||typeof payload.reply!=="string"||!payload.reply.trim()) {
+        serviceStatus="unavailable";
+        throw new Error(payload.code||payload.error||"JARVISER_MODEL_UNAVAILABLE");
+      }
+      serviceStatus="active";
+      const route=payload.provider&&payload.model?"\\n\\nModel route: "+payload.provider+" / "+payload.model+" · output not independently verified.":"\\n\\nModel output not independently verified.";
+      chat[answerIndex].text=payload.reply.trim()+route;
+    } catch(error) {
+      serviceStatus="unavailable";
+      chat[answerIndex].text=locale==="ru"
+        ?"Сервис модели сейчас не вернул ответ. Ответ не сгенерирован. Проверьте доступность JARVISER REALTOR и настройки AI-провайдера. Код: "+String(error.message||"connection_error")
+        :"The model service did not return a response. No answer was generated. Check JARVISER REALTOR availability and AI provider configuration. Code: "+String(error.message||"connection_error");
+    }
+    if(chat.length>12) chat=chat.slice(-12);
+    renderTab();
     const box=view.querySelector("#lux-r-chat");
-    box.scrollTop=box.scrollHeight;
+    if(box) box.scrollTop=box.scrollHeight;
   }
+
   launcher.addEventListener("click",()=>{panel.classList.add("open");launcher.setAttribute("aria-expanded","true");});
   panel.querySelector(".lux-r-close").addEventListener("click",()=>{panel.classList.remove("open");launcher.setAttribute("aria-expanded","false");launcher.focus();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");launcher.setAttribute("aria-expanded","false");}});
