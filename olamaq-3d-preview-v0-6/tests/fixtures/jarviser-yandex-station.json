@@ -1,0 +1,446 @@
+{
+  "scenario": "JARVISER + Yandex Station 3D modular edge terminal",
+  "evidenceBoundary": "The bay dimensions below come from the prior project specification. Cartridge dimensions are intentionally absent because the original 3D mesh/archive has not been supplied in this repository. This fixture tests architecture contracts and correctly reports physical fit as UNKNOWN.",
+  "jarviser": {
+    "project": "JARVISER CORE",
+    "nodes": [
+      {
+        "id": "jarviser-core",
+        "label": "JARVISER Core",
+        "type": "orchestrator",
+        "version": "core",
+        "interfaces": [
+          "jarviser.control.v1"
+        ],
+        "dependencies": [
+          "provider-router",
+          "policy-engine",
+          "knowledge-registry"
+        ]
+      },
+      {
+        "id": "provider-router",
+        "type": "provider-router",
+        "interfaces": [
+          "model.route.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "policy-engine",
+        "type": "policy-engine",
+        "interfaces": [
+          "policy.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "knowledge-registry",
+        "type": "knowledge-store",
+        "interfaces": [
+          "knowledge.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "jarviser-edge-contract",
+        "type": "interface-contract",
+        "interfaces": [
+          "jarviser.edge.v1",
+          "module.control.v1"
+        ],
+        "dependencies": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "jarviser-core",
+        "to": "provider-router",
+        "interface": "model.route.v1"
+      },
+      {
+        "from": "jarviser-core",
+        "to": "policy-engine",
+        "interface": "policy.v1"
+      },
+      {
+        "from": "jarviser-core",
+        "to": "knowledge-registry",
+        "interface": "knowledge.v1"
+      }
+    ]
+  },
+  "stationBaseline": {
+    "project": "Yandex Station 3D",
+    "nodes": [
+      {
+        "id": "station-shell",
+        "label": "Station shell",
+        "type": "3d-device",
+        "interfaces": [
+          "station.body.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "module-bay",
+        "label": "Universal cassette bay",
+        "type": "expansion-bay",
+        "interfaces": [
+          "module.slot.v1"
+        ],
+        "dependencies": [
+          "station-shell",
+          "power-rail",
+          "data-bus"
+        ],
+        "metadata": {
+          "innerDimensionsMm": [
+            80,
+            120,
+            160
+          ],
+          "clearancePerSideMm": 2
+        }
+      },
+      {
+        "id": "power-rail",
+        "type": "power-rail",
+        "interfaces": [
+          "power.5v.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "data-bus",
+        "type": "data-bus",
+        "interfaces": [
+          "usb-c.data.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "jarviser-core",
+        "label": "JARVISER Core contract endpoint",
+        "type": "orchestrator",
+        "interfaces": [
+          "jarviser.control.v1"
+        ],
+        "dependencies": [],
+        "metadata": {
+          "integrationState": "CONTRACT_ONLY"
+        }
+      },
+      {
+        "id": "jarviser-edge-contract",
+        "type": "interface-contract",
+        "interfaces": [
+          "jarviser.edge.v1",
+          "module.control.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "knowledge-registry",
+        "type": "knowledge-store",
+        "interfaces": [
+          "knowledge.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "voice-io",
+        "type": "voice-io",
+        "interfaces": [
+          "audio.io.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "camera-sensor",
+        "type": "camera-sensor",
+        "interfaces": [
+          "vision.input.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "network-interface",
+        "type": "network-interface",
+        "interfaces": [
+          "network.bridge.v1"
+        ],
+        "dependencies": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "module-bay",
+        "to": "power-rail",
+        "interface": "power.5v.v1"
+      },
+      {
+        "from": "module-bay",
+        "to": "data-bus",
+        "interface": "usb-c.data.v1"
+      }
+    ]
+  },
+  "stationCandidate": {
+    "project": "Yandex Station 3D + JARVISER cartridges",
+    "nodes": [
+      {
+        "id": "station-shell",
+        "label": "Station shell",
+        "type": "3d-device",
+        "interfaces": [
+          "station.body.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "module-bay",
+        "label": "Universal cassette bay",
+        "type": "expansion-bay",
+        "interfaces": [
+          "module.slot.v1"
+        ],
+        "dependencies": [
+          "station-shell",
+          "power-rail",
+          "data-bus"
+        ],
+        "metadata": {
+          "innerDimensionsMm": [
+            80,
+            120,
+            160
+          ],
+          "clearancePerSideMm": 2
+        }
+      },
+      {
+        "id": "power-rail",
+        "type": "power-rail",
+        "interfaces": [
+          "power.5v.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "data-bus",
+        "type": "data-bus",
+        "interfaces": [
+          "usb-c.data.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "jarviser-core",
+        "label": "JARVISER Core contract endpoint",
+        "type": "orchestrator",
+        "interfaces": [
+          "jarviser.control.v1"
+        ],
+        "dependencies": [],
+        "metadata": {
+          "integrationState": "CONTRACT_ONLY"
+        }
+      },
+      {
+        "id": "jarviser-edge-contract",
+        "type": "interface-contract",
+        "interfaces": [
+          "jarviser.edge.v1",
+          "module.control.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "knowledge-registry",
+        "type": "knowledge-store",
+        "interfaces": [
+          "knowledge.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "voice-io",
+        "type": "voice-io",
+        "interfaces": [
+          "audio.io.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "camera-sensor",
+        "type": "camera-sensor",
+        "interfaces": [
+          "vision.input.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "network-interface",
+        "type": "network-interface",
+        "interfaces": [
+          "network.bridge.v1"
+        ],
+        "dependencies": []
+      },
+      {
+        "id": "jarviser-core-cartridge",
+        "label": "JARVISER CORE cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "module.control.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "jarviser-core",
+          "jarviser-edge-contract"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "orchestration",
+          "lifecycle": "DESIGNED"
+        }
+      },
+      {
+        "id": "local-llm-cartridge",
+        "label": "LOCAL LLM cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "model.runtime.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "ollama-local-runtime"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "local-inference",
+          "lifecycle": "DESIGNED",
+          "runtimeState": "NOT_CONNECTED"
+        }
+      },
+      {
+        "id": "knowledge-ssd-cartridge",
+        "label": "KNOWLEDGE SSD cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "knowledge.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "knowledge-registry"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "knowledge-storage",
+          "lifecycle": "DESIGNED"
+        }
+      },
+      {
+        "id": "voice-engine-cartridge",
+        "label": "VOICE ENGINE cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "audio.io.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "voice-io"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "speech",
+          "lifecycle": "DESIGNED"
+        }
+      },
+      {
+        "id": "vision-core-cartridge",
+        "label": "VISION CORE cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "vision.input.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "camera-sensor"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "vision",
+          "lifecycle": "DESIGNED"
+        }
+      },
+      {
+        "id": "network-bridge-cartridge",
+        "label": "NETWORK BRIDGE cassette",
+        "type": "cartridge",
+        "interfaces": [
+          "network.bridge.v1"
+        ],
+        "dependencies": [
+          "module-bay",
+          "power-rail",
+          "data-bus",
+          "network-interface"
+        ],
+        "metadata": {
+          "cartridge": true,
+          "moduleRole": "connectivity",
+          "lifecycle": "DESIGNED"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "module-bay",
+        "to": "power-rail",
+        "interface": "power.5v.v1"
+      },
+      {
+        "from": "module-bay",
+        "to": "data-bus",
+        "interface": "usb-c.data.v1"
+      },
+      {
+        "from": "jarviser-core-cartridge",
+        "to": "jarviser-core",
+        "interface": "jarviser.control.v1"
+      },
+      {
+        "from": "knowledge-ssd-cartridge",
+        "to": "knowledge-registry",
+        "interface": "knowledge.v1"
+      },
+      {
+        "from": "voice-engine-cartridge",
+        "to": "voice-io",
+        "interface": "audio.io.v1"
+      },
+      {
+        "from": "vision-core-cartridge",
+        "to": "camera-sensor",
+        "interface": "vision.input.v1"
+      },
+      {
+        "from": "network-bridge-cartridge",
+        "to": "network-interface",
+        "interface": "network.bridge.v1"
+      }
+    ]
+  }
+}
