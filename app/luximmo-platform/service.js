@@ -66,16 +66,22 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
    let parsedUrl=null;if(sourceUrl){try{parsedUrl=new URL(sourceUrl)}catch{}}
    const attributes=item.attributes&&typeof item.attributes==="object"&&!Array.isArray(item.attributes)?item.attributes:{};
    const media=Array.isArray(item.media)?item.media:[];
+   const bedrooms=item.bedrooms===null||item.bedrooms===undefined||item.bedrooms===""?null:Number(item.bedrooms);
+   const bathrooms=item.bathrooms===null||item.bathrooms===undefined||item.bathrooms===""?null:Number(item.bathrooms);
+   const sourceUpdatedAt=item.source_updated_at?Date.parse(item.source_updated_at):null;
    if(!sourceRecordId||!title||!allowedTransaction.has(transactionType)||(country&&!/^[A-Z]{2}$/.test(country))||
     ((latitude===null)!==(longitude===null))||(latitude!==null&&(!Number.isFinite(latitude)||latitude< -90||latitude>90))||
     (longitude!==null&&(!Number.isFinite(longitude)||longitude< -180||longitude>180))||
     (askingPrice!==null&&(!Number.isFinite(askingPrice)||askingPrice<0||!/^[A-Z]{3}$/.test(currency)))||
-    (area!==null&&(!Number.isFinite(area)||area<=0))||!allowedPrecision.has(precision)||
+    (area!==null&&(!Number.isFinite(area)||area<=0))||(bedrooms!==null&&(!Number.isInteger(bedrooms)||bedrooms<0))||
+    (bathrooms!==null&&(!Number.isFinite(bathrooms)||bathrooms<0))||(item.source_updated_at&&!Number.isFinite(sourceUpdatedAt))||
+    JSON.stringify(attributes).length>20000||!allowedPrecision.has(precision)||
     (sourceUrl&&(!parsedUrl||!["http:","https:"].includes(parsedUrl.protocol)||parsedUrl.username||parsedUrl.password))||media.length>50){
      return res.status(400).json({error:"A property record failed validation. Check source_record_id, title, transaction type, coordinates, price/currency, area, location precision and media count."});
    }
+   const allowedMediaTypes=new Set(["IMAGE","VIDEO","PANORAMA","TOUR_3D","FLOOR_PLAN","DOCUMENT","OTHER"]);
    for(const asset of media){
-    if(!asset||typeof asset!=="object"||typeof asset.uri!=="string"||typeof asset.source!=="string"||typeof asset.owner!=="string"||typeof asset.license!=="string"){
+    if(!asset||typeof asset!=="object"||typeof asset.uri!=="string"||typeof asset.source!=="string"||typeof asset.owner!=="string"||typeof asset.license!=="string"||!allowedMediaTypes.has(clean(asset.media_type||"IMAGE",20).toUpperCase())){
      return res.status(400).json({error:"Each media item requires uri, source, owner and license metadata."});
     }
     let mediaUrl;try{mediaUrl=new URL(asset.uri)}catch{}
@@ -84,9 +90,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
    items.push({sourceRecordId,title,transactionType,country,latitude,longitude,askingPrice,area,currency,precision,sourceUrl,
     description:clean(item.description,12000),propertyType:clean(item.property_type||"UNKNOWN",80),countryName:clean(item.country_name,120),
     region:clean(item.region,160),locality:clean(item.locality,160),address:clean(item.address_display,500),
-    bedrooms:Number.isInteger(Number(item.bedrooms))&&item.bedrooms!==null?Number(item.bedrooms):null,
-    bathrooms:item.bathrooms===null||item.bathrooms===undefined||item.bathrooms===""?null:Number(item.bathrooms),
-    attributes,media,sourceUpdatedAt:item.source_updated_at||null});
+    bedrooms,bathrooms,attributes,media,sourceUpdatedAt:sourceUpdatedAt===null?null:new Date(sourceUpdatedAt).toISOString()});
   }
   const source=await pool.query("SELECT id,status,rights_status FROM luximmo_source_registry WHERE source_key=$1",[sourceKey]);
   if(!source.rowCount||source.rows[0].status==="DISABLED"||source.rows[0].rights_status==="DENIED")return res.status(403).json({error:"Source is not registered or its access/rights state blocks ingestion."});
