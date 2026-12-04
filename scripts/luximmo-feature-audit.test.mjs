@@ -21,6 +21,6 @@ test("browser tools are explicitly local and do not imply live inventory", () =>
 
 test("feature audit marks external integrations honestly", () => {
   assert.match(audit, /INTEGRATION REQUIRED/);
-  assert.match(audit, /No live inventory/);
+  assert.match(audit, /no live property inventory/i);
   assert.match(audit, /not model fine-tuning/i);
 });
