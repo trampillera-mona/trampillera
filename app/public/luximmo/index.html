@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS — Ultimate Adaptive Nexus Platform</title>
+  <title>LUXIMMO OS — Property Intelligence by TRAMPILLERA MEDIA</title>
+  <meta name="description" content="LUXIMMO by TRAMPILLERA MEDIA — intelligent real estate discovery, property intelligence and professional workspace.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -320,13 +321,12 @@
               <a href="#featured-properties" class="nexus-btn nexus-accent-bg px-5 py-3 text-sm font-bold inline-flex items-center gap-2 shadow-xl">
                 Explore Residences <span>↗</span>
               </a>
-              <a href="#spatial-explorer" class="nexus-btn nexus-glass border nexus-border-strong text-white hover:border-amber-300/50 px-5 py-3 text-sm font-medium inline-flex items-center gap-2">
-                Open Spatial Map
+              <a href="/luximmo/spatial.html" class="nexus-btn nexus-glass border nexus-border-strong text-white hover:border-amber-300/50 px-5 py-3 text-sm font-medium inline-flex items-center gap-2">
+                Open Spatial Intelligence ↗
               </a>
-              <button type="button" id="hero-simulate-tour-btn" class="nexus-btn nexus-glass border nexus-border text-slate-200 hover:text-white px-4 py-3 text-sm font-medium inline-flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Trigger Live Demo Sync
-              </button>
+              <a href="/luximmo/discover.html" class="nexus-btn nexus-glass border nexus-border text-slate-200 hover:text-white px-4 py-3 text-sm font-medium inline-flex items-center gap-2">
+                Explore Properties ↗
+              </a>
             </div>
           </div>
         </div>
@@ -422,7 +422,7 @@
     <section id="featured-properties" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text mb-1">CURATED PORTFOLIO · LIVE SYNCED</div>
+          <div class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text mb-1">ILLUSTRATIVE SAMPLE PORTFOLIO · NOT LIVE INVENTORY</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Featured Properties</h2>
         </div>
         <div class="flex items-center gap-3">
@@ -455,13 +455,13 @@
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-300 text-[10px] font-mono border border-slate-500/30">
                   DEMO SESSION
                 </span>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] font-mono">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                  <span id="live-viewers-count">4</span> LIVE VIEWERS
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 text-[10px] font-mono border border-amber-500/20">
+                  ILLUSTRATIVE SAMPLE DATA · NO LIVE VIEWER TELEMETRY
                 </span>
               </div>
               <h3 class="text-xl font-bold mt-1">Interactive Regional Asset Map</h3>
-              <p class="text-[11px] nexus-text-secondary mt-0.5 max-w-md">Explore assets by territory. Pins link to verified demo records only. Asking prices are not completed transactions.</p>
+              <p class="text-[11px] nexus-text-secondary mt-0.5 max-w-md">This embedded overview uses illustrative sample assets, not live inventory. Open the connected MapLibre workspace for geographic exploration and source-aware records.</p>
+              <a href="/luximmo/spatial.html" class="inline-flex mt-2 text-[11px] font-semibold nexus-accent-text hover:underline">Open full Spatial Intelligence map ↗</a>
             </div>
             <!-- Region Filter Pills — Mandatory regional navigation -->
             <div class="flex flex-wrap gap-1.5" id="map-region-pills">
@@ -549,24 +549,24 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text">02 / BI-DIRECTIONAL ANALYTICS</span>
-              <span class="text-[10px] font-mono nexus-text-muted">CLICK BAR TO FILTER</span>
+              <span class="text-[10px] font-mono nexus-text-muted">SAMPLE DATA · CLICK BAR TO FILTER</span>
             </div>
             <h3 class="text-xl font-bold">Valuation & Yield Matrix</h3>
-            <p class="text-xs nexus-text-secondary mt-1">Interactive market distribution across architectural segments. Selecting a bar filters the property grid.</p>
+            <p class="text-xs nexus-text-secondary mt-1">Interactive calculations over the sample portfolio only. These figures are not sourced market statistics, comparable-sale evidence, or verified valuations.</p>
           </div>
 
           <!-- KPI Summary Strip -->
           <div class="grid grid-cols-3 gap-2.5 my-4">
             <div class="nexus-surface border nexus-border rounded-xl p-3">
-              <div class="text-[10px] font-mono uppercase nexus-text-muted">Avg. Price</div>
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Sample Avg. Asking Price</div>
               <div id="kpi-avg-price" class="text-sm sm:text-base font-extrabold mt-0.5 nexus-accent-text">€1.85M</div>
             </div>
             <div class="nexus-surface border nexus-border rounded-xl p-3">
-              <div class="text-[10px] font-mono uppercase nexus-text-muted">Est. Yield</div>
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Modeled Gross Yield</div>
               <div id="kpi-avg-yield" class="text-sm sm:text-base font-extrabold mt-0.5 text-emerald-400">6.4%</div>
             </div>
             <div class="nexus-surface border nexus-border rounded-xl p-3">
-              <div class="text-[10px] font-mono uppercase nexus-text-muted">Active Assets</div>
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Sample Assets</div>
               <div id="kpi-asset-count" class="text-sm sm:text-base font-extrabold mt-0.5">8</div>
             </div>
           </div>
@@ -596,24 +596,22 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-5">
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md nexus-accent-soft border text-[10px] font-mono uppercase tracking-wider mb-2">
-              MULTI-SOURCE CONTENT PARSER · LIVE INGESTION
+              CONTROLLED LISTING INGESTION · ADMIN REVIEW
             </div>
             <h3 class="text-xl sm:text-2xl font-extrabold">Dynamic Listing Ingestion</h3>
             <p class="text-xs sm:text-sm nexus-text-secondary mt-1.5 leading-relaxed">
-              Simulate ingesting external MLS, JSON API, or RSS real-estate feeds. Parsed properties are normalized into the Nexus schema, automatically updating the grid, spatial map, and analytics chart.
+              Submit an authorised JSON / JSON-LD / Schema.org feed export to the protected ingestion desk. The current parser validates and normalizes bounded input for human review. It does not crawl portals, fetch arbitrary URLs, publish listings, or update this illustrative sample portfolio.
             </p>
           </div>
 
           <div class="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <select id="parser-source-select" aria-label="Select Feed Source" class="flex-1 nexus-surface border nexus-border rounded-xl px-3.5 py-3 text-xs sm:text-sm focus:outline-none">
-              <option value="balkans-mls">Feed: Adriatic & Balkans Luxury MLS (JSON)</option>
-              <option value="dubai-prime">Feed: Dubai Marina & Palm Prime Feed (RSS/XML)</option>
-              <option value="alpine-chalets">Feed: Swiss & Austrian Alpine Estates (API)</option>
-            </select>
-            <button id="run-parser-btn" type="button" class="nexus-btn nexus-accent-bg px-5 py-3 text-xs sm:text-sm font-bold whitespace-nowrap shadow-lg flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              <span>Run Content Parser</span>
-            </button>
+            <div class="nexus-surface border nexus-border rounded-xl px-4 py-3 text-xs sm:text-sm nexus-text-secondary flex-1">
+              <strong class="block nexus-accent-text mb-1">Protected processing desk</strong>
+              Admin authorization required · 200 KB bounded JSON payload · UNVERIFIED output
+            </div>
+            <a href="/luximmo/ingestion.html" class="nexus-btn nexus-accent-bg px-5 py-3 text-xs sm:text-sm font-bold whitespace-nowrap shadow-lg flex items-center justify-center gap-2">
+              Open Ingestion Desk ↗
+            </a>
           </div>
         </div>
       </div>
@@ -645,6 +643,36 @@
       </div>
     </section>
   </main>
+
+  <!-- CONNECTED PRODUCT CAPABILITY DIRECTORY -->
+  <section id="luximmo-capability-directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="nexus-card nexus-pad">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text mb-2">LUXIMMO BY TRAMPILLERA MEDIA · PRODUCT MAP</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">One connected real estate environment</h2>
+          <p class="text-xs sm:text-sm nexus-text-secondary mt-2 max-w-2xl">Open the existing product workspaces below. Each capability is labelled by its current operational boundary; planned integrations are not presented as active services.</p>
+        </div>
+        <span class="text-[10px] font-mono nexus-text-muted border nexus-border rounded-lg px-3 py-2">PUBLIC · PROFESSIONAL · ADMIN</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <a data-luximmo-module="discover" href="/luximmo/discover.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">01 · CUSTOMER</div><strong class="block text-sm">Property Discovery</strong><p class="text-xs nexus-text-secondary mt-1">Search criteria, location and transaction intent. Live inventory is not connected.</p></a>
+        <a data-luximmo-module="spatial" href="/luximmo/spatial.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">02 · GEOSPATIAL</div><strong class="block text-sm">Spatial Intelligence</strong><p class="text-xs nexus-text-secondary mt-1">MapLibre map, regional navigation, geocoding and source-aware geographic records.</p></a>
+        <a data-luximmo-module="market" href="/luximmo/workspace.html?view=investment" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">03 · ANALYTICS</div><strong class="block text-sm">Market & Investment Desk</strong><p class="text-xs nexus-text-secondary mt-1">Local calculations and scenario modelling; no verified live market feed is connected.</p></a>
+        <a data-luximmo-module="property-media" href="/luximmo/property.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">04 · PROPERTY MEDIA</div><strong class="block text-sm">Property Presentation</strong><p class="text-xs nexus-text-secondary mt-1">Gallery and floor-plan presentation foundation. Video and 3D-tour providers are not connected.</p></a>
+        <a data-luximmo-module="services" href="/luximmo/services.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">05 · TOOLS</div><strong class="block text-sm">Deal Planning & Calculators</strong><p class="text-xs nexus-text-secondary mt-1">Mortgage and rental-yield scenarios with explicit illustrative assumptions.</p></a>
+        <a data-luximmo-module="account" href="/luximmo/account.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">06 · CUSTOMER SPACE</div><strong class="block text-sm">My LUXIMMO</strong><p class="text-xs nexus-text-secondary mt-1">Device-local saved searches and shortlist preview; no cloud account sync.</p></a>
+        <a data-luximmo-module="agency" href="/luximmo/workspace.html?view=agency" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">07 · PROFESSIONAL</div><strong class="block text-sm">Agency Workspace</strong><p class="text-xs nexus-text-secondary mt-1">Professional record and workflow tools; not a shared multi-user CRM.</p></a>
+        <a data-luximmo-module="jarviser" href="/luximmo/workspace.html?view=jarviser" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">08 · AI ASSISTANCE</div><strong class="block text-sm">JARVISER Realtor</strong><p class="text-xs nexus-text-secondary mt-1">Domain pack and assistant interface; connected model/runtime availability is reported separately.</p></a>
+        <a data-luximmo-module="ingestion" href="/luximmo/ingestion.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">09 · RESTRICTED ADMIN</div><strong class="block text-sm">Listing Ingestion Desk</strong><p class="text-xs nexus-text-secondary mt-1">Protected JSON ingestion, bounded worker processing and human review. No auto-publication.</p></a>
+      </div>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Media & 3D</strong><p class="text-[11px] nexus-text-secondary mt-1">Image gallery and schematic floor-plan presentation exist. Video, 360° and interactive 3D require authorized provider integrations.</p></div>
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Market Evidence</strong><p class="text-[11px] nexus-text-secondary mt-1">Current charts are sample calculations. Source-backed asking-price and transaction datasets are not yet connected.</p></div>
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Trust & Review</strong><p class="text-[11px] nexus-text-secondary mt-1">Imported records remain UNVERIFIED and media rights UNCONFIRMED until reviewed and approved.</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- INTELLIGENT ADAPTIVE FOOTER SYSTEM -->
   <footer class="nexus-surface border-t nexus-border">
@@ -2035,34 +2063,31 @@
         renderAll();
       });
 
-      // Content Parser Simulation
-      document.getElementById('run-parser-btn').addEventListener('click', () => {
-        const feedKey = document.getElementById('parser-source-select').value;
-        if (state.parsedFeedsRun.has(feedKey)) {
-          showToast('Feed already ingested & normalized into schema');
-          return;
-        }
-        const newItems = PARSER_FEEDS[feedKey] || [];
-        state.properties = [...newItems, ...state.properties];
-        state.parsedFeedsRun.add(feedKey);
-        bus.emit('CONTENT_PARSER_COMPLETED', { feed: feedKey, ingestedCount: newItems.length });
-        showToast(`Ingested ${newItems.length} new verified residences into Nexus OS`);
-        renderAll();
-      });
-
-      // Demo Sync Button in Hero
-      document.getElementById('hero-simulate-tour-btn').addEventListener('click', () => {
-        state.region = 'Europe';
-        state.selectedPropertyId = 'nx-101';
-        bus.emit('DEMO_REACTIVE_SYNC', { region: 'Europe', highlight: 'nx-101' });
-        showToast('Reactive Sync: Filtered to Europe & focused Villa Horizon');
-        renderAll();
-      });
-
-      // Export Analytics Snapshot
+      // Export the visible sample records with explicit provenance labels.
       document.getElementById('export-analytics-btn').addEventListener('click', () => {
-        bus.emit('ANALYTICS_EXPORTED', { count: getFilteredProperties().length, currency: state.currency });
-        showToast('Market Valuation CSV snapshot exported');
+        const rows = getFilteredProperties();
+        const columns = [
+          ['id', 'ID'], ['title', 'Property'], ['location', 'Location'],
+          ['region', 'Region'], ['type', 'Property Type'], ['priceEur', 'Asking Price EUR'],
+          ['sqm', 'Area m2'], ['yieldPct', 'Modeled Gross Yield %']
+        ];
+        const csvCell = (value) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+        const csv = [
+          [...columns.map((column) => column[1]), 'Data Status'].map(csvCell).join(','),
+          ...rows.map((property) => [
+            ...columns.map((column) => property[column[0]]),
+            'ILLUSTRATIVE_SAMPLE_NOT_VERIFIED'
+          ].map(csvCell).join(','))
+        ].join('\\r\\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'luximmo-sample-portfolio.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+        bus.emit('ANALYTICS_EXPORTED', { count: rows.length, currency: state.currency, dataStatus: 'ILLUSTRATIVE_SAMPLE' });
+        showToast('Sample portfolio CSV exported with explicit data-status labels');
       });
 
       // Contextual Header CTA & Footer CTA
@@ -2187,12 +2212,6 @@
           adminDrawer.classList.add('hidden');
         }
       });
-
-      // Simulated Live Viewer Presence Fluctuation
-      setInterval(() => {
-        const viewers = 3 + Math.floor(Math.random() * 5);
-        document.getElementById('live-viewers-count').textContent = viewers;
-      }, 6500);
 
       // Boot System
       bus.emit('NEXUS_OS_BOOTED', { version: '4.0', initialAssets: state.properties.length });
