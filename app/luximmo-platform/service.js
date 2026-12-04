@@ -35,6 +35,84 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   await pool.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('LUXIMMO_ROLE_ASSIGNED','employee',$1,$2,'admin')",[String(employeeId),"role="+roleKey+"; tenant="+tenantKey]);
   res.status(201).json({item:r.rows[0],employee:employee.rows[0]});
  }));
+ router.get("/properties",asyncRoute(async(req,res)=>{
+  const country=clean(req.query.country,2).toUpperCase();
+  if(country&&!/^[A-Z]{2}$/.test(country))return res.status(400).json({error:"Invalid country code."});
+  const limit=Math.min(200,Math.max(1,Number(req.query.limit)||50));
+  const r=await pool.query("SELECT public_id,title,property_type,transaction_type,country_code,country_name,region,locality,latitude,longitude,location_precision,asking_price,currency,area_sqm,bedrooms,bathrooms,attributes,verification_status,source_updated_at,updated_at FROM luximmo_properties WHERE publication_status='PUBLISHED' AND verification_status IN ('SOURCE_CONFIRMED','DOCUMENT_REVIEWED','INDEPENDENTLY_VERIFIED') AND rights_status='APPROVED' AND ($1='' OR country_code=$1) ORDER BY updated_at DESC LIMIT $2",[country,limit]);
+  res.json({items:r.rows,notice:"Only published records with approved rights and documented review are exposed."});
+ }));
+ router.post("/properties/import",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
+  const sourceKey=clean(req.body?.sourceKey,120);
+  const rawItems=req.body?.items;
+  if(!sourceKey||!Array.isArray(rawItems)||rawItems.length<1||rawItems.length>100)return res.status(400).json({error:"Provide a sourceKey and between 1 and 100 property records."});
+  const tenantKey=req.session?.role==="admin"?clean(req.body?.tenantKey||"platform",80):(req.session?.tenantKey||"platform");
+  if(!/^[a-z0-9][a-z0-9._-]{1,79}$/.test(tenantKey))return res.status(400).json({error:"Invalid tenant key."});
+  const allowedTransaction=new Set(["SALE","RENT","LEASE","UNKNOWN"]);
+  const allowedPrecision=new Set(["EXACT","ROOFTOP","STREET","LOCALITY","APPROXIMATE","HIDDEN","UNKNOWN"]);
+  const items=[];
+  for(const raw of rawItems){
+   const item=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
+   const sourceRecordId=clean(item.source_record_id,240),title=clean(item.title,500);
+   const transactionType=clean(item.transaction_type||"UNKNOWN",20).toUpperCase();
+   const country=clean(item.country_code,2).toUpperCase();
+   const latitude=item.latitude===null||item.latitude===undefined||item.latitude===""?null:Number(item.latitude);
+   const longitude=item.longitude===null||item.longitude===undefined||item.longitude===""?null:Number(item.longitude);
+   const askingPrice=item.asking_price===null||item.asking_price===undefined||item.asking_price===""?null:Number(item.asking_price);
+   const area=item.area_sqm===null||item.area_sqm===undefined||item.area_sqm===""?null:Number(item.area_sqm);
+   const currency=clean(item.currency,3).toUpperCase();
+   const precision=clean(item.location_precision||"UNKNOWN",20).toUpperCase();
+   const sourceUrl=clean(item.source_url,2048);
+   let parsedUrl=null;if(sourceUrl){try{parsedUrl=new URL(sourceUrl)}catch{}}
+   const attributes=item.attributes&&typeof item.attributes==="object"&&!Array.isArray(item.attributes)?item.attributes:{};
+   const media=Array.isArray(item.media)?item.media:[];
+   if(!sourceRecordId||!title||!allowedTransaction.has(transactionType)||(country&&!/^[A-Z]{2}$/.test(country))||
+    ((latitude===null)!==(longitude===null))||(latitude!==null&&(!Number.isFinite(latitude)||latitude< -90||latitude>90))||
+    (longitude!==null&&(!Number.isFinite(longitude)||longitude< -180||longitude>180))||
+    (askingPrice!==null&&(!Number.isFinite(askingPrice)||askingPrice<0||!/^[A-Z]{3}$/.test(currency)))||
+    (area!==null&&(!Number.isFinite(area)||area<=0))||!allowedPrecision.has(precision)||
+    (sourceUrl&&(!parsedUrl||!["http:","https:"].includes(parsedUrl.protocol)||parsedUrl.username||parsedUrl.password))||media.length>50){
+     return res.status(400).json({error:"A property record failed validation. Check source_record_id, title, transaction type, coordinates, price/currency, area, location precision and media count."});
+   }
+   for(const asset of media){
+    if(!asset||typeof asset!=="object"||typeof asset.uri!=="string"||typeof asset.source!=="string"||typeof asset.owner!=="string"||typeof asset.license!=="string"){
+     return res.status(400).json({error:"Each media item requires uri, source, owner and license metadata."});
+    }
+    let mediaUrl;try{mediaUrl=new URL(asset.uri)}catch{}
+    if(!mediaUrl||!["http:","https:"].includes(mediaUrl.protocol)||mediaUrl.username||mediaUrl.password)return res.status(400).json({error:"Media URI must be a valid HTTP(S) URL without embedded credentials."});
+   }
+   items.push({sourceRecordId,title,transactionType,country,latitude,longitude,askingPrice,area,currency,precision,sourceUrl,
+    description:clean(item.description,12000),propertyType:clean(item.property_type||"UNKNOWN",80),countryName:clean(item.country_name,120),
+    region:clean(item.region,160),locality:clean(item.locality,160),address:clean(item.address_display,500),
+    bedrooms:Number.isInteger(Number(item.bedrooms))&&item.bedrooms!==null?Number(item.bedrooms):null,
+    bathrooms:item.bathrooms===null||item.bathrooms===undefined||item.bathrooms===""?null:Number(item.bathrooms),
+    attributes,media,sourceUpdatedAt:item.source_updated_at||null});
+  }
+  const source=await pool.query("SELECT id,status,rights_status FROM luximmo_source_registry WHERE source_key=$1",[sourceKey]);
+  if(!source.rowCount||source.rows[0].status==="DISABLED"||source.rows[0].rights_status==="DENIED")return res.status(403).json({error:"Source is not registered or its access/rights state blocks ingestion."});
+  const client=await pool.connect();
+  try{
+   await client.query("BEGIN");const output=[];
+   for(const item of items){
+    const existing=await client.query("SELECT id,title,asking_price,currency,verification_status,publication_status,rights_status FROM luximmo_properties WHERE tenant_key=$1 AND source_id=$2 AND source_record_id=$3",[tenantKey,source.rows[0].id,item.sourceRecordId]);
+    const result=await client.query("INSERT INTO luximmo_properties(tenant_key,source_id,source_record_id,source_url,title,description,property_type,transaction_type,country_code,country_name,region,locality,address_display,latitude,longitude,location_precision,asking_price,currency,area_sqm,bedrooms,bathrooms,attributes,verification_status,publication_status,rights_status,source_updated_at,last_seen_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22::jsonb,'UNVERIFIED','DRAFT','UNCONFIRMED',$23,NOW(),NOW()) ON CONFLICT(tenant_key,source_id,source_record_id) DO UPDATE SET source_url=EXCLUDED.source_url,title=EXCLUDED.title,description=EXCLUDED.description,property_type=EXCLUDED.property_type,transaction_type=EXCLUDED.transaction_type,country_code=EXCLUDED.country_code,country_name=EXCLUDED.country_name,region=EXCLUDED.region,locality=EXCLUDED.locality,address_display=EXCLUDED.address_display,latitude=EXCLUDED.latitude,longitude=EXCLUDED.longitude,location_precision=EXCLUDED.location_precision,asking_price=EXCLUDED.asking_price,currency=EXCLUDED.currency,area_sqm=EXCLUDED.area_sqm,bedrooms=EXCLUDED.bedrooms,bathrooms=EXCLUDED.bathrooms,attributes=EXCLUDED.attributes,source_updated_at=EXCLUDED.source_updated_at,last_seen_at=NOW(),updated_at=NOW() RETURNING id,public_id,title,verification_status,publication_status,rights_status",
+     [tenantKey,source.rows[0].id,item.sourceRecordId,item.sourceUrl,item.title,item.description,item.propertyType,item.transactionType,item.country||null,item.countryName,item.region,item.locality,item.address,item.latitude,item.longitude,item.precision,item.askingPrice,item.currency||null,item.area,item.bedrooms,item.bathrooms,JSON.stringify(item.attributes),item.sourceUpdatedAt]);
+    const saved=result.rows[0];
+    await client.query("INSERT INTO luximmo_property_history(property_id,event_type,before_state,after_state,actor,note) VALUES($1,$2,$3::jsonb,$4::jsonb,$5,$6)",
+     [saved.id,existing.rowCount?"SOURCE_REFRESHED":"SOURCE_IMPORTED",JSON.stringify(existing.rows[0]||null),JSON.stringify(saved),req.session?.role==="admin"?"admin":"employee:"+req.session.employeeId,"Source import; record remains UNVERIFIED and DRAFT."]);
+    for(const asset of item.media){
+     const found=await client.query("SELECT id FROM luximmo_property_media WHERE property_id=$1 AND uri=$2",[saved.id,asset.uri]);
+     if(!found.rowCount)await client.query("INSERT INTO luximmo_property_media(property_id,media_type,uri,source,owner,license,date_acquired,usage_rights,metadata) VALUES($1,$2,$3,$4,$5,$6,$7,'UNCONFIRMED',$8::jsonb)",
+      [saved.id,clean(asset.media_type||"IMAGE",20).toUpperCase(),asset.uri,clean(asset.source,300),clean(asset.owner,300),clean(asset.license,300),asset.date_acquired||null,JSON.stringify(asset.metadata||{})]);
+    }
+    output.push(saved);
+   }
+   await client.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('LUXIMMO_PROPERTY_BATCH_IMPORTED','property_source',$1,$2,$3)",[sourceKey,"records="+output.length+"; tenant="+tenantKey,req.session?.role==="admin"?"admin":"employee:"+req.session.employeeId]);
+   await client.query("COMMIT");
+   res.status(202).json({ok:true,sourceKey,tenantKey,imported:output.length,items:output,policy:"All imported records remain UNVERIFIED, DRAFT and UNCONFIRMED rights until a human review."});
+  }catch(error){await client.query("ROLLBACK");throw error}
+  finally{client.release()}
+ }));
  router.get("/sources",requirePermission("source.read"),asyncRoute(async(_req,res)=>{
   const r=await pool.query("SELECT source_key,display_name,source_type,access_model,endpoint,documentation_url,status,rights_status,refresh_interval_hours,last_success_at,last_attempt_at,last_error,metadata FROM luximmo_source_registry ORDER BY source_type,display_name");
   res.set("Cache-Control","no-store");res.json({items:r.rows});
