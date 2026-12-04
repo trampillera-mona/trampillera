@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../app/public/luximmo/index.html", import.meta.url), "utf8");
+const server = readFileSync(new URL("../app/server.js", import.meta.url), "utf8");
 const tools = readFileSync(new URL("../app/public/luximmo/luximmo-tools.js", import.meta.url), "utf8");
 const audit = readFileSync(new URL("../docs/audits/LUXIMMO_FEATURE_COVERAGE_AUDIT_2026-12-04.md", import.meta.url), "utf8");
 
@@ -23,4 +24,12 @@ test("feature audit marks external integrations honestly", () => {
   assert.match(audit, /INTEGRATION REQUIRED/);
   assert.match(audit, /no live property inventory/i);
   assert.match(audit, /not model fine-tuning/i);
+});
+
+test("realty hostname serves LUXIMMO only at its own root path", () => {
+  assert.match(server, /app\.get\(\["\/","\/index\.html"\],[\s\S]{0,500}realty\.trampillera\.com/);
+  assert.match(server, /sendFile\(path\.join\(PUBLIC_DIR,"luximmo","index\.html"\)/);
+  assert.match(server, /app\.use\(express\.static\(path\.join\(__dirname,"public"\)/);
+  assert.match(html, /src="\/luximmo\/luximmo-tools\.js"/);
+  assert.match(html, /src="\/luximmo\/luximmo-realtor\.js"/);
 });
