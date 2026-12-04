@@ -41,7 +41,7 @@
       send:"Ask",
       preview:"Knowledge retrieval preview",
       note:"No live listings, registry checks, valuations, mortgage approvals or external actions are connected.",
-      tabs:["Clients","Agents","Intelligence","Operations"],
+      tabs:["Assistant","Clients","Agents","Market","Operations"],
       prompts:["How should I compare two properties?","What belongs in a qualified buyer brief?","What evidence is needed for a valuation?"],
       footer:"JARVISER supports human decisions. The client, agent and qualified local professionals remain in control."
     },
@@ -55,7 +55,7 @@
       send:"Спросить",
       preview:"Предпросмотр поиска по базе знаний",
       note:"Живые объявления, реестры, оценки, одобрение ипотеки и внешние действия не подключены.",
-      tabs:["Клиенты","Агенты","Аналитика","Операции"],
+      tabs:["Ассистент","Клиенты","Агенты","Рынок","Операции"],
       prompts:["Как корректно сравнить два объекта?","Что включить в бриф покупателя?","Какие данные нужны для оценки стоимости?"],
       footer:"JARVISER усиливает человеческое решение. Контроль остаётся у клиента, агента и профильных специалистов."
     }
@@ -143,7 +143,7 @@
   let activeTab = 0;
   let locale = "en";
   let chat = [];
-  const tabViews = ["chat","agents","intelligence","operations"];
+  const tabViews = ["chat","clients","agents","market","operations"];
   const t = () => copy[locale];
   const tabs = panel.querySelector(".lux-r-tabs");
   const view = panel.querySelector("#lux-r-view");
@@ -173,9 +173,10 @@
     panel.querySelector("#lux-r-intro").textContent=t().intro;
     panel.querySelector("#lux-r-foot").textContent=t().footer;
     if(activeTab===0) drawChat();
-    if(activeTab===1) view.innerHTML=cardsFor("AGENCIES");
-    if(activeTab===2) view.innerHTML='<div class="lux-r-cards">'+PACK.topics.map(item=>'<article class="lux-r-card"><strong>'+item.title+'</strong><p>'+item.answer+'</p><span class="lux-r-tag">DOMAIN KNOWLEDGE</span></article>').join("")+'</div>';
-    if(activeTab===3) view.innerHTML=cardsFor("OPERATIONS");
+    if(activeTab===1) view.innerHTML=cardsFor("CLIENTS");
+    if(activeTab===2) view.innerHTML=cardsFor("AGENCIES");
+    if(activeTab===3) view.innerHTML='<div class="lux-r-cards">'+PACK.topics.map(item=>'<article class="lux-r-card"><strong>'+item.title+'</strong><p>'+item.answer+'</p><span class="lux-r-tag">DOMAIN KNOWLEDGE</span></article>').join("")+'</div>';
+    if(activeTab===4) view.innerHTML=cardsFor("OPERATIONS");
   }
   function ask(raw) {
     const question=String(raw||"").trim();
