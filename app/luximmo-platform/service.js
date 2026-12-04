@@ -1,9 +1,11 @@
+import { createLuximmoPermissionMiddleware } from "./access-control.js";
 import { fetchEurostatHousePriceIndex } from "./adapters/eurostat.js";
 import { fetchOsmContext } from "./adapters/osm.js";
 const asyncRoute=(fn)=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const clean=(v,max=120)=>typeof v==="string"?v.trim().slice(0,max):"";
 export function createLuximmoPlatformRouter(express,pool,requireAdmin){
  const router=express.Router();
+ const requirePermission=createLuximmoPermissionMiddleware(pool,requireAdmin);
  router.get("/status",asyncRoute(async(_req,res)=>{
   const results=await Promise.all([
    pool.query("SELECT status,COUNT(*)::int AS count FROM luximmo_source_registry GROUP BY status"),
@@ -15,7 +17,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   res.set("Cache-Control","no-store");
   res.json({status:"available",scope:"LUXIMMO_DATA_PLATFORM",sources:results[0].rows,marketObservations:results[1].rows[0],spatialFeatures:results[2].rows[0],publishedVerifiedProperties:results[3].rows[0].count,recentSyncRuns:results[4].rows,providerState:"CONNECTED is set only after a successful provider response."});
  }));
- router.get("/sources",requireAdmin,asyncRoute(async(_req,res)=>{
+ router.get("/sources",requirePermission("source.read"),asyncRoute(async(_req,res)=>{
   const r=await pool.query("SELECT source_key,display_name,source_type,access_model,endpoint,documentation_url,status,rights_status,refresh_interval_hours,last_success_at,last_attempt_at,last_error,metadata FROM luximmo_source_registry ORDER BY source_type,display_name");
   res.set("Cache-Control","no-store");res.json({items:r.rows});
  }));
@@ -34,7 +36,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   const r=await pool.query("SELECT f.feature_type,f.name,f.latitude,f.longitude,f.properties,f.retrieved_at FROM luximmo_spatial_features f JOIN luximmo_source_registry s ON s.id=f.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' AND f.latitude BETWEEN $1 AND $3 AND f.longitude BETWEEN $2 AND $4 ORDER BY f.name LIMIT 2000",[south,west,north,east]);
   res.json({items:r.rows,attribution:"© OpenStreetMap contributors"});
  }));
- router.post("/sync/eurostat-hpi",requireAdmin,asyncRoute(async(req,res)=>{
+ router.post("/sync/eurostat-hpi",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
   const geo=clean(req.body?.geo||"RS",2).toUpperCase();
   const source=await pool.query("SELECT id FROM luximmo_source_registry WHERE source_key='eurostat-prc-hpi-q'");
   if(!source.rowCount)return res.status(503).json({error:"EUROSTAT_SOURCE_NOT_REGISTERED"});
@@ -55,7 +57,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
    throw error;
   }
  }));
- router.post("/sync/osm-context",requireAdmin,asyncRoute(async(req,res)=>{
+ router.post("/sync/osm-context",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
   const source=await pool.query("SELECT id FROM luximmo_source_registry WHERE source_key='osm-overpass-context'");
   if(!source.rowCount)return res.status(503).json({error:"OSM_SOURCE_NOT_REGISTERED"});
   const sourceId=source.rows[0].id;const run=await pool.query("INSERT INTO luximmo_sync_runs(source_id,run_type,status) VALUES($1,'OSM_CONTEXT','RUNNING') RETURNING id",[sourceId]);
@@ -75,7 +77,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
    throw error;
   }
  }));
- router.get("/sync/runs",requireAdmin,asyncRoute(async(_req,res)=>{
+ router.get("/sync/runs",requirePermission("audit.read"),asyncRoute(async(_req,res)=>{
   const r=await pool.query("SELECT r.id,s.source_key,r.run_type,r.status,r.records_seen,r.records_written,r.error_code,r.error_message,r.started_at,r.finished_at FROM luximmo_sync_runs r LEFT JOIN luximmo_source_registry s ON s.id=r.source_id ORDER BY r.started_at DESC LIMIT 100");
   res.json({items:r.rows});
  }));
