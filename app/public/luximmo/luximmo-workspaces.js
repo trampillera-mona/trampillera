@@ -11,6 +11,7 @@ const titles={search:"Property discovery",agency:"Agency CRM",portfolio:"Propert
 function theme(){document.documentElement.dataset.luxTheme=prefs.theme==="night"?"night":"day";$("#theme-toggle").textContent=prefs.theme==="night"?"Switch to day":"Switch to night";}
 $("#theme-toggle").addEventListener("click",()=>{prefs.theme=prefs.theme==="night"?"day":"night";save(KEY,prefs);theme();});
 theme();
+window.addEventListener("storage",event=>{if(event.key!==KEY)return;prefs=read(KEY,{records:[],theme:"day"});theme();});
 $("#workspace-nav").querySelectorAll("a").forEach(a=>{if(a.dataset.view===view)a.classList.add("active");a.target="_blank";a.rel="noopener";});
 function shell(kicker,title,desc,content){$("#workspace-content").innerHTML='<section class="head"><div class="kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></section>'+content;}
 function stat(label,value,note){return '<div class="stat"><b>'+esc(value)+'</b><span>'+esc(label)+' · '+esc(note)+'</span></div>';}
