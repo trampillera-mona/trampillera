@@ -1,9 +1,11 @@
-# NEXTIMMO International Property Marketplace — Foundation v0.1
+# LUXIMMO International Property Marketplace — Foundation v0.2 (formerly NEXTIMMO)
 
+**Brand:** LUXIMMO by TRAMPILLERA MEDIA  
+**Former working name:** NEXTIMMO  
 **Status:** Architecture foundation / implementation not yet verified  
 **Target branch:** `feat/nextimmo-international-marketplace-foundation`  
 **Runtime target:** Existing TRAMPILLERA Node.js + PostgreSQL application on Render  
-**Product relationship:** NEXTIMMO is a domain application; HOPPER provides spatial/simulation capabilities; JARVISER provides consent- and policy-controlled assistance; TRAMPILLERA provides shared platform infrastructure.
+**Product relationship:** LUXIMMO (formerly NEXTIMMO) is the real-estate domain application; HOPPER provides spatial/simulation capabilities; JARVISER provides consent- and policy-controlled assistance; TRAMPILLERA MEDIA is the publisher and TRAMPILLERA provides shared platform infrastructure.
 
 ## 1. Product objective
 
@@ -212,3 +214,8 @@ Do not change production environment variables, database schema, or deploy produ
 - API tests cover tenant isolation and authorization.
 - Database migrations are reversible or have a documented recovery procedure.
 - Preview deployment is independently verifiable before production release.
+
+
+## 13. LUXIMMO brand and Realtor assistant scope
+
+The current product name is **LUXIMMO by TRAMPILLERA MEDIA**. The client and agency capability backlog, JARVISER Realtor knowledge-pack design, model/RAG integration gates and current frontend prototype boundary are maintained in `docs/architecture/LUXIMMO_JARVISER_REALTOR_PRODUCT_SCOPE_v0.2.md`. Treat that document as the current product-scope supplement; this foundation document remains the platform architecture baseline.
