@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUXIMMO · Feed Ingestion Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#080d15;--panel:#101b29;--line:#26394d;--text:#e4edf5;--muted:#8fa4b8;--cyan:#64d9ee;--amber:#f1bb69;--green:#75d6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#14283b 0,transparent 45%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:28px 0 18px;border-bottom:1px solid var(--line)}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.18em;color:var(--cyan)}h1{font-size:clamp(25px,4vw,38px);margin:10px 0 6px}p{color:var(--muted);line-height:1.6}.top{display:flex;justify-content:space-between;gap:16px;align-items:center}.link{color:var(--cyan);text-decoration:none;font:12px ui-monospace,monospace}
+main{padding:24px 0 60px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#122033,#0c1521);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.panel h2{font-size:15px;margin:0 0 16px}.field{display:grid;gap:7px;margin:13px 0}.field label{color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.08em}input{width:100%;background:#08111c;border:1px solid #31465c;border-radius:6px;padding:11px;color:var(--text)}button{background:#123044;border:1px solid #3e9bb0;color:#d8f7fc;border-radius:6px;padding:11px 15px;font:700 11px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{font:11px ui-monospace,monospace;color:var(--green)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#0a1420;border:1px solid var(--line);padding:12px;border-radius:7px}.metric b{display:block;font-size:20px;color:var(--cyan)}.metric span{font:10px ui-monospace,monospace;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;background:#070d14;border:1px solid var(--line);padding:14px;border-radius:8px;color:#bcd2e3;font:11px/1.55 ui-monospace,monospace}.notice{border-left:2px solid var(--amber);padding:8px 12px;color:#d8c5a6;font-size:12px}.hidden{display:none}@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="eyebrow">TRAMPILLERA MEDIA · LUXIMMO</div><h1>Feed Ingestion Desk</h1><p>Source-aware listing parser · isolated worker process · controlled review</p></div><a class="link" href="/control/">CONTROL PLANE ↗</a></div></header>
+<main><div class="grid">
+<section class="panel"><h2>01 / IMPORT SOURCE PAYLOAD</h2>
+<p>Upload an authorised JSON-LD or Schema.org feed export. This desk does not crawl portals or fetch URLs.</p>
+<div class="field"><label for="sourceName">SOURCE NAME</label><input id="sourceName" maxlength="120" placeholder="Agency / provider name"></div>
+<div class="field"><label for="sourceUrl">SOURCE URL (OPTIONAL)</label><input id="sourceUrl" maxlength="2048" type="url" placeholder="https://provider.example/feed"></div>
+<div class="field"><label for="feedFile">JSON FEED FILE</label><input id="feedFile" type="file" accept="application/json,.json"></div>
+<div class="actions"><button id="run">QUEUE PARSE JOB</button><span id="message" class="status">READY</span></div>
+<p class="notice">Parsed listings are UNVERIFIED. No listing is published, saved to the production database, or treated as a market statistic by this preview pipeline.</p>
+</section>
+<section class="panel"><h2>02 / WORKER STATUS</h2><div class="metrics"><div class="metric"><b id="worker">—</b><span>PROCESS</span></div><div class="metric"><b id="queue">—</b><span>QUEUE DEPTH</span></div><div class="metric"><b id="jobs">—</b><span>RECENT JOBS</span></div></div><p id="workerNote">Checking authenticated worker status…</p><pre id="jobList">No jobs loaded.</pre></section>
+</div>
+<section class="panel" style="margin-top:16px"><h2>03 / PARSE RESULT & PROVENANCE</h2><pre id="result">No parse result yet.</pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let currentJob=null;
+async function api(url,options={}){const response=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(options.headers||{})},...options});const body=await response.json().catch(()=>({error:"Invalid server response"}));if(!response.ok)throw new Error(body.error||"Request failed");return body;}
+async function refresh(){try{const data=await api("/api/luximmo/ingestion/status");$("worker").textContent=data.worker.state;$("queue").textContent=data.queueDepth;$("jobs").textContent=data.jobs.length;$("workerNote").textContent="Child-process parser · "+(data.worker.containerIsolation?"container isolated":"process isolated; same Render container");$("jobList").textContent=JSON.stringify(data.jobs,null,2);if(currentJob){const detail=await api("/api/luximmo/ingestion/jobs/"+encodeURIComponent(currentJob));$("result").textContent=JSON.stringify(detail.job,null,2);if(["COMPLETED","FAILED"].includes(detail.job.status))currentJob=null;}}catch(error){$("workerNote").textContent=error.message;}}
+$("run").addEventListener("click",async()=>{const file=$("feedFile").files[0];if(!file){$("message").textContent="SELECT A JSON FILE";return;}if(file.size>200*1024){$("message").textContent="FILE EXCEEDS 200 KB";return;}const button=$("run");button.disabled=true;$("message").textContent="QUEUING…";try{const payload=JSON.parse(await file.text());const result=await api("/api/luximmo/ingestion/jobs",{method:"POST",body:JSON.stringify({sourceName:$("sourceName").value,sourceUrl:$("sourceUrl").value,payload})});currentJob=result.job.id;$("message").textContent="QUEUED · "+currentJob;await refresh();}catch(error){$("message").textContent=error.message;}finally{button.disabled=false;}});
+refresh();setInterval(refresh,2500);
+</script>
+</body></html>
