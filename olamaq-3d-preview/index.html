@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLAMAQ | Modular Computing Core</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b14;color:#e8f4ff}
+#scene{position:fixed;inset:0}.hud{position:fixed;z-index:2;pointer-events:none}
+.header{top:22px;left:24px}.header h1{margin:0;font-size:clamp(18px,2.5vw,27px);letter-spacing:.18em}
+.header p{margin:7px 0;color:#83a9c7;font:11px ui-monospace,monospace;letter-spacing:.12em}
+.legend{right:20px;top:22px;width:210px;padding:14px;border:1px solid #24445e;border-radius:12px;background:#071522cc;backdrop-filter:blur(10px)}
+.legend h2{margin:0 0 10px;color:#8ab6d7;font:11px ui-monospace,monospace;letter-spacing:.13em}
+.legend div{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px currentColor}
+.footer{left:24px;bottom:18px;color:#7896ae;font:10px ui-monospace,monospace}
+.controls{right:20px;bottom:18px;display:flex;gap:8px;pointer-events:auto}
+.module-panel{position:fixed;z-index:3;left:20px;top:112px;width:min(300px,calc(100vw - 40px));max-height:calc(100vh - 190px);overflow:auto;padding:14px;border:1px solid #24445e;border-radius:12px;background:#071522eF;backdrop-filter:blur(12px);color:#dff5ff;font:11px ui-monospace,monospace}
+.module-panel h2{margin:0 0 8px;color:#8ab6d7;font-size:11px;letter-spacing:.13em}
+.module-panel p{margin:5px 0 10px;color:#86a6bd;line-height:1.5}
+.module-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.module-toggle{padding:8px 6px;font-size:10px;text-align:left}
+.module-toggle[aria-pressed="false"]{opacity:.5;border-style:dashed}
+#module-details{margin-top:12px;padding-top:10px;border-top:1px solid #24445e;line-height:1.55;min-height:92px}
+#module-details strong{color:#8deaff}
+#module-details .state{color:#61f0b0}
+@media(max-width:650px){.module-panel{top:86px;left:10px;width:calc(100vw - 20px);max-height:34vh;padding:10px}.module-list{grid-template-columns:repeat(4,minmax(0,1fr))}.module-toggle{font-size:9px;padding:7px 3px}.legend{display:none}.controls{right:10px;bottom:10px}.footer{bottom:12px}.hint{display:none}}
+
+button{border:1px solid #2c5875;color:#dff5ff;background:#0a2031dd;border-radius:8px;padding:9px 12px;cursor:pointer;font:11px ui-monospace,monospace}
+button:hover{background:#12334a;border-color:#56bde8}.hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);color:#6f91aa;font:10px ui-monospace,monospace;pointer-events:none}
+@media(max-width:650px){.legend{top:auto;bottom:65px;right:12px;width:170px}.header{left:14px;top:14px}.footer{left:14px;bottom:14px}.hint{display:none}}
+
+.lab-panel{position:fixed;z-index:4;right:18px;top:112px;width:min(330px,calc(100vw - 36px));max-height:calc(100vh - 150px);overflow:auto;padding:14px;border:1px solid #31516b;border-radius:12px;background:#071522f2;backdrop-filter:blur(12px);font:11px ui-monospace,monospace;color:#dff5ff}
+.lab-panel h2{margin:0 0 8px;color:#8deaff;font-size:11px;letter-spacing:.12em}.lab-panel p{color:#8ca9be;line-height:1.45;margin:5px 0 10px}
+.lab-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.lab-row button{padding:7px 9px;font-size:10px}.lab-status{padding:7px;border:1px solid #37536a;border-radius:7px;color:#ffd18a;line-height:1.45;margin:8px 0}
+#connection-list,#experiment-list{padding-left:16px;margin:6px 0;color:#a9c6d9;line-height:1.55}#experiment-notes{width:100%;min-height:48px;resize:vertical;background:#06111d;color:#e8f4ff;border:1px solid #31516b;border-radius:7px;padding:7px;font:10px ui-monospace,monospace}
+.port-help{color:#75d8f5;font-size:10px}.lab-panel .tiny{font-size:9px;color:#7594aa}
+@media(max-width:760px){.lab-panel{top:auto;bottom:58px;right:10px;width:min(290px,calc(100vw - 20px));max-height:31vh;padding:9px}.lab-panel h2{font-size:10px}.lab-panel p{margin:3px 0 6px}.lab-row{margin:4px 0}.lab-status{margin:5px 0;padding:5px}#experiment-notes{min-height:34px}}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="Interactive 3D OLAMAQ architecture visualization"></div>
+<header class="hud header"><h1>OLAMAQ CORE</h1><p>MODULAR COMPUTING ARCHITECTURE / DIGITAL TWIN</p></header>
+<aside class="hud legend"><h2>SYSTEM NODES</h2>
+<div><span class="dot" style="color:#ffb454;background:#ffb454"></span>Energy Core</div>
+<div><span class="dot" style="color:#48d9ff;background:#48d9ff"></span>Compute Nodes</div>
+<div><span class="dot" style="color:#b38cff;background:#b38cff"></span>Memory Core</div>
+<div><span class="dot" style="color:#61f0b0;background:#61f0b0"></span>Quantum Interface</div>
+<div><span class="dot" style="color:#ff6c9d;background:#ff6c9d"></span>JARVISER Control</div></aside>
+
+<aside class="module-panel" aria-label="OLAMAQ module combination lab">
+  <h2>MODULAR COMBINATION LAB / 0.2</h2>
+  <p>Select a module in the scene or use the switches below. These controls change the visual configuration only.</p>
+  <div id="module-list" class="module-list"></div>
+  <div id="module-details" aria-live="polite"><strong>NO MODULE SELECTED</strong><br>Select one of the eight system objects to inspect its role and state.</div>
+</aside>
+
+<aside class="lab-panel" aria-label="Modular configuration workspace">
+  <h2>CONFIGURATION WORKSPACE / 0.3</h2>
+  <p>Choose an output port, then an input port. Connections are a local visual configuration only.</p>
+  <div class="port-help" id="port-selection">PORT SELECTION: NONE</div>
+  <div class="lab-row">
+    <button id="remove-connection" type="button">REMOVE LAST</button>
+    <button id="validate-config" type="button">CHECK COMPATIBILITY</button>
+  </div>
+  <div class="lab-status" id="compatibility-status">UNVERIFIED · No configuration checked yet</div>
+  <div class="tiny">CONNECTIONS</div><ul id="connection-list"><li>No connections</li></ul>
+  <div class="lab-row">
+    <button id="save-config" type="button">SAVE LOCAL</button>
+    <button id="load-config" type="button">LOAD LOCAL</button>
+  </div>
+  <div class="tiny">Saved in this browser only · schema v1</div>
+  <div class="tiny" style="margin-top:10px">EXPERIMENT NOTES</div>
+  <textarea id="experiment-notes" placeholder="Add a note about this configuration..."></textarea>
+  <div class="lab-row"><button id="record-experiment" type="button">RECORD EXPERIMENT</button></div>
+  <ul id="experiment-list"><li>No local experiment records</li></ul>
+  <p class="tiny">VISUAL ONLY · SIMULATION ONLY · Local browser records are not an immutable audit log.</p>
+</aside>
+
+<div class="hud footer">STATUS: VISUAL SIMULATION ONLY · NO PHYSICAL QUANTUM COMPUTATION</div>
+<div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div>
+<div class="hud controls"><button id="toggle-flow">PAUSE FLOWS</button><button id="reset-view">RESET VIEW</button></div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+window.addEventListener('error', event => {
+  const panel = document.getElementById('load-error');
+  if (panel) {
+    panel.hidden = false;
+    panel.textContent = '3D INITIALIZATION ERROR: ' + (event.message || 'Unable to load a required module.');
+  }
+});
+window.addEventListener('unhandledrejection', event => {
+  const panel = document.getElementById('load-error');
+  if (panel) {
+    panel.hidden = false;
+    panel.textContent = '3D INITIALIZATION ERROR: ' + String(event.reason || 'Module loading failed.');
+  }
+});
+</script>
+<div id="load-error" role="alert" hidden style="position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(90vw,560px);padding:16px 20px;border:1px solid #ff6c9d;border-radius:10px;background:#24101dcc;color:#ffd6e3;font:12px ui-monospace,monospace"></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const mount=document.querySelector('#scene'),scene=new THREE.Scene();
+scene.background=new THREE.Color('#050b14');scene.fog=new THREE.FogExp2('#050b14',.035);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(10,8,13);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=5;controls.maxDistance=28;
+scene.add(new THREE.HemisphereLight(0x9acfff,0x101827,1.7));
+const keyLight=new THREE.PointLight(0x48cfff,55,30);keyLight.position.set(4,7,5);scene.add(keyLight);
+const warmLight=new THREE.PointLight(0xffa94d,38,22);warmLight.position.set(-5,1,-3);scene.add(warmLight);
+const root=new THREE.Group();scene.add(root);const flowObjects=[],nodeMeshes=[];
+const moduleRegistry=[];
+function registerModule(group,id,name,role,layer){
+ const entry={id,name,role,layer,group,enabled:true};
+ group.traverse(object=>{object.userData.moduleId=id;});
+ moduleRegistry.push(entry);
+}
+
+function material(color,emissive=color,intensity=.45,metalness=.55,roughness=.28){return new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity,metalness,roughness});}
+function addLabel(text,position,color='#d9f3ff'){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;const ctx=canvas.getContext('2d');
+ ctx.font='bold 30px Arial';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(text,256,58);
+ const texture=new THREE.CanvasTexture(canvas),sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+ sprite.position.copy(position);sprite.scale.set(3.1,.58,1);root.add(sprite);
+}
+// Central energy module.
+const energyGroup=new THREE.Group();root.add(energyGroup);
+energyGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,3),material('#ffb454','#ff7a24',1.6,.25,.18)));
+energyGroup.add(new THREE.Mesh(new THREE.SphereGeometry(.72,32,32),new THREE.MeshBasicMaterial({color:'#fff0b0',transparent:true,opacity:.22})));
+const ringA=new THREE.Mesh(new THREE.TorusGeometry(1.65,.035,12,120),material('#ffb454','#ff8c36',1.2));ringA.rotation.x=Math.PI/2.5;energyGroup.add(ringA);
+const ringB=new THREE.Mesh(new THREE.TorusGeometry(1.9,.018,8,120),material('#ffcf80','#ff9a40',.8));ringB.rotation.y=Math.PI/2.8;energyGroup.add(ringB);
+registerModule(energyGroup,'energy','Energy Core','Central conceptual energy and orchestration hub.','ENERGY');
+addLabel('ENERGY CORE',new THREE.Vector3(0,2.55,0),'#ffc77e');
+// Four modular compute nodes.
+const computePositions=[new THREE.Vector3(4.2,.3,0),new THREE.Vector3(-4.2,.3,0),new THREE.Vector3(0,.3,4.2),new THREE.Vector3(0,.3,-4.2)];
+computePositions.forEach((position,index)=>{
+ const group=new THREE.Group();group.position.copy(position);
+ group.add(new THREE.Mesh(new THREE.OctahedronGeometry(.92,1),material('#164c68','#26cfff',.85)));
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),material('#6ceaff','#25d7ff',1.5,.2,.2));group.add(core);
+ const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.18,.025,8,80),material('#48d9ff','#20bfff',1.1));orbit.rotation.x=Math.PI/2;group.add(orbit);
+ root.add(group);nodeMeshes.push({group,core,index});
+ registerModule(group,'compute-'+(index+1),'Compute Node '+String(index+1).padStart(2,'0'),'Modular compute capacity node. No workload is executed by this visual prototype.','COMPUTATION');
+ addLabel('COMPUTE NODE '+String(index+1).padStart(2,'0'),position.clone().add(new THREE.Vector3(0,1.55,0)),'#8deaff');
+});
+// Memory module.
+const memory=new THREE.Group();memory.position.set(-3.2,-.1,3.2);
+memory.add(new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,1.35,8),material('#67469a','#a67aff',.9)));
+for(let i=0;i<3;i++){const band=new THREE.Mesh(new THREE.TorusGeometry(.84,.035,8,64),material('#c3a4ff','#9e73ff',1.2));band.position.y=-.42+i*.42;memory.add(band);}
+root.add(memory);registerModule(memory,'memory','Memory Core','Conceptual memory and data persistence layer. No data is stored by this visual prototype.','MEMORY');addLabel('MEMORY CORE',memory.position.clone().add(new THREE.Vector3(0,1.45,0)),'#c9adff');
+// Conceptual quantum research interface; not physical quantum hardware.
+const quantum=new THREE.Group();quantum.position.set(3.2,-.1,-3.2);
+const qSphere=new THREE.Mesh(new THREE.SphereGeometry(.68,32,32),material('#174f3f','#48e5a2',1.2));quantum.add(qSphere);
+const qRing1=new THREE.Mesh(new THREE.TorusGeometry(1.05,.025,8,80),material('#61f0b0','#32e89a',1.3));qRing1.rotation.x=1.1;quantum.add(qRing1);
+const qRing2=qRing1.clone();qRing2.rotation.y=1.1;quantum.add(qRing2);root.add(quantum);registerModule(quantum,'quantum','Quantum Interface','Research interface concept only; no quantum hardware or quantum channel is connected.','RESEARCH');
+addLabel('QUANTUM INTERFACE',quantum.position.clone().add(new THREE.Vector3(0,1.5,0)),'#80f6c0');
+// JARVISER controller.
+const controller=new THREE.Group();controller.position.set(0,-.25,-6.1);
+controller.add(new THREE.Mesh(new THREE.DodecahedronGeometry(.75,1),material('#6b2449','#ff6c9d',1.15)));
+const controllerRing=new THREE.Mesh(new THREE.TorusGeometry(1.05,.035,8,80),material('#ff6c9d','#ff4d91',1.2));controllerRing.rotation.x=Math.PI/2;controller.add(controllerRing);root.add(controller);registerModule(controller,'jarviser','JARVISER Control','Conceptual control and coordination layer. No live JARVISER API is connected.','CONTROL');
+addLabel('JARVISER CONTROL',controller.position.clone().add(new THREE.Vector3(0,1.5,0)),'#ff9fc0');
+const grid=new THREE.GridHelper(22,44,0x1b4762,0x10283a);grid.position.y=-1.55;root.add(grid);
+// Animated particles visualize conceptual routed tasks.
+const endpoints=[[new THREE.Vector3(0,0,0),computePositions[0]],[new THREE.Vector3(0,0,0),computePositions[1]],[new THREE.Vector3(0,0,0),computePositions[2]],[new THREE.Vector3(0,0,0),computePositions[3]],[computePositions[1],memory.position],[computePositions[0],quantum.position],[new THREE.Vector3(0,0,0),controller.position]];
+endpoints.forEach(([start,end],index)=>{
+ const mid=start.clone().add(end).multiplyScalar(.5);mid.y+=1+(index%3)*.32;
+ const curve=new THREE.QuadraticBezierCurve3(start,mid,end),lineGeometry=new THREE.BufferGeometry().setFromPoints(curve.getPoints(64));
+ root.add(new THREE.Line(lineGeometry,new THREE.LineBasicMaterial({color:index===6?'#ff6c9d':'#36c9f4',transparent:true,opacity:.42})));
+ const particle=new THREE.Mesh(new THREE.SphereGeometry(.085,12,12),new THREE.MeshBasicMaterial({color:index===6?'#ff91b7':'#9cecff'}));root.add(particle);
+ flowObjects.push({curve,particle,offset:index/endpoints.length});
+});
+
+const listElement=document.querySelector('#module-list');
+const detailsElement=document.querySelector('#module-details');
+function selectModule(entry){
+ detailsElement.innerHTML='<strong>'+entry.name.toUpperCase()+'</strong><br>Layer: '+entry.layer+
+ '<br>Role: '+entry.role+'<br>State: <span class="state">'+(entry.enabled?'ENABLED':'DISABLED')+
+ ' · VISUAL ONLY</span><br>Verification: UNVERIFIED';
+}
+function renderModuleControls(){
+ listElement.innerHTML='';
+ moduleRegistry.forEach(entry=>{
+  const button=document.createElement('button');button.className='module-toggle';
+  button.type='button';button.textContent=entry.name.replace('Compute Node ','NODE ');
+  button.setAttribute('aria-pressed',String(entry.enabled));
+  button.addEventListener('click',()=>{
+   entry.enabled=!entry.enabled;entry.group.visible=entry.enabled;
+   button.setAttribute('aria-pressed',String(entry.enabled));
+   selectModule(entry);
+  });
+  listElement.appendChild(button);
+ });
+}
+renderModuleControls();
+
+const portDefinitions={
+ energy:{input:[],output:['energy']},
+ 'compute-1':{input:['energy','data'],output:['data']},
+ 'compute-2':{input:['energy','data'],output:['data']},
+ 'compute-3':{input:['energy','data'],output:['data']},
+ 'compute-4':{input:['energy','data'],output:['data']},
+ memory:{input:['data'],output:['data']},
+ quantum:{input:['data'],output:['research']},
+ jarviser:{input:['data','research'],output:['control','data']}
+};
+const portMeshes=[],connections=[];
+let activePort=null;
+function addModulePorts(){
+ moduleRegistry.forEach(entry=>{
+  const definition=portDefinitions[entry.id];
+  if(!definition){entry.portMetadata=null;return;}
+  entry.portMetadata=definition;
+  const positions={input:new THREE.Vector3(-1.22,.15,0),output:new THREE.Vector3(1.22,.15,0)};
+  ['input','output'].forEach(direction=>{
+   const types=definition[direction];
+   if(!types.length)return;
+   const mesh=new THREE.Mesh(new THREE.SphereGeometry(.17,16,16),new THREE.MeshBasicMaterial({
+    color:direction==='output'?'#70e8ff':'#ffc477',transparent:true,opacity:.96
+   }));
+   mesh.position.copy(positions[direction]);
+   mesh.userData.portData={moduleId:entry.id,direction,type:types[0]};
+   mesh.userData.moduleId=entry.id;
+   entry.group.add(mesh);portMeshes.push(mesh);
+  });
+ });
+}
+addModulePorts();
+const portSelection=document.querySelector('#port-selection');
+const compatibilityStatus=document.querySelector('#compatibility-status');
+const connectionList=document.querySelector('#connection-list');
+const experimentList=document.querySelector('#experiment-list');
+function portWorldPosition(port){
+ const mesh=portMeshes.find(item=>item.userData.portData.moduleId===port.moduleId&&item.userData.portData.direction===port.direction);
+ if(!mesh)return null;
+ return mesh.getWorldPosition(new THREE.Vector3());
+}
+function redrawConnections(){
+ connections.forEach(connection=>{if(connection.line)root.remove(connection.line);});
+ connections.forEach(connection=>{
+  const start=portWorldPosition(connection.from),end=portWorldPosition(connection.to);
+  if(!start||!end)return;
+  const geometry=new THREE.BufferGeometry().setFromPoints([start,end]);
+  connection.line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:'#65e6ff',transparent:true,opacity:.82}));
+  root.add(connection.line);
+ });
+ connectionList.innerHTML='';
+ if(!connections.length){connectionList.innerHTML='<li>No connections</li>';return;}
+ connections.forEach((connection,index)=>{
+  const item=document.createElement('li');
+  item.textContent=(index+1)+'. '+connection.from.moduleId+' OUT → '+connection.to.moduleId+' IN · '+connection.type;
+  connectionList.appendChild(item);
+ });
+}
+function handlePortClick(data){
+ if(data.direction!=='output'&&data.direction!=='input')return;
+ if(!activePort){
+  if(data.direction!=='output'){portSelection.textContent='Select an OUTPUT port first';return;}
+  activePort=data;portSelection.textContent='SOURCE: '+data.moduleId+' / '+data.type+' — now choose a compatible INPUT';
+  return;
+ }
+ if(data.direction!=='input'){activePort=data;portSelection.textContent='SOURCE: '+data.moduleId+' / '+data.type+' — choose an INPUT';return;}
+ const source=activePort;activePort=null;
+ if(source.moduleId===data.moduleId){portSelection.textContent='UNVERIFIED · Self-connections are not allowed';return;}
+ const sourceTypes=portDefinitions[source.moduleId]?.output||[];
+ const targetTypes=portDefinitions[data.moduleId]?.input||[];
+ if(!sourceTypes.length||!targetTypes.length){portSelection.textContent='UNVERIFIED · Port metadata missing';return;}
+ const shared=sourceTypes.find(type=>targetTypes.includes(type));
+ if(!shared){portSelection.textContent='INCOMPATIBLE · No matching port capability';return;}
+ if(connections.some(item=>item.from.moduleId===source.moduleId&&item.to.moduleId===data.moduleId&&item.type===shared)){
+  portSelection.textContent='Connection already exists';return;
+ }
+ connections.push({from:{moduleId:source.moduleId,direction:'output'},to:{moduleId:data.moduleId,direction:'input'},type:shared,line:null});
+ redrawConnections();portSelection.textContent='CONNECTED · '+source.moduleId+' → '+data.moduleId+' · VISUAL ONLY';
+ compatibilityStatus.textContent='UNVERIFIED · Run compatibility check for this configuration';
+}
+function validateConfiguration(){
+ if(!connections.length){compatibilityStatus.textContent='UNVERIFIED · No connections to inspect';return {status:'UNVERIFIED',issues:['No connections defined']};}
+ const issues=[];
+ connections.forEach((item,index)=>{
+  const from=portDefinitions[item.from.moduleId]?.output;
+  const to=portDefinitions[item.to.moduleId]?.input;
+  if(!from||!to){issues.push('Connection '+(index+1)+': missing port metadata');return;}
+  if(!from.includes(item.type)||!to.includes(item.type))issues.push('Connection '+(index+1)+': capability mismatch');
+ });
+ if(issues.length){compatibilityStatus.textContent='FAILED · '+issues.join('; ');return {status:'FAILED',issues};}
+ compatibilityStatus.textContent='DESIGNED · '+connections.length+' connection(s) satisfy declared visual port rules. Runtime compatibility remains UNVERIFIED.';
+ return {status:'DESIGNED',issues:[]};
+}
+function currentConfiguration(){
+ return {schemaVersion:1,createdAt:new Date().toISOString(),modules:moduleRegistry.map(entry=>({id:entry.id,enabled:entry.enabled})),connections:connections.map(item=>({from:item.from,to:item.to,type:item.type}))};
+}
+function applyConfiguration(config){
+ if(!config||config.schemaVersion!==1||!Array.isArray(config.modules)||!Array.isArray(config.connections))throw new Error('Unsupported or invalid configuration schema');
+ const known=new Set(moduleRegistry.map(entry=>entry.id));
+ if(config.modules.some(item=>!known.has(item.id)||typeof item.enabled!=='boolean'))throw new Error('Configuration contains an unknown module');
+ if(config.connections.some(item=>!known.has(item.from?.moduleId)||!known.has(item.to?.moduleId)||item.from?.direction!=='output'||item.to?.direction!=='input'||typeof item.type!=='string'))throw new Error('Configuration contains an invalid connection');
+ moduleRegistry.forEach(entry=>{const saved=config.modules.find(item=>item.id===entry.id);if(saved){entry.enabled=saved.enabled;entry.group.visible=saved.enabled;}});
+ connections.splice(0,connections.length,...config.connections.map(item=>({...item,line:null})));
+ renderModuleControls();redrawConnections();compatibilityStatus.textContent='LOADED · Local configuration · compatibility UNVERIFIED';
+}
+function readLocalArray(key){
+ try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}
+}
+function renderExperiments(){
+ const records=readLocalArray('olamaq.v03.experiments');
+ experimentList.innerHTML='';
+ if(!records.length){experimentList.innerHTML='<li>No local experiment records</li>';return;}
+ records.slice(-5).reverse().forEach(record=>{const item=document.createElement('li');item.textContent=new Date(record.timestamp).toLocaleString()+' · '+record.outcome+' · '+record.note;experimentList.appendChild(item);});
+}
+document.querySelector('#remove-connection').addEventListener('click',()=>{
+ const removed=connections.pop();redrawConnections();
+ compatibilityStatus.textContent=removed?'UNVERIFIED · Last connection removed':'UNVERIFIED · No connection to remove';
+});
+document.querySelector('#validate-config').addEventListener('click',validateConfiguration);
+document.querySelector('#save-config').addEventListener('click',()=>{
+ try{localStorage.setItem('olamaq.v03.configuration',JSON.stringify(currentConfiguration()));compatibilityStatus.textContent='SAVED LOCALLY · Browser storage only';}
+ catch(error){compatibilityStatus.textContent='FAILED · Local save unavailable: '+error.message;}
+});
+document.querySelector('#load-config').addEventListener('click',()=>{
+ try{const raw=localStorage.getItem('olamaq.v03.configuration');if(!raw)throw new Error('No saved configuration found');applyConfiguration(JSON.parse(raw));}
+ catch(error){compatibilityStatus.textContent='FAILED · '+error.message;}
+});
+document.querySelector('#record-experiment').addEventListener('click',()=>{
+ const validation=validateConfiguration(),records=readLocalArray('olamaq.v03.experiments');
+ records.push({timestamp:new Date().toISOString(),configuration:currentConfiguration(),outcome:validation.status,note:document.querySelector('#experiment-notes').value.trim()||'No notes'});
+ try{localStorage.setItem('olamaq.v03.experiments',JSON.stringify(records));renderExperiments();}
+ catch(error){compatibilityStatus.textContent='FAILED · Could not record locally: '+error.message;}
+});
+renderExperiments();
+
+let pointerStart=null;
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
+renderer.domElement.addEventListener('pointerup',event=>{
+ if(!pointerStart||Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y)>5){pointerStart=null;return;}
+ pointerStart=null;
+ const bounds=renderer.domElement.getBoundingClientRect();
+ pointer.x=((event.clientX-bounds.left)/bounds.width)*2-1;
+ pointer.y=-((event.clientY-bounds.top)/bounds.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(root.children,true);
+ const portHit=hits.find(item=>item.object.userData.portData);
+ if(portHit){handlePortClick(portHit.object.userData.portData);return;}
+ const hit=hits.find(item=>item.object.userData.moduleId);
+ if(hit){
+  const entry=moduleRegistry.find(item=>item.id===hit.object.userData.moduleId);
+  if(entry)selectModule(entry);
+ }
+});
+
+let flowsRunning=true;const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);const elapsed=clock.getElapsedTime();
+ energyGroup.rotation.y=elapsed*.24;ringA.rotation.z=elapsed*.34;ringB.rotation.x=elapsed*.22;
+ nodeMeshes.forEach(({group,core,index})=>{group.rotation.y=elapsed*(.24+index*.035);core.rotation.x=elapsed*.55;});
+ memory.rotation.y=elapsed*.16;quantum.rotation.y=-elapsed*.25;qSphere.scale.setScalar(1+Math.sin(elapsed*1.8)*.045);controller.rotation.y=elapsed*.32;
+ if(flowsRunning)flowObjects.forEach(({curve,particle,offset})=>particle.position.copy(curve.getPoint((elapsed*.18+offset)%1)));
+ controls.update();renderer.render(scene,camera);
+}
+animate();
+document.querySelector('#toggle-flow').addEventListener('click',event=>{flowsRunning=!flowsRunning;event.currentTarget.textContent=flowsRunning?'PAUSE FLOWS':'RESUME FLOWS';});
+document.querySelector('#reset-view').addEventListener('click',()=>{camera.position.set(10,8,13);controls.target.set(0,0,0);controls.update();});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>
