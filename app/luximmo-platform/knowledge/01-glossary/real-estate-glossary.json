@@ -1,0 +1,10 @@
+[
+ {"term":"asking_price","definition":"The price requested by the seller or advertiser; it is not proof of the final transaction price.","example":"A listing may ask EUR 250,000 even if the eventual sale price is different.","category":"pricing"},
+ {"term":"transaction_price","definition":"The price recorded for a completed transaction by an authorized and sufficiently reliable source.","example":"An official registry may publish completed-sale information subject to coverage and privacy limits.","category":"pricing"},
+ {"term":"house_price_index","definition":"A statistical measure of price change for a defined housing market and period; it is not an individual property valuation or price per square metre.","example":"A quarterly index can show how a national housing market changed relative to a base period.","category":"market_intelligence"},
+ {"term":"gross_rental_yield","definition":"Annual gross rent divided by the relevant property price, before operating costs, taxes, financing and vacancy.","example":"EUR 12,000 annual rent divided by EUR 200,000 price equals 6% gross yield.","category":"investment"},
+ {"term":"net_rental_yield","definition":"Rental return after defined operating costs and stated deductions, with the methodology disclosed.","example":"A net yield calculation must state which expenses are included.","category":"investment"},
+ {"term":"geocoding_precision","definition":"The level of geographic precision returned for an address or place.","example":"A locality-level coordinate must not be displayed as an exact building location.","category":"spatial"},
+ {"term":"provenance","definition":"Traceable information about where a record came from, how it was acquired, and what transformations or reviews occurred.","example":"A listing record should retain source, source identifier, retrieval timestamp and review history.","category":"governance"},
+ {"term":"verification_status","definition":"A controlled state describing the evidence reviewed for a property record.","example":"UNVERIFIED remains the default until a documented review supports a stronger status.","category":"governance"}
+]
