@@ -21,16 +21,16 @@
   <div class="container nav">
     <a class="brand" href="/luximmo/" aria-label="LUXIMMO home"><span class="brand-mark">L</span><span>LUXIMMO<small>BY TRAMPILLERA MEDIA</small></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="/luximmo/discover.html" target="_blank" rel="noopener">Discover</a>
+      <a href="/luximmo/discover.html" target="_blank" rel="noopener">Search</a><a href="/luximmo/market.html" target="_blank" rel="noopener">Map</a><a href="/luximmo/market.html?view=analytics" target="_blank" rel="noopener">Analytics</a><a href="/luximmo/services.html#deals" target="_blank" rel="noopener">Deals</a>
       <a href="/luximmo/discover.html?intent=BUY" target="_blank" rel="noopener">Buy</a>
       <a href="/luximmo/discover.html?intent=RENT" target="_blank" rel="noopener">Rent</a>
       <a href="/luximmo/discover.html?intent=SELL" target="_blank" rel="noopener">Sell</a>
       <a href="/luximmo/discover.html?intent=INVEST" target="_blank" rel="noopener">Invest</a>
-      <a href="/luximmo/workspace.html?view=contact" target="_blank" rel="noopener">Professionals</a>
+      <a href="/luximmo/workspace.html?view=contact" target="_blank" rel="noopener">Agencies</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" type="button" data-lux-theme-toggle aria-label="Toggle day and night theme">Night mode</button>
-      <a class="button button-dark nav-cta" href="/luximmo/workspace.html?view=contact" target="_blank" rel="noopener">List a property <span>↗</span></a>
+      <a class="button button-dark nav-cta" href="/luximmo/account.html" target="_blank" rel="noopener">My space <span>↗</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
   </div>
@@ -64,13 +64,13 @@
     <form class="search-panel" id="public-search">
       <div class="search-heading"><div><span class="eyebrow dark-eyebrow">START YOUR PROPERTY JOURNEY</span><h2>What are you looking for?</h2></div><span class="search-note">Search preferences open in a separate discovery page</span></div>
       <div class="search-fields">
-        <label class="field field-location"><span>LOCATION</span><input id="location" name="location" maxlength="120" placeholder="Country, city or destination"></label>
+        <label class="field field-location"><span>LOCATION</span><input id="location" name="location" list="popular-locations" maxlength="120" placeholder="Country, city or destination"><datalist id="popular-locations"><option value="Belgrade, Serbia"><option value="Vranje, Serbia"><option value="Vienna, Austria"><option value="Berlin, Germany"><option value="Paris, France"><option value="Dubai, UAE"></datalist></label>
         <label class="field"><span>I WANT TO</span><select id="intent" name="intent"><option value="BUY">Buy</option><option value="RENT">Rent</option><option value="SELL">Sell</option><option value="INVEST">Invest</option><option value="DEVELOP">Develop</option></select></label>
         <label class="field"><span>PROPERTY TYPE</span><select id="type" name="type"><option value="ALL">All property types</option><option>Residential</option><option>Commercial</option><option>Land</option><option>New development</option><option>Industrial</option></select></label>
         <label class="field"><span>PRICE RANGE</span><select id="budget" name="budget"><option value="">Any budget</option><option value="100000">Up to €100,000</option><option value="250000">Up to €250,000</option><option value="500000">Up to €500,000</option><option value="1000000">Up to €1,000,000</option></select></label>
-        <button class="button button-dark search-submit" type="submit">Explore <span>↗</span></button>
+        <label class="field"><span>MIN. AREA (M²)</span><input id="area" name="area" type="number" min="0" placeholder="Any"></label><button class="button button-dark search-submit" type="submit">Find properties <span>↗</span></button>
       </div>
-      <p class="search-disclaimer">Search tools are ready for your criteria. Live property inventory is not connected in this release.</p>
+      <div class="quick-filters"><span>QUICK PATHS</span><a href="/luximmo/discover.html?type=New%20development" target="_blank">New developments</a><a href="/luximmo/discover.html?type=Residential" target="_blank">Resale homes</a><a href="/luximmo/discover.html?type=Land" target="_blank">Country & land</a><a href="/luximmo/discover.html?type=Commercial" target="_blank">Commercial</a><a href="/luximmo/services.html#mortgage" target="_blank">Mortgage planning</a></div><p class="search-disclaimer">Search criteria are prepared locally. Live inventory is not connected yet.</p>
     </form>
   </div>
 </section>
@@ -100,7 +100,7 @@
   </div>
 </section>
 
-<section class="professional-band">
+<section class="section explorer-section"><div class="container"><div class="section-heading"><div><span class="eyebrow dark-eyebrow">A CLEARER VIEW OF PLACE</span><h2>Explore the market, not just listings.</h2></div><p>Move between location research, market context and decision tools. Live data connections will be added when verified sources are available.</p></div><div class="explorer-grid"><a class="explorer-card" href="/luximmo/market.html" target="_blank"><small>01 / LOCATION</small><strong>Map explorer</strong><span>Neighbourhood context, transport and points of interest</span><i>Open map ↗</i></a><a class="explorer-card" href="/luximmo/market.html?view=analytics" target="_blank"><small>02 / MARKET</small><strong>Market analytics</strong><span>Price indicators, supply and market movements</span><i>Open market desk ↗</i></a><a class="explorer-card" href="/luximmo/services.html" target="_blank"><small>03 / DECISION SUPPORT</small><strong>Tools & planning</strong><span>Mortgage estimates, rental yield and deal checklist</span><i>Explore tools ↗</i></a><a class="explorer-card" href="/luximmo/account.html" target="_blank"><small>04 / YOUR JOURNEY</small><strong>Personal space</strong><span>Keep search criteria on this device</span><i>Open my space ↗</i></a></div></div></section><section class="professional-band">
   <div class="container professional-inner">
     <div><span class="eyebrow">FOR THE PEOPLE WHO MAKE IT HAPPEN</span><h2>Are you a real-estate professional?</h2><p>Connect your agency, present your portfolio and build better client relationships through a dedicated professional environment.</p><a class="button button-gold" href="/luximmo/workspace.html?view=contact" target="_blank" rel="noopener">Explore professional access ↗</a></div>
     <div class="professional-points"><div><b>01</b><span>Agents & brokers</span></div><div><b>02</b><span>Agencies & networks</span></div><div><b>03</b><span>Developers & asset managers</span></div><div><b>04</b><span>Local service partners</span></div></div>

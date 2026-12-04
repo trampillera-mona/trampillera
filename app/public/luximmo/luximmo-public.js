@@ -5,7 +5,7 @@ if(form){
   form.addEventListener("submit",event=>{
     event.preventDefault();
     const params=new URLSearchParams();
-    for(const key of ["location","intent","type","budget"]){
+    for(const key of ["location","intent","type","budget","area"]){
       const value=String(document.getElementById(key)?.value||"").trim();
       if(value)params.set(key,value);
     }
