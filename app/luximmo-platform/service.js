@@ -17,6 +17,24 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   res.set("Cache-Control","no-store");
   res.json({status:"available",scope:"LUXIMMO_DATA_PLATFORM",sources:results[0].rows,marketObservations:results[1].rows[0],spatialFeatures:results[2].rows[0],publishedVerifiedProperties:results[3].rows[0].count,recentSyncRuns:results[4].rows,providerState:"CONNECTED is set only after a successful provider response."});
  }));
+ router.get("/roles",requireAdmin,asyncRoute(async(_req,res)=>{
+  const r=await pool.query("SELECT role_key,COUNT(*)::int AS permission_count,ARRAY_AGG(permission_key ORDER BY permission_key) AS permissions FROM luximmo_role_permissions GROUP BY role_key ORDER BY role_key");
+  res.json({items:r.rows,assignableEmployeeRoles:["data_steward","agency_manager","agent","analyst","media_editor"]});
+ }));
+ router.get("/roles/assignments",requireAdmin,asyncRoute(async(_req,res)=>{
+  const r=await pool.query("SELECT a.id,a.principal_type,a.principal_id,a.tenant_key,a.role_key,a.granted_by,a.expires_at,a.created_at,e.email,e.display_name FROM luximmo_user_role_assignments a LEFT JOIN employees e ON a.principal_type='EMPLOYEE' AND e.id::text=a.principal_id ORDER BY a.created_at DESC LIMIT 200");
+  res.json({items:r.rows});
+ }));
+ router.post("/roles/assign",requireAdmin,asyncRoute(async(req,res)=>{
+  const employeeId=Number(req.body?.employeeId),roleKey=clean(req.body?.roleKey,40),tenantKey=clean(req.body?.tenantKey||"platform",80);
+  const allowed=new Set(["data_steward","agency_manager","agent","analyst","media_editor"]);
+  if(!Number.isSafeInteger(employeeId)||employeeId<1||!allowed.has(roleKey)||!/^[a-z0-9][a-z0-9._-]{1,79}$/.test(tenantKey))return res.status(400).json({error:"Provide a valid employee ID, assignable role and tenant key."});
+  const employee=await pool.query("SELECT id,email FROM employees WHERE id=$1 AND active=TRUE",[employeeId]);
+  if(!employee.rowCount)return res.status(404).json({error:"Active employee not found."});
+  const r=await pool.query("INSERT INTO luximmo_user_role_assignments(principal_type,principal_id,tenant_key,role_key,granted_by) VALUES('EMPLOYEE',$1,$2,$3,'admin') ON CONFLICT(principal_type,principal_id,tenant_key,role_key) DO UPDATE SET expires_at=NULL RETURNING id,principal_type,principal_id,tenant_key,role_key,created_at",[String(employeeId),tenantKey,roleKey]);
+  await pool.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('LUXIMMO_ROLE_ASSIGNED','employee',$1,$2,'admin')",[String(employeeId),"role="+roleKey+"; tenant="+tenantKey]);
+  res.status(201).json({item:r.rows[0],employee:employee.rows[0]});
+ }));
  router.get("/sources",requirePermission("source.read"),asyncRoute(async(_req,res)=>{
   const r=await pool.query("SELECT source_key,display_name,source_type,access_model,endpoint,documentation_url,status,rights_status,refresh_interval_hours,last_success_at,last_attempt_at,last_error,metadata FROM luximmo_source_registry ORDER BY source_type,display_name");
   res.set("Cache-Control","no-store");res.json({items:r.rows});
