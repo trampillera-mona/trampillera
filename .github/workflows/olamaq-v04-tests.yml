@@ -1,0 +1,22 @@
+name: OLAMAQ v0.4 configuration tests
+on:
+  pull_request:
+    paths:
+      - 'olamaq-3d-preview/**'
+      - '.github/workflows/olamaq-v04-tests.yml'
+  push:
+    branches:
+      - 'feat/olamaq-configuration-intelligence-v0.4'
+    paths:
+      - 'olamaq-3d-preview/**'
+      - '.github/workflows/olamaq-v04-tests.yml'
+jobs:
+  configuration-scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run OLAMAQ configuration scenario tests
+        run: node --test olamaq-3d-preview/tests/configuration-scenarios.test.mjs
