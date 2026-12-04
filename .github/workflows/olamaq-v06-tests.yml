@@ -1,0 +1,24 @@
+name: OLAMAQ v0.6 Architecture Intelligence
+on:
+  push:
+    branches: [feat/olamaq-architecture-intelligence-v0.6]
+    paths:
+      - "olamaq-3d-preview-v0-6/**"
+      - ".github/workflows/olamaq-v06-tests.yml"
+  pull_request:
+    branches: [feat/olamaq-architecture-import-v0.5]
+    paths:
+      - "olamaq-3d-preview-v0-6/**"
+      - ".github/workflows/olamaq-v06-tests.yml"
+jobs:
+  architecture-intelligence:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: olamaq-3d-preview-v0-6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
