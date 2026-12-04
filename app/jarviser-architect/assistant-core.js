@@ -45,7 +45,7 @@ export function buildArchitectSystemPrompt(profile) {
     `Enabled modules: ${modules.join(", ") || "none"}.`,
     instructions ? `Profile operating rules:\n${instructions}` : "",
     profileServices ? `Profile services (draft items are provisional and must not be described as confirmed commitments):\n${profileServices}` : "",
-    knowledge ? `Approved profile knowledge guidance (not a substitute for live source verification):\n${knowledge}` : "",
+    knowledge ? `Curated profile knowledge guidance (not a substitute for live source verification):\n${knowledge}` : "",
     "If approved profile data does not support a specific answer, say what remains unverified and identify the appropriate human or source for confirmation."
   ].filter(Boolean).join("\n\n");
 }
