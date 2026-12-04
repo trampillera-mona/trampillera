@@ -12,7 +12,19 @@ const APPROVED_FILES=[
  "05-spatial-methodology/SPATIAL-DATA-RULES.md",
  "06-media-rights/MEDIA-RIGHTS-CHECKLIST.md"
 ];
-function tokenize(value){return new Set(String(value||"").toLowerCase().normalize("NFKC").match(/[a-z0-9]{3,}/g)||[]);}
+const SYNONYMS={
+ "недвижим":["property","real","estate"],"объект":["property","listing"],"цен":["price","asking","transaction"],
+ "сделк":["transaction","sale"],"аренд":["rent","rental","yield"],"рын":["market","price"],
+ "карт":["spatial","geospatial","location"],"координ":["location","geocoding"],"меди":["media","license"],
+ "фото":["photo","media","license"],"прав":["rights","license"],"провер":["verification","review"],
+ "агент":["agent","agency"],"клиент":["client","consent"],"источник":["source","provenance"]
+};
+function tokenize(value){
+ const tokens=String(value||"").toLowerCase().normalize("NFKC").match(/[\\p{L}\\p{N}]{3,}/gu)||[];
+ const expanded=new Set(tokens);
+ for(const token of tokens)for(const [prefix,terms] of Object.entries(SYNONYMS))if(token.startsWith(prefix))for(const term of terms)expanded.add(term);
+ return expanded;
+}
 function approved(content,file){
  if(file.endsWith(".json"))return true;
  return /^status:\s*APPROVED\s*$/m.test(content.split("---").slice(0,2).join("\n"));
