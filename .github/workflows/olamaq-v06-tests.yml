@@ -1,12 +1,12 @@
 name: OLAMAQ v0.6 Architecture Intelligence
 on:
   push:
-    branches: [feat/olamaq-architecture-intelligence-v0.6]
+    branches: [feat/olamaq-architecture-intelligence-v0.6, feat/olamaq-jarviser-yandex-station-test]
     paths:
       - "olamaq-3d-preview-v0-6/**"
       - ".github/workflows/olamaq-v06-tests.yml"
   pull_request:
-    branches: [feat/olamaq-architecture-import-v0.5]
+    branches: [feat/olamaq-architecture-import-v0.5, feat/olamaq-architecture-intelligence-v0.6]
     paths:
       - "olamaq-3d-preview-v0-6/**"
       - ".github/workflows/olamaq-v06-tests.yml"
