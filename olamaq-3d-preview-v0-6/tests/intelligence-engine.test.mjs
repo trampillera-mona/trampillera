@@ -48,12 +48,15 @@ test("Station dependency analysis isolates the not-connected local Ollama runtim
   assert.equal(result.complete,false);
 });
 
-test("physical cassette fit remains UNKNOWN when measured mesh dimensions are absent",()=>{
+test("source-derived virtual OLLAMA cassette fits the nominal slot envelope; five concept cassettes remain UNKNOWN",()=>{
   const result=analyzeModuleFit(integrationFixture.stationCandidate,"module-bay");
   assert.equal(result.status,"METADATA_CHECK_ONLY");
-  assert.deepEqual(result.usableDimensionsMm,[76,116,156]);
+  assert.deepEqual(result.declaredEnvelopeDimensionsMm,[80,120,160]);
+  assert.deepEqual(result.usableDimensionsMm,[80,120,160]);
   assert.equal(result.modules.length,6);
-  assert.ok(result.modules.every(module=>module.status==="UNKNOWN"));
+  assert.equal(result.modules.find(module=>module.id==="local-llm-cartridge").status,"FITS_DECLARED_ENVELOPE");
+  assert.deepEqual(result.modules.find(module=>module.id==="local-llm-cartridge").dimensionsMm,[47,82.5,117]);
+  assert.equal(result.modules.filter(module=>module.status==="UNKNOWN").length,5);
 });
 
 test("module fit analyzer checks all rotations against the clearance envelope",()=>{
