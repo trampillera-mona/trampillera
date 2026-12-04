@@ -160,5 +160,6 @@
     "voice_output": false,
     "file_upload": false,
     "project_memory": false
-  }
+  },
+  "public_notice": "LUXIMMO Realtor profile. No live property inventory, registry, valuation, CRM or transaction data is exposed by this profile endpoint."
 }
