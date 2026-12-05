@@ -10,7 +10,7 @@ CREATE INDEX IF NOT EXISTS luximmo_agent_dossiers_updated_idx
 
 CREATE TABLE IF NOT EXISTS luximmo_agent_dossier_history (
   id BIGSERIAL PRIMARY KEY,
-  dossier_id TEXT NOT NULL REFERENCES luximmo_agent_dossiers(id) ON DELETE CASCADE,
+  dossier_id TEXT NOT NULL,
   event_type TEXT NOT NULL CHECK (event_type IN ('CREATED','UPDATED','DELETED')),
   snapshot JSONB NOT NULL CHECK (jsonb_typeof(snapshot) = 'object'),
   actor TEXT NOT NULL DEFAULT 'admin',
