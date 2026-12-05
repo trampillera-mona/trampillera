@@ -27,6 +27,7 @@ test("node descriptors validate and default to unknown and unverified", () => {
   const node = validateNodeDescriptor({ id: "WORLD_NODE", role: "WORLD INTELLIGENCE" });
   assert.equal(node.ternaryState, TRIT.UNKNOWN);
   assert.equal(node.trust, "UNVERIFIED");
+  assert.equal(validateNodeDescriptor({ id: "SPOOFED_NODE", role: "TEST", trust: "VERIFIED" }).trust, "UNVERIFIED");
   assert.throws(() => validateNodeDescriptor({ id: "bad id", role: "WORLD" }), /NODE_ID_INVALID/);
 });
 
@@ -71,8 +72,9 @@ test("unknown evidence is never upgraded to verified by message routing", () => 
   mesh.registerNode({ id: "SOURCE_NODE", role: "SOURCE", publishTopics: ["world.events"] });
   mesh.registerNode({ id: "TARGET_NODE", role: "TARGET", subscribeTopics: ["world.events"] });
   mesh.connectNodes("SOURCE_NODE", "TARGET_NODE");
-  const result = mesh.routeMessage({ from: "SOURCE_NODE", to: "TARGET_NODE", topic: "world.events", payload: { claim: "unconfirmed" } });
+  const result = mesh.routeMessage({ from: "SOURCE_NODE", to: "TARGET_NODE", topic: "world.events", payload: { claim: "unconfirmed" }, evidenceStatus: "VERIFIED" });
   assert.equal(result.envelope.evidenceStatus, "UNVERIFIED");
+  assert.equal(result.envelope.claimedEvidenceStatus, "VERIFIED");
 });
 
 test("message size and TTL are bounded", () => {
