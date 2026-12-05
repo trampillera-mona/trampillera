@@ -176,8 +176,16 @@ function openEditor(id){
 }
 $('newRecord').addEventListener('click',()=>openEditor(null));$('closeEditor').addEventListener('click',()=>$('editor').classList.add('hidden'));
 $('dossierForm').addEventListener('input',calcPreview);$('dossierForm').addEventListener('change',calcPreview);
-$('dossierForm').addEventListener('submit',e=>{
- e.preventDefault();try{const data=readForm(true),now=new Date().toISOString();const old=records.find(x=>x.id===editing);const item={...data,id:editing||('LXM-'+Date.now().toString(36).toUpperCase()),createdAt:old?.createdAt||now,updatedAt:now};if(old)records=records.map(x=>x.id===editing?item:x);else records.unshift(item);persist();$('editor').classList.add('hidden');toast('Property dossier saved in this browser.');}catch(err){toast(err.message);}
+$('dossierForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!dbConnected){toast('Connect to the shared database before saving.');return;}
+ try{
+  const data=readForm(true),old=records.find(x=>x.id===editing);
+  const id=editing||('LXM-'+Date.now().toString(36).toUpperCase());
+  const response=await api(old?'/records/'+encodeURIComponent(id):'/records',{method:old?'PUT':'POST',body:JSON.stringify({id,record:data})});
+  const item=response.item;
+  if(old)records=records.map(x=>x.id===id?item:x);else records.unshift(item);
+  persist();$('editor').classList.add('hidden');toast('Dossier saved to shared PostgreSQL.');
+ }catch(err){toast(err.message);}
 });
 $('deleteRecord').addEventListener('click',()=>{if(!editing)return;if(!confirm('Delete this property dossier from this browser?'))return;records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted.');});
 $('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
