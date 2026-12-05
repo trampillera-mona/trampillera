@@ -11,12 +11,14 @@ Open `index.html` in a browser, or publish this folder as a static site with `ru
 ## Current prototype
 
 - Responsive editorial landing page.
-- Fourteen department cards with interactive subsection drawers.
+- Fifteen department cards with interactive subsection drawers, including JARVISER Tactical & Platform.
 - Search across departments and platform resources.
 - Arctic Atlas concept panel with clearly labelled schematic artwork.
-- Newsroom, research library and editorial workflow previews.
+- Newsroom, research library, editorial workflow and Arctic Broadcast previews.
+- Persistent Dark Arctic / Light Editorial theme switch.
+- Dedicated JARVISER research-assistance section with human editorial approval.
 - Independence and editorial-scope statement.
-- No backend, database, live news feed or live geospatial data is claimed.
+- No backend, database, live news feed, live audio stream or live geospatial data is claimed. The broadcast player is a non-playing connection placeholder until a licensed source is configured.
 
 ## Project identity
 
