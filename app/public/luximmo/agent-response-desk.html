@@ -22,7 +22,7 @@ html.light-theme{--bg-base:#f5f5f2;--bg-surface:#fff;--bg-elevated:#ecece6;--bor
   <div class="flex items-center gap-2"><span class="hidden sm:inline tag accent">AGENT RESPONSE DESK v1.0</span><button id="themeBtn" class="btn btn-quiet" type="button">Day / Night</button><a href="/luximmo/" class="btn btn-quiet no-underline">← Main workspace</a></div>
  </div>
 </header>
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8"><section id="dbConnect" class="card p-4 mb-6"><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div><div class="mono accent text-[10px] tracking-widest">SHARED STORAGE</div><strong id="dbState" class="block text-sm mt-1">Checking administrator session…</strong><p id="dbHelp" class="muted text-xs mt-1">Sign in to load and save shared LUXIMMO dossiers.</p></div><form id="dbLoginForm" class="flex flex-col sm:flex-row gap-2"><input id="dbPassword" class="field sm:w-64" type="password" autocomplete="current-password" placeholder="Administrator password" aria-label="Administrator password" required><button class="btn btn-primary" type="submit">Connect shared DB</button></form><button id="dbLogout" class="btn btn-quiet hidden" type="button">Sign out</button></div></section>
  <section class="mb-7">
   <div class="mono accent text-[10px] tracking-[.18em] mb-2">PROPERTY DUE DILIGENCE · HUMAN REVIEW</div>
   <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -92,6 +92,8 @@ const STORE='luximmo.agent-response-desk.v1';
 const $=id=>document.getElementById(id);
 const fields=['title','location','market','price','currency','area','listingUrl','listingStatus','sourceChecked','agentName','agentEmail','responseDate','agentResponse','entryStatus','entryEvidence','studioStatus','studioEvidence','viewStatus','viewEvidence','documentEvidence','inspectionNotes','humanReviewed'];
 let records=[];
+let dbConnected=false;
+const API='/api/luximmo/agent-desk';
 try{const parsed=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(parsed))records=parsed;}catch(_){}
 let editing=null;
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -105,6 +107,32 @@ function statusOf(r){
  return 'UNCONFIRMED';
 }
 function persist(){localStorage.setItem(STORE,JSON.stringify(records));render();}
+function setDbStatus(message,connected=false){
+ $('dbState').textContent=message;
+ $('dbState').className='block text-sm mt-1 '+(connected?'text-emerald-300':'text-amber-300');
+ $('dbLoginForm').classList.toggle('hidden',connected);
+ $('dbLogout').classList.toggle('hidden',!connected);
+ $('newRecord').disabled=!connected;
+ $('dbHelp').textContent=connected?'Connected to shared PostgreSQL storage.':'Sign in as administrator to use shared dossiers. Local browser cache is not a shared backup.';
+}
+async function api(path,options={}){
+ const headers={...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})};
+ const response=await fetch(API+path,{...options,headers,credentials:'same-origin'});
+ let data={};try{data=await response.json();}catch(_){}
+ if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+').'));
+ return data;
+}
+async function loadSharedRecords(){
+ try{
+  const response=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
+  const me=await response.json();
+  if(!me.authenticated||me.role!=='admin'){dbConnected=false;setDbStatus('Administrator sign-in required');render();return;}
+  const data=await api('/records');
+  records=Array.isArray(data.items)?data.items:[];
+  localStorage.setItem(STORE,JSON.stringify(records));
+  dbConnected=true;setDbStatus('Connected · shared PostgreSQL',true);render();
+ }catch(error){dbConnected=false;setDbStatus('Shared database unavailable');toast(error.message);render();}
+}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2600);}
 function safeExternal(url){return validUrl(url)?url:'';}
 function render(){
@@ -148,18 +176,27 @@ function openEditor(id){
 }
 $('newRecord').addEventListener('click',()=>openEditor(null));$('closeEditor').addEventListener('click',()=>$('editor').classList.add('hidden'));
 $('dossierForm').addEventListener('input',calcPreview);$('dossierForm').addEventListener('change',calcPreview);
-$('dossierForm').addEventListener('submit',e=>{
- e.preventDefault();try{const data=readForm(true),now=new Date().toISOString();const old=records.find(x=>x.id===editing);const item={...data,id:editing||('LXM-'+Date.now().toString(36).toUpperCase()),createdAt:old?.createdAt||now,updatedAt:now};if(old)records=records.map(x=>x.id===editing?item:x);else records.unshift(item);persist();$('editor').classList.add('hidden');toast('Property dossier saved in this browser.');}catch(err){toast(err.message);}
+$('dossierForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!dbConnected){toast('Connect to the shared database before saving.');return;}
+ try{
+  const data=readForm(true),old=records.find(x=>x.id===editing);
+  const id=editing||('LXM-'+Date.now().toString(36).toUpperCase());
+  const response=await api(old?'/records/'+encodeURIComponent(id):'/records',{method:old?'PUT':'POST',body:JSON.stringify({id,record:data})});
+  const item=response.item;
+  if(old)records=records.map(x=>x.id===id?item:x);else records.unshift(item);
+  persist();$('editor').classList.add('hidden');toast('Dossier saved to shared PostgreSQL.');
+ }catch(err){toast(err.message);}
 });
-$('deleteRecord').addEventListener('click',()=>{if(!editing)return;if(!confirm('Delete this property dossier from this browser?'))return;records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted.');});
+$('deleteRecord').addEventListener('click',async()=>{if(!editing)return;if(!dbConnected){toast('Connect to the shared database before deleting.');return;}if(!confirm('Delete this property dossier from shared storage?'))return;try{await api('/records/'+encodeURIComponent(editing),{method:'DELETE'});records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted from shared storage.');}catch(err){toast(err.message);}});
 $('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
 function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('exportJson').addEventListener('click',()=>download('luximmo-agent-response-backup.json',JSON.stringify({schema:'luximmo.agent-response-desk.v1',exportedAt:new Date().toISOString(),records},null,2),'application/json'));
 $('exportCsv').addEventListener('click',()=>{const cols=['id','title','location','market','price','currency','area','listingUrl','listingStatus','sourceChecked','agentName','agentEmail','responseDate','entryStatus','entryEvidence','studioStatus','studioEvidence','viewStatus','viewEvidence','documentEvidence','inspectionNotes','humanReviewed'];const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[cols.join(','),...records.map(r=>cols.map(k=>cell(r[k])).join(','))];download('luximmo-agent-response-dossiers.csv',rows.join('\r\n'),'text/csv;charset=utf-8');});
 $('importBtn').addEventListener('click',()=>$('importFile').click());
-$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming)||incoming.length>500)throw new Error('Backup must contain an array of up to 500 records.');const clean=incoming.filter(r=>r&&typeof r==='object'&&typeof r.id==='string'&&typeof r.title==='string'&&typeof r.location==='string');if(!confirm('Import '+clean.length+' records? Matching IDs will be replaced.'))return;const map=new Map(records.map(r=>[r.id,r]));clean.forEach(r=>map.set(r.id,r));records=[...map.values()];persist();toast('Backup imported.');}catch(err){toast('Import failed: '+err.message);}finally{e.target.value='';}});
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(!dbConnected)throw new Error('Connect to shared storage before importing.');const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming)||incoming.length>500)throw new Error('Backup must contain an array of up to 500 records.');const clean=incoming.filter(r=>r&&typeof r==='object'&&typeof r.id==='string'&&typeof r.title==='string'&&typeof r.location==='string'&&/^LXM-[A-Z0-9-]{6,64}$/.test(r.id));if(!confirm('Import '+clean.length+' records into shared storage? Matching IDs will be replaced.'))return;const known=new Set(records.map(r=>r.id));for(const r of clean){const record={...r};delete record.id;delete record.createdAt;delete record.updatedAt;await api(known.has(r.id)?'/records/'+encodeURIComponent(r.id):'/records',{method:known.has(r.id)?'PUT':'POST',body:JSON.stringify({id:r.id,record})});known.add(r.id);}await loadSharedRecords();toast('Backup imported into shared storage.');}catch(err){toast('Import failed: '+err.message);}finally{e.target.value='';}});
 $('themeBtn').addEventListener('click',()=>document.documentElement.classList.toggle('light-theme'));
 render();
+loadSharedRecords();
 })();
 </script>
 </body>
