@@ -92,6 +92,8 @@ const STORE='luximmo.agent-response-desk.v1';
 const $=id=>document.getElementById(id);
 const fields=['title','location','market','price','currency','area','listingUrl','listingStatus','sourceChecked','agentName','agentEmail','responseDate','agentResponse','entryStatus','entryEvidence','studioStatus','studioEvidence','viewStatus','viewEvidence','documentEvidence','inspectionNotes','humanReviewed'];
 let records=[];
+let dbConnected=false;
+const API='/api/luximmo/agent-desk';
 try{const parsed=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(parsed))records=parsed;}catch(_){}
 let editing=null;
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -105,6 +107,32 @@ function statusOf(r){
  return 'UNCONFIRMED';
 }
 function persist(){localStorage.setItem(STORE,JSON.stringify(records));render();}
+function setDbStatus(message,connected=false){
+ $('dbState').textContent=message;
+ $('dbState').className='block text-sm mt-1 '+(connected?'text-emerald-300':'text-amber-300');
+ $('dbLoginForm').classList.toggle('hidden',connected);
+ $('dbLogout').classList.toggle('hidden',!connected);
+ $('newRecord').disabled=!connected;
+ $('dbHelp').textContent=connected?'Connected to shared PostgreSQL storage.':'Sign in as administrator to use shared dossiers. Local browser cache is not a shared backup.';
+}
+async function api(path,options={}){
+ const headers={...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})};
+ const response=await fetch(API+path,{...options,headers,credentials:'same-origin'});
+ let data={};try{data=await response.json();}catch(_){}
+ if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+').'));
+ return data;
+}
+async function loadSharedRecords(){
+ try{
+  const response=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
+  const me=await response.json();
+  if(!me.authenticated||me.role!=='admin'){dbConnected=false;setDbStatus('Administrator sign-in required');render();return;}
+  const data=await api('/records');
+  records=Array.isArray(data.items)?data.items:[];
+  localStorage.setItem(STORE,JSON.stringify(records));
+  dbConnected=true;setDbStatus('Connected · shared PostgreSQL',true);render();
+ }catch(error){dbConnected=false;setDbStatus('Shared database unavailable');toast(error.message);render();}
+}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2600);}
 function safeExternal(url){return validUrl(url)?url:'';}
 function render(){
