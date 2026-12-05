@@ -40,7 +40,7 @@ export function createLuximmoAgentDeskRouter(express,pool,requireAdmin){
   try{
    await client.query("BEGIN");
    const exists=await client.query("SELECT id FROM luximmo_agent_dossiers WHERE id=$1 FOR UPDATE",[id]);
-   if(exists.rowCount)return res.status(409).json({error:"Dossier already exists; use PUT to update it."});
+   if(exists.rowCount){await client.query("ROLLBACK");return res.status(409).json({error:"Dossier already exists; use PUT to update it."});}
    const saved=await client.query("INSERT INTO luximmo_agent_dossiers(id,payload,created_by) VALUES($1,$2::jsonb,$3) RETURNING id,payload,created_at,updated_at",[id,JSON.stringify(record), "admin"]);
    await client.query("INSERT INTO luximmo_agent_dossier_history(dossier_id,event_type,snapshot,actor) VALUES($1,'CREATED',$2::jsonb,'admin')",[id,JSON.stringify(record)]);
    await client.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('LUXIMMO_AGENT_DOSSIER_CREATED','property_dossier',$1,'Agent Response Desk record created','admin')",[id]);
