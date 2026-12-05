@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d13">
+<title>PLANET ORCHESTRATOR — TRAMPILLERA MEDIA</title>
+<style>
+:root{color-scheme:dark;--bg:#080c12;--panel:#101720;--panel2:#0c131b;--line:#263544;--muted:#8495a8;--text:#e8f0f7;--cyan:#63d9e8;--amber:#e6ad63;--violet:#a99aff;--green:#77d5a1}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-rows:62px 1fr 34px;background:radial-gradient(ellipse at 50% 45%,#101c29 0,#080c12 58%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0a1017eF;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:31px;height:31px;border:1px solid #4b8290;border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:17px;box-shadow:0 0 22px #3dc9dc25}.brand strong{font-size:12px;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:2px}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.1em}.statusdot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 10px #77d5a1}
+.workspace{display:grid;grid-template-columns:245px minmax(340px,1fr) 290px;min-height:0}
+.panel{background:linear-gradient(180deg,#101720f2,#0c131bf2);border-right:1px solid var(--line);min-width:0}.right{border-right:0;border-left:1px solid var(--line)}.panelhead{padding:17px 16px 12px;border-bottom:1px solid #202d3a}.eyebrow{color:var(--cyan);font-size:9px;letter-spacing:.18em;font-weight:700}.paneltitle{font-size:13px;font-weight:650;letter-spacing:.06em;margin-top:4px}.section{padding:14px 15px;border-bottom:1px solid #1d2935}.section h3{margin:0 0 11px;font-size:10px;color:#aab9c8;letter-spacing:.14em;text-transform:uppercase}.tree{display:grid;gap:5px}.treeitem{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:6px;color:#aebdcc;background:transparent;border:1px solid transparent;text-align:left;width:100%}.treeitem.active{background:#17303b80;border-color:#2b6674;color:#e7fbff}.treeitem .ico{width:18px;text-align:center;color:var(--cyan)}.treeitem small{margin-left:auto;color:#73879a;font-size:9px}.treeitem:hover{background:#182632}.metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.metric{background:#0b1219;border:1px solid #22303c;border-radius:6px;padding:9px}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.08em}.metric b{display:block;font-size:15px;margin-top:3px;font-weight:600}
+.center{position:relative;min-width:0;min-height:620px;display:grid;grid-template-rows:50px minmax(360px,1fr) 150px;overflow:hidden}.toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #1d2a37;background:#0c1319aa;z-index:2}.modebar{display:flex;gap:5px}.mode{border:1px solid transparent;background:transparent;color:#8fa2b5;padding:7px 10px;border-radius:5px;font-size:10px;letter-spacing:.06em}.mode.active{border-color:#326271;background:#15303a;color:#9df2fc}.toolactions{display:flex;gap:6px}.smallbtn,.primarybtn,.ghostbtn{border:1px solid #2b3d4c;background:#14202a;border-radius:5px;padding:7px 10px;font-size:10px;color:#c6d5e2}.smallbtn:hover,.ghostbtn:hover{border-color:#5b9ca8}.primarybtn{background:#16404a;border-color:#2c7480;color:#d8fbff}.primarybtn:hover{background:#1c5661}.viewport{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1b2b3a 0,#0a1119 54%,#080d13 80%)}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}.viewlabel{position:absolute;left:20px;top:17px;color:#8ea5b7;font-size:9px;letter-spacing:.16em;pointer-events:none}.coords{position:absolute;right:18px;top:17px;color:#7890a4;font-size:9px;letter-spacing:.1em;text-align:right;pointer-events:none}.planetname{position:absolute;left:20px;bottom:20px;pointer-events:none}.planetname b{font-size:16px;letter-spacing:.12em}.planetname span{display:block;color:#8195a8;font-size:9px;letter-spacing:.12em;margin-top:4px}.hint{position:absolute;right:18px;bottom:18px;color:#8093a5;font-size:9px;pointer-events:none}
+.bottomdeck{border-top:1px solid var(--line);background:#0b1219;display:grid;grid-template-columns:1fr 1fr;min-height:0}.deckcol{padding:12px 16px;min-width:0}.deckcol+ .deckcol{border-left:1px solid var(--line)}.decktitle{font-size:9px;letter-spacing:.16em;color:#91a5b8;margin-bottom:8px}.log{height:90px;overflow:auto;color:#8ea1b3;font:10px/1.65 ui-monospace,SFMono-Regular,monospace}.logline .ok{color:var(--green)}.logline .warn{color:var(--amber)}.variants{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.variant{min-width:74px;border:1px solid #293a49;background:#101a23;border-radius:6px;padding:7px;text-align:left}.variant.active{border-color:var(--cyan);background:#122832}.mini-globe{width:34px;height:34px;border-radius:50%;margin:0 auto 5px;background:radial-gradient(circle at 35% 30%,#b6d9b0,#386f65 42%,#142c42 70%);box-shadow:inset -7px -4px 10px #0009,0 0 8px #64c9db22}.variant small{display:block;text-align:center;color:#9db0c1;font-size:9px}
+.control{margin-bottom:15px}.controltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:#c2cfda;font-size:11px}.value{color:var(--cyan);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan);height:4px}input[type=text]{width:100%;background:#0a1118;border:1px solid #293b49;border-radius:5px;padding:9px;color:var(--text)}.fieldrow{display:flex;gap:7px}.fieldrow>*{min-width:0}.toggle{display:flex;align-items:center;justify-content:space-between;color:#b5c3d0;font-size:11px;margin:10px 0}.toggle input{accent-color:var(--cyan)}.actiongrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actiongrid button{min-height:35px}.full{width:100%;margin-top:8px}.notice{padding:10px;border:1px solid #4a3a26;background:#211a12;color:#c9ad87;border-radius:6px;font-size:10px;line-height:1.5}.footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#6f8295;font-size:9px;letter-spacing:.08em}.footer b{color:#93a8ba;font-weight:500}
+@media(max-width:1050px){.workspace{grid-template-columns:205px minmax(300px,1fr)}.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}.right .panelhead{grid-column:1/-1}.right .section{border-right:1px solid #1d2935}.center{grid-column:2;grid-row:1;min-height:650px}.left{grid-column:1;grid-row:1}.right{grid-row:2}}
+@media(max-width:700px){.app{grid-template-rows:58px 1fr 34px}.topbar{padding:0 12px}.topright .hide-mobile{display:none}.workspace{display:flex;flex-direction:column}.left{display:none}.center{order:1;min-height:760px;grid-template-rows:54px minmax(390px,1fr) 180px}.right{order:2;display:block;border-left:0;border-top:1px solid var(--line)}.right .section{border-right:0}.toolbar{padding:0 9px}.mode{padding:7px 6px;font-size:9px}.toolactions .smallbtn{padding:7px}.bottomdeck{grid-template-columns:1fr 1fr}.deckcol{padding:10px}.hint{display:none}.brand strong{font-size:10px}.brand small{font-size:8px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="mark">◉</div><div><strong>PLANET ORCHESTRATOR</strong><small>TRAMPILLERA MEDIA · JARVISER ECOSYSTEM</small></div></div>
+ <div class="topright"><span><i class="statusdot"></i>LOCAL LAB · READY</span><span class="hide-mobile">PROTOTYPE 0.1.0</span></div>
+</header>
+<main class="workspace">
+<aside class="panel left">
+ <div class="panelhead"><div class="eyebrow">WORLD REGISTRY</div><div class="paneltitle">SCENE HIERARCHY</div></div>
+ <div class="section"><h3>Current project</h3><div class="tree">
+  <button class="treeitem active" id="treePlanet"><span class="ico">◉</span> Kepler-186f <small>PLANET</small></button>
+  <button class="treeitem" id="treeCrust"><span class="ico">◌</span> Crust & terrain <small>LAYER</small></button>
+  <button class="treeitem" id="treeWater"><span class="ico">≈</span> Hydrosphere <small>LAYER</small></button>
+  <button class="treeitem" id="treeAtmos"><span class="ico">◎</span> Atmosphere <small>LAYER</small></button>
+  <button class="treeitem" id="treeClouds"><span class="ico">☁</span> Cloud envelope <small>LAYER</small></button>
+ </div></div>
+ <div class="section"><h3>Planet DNA · live parameters</h3><div class="metricgrid">
+  <div class="metric"><span>WORLD TYPE</span><b>TERRESTRIAL</b></div><div class="metric"><span>SEED</span><b id="metricSeed">186042</b></div>
+  <div class="metric"><span>LAYERS</span><b>04 / 04</b></div><div class="metric"><span>REVISION</span><b id="metricRevision">v.001</b></div>
+ </div></div>
+ <div class="section"><h3>Integrity</h3><div class="notice">Procedural preview. Parameters are illustrative and are not scientific measurements. No external simulation has been run.</div></div>
+</aside>
+<section class="center">
+ <div class="toolbar">
+  <div class="modebar"><button class="mode active" data-mode="assemble">ASSEMBLE</button><button class="mode" data-mode="disassemble">DISASSEMBLE</button><button class="mode" data-mode="iterate">ITERATE</button></div>
+  <div class="toolactions"><button class="smallbtn" id="rotateBtn">Ⅱ PAUSE</button><button class="smallbtn" id="resetView">RESET VIEW</button></div>
+ </div>
+ <div class="viewport" id="viewport">
+  <canvas id="scene"></canvas>
+  <div class="viewlabel">PLANETARY VIEWPORT / REAL-TIME PREVIEW</div>
+  <div class="coords" id="coords">SEED 186042<br>LAT / LON · PROCEDURAL</div>
+  <div class="planetname"><b id="planetLabel">KEPLER-186F</b><span id="modeLabel">ASSEMBLY VIEW · PROCEDURAL SURFACE</span></div>
+  <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM</div>
+ </div>
+ <div class="bottomdeck">
+  <div class="deckcol"><div class="decktitle">JARVISER EVENT STREAM</div><div class="log" id="log"><div class="logline"><span class="ok">[READY]</span> Planet Core initialized.</div><div class="logline">[INFO] Procedural preview loaded · seed 186042.</div><div class="logline">[POLICY] No external side effects enabled.</div></div></div>
+  <div class="deckcol"><div class="decktitle">ITERATION CANDIDATES <span id="variantCount">· 0</span></div><div class="variants" id="variants"><div class="variant active"><div class="mini-globe"></div><small>BASELINE</small></div></div></div>
+ </div>
+</section>
+<aside class="panel right">
+ <div class="panelhead"><div class="eyebrow">PLANET FORGE</div><div class="paneltitle">CONSTRUCTION PARAMETERS</div></div>
+ <div class="section">
+  <h3>Planet profile</h3>
+  <div class="control"><div class="controltop"><label for="planetName">World designation</label></div><input id="planetName" type="text" value="Kepler-186f" maxlength="32"></div>
+  <div class="control"><div class="controltop"><label for="seed">Generation seed</label><span class="value" id="seedVal">186042</span></div><input id="seed" type="range" min="1000" max="999999" value="186042"></div>
+  <div class="control"><div class="controltop"><label for="water">Ocean coverage</label><span class="value" id="waterVal">62%</span></div><input id="water" type="range" min="10" max="90" value="62"></div>
+  <div class="control"><div class="controltop"><label for="relief">Terrain relief</label><span class="value" id="reliefVal">58%</span></div><input id="relief" type="range" min="0" max="100" value="58"></div>
+  <div class="control"><div class="controltop"><label for="ice">Polar ice</label><span class="value" id="iceVal">24%</span></div><input id="ice" type="range" min="0" max="70" value="24"></div>
+ </div>
+ <div class="section">
+  <h3>Layer visibility</h3>
+  <label class="toggle">Crust & terrain <input type="checkbox" id="showCrust" checked></label>
+  <label class="toggle">Hydrosphere <input type="checkbox" id="showWater" checked></label>
+  <label class="toggle">Atmosphere <input type="checkbox" id="showAtmos" checked></label>
+  <label class="toggle">Cloud envelope <input type="checkbox" id="showClouds" checked></label>
+ </div>
+ <div class="section">
+  <h3>Forge operations</h3>
+  <div class="actiongrid"><button class="primarybtn" id="buildBtn">⚒ BUILD PLANET</button><button class="ghostbtn" id="randomBtn">↻ RANDOMIZE</button><button class="ghostbtn" id="variantsBtn">▦ GENERATE 6</button><button class="ghostbtn" id="explodeBtn">◎ EXPLODE LAYERS</button></div>
+  <button class="ghostbtn full" id="saveBtn">↓ EXPORT PLANET DNA · JSON</button>
+  <button class="ghostbtn full" id="pngBtn">▧ CAPTURE VIEW · PNG</button>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <button class="ghostbtn full" id="importBtn">↑ IMPORT PLANET DNA</button>
+ </div>
+ <div class="section">
+  <h3>JARVISER · command channel</h3>
+  <div class="fieldrow"><input id="command" type="text" placeholder="e.g. make it more oceanic"><button class="primarybtn" id="sendCmd">SEND</button></div>
+  <div style="color:#73899c;font-size:9px;margin-top:7px">Commands: oceanic · arid · icy · random · assemble · disassemble · rotate · reset</div>
+ </div>
+</aside>
+</main>
+<footer class="footer"><span><b>PLANET ORCHESTRATOR</b> · PLANET FORGE</span><span>LOCAL PREVIEW · <b>NO VERIFIED SCIENTIFIC CLAIMS</b></span></footer>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const state = {seed:186042,water:62,relief:58,ice:24,name:'Kepler-186f',revision:1,mode:'assemble',rotating:true,exploded:false,variants:[]};
+const logEl=$('log');
+function log(message,type='info'){const row=document.createElement('div');row.className='logline';const tag=document.createElement('span');tag.className=type==='ok'?'ok':type==='warn'?'warn':'';tag.textContent=type==='ok'?'[OK] ':type==='warn'?'[NOTICE] ':'[INFO] ';row.append(tag,document.createTextNode(message));logEl.append(row);logEl.scrollTop=logEl.scrollHeight;}
+const canvas=$('scene'), viewport=$('viewport');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(38,viewport.clientWidth/viewport.clientHeight,.1,100);camera.position.set(0,0,4.6);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=2.2;controls.maxDistance=8;
+scene.add(new THREE.AmbientLight(0x91b8d0,1.15));
+const sun=new THREE.DirectionalLight(0xffe5c4,2.3);sun.position.set(-3,2,4);scene.add(sun);
+const rim=new THREE.PointLight(0x3b9dbd,2.4);rim.position.set(3,-1,-3);scene.add(rim);
+const planetGroup=new THREE.Group();scene.add(planetGroup);
+const starGeo=new THREE.BufferGeometry();const starPos=[];let starSeed=91;function rand(){starSeed=(starSeed*1664525+1013904223)>>>0;return starSeed/4294967296;}for(let i=0;i<900;i++){const r=18+rand()*22,a=rand()*Math.PI*2,b=Math.acos(2*rand()-1);starPos.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a));}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9ebbd0,size:.045,transparent:true,opacity:.65}));scene.add(stars);
+let surface,waterShell,atmosphere,clouds,texture;
+function hash(x,y,s){let n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n);}
+function smooth(t){return t*t*(3-2*t);}
+function noise(x,y,s){const ix=Math.floor(x),iy=Math.floor(y),fx=smooth(x-ix),fy=smooth(y-iy);const a=hash(ix,iy,s),b=hash(ix+1,iy,s),c=hash(ix,iy+1,s),d=hash(ix+1,iy+1,s);return (a+(b-a)*fx)+((c+(d-c)*fx)-(a+(b-a)*fx))*fy;}
+function fbm(x,y,s){let sum=0,amp=.56,norm=0;for(let o=0;o<5;o++){sum+=noise(x,y,s+o*17)*amp;norm+=amp;x*=2.03;y*=2.03;amp*=.49;}return sum/norm;}
+function makeTexture(){const w=768,h=384,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d'),im=ctx.createImageData(w,h),d=im.data;const sea=state.water/100,rel=state.relief/100,ice=state.ice/100;
+for(let y=0;y<h;y++){const lat=Math.abs((y/h)*2-1);for(let x=0;x<w;x++){const nx=x/w,ny=y/h;const n=fbm(nx*7.5,ny*4.5,state.seed);const broad=fbm(nx*2.2+9,ny*1.5+4,state.seed+31);const elevation=(n*.72+broad*.28);const threshold=.46+(sea-.5)*.34;const polar=lat>1-ice*.9;let col;
+if(polar){const v=220+Math.floor(elevation*25);col=[v,v+5,Math.min(255,v+13)];}
+else if(elevation>threshold){const e=(elevation-threshold)/Math.max(.01,1-threshold);if(e>rel*.72+.16)col=[135+e*65,126+e*57,104+e*48];else if(e>.52)col=[112+e*48,130+e*40,81+e*34];else col=[65+e*48,112+e*40,76+e*25];}
+else{const depth=(threshold-elevation)/Math.max(.01,threshold);col=[Math.max(5,12+depth*13),Math.max(25,67-depth*28),Math.max(45,108-depth*37)];}
+const i=(y*w+x)*4;d[i]=Math.min(255,col[0]);d[i+1]=Math.min(255,col[1]);d[i+2]=Math.min(255,col[2]);d[i+3]=255;}}
+ctx.putImageData(im,0,0);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;}
+function makeCloudTexture(){const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d'),im=ctx.createImageData(c.width,c.height);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const n=fbm(x/512*13,y/256*7,state.seed+109);const alpha=Math.max(0,Math.min(115,(n-.49)*420));const i=(y*512+x)*4;im.data[i]=220;im.data[i+1]=235;im.data[i+2]=244;im.data[i+3]=alpha;}ctx.putImageData(im,0,0);return new THREE.CanvasTexture(c);}
+function disposeMesh(mesh){if(!mesh)return;planetGroup.remove(mesh);mesh.geometry?.dispose();if(mesh.material){if(Array.isArray(mesh.material))mesh.material.forEach(m=>m.dispose());else mesh.material.dispose();}}
+function rebuild(){[surface,waterShell,atmosphere,clouds].forEach(disposeMesh);texture?.dispose();texture=makeTexture();
+surface=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:texture,roughness:.92,metalness:.02}));surface.name='Crust & terrain';planetGroup.add(surface);
+waterShell=new THREE.Mesh(new THREE.SphereGeometry(1.003,96,64),new THREE.MeshBasicMaterial({color:0x3d9ec5,transparent:true,opacity:.10,wireframe:false,depthWrite:false}));waterShell.name='Hydrosphere';planetGroup.add(waterShell);
+atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.035,80,56),new THREE.MeshBasicMaterial({color:0x56b9e2,transparent:true,opacity:.105,side:THREE.BackSide,depthWrite:false}));atmosphere.name='Atmosphere';planetGroup.add(atmosphere);
+clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,80,56),new THREE.MeshStandardMaterial({map:makeCloudTexture(),transparent:true,opacity:.42,depthWrite:false,roughness:1}));clouds.name='Cloud envelope';planetGroup.add(clouds);
+applyVisibility();applyExplode();updateLabels();}
+function applyVisibility(){if(!surface)return;surface.visible=$('showCrust').checked;waterShell.visible=$('showWater').checked;atmosphere.visible=$('showAtmos').checked;clouds.visible=$('showClouds').checked;}
+function applyExplode(){if(!surface)return;const k=state.exploded?1:0;waterShell.position.z=.24*k;waterShell.scale.setScalar(1+.07*k);clouds.position.z=.48*k;clouds.scale.setScalar(1+.12*k);atmosphere.position.z=.76*k;atmosphere.scale.setScalar(1+.18*k);}
+function updateLabels(){$('planetLabel').textContent=state.name.toUpperCase();$('modeLabel').textContent=state.mode.toUpperCase()+' VIEW · '+(state.exploded?'EXPLODED LAYERS':'PROCEDURAL SURFACE');$('coords').innerHTML='SEED '+state.seed+'<br>LAT / LON · PROCEDURAL';$('metricSeed').textContent=state.seed;$('metricRevision').textContent='v.'+String(state.revision).padStart(3,'0');}
+function syncInputs(){for(const k of ['seed','water','relief','ice']){$(k).value=state[k];$(k+'Val').textContent=state[k]+(k==='seed'?'':'%');} $('planetName').value=state.name;}
+function updateFromInputs(){state.seed=Number($('seed').value);state.water=Number($('water').value);state.relief=Number($('relief').value);state.ice=Number($('ice').value);state.name=$('planetName').value.trim()||'Unnamed World';$('seedVal').textContent=state.seed;$('waterVal').textContent=state.water+'%';$('reliefVal').textContent=state.relief+'%';$('iceVal').textContent=state.ice+'%';}
+function build(note='Planet surface rebuilt'){updateFromInputs();state.revision++;rebuild();updateLabels();log(note+' · seed '+state.seed,'ok');}
+for(const id of ['seed','water','relief','ice'])$(id).addEventListener('input',()=>{updateFromInputs();$('coords').innerHTML='SEED '+state.seed+'<br>UNCOMMITTED PARAMETER CHANGES';});
+$('planetName').addEventListener('change',()=>{state.name=$('planetName').value.trim()||'Unnamed World';updateLabels();});
+for(const id of ['showCrust','showWater','showAtmos','showClouds'])$(id).addEventListener('change',applyVisibility);
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===btn));state.mode=btn.dataset.mode;if(state.mode==='disassemble'){state.exploded=true;applyExplode();log('Layer decomposition view enabled.','ok');}else if(state.mode==='assemble'){state.exploded=false;applyExplode();log('Assembly view restored.','ok');}else{log('Iteration workspace selected. Generate a bounded batch to compare variants.');}updateLabels();}));
+$('buildBtn').onclick=()=>build();
+$('randomBtn').onclick=()=>{state.seed=1000+Math.floor(Math.random()*998999);state.water=10+Math.floor(Math.random()*81);state.relief=Math.floor(Math.random()*101);state.ice=Math.floor(Math.random()*61);syncInputs();build('Randomized planetary parameters');};
+$('explodeBtn').onclick=()=>{state.exploded=!state.exploded;state.mode=state.exploded?'disassemble':'assemble';document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===state.mode));applyExplode();updateLabels();log(state.exploded?'Exploded layer view enabled.':'Planet layers returned to assembly.','ok');};
+$('rotateBtn').onclick=()=>{state.rotating=!state.rotating;$('rotateBtn').textContent=state.rotating?'Ⅱ PAUSE':'▶ PLAY';log(state.rotating?'Auto-rotation resumed.':'Auto-rotation paused.');};
+$('resetView').onclick=()=>{camera.position.set(0,0,4.6);controls.target.set(0,0,0);controls.update();log('Camera view reset.');};
+function generateVariants(){state.variants=[];const base={...state};for(let i=0;i<6;i++){const v={seed:base.seed+i*7919+Math.floor(Math.random()*900),water:Math.max(10,Math.min(90,base.water+(i-2)*9)),relief:Math.max(0,Math.min(100,base.relief+(i-2)*8)),ice:Math.max(0,Math.min(70,base.ice+(i%3-1)*12)),name:base.name+' / V'+(i+1)};state.variants.push(v);}const wrap=$('variants');wrap.innerHTML='';state.variants.forEach((v,i)=>{const el=document.createElement('button');el.className='variant'+(i===0?' active':'');el.innerHTML='<div class="mini-globe"></div><small>VARIANT '+String(i+1).padStart(2,'0')+'</small>';el.onclick=()=>{state.seed=v.seed;state.water=v.water;state.relief=v.relief;state.ice=v.ice;state.name=base.name;syncInputs();build('Loaded iteration candidate '+(i+1));wrap.querySelectorAll('.variant').forEach(x=>x.classList.toggle('active',x===el));};wrap.append(el);});$('variantCount').textContent='· '+state.variants.length;state.mode='iterate';document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode==='iterate'));updateLabels();log('Generated 6 deterministic-seed candidates for local comparison.','ok');}
+$('variantsBtn').onclick=generateVariants;
+function manifest(){return {schema_version:'planet-dna/0.1.0',world_id:'world-'+state.seed,name:state.name,world_type:'planet',seed:state.seed,parameters:{ocean_coverage_percent:state.water,terrain_relief_percent:state.relief,polar_ice_percent:state.ice},layers:[{id:'crust',type:'procedural_surface',visible:$('showCrust').checked},{id:'hydrosphere',type:'visual_overlay',visible:$('showWater').checked},{id:'atmosphere',type:'visual_shell',visible:$('showAtmos').checked},{id:'clouds',type:'procedural_cloud_texture',visible:$('showClouds').checked}],coordinates:{units:'normalized',reference_frame:'local_sphere',radius:1},lineage:{revision:state.revision,variant_count:state.variants.length},provenance:{method:'browser_procedural_preview',seed:state.seed,scientific_validation:false,external_simulation:false},validation:{status:'NOT_SCIENTIFICALLY_VALIDATED',checks:['manifest_structure'],warnings:['Procedural visual preview only; no physical simulation or measured planetary data.']},runtime:{status:'LOCAL_PREVIEW',threejs:'0.160.0'}};}
+function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('saveBtn').onclick=()=>{const data=manifest();download('planet-dna-'+state.seed+'.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));log('Planet DNA manifest exported.','ok');};
+$('pngBtn').onclick=()=>{renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(blob){download('planet-view-'+state.seed+'.png',blob);log('Viewport PNG captured.','ok');}else log('PNG capture unavailable in this browser context.','warn');});};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const m=JSON.parse(await file.text());if(!m||!m.parameters||!Number.isFinite(Number(m.seed)))throw new Error('Missing required Planet DNA fields');state.seed=Number(m.seed);state.water=Number(m.parameters.ocean_coverage_percent??50);state.relief=Number(m.parameters.terrain_relief_percent??50);state.ice=Number(m.parameters.polar_ice_percent??0);state.name=String(m.name||'Imported World').slice(0,32);syncInputs();build('Imported Planet DNA manifest');}catch(err){log('Import rejected: '+err.message,'warn');}e.target.value='';};
+function command(){const q=$('command').value.trim().toLowerCase();if(!q)return;$('command').value='';if(q.includes('ocean')||q.includes('water')){state.water=82;syncInputs();build('JARVISER command: oceanic profile');}else if(q.includes('arid')||q.includes('dry')){state.water=18;state.ice=2;syncInputs();build('JARVISER command: arid profile');}else if(q.includes('ice')||q.includes('frozen')){state.ice=62;state.water=55;syncInputs();build('JARVISER command: icy profile');}else if(q.includes('random'))$('randomBtn').click();else if(q.includes('disassemble')||q.includes('explode'))$('explodeBtn').click();else if(q.includes('assemble')){state.exploded=false;$('explodeBtn').click();}else if(q.includes('rotate'))$('rotateBtn').click();else if(q.includes('reset'))$('resetView').click();else{log('Command not recognized. Try oceanic, arid, icy, random, assemble, disassemble, rotate, or reset.','warn');}}
+$('sendCmd').onclick=command;$('command').addEventListener('keydown',e=>{if(e.key==='Enter')command();});
+for(const [id,layer] of [['treePlanet',null],['treeCrust','showCrust'],['treeWater','showWater'],['treeAtmos','showAtmos'],['treeClouds','showClouds']])$(id).onclick=()=>{document.querySelectorAll('.treeitem').forEach(x=>x.classList.toggle('active',x.id===id));if(layer){$(layer).checked=!$(layer).checked;applyVisibility();}else{state.exploded=false;applyExplode();}};
+const resize=new ResizeObserver(()=>{const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});resize.observe(viewport);
+rebuild();syncInputs();log('Planet Forge ready. Local procedural preview only.','ok');
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(state.rotating&&!state.exploded){planetGroup.rotation.y+=dt*.075;}if(clouds)clouds.rotation.y+=dt*.018;stars.rotation.y-=dt*.001;controls.update();renderer.render(scene,camera);}animate();
+</script>
+</body>
+</html>
