@@ -129,8 +129,9 @@ function render(){
  });
 }
 function calcPreview(){
- const r=readForm(false),status=statusOf(r);$('statusPreview').textContent='CALCULATED STATUS: '+status;
- $('statusPreview').className='mono text-[10px] mt-3 '+(status==='VERIFIED'?'text-emerald-300':status==='PARTIALLY_VERIFIED'?'text-amber-300':'accent');
+ try{const r=readForm(false),status=statusOf(r);$('statusPreview').textContent='CALCULATED STATUS: '+status;
+ $('statusPreview').className='mono text-[10px] mt-3 '+(status==='VERIFIED'?'text-emerald-300':status==='PARTIALLY_VERIFIED'?'text-amber-300':'accent');}
+ catch(_){$('statusPreview').textContent='CALCULATED STATUS: INPUT INCOMPLETE';$('statusPreview').className='mono text-[10px] mt-3 text-amber-300';}
 }
 function readForm(requireValid=true){
  const r={};fields.forEach(k=>{const el=$(k);r[k]=el.type==='checkbox'?el.checked:el.value.trim();});
