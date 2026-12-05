@@ -26,6 +26,7 @@ import { realpath, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createLuximmoIngestionService } from "./luximmo-ingestion-service.js";
 import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
+import { createLuximmoAgentDeskRouter } from "./luximmo-agent-desk.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2083,6 +2084,7 @@ app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirnam
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
+app.use("/api/luximmo/agent-desk", createLuximmoAgentDeskRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
 app.use((req,res)=>res.status(404).json({error:"Route not found."}));
