@@ -22,7 +22,7 @@ html.light-theme{--bg-base:#f5f5f2;--bg-surface:#fff;--bg-elevated:#ecece6;--bor
   <div class="flex items-center gap-2"><span class="hidden sm:inline tag accent">AGENT RESPONSE DESK v1.0</span><button id="themeBtn" class="btn btn-quiet" type="button">Day / Night</button><a href="/luximmo/" class="btn btn-quiet no-underline">← Main workspace</a></div>
  </div>
 </header>
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8"><section id="dbConnect" class="card p-4 mb-6"><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div><div class="mono accent text-[10px] tracking-widest">SHARED STORAGE</div><strong id="dbState" class="block text-sm mt-1">Checking administrator session…</strong><p id="dbHelp" class="muted text-xs mt-1">Sign in to load and save shared LUXIMMO dossiers.</p></div><form id="dbLoginForm" class="flex flex-col sm:flex-row gap-2"><input id="dbPassword" class="field sm:w-64" type="password" autocomplete="current-password" placeholder="Administrator password" aria-label="Administrator password" required><button class="btn btn-primary" type="submit">Connect shared DB</button></form><button id="dbLogout" class="btn btn-quiet hidden" type="button">Sign out</button></div></section>
  <section class="mb-7">
   <div class="mono accent text-[10px] tracking-[.18em] mb-2">PROPERTY DUE DILIGENCE · HUMAN REVIEW</div>
   <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
