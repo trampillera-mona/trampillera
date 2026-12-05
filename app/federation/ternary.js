@@ -6,7 +6,10 @@ export function normalizeTrit(value) {
 }
 
 // Strong Kleene three-valued logic: -1=false, 0=unknown, +1=true.
-export const tritNot = value => -normalizeTrit(value);
+export const tritNot = value => {
+  const trit = normalizeTrit(value);
+  return trit === TRIT.UNKNOWN ? TRIT.UNKNOWN : -trit;
+};
 export const tritAnd = (left, right) => Math.min(normalizeTrit(left), normalizeTrit(right));
 export const tritOr = (left, right) => Math.max(normalizeTrit(left), normalizeTrit(right));
 
