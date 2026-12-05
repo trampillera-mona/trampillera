@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Response Desk · LUXIMMO</title>
+<meta name="description" content="LUXIMMO property due diligence and agent response workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg-base:#0b0d10;--bg-surface:#111419;--bg-elevated:#171b22;--border-subtle:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);--text-primary:#f4f6f9;--text-secondary:#98a2b3;--text-muted:#667085;--accent:#e5c17b;--accent-soft:rgba(229,193,123,.14);--accent-glow:rgba(229,193,123,.32)}
+html.light-theme{--bg-base:#f5f5f2;--bg-surface:#fff;--bg-elevated:#ecece6;--border-subtle:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.18);--text-primary:#10141c;--text-secondary:#475467;--text-muted:#667085}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-base);color:var(--text-primary);font-family:'DM Sans',sans-serif}h1,h2,h3{font-family:Manrope,sans-serif}.surface{background:var(--bg-surface)}.elevated{background:var(--bg-elevated)}.border-soft{border-color:var(--border-subtle)}.muted{color:var(--text-secondary)}.accent{color:var(--accent)}.card{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:16px}.field{width:100%;background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:9px;padding:10px 11px;color:var(--text-primary);font:inherit;font-size:13px}.field:focus{outline:1px solid var(--accent);border-color:var(--accent)}.field-label{display:block;color:var(--text-secondary);font-size:11px;font-weight:600;margin:0 0 6px}.btn{border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}.btn-primary{background:var(--accent);color:#0b0d10}.btn-quiet{border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-secondary)}.tag{font:10px 'JetBrains Mono',monospace;letter-spacing:.04em;padding:4px 7px;border-radius:6px;border:1px solid var(--border-strong)}.status-VERIFIED{color:#6ee7b7;border-color:#059669;background:rgba(5,150,105,.12)}.status-PARTIALLY_VERIFIED{color:#fcd34d;border-color:#b45309;background:rgba(180,83,9,.12)}.status-UNCONFIRMED{color:#c4b5fd;border-color:#7c3aed;background:rgba(124,58,237,.12)}.status-UNAVAILABLE{color:#fca5a5;border-color:#b91c1c;background:rgba(185,28,28,.12)}.mono{font-family:'JetBrains Mono',monospace}a{color:var(--accent)}::placeholder{color:var(--text-muted)}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-20 surface border-b border-soft">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+  <a href="/luximmo/" class="flex items-center gap-3 no-underline text-inherit"><span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold" style="background:var(--accent);color:#0b0d10">L</span><span><strong class="block tracking-wider">LUXIMMO</strong><small class="mono muted text-[9px] tracking-[.16em]">TRAMPILLERA MEDIA · PROPERTY INTELLIGENCE</small></span></a>
+  <div class="flex items-center gap-2"><span class="hidden sm:inline tag accent">AGENT RESPONSE DESK v1.0</span><button id="themeBtn" class="btn btn-quiet" type="button">Day / Night</button><a href="/luximmo/" class="btn btn-quiet no-underline">← Main workspace</a></div>
+ </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+ <section class="mb-7">
+  <div class="mono accent text-[10px] tracking-[.18em] mb-2">PROPERTY DUE DILIGENCE · HUMAN REVIEW</div>
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+   <div><h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Agent Response Desk</h1><p class="muted text-sm mt-2 max-w-2xl">Capture agent replies, evidence references and property checks in one comparable dossier. An agent's statement alone never upgrades a record to VERIFIED.</p></div>
+   <div class="flex gap-2 flex-wrap"><button id="exportJson" class="btn btn-quiet" type="button">Export backup JSON</button><button id="exportCsv" class="btn btn-quiet" type="button">Export CSV</button><button id="importBtn" class="btn btn-quiet" type="button">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden><button id="newRecord" class="btn btn-primary" type="button">+ New property dossier</button></div>
+  </div>
+ </section>
+ <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+  <div class="card p-4"><div class="mono muted text-[10px]">TOTAL DOSSIERS</div><div id="kpiTotal" class="text-2xl font-extrabold mt-1">0</div></div>
+  <div class="card p-4"><div class="mono muted text-[10px]">VERIFIED</div><div id="kpiVerified" class="text-2xl font-extrabold mt-1 text-emerald-300">0</div></div>
+  <div class="card p-4"><div class="mono muted text-[10px]">AWAITING EVIDENCE</div><div id="kpiPending" class="text-2xl font-extrabold mt-1 text-amber-300">0</div></div>
+  <div class="card p-4"><div class="mono muted text-[10px]">UNAVAILABLE</div><div id="kpiUnavailable" class="text-2xl font-extrabold mt-1 text-rose-300">0</div></div>
+ </section>
+ <section class="card p-4 sm:p-5 mb-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4"><div><h2 class="font-bold text-lg">Property register</h2><p class="muted text-xs mt-1">Search by property, location, agent or source.</p></div><div class="flex gap-2 flex-wrap"><input id="search" class="field sm:w-64" placeholder="Search dossiers…" aria-label="Search dossiers"><select id="statusFilter" class="field sm:w-48" aria-label="Filter by status"><option value="ALL">All statuses</option><option value="UNCONFIRMED">Unconfirmed</option><option value="PARTIALLY_VERIFIED">Partially verified</option><option value="VERIFIED">Verified</option><option value="UNAVAILABLE">Unavailable</option></select></div></div>
+  <div id="emptyState" class="rounded-xl border border-dashed border-soft p-8 text-center"><div class="accent text-2xl mb-2">◇</div><strong class="block">No property dossiers yet</strong><p class="muted text-xs mt-1">Create a dossier when you receive a specific listing or agent response. No sample properties are inserted.</p></div>
+  <div id="records" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+ </section>
+ <section id="editor" class="card p-4 sm:p-6 hidden">
+  <div class="flex items-start justify-between gap-3 mb-5"><div><div class="mono accent text-[10px] tracking-widest">DOSSIER EDITOR</div><h2 id="editorTitle" class="text-xl font-bold mt-1">New property dossier</h2><p class="muted text-xs mt-1">Fields marked with * are required. Evidence links should point to specific public listing pages or documents.</p></div><button id="closeEditor" type="button" class="btn btn-quiet">Close</button></div>
+  <form id="dossierForm" class="space-y-6">
+   <input id="recordId" type="hidden">
+   <div><h3 class="font-bold text-sm mb-3">01 · Property & listing</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+    <label><span class="field-label">Property title *</span><input id="title" class="field" required maxlength="180" placeholder="Detached villa / property name"></label>
+    <label><span class="field-label">Location *</span><input id="location" class="field" required maxlength="180" placeholder="District, city, country"></label>
+    <label><span class="field-label">Market</span><select id="market" class="field"><option>West Vancouver, Canada</option><option>Calgary / Springbank, Canada</option><option>Belgrade, Serbia</option><option>Novi Sad, Serbia</option><option>Tivat, Montenegro</option><option>Dubai, UAE</option><option>Other</option></select></label>
+    <label><span class="field-label">Asking price</span><input id="price" class="field" type="number" min="0" step="any" placeholder="0"></label>
+    <label><span class="field-label">Currency</span><select id="currency" class="field"><option>CAD</option><option>EUR</option><option>AED</option><option>USD</option><option>CHF</option><option>RSD</option></select></label>
+    <label><span class="field-label">Living area (m²)</span><input id="area" class="field" type="number" min="0" step="any" placeholder="—"></label>
+    <label class="md:col-span-2"><span class="field-label">Specific listing URL *</span><input id="listingUrl" class="field" type="url" required maxlength="2048" placeholder="https://…"></label>
+    <label><span class="field-label">Listing status</span><select id="listingStatus" class="field"><option value="ACTIVE">Reported active</option><option value="PENDING">Pending / conditional</option><option value="SOLD">Sold</option><option value="WITHDRAWN">Withdrawn</option><option value="UNKNOWN">Unknown</option></select></label>
+    <label><span class="field-label">Last source check</span><input id="sourceChecked" class="field" type="date"></label>
+   </div></div>
+   <div><h3 class="font-bold text-sm mb-3">02 · Agent contact & response</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+    <label><span class="field-label">Agency / agent name</span><input id="agentName" class="field" maxlength="180"></label>
+    <label><span class="field-label">Agent email</span><input id="agentEmail" class="field" type="email" maxlength="254"></label>
+    <label><span class="field-label">Response received</span><input id="responseDate" class="field" type="date"></label>
+    <label class="md:col-span-3"><span class="field-label">Agent response / outstanding questions</span><textarea id="agentResponse" class="field" rows="3" maxlength="8000" placeholder="Record what the agent actually stated. Distinguish claims from documents."></textarea></label>
+   </div></div>
+   <div><h3 class="font-bold text-sm mb-3">03 · HOME + OFFICE requirements</h3><p class="muted text-xs mb-3">Choose the evidence state for each criterion. A verbal confirmation is not documentary proof.</p><div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="elevated border border-soft rounded-xl p-3"><label class="field-label">Separate office entrance</label><select id="entryStatus" class="field"><option value="UNKNOWN">Not confirmed</option><option value="AGENT_STATED">Agent stated</option><option value="DOCUMENTED">Document reference recorded</option><option value="NOT_PRESENT">Not present</option></select><label class="field-label mt-3">Evidence URL / plan reference</label><input id="entryEvidence" class="field" type="url" placeholder="https://…"></div>
+    <div class="elevated border border-soft rounded-xl p-3"><label class="field-label">Independent studio / workspace</label><select id="studioStatus" class="field"><option value="UNKNOWN">Not confirmed</option><option value="AGENT_STATED">Agent stated</option><option value="DOCUMENTED">Document reference recorded</option><option value="NOT_PRESENT">Not present</option></select><label class="field-label mt-3">Evidence URL / plan reference</label><input id="studioEvidence" class="field" type="url" placeholder="https://…"></div>
+    <div class="elevated border border-soft rounded-xl p-3"><label class="field-label">Panoramic view</label><select id="viewStatus" class="field"><option value="UNKNOWN">Not confirmed</option><option value="AGENT_STATED">Agent stated</option><option value="DOCUMENTED">Document reference recorded</option><option value="NOT_PRESENT">Not present</option></select><label class="field-label mt-3">Evidence URL / photo reference</label><input id="viewEvidence" class="field" type="url" placeholder="https://…"></div>
+   </div>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+    <label><span class="field-label">Floor plan / legal-use document reference</span><input id="documentEvidence" class="field" type="url" placeholder="https://…"></label>
+    <label><span class="field-label">Viewing / inspection notes</span><input id="inspectionNotes" class="field" maxlength="1200" placeholder="What remains to inspect?"></label>
+   </div></div>
+   <div class="rounded-xl border border-soft p-4">
+    <label class="flex items-start gap-3 text-xs"><input id="humanReviewed" type="checkbox" class="mt-0.5"><span><strong>Human documentary review completed</strong><span class="block muted mt-1">Check only after personally reviewing supporting floor plans, documents or equivalent evidence for all three core criteria. Agent statements alone do not qualify.</span></span></label>
+    <p id="statusPreview" class="mono text-[10px] accent mt-3">CALCULATED STATUS: UNCONFIRMED</p>
+   </div>
+   <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-soft"><p class="muted text-[10px] max-w-xl">Saved in this browser only. Do not enter passport data, financial account details or confidential client documents. Export a backup before changing devices.</p><div class="flex gap-2"><button id="deleteRecord" type="button" class="btn btn-quiet hidden">Delete dossier</button><button type="submit" class="btn btn-primary">Save property dossier</button></div></div>
+  </form>
+ </section>
+ <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+  <div class="card p-4"><div class="mono accent text-[10px] mb-2">UNVERIFIED ≠ FALSE</div><strong class="text-sm">Evidence-first review</strong><p class="muted text-xs mt-1">Missing evidence remains unknown. It is never silently converted into a negative finding.</p></div>
+  <div class="card p-4"><div class="mono accent text-[10px] mb-2">NO SIMULATED SUCCESS</div><strong class="text-sm">No invented inventory</strong><p class="muted text-xs mt-1">The register starts empty. Only properties entered from specific listings or agent replies appear.</p></div>
+  <div class="card p-4"><div class="mono accent text-[10px] mb-2">LOCAL STORAGE MODE</div><strong class="text-sm">No shared CRM connection</strong><p class="muted text-xs mt-1">This first release stores records in this browser. Cross-device synchronization and authenticated multi-agent access are not connected.</p></div>
+ </section>
+</main>
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden rounded-lg px-4 py-2 text-xs font-semibold" style="background:var(--accent);color:#0b0d10"></div>
+<script>
+(function(){
+'use strict';
+const STORE='luximmo.agent-response-desk.v1';
+const $=id=>document.getElementById(id);
+const fields=['title','location','market','price','currency','area','listingUrl','listingStatus','sourceChecked','agentName','agentEmail','responseDate','agentResponse','entryStatus','entryEvidence','studioStatus','studioEvidence','viewStatus','viewEvidence','documentEvidence','inspectionNotes','humanReviewed'];
+let records=[];
+try{const parsed=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(parsed))records=parsed;}catch(_){}
+let editing=null;
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function validUrl(value){if(!value)return true;try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:';}catch(_){return false;}}
+function statusOf(r){
+ if(r.listingStatus==='SOLD'||r.listingStatus==='WITHDRAWN')return 'UNAVAILABLE';
+ const keys=['entry','studio','view'];
+ const allDocumented=keys.every(k=>r[k+'Status']==='DOCUMENTED'&&validUrl(r[k+'Evidence'])&&!!r[k+'Evidence']);
+ if(r.humanReviewed===true&&allDocumented&&!!r.documentEvidence&&validUrl(r.documentEvidence))return 'VERIFIED';
+ if(r.entryStatus!=='UNKNOWN'||r.studioStatus!=='UNKNOWN'||r.viewStatus!=='UNKNOWN'||r.agentResponse||r.responseDate)return 'PARTIALLY_VERIFIED';
+ return 'UNCONFIRMED';
+}
+function persist(){localStorage.setItem(STORE,JSON.stringify(records));render();}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),2600);}
+function safeExternal(url){return validUrl(url)?url:'';}
+function render(){
+ const counts={UNCONFIRMED:0,PARTIALLY_VERIFIED:0,VERIFIED:0,UNAVAILABLE:0};
+ records.forEach(r=>counts[statusOf(r)]++);
+ $('kpiTotal').textContent=records.length;$('kpiVerified').textContent=counts.VERIFIED;$('kpiPending').textContent=counts.UNCONFIRMED+counts.PARTIALLY_VERIFIED;$('kpiUnavailable').textContent=counts.UNAVAILABLE;
+ const q=$('search').value.trim().toLowerCase(),filter=$('statusFilter').value;
+ const shown=records.filter(r=>(filter==='ALL'||statusOf(r)===filter)&&[r.title,r.location,r.agentName,r.listingUrl,r.market].join(' ').toLowerCase().includes(q));
+ $('emptyState').classList.toggle('hidden',shown.length>0);
+ $('records').replaceChildren();
+ shown.forEach(r=>{
+  const status=statusOf(r),article=document.createElement('article');article.className='elevated border border-soft rounded-xl p-4';
+  const heading=document.createElement('div');heading.className='flex items-start justify-between gap-3';
+  const name=document.createElement('div');const title=document.createElement('strong');title.className='block text-sm';title.textContent=r.title||'Untitled property';const place=document.createElement('p');place.className='muted text-xs mt-1';place.textContent=[r.location,r.market].filter(Boolean).join(' · ');name.append(title,place);
+  const badge=document.createElement('span');badge.className='tag status-'+status;badge.textContent=status.replaceAll('_',' ');heading.append(name,badge);article.append(heading);
+  const price=document.createElement('div');price.className='mono accent text-sm font-semibold mt-3';price.textContent=r.price?new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Number(r.price))+' '+r.currency:(r.currency||'Price not supplied');article.append(price);
+  const grid=document.createElement('div');grid.className='grid grid-cols-3 gap-2 mt-3 text-[10px]';
+  [['ENTRY',r.entryStatus],['STUDIO',r.studioStatus],['VIEW',r.viewStatus]].forEach(([label,value])=>{const d=document.createElement('div');d.className='surface border border-soft rounded-lg p-2';const a=document.createElement('div');a.className='mono muted';a.textContent=label;const b=document.createElement('div');b.className='mt-1 font-semibold';b.textContent=({UNKNOWN:'Unknown',AGENT_STATED:'Agent stated',DOCUMENTED:'Document ref.',NOT_PRESENT:'Not present'})[value]||'Unknown';d.append(a,b);grid.append(d);});article.append(grid);
+  const footer=document.createElement('div');footer.className='flex items-center justify-between gap-2 mt-4 pt-3 border-t border-soft';
+  const link=document.createElement('a');link.href=safeExternal(r.listingUrl)||'#';link.target='_blank';link.rel='noopener noreferrer';link.className='text-xs';link.textContent='Open source listing ↗';if(!safeExternal(r.listingUrl))link.className='text-xs muted';
+  const edit=document.createElement('button');edit.className='btn btn-quiet';edit.type='button';edit.textContent='Open dossier';edit.addEventListener('click',()=>openEditor(r.id));footer.append(link,edit);article.append(footer);$('records').append(article);
+ });
+}
+function calcPreview(){
+ try{const r=readForm(false),status=statusOf(r);$('statusPreview').textContent='CALCULATED STATUS: '+status;
+ $('statusPreview').className='mono text-[10px] mt-3 '+(status==='VERIFIED'?'text-emerald-300':status==='PARTIALLY_VERIFIED'?'text-amber-300':'accent');}
+ catch(_){$('statusPreview').textContent='CALCULATED STATUS: INPUT INCOMPLETE';$('statusPreview').className='mono text-[10px] mt-3 text-amber-300';}
+}
+function readForm(requireValid=true){
+ const r={};fields.forEach(k=>{const el=$(k);r[k]=el.type==='checkbox'?el.checked:el.value.trim();});
+ if(r.price!==''&&(!Number.isFinite(Number(r.price))||Number(r.price)<0))throw new Error('Price must be a non-negative number.');
+ if(r.area!==''&&(!Number.isFinite(Number(r.area))||Number(r.area)<=0))throw new Error('Area must be greater than zero.');
+ ['listingUrl','entryEvidence','studioEvidence','viewEvidence','documentEvidence'].forEach(k=>{if(r[k]&&!validUrl(r[k]))throw new Error(k+' must be a valid HTTP(S) URL.');});
+ if(requireValid&&(!r.title||!r.location||!r.listingUrl))throw new Error('Property title, location and specific listing URL are required.');
+ return r;
+}
+function openEditor(id){
+ editing=id||null;const r=records.find(x=>x.id===id)||{};
+ $('dossierForm').reset();fields.forEach(k=>{const el=$(k);if(el.type==='checkbox')el.checked=!!r[k];else if(r[k]!==undefined)el.value=r[k];});
+ $('recordId').value=id||'';$('editorTitle').textContent=id?'Edit property dossier':'New property dossier';$('deleteRecord').classList.toggle('hidden',!id);$('editor').classList.remove('hidden');calcPreview();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('newRecord').addEventListener('click',()=>openEditor(null));$('closeEditor').addEventListener('click',()=>$('editor').classList.add('hidden'));
+$('dossierForm').addEventListener('input',calcPreview);$('dossierForm').addEventListener('change',calcPreview);
+$('dossierForm').addEventListener('submit',e=>{
+ e.preventDefault();try{const data=readForm(true),now=new Date().toISOString();const old=records.find(x=>x.id===editing);const item={...data,id:editing||('LXM-'+Date.now().toString(36).toUpperCase()),createdAt:old?.createdAt||now,updatedAt:now};if(old)records=records.map(x=>x.id===editing?item:x);else records.unshift(item);persist();$('editor').classList.add('hidden');toast('Property dossier saved in this browser.');}catch(err){toast(err.message);}
+});
+$('deleteRecord').addEventListener('click',()=>{if(!editing)return;if(!confirm('Delete this property dossier from this browser?'))return;records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted.');});
+$('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('exportJson').addEventListener('click',()=>download('luximmo-agent-response-backup.json',JSON.stringify({schema:'luximmo.agent-response-desk.v1',exportedAt:new Date().toISOString(),records},null,2),'application/json'));
+$('exportCsv').addEventListener('click',()=>{const cols=['id','title','location','market','price','currency','area','listingUrl','listingStatus','sourceChecked','agentName','agentEmail','responseDate','entryStatus','entryEvidence','studioStatus','studioEvidence','viewStatus','viewEvidence','documentEvidence','inspectionNotes','humanReviewed'];const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[cols.join(','),...records.map(r=>cols.map(k=>cell(r[k])).join(','))];download('luximmo-agent-response-dossiers.csv',rows.join('\r\n'),'text/csv;charset=utf-8');});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming)||incoming.length>500)throw new Error('Backup must contain an array of up to 500 records.');const clean=incoming.filter(r=>r&&typeof r==='object'&&typeof r.id==='string'&&typeof r.title==='string'&&typeof r.location==='string');if(!confirm('Import '+clean.length+' records? Matching IDs will be replaced.'))return;const map=new Map(records.map(r=>[r.id,r]));clean.forEach(r=>map.set(r.id,r));records=[...map.values()];persist();toast('Backup imported.');}catch(err){toast('Import failed: '+err.message);}finally{e.target.value='';}});
+$('themeBtn').addEventListener('click',()=>document.documentElement.classList.toggle('light-theme'));
+render();
+})();
+</script>
+</body>
+</html>
