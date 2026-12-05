@@ -187,7 +187,7 @@ $('dossierForm').addEventListener('submit',async e=>{
   persist();$('editor').classList.add('hidden');toast('Dossier saved to shared PostgreSQL.');
  }catch(err){toast(err.message);}
 });
-$('deleteRecord').addEventListener('click',()=>{if(!editing)return;if(!confirm('Delete this property dossier from this browser?'))return;records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted.');});
+$('deleteRecord').addEventListener('click',async()=>{if(!editing)return;if(!dbConnected){toast('Connect to the shared database before deleting.');return;}if(!confirm('Delete this property dossier from shared storage?'))return;try{await api('/records/'+encodeURIComponent(editing),{method:'DELETE'});records=records.filter(x=>x.id!==editing);persist();$('editor').classList.add('hidden');toast('Dossier deleted from shared storage.');}catch(err){toast(err.message);}});
 $('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
 function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('exportJson').addEventListener('click',()=>download('luximmo-agent-response-backup.json',JSON.stringify({schema:'luximmo.agent-response-desk.v1',exportedAt:new Date().toISOString(),records},null,2),'application/json'));
