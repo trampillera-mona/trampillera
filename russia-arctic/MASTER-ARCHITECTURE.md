@@ -618,3 +618,46 @@ Avoid excessive military HUD decoration. The platform should feel like a serious
 - The independence statement is visible.
 - No fake live metrics, invented sources or operational military information.
 - The project can be extracted into its own repository without depending on the parent application's build system.
+
+
+---
+
+## 15. JARVISER Tactical & Platform
+
+JARVISER is the platform's assistive research and editorial intelligence layer. The word "Tactical" refers to the organization of research and editorial workflows, not operational military command or combat activity.
+
+Public-facing capabilities:
+- Public-source discovery and research assistance
+- Document parsing and comparison
+- Source register and provenance tracking
+- Knowledge organization and topic relationships
+- Research brief preparation
+- Translation and classification assistance
+- Editorial workflow support
+- Human review, approval and audit history
+
+Governance requirements:
+- No autonomous publication.
+- No unsupported claim of verification.
+- Human approval is required before publication.
+- Research outputs must retain source references and uncertainty labels.
+- No targeting, operational movement tracking, exploitable vulnerability analysis or combat-control functionality.
+
+## 16. Dual-theme experience
+
+The public interface supports two complete visual themes:
+- Dark Arctic: analytical maps, dashboards, data visualizations and multimedia.
+- Light Editorial: long-form reading, documents, archives and reference pages.
+
+Theme selection is user-controlled and persistent where browser storage is available. Both themes must preserve accessible contrast, keyboard operation and responsive layouts.
+
+## 17. Arctic Broadcast
+
+A dedicated multimedia destination within the public platform:
+- Documentary video and field reports
+- Research briefings and audio summaries
+- Expert interviews
+- Podcasts and licensed audio streams
+- Media archive and attribution records
+
+A player must never imply that a live stream or audio source is connected when it is not. Demonstration media must be labelled as such, and all external media must respect licensing and attribution requirements.
