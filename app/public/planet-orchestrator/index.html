@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLANET ORCHESTRATOR — Planet Forge</title>
+<meta name="description" content="A universal planetary modelling laboratory by TRAMPILLERA MEDIA and the JARVISER ecosystem.">
+<style>
+:root{color-scheme:dark;--bg:#070b11;--panel:#101923;--line:#263746;--muted:#8295a6;--cyan:#68d8e8;--amber:#f0b86b;--text:#e7f0f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#132638 0,#080e17 45%,#05080d 100%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;min-height:100vh}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#080e16dd;position:relative;z-index:2}
+.brand{letter-spacing:.16em;font-weight:800}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}
+.status{font-size:10px;color:#9bd8c6;letter-spacing:.13em}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#70d5aa;margin-right:8px;box-shadow:0 0 12px #70d5aa}
+main{display:grid;grid-template-columns:260px minmax(300px,1fr) 290px;gap:12px;padding:12px;min-height:calc(100vh - 66px)}
+.panel{background:linear-gradient(160deg,#111c27ed,#0b121bdc);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.panel h2{font-size:11px;letter-spacing:.17em;color:#a9c2d1;font-weight:700;margin:0;padding:15px;border-bottom:1px solid var(--line)}
+.section{padding:14px;border-bottom:1px solid #1d2b37}.label{display:flex;justify-content:space-between;color:#a4b6c3;font-size:11px;margin-bottom:7px}.value{color:var(--cyan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan)}select,button,.field{background:#111e2a;color:var(--text);border:1px solid #314657;border-radius:6px;padding:9px;font:inherit}
+select{width:100%}button{cursor:pointer;transition:.18s}button:hover{border-color:var(--cyan);color:var(--cyan)}button.primary{background:#12303a;border-color:#28606b;color:#a8edf4}button.warn{border-color:#6b5131;color:#f2c58c}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions button{font-size:11px}.small{font-size:10px;color:var(--muted)}
+.viewport{position:relative;min-height:650px;background:radial-gradient(ellipse at 50% 48%,#122536 0,#07101a 55%,#05090f 100%);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;pointer-events:none;left:18px;top:16px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan)}.planetname{font-size:22px;font-weight:650;margin-top:4px}
+.hudbottom{position:absolute;bottom:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}.metric{background:#09131dc9;border:1px solid #263c4a;border-radius:7px;padding:9px 12px;min-width:95px}.metric b{display:block;color:#dff8fb;font-size:15px}.metric span{color:var(--muted);font-size:9px;letter-spacing:.12em}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px}.mode{font-size:10px;text-align:left;min-height:55px}.mode.active{border-color:var(--cyan);background:#12303a;color:#baf5fa}.mode strong{display:block;font-size:11px;margin-bottom:3px}
+.layers{display:grid;gap:9px}.layer{display:flex;align-items:center;gap:8px;color:#b5c4ce;font-size:11px}.layer input{accent-color:var(--cyan)}
+.rightcol{display:flex;flex-direction:column;gap:12px}.log{padding:12px;font:10px/1.7 ui-monospace,monospace;color:#9bb0bd;max-height:180px;overflow:auto}.log div:before{content:"› ";color:var(--cyan)}.notice{color:#d8b98d;background:#251d14;border:1px solid #51402a;border-radius:6px;padding:9px;font-size:10px;margin:12px}
+footer{padding:12px 20px;color:#647b8a;font-size:10px;letter-spacing:.12em;text-align:center}
+@media(max-width:1000px){main{grid-template-columns:220px minmax(280px,1fr)}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.viewport{min-height:580px}}
+@media(max-width:650px){header{padding:0 12px}.status{display:none}main{display:flex;flex-direction:column;padding:8px}.viewport{order:-1;min-height:430px;height:54vh}.rightcol{display:flex}.panel{width:100%}.hudbottom{flex-wrap:wrap}.metric{min-width:70px;padding:6px}.metric b{font-size:12px}.planetname{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TRAMPILLERA <span>MEDIA</span></div><div class="sub">JARVISER ECOSYSTEM · PLANET FORGE</div></div><div class="status">LOCAL LAB · NO REMOTE ACTIONS</div></header>
+<main>
+<aside class="panel">
+<h2>01 / PLANET PARAMETERS</h2>
+<div class="section"><div class="label"><span>Planet class</span></div><select id="kind"><option value="terrestrial">Terrestrial</option><option value="ocean">Ocean world</option><option value="desert">Arid / desert</option><option value="ice">Ice world</option><option value="volcanic">Volcanic</option><option value="gas">Gas giant (visual prototype)</option></select></div>
+<div class="section"><div class="label"><span>Radius index</span><span class="value" id="radiusV">1.00 R⊕</span></div><input id="radius" type="range" min=".35" max="2.8" step=".05" value="1"></div>
+<div class="section"><div class="label"><span>Water coverage</span><span class="value" id="waterV">62%</span></div><input id="water" type="range" min="0" max="100" value="62"></div>
+<div class="section"><div class="label"><span>Atmosphere density</span><span class="value" id="airV">1.0 atm</span></div><input id="air" type="range" min="0" max="3" step=".1" value="1"></div>
+<div class="section"><div class="label"><span>Mean temperature</span><span class="value" id="tempV">15 °C</span></div><input id="temp" type="range" min="-180" max="180" value="15"></div>
+<div class="section"><div class="label"><span>Terrain roughness</span><span class="value" id="roughV">48%</span></div><input id="rough" type="range" min="0" max="100" value="48"></div>
+<div class="section"><div class="label"><span>Axial tilt</span><span class="value" id="tiltV">23.5°</span></div><input id="tilt" type="range" min="0" max="90" step=".5" value="23.5"></div>
+<div class="section"><div class="label"><span>Rotation speed</span><span class="value" id="spinV">1.0×</span></div><input id="spin" type="range" min="0" max="4" step=".1" value="1"></div>
+<div class="section"><div class="actions"><button class="primary" id="build">REBUILD MODEL</button><button id="random">ITERATE VARIANT</button><button id="export">EXPORT JSON</button><button id="import">IMPORT JSON</button></div><input id="file" type="file" accept=".json,application/json" hidden></div>
+</aside>
+<section class="viewport"><div id="scene"></div><div class="hud"><div class="eyebrow">PLANETARY SPECIMEN / 001</div><div class="planetname" id="planetName">NOVA-01</div><div class="small" id="planetClass">TERRESTRIAL · PROCEDURAL PREVIEW</div></div><div class="hudbottom"><div class="metric"><b id="mass">1.00 M⊕</b><span>MASS INDEX</span></div><div class="metric"><b id="gravity">1.00 g</b><span>GRAVITY INDEX</span></div><div class="metric"><b id="waterMetric">62%</b><span>HYDROSPHERE</span></div><div class="metric"><b id="tempMetric">15°C</b><span>MEAN TEMP</span></div></div></section>
+<div class="rightcol">
+<aside class="panel"><h2>02 / FORGE OPERATIONS</h2><div class="modegrid"><button class="mode active" data-mode="assemble"><strong>ASSEMBLER</strong><span class="small">Create a world</span></button><button class="mode" data-mode="disassemble"><strong>DISASSEMBLER</strong><span class="small">Inspect layers</span></button><button class="mode" data-mode="iterate"><strong>ITERATOR</strong><span class="small">Explore variants</span></button><button class="mode" data-mode="orchestrate"><strong>ORCHESTRATOR</strong><span class="small">Manage workflow</span></button></div><div class="section"><div class="label">VISUAL LAYERS</div><div class="layers"><label class="layer"><input type="checkbox" id="atmos" checked> Atmosphere shell</label><label class="layer"><input type="checkbox" id="wire"> Geometry wireframe</label><label class="layer"><input type="checkbox" id="grid" checked> Orbital reference grid</label></div></div><div class="section"><div class="label">ENGINE BRIDGES</div><div class="small">Unity · Unreal Engine · Godot · Standalone</div><p class="small">Engine adapters are planned export targets. This prototype exports a neutral JSON model; native project packaging is not yet connected.</p></div></aside>
+<aside class="panel"><h2>03 / JARVISER EVENT LOG</h2><div class="log" id="log"><div>Planet Forge initialized.</div><div>Procedural preview engine ready.</div><div>All operations local to this browser.</div></div><div class="notice">MODEL STATUS: VISUAL PROTOTYPE. Physical parameters are design controls, not validated astrophysical simulation.</div></aside>
+</div>
+</main><footer>PLANET ORCHESTRATOR · UNIVERSAL PLANETARY MODEL WORKBENCH · TRAMPILLERA MEDIA</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id);
+const params={kind:'terrestrial',radius:1,water:62,air:1,temp:15,rough:48,tilt:23.5,spin:1};
+const presets={terrestrial:[62,15,48,1],ocean:[92,22,25,1.2],desert:[4,48,72,.25],ice:[35,-90,30,.7],volcanic:[8,180,85,1.5],gas:[0,-110,12,2.2]};
+let scene,camera,renderer,planet,atmosphere,wire,grid,mode='assemble',clock=new THREE.Clock(),seed=1;
+const host=$('scene');
+function init(){scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,4.2);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0x7894aa,1.4));const sun=new THREE.DirectionalLight(0xffe2bd,3.2);sun.position.set(-3,2,4);scene.add(sun);const rim=new THREE.PointLight(0x3aa9df,2.4);rim.position.set(3,-1,-3);scene.add(rim);
+const g=new THREE.GridHelper(8,48,0x244354,0x142936);g.rotation.x=Math.PI/2;g.position.z=-1.5;grid=g;scene.add(grid);build();window.addEventListener('resize',resize);animate()}
+function terrainColor(n,p){const t=p.temp,w=p.water;let c;if(p.kind==='gas'){const band=Math.sin(n.y*18+Math.sin(n.x*9)*2);c=new THREE.Color().setHSL(.07+band*.025,.62,.34+band*.08)}else if(p.kind==='ice'||t< -35){c=new THREE.Color().setHSL(.56,.35,.72+Math.max(0,n.y)*.12)}else if(p.kind==='desert'||t>55){c=new THREE.Color().setHSL(.09,.52,.37+Math.abs(n.y)*.12)}else if(p.kind==='volcanic'){c=new THREE.Color().setHSL(.015,.48,.13+Math.max(0,Math.sin(n.x*17+n.z*11))*.13)}else{const elevation=Math.sin(n.x*11+seed)*Math.cos(n.z*13-seed*.4)+Math.sin(n.y*17+n.x*7)*.35;const sea=-.1+(w-50)/260;if(elevation<sea)c=new THREE.Color(0x123e69).lerp(new THREE.Color(0x247d9a),Math.max(0,(elevation+1)*.5));else c=new THREE.Color(0x456d54).lerp(new THREE.Color(0x9a9b70),Math.min(1,(elevation-sea)*1.5));}return c}
+function build(){if(planet){scene.remove(planet);planet.geometry.dispose();planet.material.dispose()}if(atmosphere){scene.remove(atmosphere);atmosphere.geometry.dispose();atmosphere.material.dispose()}if(wire){scene.remove(wire);wire.geometry.dispose();wire.material.dispose()}
+const geo=new THREE.SphereGeometry(1,144,96);const pos=geo.attributes.position;const colors=[];const radius=Number(params.radius);for(let i=0;i<pos.count;i++){const v=new THREE.Vector3().fromBufferAttribute(pos,i).normalize();const n=Math.sin(v.x*8+seed)*Math.cos(v.y*10-seed)+Math.sin(v.z*13+v.x*5)*.45;const bump=params.kind==='gas'?0:n*params.rough/100*.035;pos.setXYZ(i,v.x*(radius+bump),v.y*(radius+bump),v.z*(radius+bump));const c=terrainColor(v,params);colors.push(c.r,c.g,c.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();planet=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:.02}));planet.rotation.z=THREE.MathUtils.degToRad(params.tilt);scene.add(planet);
+atmosphere=new THREE.Mesh(new THREE.SphereGeometry(radius*(1.025+params.air*.006),80,56),new THREE.MeshBasicMaterial({color:params.temp<0?0x8bc9ec:0x5cb9e7,transparent:true,opacity:Math.min(.3,.04+params.air*.07),side:THREE.BackSide,depthWrite:false}));scene.add(atmosphere);
+wire=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.SphereGeometry(radius*1.002,24,16)),new THREE.LineBasicMaterial({color:0x8ce8f0,transparent:true,opacity:.25}));scene.add(wire);
+syncLayers();updateMetrics();log('Model rebuilt · '+params.kind+' · seed '+seed)}
+function syncLayers(){$('atmos').checked?atmosphere.visible=true:atmosphere.visible=false;wire.visible=$('wire').checked;grid.visible=$('grid').checked}
+function updateMetrics(){const r=+params.radius;const mass=r*r*r;const grav=r; $('mass').textContent=mass.toFixed(2)+' M⊕';$('gravity').textContent=grav.toFixed(2)+' g';$('waterMetric').textContent=params.water+'%';$('tempMetric').textContent=params.temp+'°C';$('planetClass').textContent=params.kind.toUpperCase()+' · PROCEDURAL PREVIEW';$('planetName').textContent=params.name||'NOVA-'+String(seed).padStart(2,'0')}
+function log(s){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' / '+s;$('log').prepend(d);while($('log').children.length>30)$('log').lastChild.remove()}
+function syncUI(){for(const k of ['radius','water','air','temp','rough','tilt','spin'])$(k).value=params[k];$('kind').value=params.kind;$('radiusV').textContent=params.radius.toFixed(2)+' R⊕';$('waterV').textContent=params.water+'%';$('airV').textContent=params.air.toFixed(1)+' atm';$('tempV').textContent=params.temp+' °C';$('roughV').textContent=params.rough+'%';$('tiltV').textContent=params.tilt.toFixed(1)+'°';$('spinV').textContent=params.spin.toFixed(1)+'×'}
+function applyPreset(kind){params.kind=kind;const p=presets[kind];[params.water,params.temp,params.rough,params.air]=p;syncUI();build()}
+for(const k of ['radius','water','air','temp','rough','tilt','spin'])$(k).addEventListener('input',e=>{params[k]=+e.target.value;syncUI();if(k!=='spin')build()});
+$('kind').addEventListener('change',e=>applyPreset(e.target.value));
+$('build').onclick=()=>build();
+$('random').onclick=()=>{seed++;const kinds=Object.keys(presets);applyPreset(kinds[Math.floor(Math.random()*kinds.length)]);params.radius=+(0.55+Math.random()*1.7).toFixed(2);params.tilt=+(Math.random()*60).toFixed(1);params.water=Math.round(Math.random()*100);syncUI();build();log('Variant generated · '+seed)};
+$('export').onclick=()=>{const data={format:'planet-orchestrator/1.0',created:new Date().toISOString(),status:'visual-prototype',parameters:{...params},seed,notes:'Neutral interchange model. Values are design parameters, not validated physical simulation.'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='planet-forge-'+seed+'.json';a.click();URL.revokeObjectURL(a.href);log('Neutral JSON model exported')};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());const p=data.parameters||data;if(!p||!['terrestrial','ocean','desert','ice','volcanic','gas'].includes(p.kind))throw Error('Unsupported model schema');Object.assign(params,p);seed=data.seed||seed;syncUI();build();log('Model imported from JSON')}catch(err){log('Import rejected · '+err.message);alert('Could not import this model: '+err.message)}e.target.value=''};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;const messages={assemble:'Assembler selected · edit parameters and rebuild.',disassemble:'Disassembler selected · toggle visual layers to inspect the model.',iterate:'Iterator selected · generate variants and compare exported JSON snapshots.',orchestrate:'Orchestrator selected · workflow controls are local prototype operations.'};log(messages[mode]);if(mode==='disassemble'){$('wire').checked=true;syncLayers()}});
+for(const id of ['atmos','wire','grid'])$(id).onchange=syncLayers;
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(planet){planet.rotation.y+=dt*.16*params.spin;atmosphere.rotation.y+=dt*.12*params.spin;wire.rotation.y=planet.rotation.y}renderer.render(scene,camera)}
+syncUI();init();
+</script>
+</body></html>
