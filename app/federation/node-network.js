@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import { normalizeTrit, TRIT } from "./ternary.js";
 
 const ID_RE = /^[A-Z][A-Z0-9_-]{1,47}$/;
 const TOPIC_RE = /^[a-z][a-z0-9._-]{1,63}$/;
+const MESSAGE_ID_RE = /^[A-Za-z0-9._:-]{1,128}$/;
 const MAX_PAYLOAD_BYTES = 16_384;
 const MAX_TTL = 8;
 
@@ -23,7 +25,8 @@ export function validateNodeDescriptor(input) {
     subscribeTopics: Object.freeze(cleanList(input.subscribeTopics ?? [], TOPIC_RE, "SUBSCRIBE_TOPICS")),
     canRelay: input.canRelay === true,
     ternaryState: normalizeTrit(input.ternaryState ?? TRIT.UNKNOWN),
-    trust: input.trust === "VERIFIED" ? "VERIFIED" : "UNVERIFIED"
+    // Identity trust requires a future signed registry; caller-supplied trust is not accepted.
+    trust: "UNVERIFIED"
   });
 }
 
@@ -85,11 +88,17 @@ export function createFederatedNodeNetwork({ maxTtl = MAX_TTL } = {}) {
     const route = findRoute(from, to, ttl);
     if (!route) return { delivered: false, reason: "NO_AUTHORIZED_ROUTE", route: [] };
 
+    const messageId = input.messageId ?? "msg-" + randomUUID();
+    if (typeof messageId !== "string" || !MESSAGE_ID_RE.test(messageId)) throw new TypeError("MESSAGE_ID_INVALID");
+    const sourceRefs = Array.isArray(input.sourceRefs)
+      ? input.sourceRefs.filter(x => typeof x === "string").map(x => x.slice(0, 512)).slice(0, 16)
+      : [];
     const envelope = Object.freeze({
-      messageId: String(input.messageId || cryptoRandomId()),
-      from, to, topic, decision, payload: JSON.parse(serialized),
-      sourceRefs: Object.freeze(Array.isArray(input.sourceRefs) ? input.sourceRefs.filter(x => typeof x === "string").slice(0, 16) : []),
-      evidenceStatus: input.evidenceStatus === "VERIFIED" ? "VERIFIED" : "UNVERIFIED",
+      messageId, from, to, topic, decision, payload: JSON.parse(serialized),
+      sourceRefs: Object.freeze(sourceRefs),
+      // A message cannot self-certify evidence; verification must come from a trusted review registry.
+      evidenceStatus: "UNVERIFIED",
+      claimedEvidenceStatus: input.evidenceStatus === "VERIFIED" ? "VERIFIED" : "UNVERIFIED",
       createdAt: new Date().toISOString(),
       ttl,
       route: Object.freeze(route)
@@ -114,8 +123,4 @@ export function createFederatedNodeNetwork({ maxTtl = MAX_TTL } = {}) {
   }
 
   return Object.freeze({ registerNode, connectNodes, routeMessage, getInbox, snapshot });
-}
-
-function cryptoRandomId() {
-  return "msg-" + Math.random().toString(36).slice(2, 12);
 }
