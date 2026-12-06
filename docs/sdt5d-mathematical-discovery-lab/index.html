@@ -93,8 +93,9 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
    const button=el('refresh-status');
    button.disabled=true; button.textContent='Refreshing…';
    try{
-     const latest=await get('/workflows/443120494/runs?branch=feat%2Fsdt5d-math-discovery-lab&per_page=1');
-     const selected=(latest.workflow_runs||[])[0];
+     const latest=await get('/workflows/443120494/runs?branch=feat%2Fsdt5d-math-discovery-lab&per_page=20');
+     const available=latest.workflow_runs||[];
+     const selected=available.find(r=>r.status==='in_progress')||available.find(r=>r.status==='queued')||available[0];
      if(selected) runId=String(selected.id);
      const [runData,jobData,artifactData]=await Promise.all([
        get('/runs/'+runId),
