@@ -18,12 +18,14 @@ This directory is the canonical documentation index for the TRAMPILLERA reposito
 - [Unified Platform Architecture Specification v1.0](TRAMPILLERA_MEDIA_UNIFIED_PLATFORM_ARCHITECTURE_SPEC_v1.0.md)
 - [Federated Architecture Recovery & Conformance Specification v1.0](TRAMPILLERA_FEDERATED_ARCHITECTURE_RECOVERY_v1.0.md)
 - [Module Inventory and Capability Map v1.0](TRAMPILLERA_MEDIA_MODULE_INVENTORY_v1.0.md)
+- [TRAMPILLERA UFI — Multi-Holding Financial Operating System v0.1](TRAMPILLERA_UFI_MASTER_ARCHITECTURE_v0.1.md)
 - [Independent Technology & Research Portfolio — 2026-11-25](TRAMPILLERA_ECOSYSTEM_PORTFOLIO_2026-11-25.md)
 - [ORIGAMI MAPS PLANNER — Product & Architecture Foundation v0.1](ORIGAMI_MAPS_PLANNER_FOUNDATION_v0.1.md)
 
 ## AI and language
 
 - [JARVISER AI Provider Adapter Contract v0.1](JARVISER_AI_PROVIDER_ADAPTER_v0.1.md)
+- [JARVISER Core Intelligence, Parsing & Evidence Pipeline v0.1](JARVISER_CORE_INTELLIGENCE_PIPELINE_v0.1.md)
 - [Language & Voice Implementation Audit v1.0](i18n-voice/TRAMPILLERA_LANGUAGE_VOICE_IMPLEMENTATION_AUDIT_v1.0.md)
 
 ## Domain architecture
