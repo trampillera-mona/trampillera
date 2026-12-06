@@ -6,7 +6,6 @@ on:
       - feat/sdt5d-math-discovery-lab
     paths:
       - .github/workflows/sdt5d-m3.yml
-      - docs/sdt5d-mathematical-discovery-lab/**
   workflow_dispatch:
 
 permissions:
