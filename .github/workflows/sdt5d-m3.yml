@@ -1,0 +1,162 @@
+name: SDT5D M3 — Lean and Comparator verification
+
+on:
+  push:
+    branches:
+      - feat/sdt5d-math-discovery-lab
+    paths:
+      - .github/workflows/sdt5d-m3.yml
+      - docs/sdt5d-mathematical-discovery-lab/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout SDT5D lab
+        uses: actions/checkout@v4
+
+      - name: Pin upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/openai/math.git upstream
+          git -C upstream checkout 231fff3d84657fd4e36282e32c099d048bbe6b68
+          test "$(git -C upstream rev-parse HEAD)" = "231fff3d84657fd4e36282e32c099d048bbe6b68"
+          printf 'UPSTREAM_SHA=%s\n' "$(git -C upstream rev-parse HEAD)" | tee -a "$GITHUB_ENV"
+          cp upstream/lean/lean-toolchain ./lean-toolchain.record
+          cp upstream/lean/lake-manifest.json ./lake-manifest.before.json
+          sha256sum ./lean-toolchain.record ./lake-manifest.before.json | tee source-hashes.txt
+
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+
+      - name: Install Landrun
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+
+      - name: Build Landrun from pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install github.com/zouuup/landrun/cmd/landrun@811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          landrun --version || true
+
+      - name: Build compatible lean4export
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/leanprover/lean4export.git .ci/lean4export
+          git -C .ci/lean4export checkout 076e8e57707e813375e8f9da8bf989799ace9680
+          cp upstream/lean/lean-toolchain .ci/lean4export/lean-toolchain
+          (cd .ci/lean4export && lake build lean4export)
+          echo "$GITHUB_WORKSPACE/.ci/lean4export/.lake/build/bin" >> "$GITHUB_PATH"
+          echo "COMPARATOR_LEAN4EXPORT=$GITHUB_WORKSPACE/.ci/lean4export/.lake/build/bin/lean4export" >> "$GITHUB_ENV"
+
+      - name: Build Comparator
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/leanprover/comparator.git .ci/comparator
+          git -C .ci/comparator checkout d03acab154d269c06e60e4de7e4cc85deebff94b
+          (cd .ci/comparator && lake build comparator)
+          echo "COMPARATOR_BIN=$GITHUB_WORKSPACE/.ci/comparator/.lake/build/bin/comparator" >> "$GITHUB_ENV"
+
+      - name: Lean build and axiom audit
+        id: lean
+        shell: bash
+        run: |
+          set +e
+          cd upstream/lean
+          {
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "OS=$(uname -a)"
+            echo "UPSTREAM_SHA=$UPSTREAM_SHA"
+            lean --version
+            lake --version
+            echo "MANIFEST_BEFORE:"
+            sha256sum lake-manifest.json
+            lake update
+            UPDATE_EXIT=$?
+            echo "LAKE_UPDATE_EXIT=$UPDATE_EXIT"
+            lake exe cache get
+            CACHE_EXIT=$?
+            echo "CACHE_EXIT=$CACHE_EXIT"
+            lake build OAI.Geometry.SmoothPoincare
+            BUILD_EXIT=$?
+            echo "LEAN_BUILD_EXIT=$BUILD_EXIT"
+            sha256sum lake-manifest.json
+            cat > /tmp/sdt5d_axiom_audit.lean <<'EOF'
+          import OAI.Geometry.SmoothPoincare
+          #print axioms OAI.Geometry.SmoothPoincare.smooth_dimension_four_false
+          EOF
+            lake env lean /tmp/sdt5d_axiom_audit.lean
+            AXIOM_EXIT=$?
+            echo "AXIOM_AUDIT_EXIT=$AXIOM_EXIT"
+            printf 'UPDATE_EXIT=%s\nCACHE_EXIT=%s\nBUILD_EXIT=%s\nAXIOM_EXIT=%s\n' "$UPDATE_EXIT" "$CACHE_EXIT" "$BUILD_EXIT" "$AXIOM_EXIT" > "$GITHUB_WORKSPACE/lean-status.txt"
+            test "$UPDATE_EXIT" -eq 0 -a "$CACHE_EXIT" -eq 0 -a "$BUILD_EXIT" -eq 0 -a "$AXIOM_EXIT" -eq 0
+          } 2>&1 | tee "$GITHUB_WORKSPACE/lean-build-and-axioms.log"
+          exit ${PIPESTATUS[0]}
+
+      - name: Run Comparator challenge
+        id: comparator
+        shell: bash
+        run: |
+          set +e
+          cd upstream/lean
+          {
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "Comparator commit: d03acab154d269c06e60e4de7e4cc85deebff94b"
+            echo "lean4export commit: 076e8e57707e813375e8f9da8bf989799ace9680"
+            echo "landrun commit: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"
+            "$COMPARATOR_BIN" --version || true
+            lake env "$COMPARATOR_BIN" ComparatorChallenges/SmoothPoincare.json
+            COMPARATOR_EXIT=$?
+            echo "COMPARATOR_EXIT=$COMPARATOR_EXIT"
+            printf 'COMPARATOR_EXIT=%s\n' "$COMPARATOR_EXIT" > "$GITHUB_WORKSPACE/comparator-status.txt"
+            test "$COMPARATOR_EXIT" -eq 0
+          } 2>&1 | tee "$GITHUB_WORKSPACE/comparator.log"
+          exit ${PIPESTATUS[0]}
+
+      - name: Record final manifest and source hashes
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          if [ -f upstream/lean/lake-manifest.json ]; then
+            sha256sum upstream/lean/lean-toolchain upstream/lean/lake-manifest.json | tee final-source-hashes.txt
+            diff -u lake-manifest.before.json upstream/lean/lake-manifest.json > manifest-diff.txt
+            echo "MANIFEST_DIFF_EXIT=$?" >> manifest-diff.txt
+          fi
+          git -C upstream status --short 2>&1 | tee upstream-git-status.txt || true
+
+      - name: Upload complete M3 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdt5d-m3-evidence-${{ github.run_id }}
+          path: |
+            lean-build-and-axioms.log
+            comparator.log
+            lean-status.txt
+            comparator-status.txt
+            source-hashes.txt
+            final-source-hashes.txt
+            manifest-diff.txt
+            upstream-git-status.txt
+          if-no-files-found: warn
+          retention-days: 90
