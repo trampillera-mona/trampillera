@@ -23,7 +23,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
 </header>
 <section class="hero">
  <div><div class="eyebrow">MILESTONE 03 / EVIDENCE FIRST</div><h2>Mathematics deserves<br>reproducible verification.</h2><p>SDT5D records the exact source, toolchain, formal target, comparator output and reproducibility evidence. A successful build is not, by itself, proof that a mathematical claim is true.</p></div>
- <aside class="runbox"><small>GitHub Actions · Run #1</small><div class="runid">47667445306</div><div class="state"><i class="dot"></i> QUEUED — last observed state</div><p class="sub">Snapshot recorded after workflow dispatch. This panel does not poll GitHub or claim a live status.</p></aside>
+ <aside class="runbox"><small>GitHub Actions · Run #1</small><div class="runid">47667445306</div><div class="state" id="run-state"><i class="dot"></i> LOADING LIVE STATUS…</div><p class="sub" id="last-updated">Connecting to the public GitHub Actions API…</p><button class="btn primary" id="refresh-status" type="button">Refresh status ↻</button></aside>
 </section>
 <section class="metrics">
  <div class="metric"><small>Lean toolchain</small><strong>4.34.1</strong><span>Requested pinned version</span></div>
@@ -34,24 +34,121 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
 <div class="sectionhead"><div><h3>VERIFICATION PIPELINE</h3><p>Each stage must produce inspectable evidence.</p></div><span class="sub">M3 protocol</span></div>
 <section class="grid">
  <div class="panel"><div class="steps">
-  <div class="step"><div class="num">01</div><div><b>Source pinning</b><p>Upstream repository and immutable commit recorded.</p></div><span class="tag ok">PINNED</span></div>
-  <div class="step"><div class="num">02</div><div><b>Lean environment</b><p>Install Lean 4.34.1 and record environment details.</p></div><span class="tag">PENDING</span></div>
-  <div class="step"><div class="num">03</div><div><b>Formal compilation</b><p>Build the target module and capture exact output.</p></div><span class="tag">PENDING</span></div>
-  <div class="step"><div class="num">04</div><div><b>Axiom audit</b><p>Inspect theorem dependencies with Lean's axiom report.</p></div><span class="tag">PENDING</span></div>
-  <div class="step"><div class="num">05</div><div><b>Comparator execution</b><p>Run the pinned Comparator against the challenge input.</p></div><span class="tag">PENDING</span></div>
-  <div class="step"><div class="num">06</div><div><b>Independent reproduction</b><p>Repeat in a clean environment and compare artifacts.</p></div><span class="tag neutral">NOT RUN</span></div>
+  <div class="step" data-stage="source"><div class="num">01</div><div><b>Source pinning</b><p>Upstream repository and immutable commit recorded.</p></div><span class="tag ok">PINNED</span></div>
+  <div class="step" data-stage="environment"><div class="num">02</div><div><b>Lean environment</b><p>Install Lean 4.34.1 and record environment details.</p></div><span class="tag">PENDING</span></div>
+  <div class="step" data-stage="compile"><div class="num">03</div><div><b>Formal compilation</b><p>Build the target module and capture exact output.</p></div><span class="tag">PENDING</span></div>
+  <div class="step" data-stage="axioms"><div class="num">04</div><div><b>Axiom audit</b><p>Inspect theorem dependencies with Lean's axiom report.</p></div><span class="tag">PENDING</span></div>
+  <div class="step" data-stage="comparator"><div class="num">05</div><div><b>Comparator execution</b><p>Run the pinned Comparator against the challenge input.</p></div><span class="tag">PENDING</span></div>
+  <div class="step" data-stage="repeat"><div class="num">06</div><div><b>Independent reproduction</b><p>Repeat in a clean environment and compare artifacts.</p></div><span class="tag neutral">NOT RUN</span></div>
  </div></div>
  <aside class="panel"><div class="eyebrow">RUN CONFIGURATION</div><div class="facts"><span>Upstream commit</span><code>231fff3d…</code></div><div class="facts"><span>Comparator commit</span><code>d03acab1…</code></div><div class="facts"><span>Lean4Export commit</span><code>076e8e57…</code></div><div class="facts"><span>Landrun commit</span><code>811cfff5…</code></div><div class="facts"><span>Challenge</span><code>SmoothPoincare.json</code></div><div class="facts"><span>Artifact retention</span><b>90 days</b></div><div class="notice"><b>Interpretation guardrail</b><br>Build success ≠ proof validity. Comparator success ≠ independent reproduction. Final conclusions require reviewing the theorem, dependencies, comparator semantics and saved logs.</div></aside>
 </section>
 <div class="sectionhead"><div><h3>EVIDENCE REGISTER</h3><p>Artifacts expected from the current workflow.</p></div></div>
-<section class="panel tablewrap"><table class="evidence"><thead><tr><th>Evidence item</th><th>Purpose</th><th>Current record</th></tr></thead><tbody>
+<section class="panel tablewrap"><table class="evidence" id="evidence-table"><thead><tr><th>Evidence item</th><th>Purpose</th><th>Current record</th></tr></thead><tbody>
 <tr><td>Lean build log</td><td>Compiler output and environment details</td><td><span class="tag">AWAITING RUN</span></td></tr>
 <tr><td>Axiom audit</td><td>Dependencies of target theorem</td><td><span class="tag">AWAITING RUN</span></td></tr>
 <tr><td>Comparator log</td><td>Actual Comparator output and exit code</td><td><span class="tag">AWAITING RUN</span></td></tr>
 <tr><td>Source hashes</td><td>Toolchain and manifest integrity</td><td><span class="tag">AWAITING RUN</span></td></tr>
-<tr><td>Independent repeat</td><td>Reproduction from a clean environment</td><td><span class="tag neutral">NOT YET SCHEDULED</span></td></tr>
+<tr><td>Independent repeat</td><td>Reproduction from a clean environment</td><td><span class="tag neutral">NOT YET SCHEDULED</span></td></tr><tr id="artifact-row"><td>GitHub Actions artifacts</td><td>Downloadable run evidence package</td><td><span class="tag neutral">CHECKING…</span></td></tr>
 </tbody></table></section>
 <footer class="footer"><span>SDT5D · TRAMPILLERA FEDERATED ENGINE ECOSYSTEM</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></footer>
 </div>
+
+<script>
+(() => {
+ const owner='trampillera-mona', repo='trampillera', runId='47667445306';
+ const api='https://api.github.com/repos/'+owner+'/'+repo+'/actions';
+ const stageNames={
+  source:['Pin upstream source'],
+  environment:['Install pinned Lean toolchain','Install Landrun','Build Landrun from pinned source','Build compatible lean4export','Build Comparator'],
+  compile:['Lean build and axiom audit'],
+  axioms:['Lean build and axiom audit'],
+  comparator:['Run Comparator challenge']
+ };
+ const stages=['source','environment','compile','axioms','comparator','repeat'];
+ const el=(id)=>document.getElementById(id);
+ function setTag(stage,status,conclusion){
+   const row=document.querySelector('[data-stage="'+stage+'"]');
+   if(!row)return;
+   const tag=row.querySelector('.tag');
+   let label=(status||'pending').toUpperCase().replaceAll('_',' ');
+   if(status==='completed') label=(conclusion||'completed').toUpperCase();
+   tag.textContent=label;
+   tag.className='tag'+(conclusion==='success'?' ok':(status==='in_progress'?'':''));
+ }
+ function stepState(steps,names){
+   const matches=steps.filter(s=>names.includes(s.name));
+   if(!matches.length)return 'pending';
+   if(matches.some(s=>s.conclusion==='failure'||s.conclusion==='cancelled'))return 'failure';
+   if(matches.some(s=>s.status==='in_progress'))return 'in_progress';
+   if(matches.every(s=>s.status==='completed'&&s.conclusion==='success'))return 'completed';
+   return matches[0].status||'pending';
+ }
+ async function get(path){
+   const res=await fetch(api+path,{headers:{Accept:'application/vnd.github+json'}});
+   if(!res.ok)throw new Error('GitHub API '+res.status+' for '+path);
+   return res.json();
+ }
+ async function refresh(){
+   const button=el('refresh-status');
+   button.disabled=true; button.textContent='Refreshing…';
+   try{
+     const [runData,jobData,artifactData]=await Promise.all([
+       get('/runs/'+runId),
+       get('/runs/'+runId+'/jobs?per_page=100'),
+       get('/runs/'+runId+'/artifacts?per_page=100')
+     ]);
+     const run=runData, jobs=jobData.jobs||[], job=jobs.find(j=>j.name==='verify')||jobs[0], steps=job?.steps||[];
+     const status=(run.status||'unknown').toUpperCase().replaceAll('_',' ');
+     const conclusion=run.conclusion?(' · '+run.conclusion.toUpperCase()):'';
+     el('run-state').innerHTML='<i class="dot"></i> '+status+conclusion;
+     el('runid').textContent=String(run.run_number?'#'+run.run_number:run.id);
+     el('last-updated').textContent='Live GitHub API · Updated '+new Date().toLocaleString()+' · run '+run.id;
+     for(const key of ['source','environment','compile','axioms','comparator']){
+       const names=stageNames[key];
+       const stageSteps=steps.filter(s=>names.includes(s.name));
+       const st=key==='axioms'&&stageSteps.length?stepState(stageSteps,names):stepState(steps,names);
+       setTag(key,st,stageSteps.find(s=>s.status==='completed')?.conclusion);
+     }
+     const repeat=run.status==='completed'?'NOT RUN — separate clean rerun required':'NOT RUN';
+     setTag('repeat','pending');
+     const repeatTag=document.querySelector('[data-stage="repeat"] .tag');
+     repeatTag.textContent=repeat;repeatTag.className='tag neutral';
+     const artifactRow=el('artifact-row'), artifacts=artifactData.artifacts||[];
+     if(artifacts.length){
+       const names=artifacts.map(a=>'<a href="'+(a.archive_download_url||('https://github.com/'+owner+'/'+repo+'/actions/runs/'+runId))+'" target="_blank" rel="noopener">'+a.name+'</a> ('+(a.expired?'expired':'available')+')').join('<br>');
+       artifactRow.cells[2].innerHTML=names;
+     }else{
+       artifactRow.cells[2].innerHTML='<span class="tag neutral">'+(run.status==='completed'?'NO ARTIFACT FOUND':'NOT UPLOADED YET')+'</span>';
+     }
+     const rows=el('evidence-table').querySelectorAll('tbody tr');
+     const statusByName={
+       'Lean build log':steps.find(s=>s.name==='Lean build and axiom audit'),
+       'Axiom audit':steps.find(s=>s.name==='Lean build and axiom audit'),
+       'Comparator log':steps.find(s=>s.name==='Run Comparator challenge')
+     };
+     rows.forEach(row=>{
+       const key=row.cells?.[0]?.textContent;
+       const st=statusByName[key];
+       if(st){
+         const label=st.status==='completed'?(st.conclusion||'completed').toUpperCase():st.status.toUpperCase().replaceAll('_',' ');
+         row.cells[2].innerHTML='<span class="tag '+(st.conclusion==='success'?'ok':'')+'">'+label+'</span>';
+       }
+     });
+     if(run.status==='completed'&&run.conclusion!=='success'){
+       el('run-state').style.color='#f18d8d';
+     }
+   }catch(err){
+     el('run-state').innerHTML='<i class="dot"></i> LIVE STATUS UNAVAILABLE';
+     el('last-updated').textContent=err.message+' · Use the GitHub Actions link for authoritative status.';
+   }finally{
+     button.disabled=false;button.textContent='Refresh status ↻';
+   }
+ }
+ el('refresh-status').addEventListener('click',refresh);
+ refresh();
+ setInterval(refresh,90000);
+})();
+</script>
 </body>
 </html>
