@@ -177,3 +177,42 @@ The first milestone is complete only when a clean, reproducible Lean build has b
 
 ---
 **Current state:** architecture and verification protocol drafted. No mathematical result has yet been reproduced by this lab.
+
+
+## M0 source pin — captured 2026-12-06
+
+The upstream OpenAI repository was inspected directly. Pin the benchmark to this immutable source commit rather than relying on a moving `main` branch:
+
+- Repository: https://github.com/openai/math
+- Upstream commit: `231fff3d84657fd4e36282e32c099d048bbe6b68`
+- Commit message: `Add six manuscripts on exotic four-spheres and the accompanying Lean formalization`
+- Lean toolchain: `leanprover/lean4:v4.34.1`
+- Lake project file: `lean/lakefile.lean`
+- Dependency lock: `lean/lake-manifest.json`
+- Formal scope note: `lean/docs/381.md`
+- Formal theorem source: `lean/OAI/Geometry/SmoothPoincare.lean`
+- Comparator target: `lean/ComparatorChallenges/SmoothPoincare.lean`
+
+The upstream scope note explicitly says that the Lean proof differs from the accompanying papers. The inspected theorem source imports `Mathlib.Geometry.Manifold.PoincareConjecture` and `OAI.Yamabe.ExoticSphere`; its theorem `smooth_dimension_four_false` derives the negation of the dimension-four smooth conjecture from `Yamabe.exotic_four_sphere_exists`. This is a different formal route from the lead Khovanov manuscript.
+
+The pinned project uses a large dependency graph. The manifest and Lake file must be retained together; do not reconstruct dependencies from current package heads.
+
+## M0/M1 execution record — 2026-12-06
+
+- [x] Located and read the upstream source commit and formalization scope note.
+- [x] Recorded the exact Lean toolchain and project/manifest paths.
+- [x] Identified the exact theorem source and imported existence result.
+- [ ] Download the pinned upstream Lean project and dependencies.
+- [ ] Run `lake exe cache get` if supported by the pinned project, then `lake build` in a clean environment.
+- [ ] Run the relevant Comparator target using the upstream documented command.
+- [ ] Inspect the full axiom/dependency report and save logs.
+
+**Execution status: BLOCKED — NOT RUN.** The current execution environment cannot resolve `github.com`, so the pinned repository and Lake dependencies could not be cloned. No Lean build, theorem check, or Comparator run has been performed by SDT5D. This is an environment/network limitation, not evidence for or against the mathematical claim.
+
+Next execution environment requirements:
+- outbound HTTPS/Git access to GitHub and the pinned dependency hosts;
+- Lean 4.34.1 and the matching Lake version;
+- sufficient disk space for the complete Mathlib and transitive dependency cache;
+- isolated, disposable workspace; no production credentials or TRAMPILLERA service access.
+
+Do not mark M1 complete until the exact pinned project has built and the target theorem has been checked with logs preserved.
