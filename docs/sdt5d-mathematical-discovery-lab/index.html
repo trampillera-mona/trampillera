@@ -23,7 +23,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
 </header>
 <section class="hero">
  <div><div class="eyebrow">MILESTONE 03 / EVIDENCE FIRST</div><h2>Mathematics deserves<br>reproducible verification.</h2><p>SDT5D records the exact source, toolchain, formal target, comparator output and reproducibility evidence. A successful build is not, by itself, proof that a mathematical claim is true.</p></div>
- <aside class="runbox"><small>GitHub Actions · Run #1</small><div class="runid">47667445306</div><div class="state" id="run-state"><i class="dot"></i> LOADING LIVE STATUS…</div><p class="sub" id="last-updated">Connecting to the public GitHub Actions API…</p><button class="btn primary" id="refresh-status" type="button">Refresh status ↻</button></aside>
+ <aside class="runbox"><small>GitHub Actions · Run #1</small><div class="runid" id="runid">#1</div><div class="state" id="run-state"><i class="dot"></i> LOADING LIVE STATUS…</div><p class="sub" id="last-updated">Connecting to the public GitHub Actions API…</p><button class="btn primary" id="refresh-status" type="button">Refresh status ↻</button></aside>
 </section>
 <section class="metrics">
  <div class="metric"><small>Lean toolchain</small><strong>4.34.1</strong><span>Requested pinned version</span></div>
@@ -116,7 +116,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
      repeatTag.textContent=repeat;repeatTag.className='tag neutral';
      const artifactRow=el('artifact-row'), artifacts=artifactData.artifacts||[];
      if(artifacts.length){
-       const names=artifacts.map(a=>'<a href="'+(a.archive_download_url||('https://github.com/'+owner+'/'+repo+'/actions/runs/'+runId))+'" target="_blank" rel="noopener">'+a.name+'</a> ('+(a.expired?'expired':'available')+')').join('<br>');
+       const names=artifacts.map(a=>'<a href="https://github.com/'+owner+'/'+repo+'/actions/runs/'+runId+'" target="_blank" rel="noopener">'+a.name+'</a> ('+(a.expired?'expired':'available')+')').join('<br>');
        artifactRow.cells[2].innerHTML=names;
      }else{
        artifactRow.cells[2].innerHTML='<span class="tag neutral">'+(run.status==='completed'?'NO ARTIFACT FOUND':'NOT UPLOADED YET')+'</span>';
