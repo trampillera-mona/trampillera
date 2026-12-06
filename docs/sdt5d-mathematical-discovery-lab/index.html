@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>SDT5D — Independent Verification Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1119;--panel:#111d28;--panel2:#162432;--line:#263746;--text:#e8f0f6;--muted:#91a5b6;--cyan:#67d8e8;--amber:#f2bd62;--green:#76d6a4;--red:#f18d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#173345 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1240px;margin:auto;padding:28px 22px 54px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border:1px solid #3d7787;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-2px;background:#102b38}.eyebrow{color:var(--cyan);font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.brand h1{font-size:19px;letter-spacing:.06em;margin:2px 0}.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #3a5969;border-radius:9px;color:var(--text);font-weight:650;font-size:12px;background:#142633}.btn.primary{background:#16404b;border-color:#347c89;color:#dffaff}.hero{padding:34px 0 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end}.hero h2{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.04em;margin:9px 0 12px;max-width:740px}.hero p{color:var(--muted);max-width:700px;margin:0}.runbox{background:linear-gradient(145deg,#172b39,#111c27);border:1px solid var(--line);border-radius:15px;padding:17px}.runbox small,.metric small{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.runid{font-size:22px;font-weight:750;margin:5px 0}.state{display:inline-flex;align-items:center;gap:7px;color:var(--amber);font-weight:700;font-size:12px}.dot{width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 12px #f2bd6280}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 24px}.metric,.panel{background:linear-gradient(150deg,var(--panel),#0f1922);border:1px solid var(--line);border-radius:13px}.metric{padding:15px}.metric strong{display:block;font-size:20px;margin-top:6px}.metric span{color:var(--muted);font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:28px 0 12px}.sectionhead h3{font-size:15px;margin:0;letter-spacing:.04em}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:18px}.steps{display:grid;gap:0}.step{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid #22313d}.step:last-child{border:0}.num{width:26px;height:26px;border:1px solid #3b5969;border-radius:8px;display:grid;place-items:center;color:var(--cyan);font-size:11px;font-weight:700}.step b{display:block;font-size:13px}.step p{margin:3px 0 0;color:var(--muted);font-size:11px}.tag{white-space:nowrap;border:1px solid #5b4b2e;color:var(--amber);background:#302719;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700}.tag.ok{border-color:#285d4b;background:#142c25;color:var(--green)}.tag.neutral{border-color:#3a4b59;background:#1a2833;color:#a9bbc8}.facts{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:12px;padding:8px 0;border-bottom:1px solid #22313d}.facts:last-child{border:0}.facts span{color:var(--muted)}code{font-family:ui-monospace,SFMono-Regular,monospace;color:#b9eaf0;font-size:11px;overflow-wrap:anywhere}.notice{margin-top:14px;padding:12px 13px;border-left:3px solid var(--amber);background:#211e18;color:#d7c7a8;border-radius:0 8px 8px 0;font-size:11px}.tablewrap{overflow-x:auto}.evidence{width:100%;border-collapse:collapse;font-size:11px}.evidence th{text-align:left;color:var(--muted);font-weight:650;letter-spacing:.08em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--line)}.evidence td{padding:12px 10px;border-bottom:1px solid #22313d;vertical-align:top}.evidence tr:last-child td{border:0}.footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.btn{flex:1}.footer{flex-direction:column}}
+@media(max-width:430px){.shell{padding:18px 13px 36px}.metrics{gap:8px}.metric{padding:12px}.step{grid-template-columns:28px 1fr}.step .tag{grid-column:2;justify-self:start}.hero{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">S5</div><div><div class="eyebrow">TRAMPILLERA · SDT5D</div><h1>INDEPENDENT VERIFICATION DESK</h1><div class="sub">From mathematical claim discovery to proof verification</div></div></div>
+ <nav class="actions"><a class="btn" href="https://github.com/trampillera-mona/trampillera/tree/feat/sdt5d-math-discovery-lab">Research branch ↗</a><a class="btn primary" href="https://github.com/trampillera-mona/trampillera/actions/runs/47667445306">Open M3 run ↗</a></nav>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">MILESTONE 03 / EVIDENCE FIRST</div><h2>Mathematics deserves<br>reproducible verification.</h2><p>SDT5D records the exact source, toolchain, formal target, comparator output and reproducibility evidence. A successful build is not, by itself, proof that a mathematical claim is true.</p></div>
+ <aside class="runbox"><small>GitHub Actions · Run #1</small><div class="runid">47667445306</div><div class="state"><i class="dot"></i> QUEUED — last observed state</div><p class="sub">Snapshot recorded after workflow dispatch. This panel does not poll GitHub or claim a live status.</p></aside>
+</section>
+<section class="metrics">
+ <div class="metric"><small>Lean toolchain</small><strong>4.34.1</strong><span>Requested pinned version</span></div>
+ <div class="metric"><small>Formal target</small><strong>SmoothPoincare</strong><span>Module under test</span></div>
+ <div class="metric"><small>Comparator</small><strong>Pending</strong><span>Execution not yet evidenced</span></div>
+ <div class="metric"><small>Independent repeat</small><strong>Not run</strong><span>Separate reproduction required</span></div>
+</section>
+<div class="sectionhead"><div><h3>VERIFICATION PIPELINE</h3><p>Each stage must produce inspectable evidence.</p></div><span class="sub">M3 protocol</span></div>
+<section class="grid">
+ <div class="panel"><div class="steps">
+  <div class="step"><div class="num">01</div><div><b>Source pinning</b><p>Upstream repository and immutable commit recorded.</p></div><span class="tag ok">PINNED</span></div>
+  <div class="step"><div class="num">02</div><div><b>Lean environment</b><p>Install Lean 4.34.1 and record environment details.</p></div><span class="tag">PENDING</span></div>
+  <div class="step"><div class="num">03</div><div><b>Formal compilation</b><p>Build the target module and capture exact output.</p></div><span class="tag">PENDING</span></div>
+  <div class="step"><div class="num">04</div><div><b>Axiom audit</b><p>Inspect theorem dependencies with Lean's axiom report.</p></div><span class="tag">PENDING</span></div>
+  <div class="step"><div class="num">05</div><div><b>Comparator execution</b><p>Run the pinned Comparator against the challenge input.</p></div><span class="tag">PENDING</span></div>
+  <div class="step"><div class="num">06</div><div><b>Independent reproduction</b><p>Repeat in a clean environment and compare artifacts.</p></div><span class="tag neutral">NOT RUN</span></div>
+ </div></div>
+ <aside class="panel"><div class="eyebrow">RUN CONFIGURATION</div><div class="facts"><span>Upstream commit</span><code>231fff3d…</code></div><div class="facts"><span>Comparator commit</span><code>d03acab1…</code></div><div class="facts"><span>Lean4Export commit</span><code>076e8e57…</code></div><div class="facts"><span>Landrun commit</span><code>811cfff5…</code></div><div class="facts"><span>Challenge</span><code>SmoothPoincare.json</code></div><div class="facts"><span>Artifact retention</span><b>90 days</b></div><div class="notice"><b>Interpretation guardrail</b><br>Build success ≠ proof validity. Comparator success ≠ independent reproduction. Final conclusions require reviewing the theorem, dependencies, comparator semantics and saved logs.</div></aside>
+</section>
+<div class="sectionhead"><div><h3>EVIDENCE REGISTER</h3><p>Artifacts expected from the current workflow.</p></div></div>
+<section class="panel tablewrap"><table class="evidence"><thead><tr><th>Evidence item</th><th>Purpose</th><th>Current record</th></tr></thead><tbody>
+<tr><td>Lean build log</td><td>Compiler output and environment details</td><td><span class="tag">AWAITING RUN</span></td></tr>
+<tr><td>Axiom audit</td><td>Dependencies of target theorem</td><td><span class="tag">AWAITING RUN</span></td></tr>
+<tr><td>Comparator log</td><td>Actual Comparator output and exit code</td><td><span class="tag">AWAITING RUN</span></td></tr>
+<tr><td>Source hashes</td><td>Toolchain and manifest integrity</td><td><span class="tag">AWAITING RUN</span></td></tr>
+<tr><td>Independent repeat</td><td>Reproduction from a clean environment</td><td><span class="tag neutral">NOT YET SCHEDULED</span></td></tr>
+</tbody></table></section>
+<footer class="footer"><span>SDT5D · TRAMPILLERA FEDERATED ENGINE ECOSYSTEM</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></footer>
+</div>
+</body>
+</html>
