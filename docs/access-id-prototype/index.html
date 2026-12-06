@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAMPILLERA ACCESS & ID — Ticket Registry Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f33;--line:#29445f;--cyan:#57d9ff;--green:#53e6a2;--amber:#ffc66d;--red:#ff7b83;--muted:#9bb0c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#153252 0,transparent 42%),var(--bg);color:#edf6ff;font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.brand{font-weight:800;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.04em}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.notice{border:1px solid #856b38;background:#342b1b;color:#ffe1a6;padding:12px 15px;border-radius:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns: minmax(280px, .9fr) minmax(340px,1.1fr);gap:18px}.panel{background:linear-gradient(145deg,#13243a,#0d192a);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0004}
+h1{font-size:clamp(24px,4vw,36px);margin:0 0 5px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#b9cce0;margin:12px 0 5px}
+input,select{width:100%;background:#081626;border:1px solid #36536f;color:#fff;padding:11px 12px;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui;cursor:pointer;background:var(--cyan);color:#052033}button.secondary{background:#213951;color:#e5f5ff;border:1px solid #45617b}button.good{background:var(--green);color:#06251a}button.warn{background:#6b3038;color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{background:#091827;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.ticket{display:grid;grid-template-columns:1fr 150px;gap:14px;background:#eef6ff;color:#0a2038;border-radius:15px;padding:17px;margin-top:14px}.ticket .eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;color:#24708f}.ticket h3{font-size:24px;margin:4px 0}.ticket p{margin:5px 0}.qrwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px dashed #7691aa;padding-left:12px}.qrwrap canvas,.qrwrap img{max-width:128px!important;height:auto!important}.code{font:800 18px ui-monospace,monospace;letter-spacing:.04em}.pill{display:inline-block;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:800;background:#dce9f4;color:#28435c}.pill.ok{background:#c9f7df;color:#12603d}.pill.no{background:#ffe0e1;color:#8b222a}.list{display:grid;gap:8px}.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0a1828}.entry small{display:block;color:var(--muted)}.entry button{padding:7px 10px}.result{padding:13px;border-radius:11px;margin-top:12px;background:#0a1828;border:1px solid var(--line);min-height:52px}
+footer{max-width:1180px;margin:20px auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.ticket{grid-template-columns:1fr 118px}.qrwrap canvas,.qrwrap img{max-width:100px!important}.stats{grid-template-columns:repeat(3,1fr)}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">TRAMPILLERA <small>ACCESS & ID · TICKET REGISTRY</small></div><div class="muted">Прототип · локальный режим</div></header>
+<main>
+<div class="notice"><b>ДЕМО, НЕ БОЕВАЯ СИСТЕМА.</b> Данные хранятся только в этом браузере. Оплата, серверная проверка и защита от подделки не подключены. Кнопка оплаты ниже лишь имитирует статус.</div>
+<div class="grid">
+<section class="panel">
+<h1>Выпуск билета</h1><div class="muted">Создание пропуска в санитарный модуль «Галактический Уют».</div>
+<label for="holder">Пользователь / держатель</label><input id="holder" value="Пане Газдо Земной" maxlength="70">
+<label for="category">Категория</label><select id="category"><option>Экипаж</option><option>Гость</option><option>Персонал</option><option>Обслуживание</option></select>
+<label for="tariff">Тариф</label><select id="tariff"><option value="Комфорт+">Комфорт+</option><option value="Стандарт">Стандарт</option><option value="Служебный">Служебный</option></select>
+<label for="validity">Срок действия</label><select id="validity"><option value="24">24 часа</option><option value="12">12 часов</option><option value="1">1 час</option></select>
+<div class="actions"><button id="issue">Выпустить билет</button><button class="secondary" id="clear">Очистить демо-реестр</button></div>
+<div class="stats"><div class="stat"><b id="countAll">0</b><span>Выдано</span></div><div class="stat"><b id="countPaid">0</b><span>Оплачено (демо)</span></div><div class="stat"><b id="countUsed">0</b><span>Использовано</span></div></div>
+</section>
+<section class="panel">
+<h2>Билет / последний выпуск</h2><div id="ticketView" class="muted">Билетов пока нет. Выпустите первый пропуск.</div>
+<div class="actions"><button class="good" id="pay" disabled>Отметить оплату (демо)</button><button class="secondary" id="print" disabled>Печать билета</button></div>
+</section>
+<section class="panel">
+<h2>Проверка на входе</h2>
+<label for="scanValue">Код билета или содержимое QR</label><input id="scanValue" placeholder="Например, TPA-…">
+<div class="actions"><button id="verify">Проверить</button><button class="secondary" id="camera">Сканировать камерой</button></div>
+<div id="verifyResult" class="result muted">Ожидается проверка билета.</div>
+<video id="video" playsinline style="display:none;width:100%;max-width:360px;margin-top:12px;border-radius:12px"></video>
+</section>
+<section class="panel">
+<h2>Реестр билетов</h2><div id="registry" class="list muted">Реестр пуст.</div>
+</section>
+</div>
+</main>
+<footer>TRAMPILLERA ACCESS & ID · Prototype 0.1 · Демонстрационные операции не являются подтверждением оплаты или юридическим разрешением на доступ.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(()=> {
+const KEY='trampillera_access_id_demo_v1';let tickets=[];let current=null;let stream=null;const $=id=>document.getElementById(id);
+try{tickets=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{tickets=[]}
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(tickets));render()};
+const makeId=()=> 'TPA-'+new Date().toISOString().slice(2,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const qrPayload=t=>'TRAMPILLERA|TICKET|'+t.id+'|'+t.nonce;
+function render(){
+$('countAll').textContent=tickets.length;$('countPaid').textContent=tickets.filter(t=>t.paid).length;$('countUsed').textContent=tickets.filter(t=>t.used).length;
+$('registry').innerHTML=tickets.length?'':'Реестр пуст.';
+if(tickets.length){$('registry').innerHTML='';[...tickets].reverse().forEach(t=>{const d=document.createElement('div');d.className='entry';const left=document.createElement('div');left.innerHTML='<b>'+esc(t.id)+'</b><small>'+esc(t.holder)+' · '+(t.used?'использован':t.paid?'оплачен (демо)':'ожидает оплаты')+'</small>';const b=document.createElement('button');b.className='secondary';b.textContent='Открыть';b.onclick=()=>showTicket(t.id);d.append(left,b);$('registry').append(d)})}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTicket(id){current=tickets.find(t=>t.id===id)||null;if(!current)return;const t=current;$('ticketView').innerHTML='<div class="ticket"><div><div class="eyebrow">TRAMPILLERA · ACCESS PASS</div><h3>ВХОДНОЙ БИЛЕТ</h3><p><b>'+esc(t.id)+'</b></p><p>Держатель: <b>'+esc(t.holder)+'</b></p><p>Категория: '+esc(t.category)+'</p><p>Тариф: '+esc(t.tariff)+'</p><p>Действителен до: '+new Date(t.expires).toLocaleString('ru-RU')+'</p><p><span class="pill '+(t.paid?'ok':'no')+'">'+(t.paid?'ОПЛАЧЕН · ДЕМО':'НЕ ОПЛАЧЕН')+'</span> <span class="pill '+(t.used?'no':'ok')+'">'+(t.used?'ИСПОЛЬЗОВАН':'НЕ ИСПОЛЬЗОВАН')+'</span></p></div><div class="qrwrap"><div id="qr"></div><small>QR для проверки</small><div class="code">'+esc(t.id)+'</div></div></div>';$('pay').disabled=t.paid||t.used;$('print').disabled=false;if(window.QRCode)new QRCode($('qr'),{text:qrPayload(t),width:128,height:128,colorDark:'#071b31',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+$('issue').onclick=()=>{const holder=$('holder').value.trim();if(!holder){alert('Укажите держателя билета');return}const hours=Number($('validity').value);const t={id:makeId(),nonce:crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2),holder,category:$('category').value,tariff:$('tariff').value,created:new Date().toISOString(),expires:new Date(Date.now()+hours*3600000).toISOString(),paid:false,used:false};tickets.push(t);save();showTicket(t.id)};
+$('pay').onclick=()=>{if(!current)return;current.paid=true;save();showTicket(current.id);$('verifyResult').textContent='Оплата отмечена только в демонстрационном реестре.'};
+$('print').onclick=()=>window.print();
+$('clear').onclick=()=>{if(confirm('Удалить весь локальный демонстрационный реестр?')){tickets=[];current=null;save();$('ticketView').textContent='Реестр очищен.';$('pay').disabled=true;$('print').disabled=true}};
+$('verify').onclick=()=>verify($('scanValue').value.trim());
+function verify(raw){const id=raw.startsWith('TRAMPILLERA|TICKET|')?raw.split('|')[2]:raw;const t=tickets.find(x=>x.id===id);const out=$('verifyResult');if(!t){out.innerHTML='<b style="color:var(--red)">ОТКАЗ: билет не найден в локальном реестре.</b>';return}if(t.expires<Date.now()){out.innerHTML='<b style="color:var(--red)">ОТКАЗ: срок действия истёк.</b>';return}if(!t.paid){out.innerHTML='<b style="color:var(--amber)">ОЖИДАНИЕ: оплата не отмечена.</b>';return}if(t.used){out.innerHTML='<b style="color:var(--red)">ОТКАЗ: билет уже использован.</b>';return}t.used=true;save();out.innerHTML='<b style="color:var(--green)">ДОСТУП РАЗРЕШЁН · ДЕМО</b><br>'+esc(t.holder)+' · '+esc(t.id)+'<br>Билет отмечен использованным.'}
+$('camera').onclick=async()=>{const video=$('video');if(!('BarcodeDetector'in window)){ $('verifyResult').textContent='В этом браузере нет BarcodeDetector. Введите код вручную.';return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});video.srcObject=stream;video.style.display='block';await video.play();const detector=new BarcodeDetector({formats:['qr_code']});const scan=async()=>{if(!stream)return;try{const codes=await detector.detect(video);if(codes.length){$('scanValue').value=codes[0].rawValue;stopCamera();verify(codes[0].rawValue);return}}catch{}requestAnimationFrame(scan)};scan()}catch(e){$('verifyResult').textContent='Не удалось открыть камеру: '+e.message}};
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').style.display='none'}
+render();if(tickets.length)showTicket(tickets[tickets.length-1].id);
+})();
+</script>
+</body></html>
