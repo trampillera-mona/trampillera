@@ -1,577 +1,78 @@
 <!doctype html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8ddc9">
-<meta name="description" content="TRAMPILLERA CAPITAL — editorial economic intelligence, opportunity discovery and federated business development.">
-<title>TRAMPILLERA CAPITAL — Global Economic Atlas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151b"><meta name="description" content="TRAMPILLERA UFI — Multi-Holding Financial Operating System. One financial infrastructure. Multiple corporate structures. Distributed ownership. Unified control.">
+<title>TRAMPILLERA UFI — Multi-Holding Financial Operating System</title>
 <style>
-:root{color-scheme:light;--paper:#f5f0e6;--paper2:#eee5d5;--paper3:#fbf8f1;--ink:#252522;--ink2:#46443e;--muted:#77766c;--line:#cfc5b4;--line2:#b9ad9b;--terra:#bd2935;--terra2:#96202b;--gold:#b58b4b;--green:#536e5a;--shadow:0 14px 40px #4a3b2412;--surface:#f7f1e5;--surface2:#ebe1d0}
-:root[data-theme=night]{color-scheme:dark;--paper:#24231f;--paper2:#302e28;--paper3:#1c1b18;--ink:#eee8dc;--ink2:#d1c8b9;--muted:#aaa294;--line:#514b40;--line2:#6c6254;--terra:#e16b72;--terra2:#f08b8e;--gold:#c9a66c;--green:#91a88e;--shadow:0 14px 40px #0004;--surface:#2b2923;--surface2:#353229}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}button,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px}.topline{height:5px;background:var(--terra)}.masthead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:15px 0 13px;border-bottom:1px solid var(--line)}.edition,.meta{font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.edition strong{color:var(--terra);font-weight:700}.brand{text-align:center}.brand-name{font:700 clamp(29px,4vw,48px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.055em}.brand-name span{color:var(--terra)}.brand-sub{font:9px ui-monospace,monospace;letter-spacing:.24em;color:var(--muted);margin-top:8px}.tools{display:flex;justify-content:flex-end;align-items:center;gap:8px}.tool-btn,.lang-select{height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 10px;border-radius:2px;font-size:12px}.tool-btn{display:inline-flex;align-items:center;gap:7px}.tool-btn:hover,.lang-select:hover{border-color:var(--terra)}.tool-btn svg{width:15px;height:15px}.nav-wrap{border-bottom:3px double var(--line2)}.nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,36px);min-height:48px}.nav a{font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:15px 0 12px;border-bottom:2px solid transparent}.nav a:hover,.nav a:focus{color:var(--terra);border-color:var(--terra)}.mobile-toggle{display:none}.ticker{display:flex;align-items:center;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font:10px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.live{background:var(--terra);color:#fff;padding:3px 7px;font-weight:800;letter-spacing:.12em}.ticker strong{color:var(--ink)}.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:34px;padding:42px 0 34px;border-bottom:1px solid var(--line)}.kicker{font:10px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--terra);font-weight:700}.hero h1{font:500 clamp(42px,6vw,78px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:15px 0 18px;max-width:850px}.hero h1 em{font-style:italic;color:var(--terra)}.hero-copy{font:18px/1.6 Georgia,"Times New Roman",serif;color:var(--ink2);max-width:760px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--ink);font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.btn-primary{background:var(--ink);color:var(--paper)}.btn-primary:hover{background:var(--terra);border-color:var(--terra)}.btn-secondary{background:transparent}.btn-secondary:hover{border-color:var(--terra);color:var(--terra)}.hero-aside{border-left:1px solid var(--line);padding-left:25px;display:flex;flex-direction:column;justify-content:space-between}.aside-title{font:italic 21px Georgia,serif}.aside-note{font-size:12px;color:var(--muted);margin-top:8px}.snapshot{margin-top:24px;border-top:1px solid var(--line)}.snap-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.snap-row span:first-child{color:var(--muted)}.status{font:9px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}.section{padding:32px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.section-no{font:10px ui-monospace,monospace;letter-spacing:.15em;color:var(--terra)}h2{font:500 clamp(28px,3.5vw,43px)/1.05 Georgia,serif;letter-spacing:-.025em;margin:5px 0 0}.section-intro{font:14px Georgia,serif;color:var(--muted);max-width:520px;text-align:right}.atlas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);border:1px solid var(--line2);background:var(--surface);box-shadow:var(--shadow)}.map-art{min-height:330px;position:relative;overflow:hidden;background-color:var(--surface2);background-image:linear-gradient(90deg,transparent 49.8%,var(--line) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,var(--line) 50%,transparent 50.2%);background-size:54px 54px}.map-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 49% 48%,transparent 0 23%,var(--surface2) 68%);opacity:.4}.map-art svg{position:absolute;inset:0;width:100%;height:100%}.map-caption{position:absolute;left:17px;bottom:15px;font:9px ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.atlas-side{padding:22px;border-left:1px solid var(--line)}.atlas-side h3{font:italic 22px Georgia,serif;margin:0 0 7px}.atlas-side p{font-size:12px;color:var(--muted);margin:0 0 18px}.region{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px}.region b{font-weight:600}.region small{color:var(--muted);font:9px ui-monospace,monospace}.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.card{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);min-height:185px;transition:background .2s}.card:hover{background:var(--surface2)}.card-top{display:flex;justify-content:space-between;align-items:center;font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--terra);text-transform:uppercase}.card-icon{width:26px;height:26px;color:var(--gold)}.card h3{font:500 25px/1.1 Georgia,serif;margin:18px 0 9px}.card p{font-size:12px;color:var(--muted);margin:0;max-width:340px}.card-link{display:inline-block;margin-top:17px;font:10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--terra);padding-bottom:3px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.editorial-list{border-top:1px solid var(--line)}.editorial-item{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.editorial-item time{font:10px ui-monospace,monospace;color:var(--muted)}.editorial-item h3{font:500 19px/1.2 Georgia,serif;margin:0 0 4px}.editorial-item p{font-size:11px;color:var(--muted);margin:0}.stage{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.stage span{border:1px solid var(--line);padding:6px 8px;font:9px ui-monospace,monospace;color:var(--muted)}.stage span:first-child{border-color:var(--terra);color:var(--terra)}.quote{padding:25px 28px;background:var(--paper2);border-left:3px solid var(--terra);font:italic 23px/1.35 Georgia,serif}.quote small{display:block;margin-top:14px;font:9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.registry{width:100%;border-collapse:collapse;font-size:12px}.registry th,.registry td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.registry th{font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.pill{display:inline-block;padding:4px 7px;border:1px solid var(--line);font:9px ui-monospace,monospace;color:var(--muted)}.pill.pending{border-color:var(--gold);color:var(--gold)}.pill.verified{border-color:var(--green);color:var(--green)}.footer{padding:32px 0 18px}.footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:3px double var(--line2)}.footer-brand{font:700 30px Georgia,serif;letter-spacing:-.04em}.footer-brand span{color:var(--terra)}.footer-copy{font:13px Georgia,serif;color:var(--muted);max-width:360px;margin-top:10px}.footer h4{font:10px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;margin:4px 0 12px}.footer-links{display:grid;gap:7px;font-size:12px;color:var(--muted)}.footer-links a:hover{color:var(--terra)}.socials{display:flex;gap:8px;margin-top:15px}.social{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);background:var(--surface)}.social svg{width:15px;height:15px}.social[aria-disabled=true]{opacity:.65;cursor:default}.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:15px;font:9px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){.shell{padding:0 22px}.masthead{grid-template-columns:1fr auto}.brand{grid-column:1;grid-row:1;text-align:left}.edition{display:none}.tools{grid-column:2;grid-row:1}.nav{gap:14px}.nav a{font-size:9px}.hero{grid-template-columns:1fr .7fr;gap:22px}.hero-aside{padding-left:18px}.cards{grid-template-columns:repeat(2,1fr)}.footer-main{grid-template-columns:1fr 1fr}.footer-main>div:first-child{grid-column:1/-1}}
-@media(max-width:650px){.shell{padding:0 16px}.masthead{padding:12px 0}.brand-name{font-size:31px}.brand-sub{font-size:8px;letter-spacing:.14em}.tools{gap:5px}.tool-btn{width:35px;padding:0;justify-content:center}.tool-btn span{display:none}.lang-select{max-width:70px;padding:0 5px;font-size:10px}.nav-wrap{position:relative}.mobile-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:13px 0;font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}.nav{display:none;align-items:stretch;flex-direction:column;gap:0;padding:4px 0 12px}.nav.open{display:flex}.nav a{padding:11px 0;border-bottom:1px solid var(--line);font-size:10px}.ticker{font-size:9px;gap:9px}.hero{grid-template-columns:1fr;padding:30px 0 26px;gap:24px}.hero h1{font-size:48px}.hero-copy{font-size:16px}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.snapshot{margin-top:12px}.section{padding:25px 0}.section-head{display:block}.section-intro{text-align:left;margin-top:9px}.atlas{grid-template-columns:1fr}.map-art{min-height:250px}.atlas-side{border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:1fr}.card{min-height:0}.columns{grid-template-columns:1fr;gap:24px}.registry{min-width:560px}.table-scroll{overflow-x:auto}.footer-main{grid-template-columns:1fr 1fr;gap:22px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.quote{font-size:20px;padding:20px}.editorial-item{grid-template-columns:70px 1fr}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-
-/* CAPITAL IVORY & TRUE RED PALETTE v1.2 */
-:root{--paper:#f5f0e6;--paper2:#eee5d5;--paper3:#fbf8f1;--ink:#282522;--terra:#bd2935;--terra2:#96202b;--surface:#f7f1e5;--surface2:#ebe1d0}
-:root[data-theme=night]{--paper:#24211f;--paper2:#302b27;--paper3:#1d1b19;--ink:#f3ecdf;--terra:#e16b72;--terra2:#f08b8e;--surface:#2b2723;--surface2:#36302a}
-.topline{background:var(--terra)}
-.live{background:var(--terra)}
-.hero h1 em,.brand-name span,.footer-brand span,.kicker,.section-no,.card-top{color:var(--terra)}
-.btn-primary:hover{background:var(--terra);border-color:var(--terra)}
-
-/* CAPITAL EDITORIAL REFINEMENT v1.1 */
-:root{--paper-grain:rgba(93,72,42,.035)}
-body{background-image:repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px),radial-gradient(ellipse at 12% 8%,#b58b4b0b,transparent 34%)}
-:root[data-theme=night]{--paper-grain:rgba(238,232,220,.018)}
-.shell{max-width:1380px}
-.masthead{position:relative;padding:20px 0 17px}
-.masthead:after{content:"";position:absolute;left:0;right:0;bottom:4px;border-bottom:1px solid var(--line);opacity:.7}
-.brand{position:relative}
-.brand:before,.brand:after{content:"";position:absolute;top:50%;width:clamp(24px,5vw,70px);height:1px;background:var(--line2)}
-.brand:before{right:calc(100% + 18px)}.brand:after{left:calc(100% + 18px)}
-.brand-name{font-size:clamp(31px,4.2vw,52px);letter-spacing:-.065em}
-.brand-sub{letter-spacing:.27em}
-.nav-wrap{background:var(--paper3)}
-.nav{min-height:52px}
-.nav a{letter-spacing:.13em}
-.ticker{padding:12px 0}
-.hero{padding:clamp(42px,6vw,78px) 0 42px;gap:clamp(28px,5vw,70px);position:relative}
-.hero>div:first-child{position:relative}
-.hero>div:first-child:before{content:"";display:block;width:52px;height:3px;background:var(--gold);margin-bottom:20px}
-.hero h1{font-size:clamp(48px,7vw,92px);line-height:.94;max-width:900px}
-.hero-copy{font-size:clamp(17px,1.5vw,20px);max-width:690px}
-.hero-aside{background:var(--surface);border:1px solid var(--line);border-top:3px double var(--line2);padding:22px 24px}
-.aside-title{font-size:24px}
-.snapshot{margin-top:20px}
-.section{padding:clamp(30px,4vw,48px) 0}
-.section-head{margin-bottom:24px}
-.section-no{letter-spacing:.2em}
-h2{font-size:clamp(31px,3.7vw,47px)}
-.atlas{border-width:1px 0 1px 1px;box-shadow:0 18px 45px #4a3b2410}
-.map-art{background-image:radial-gradient(ellipse at 50% 50%,transparent 0 22%,var(--line) 22.15%,transparent 22.4% 34%,var(--line) 34.15%,transparent 34.4% 47%,var(--line) 47.15%,transparent 47.4%),linear-gradient(90deg,transparent 49.8%,var(--line) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,var(--line) 50%,transparent 50.2%);background-size:auto,54px 54px,54px 54px}
-.map-caption{background:var(--paper3);padding:7px 9px;border:1px solid var(--line)}
-.atlas-side{background:var(--paper3)}
-.cards{border-top:2px solid var(--ink2)}
-.card{position:relative;padding:23px 22px 21px}
-.card:before{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:var(--gold)}
-.card h3{font-size:clamp(23px,2vw,29px)}
-.card:hover{box-shadow:inset 0 0 0 1px var(--line2)}
-.quote{position:relative}
-.quote:after{content:"“";position:absolute;right:18px;top:-20px;font:100px Georgia,serif;color:var(--gold);opacity:.22;line-height:1}
-.editorial-item h3{font-size:21px}
-.footer{margin-top:8px}
-.footer-main{padding-top:25px}
-.footer-bottom{letter-spacing:.11em}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-@media(max-width:650px){
- .masthead{padding:15px 0 12px}
- .brand:before,.brand:after{display:none}
- .hero{padding:36px 0 28px}
- .hero h1{font-size:clamp(43px,12vw,58px)}
- .hero-aside{padding:18px}
- .map-art{background-size:auto,42px 42px,42px 42px}
-}
-
-
-/* CAPITAL WARM IVORY, SCARLET & TACTILE PAPER v1.3 */
-:root{
- --paper:#e8ddc9;
- --paper2:#d9cbb2;
- --paper3:#f0e7d7;
- --ink:#28221f;
- --ink2:#494039;
- --muted:#75695d;
- --line:#c7b79f;
- --line2:#ad9b81;
- --terra:#a7192d;
- --terra2:#851326;
- --surface:#eee3d0;
- --surface2:#dfd0b8;
- --paper-grain:rgba(76,52,31,.075);
-}
-:root[data-theme=night]{
- --paper:#25201d;
- --paper2:#332923;
- --paper3:#1d1917;
- --ink:#f0e5d3;
- --ink2:#d5c6b1;
- --muted:#aa9985;
- --line:#514238;
- --line2:#705a49;
- --terra:#cf5965;
- --terra2:#e1787d;
- --gold:#c7a16a;
- --surface:#2d2521;
- --surface2:#392d26;
- --paper-grain:rgba(239,220,193,.045);
-}
-body{
- background-color:var(--paper);
- background-image:
-  radial-gradient(ellipse at 16% 12%,rgba(255,250,235,.34),transparent 42%),
-  radial-gradient(ellipse at 82% 76%,rgba(111,78,45,.055),transparent 48%),
-  repeating-linear-gradient(0deg,transparent 0 2px,var(--paper-grain) 2px 3px),
-  repeating-linear-gradient(91deg,transparent 0 4px,rgba(104,77,48,.018) 4px 5px);
-}
-.topline,.live{background:var(--terra)}
-.hero h1 em,.brand-name span,.footer-brand span,.kicker,.section-no,.card-top{color:var(--terra)}
-.nav a:hover,.nav a:focus,.tool-btn:hover,.lang-select:hover{border-color:var(--terra)}
-.btn-primary:hover{background:var(--terra);border-color:var(--terra)}
-
-
-/* CAPITAL NIGHT — WARM TAUPE / TRANSLUCENT LAYERS */
-:root[data-theme=night]{
- --paper:#292825;
- --paper2:#35332f;
- --paper3:#22211f;
- --ink:#eee9df;
- --ink2:#d1cbc0;
- --muted:#a69f94;
- --line:rgba(190,180,164,.22);
- --line2:rgba(190,180,164,.38);
- --terra:#bd4b55;
- --terra2:#d36b70;
- --gold:#b99a6c;
- --green:#91a18b;
- --shadow:0 18px 48px rgba(0,0,0,.24);
- --surface:rgba(67,64,58,.62);
- --surface2:rgba(82,78,71,.58);
- --paper-grain:rgba(232,224,211,.025);
-}
-:root[data-theme=night] body{
- background-color:var(--paper);
- background-image:
-  radial-gradient(ellipse at 16% 8%,rgba(139,119,94,.12),transparent 42%),
-  radial-gradient(ellipse at 86% 78%,rgba(112,108,101,.09),transparent 46%),
-  repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px);
-}
-:root[data-theme=night] .nav-wrap,
-:root[data-theme=night] .hero-aside,
-:root[data-theme=night] .atlas,
-:root[data-theme=night] .atlas-side,
-:root[data-theme=night] .card,
-:root[data-theme=night] .tool-btn,
-:root[data-theme=night] .lang-select,
-:root[data-theme=night] .social,
-:root[data-theme=night] .map-caption{
- background-color:var(--surface);
- background-image:linear-gradient(145deg,rgba(255,255,255,.035),rgba(0,0,0,.045));
- backdrop-filter:blur(12px);
- -webkit-backdrop-filter:blur(12px);
-}
-:root[data-theme=night] .card:hover{
- background-color:var(--surface2);
- box-shadow:inset 0 0 0 1px var(--line2),0 12px 28px rgba(0,0,0,.12);
-}
-:root[data-theme=night] .hero-aside{
- border:1px solid var(--line2);
- border-top:3px double var(--line2);
- box-shadow:0 16px 38px rgba(0,0,0,.14);
-}
-:root[data-theme=night] .atlas{
- border:1px solid var(--line2);
- box-shadow:var(--shadow);
-}
-:root[data-theme=night] .atlas-side{border-left:1px solid var(--line)}
-:root[data-theme=night] .map-art{background-color:rgba(76,72,65,.34)}
-:root[data-theme=night] .quote{
- background:linear-gradient(135deg,rgba(87,77,66,.58),rgba(48,46,42,.68));
- border-left-color:var(--terra);
-}
-:root[data-theme=night] .stage span,
-:root[data-theme=night] .pill{background:rgba(255,255,255,.025)}
-:root[data-theme=night] .live{color:#f8eee5}
-
-
-/* CAPITAL — PAPER STACK EDGES / PRINTED LAYERS */
-:root{
- --edge-shadow:rgba(73,58,39,.13);
- --edge-shadow-deep:rgba(53,42,30,.09);
- --edge-dash:rgba(103,83,59,.32);
-}
-:root[data-theme=night]{
- --edge-shadow:rgba(0,0,0,.25);
- --edge-shadow-deep:rgba(0,0,0,.17);
- --edge-dash:rgba(198,184,163,.25);
-}
-/* Crisp hairline + offset paper edges */
-:root .hero-aside,
-:root .atlas,
-:root .quote{
- border:1px solid var(--line2);
- box-shadow:
-  1px 2px 0 var(--edge-shadow),
-  3px 5px 0 var(--edge-shadow-deep),
-  0 14px 30px var(--edge-shadow);
- position:relative;
-}
-/* A restrained interrupted edge, like the cut edge of stacked sheets */
-:root .hero-aside:after,
-:root .atlas:after,
-:root .quote:after{
- content:"";
- position:absolute;
- inset:4px;
- border:1px dashed var(--edge-dash);
- opacity:.55;
- pointer-events:none;
-}
-/* Individual cards read as separate sheets, not flat UI tiles */
-:root .card{
- border-color:var(--line2);
- box-shadow:
-  1px 2px 0 var(--edge-shadow),
-  3px 4px 0 var(--edge-shadow-deep),
-  0 8px 18px rgba(40,32,22,.045);
-}
-:root .card:hover{
- transform:translateY(-2px);
- box-shadow:
-  1px 3px 0 var(--edge-shadow),
-  3px 6px 0 var(--edge-shadow-deep),
-  0 14px 24px var(--edge-shadow);
-}
-/* Sharper panel rules and subtle double registration */
-:root .atlas-side,
-:root .snapshot,
-:root .editorial-list,
-:root .cards{
- border-color:var(--line2);
-}
-:root .atlas-side{border-left-style:dashed}
-:root .hero-aside{outline:1px dashed var(--edge-dash);outline-offset:3px}
-:root[data-theme=night] .hero-aside,
-:root[data-theme=night] .atlas,
-:root[data-theme=night] .card,
-:root[data-theme=night] .quote{
- background-clip:padding-box;
-}
-:root[data-theme=night] .card{
- box-shadow:
-  1px 2px 0 rgba(0,0,0,.25),
-  3px 4px 0 rgba(0,0,0,.18),
-  0 9px 20px rgba(0,0,0,.12);
-}
-@media(max-width:650px){
- :root .hero-aside:after,
- :root .atlas:after,
- :root .quote:after{inset:3px}
- :root .hero-aside{outline-offset:2px}
-}
-
-
-
-/* CAPITAL — SOFT LIGHT / MERGING SHADOWS / GHOSTED ATLAS v1.4 */
-:root{
- --glint:rgba(255,250,235,.42);
- --glint-soft:rgba(255,250,235,.18);
- --shade-merge:rgba(79,58,38,.075);
- --ghost-ink:rgba(112,91,66,.055);
-}
-:root[data-theme=night]{
- --glint:rgba(245,231,210,.13);
- --glint-soft:rgba(245,231,210,.055);
- --shade-merge:rgba(0,0,0,.19);
- --ghost-ink:rgba(222,207,185,.045);
-}
-/* One quiet atmospheric field across the complete editorial surface */
-body{
- background-image:
-  radial-gradient(ellipse at 18% 16%,var(--glint-soft),transparent 34%),
-  radial-gradient(ellipse at 82% 36%,var(--shade-merge),transparent 38%),
-  radial-gradient(ellipse at 52% 92%,var(--ghost-ink),transparent 42%),
-  repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px);
-}
-/* Each window gets its own light falloff and a barely visible printed trace */
-:root .hero-aside,
-:root .atlas,
-:root .atlas-side,
-:root .card,
-:root .quote,
-:root .map-art{
- background-image:
-  radial-gradient(ellipse at 8% 0%,var(--glint),transparent 43%),
-  radial-gradient(ellipse at 100% 100%,var(--shade-merge),transparent 52%),
-  linear-gradient(132deg,transparent 0 38%,var(--glint-soft) 49%,transparent 62%);
- background-blend-mode:soft-light, multiply,screen;
-}
-/* The main atlas carries the faintest suggestion of coastlines / old cartography */
-:root .map-art{
- background-image:
-  radial-gradient(ellipse at 50% 50%,transparent 0 19%,var(--ghost-ink) 19.2% 19.45%,transparent 19.7% 31%,var(--ghost-ink) 31.2% 31.45%,transparent 31.7% 44%,var(--ghost-ink) 44.2% 44.4%,transparent 44.7%),
-  repeating-linear-gradient(154deg,transparent 0 37px,var(--ghost-ink) 38px,transparent 39px 73px),
-  radial-gradient(ellipse at 8% 0%,var(--glint-soft),transparent 48%);
-}
-/* Softly separated sheets, with highlights that dissolve into their neighbours */
-:root .hero-aside,
-:root .atlas,
-:root .atlas-side,
-:root .card,
-:root .quote{
- transition:box-shadow .35s ease,background-color .35s ease,transform .35s ease,filter .35s ease;
- box-shadow:
-  inset 0 1px 0 var(--glint),
-  inset 1px 0 0 var(--glint-soft),
-  1px 2px 0 var(--edge-shadow),
-  4px 7px 0 var(--edge-shadow-deep),
-  0 18px 38px var(--shade-merge);
-}
-/* Narrow reflected light along selected edges — deliberately imperfect */
-:root .hero-aside{border-right-color:color-mix(in srgb,var(--line2) 65%,var(--glint))}
-:root .atlas{border-top-color:color-mix(in srgb,var(--line2) 70%,var(--glint))}
-:root .atlas-side{box-shadow:inset 1px 0 0 var(--glint-soft),inset 0 1px 0 var(--glint),-7px 0 20px var(--shade-merge)}
-:root .card:nth-child(3n+1){background-position:0 0,100% 100%,20% 0}
-:root .card:nth-child(3n+2){background-position:18% 0,100% 100%,70% 0}
-:root .card:nth-child(3n){background-position:100% 0,0 100%,40% 0}
-:root .card:hover{filter:brightness(1.025)}
-:root[data-theme=night] .card:hover{filter:brightness(1.07)}
-/* A low-contrast, almost-forgotten architectural / landscape echo */
-:root .hero-aside,
-:root .quote,
-:root .atlas-side{
- background-image:
-  radial-gradient(ellipse at 82% 18%,var(--ghost-ink),transparent 36%),
-  radial-gradient(ellipse at 12% 88%,var(--glint-soft),transparent 45%),
-  linear-gradient(145deg,transparent 0 56%,var(--shade-merge) 100%);
-}
-@media(prefers-reduced-motion:reduce){
- :root .hero-aside,:root .atlas,:root .atlas-side,:root .card,:root .quote{transition:none}
-}
-
-
-/* CAPITAL — WORN SABRE / GLOBAL ATLAS ART DIRECTION v1.4 */
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-:root{
- --paper:#dfcfb4;--paper2:#d1bea0;--paper3:#eadcc4;
- --ink:#2a211b;--ink2:#514237;--muted:#786653;
- --line:#b59c7c;--line2:#92795d;
- --terra:#941c2b;--terra2:#741322;--gold:#a77d43;--green:#526d50;
- --surface:#e7d7bc;--surface2:#d8c4a3;
- --shadow:0 14px 34px rgba(44,29,17,.2);
- --paper-grain:rgba(75,48,26,.085);
-}
-:root[data-theme=night]{
- --paper:#292521;--paper2:#35302a;--paper3:#211e1a;
- --ink:#eee2ce;--ink2:#d2c1a7;--muted:#aa967c;
- --line:rgba(190,164,128,.28);--line2:rgba(202,174,137,.48);
- --terra:#b84a55;--terra2:#d06a70;--gold:#c09a63;--green:#91a18b;
- --surface:rgba(67,55,44,.88);--surface2:rgba(83,68,54,.82);
- --shadow:0 18px 42px rgba(0,0,0,.34);--paper-grain:rgba(236,219,192,.035);
-}
-body{
- font-family:Manrope,Arial,sans-serif;letter-spacing:.005em;
- background-color:var(--paper);
- background-image:radial-gradient(ellipse at 18% 4%,rgba(255,244,218,.28),transparent 40%),repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(94,65,39,.018) 7px 8px);
-}
-.shell{max-width:1500px}
-.topline{height:6px;background:linear-gradient(90deg,var(--terra2),var(--terra),#b58a51,var(--terra2))}
-.masthead{padding:23px 0 20px;border-bottom:3px double var(--line2)}
-.edition,.meta,.brand-sub,.ticker,.kicker,.section-no,.card-top,.status,.nav a,.tool-btn,.lang-select,.map-caption,.pill,.card-link,.footer h4,.footer-bottom{font-family:"IBM Plex Mono",monospace}
-.edition strong{color:var(--terra)}
-.brand-name{font:600 clamp(36px,5vw,64px)/.9 "Bodoni Moda",Georgia,serif;letter-spacing:-.065em;color:var(--ink)}
-.brand-name span{color:var(--terra)}
-.brand-sub{font-size:9px;letter-spacing:.23em;color:var(--muted)}
-.brand:before,.brand:after{background:var(--line2);opacity:.8}
-.tools .tool-btn,.tools .lang-select{background:var(--surface);border-color:var(--line2);border-radius:0}
-.nav-wrap{background:#30231e;color:#ead9bc;border-bottom:3px double #8c6e4d;box-shadow:0 7px 18px rgba(43,27,16,.22)}
-:root[data-theme=night] .nav-wrap{background:#1c1916}
-.nav a{color:#e3d1b3;border-bottom-color:transparent;letter-spacing:.14em}
-.nav a:hover,.nav a:focus{color:#fff0d8;border-color:#b94a4f}
-.mobile-toggle{color:#ead9bc}
-.ticker{border-bottom:1px solid var(--line2);padding:12px 0;letter-spacing:.1em}
-.live{background:var(--terra2);padding:5px 9px}
-.hero{padding:clamp(38px,5vw,68px) 0 40px;gap:clamp(26px,4vw,58px);border-bottom:3px double var(--line2)}
-.hero h1,h2,.aside-title,.atlas-side h3,.card h3,.editorial-item h3,.quote,.footer-brand{font-family:"Bodoni Moda","Source Serif 4",Georgia,serif}
-.hero h1{font-weight:600;font-size:clamp(48px,6.4vw,88px);line-height:.96;letter-spacing:-.055em}
-.hero h1 em{color:var(--terra);font-weight:500}
-.hero-copy{font:400 clamp(17px,1.5vw,20px)/1.62 "Source Serif 4",Georgia,serif;color:var(--ink2)}
-.hero-aside{background:var(--surface);border:1px solid var(--line2);border-top:4px double var(--line2);padding:23px 25px;box-shadow:2px 3px 0 rgba(74,51,30,.12),0 15px 30px rgba(54,37,22,.12)}
-.aside-title{font-size:26px}
-.snap-row{font-family:"Source Serif 4",Georgia,serif;font-size:14px}
-.status{font-size:9px}
-.btn-primary{background:var(--terra2);border-color:var(--terra2);color:#f4e5cb}
-.btn-primary:hover{background:#64101b;border-color:#64101b}
-.btn-secondary{border-color:var(--line2)}
-.section{padding:clamp(30px,4vw,48px) 0;border-bottom:1px solid var(--line2)}
-h2{font-weight:600;letter-spacing:-.035em}
-.section-intro{font:400 15px/1.55 "Source Serif 4",Georgia,serif;color:var(--muted)}
-.atlas{border:2px solid var(--line2);background:var(--surface);box-shadow:3px 4px 0 rgba(57,39,23,.16),0 18px 38px rgba(47,31,17,.2)}
-.map-art{background-color:#342820;background-image:radial-gradient(ellipse at 50% 50%,transparent 0 22%,rgba(195,157,108,.23) 22.2%,transparent 22.5% 34%,rgba(195,157,108,.2) 34.2%,transparent 34.5% 47%,rgba(195,157,108,.18) 47.2%,transparent 47.5%),linear-gradient(90deg,transparent 49.8%,rgba(210,183,143,.2) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,rgba(210,183,143,.2) 50%,transparent 50.2%);background-size:auto,54px 54px,54px 54px}
-.map-art:before{background:radial-gradient(ellipse at 50% 48%,transparent 0 30%,rgba(35,25,19,.56) 95%);opacity:.65}
-.map-art svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.map-art svg g:first-child{stroke:#d6bd97}
-.map-art svg g:nth-child(2){stroke:#c79a5e}
-.map-art svg g:last-child{opacity:.8}
-.map-caption{background:rgba(34,25,20,.82);border:1px solid rgba(220,190,146,.45);color:#e4cfaa}
-.atlas-side{background:var(--paper3);border-left:1px solid var(--line2)}
-.atlas-side h3{font-size:27px}
-.region{font-family:"Source Serif 4",Georgia,serif;font-size:14px}
-.cards{border-top:2px solid var(--ink2);border-left-color:var(--line2)}
-.card{background:var(--surface);border-color:var(--line2);box-shadow:inset 0 1px rgba(255,255,255,.2);padding:23px;min-height:200px}
-.card:before{background:var(--gold);height:3px;width:42px}
-.card h3{font-size:27px;font-weight:600}
-.card p,.editorial-item p{font:400 13px/1.55 "Source Serif 4",Georgia,serif;color:var(--ink2)}
-.card:hover{background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line2),0 10px 22px rgba(53,37,22,.12)}
-.editorial-item h3{font-size:23px;font-weight:600}
-.editorial-item time{font-family:"IBM Plex Mono",monospace}
-.quote{background:var(--paper2);border-left:4px solid var(--terra);font-size:25px;box-shadow:2px 3px 0 rgba(61,41,24,.1)}
-.stage span{font-family:"IBM Plex Mono",monospace}
-.registry th,.registry td{font-family:"Source Serif 4",Georgia,serif}
-.footer{border-top:4px double var(--line2);margin-top:8px}
-.footer-brand{font-size:34px}
-.footer-copy,.footer-links{font-family:"Source Serif 4",Georgia,serif}
-.footer-bottom{border-top:1px solid var(--line);letter-spacing:.1em}
-:root[data-theme=night] body{background-image:radial-gradient(ellipse at 15% 5%,rgba(147,111,75,.14),transparent 42%),repeating-linear-gradient(0deg,transparent 0 3px,var(--paper-grain) 3px 4px)}
-:root[data-theme=night] .hero-aside,:root[data-theme=night] .atlas,:root[data-theme=night] .atlas-side,:root[data-theme=night] .card,:root[data-theme=night] .tool-btn,:root[data-theme=night] .lang-select{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-:root[data-theme=night] .map-art{background-color:#211a16}
-:root[data-theme=night] .map-art:before{background:radial-gradient(ellipse at 50% 48%,transparent 0 30%,rgba(0,0,0,.58) 95%)}
-@media(max-width:650px){
- .masthead{padding:15px 0 13px}
- .brand-name{font-size:34px}
- .brand:before,.brand:after{display:none}
- .nav-wrap{background:#30231e}
- .hero h1{font-size:clamp(43px,12vw,58px)}
- .hero-aside{padding:18px}
- .atlas{border-width:1px}
- .card{min-height:0}
- .quote{font-size:21px}
-}
-
-</style>
-</head>
-<body>
-<div class="topline"></div>
-<header class="shell">
- <div class="masthead">
-  <div class="edition"><strong>Independent economic intelligence</strong><br>Global edition · 2026</div>
-  <a class="brand" href="#home" aria-label="TRAMPILLERA CAPITAL home"><div class="brand-name">TRAMPILLERA <span>CAPITAL</span></div><div class="brand-sub" data-i18n="brandSub">GLOBAL ECONOMIC ATLAS & CAPITAL OPERATIONS</div></a>
-  <div class="tools">
-   <button class="tool-btn" id="themeToggle" type="button" aria-label="Switch to night mode" title="Day / night mode"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span data-i18n="themeDay">Day</span></button>
-   <label class="sr-only" for="language">Language</label><select class="lang-select" id="language" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="sr">SR</option></select>
-   <a class="tool-btn" href="mailto:trampillera@gmail.com" aria-label="Contact by email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
-  </div>
- </div>
-</header>
-<div class="nav-wrap"><div class="shell">
- <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mainNav"><span data-i18n="menu">Menu & navigation</span><span>☰</span></button>
- <nav class="nav" id="mainNav" aria-label="Main navigation">
-  <a href="#home" data-i18n="navHome">Home</a><a href="#atlas" data-i18n="navAtlas">Atlas</a><a href="#capital" data-i18n="navCapital">Capital</a><a href="#opportunities" data-i18n="navOpportunities">Opportunities</a><a href="#projects" data-i18n="navProjects">Projects</a><a href="#markets" data-i18n="navMarkets">Markets</a><a href="#jarviser" data-i18n="navJarviser">JARVISER</a><a href="#registry" data-i18n="navRegistry">Registry</a>
- </nav>
-</div></div>
-<main id="home" class="shell">
- <div class="ticker"><span class="live">CAPITAL DESK</span><strong data-i18n="tickerLead">BUILD CAPITAL. CREATE SYSTEMS. EXPAND ECOSYSTEMS.</strong><span>•</span><span data-i18n="tickerStatus">Editorial preview · Operational data not connected</span></div>
- <section class="hero">
-  <div><div class="kicker" data-i18n="heroKicker">A FEDERATED BUSINESS OPERATING ENVIRONMENT</div><h1 data-i18n="heroTitle">Capital is not only money.<br>It is the ability to <em>build.</em></h1><p class="hero-copy" data-i18n="heroCopy">An independent environment for discovering opportunities, developing businesses, connecting resources and building durable economic ecosystems — one verified step at a time.</p>
-   <div class="hero-actions"><a class="btn-primary" href="#atlas" data-i18n="exploreAtlas">Explore the atlas ↗</a><a class="btn-secondary" href="#opportunities" data-i18n="viewOpportunities">View opportunities</a></div>
-  </div>
-  <aside class="hero-aside"><div><div class="aside-title" data-i18n="briefTitle">The capital brief</div><p class="aside-note" data-i18n="briefCopy">A transparent view of the system as it is — separating verified operations from plans, estimates and research.</p></div>
-   <div class="snapshot"><div class="snap-row"><span data-i18n="capitalLedger">Capital ledger</span><b class="status" data-i18n="notConnected">Not connected</b></div><div class="snap-row"><span data-i18n="revenueSources">Revenue sources</span><b class="status" data-i18n="notConnected">Not connected</b></div><div class="snap-row"><span data-i18n="projectsTracked">Projects tracked</span><b class="status" data-i18n="registryPending">Registry pending</b></div><div class="snap-row"><span data-i18n="jarviserCore">JARVISER core</span><b class="status" data-i18n="analysisMode">Analysis mode</b></div></div>
-  </aside>
- </section>
- <section class="section" id="atlas">
-  <div class="section-head"><div><div class="section-no">01 / <span data-i18n="spatialIntelligence">SPATIAL INTELLIGENCE</span></div><h2 data-i18n="atlasTitle">The global economic atlas</h2></div><p class="section-intro" data-i18n="atlasIntro">A geographic index of regions, business initiatives, infrastructure, partners and development pathways.</p></div>
-  <div class="atlas">
-   <div class="map-art" role="img" aria-label="Illustrative economic network map, not live geographic data">
-    <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-     <g fill="none" stroke="var(--line2)" stroke-width="1.2" opacity=".8"><path d="M75 108l45-26 72 8 28 32-18 36-48 11-34 40-42-12-22-42zM228 222l32-26 45 13 24 40-15 57-30 44-29-17-9-58zM340 108l42-27 77 9 29 36-24 29-58-3-29 26-38-26zM407 206l41-22 65 13 28 43-26 46-60 13-48-30zM547 119l44-31 70 9 47 31-13 37-58 6-31 31-50-23zM676 222l42-19 60 21 25 38-40 36-63-7-30-35z"/></g>
-     <g stroke="var(--gold)" stroke-width="1.4" fill="none" stroke-dasharray="5 6" opacity=".85"><path d="M165 151Q315 55 410 235T585 142"/><path d="M410 235Q580 340 730 260"/><path d="M165 151Q400 355 730 260"/></g>
-     <g fill="var(--terra)" stroke="var(--paper3)" stroke-width="4"><circle cx="165" cy="151" r="8"/><circle cx="410" cy="235" r="10"/><circle cx="585" cy="142" r="8"/><circle cx="730" cy="260" r="8"/></g>
-     <g fill="var(--ink)" font-family="monospace" font-size="12" letter-spacing="1.4"><text x="130" y="130">EUROPE</text><text x="370" y="214">JARVISER</text><text x="552" y="120">ASIA</text><text x="695" y="242">NETWORK</text></g>
-     <g fill="var(--gold)"><circle cx="292" cy="112" r="3"/><circle cx="300" cy="284" r="3"/><circle cx="505" cy="95" r="3"/><circle cx="650" cy="335" r="3"/><circle cx="790" cy="110" r="3"/></g>
-    </svg><div class="map-caption" data-i18n="mapCaption">Illustrative network topology · not live location data</div>
-   </div>
-   <aside class="atlas-side"><h3 data-i18n="atlasSideTitle">Regions in focus</h3><p data-i18n="atlasSideCopy">The atlas distinguishes current presence, research areas and prospective expansion.</p>
-    <div class="region"><div><b>Western Balkans</b><br><small data-i18n="researchFocus">Research focus</small></div><span class="pill pending">RESEARCH</span></div>
-    <div class="region"><div><b>Nordic region</b><br><small data-i18n="researchFocus">Research focus</small></div><span class="pill pending">RESEARCH</span></div>
-    <div class="region"><div><b>Black Sea</b><br><small data-i18n="projectContext">Project context</small></div><span class="pill">PLANNING</span></div>
-    <div class="region"><div><b>Global digital</b><br><small data-i18n="digitalOperations">Digital operations</small></div><span class="pill">DEVELOPMENT</span></div>
-   </aside>
-  </div>
- </section>
- <section class="section" id="capital">
-  <div class="section-head"><div><div class="section-no">02 / <span data-i18n="resourceManagement">RESOURCE MANAGEMENT</span></div><h2 data-i18n="capitalTitle">Capital & asset control</h2></div><p class="section-intro" data-i18n="capitalIntro">A wallet-oriented, auditable resource model. No invented balances, no automatic transfers, no hidden custody.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Ledger</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></div><h3 data-i18n="ledgerTitle">Capital ledger</h3><p data-i18n="ledgerCopy">Incoming revenue, operating costs, available resources and evidence-linked transaction records.</p><a class="card-link" href="#registry" data-i18n="openRegistry">Open registry ↗</a></article>
-   <article class="card"><div class="card-top"><span>02 · Wallets</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><path d="M3 9h18M16 14h2"/></svg></div><h3 data-i18n="walletTitle">Wallet infrastructure</h3><p data-i18n="walletCopy">Wallet integration readiness, custody boundaries, signer policies and transaction verification.</p><span class="card-link" data-i18n="integrationNotConfigured">Integration not configured</span></article>
-   <article class="card"><div class="card-top"><span>03 · Allocation</span><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></div><h3 data-i18n="reinvestmentTitle">Reinvestment planning</h3><p data-i18n="reinvestmentCopy">Scenario modelling for funding products, projects, infrastructure and gradual expansion.</p><a class="card-link" href="#projects" data-i18n="exploreScenarios">Explore scenarios ↗</a></article>
-  </div>
- </section>
- <section class="section" id="opportunities">
-  <div class="section-head"><div><div class="section-no">03 / <span data-i18n="marketDiscovery">MARKET DISCOVERY</span></div><h2 data-i18n="opportunitiesTitle">Opportunity intelligence</h2></div><p class="section-intro" data-i18n="opportunitiesIntro">Research, evidence and human review turn a lead into a development decision.</p></div>
-  <div class="columns">
-   <div class="editorial-list">
-    <article class="editorial-item"><time>01 / DISCOVERED</time><div><h3 data-i18n="oppOneTitle">Regional business opportunities</h3><p data-i18n="oppOneCopy">Local demand, supply gaps, commercial services and potential operating partners.</p></div></article>
-    <article class="editorial-item"><time>02 / RESEARCH</time><div><h3 data-i18n="oppTwoTitle">Infrastructure & industrial projects</h3><p data-i18n="oppTwoCopy">Water, energy, logistics, production and circular-economy initiatives.</p></div></article>
-    <article class="editorial-item"><time>03 / EVALUATE</time><div><h3 data-i18n="oppThreeTitle">Digital products & services</h3><p data-i18n="oppThreeCopy">Software, media, AI-enabled services, licensing and digital distribution.</p></div></article>
-   </div>
-   <div><div class="quote" data-i18n="opportunityQuote">An opportunity is not an asset until its assumptions, counterparties and evidence have been examined.<small>TRAMPILLERA CAPITAL · RESEARCH PRINCIPLE</small></div><div class="stage"><span>DISCOVERED</span><span>RESEARCHED</span><span>VERIFIED</span><span>APPROVED</span><span>DEVELOPMENT</span><span>OPERATIONAL</span></div></div>
-  </div>
- </section>
- <section class="section" id="projects">
-  <div class="section-head"><div><div class="section-no">04 / <span data-i18n="developmentPortfolio">DEVELOPMENT PORTFOLIO</span></div><h2 data-i18n="projectsTitle">Projects & ecosystem expansion</h2></div><p class="section-intro" data-i18n="projectsIntro">A connected portfolio, developed in stages and funded only against available, authorized resources.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Media</span><span class="pill">IN ECOSYSTEM</span></div><h3>TRAMPILLERA MEDIA</h3><p data-i18n="mediaCopy">Independent media platform with specialized editorial and industry directions.</p><a class="card-link" href="https://trampillera.com/" data-i18n="visitPlatform">Visit platform ↗</a></article>
-   <article class="card"><div class="card-top"><span>02 · World building</span><span class="pill">IN DEVELOPMENT</span></div><h3>WORLDS & PLAY</h3><p data-i18n="worldsCopy">Physical-first world building, printable maps, tabletop scenarios and creative tools.</p><a class="card-link" href="/worlds-play/" data-i18n="exploreProject">Explore project ↗</a></article>
-   <article class="card"><div class="card-top"><span>03 · Intelligence</span><span class="pill">FOUNDATION</span></div><h3>JARVISER CORE</h3><p data-i18n="jarviserCopy">AI orchestration, research assistance, scenario analysis and evidence-aware workflows.</p><a class="card-link" href="#jarviser" data-i18n="viewArchitecture">View architecture ↗</a></article>
-  </div>
- </section>
- <section class="section" id="markets">
-  <div class="section-head"><div><div class="section-no">05 / <span data-i18n="marketContext">MARKET CONTEXT</span></div><h2 data-i18n="marketsTitle">Markets & regional intelligence</h2></div><p class="section-intro" data-i18n="marketsIntro">Market information is research context — not a claim of active presence, a signed partnership or a verified investment opportunity.</p></div>
-  <div class="columns"><div class="editorial-list">
-   <article class="editorial-item"><time>REGION 01</time><div><h3 data-i18n="marketBalkans">Western Balkans</h3><p data-i18n="marketBalkansCopy">Regional economic research, municipal initiatives, services and cross-border opportunities.</p></div></article>
-   <article class="editorial-item"><time>REGION 02</time><div><h3 data-i18n="marketNordic">Nordic markets</h3><p data-i18n="marketNordicCopy">Industrial capability, digital services, sustainability and partnership research.</p></div></article>
-   <article class="editorial-item"><time>REGION 03</time><div><h3 data-i18n="marketBlackSea">Black Sea & maritime</h3><p data-i18n="marketBlackSeaCopy">Ports, logistics, water systems and maritime industry intelligence.</p></div></article>
-  </div><div class="card" style="min-height:unset"><div class="card-top"><span>RESEARCH STANDARD</span><span class="pill pending">EVIDENCE FIRST</span></div><h3 data-i18n="marketStandardTitle">From information to decision</h3><p data-i18n="marketStandardCopy">Each regional brief should identify the source, publication date, parties involved, document evidence, uncertainty and next verification step. Unverified does not mean false.</p><div class="stage"><span>SOURCE</span><span>CONTEXT</span><span>EVIDENCE</span><span>REVIEW</span></div></div></div>
- </section>
- <section class="section" id="jarviser">
-  <div class="section-head"><div><div class="section-no">06 / <span data-i18n="intelligenceLayer">INTELLIGENCE LAYER</span></div><h2 data-i18n="jarviserTitle">JARVISER — decision support</h2></div><p class="section-intro" data-i18n="jarviserIntro">An intelligence layer for research, coordination and analysis. Human authority remains explicit.</p></div>
-  <div class="cards">
-   <article class="card"><div class="card-top"><span>01 · Research</span><span class="pill">ASSISTIVE</span></div><h3 data-i18n="jarResearchTitle">Opportunity research</h3><p data-i18n="jarResearchCopy">Collect, compare and structure information from declared sources and project records.</p></article>
-   <article class="card"><div class="card-top"><span>02 · Analysis</span><span class="pill">ASSISTIVE</span></div><h3 data-i18n="jarAnalysisTitle">Scenario modelling</h3><p data-i18n="jarAnalysisCopy">Compare assumptions, resource needs, possible outcomes and risk factors.</p></article>
-   <article class="card"><div class="card-top"><span>03 · Governance</span><span class="pill pending">HUMAN REVIEW</span></div><h3 data-i18n="jarGovernanceTitle">Approval & audit</h3><p data-i18n="jarGovernanceCopy">Financial actions require explicit human approval, authorization and an auditable record.</p></article>
-  </div>
- </section>
- <section class="section" id="registry">
-  <div class="section-head"><div><div class="section-no">07 / <span data-i18n="evidenceRegistry">EVIDENCE REGISTRY</span></div><h2 data-i18n="registryTitle">Verification & operational status</h2></div><p class="section-intro" data-i18n="registryIntro">The portal distinguishes published information, working concepts, connected services and verified operations.</p></div>
-  <div class="table-scroll"><table class="registry"><thead><tr><th data-i18n="colDomain">Domain</th><th data-i18n="colCurrentState">Current state</th><th data-i18n="colEvidence">Evidence / next step</th></tr></thead><tbody>
-   <tr><td>Capital ledger</td><td><span class="pill pending" data-i18n="notConnected">NOT CONNECTED</span></td><td data-i18n="evidenceLedger">Connect a verified wallet or accounting source</td></tr>
-   <tr><td>Opportunity registry</td><td><span class="pill pending" data-i18n="researchStage">RESEARCH STAGE</span></td><td data-i18n="evidenceOpp">Record sources, dates and review outcomes</td></tr>
-   <tr><td>Project portfolio</td><td><span class="pill pending" data-i18n="registryPending">REGISTRY PENDING</span></td><td data-i18n="evidenceProjects">Populate project records and responsible owners</td></tr>
-   <tr><td>JARVISER</td><td><span class="pill" data-i18n="analysisMode">ANALYSIS MODE</span></td><td data-i18n="evidenceJarviser">Connect approved data sources and access policies</td></tr>
-   <tr><td>Human authorization</td><td><span class="pill verified" data-i18n="principleDefined">PRINCIPLE DEFINED</span></td><td data-i18n="evidenceApproval">Implement server-side approval and audit workflow</td></tr>
-  </tbody></table></div>
- </section>
- <footer class="footer">
-  <div class="footer-main">
-   <div><div class="footer-brand">TRAMPILLERA <span>CAPITAL</span></div><p class="footer-copy" data-i18n="footerCopy">An independent business operating environment for capital intelligence, opportunity discovery and long-term ecosystem development.</p><div class="socials" aria-label="Social channels — official profile links pending">
-    <span class="social" title="LinkedIn · official profile not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4zm5.8 0h3.4V11h.1a3.8 3.8 0 0 1 3.4-1.8c3.6 0 4.3 2.4 4.3 5.4v5.9h-3.6v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg></span>
-    <span class="social" title="Telegram · official channel not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m21.5 4.2-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 12.8.8 11.3c-1.1-.4-1.1-1.1.2-1.6L20.2 2.2c.9-.3 1.7.2 1.3 2Z"/></svg></span>
-    <span class="social" title="YouTube · official channel not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.5v-7l6 3.5z"/></svg></span>
-    <span class="social" title="X · official profile not configured" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span>
-   </div></div>
-   <div><h4 data-i18n="footerExplore">Explore</h4><div class="footer-links"><a href="#atlas" data-i18n="navAtlas">Economic atlas</a><a href="#capital" data-i18n="navCapital">Capital</a><a href="#opportunities" data-i18n="navOpportunities">Opportunities</a><a href="#projects" data-i18n="navProjects">Projects</a><a href="#markets" data-i18n="navMarkets">Markets</a></div></div>
-   <div><h4 data-i18n="footerConnect">Connect</h4><div class="footer-links"><a href="mailto:trampillera@gmail.com">trampillera@gmail.com</a><a href="https://trampillera.com/">TRAMPILLERA ecosystem ↗</a><a href="#registry" data-i18n="verificationDesk">Verification desk</a></div><p class="meta" style="margin-top:14px" data-i18n="socialNotice">Social profile links will be activated after official channels are confirmed.</p></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 TRAMPILLERA CAPITAL · <span data-i18n="rights">All rights reserved</span></span><span data-i18n="footerMotto">NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.</span></div>
- </footer>
+:root{color-scheme:dark;--bg:#0b1015;--panel:#111922;--panel2:#17232d;--panel3:#1c2b36;--line:#263b49;--text:#edf4f7;--muted:#8da2ad;--cyan:#64d5df;--cyan2:#2b9daa;--amber:#d7a65b;--violet:#a99ae8;--green:#79c7a1;--red:#e17d79;--shadow:0 18px 50px #0005}
+:root[data-theme=light]{color-scheme:light;--bg:#edf2f3;--panel:#fff;--panel2:#f3f7f8;--panel3:#e8f0f2;--line:#d2e0e4;--text:#14232b;--muted:#607681;--cyan:#087f8b;--cyan2:#126b76;--amber:#9a681e;--violet:#6555a7;--green:#287b57;--red:#a94442;--shadow:0 18px 50px #243c4a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1b536022,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}.shell{max-width:1540px;margin:auto;padding:0 28px}.topline{height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber))}.header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.headrow{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.brand{display:flex;align-items:center;gap:13px}.mark{width:38px;height:38px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font:700 13px ui-monospace,monospace;box-shadow:inset 0 0 18px #64d5df18}.brand strong{display:block;font-size:16px;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.18em;margin-top:3px}.headright{display:flex;align-items:center;gap:9px}.env{border:1px solid #d7a65b66;color:var(--amber);padding:6px 9px;font:9px ui-monospace,monospace;letter-spacing:.12em}.iconbtn,.select{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 11px;border-radius:3px}.nav{display:flex;gap:5px;overflow:auto;padding-bottom:12px}.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 11px;font:10px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.nav button.active,.nav button:hover{border-color:var(--line);background:var(--panel2);color:var(--cyan)}.hero{padding:34px 0 24px;display:grid;grid-template-columns:1.5fr .8fr;gap:22px}.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.045em;margin:12px 0 14px;max-width:900px}.hero h1 span{color:var(--cyan)}.lead{font-size:16px;color:var(--muted);max-width:760px}.principles{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}.principles span{border:1px solid var(--line);padding:7px 9px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.07em}.principles b{color:var(--text);font-weight:600}.hero-side,.panel,.metric{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);box-shadow:var(--shadow)}.hero-side{padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}.side-title{font:italic 20px Georgia,serif}.side-copy{color:var(--muted);font-size:12px}.statusline{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}.statusline strong{color:var(--amber)}.section{padding:18px 0 28px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.sectionhead h2{font-size:21px;margin:3px 0 0;letter-spacing:-.02em}.sectionhead p{margin:0;color:var(--muted);font-size:11px;max-width:530px;text-align:right}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:15px}.metric .label{color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.12em}.metric .value{font-size:27px;font-weight:650;letter-spacing:-.04em;margin:8px 0 3px}.metric .foot{color:var(--muted);font-size:10px}.metric .value.cyan{color:var(--cyan)}.metric .value.amber{color:var(--amber)}.metric .value.violet{color:var(--violet)}.metric .value.green{color:var(--green)}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.panel{padding:18px;min-width:0}.panel h3{margin:0 0 4px;font-size:14px}.sub{color:var(--muted);font-size:10px;margin-bottom:15px}.entitylist{display:grid;gap:7px}.entity{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:10px;background:var(--panel2);border:1px solid var(--line)}.entitymark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);color:var(--cyan);font:10px ui-monospace,monospace}.entity strong{display:block;font-size:12px}.entity small{color:var(--muted);font-size:10px}.tag{border:1px solid var(--line);padding:4px 6px;color:var(--muted);font:8px ui-monospace,monospace;letter-spacing:.08em;white-space:nowrap}.tag.demo{border-color:#d7a65b66;color:var(--amber)}.tag.active{border-color:#79c7a166;color:var(--green)}.stack{display:grid;gap:8px}.stackrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.stackrow span{color:var(--muted)}.modulegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.module{padding:15px;border:1px solid var(--line);background:var(--panel);min-height:130px;transition:.2s}.module:hover{border-color:var(--cyan);transform:translateY(-2px)}.module .num{color:var(--cyan);font:9px ui-monospace,monospace}.module h3{font-size:13px;margin:9px 0 5px}.module p{font-size:10px;color:var(--muted);margin:0}.module .state{display:inline-block;margin-top:10px;color:var(--amber);font:8px ui-monospace,monospace;letter-spacing:.1em}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}td code{color:var(--cyan);font-size:10px}.muted{color:var(--muted)}.callout{border-left:2px solid var(--amber);background:var(--panel2);padding:13px 15px;color:var(--muted);font-size:11px}.callout strong{color:var(--amber)}.architecture{display:grid;gap:8px;max-width:920px;margin:auto}.layer{border:1px solid var(--line);background:var(--panel);padding:13px 16px;text-align:center}.layer.primary{border-color:var(--cyan);background:linear-gradient(90deg,#64d5df12,var(--panel),#a99ae812)}.layer strong{display:block;font:11px ui-monospace,monospace;letter-spacing:.12em}.layer small{display:block;color:var(--muted);margin-top:4px;font-size:10px}.connector{text-align:center;color:var(--cyan);font:18px ui-monospace,monospace;line-height:1}.layerrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;font:9px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.action.primary{background:var(--cyan);border-color:var(--cyan);color:#071216;font-weight:800}.action:hover{border-color:var(--cyan)}.footer{padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hidden{display:none!important}.notice{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--panel3);border:1px solid var(--cyan);padding:12px 16px;box-shadow:var(--shadow);max-width:330px;font-size:11px}.modalback{position:fixed;inset:0;z-index:50;background:#0009;display:grid;place-items:center;padding:20px}.modal{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}.modal h3{margin-top:0}.modal p{color:var(--muted);font-size:12px}.modal textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:950px){.hero{grid-template-columns:1fr}.hero-side{min-height:0}.metrics{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.modulegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.shell{padding:0 14px}.headrow{min-height:65px}.brand strong{font-size:13px}.brand small{font-size:7px}.env{display:none}.hero{padding-top:25px}.hero h1{font-size:39px}.lead{font-size:14px}.sectionhead{display:block}.sectionhead p{text-align:left;margin-top:6px}.metrics{gap:7px}.metric{padding:11px}.metric .value{font-size:22px}.modulegrid{grid-template-columns:1fr 1fr}.module{padding:12px;min-height:145px}.layerrow{grid-template-columns:1fr 1fr}.entity{grid-template-columns:30px 1fr auto}.nav{margin:0 -14px;padding:0 14px 10px}.footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><div class="topline"></div>
+<header class="header"><div class="shell"><div class="headrow">
+<a class="brand" href="#overview"><span class="mark">UFI</span><span><strong>TRAMPILLERA UFI</strong><small>MULTI-HOLDING FINANCIAL OPERATING SYSTEM</small></span></a>
+<div class="headright"><span class="env">ARCHITECTURE PREVIEW · DEMO DATA</span><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☼ / ◐</button></div></div>
+<nav class="nav" aria-label="Main navigation"><button class="active" data-target="overview">Overview</button><button data-target="network">Corporate Network</button><button data-target="modules">UFI Modules</button><button data-target="operations">Operations</button><button data-target="governance">Governance</button><button data-target="architecture">Architecture</button><button data-target="roadmap">Roadmap</button></nav></div></header>
+<main class="shell">
+<section class="hero" id="overview"><div><div class="eyebrow">GLOBAL FINANCIAL OPERATING LAYER / v0.1</div><h1>One financial infrastructure.<br><span>Multiple corporate structures.</span></h1><p class="lead">Distributed ownership. Unified control. A shared operating layer for independent holdings, companies, joint ventures and project entities — with separate legal responsibility, financial records and asset boundaries.</p><div class="principles"><span><b>ONE</b> INFRASTRUCTURE</span><span><b>MULTIPLE</b> STRUCTURES</span><span><b>DISTRIBUTED</b> OWNERSHIP</span><span><b>UNIFIED</b> CONTROL</span></div></div>
+<aside class="hero-side"><div><div class="eyebrow">OPERATING DOCTRINE</div><div class="side-title">Unified control does not mean centralized ownership.</div><p class="side-copy">UFI coordinates visibility, policies, permissions and workflows. It does not merge participant assets, bank accounts or legal obligations.</p></div><div class="statusline"><span>EXTERNAL PROVIDERS</span><strong>NOT CONNECTED</strong></div><div class="statusline"><span>PAYMENT EXECUTION</span><strong>DISABLED IN PREVIEW</strong></div></aside></section>
+<section class="section"><div class="sectionhead"><div><div class="eyebrow">01 / NETWORK SNAPSHOT</div><h2>Financial network overview</h2></div><p>Illustrative architecture counters only. No live balances, connected accounts or production payment data are represented.</p></div>
+<div class="metrics"><article class="metric"><div class="label">CORPORATE STRUCTURES</div><div class="value cyan">06</div><div class="foot">Illustrative participant registry</div></article><article class="metric"><div class="label">FINANCIAL DOMAINS</div><div class="value violet">06</div><div class="foot">Separate books and permissions</div></article><article class="metric"><div class="label">PROVIDER CONNECTIONS</div><div class="value amber">00</div><div class="foot">No bank / PSP credentials configured</div></article><article class="metric"><div class="label">EXECUTABLE PAYMENTS</div><div class="value green">OFF</div><div class="foot">Preview mode · no money movement</div></article></div></section>
+<section class="section" id="network"><div class="sectionhead"><div><div class="eyebrow">02 / CORPORATE NETWORK</div><h2>Independent entities. Shared infrastructure.</h2></div><p>Participant examples are ecosystem concepts, not a statement of current legal ownership, incorporation or verified account status.</p></div>
+<div class="grid2"><div class="panel"><h3>Participant registry</h3><div class="sub">Illustrative entity map · legal structure intentionally undecided</div><div class="entitylist">
+<div class="entity"><span class="entitymark">DN</span><div><strong>DELFINO NEAPOLITANO</strong><small>Industrial engineering · water-cleaning robotics</small></div><span class="tag demo">CONCEPT</span></div>
+<div class="entity"><span class="entitymark">TM</span><div><strong>TRAMPILLERA MEDIA</strong><small>Media · digital products · creator platforms</small></div><span class="tag demo">CONCEPT</span></div>
+<div class="entity"><span class="entitymark">LX</span><div><strong>LUXIMMO</strong><small>Real estate · property intelligence · assets</small></div><span class="tag demo">CONCEPT</span></div>
+<div class="entity"><span class="entitymark">NZ</span><div><strong>NAZA CINEMA</strong><small>Film distribution · creator ecosystem</small></div><span class="tag demo">CONCEPT</span></div>
+<div class="entity"><span class="entitymark">CM</span><div><strong>COMMERCE</strong><small>Trade · catalogue · commercial operations</small></div><span class="tag demo">CONCEPT</span></div>
+<div class="entity"><span class="entitymark">JV</span><div><strong>FUTURE JOINT VENTURES</strong><small>Project companies · external participants</small></div><span class="tag">FUTURE</span></div></div></div>
+<div class="panel"><h3>Financial separation model</h3><div class="sub">Each participant retains its own financial perimeter</div><div class="stack">
+<div class="stackrow"><span>Legal entity identity</span><b>Separate</b></div><div class="stackrow"><span>Bank / PSP accounts</span><b>Separate</b></div><div class="stackrow"><span>General ledger</span><b>Separate books</b></div><div class="stackrow"><span>Budgets & approvals</span><b>Scoped authority</b></div><div class="stackrow"><span>Group reporting</span><b>Consolidated view</b></div><div class="stackrow"><span>Intercompany positions</span><b>Explicit agreements</b></div></div><div class="callout" style="margin-top:14px"><strong>Boundary rule:</strong> consolidated visibility must never silently become pooled ownership, commingled funds or cross-entity spending authority.</div></div></div></section>
+<section class="section" id="modules"><div class="sectionhead"><div><div class="eyebrow">03 / UFI SERVICE LAYER</div><h2>Core financial modules</h2></div><p>Capability map for the target system. Module labels describe intended scope, not live integrations.</p></div><div class="modulegrid">
+<article class="module"><div class="num">UFI / 01</div><h3>Command & Control</h3><p>Group-wide visibility, work queues, permissions, approvals and exception monitoring.</p><span class="state">DESIGN FOUNDATION</span></article>
+<article class="module"><div class="num">UFI / 02</div><h3>Payment Hub</h3><p>Payment intents, instructions, attempts, provider routing and lifecycle tracking.</p><span class="state">NOT CONNECTED</span></article>
+<article class="module"><div class="num">UFI / 03</div><h3>Receivables</h3><p>Invoices, incoming payment references, allocation and collections workflow.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 04</div><h3>Payables & Payroll</h3><p>Supplier obligations, contractor payouts, payroll files and approval gates.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 05</div><h3>Treasury</h3><p>Cash position, liquidity forecasts, funding requests and exposure monitoring.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 06</div><h3>Clearing & Settlement</h3><p>Obligation matching, proposed netting and bank-executed settlement orchestration.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 07</div><h3>Provider Abstraction</h3><p>Bank, PSP, card, e-money and FX adapters behind normalized contracts.</p><span class="state">OPENRECEIVE REVIEW REQUIRED</span></article>
+<article class="module"><div class="num">UFI / 08</div><h3>Multi-Entity Ledger</h3><p>Double-entry journals, immutable posting history and entity-scoped accounting.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 09</div><h3>Risk & Compliance</h3><p>KYB/KYC provider workflows, sanctions checks, limits, audit and evidence.</p><span class="state">POLICY DESIGN</span></article>
+<article class="module"><div class="num">UFI / 10</div><h3>Capital & Exchange</h3><p>Financing opportunities, capital requests and project funding records.</p><span class="state">FUTURE / REGULATORY REVIEW</span></article>
+<article class="module"><div class="num">UFI / 11</div><h3>Analytics & Reporting</h3><p>Consolidated reports, cash forecasts, reconciliations and variance signals.</p><span class="state">PLANNED</span></article>
+<article class="module"><div class="num">UFI / 12</div><h3>API & Integration Gateway</h3><p>Versioned REST APIs, webhooks, event contracts and controlled partner access.</p><span class="state">PLANNED</span></article></div></section>
+<section class="section" id="operations"><div class="sectionhead"><div><div class="eyebrow">04 / FINANCIAL OPERATIONS</div><h2>Lifecycle control</h2></div><p>Statuses are deliberately distinct. A submitted instruction is not proof of settlement or final receipt.</p></div><div class="grid2">
+<div class="panel"><h3>Payment lifecycle model</h3><div class="sub">Target state machine · illustrative only</div><div class="stack"><div class="stackrow"><span>01 · Payment intent</span><b>Draft / approved</b></div><div class="stackrow"><span>02 · Payment instruction</span><b>Submitted</b></div><div class="stackrow"><span>03 · Provider attempt</span><b>Pending / failed</b></div><div class="stackrow"><span>04 · Provider confirmation</span><b>Accepted / rejected</b></div><div class="stackrow"><span>05 · Settlement evidence</span><b>Settled / returned</b></div><div class="stackrow"><span>06 · Ledger posting</span><b>Posted / reversed</b></div></div></div>
+<div class="panel"><h3>Core financial controls</h3><div class="sub">Non-negotiable design invariants</div><div class="stack"><div class="stackrow"><span>Idempotency</span><b>Required</b></div><div class="stackrow"><span>Double-entry ledger</span><b>Required</b></div><div class="stackrow"><span>Immutable journal history</span><b>Required</b></div><div class="stackrow"><span>Entity-level segregation</span><b>Required</b></div><div class="stackrow"><span>Four-eyes approval</span><b>Policy-driven</b></div><div class="stackrow"><span>Reconciliation evidence</span><b>Required</b></div></div></div></div><div class="callout" style="margin-top:12px"><strong>Preview data notice:</strong> this page contains no live account balances, payment orders, counterparties, exchange rates or transaction history. No payment can be initiated from this interface.</div></section>
+<section class="section" id="governance"><div class="sectionhead"><div><div class="eyebrow">05 / GOVERNANCE & AUTHORITY</div><h2>Unified control. Distributed authority.</h2></div><p>The organizational form remains open. UFI is designed to support federated, centralized and hybrid governance without assuming one legal structure.</p></div><div class="grid2">
+<div class="panel"><h3>Authority model</h3><div class="sub">Illustrative separation of duties</div><div class="stack"><div class="stackrow"><span>UFI platform operator</span><b>Infrastructure & uptime</b></div><div class="stackrow"><span>Network governance</span><b>Shared standards</b></div><div class="stackrow"><span>Holding administrator</span><b>Holding-scoped policies</b></div><div class="stackrow"><span>Entity finance officer</span><b>Entity books & approvals</b></div><div class="stackrow"><span>Payment approver</span><b>Specific authorized action</b></div><div class="stackrow"><span>Auditor / reviewer</span><b>Read-only evidence access</b></div></div></div>
+<div class="panel"><h3>JARVISER governance boundary</h3><div class="sub">AI as analytical support — never an autonomous financial authority</div><p class="muted" style="font-size:12px">JARVISER may classify documents, reconcile candidate records, flag anomalies, forecast cash needs and prepare recommendations. It cannot approve its own recommendations, sign instructions, change beneficiary details, bypass policy, or move money.</p><div class="callout"><strong>Human approval required:</strong> payment release, beneficiary changes, credit decisions, capital allocation, account access and policy overrides remain with explicitly authorized humans.</div></div></div></section>
+<section class="section" id="architecture"><div class="sectionhead"><div><div class="eyebrow">06 / SYSTEM ARCHITECTURE</div><h2>Layered, modular, provider-neutral</h2></div><p>Start with a modular monolith and strict domain boundaries. Split services only when scale, regulation or operational isolation requires it.</p></div>
+<div class="architecture"><div class="layer primary"><strong>TRAMPILLERA UFI CORE / COMMAND & CONTROL</strong><small>Identity · governance · policies · orchestration · audit · consolidated visibility</small></div><div class="connector">↓</div>
+<div class="layerrow"><div class="layer"><strong>HOLDING DOMAIN A</strong><small>Entity registry · ledger · budgets</small></div><div class="layer"><strong>HOLDING DOMAIN B</strong><small>Entity registry · ledger · budgets</small></div><div class="layer"><strong>JOINT VENTURES</strong><small>Contract-scoped books</small></div><div class="layer"><strong>PROJECT ENTITIES</strong><small>Ring-fenced operations</small></div></div><div class="connector">↓</div><div class="layer"><strong>SHARED FINANCIAL SERVICES</strong><small>Payments · receivables · payables · treasury · clearing · reconciliation · reporting</small></div><div class="connector">↓</div><div class="layer"><strong>PROVIDER ABSTRACTION & ADAPTERS</strong><small>Normalized contracts · idempotency · retries · webhooks · provider evidence</small></div><div class="connector">↓</div><div class="layer"><strong>EXTERNAL REGULATED INSTITUTIONS</strong><small>Banks · licensed PSPs · e-money institutions · card networks · FX providers · custodians</small></div></div>
+<div class="panel" style="margin-top:12px"><h3>Proposed technical foundation</h3><div class="sub">Subject to implementation audit and deployment constraints</div><div class="tablewrap"><table><thead><tr><th>Area</th><th>Initial direction</th><th>Boundary</th></tr></thead><tbody><tr><td>Application</td><td>TypeScript / Node.js modular monolith</td><td>Domain modules with explicit contracts</td></tr><tr><td>Data</td><td>PostgreSQL</td><td>Entity-scoped records and immutable journal</td></tr><tr><td>API</td><td>REST / OpenAPI + signed webhooks</td><td>Versioned, idempotent, permission checked</td></tr><tr><td>Identity</td><td>OIDC, MFA, RBAC + ABAC</td><td>Least privilege and scoped delegation</td></tr><tr><td>Events</td><td>Transactional outbox; queue when needed</td><td>At-least-once delivery with deduplication</td></tr><tr><td>Observability</td><td>Structured logs, metrics, traces</td><td>No secrets or unnecessary payment data in logs</td></tr></tbody></table></div></div></section>
+<section class="section" id="roadmap"><div class="sectionhead"><div><div class="eyebrow">07 / DELIVERY ROADMAP</div><h2>From architecture to controlled operations</h2></div><p>Progression is evidence-gated. A visible screen is not proof of a working integration.</p></div>
+<div class="tablewrap panel"><table><thead><tr><th>Stage</th><th>Scope</th><th>Exit evidence</th><th>State</th></tr></thead><tbody><tr><td><code>M0 · Foundation</code></td><td>Domain model, entity boundaries, identity, audit, architecture docs</td><td>Reviewed specification and threat model</td><td><span class="tag active">CURRENT PREVIEW</span></td></tr><tr><td><code>M1 · Core Operations</code></td><td>Entity registry, approval workflow, receivables/payables records</td><td>Automated tests and role-boundary tests</td><td><span class="tag">PLANNED</span></td></tr><tr><td><code>M2 · Ledger</code></td><td>Double-entry journals, periods, reversals, reconciliation</td><td>Invariant tests and audit replay</td><td><span class="tag">PLANNED</span></td></tr><tr><td><code>M3 · Provider Sandbox</code></td><td>Adapter contracts, sandbox credentials, signed webhooks</td><td>Provider sandbox evidence; no production funds</td><td><span class="tag">PLANNED</span></td></tr><tr><td><code>M4 · Controlled Pilot</code></td><td>One legal entity, one licensed provider, strict limits</td><td>Legal/compliance approval and reconciled pilot</td><td><span class="tag">GATED</span></td></tr><tr><td><code>M5 · Network Expansion</code></td><td>Multi-holding workflows, treasury and external participants</td><td>Independent controls, resilience and operational audit</td><td><span class="tag">FUTURE</span></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><div><div class="eyebrow">08 / OPERATOR DESK</div><h2>Preview tools</h2></div><p>These controls work locally in this browser. They do not call banks, create payments or change production data.</p></div><div class="panel"><div class="actions"><button class="action primary" id="exportBtn">Export architecture snapshot</button><button class="action" id="reviewBtn">Prepare review note</button><button class="action" id="topBtn">Back to top ↑</button></div><p class="muted" style="font-size:10px;margin:12px 0 0">Export contains illustrative module and participant labels, with a DEMO / NOT VERIFIED data marker.</p></div></section>
+<footer class="footer"><span>TRAMPILLERA UFI · MULTI-HOLDING FINANCIAL OPERATING SYSTEM · v0.1</span><span>NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.</span><span>ARCHITECTURE PREVIEW · NOT A BANK · NO PAYMENT EXECUTION</span></footer>
 </main>
+<div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
+<div class="modalback hidden" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">Architecture review note</h3><p>Draft note for the next UFI design review. This is not submitted anywhere.</p><textarea id="reviewText">TRAMPILLERA UFI — review focus
+1. Confirm the participant and legal-entity model.
+2. Define governance and delegated authority.
+3. Specify entity-scoped ledger and intercompany rules.
+4. Review OpenReceive / PAY LAB adapter boundaries.
+5. Keep all external payment execution disabled until sandbox and compliance gates are passed.</textarea><div class="modalfoot"><button class="action" id="closeModal">Close</button><button class="action primary" id="copyNote">Copy note</button></div></div></div>
 <script>
-const translations={
-en:{brandSub:"GLOBAL ECONOMIC ATLAS & CAPITAL OPERATIONS",themeDay:"Day",themeNight:"Night",menu:"Menu & navigation",navHome:"Home",navAtlas:"Atlas",navCapital:"Capital",navOpportunities:"Opportunities",navProjects:"Projects",navMarkets:"Markets",navJarviser:"JARVISER",navRegistry:"Registry",tickerLead:"BUILD CAPITAL. CREATE SYSTEMS. EXPAND ECOSYSTEMS.",tickerStatus:"Editorial preview · Operational data not connected",heroKicker:"A FEDERATED BUSINESS OPERATING ENVIRONMENT",heroTitle:"Capital is not only money.<br>It is the ability to <em>build.</em>",heroCopy:"An independent environment for discovering opportunities, developing businesses, connecting resources and building durable economic ecosystems — one verified step at a time.",exploreAtlas:"Explore the atlas ↗",viewOpportunities:"View opportunities",briefTitle:"The capital brief",briefCopy:"A transparent view of the system as it is — separating verified operations from plans, estimates and research.",capitalLedger:"Capital ledger",revenueSources:"Revenue sources",projectsTracked:"Projects tracked",jarviserCore:"JARVISER core",notConnected:"Not connected",registryPending:"Registry pending",analysisMode:"Analysis mode",spatialIntelligence:"SPATIAL INTELLIGENCE",atlasTitle:"The global economic atlas",atlasIntro:"A geographic index of regions, business initiatives, infrastructure, partners and development pathways.",mapCaption:"Illustrative network topology · not live location data",atlasSideTitle:"Regions in focus",atlasSideCopy:"The atlas distinguishes current presence, research areas and prospective expansion.",researchFocus:"Research focus",projectContext:"Project context",digitalOperations:"Digital operations",resourceManagement:"RESOURCE MANAGEMENT",capitalTitle:"Capital & asset control",capitalIntro:"A wallet-oriented, auditable resource model. No invented balances, no automatic transfers, no hidden custody.",ledgerTitle:"Capital ledger",ledgerCopy:"Incoming revenue, operating costs, available resources and evidence-linked transaction records.",openRegistry:"Open registry ↗",walletTitle:"Wallet infrastructure",walletCopy:"Wallet integration readiness, custody boundaries, signer policies and transaction verification.",integrationNotConfigured:"Integration not configured",reinvestmentTitle:"Reinvestment planning",reinvestmentCopy:"Scenario modelling for funding products, projects, infrastructure and gradual expansion.",exploreScenarios:"Explore scenarios ↗",marketDiscovery:"MARKET DISCOVERY",opportunitiesTitle:"Opportunity intelligence",opportunitiesIntro:"Research, evidence and human review turn a lead into a development decision.",oppOneTitle:"Regional business opportunities",oppOneCopy:"Local demand, supply gaps, commercial services and potential operating partners.",oppTwoTitle:"Infrastructure & industrial projects",oppTwoCopy:"Water, energy, logistics, production and circular-economy initiatives.",oppThreeTitle:"Digital products & services",oppThreeCopy:"Software, media, AI-enabled services, licensing and digital distribution.",opportunityQuote:"An opportunity is not an asset until its assumptions, counterparties and evidence have been examined.",developmentPortfolio:"DEVELOPMENT PORTFOLIO",projectsTitle:"Projects & ecosystem expansion",projectsIntro:"A connected portfolio, developed in stages and funded only against available, authorized resources.",mediaCopy:"Independent media platform with specialized editorial and industry directions.",visitPlatform:"Visit platform ↗",worldsCopy:"Physical-first world building, printable maps, tabletop scenarios and creative tools.",exploreProject:"Explore project ↗",jarviserCopy:"AI orchestration, research assistance, scenario analysis and evidence-aware workflows.",viewArchitecture:"View architecture ↗",marketContext:"MARKET CONTEXT",marketsTitle:"Markets & regional intelligence",marketsIntro:"Market information is research context — not a claim of active presence, a signed partnership or a verified investment opportunity.",marketBalkans:"Western Balkans",marketBalkansCopy:"Regional economic research, municipal initiatives, services and cross-border opportunities.",marketNordic:"Nordic markets",marketNordicCopy:"Industrial capability, digital services, sustainability and partnership research.",marketBlackSea:"Black Sea & maritime",marketBlackSeaCopy:"Ports, logistics, water systems and maritime industry intelligence.",marketStandardTitle:"From information to decision",marketStandardCopy:"Each regional brief should identify the source, publication date, parties involved, document evidence, uncertainty and next verification step. Unverified does not mean false.",intelligenceLayer:"INTELLIGENCE LAYER",jarviserTitle:"JARVISER — decision support",jarviserIntro:"An intelligence layer for research, coordination and analysis. Human authority remains explicit.",jarResearchTitle:"Opportunity research",jarResearchCopy:"Collect, compare and structure information from declared sources and project records.",jarAnalysisTitle:"Scenario modelling",jarAnalysisCopy:"Compare assumptions, resource needs, possible outcomes and risk factors.",jarGovernanceTitle:"Approval & audit",jarGovernanceCopy:"Financial actions require explicit human approval, authorization and an auditable record.",evidenceRegistry:"EVIDENCE REGISTRY",registryTitle:"Verification & operational status",registryIntro:"The portal distinguishes published information, working concepts, connected services and verified operations.",colDomain:"Domain",colCurrentState:"Current state",colEvidence:"Evidence / next step",evidenceLedger:"Connect a verified wallet or accounting source",researchStage:"RESEARCH STAGE",evidenceOpp:"Record sources, dates and review outcomes",evidenceProjects:"Populate project records and responsible owners",evidenceJarviser:"Connect approved data sources and access policies",principleDefined:"PRINCIPLE DEFINED",evidenceApproval:"Implement server-side approval and audit workflow",footerCopy:"An independent business operating environment for capital intelligence, opportunity discovery and long-term ecosystem development.",footerExplore:"Explore",footerConnect:"Connect",verificationDesk:"Verification desk",socialNotice:"Social profile links will be activated after official channels are confirmed.",rights:"All rights reserved",footerMotto:"NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS."},
-ru:{brandSub:"ГЛОБАЛЬНЫЙ ЭКОНОМИЧЕСКИЙ АТЛАС И УПРАВЛЕНИЕ КАПИТАЛОМ",themeDay:"День",themeNight:"Ночь",menu:"Меню и навигация",navHome:"Главная",navAtlas:"Атлас",navCapital:"Капитал",navOpportunities:"Возможности",navProjects:"Проекты",navMarkets:"Рынки",navJarviser:"JARVISER",navRegistry:"Реестр",tickerLead:"СОЗДАВАТЬ КАПИТАЛ. СТРОИТЬ СИСТЕМЫ. РАСШИРЯТЬ ЭКОСИСТЕМЫ.",tickerStatus:"Редакционный предпросмотр · Операционные данные не подключены",heroKicker:"ФЕДЕРАТИВНАЯ СРЕДА УПРАВЛЕНИЯ БИЗНЕСОМ",heroTitle:"Капитал — это не только деньги.<br>Это возможность <em>создавать.</em>",heroCopy:"Независимая среда для поиска возможностей, развития бизнеса, объединения ресурсов и построения устойчивых экономических экосистем — шаг за шагом, с проверкой каждого результата.",exploreAtlas:"Открыть атлас ↗",viewOpportunities:"Возможности",briefTitle:"Обзор капитала",briefCopy:"Прозрачное представление системы: подтверждённые операции отделены от планов, оценок и исследований.",capitalLedger:"Реестр капитала",revenueSources:"Источники дохода",projectsTracked:"Проекты в учёте",jarviserCore:"Ядро JARVISER",notConnected:"Не подключено",registryPending:"Реестр ожидает",analysisMode:"Режим аналитики",spatialIntelligence:"ПРОСТРАНСТВЕННАЯ АНАЛИТИКА",atlasTitle:"Глобальный экономический атлас",atlasIntro:"Географический индекс регионов, бизнес-инициатив, инфраструктуры, партнёров и направлений развития.",mapCaption:"Иллюстративная топология сети · не данные геолокации в реальном времени",atlasSideTitle:"Регионы в фокусе",atlasSideCopy:"Атлас различает текущую деятельность, области исследований и возможную экспансию.",researchFocus:"Область исследования",projectContext:"Контекст проектов",digitalOperations:"Цифровые операции",resourceManagement:"УПРАВЛЕНИЕ РЕСУРСАМИ",capitalTitle:"Капитал и контроль активов",capitalIntro:"Модель ресурсов с кошельками и аудитом. Без вымышленных балансов, автоматических переводов и скрытого хранения средств.",ledgerTitle:"Реестр капитала",ledgerCopy:"Поступления, операционные расходы, доступные ресурсы и записи транзакций с подтверждающими данными.",openRegistry:"Открыть реестр ↗",walletTitle:"Кошельковая инфраструктура",walletCopy:"Готовность интеграции кошельков, границы хранения, правила подписания и проверка транзакций.",integrationNotConfigured:"Интеграция не настроена",reinvestmentTitle:"Планирование реинвестирования",reinvestmentCopy:"Моделирование сценариев финансирования продуктов, проектов, инфраструктуры и постепенного расширения.",exploreScenarios:"Сценарии ↗",marketDiscovery:"ПОИСК ВОЗМОЖНОСТЕЙ",opportunitiesTitle:"Аналитика возможностей",opportunitiesIntro:"Исследование, доказательства и человеческая проверка превращают идею в решение о развитии.",oppOneTitle:"Региональные бизнес-возможности",oppOneCopy:"Локальный спрос, дефицит предложения, коммерческие услуги и потенциальные операционные партнёры.",oppTwoTitle:"Инфраструктурные и промышленные проекты",oppTwoCopy:"Вода, энергетика, логистика, производство и циркулярная экономика.",oppThreeTitle:"Цифровые продукты и услуги",oppThreeCopy:"Программное обеспечение, медиа, AI-сервисы, лицензирование и цифровая дистрибуция.",opportunityQuote:"Возможность ещё не актив: сначала нужно проверить предположения, контрагентов и доказательства.",developmentPortfolio:"ПОРТФЕЛЬ РАЗВИТИЯ",projectsTitle:"Проекты и расширение экосистемы",projectsIntro:"Связанный портфель, развиваемый поэтапно и финансируемый только в пределах доступных и разрешённых ресурсов.",mediaCopy:"Независимая медиаплатформа со специализированными редакционными и отраслевыми направлениями.",visitPlatform:"Открыть платформу ↗",worldsCopy:"Физическое конструирование миров, печатные карты, настольные сценарии и творческие инструменты.",exploreProject:"О проекте ↗",jarviserCopy:"Оркестрация AI, исследовательская помощь, анализ сценариев и рабочие процессы с проверкой данных.",viewArchitecture:"Архитектура ↗",marketContext:"РЫНОЧНЫЙ КОНТЕКСТ",marketsTitle:"Рынки и региональная аналитика",marketsIntro:"Рыночная информация — это исследовательский контекст, а не подтверждение присутствия, подписанного партнёрства или проверенной инвестиционной возможности.",marketBalkans:"Западные Балканы",marketBalkansCopy:"Региональные исследования, муниципальные инициативы, услуги и трансграничные возможности.",marketNordic:"Скандинавские рынки",marketNordicCopy:"Промышленный потенциал, цифровые услуги, устойчивое развитие и поиск партнёров.",marketBlackSea:"Чёрное море и морская отрасль",marketBlackSeaCopy:"Порты, логистика, водные системы и аналитика морской промышленности.",marketStandardTitle:"От информации к решению",marketStandardCopy:"Каждая региональная справка должна содержать источник, дату публикации, участников, документальные подтверждения, неопределённость и следующий шаг проверки. Непроверенное не означает ложное.",intelligenceLayer:"ИНТЕЛЛЕКТУАЛЬНЫЙ СЛОЙ",jarviserTitle:"JARVISER — поддержка решений",jarviserIntro:"Интеллектуальный слой для исследований, координации и анализа. Полномочия человека остаются определяющими.",jarResearchTitle:"Исследование возможностей",jarResearchCopy:"Сбор, сравнение и структурирование информации из заявленных источников и реестров проектов.",jarAnalysisTitle:"Моделирование сценариев",jarAnalysisCopy:"Сравнение предположений, потребностей в ресурсах, возможных результатов и факторов риска.",jarGovernanceTitle:"Согласование и аудит",jarGovernanceCopy:"Финансовые действия требуют явного одобрения человека, авторизации и аудируемой записи.",evidenceRegistry:"РЕЕСТР ДОКАЗАТЕЛЬСТВ",registryTitle:"Проверка и операционные статусы",registryIntro:"Портал различает опубликованную информацию, рабочие концепции, подключённые сервисы и подтверждённые операции.",colDomain:"Направление",colCurrentState:"Текущий статус",colEvidence:"Доказательство / следующий шаг",evidenceLedger:"Подключить проверенный кошелёк или источник учёта",researchStage:"СТАДИЯ ИССЛЕДОВАНИЯ",evidenceOpp:"Зафиксировать источники, даты и результаты проверки",evidenceProjects:"Заполнить карточки проектов и ответственных",evidenceJarviser:"Подключить одобренные источники данных и политики доступа",principleDefined:"ПРИНЦИП ОПРЕДЕЛЁН",evidenceApproval:"Реализовать серверное согласование и аудит",footerCopy:"Независимая операционная среда для аналитики капитала, поиска возможностей и долгосрочного развития экосистемы.",footerExplore:"Разделы",footerConnect:"Связь",verificationDesk:"Стол проверки",socialNotice:"Ссылки на социальные сети появятся после подтверждения официальных каналов.",rights:"Все права защищены",footerMotto:"НИКАКОГО ИМИТИРОВАННОГО УСПЕХА. ТОЛЬКО ПРОВЕРЕННЫЕ РЕЗУЛЬТАТЫ."},
-sr:{brandSub:"GLOBALNI EKONOMSKI ATLAS I UPRAVLJANJE KAPITALOM",themeDay:"Dan",themeNight:"Noć",menu:"Meni i navigacija",navHome:"Početna",navAtlas:"Atlas",navCapital:"Kapital",navOpportunities:"Prilike",navProjects:"Projekti",navMarkets:"Tržišta",navJarviser:"JARVISER",navRegistry:"Registar",tickerLead:"GRADIMO KAPITAL. STVARAMO SISTEME. ŠIRIMO EKOSISTEME.",tickerStatus:"Urednički pregled · Operativni podaci nisu povezani",heroKicker:"FEDERATIVNO POSLOVNO OPERATIVNO OKRUŽENJE",heroTitle:"Kapital nije samo novac.<br>To je sposobnost da <em>stvaramo.</em>",heroCopy:"Nezavisno okruženje za otkrivanje prilika, razvoj poslovanja, povezivanje resursa i izgradnju održivih ekonomskih ekosistema — korak po korak, uz proveru svakog rezultata.",exploreAtlas:"Istraži atlas ↗",viewOpportunities:"Pogledaj prilike",briefTitle:"Pregled kapitala",briefCopy:"Transparentan prikaz sistema — potvrđene operacije odvojene su od planova, procena i istraživanja.",capitalLedger:"Knjiga kapitala",revenueSources:"Izvori prihoda",projectsTracked:"Evidentirani projekti",jarviserCore:"JARVISER jezgro",notConnected:"Nije povezano",registryPending:"Registar na čekanju",analysisMode:"Analitički režim",spatialIntelligence:"PROSTORNA INTELIGENCIJA",atlasTitle:"Globalni ekonomski atlas",atlasIntro:"Geografski indeks regiona, poslovnih inicijativa, infrastrukture, partnera i razvojnih pravaca.",mapCaption:"Ilustrativna topologija mreže · nisu podaci o lokaciji uživo",atlasSideTitle:"Region u fokusu",atlasSideCopy:"Atlas razlikuje trenutno prisustvo, istraživačke oblasti i moguću ekspanziju.",researchFocus:"Istraživački fokus",projectContext:"Projektni kontekst",digitalOperations:"Digitalne operacije",resourceManagement:"UPRAVLJANJE RESURSIMA",capitalTitle:"Kapital i kontrola imovine",capitalIntro:"Model resursa sa novčanicima i revizijom. Bez izmišljenih stanja, automatskih transfera i skrivene kontrole sredstava.",ledgerTitle:"Knjiga kapitala",ledgerCopy:"Prihodi, operativni troškovi, raspoloživi resursi i evidencija transakcija sa dokazima.",openRegistry:"Otvori registar ↗",walletTitle:"Infrastruktura novčanika",walletCopy:"Spremnost integracije novčanika, granice čuvanja, pravila potpisivanja i verifikacija transakcija.",integrationNotConfigured:"Integracija nije podešena",reinvestmentTitle:"Planiranje reinvestiranja",reinvestmentCopy:"Modeliranje scenarija finansiranja proizvoda, projekata, infrastrukture i postepenog širenja.",exploreScenarios:"Istraži scenarije ↗",marketDiscovery:"OTKRIVANJE TRŽIŠTA",opportunitiesTitle:"Obaveštajni pregled prilika",opportunitiesIntro:"Istraživanje, dokazi i ljudska provera pretvaraju potencijal u odluku o razvoju.",oppOneTitle:"Regionalne poslovne prilike",oppOneCopy:"Lokalna potražnja, nedostaci ponude, komercijalne usluge i potencijalni operativni partneri.",oppTwoTitle:"Infrastrukturni i industrijski projekti",oppTwoCopy:"Voda, energija, logistika, proizvodnja i cirkularna ekonomija.",oppThreeTitle:"Digitalni proizvodi i usluge",oppThreeCopy:"Softver, mediji, AI usluge, licence i digitalna distribucija.",opportunityQuote:"Prilika nije imovina dok se ne provere pretpostavke, partneri i dokazi.",developmentPortfolio:"RAZVOJNI PORTFOLIO",projectsTitle:"Projekti i širenje ekosistema",projectsIntro:"Povezan portfolio koji se razvija u fazama i finansira samo iz raspoloživih i odobrenih resursa.",mediaCopy:"Nezavisna medijska platforma sa specijalizovanim uredničkim i industrijskim pravcima.",visitPlatform:"Poseti platformu ↗",worldsCopy:"Fizičko oblikovanje svetova, mape za štampu, društvene scenarije i kreativni alati.",exploreProject:"Istraži projekat ↗",jarviserCopy:"AI orkestracija, istraživačka podrška, analiza scenarija i radni tokovi sa proverom dokaza.",viewArchitecture:"Pogledaj arhitekturu ↗",marketContext:"TRŽIŠNI KONTEKST",marketsTitle:"Tržišta i regionalna inteligencija",marketsIntro:"Tržišne informacije su istraživački kontekst — ne potvrda prisustva, potpisanog partnerstva ili proverene investicione prilike.",marketBalkans:"Zapadni Balkan",marketBalkansCopy:"Regionalna istraživanja, opštinske inicijative, usluge i prekogranične prilike.",marketNordic:"Nordijska tržišta",marketNordicCopy:"Industrijski kapaciteti, digitalne usluge, održivost i istraživanje partnerstava.",marketBlackSea:"Crno more i pomorstvo",marketBlackSeaCopy:"Luke, logistika, vodni sistemi i pomorska industrijska inteligencija.",marketStandardTitle:"Od informacije do odluke",marketStandardCopy:"Svaki regionalni izveštaj treba da navede izvor, datum objave, uključene strane, dokumentarne dokaze, neizvesnost i sledeći korak provere. Nepotvrđeno ne znači netačno.",intelligenceLayer:"INTELIGENTNI SLOJ",jarviserTitle:"JARVISER — podrška odlučivanju",jarviserIntro:"Inteligentni sloj za istraživanje, koordinaciju i analizu. Ljudska nadležnost ostaje izričita.",jarResearchTitle:"Istraživanje prilika",jarResearchCopy:"Prikupljanje, poređenje i strukturiranje informacija iz navedenih izvora i projektnih evidencija.",jarAnalysisTitle:"Modeliranje scenarija",jarAnalysisCopy:"Poređenje pretpostavki, potreba za resursima, mogućih ishoda i faktora rizika.",jarGovernanceTitle:"Odobrenje i revizija",jarGovernanceCopy:"Finansijske aktivnosti zahtevaju izričito ljudsko odobrenje, autorizaciju i revizijski zapis.",evidenceRegistry:"REGISTAR DOKAZA",registryTitle:"Verifikacija i operativni status",registryIntro:"Portal razlikuje objavljene informacije, radne koncepte, povezane servise i potvrđene operacije.",colDomain:"Oblast",colCurrentState:"Trenutno stanje",colEvidence:"Dokaz / sledeći korak",evidenceLedger:"Povezati verifikovan novčanik ili računovodstveni izvor",researchStage:"FAZA ISTRAŽIVANJA",evidenceOpp:"Zabeležiti izvore, datume i rezultate provere",evidenceProjects:"Uneti projektne zapise i odgovorne osobe",evidenceJarviser:"Povezati odobrene izvore podataka i pravila pristupa",principleDefined:"PRINCIP DEFINISAN",evidenceApproval:"Implementirati serversko odobravanje i revizijski tok",footerCopy:"Nezavisno poslovno operativno okruženje za kapitalnu inteligenciju, otkrivanje prilika i dugoročni razvoj ekosistema.",footerExplore:"Istraži",footerConnect:"Kontakt",verificationDesk:"Sto za verifikaciju",socialNotice:"Veze ka društvenim mrežama biće aktivirane nakon potvrde zvaničnih kanala.",rights:"Sva prava zadržana",footerMotto:"BEZ SIMULIRANOG USPEHA. SAMO PROVERENI REZULTATI."}
-};
-const root=document.documentElement,themeButton=document.getElementById('themeToggle'),themeIcon=document.getElementById('themeIcon'),language=document.getElementById('language');
-function applyTheme(theme){root.dataset.theme=theme;const night=theme==='night';themeButton.querySelector('span').textContent=translations[language.value][night?'themeNight':'themeDay'];themeButton.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');themeIcon.innerHTML=night?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';try{localStorage.setItem('tc-capital-theme',theme)}catch(e){}}
-function applyLanguage(lang){const dict=translations[lang]||translations.en;root.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.innerHTML=dict[key]});try{localStorage.setItem('tc-capital-language',lang)}catch(e){}applyTheme(root.dataset.theme)}
-themeButton.addEventListener('click',()=>applyTheme(root.dataset.theme==='night'?'day':'night'));
-language.addEventListener('change',()=>applyLanguage(language.value));
-const mobileToggle=document.getElementById('mobileToggle'),mainNav=document.getElementById('mainNav');mobileToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');mobileToggle.setAttribute('aria-expanded',String(open))});mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');mobileToggle.setAttribute('aria-expanded','false')}));
-try{const savedTheme=localStorage.getItem('tc-capital-theme');if(savedTheme==='night'||savedTheme==='day')root.dataset.theme=savedTheme;const savedLang=localStorage.getItem('tc-capital-language');if(['en','ru','sr'].includes(savedLang))language.value=savedLang}catch(e){}applyLanguage(language.value);
-</script>
-</body>
-</html>
+(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const notice=message=>{const el=$('#notice');el.textContent=message;el.classList.remove('hidden');clearTimeout(notice.timer);notice.timer=setTimeout(()=>el.classList.add('hidden'),2800)};
+$$('.nav button').forEach(btn=>btn.addEventListener('click',()=>{const target=document.getElementById(btn.dataset.target);if(!target)return;$$('.nav button').forEach(b=>b.classList.toggle('active',b===btn));target.scrollIntoView({behavior:'smooth',block:'start'})}));
+$('#themeBtn').addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';notice('Theme changed locally')});$('#topBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+$('#exportBtn').addEventListener('click',()=>{const rows=[['record_type','name','description','data_status'],['participant','DELFINO NEAPOLITANO','Industrial engineering and water-cleaning robotics','ILLUSTRATIVE_NOT_VERIFIED'],['participant','TRAMPILLERA MEDIA','Media and digital products','ILLUSTRATIVE_NOT_VERIFIED'],['participant','LUXIMMO','Real estate and property intelligence','ILLUSTRATIVE_NOT_VERIFIED'],['participant','NAZA CINEMA','Film and creator platform','ILLUSTRATIVE_NOT_VERIFIED'],['participant','COMMERCE','Trade and commercial operations','ILLUSTRATIVE_NOT_VERIFIED'],...$$('.module').map(x=>['module',x.querySelector('h3').textContent,x.querySelector('p').textContent,'TARGET_CAPABILITY_NOT_IMPLEMENTED'])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='trampillera-ufi-architecture-demo.csv';a.click();URL.revokeObjectURL(url);notice('Illustrative architecture snapshot exported')});
+$('#reviewBtn').addEventListener('click',()=>$('#modal').classList.remove('hidden'));$('#closeModal').addEventListener('click',()=>$('#modal').classList.add('hidden'));$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').classList.add('hidden')});
+$('#copyNote').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#reviewText').value);notice('Review note copied')}catch{$('#reviewText').select();notice('Select and copy the review note manually')}});
+})();
+</script></body></html>
