@@ -56,7 +56,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
 
 <script>
 (() => {
- const owner='trampillera-mona', repo='trampillera', runId='47667445306';
+ const owner='trampillera-mona', repo='trampillera'; let runId='47667445306';
  const api='https://api.github.com/repos/'+owner+'/'+repo+'/actions';
  const stageNames={
   source:['Pin upstream source'],
@@ -93,6 +93,9 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
    const button=el('refresh-status');
    button.disabled=true; button.textContent='Refreshing…';
    try{
+     const latest=await get('/workflows/443120494/runs?branch=feat%2Fsdt5d-math-discovery-lab&per_page=1');
+     const selected=(latest.workflow_runs||[])[0];
+     if(selected) runId=String(selected.id);
      const [runData,jobData,artifactData]=await Promise.all([
        get('/runs/'+runId),
        get('/runs/'+runId+'/jobs?per_page=100'),
@@ -103,7 +106,8 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
      const conclusion=run.conclusion?(' · '+run.conclusion.toUpperCase()):'';
      el('run-state').innerHTML='<i class="dot"></i> '+status+conclusion;
      el('runid').textContent=String(run.run_number?'#'+run.run_number:run.id);
-     el('last-updated').textContent='Live GitHub API · Updated '+new Date().toLocaleString()+' · run '+run.id;
+     el('last-updated').textContent='Live GitHub API · Updated '+new Date().toLocaleString()+' · latest branch run '+run.id;
+     const runLink=document.querySelector('a[href*="/actions/runs/"]'); if(runLink) runLink.href='https://github.com/'+owner+'/'+repo+'/actions/runs/'+run.id;
      for(const key of ['source','environment','compile','axioms','comparator']){
        const names=stageNames[key];
        const stageSteps=steps.filter(s=>names.includes(s.name));
