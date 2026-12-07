@@ -213,15 +213,19 @@
         });
         const playFor = Math.min(video.duration, TARGET_SECONDS - recordedSeconds);
         fitCanvas(ctx, video, canvas);
-        const draw = () => { if (!video.paused && !video.ended) { fitCanvas(ctx, video, canvas); requestAnimationFrame(draw); } };
-        await new Promise(async (resolve, reject) => {
+        await new Promise((resolve, reject) => {
           let finished = false;
           const finish = () => { if (finished) return; finished = true; video.ontimeupdate = null; video.onended = null; resolve(); };
+          const draw = () => {
+            if (finished || video.paused || video.ended) return;
+            fitCanvas(ctx, video, canvas);
+            if (video.currentTime >= playFor) { video.pause(); finish(); return; }
+            requestAnimationFrame(draw);
+          };
           video.onended = finish;
           video.ontimeupdate = () => { if (video.currentTime >= playFor) { video.pause(); finish(); } };
           video.onerror = () => reject(new Error("Playback failed in scene " + (i + 1) + "."));
-          try { await video.play(); requestAnimationFrame(draw); }
-          catch (error) { reject(error); }
+          video.play().then(() => requestAnimationFrame(draw)).catch(reject);
         });
         recordedSeconds += Math.min(playFor, video.currentTime || playFor);
         video.pause(); video.removeAttribute("src"); video.load();
