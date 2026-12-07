@@ -388,6 +388,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <div class="scene-studio-grid">
   <div>
    <div class="field"><label>Starting image · PNG / JPG / WebP · max 8 MB</label><input id="sceneImageInput" type="file" accept="image/png,image/jpeg,image/webp"></div>
+   <div class="aquarelle-dropzone" id="sceneImageDropZone" tabindex="0" role="button" aria-label="Drop or choose a starting image"> <strong>Drop image here</strong><span>Drag an image from your desktop, or click to browse</span></div>
    <div id="sceneSourcePreview"><span class="video-note">No starting image selected</span></div>
    <div class="field"><label>Motion prompt</label><textarea id="sceneMotionPrompt" rows="5" placeholder="Describe what moves, what stays consistent, camera movement, lens, lighting, atmosphere and cinematic pacing…"></textarea></div>
    <div class="field"><label>Clip duration</label><select id="sceneVideoDuration"><option value="3.5">3.5 seconds · recommended first test</option><option value="4">4 seconds</option><option value="4.5">4.5 seconds</option></select></div>
@@ -405,11 +406,11 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
   </div>
  </div>
  <div id="sceneStudioStatus" class="notice" style="margin-top:14px">Waiting for input.</div>
- <p class="video-note">The generated video and dialogue WAV are separate deliverables in this first integration. Add the WAV to Audio 1 in Video Studio and align it to the shot. Automatic lip-sync and final MP4 muxing are later milestones, not claimed as active yet.</p>
+ <p class="video-note">The generated video and dialogue WAV are separate deliverables. Use Character Performance · Lip Sync below to create a new lip-synced video. Final multi-character speaker-to-face assignment and full timeline editing remain separate production steps.</p>
 </div>
 
 <style>
-.lipsync-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lipsync-result{margin-top:12px}.lipsync-result video{width:100%;max-height:440px;background:#090a0d;border-radius:10px}.lipsync-status{padding:10px 12px;border-left:2px solid #8f7acb;background:#f2effa;border-radius:0 9px 9px 0;font-size:11px;line-height:1.6;color:#4b4560}body[data-theme="dark"] .lipsync-status{background:#252331;color:#d4cbed}@media(max-width:800px){.lipsync-grid{grid-template-columns:1fr}}
+.aquarelle-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:82px;margin:8px 0 12px;padding:14px;border:2px dashed #bcb2d7;border-radius:12px;background:#f8f6fd;color:#51476b;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.aquarelle-dropzone strong{font-size:12px}.aquarelle-dropzone span{font-size:10px;color:#777087}.aquarelle-dropzone.is-dragover{border-color:#8064c5;background:#eee8fb;box-shadow:inset 0 0 0 1px #8064c5}body[data-theme="dark"] .aquarelle-dropzone{background:#20232b;border-color:#57506d;color:#e4def5}body[data-theme="dark"] .aquarelle-dropzone.is-dragover{background:#302744;border-color:#b59ae8}.lipsync-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lipsync-result{margin-top:12px}.lipsync-result video{width:100%;max-height:440px;background:#090a0d;border-radius:10px}.lipsync-status{padding:10px 12px;border-left:2px solid #8f7acb;background:#f2effa;border-radius:0 9px 9px 0;font-size:11px;line-height:1.6;color:#4b4560}body[data-theme="dark"] .lipsync-status{background:#252331;color:#d4cbed}@media(max-width:800px){.lipsync-grid{grid-template-columns:1fr}}
 </style>
 <div class="card" id="characterPerformancePanel" style="margin-top:15px">
  <div class="cardhead"><h2>Character Performance · Lip Sync</h2><span class="tag">MUSETALK 1.5 · EXPERIMENTAL</span></div>
@@ -417,6 +418,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <div class="lipsync-grid">
   <div>
    <div class="field"><label>Reference image or video · JPG / PNG / MP4 / MOV</label><input id="lipSyncMediaInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,video/x-matroska"></div>
+   <div class="aquarelle-dropzone" id="lipSyncMediaDropZone" tabindex="0" role="button" aria-label="Drop reference image or video"><strong>Drop image or video here</strong><span>Drag a file from your desktop, or click to browse</span></div>
    <div class="field"><label>Driving dialogue · WAV / MP3 / M4A</label><input id="lipSyncAudioInput" type="file" accept="audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/*"></div>
    <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="lipSyncExternalConsent" type="checkbox" style="margin-top:2px"> I approve sending this reference media and dialogue audio to the public MuseTalk Hugging Face Space. I have permission to use both files.</label>
    <div class="actions" style="margin-top:12px"><button class="btn primary" id="lipSyncGenerate">Generate Lip-Synced Scene</button></div>
