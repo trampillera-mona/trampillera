@@ -379,6 +379,34 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <div class="field"><label>Studio access token · stored in this browser tab only</label><input id="generationAccessToken" type="password" autocomplete="off" placeholder="Enter the access token configured in Render"></div>
  <p class="video-note">Provider credentials remain on Render. Never paste a provider API key here. The studio access token is a separate gate for this workspace.</p>
 </div>
+<style>
+.scene-studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.scene-dialogue-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:9px;align-items:end;padding:12px;margin:9px 0;background:#f7f5fc;border:1px solid #e2deed;border-radius:12px}.scene-line-text textarea{min-height:46px}#sceneSourcePreview{min-height:110px;display:grid;place-items:center;background:#f7f5fc;border:1px dashed #d8d2e8;border-radius:12px;padding:10px}body[data-theme="dark"] .scene-dialogue-row,body[data-theme="dark"] #sceneSourcePreview{background:#20232b;border-color:#3b3e48}@media(max-width:800px){.scene-studio-grid{grid-template-columns:1fr}.scene-dialogue-row{grid-template-columns:1fr 1fr}.scene-line-text{grid-column:1/-1}}
+</style>
+<div class="card" id="sceneStudioPanel" style="margin-top:15px">
+ <div class="cardhead"><h2>Image → Video + Character Voice</h2><span class="tag">SCENE PRODUCTION · BETA</span></div>
+ <p class="sectiondesc">Create a moving shot from a still image and a text motion prompt. Build character dialogue or narration as a separate WAV track. Both engines use public Hugging Face infrastructure; queues and availability are not guaranteed.</p>
+ <div class="scene-studio-grid">
+  <div>
+   <div class="field"><label>Starting image · PNG / JPG / WebP · max 8 MB</label><input id="sceneImageInput" type="file" accept="image/png,image/jpeg,image/webp"></div>
+   <div id="sceneSourcePreview"><span class="video-note">No starting image selected</span></div>
+   <div class="field"><label>Motion prompt</label><textarea id="sceneMotionPrompt" rows="5" placeholder="Describe what moves, what stays consistent, camera movement, lens, lighting, atmosphere and cinematic pacing…"></textarea></div>
+   <div class="field"><label>Clip duration</label><select id="sceneVideoDuration"><option value="3.5">3.5 seconds · recommended first test</option><option value="4">4 seconds</option><option value="4.5">4.5 seconds</option></select></div>
+   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="sceneExternalConsent" type="checkbox" style="margin-top:2px"> I approve sending this image and prompt to the public Hugging Face Space. Do not use private or sensitive images.</label>
+   <div class="actions" style="margin-top:12px"><button class="btn primary" id="sceneGenerateVideo">Generate Video from Image</button></div>
+   <div id="sceneVideoResult" style="margin-top:12px"></div>
+  </div>
+  <div>
+   <div class="cardhead"><h2>Scene voices & dialogue</h2><span class="tag">KOKORO TTS</span></div>
+   <p class="video-note">Assign a distinct voice to each character or narrator. Lines are synthesized separately and assembled into one WAV with short pauses.</p>
+   <div id="sceneDialogueRows"></div>
+   <div class="field"><label>Speaking speed</label><select id="sceneVoiceSpeed"><option value="0.9">Slow · 0.9×</option><option value="1" selected>Natural · 1.0×</option><option value="1.1">Fast · 1.1×</option></select></div>
+   <div class="actions"><button class="btn" id="sceneAddDialogue">＋ Add character line</button><button class="btn primary" id="sceneGenerateVoice">Generate Scene Voices</button></div>
+   <div id="sceneDialogueResult" style="margin-top:12px"></div>
+  </div>
+ </div>
+ <div id="sceneStudioStatus" class="notice" style="margin-top:14px">Waiting for input.</div>
+ <p class="video-note">The generated video and dialogue WAV are separate deliverables in this first integration. Add the WAV to Audio 1 in Video Studio and align it to the shot. Automatic lip-sync and final MP4 muxing are later milestones, not claimed as active yet.</p>
+</div>
 <div class="grid" style="margin-top:15px">
  <article class="card span6">
   <div class="cardhead"><h2>Text to Image</h2><span class="tag off" id="imageEngineState">CHECKING</span></div>
@@ -696,6 +724,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/media-vault.js" defer></script>
 <script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/generation-studio.js" defer></script>
+<script src="/aquarelle/scene-generation-studio.js" defer></script>
 <script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>
