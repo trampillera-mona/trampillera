@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/toce/task.v1.json",
+  "title": "TOCE Task Manifest v1",
+  "type": "object",
+  "required": [
+    "data_class"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "data_class": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,39}$"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "allowed_regions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    }
+  },
+  "additionalProperties": true
+}

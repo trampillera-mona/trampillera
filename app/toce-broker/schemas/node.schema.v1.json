@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/toce/node.v1.json",
+  "title": "TOCE Compute Node Manifest v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "node_id",
+    "provider_id",
+    "region",
+    "capabilities",
+    "accepted_data_classes",
+    "explicit_opt_in",
+    "isolation_attested",
+    "verification_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "accepted_data_classes": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{0,39}$"
+      }
+    },
+    "explicit_opt_in": {
+      "type": "boolean"
+    },
+    "isolation_attested": {
+      "type": "boolean"
+    },
+    "verification_status": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,39}$"
+    },
+    "last_heartbeat_ms": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_uri": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

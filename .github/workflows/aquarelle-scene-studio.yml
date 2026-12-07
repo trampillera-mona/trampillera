@@ -3,7 +3,12 @@ name: AQUARELLE Scene Studio Checks
 on:
   push:
     branches:
-      - feat/aquarelle-scene-generation-studio
+      - docs/aquarelle-federated-media-compute-architecture-v1
+    paths:
+      - "app/public/aquarelle/**"
+      - "app/jarviser-architect-service/**"
+      - "scripts/check-aquarelle-scene-studio.mjs"
+      - ".github/workflows/aquarelle-scene-studio.yml"
   pull_request:
     branches:
       - feat/aquarelle-louis-atelje-integration

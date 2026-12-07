@@ -1,0 +1,33 @@
+name: AQUARELLE TOCE Contract Tests
+
+on:
+  pull_request:
+    paths:
+      - "app/toce-broker/**"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-toce-contract-tests.yml"
+  push:
+    branches:
+      - "docs/aquarelle-federated-media-compute-architecture-v1"
+    paths:
+      - "app/toce-broker/**"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-toce-contract-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  toce-contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run TOCE contract tests
+        working-directory: app
+        run: npm run test:toce
