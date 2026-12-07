@@ -35,3 +35,11 @@ test("catalogues retain separate source, runtime and compute dimensions",()=>{
   assert.ok(MODEL_PROFILES.every(model=>model.sources.length&&model.runtimes.length));
   assert.ok(COMPUTE_ROUTES.some(route=>route.id==="kaggle"));
 });
+
+test("every candidate remains explicitly unverified until a real benchmark is recorded",()=>{
+  const result=enumerateCombinations({modality:"video",includePaid:true});
+  assert.ok(result.combinations.length>0);
+  assert.ok(result.combinations.every(item=>item.status==="UNVERIFIED"));
+  assert.ok(result.combinations.every(item=>item.modelEvidence==="MODEL_PROFILE_NOT_RUNTIME_VERIFIED"));
+  assert.ok(result.combinations.every(item=>item.quantizationEvidence==="COMPATIBILITY_NOT_VERIFIED"));
+});
