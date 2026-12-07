@@ -7,9 +7,9 @@ const recentRequests = new Map();
 const MAX_JOBS = 80;
 const MAX_PROMPT = 8000;
 const MAX_OUTPUT_BYTES = 200 * 1024 * 1024;
-const OUTPUT_HOST = /(^|\\.)replicate\\.delivery$/i;
+const OUTPUT_HOST = /(^|\.)replicate\.delivery$/i;
 const clean = (v, n = 200) => typeof v === "string" ? v.trim().slice(0, n) : "";
-const safeModel = v => /^[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*$/i.test(v || "");
+const safeModel = v => /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9._-]*$/i.test(v || "");
 const modelFor = kind => clean(kind === "image" ? process.env.AQUARELLE_IMAGE_MODEL : process.env.AQUARELLE_VIDEO_MODEL, 160);
 const token = () => process.env.AQUARELLE_REPLICATE_API_TOKEN || "";
 const gate = () => process.env.AQUARELLE_GENERATION_ACCESS_TOKEN || "";
@@ -32,7 +32,7 @@ function snapshot() {
   };
 }
 function authorize(req,res,next) {
-  const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+  const supplied=String(req.get("authorization")||"").replace(/^Bearer\s+/i,"");
   if(!gate()||!safeEqual(supplied,gate())) return res.status(401).json({error:"Generation access is not authorized. Check the studio access token in Render and this browser session."});
   next();
 }
@@ -68,7 +68,7 @@ async function fetchOutput(url) {
     if(!response.ok||!response.body) throw new Error("Could not retrieve the generated output.");
     if(Number(response.headers.get("content-length")||0)>MAX_OUTPUT_BYTES) throw new Error("Generated output exceeds the 200 MB import limit.");
     const type=String(response.headers.get("content-type")||"").split(";")[0].toLowerCase();
-    if(!/^(image|video)\\//.test(type)) throw new Error("Provider returned an unsupported media type.");
+    if(!/^(image|video)\//.test(type)) throw new Error("Provider returned an unsupported media type.");
     return {response,type};
   }
   throw new Error("Provider output redirected too many times.");
