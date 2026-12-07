@@ -44,7 +44,7 @@
   }
   async function loadGradio() {
     say("Connecting to the public Wan 2.2 image-to-video engine…");
-    const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@1.15.0/dist/index.min.js");
+    const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@2.8.0/dist/index.min.js");
     return { Client, handle_file };
   }
   async function generateVideo() {
