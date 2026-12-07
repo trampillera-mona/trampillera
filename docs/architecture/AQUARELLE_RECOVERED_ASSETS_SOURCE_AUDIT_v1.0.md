@@ -364,3 +364,18 @@ Added `app/toce-broker/tests/olamaq-capability-bridge.test.js` and included it i
 **Verification:** TOCE + schema + bridge + OLAMAQ normalizer compatibility workflow `47855276760` — **PASS**; Scene Studio integration workflow `47855276748` — **PASS**, both on commit `0cd06b13a4440fdb6c1341e94707e8e84a33b0c2`. Combined TOCE suite: 49 test cases.
 
 **Boundary:** This proves compatibility with the pinned OLAMAQ v0.6 source snapshot, not that the isolated OLAMAQ branch is deployed or live-integrated. No provider calls, probes, dispatch, spend, Render deployment or production merge.
+
+
+## 11. A1.5 — Live HTTP socket contract (CI passed)
+
+Added `app/toce-broker/tests/http-socket.test.js` using Node's built-in HTTP server and a real TCP socket to exercise the production `handleDryRunRequest` handler:
+
+- malformed task returns structured HTTP 400 with field-level validation details;
+- valid task/offer returns HTTP 200 and a DRY_RUN response with dispatch and spend flags false;
+- empty offers return no selected candidate and no fabricated capacity.
+
+The tests use an ephemeral loopback port and no third-party HTTP test dependency. They do **not** start the production Express router; the production Express route remains unchanged and is still covered by syntax/integration checks. This distinction is intentional and recorded.
+
+**Verification:** TOCE contract workflow `47855508593` — **PASS**; Scene Studio integration workflow `47855508569` — **PASS**, both on commit `8117b496322ba98499fd22f4fc61b6ce79086ddb`. Combined TOCE suite: 52 test cases.
+
+**A1/A2 status:** dry-run validation, versioned manifest contracts, read-only OLAMAQ capability bridge, pinned OLAMAQ v0.6 normalizer compatibility and handler socket contract all have passing CI evidence. This remains a review branch: no Render deployment, provider connection, live execution, payment, production merge or production branch change.
