@@ -245,7 +245,7 @@ This audit did not:
 
 ## 9. Implementation and verification log
 
-### A1.1 — TOCE dry-run contract tests (in progress)
+### A1.1 — TOCE dry-run contract tests (CI passed)
 
 Changes added on this documentation / integration branch:
 
@@ -254,13 +254,21 @@ Changes added on this documentation / integration branch:
 - `.github/workflows/aquarelle-toce-contract-tests.yml` — isolated Node.js 22 workflow, triggered by relevant pull-request changes and pushes to this branch.
 - Heartbeat acceptance test uses a 119-second-old heartbeat against a 120-second TTL to avoid a wall-clock boundary race.
 
-**Verification state at this document revision:** GitHub Actions created run `47851348995` for commit `f641e39cf48facd19202346eda41d9fb99ec5690`; status was `queued` at last observation. The tests are therefore **not yet confirmed passing**. Do not label A1.1 complete until the workflow finishes successfully.
+**Verification:** GitHub Actions run `47851536186` completed successfully for commit `7a1cb4f8584549d719ce8b67f6a6307881884577`. The isolated TOCE suite passed. Earlier run `47851424847` exposed a stale Scene Studio assertion: the checker expected the Wan endpoint inside the Kokoro TTS router, although image/video generation is implemented in the separate Replicate generation router. The checker was corrected to verify the actual split (TTS voice allowlist, Replicate provider status, configured credentials, model validation, and explicit external-processing approval). Scene Studio integration checks then passed in run `47851536135` for the same commit. The old failed runs remain in history; the corrected runs are green.
 
 No Render deployment was triggered. No provider connections, credentials, paid execution, dispatch, or spend were enabled.
 
 ### Required next verification steps
 
-1. Confirm the GitHub Actions run completes with a successful conclusion.
-2. If it fails, inspect logs, fix the tests or implementation on this branch, and rerun.
-3. Once CI passes, add negative tests for malformed payloads and strict input validation before considering any API-boundary changes.
-4. Only after review and explicit approval should this branch be merged or deployed to the isolated AQUARELLE Render service.
+1. Add negative tests for malformed payloads and strict input validation before considering any API-boundary changes.
+2. Review the test and scheduler contracts for null/malformed offers and deterministic time handling.
+3. Only after review and explicit approval should this branch be merged or deployed to the isolated AQUARELLE Render service.
+
+
+### A1.1 verification snapshot — 2026-12-07
+
+- TOCE dry-run contract tests: **PASS** — [GitHub Actions run 47851536186](https://github.com/trampillera-mona/trampillera/actions/runs/47851536186).
+- Scene Studio integration checks: **PASS** — [GitHub Actions run 47851536135](https://github.com/trampillera-mona/trampillera/actions/runs/47851536135).
+- Earlier stale-check failure: diagnosed and corrected; retained in Actions history as evidence of the issue and fix.
+- Render: **NOT DEPLOYED**.
+- Provider connections / dispatch / spend: **NOT ENABLED**.
