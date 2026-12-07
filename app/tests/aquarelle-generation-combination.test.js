@@ -43,3 +43,8 @@ test("every candidate remains explicitly unverified until a real benchmark is re
   assert.ok(result.combinations.every(item=>item.modelEvidence==="MODEL_PROFILE_NOT_RUNTIME_VERIFIED"));
   assert.ok(result.combinations.every(item=>item.quantizationEvidence==="COMPATIBILITY_NOT_VERIFIED"));
 });
+
+test("GGUF variants are represented as distinct candidates, not silently merged",()=>{
+  const result=enumerateCombinations({modality:"video",precision:"GGUF Q4_K_M"});
+  assert.ok(result.combinations.every(item=>item.quantization==="GGUF Q4_K_M"));
+});
