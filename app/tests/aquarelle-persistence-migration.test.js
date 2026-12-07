@@ -32,7 +32,7 @@ test("static registry and compute records cannot authorize dispatch or spending"
 });
 
 test("Hugging Face endpoints are excluded from artifact and evidence sources", () => {
-  assert.ok((normalized.match(/huggingface\.co\|hf\.co\|hf\.space/g) || []).length >= 2);
+  assert.ok((normalized.match(/huggingface\.co|hf\.co|hf\.space/g) || []).length >= 2);
 });
 
 test("production assets remain quarantined until all verification gates pass", () => {
