@@ -384,13 +384,13 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <p>JARVISER enumerates combinations across model family, model source, runtime, compute route and quantization. Think of it as a digital combination lock: change one condition and the candidate space is recalculated on the spot. This first release is a deterministic planner, not an AI agent or a provider probe.</p>
  <div class="compute-controls">
   <div class="field"><label>Workload</label><select id="combinationModality"><option value="video" selected>Video generation</option><option value="image">Image generation</option><option value="audio">Audio / speech</option></select></div>
-  <div class="field"><label>Compute route</label><select id="combinationRoute"><option value="ALL">All available route classes</option><option value="kaggle">Kaggle</option><option value="lightning">Lightning AI</option><option value="public-spaces">Public Spaces</option><option value="toce-node">TOCE trusted node</option><option value="replicate">Replicate</option><option value="runpod">RunPod</option><option value="vast">Vast.ai</option><option value="modal">Modal</option><option value="fal">fal.ai</option></select></div>
+  <div class="field"><label>Compute route</label><select id="combinationRoute"><option value="AUTO" selected>JARVISER · Auto-discover optimal route</option><option value="ALL">All catalogue routes</option><option value="kaggle">Kaggle</option><option value="lightning">Lightning AI</option><option value="toce-node">TOCE trusted node</option><option value="replicate">Replicate</option><option value="runpod">RunPod</option><option value="vast">Vast.ai</option><option value="modal">Modal</option><option value="fal">fal.ai</option></select></div>
   <div class="field"><label>Quantization</label><select id="combinationPrecision"><option value="ALL">Try all formats</option><option>FP16</option><option>BF16</option><option>FP8</option><option>INT8</option><option>INT4</option><option>GGUF Q4_K_M</option><option>GGUF Q5_K_M</option><option>GGUF Q8_0</option></select></div>
   <div class="field"><label>Available GPU VRAM</label><select id="combinationVram"><option value="unknown">Unknown / not measured</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
  </div>
  <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 14px"><input type="checkbox" id="combinationIncludePaid" style="margin-top:2px"> Include paid routes in the search list (this does not authorize spending or connect an account)</label>
  <div class="actions"><button class="btn primary" id="combinationSweepRun">Run combination sweep</button><button class="btn" id="combinationSweepExport" disabled>Export sweep JSON</button></div>
- <div id="combinationSweepStatus" class="notice" style="margin-top:13px">Ready. No provider has been contacted. Select constraints and run the local permutation sweep.</div>
+ <div id="combinationSweepStatus" class="notice" style="margin-top:13px">JARVISER will inspect the TOCE registry for verified, opted-in capacity. No provider is contacted by this catalogue view.</div>
  <div id="combinationSweepResults" class="combination-list" style="margin-top:12px"><div class="empty">No combinations enumerated yet.</div></div>
  <p class="video-note" style="margin-top:12px">Important: FP16, BF16, FP8, INT8, INT4 and GGUF are not interchangeable. Compatibility, model-specific VRAM, speed, output quality, licence and actual provider capacity must be verified for each exact model/runtime combination. All entries currently remain UNVERIFIED. Paid routes are excluded by default.</p>
 </article>
@@ -401,7 +401,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
 </style>
 <div class="card" id="sceneStudioPanel" style="margin-top:15px">
  <div class="cardhead"><h2>Image → Video + Character Voice</h2><span class="tag">SCENE PRODUCTION · BETA</span></div>
- <p class="sectiondesc">Create a moving shot from a still image and a text motion prompt. Build character dialogue or narration as a separate WAV track. Both engines use public Hugging Face infrastructure; queues and availability are not guaranteed.</p>
+ <p class="sectiondesc">Create a moving shot from a still image and a text motion prompt. Build character dialogue or narration as a separate WAV track. External generation adapters are disabled pending verified provider discovery. Local media preview remains available.</p>
  <div class="scene-studio-grid">
   <div>
    <div class="field"><label>Starting image · PNG / JPG / WebP · max 8 MB</label><input id="sceneImageInput" type="file" accept="image/png,image/jpeg,image/webp"></div>
@@ -409,7 +409,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
    <div id="sceneSourcePreview"><span class="video-note">No starting image selected</span></div>
    <div class="field"><label>Motion prompt</label><textarea id="sceneMotionPrompt" rows="5" placeholder="Describe what moves, what stays consistent, camera movement, lens, lighting, atmosphere and cinematic pacing…"></textarea></div>
    <div class="field"><label>Clip duration</label><select id="sceneVideoDuration"><option value="3.5">3.5 seconds · recommended first test</option><option value="4">4 seconds</option><option value="4.5">4.5 seconds</option></select></div>
-   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="sceneExternalConsent" type="checkbox" style="margin-top:2px"> I approve sending this image and prompt to the public Hugging Face Space. Do not use private or sensitive images.</label>
+   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="sceneExternalConsent" type="checkbox" style="margin-top:2px"> External generation is disabled. Your image and prompt remain in this browser.</label>
    <div class="actions" style="margin-top:12px"><button class="btn primary" id="sceneGenerateVideo">Generate Video from Image</button></div>
    <div id="sceneVideoResult" style="margin-top:12px"></div>
   </div>
@@ -437,7 +437,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
    <div class="field"><label>Reference image or video · JPG / PNG / MP4 / MOV</label><input id="lipSyncMediaInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,video/x-matroska"></div>
    <div class="aquarelle-dropzone" id="lipSyncMediaDropZone" tabindex="0" role="button" aria-label="Drop reference image or video"><strong>Drop image or video here</strong><span>Drag a file from your desktop, or click to browse</span></div>
    <div class="field"><label>Driving dialogue · WAV / MP3 / M4A</label><input id="lipSyncAudioInput" type="file" accept="audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/*"></div>
-   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="lipSyncExternalConsent" type="checkbox" style="margin-top:2px"> I approve sending this reference media and dialogue audio to the public MuseTalk Hugging Face Space. I have permission to use both files.</label>
+   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="lipSyncExternalConsent" type="checkbox" style="margin-top:2px"> External lip-sync is disabled. Your reference media and audio remain in this browser.</label>
    <div class="actions" style="margin-top:12px"><button class="btn primary" id="lipSyncGenerate">Generate Lip-Synced Scene</button></div>
   </div>
   <div>
