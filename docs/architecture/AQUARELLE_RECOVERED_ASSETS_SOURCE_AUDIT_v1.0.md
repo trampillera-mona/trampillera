@@ -307,5 +307,5 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 ### A1.3 verification snapshot — 2026-12-07
 
 - TOCE dry-run validation, handler and duplicate-ID tests (31 total): **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852273070
-- Scene Studio integration check for the handler refactor: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852223201
+- Scene Studio integration check for the handler refactor: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852291473
 - No Render deployment, provider connection, dispatch, payment or production merge.
