@@ -38,6 +38,7 @@
     if ($("longVideoProgressBar")) $("longVideoProgressBar").style.width = Math.min(100, count / SCENE_COUNT * 100) + "%";
     if ($("longVideoExport")) $("longVideoExport").disabled = busy || count !== SCENE_COUNT || total < 1;
     if ($("longVideoSourceState")) $("longVideoSourceState").textContent = state.sourceFrameId ? "START FRAME SAVED" : "START FRAME REQUIRED";
+    if ($("longVideoDownloadSource")) $("longVideoDownloadSource").disabled = !state.sourceFrameId;
   }
   async function getAsset(id) {
     await window.AquarelleMediaVault.ready();
