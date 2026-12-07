@@ -162,7 +162,7 @@
     await window.AquarelleMediaVault.ready();assets=await window.AquarelleMediaVault.list();
     const data=await readSequence(projectId());clips=(data.clips||[]).map(c=>({...c,track:c.track||"V1",timelineStart:Number.isFinite(c.timelineStart)?c.timelineStart:0}));cues=data.cues||[];
     let cursor=0;clips.filter(c=>c.track==="V1").sort((a,b)=>(a.timelineStart||0)-(b.timelineStart||0)).forEach(c=>{if(!c.timelineStart&&cursor>0)c.timelineStart=cursor;cursor=Math.max(cursor,timelineEnd(c));});
-    selectedClipId=null;renderSources();renderTimeline();renderCues();$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;
+    selectedClipId=null;syncAppearanceOptions();renderSources();renderTimeline();renderCues();$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;
   }
   async function init(){
     try{
