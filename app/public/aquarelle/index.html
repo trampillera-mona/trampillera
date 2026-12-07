@@ -223,6 +223,35 @@ body[data-theme="dark"] .footer{color:#777b84}
 body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line);color:#ddd}
 
 </style>
+
+<style>
+.lv-workbench{margin-top:16px;background:linear-gradient(145deg,#fff,#f5f2ff);border-color:#dcd5f1;color:#28243c}
+.lv-workbench .lv-intro{color:#68647c;line-height:1.65;font-size:12px}
+.lv-workbench .lv-source-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.lv-workbench .lv-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+.lv-scene{min-width:0;background:#fff;border:1px solid #e5e0f2;border-radius:12px;padding:12px}
+.lv-scene-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lv-scene-head b{font-size:10px;letter-spacing:.12em;color:#654bc2}
+.lv-scene-meta,.lv-source{font-size:10px;color:#77758d}
+.lv-source{min-height:28px;margin:8px 0}
+.lv-label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#77758d;margin:7px 0}
+.lv-scene textarea,.lv-workbench textarea{width:100%;border:1px solid #e2dfef;background:#fbfaff;color:#29263d;border-radius:9px;padding:9px;font:11px/1.5 inherit;resize:vertical}
+.lv-scene textarea{min-height:76px}
+.lv-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.lv-workbench .btn{background:#f5f2ff;border-color:#ddd5f3;color:#4d427a;padding:7px 9px;font-size:10px}
+.lv-workbench .btn.primary{background:#7458d5;color:#fff;border:0}
+.lv-workbench .btn:disabled{opacity:.4}
+.lv-upload{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.lv-ready{font-size:10px;color:#16816f;margin:8px 0 4px}
+.lv-download{margin-top:2px}
+.lv-progress{height:7px;background:#e8e4f2;border-radius:10px;overflow:hidden;margin-top:8px}
+.lv-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7be8,#43bfc0);transition:width .2s}
+.lv-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#69647e}
+.lv-stats b{color:#4c3b91}
+.lv-workbench .notice{background:#fff8eb;color:#80613a;border-color:#d69a50}
+@media(max-width:900px){.lv-workbench .lv-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lv-workbench .lv-scenes{grid-template-columns:1fr}.lv-workbench .lv-source-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -401,6 +430,27 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  </article>
 </div>
 <div class="notice" style="margin-top:15px">First release uses a configurable Replicate model adapter. Model input fields differ: optional model-specific JSON can be supplied in Render. Jobs are polled in process memory; a Render restart clears local job tracking. Completed files are imported into this browser's local Media Vault.</div>
+
+<div class="card lv-workbench" id="longVideoWorkbench">
+ <div class="cardhead"><h2>LOUIS · LONG VIDEO WORKBENCH</h2><span class="tag">FREE / LOCAL · 60 SEC TARGET</span></div>
+ <p class="lv-intro">Build a longer film from short image-to-video clips. Generate each clip manually with the free public NiftyVid workspace, import it here, extract its final frame, and use that frame as the next scene's image input. No paid API, provider key or automatic external request is used by this workbench.</p>
+ <div class="field"><label>Master scenario · creative brief</label><textarea id="longVideoScenario" rows="3" placeholder="Paste the complete story, action, characters, setting, visual style and ending. LOUIS can turn it into 15 connected scene prompts in chat."></textarea></div>
+ <div class="lv-source-grid">
+  <div class="field"><label>Starting image · scene 01</label><input id="longVideoStartImage" type="file" accept="image/*"><small id="longVideoSourceState" class="lv-scene-meta">START FRAME REQUIRED</small></div>
+  <div class="actions"><button class="btn" id="longVideoDownloadSource" disabled>Download start frame</button><button class="btn primary" id="longVideoOpenGenerator">Open free NiftyVid</button></div>
+ </div>
+ <div class="notice">Continuity workflow: use the starting image for scene 01. After importing a clip, extract its last frame and download it for the next generation. Repeat scene by scene. You must manually upload the image and prompt to NiftyVid; AQUARELLE does not send files to that site.</div>
+ <div class="cardhead" style="margin-top:17px"><h2>15 connected scenes</h2><button class="btn" id="longVideoReset">Reset plan</button></div>
+ <div class="lv-stats"><span id="longVideoProgress">0 / 15 clips imported</span><span>Measured duration: <b id="longVideoDuration">0.0 / 60 sec</b></span></div>
+ <div class="lv-progress"><i id="longVideoProgressBar"></i></div>
+ <div class="lv-scenes" id="longVideoScenes"></div>
+ <div class="cardhead" style="margin-top:17px"><h2>Assemble local sequence</h2><span class="tag">BROWSER RECORDING · WEBM</span></div>
+ <p class="lv-intro">When all 15 clips are imported, AQUARELLE can play them in order and record the sequence locally as WebM at 854×480. Source audio is included when the browser supports audio capture. This is a real-time browser recording, not a lossless MP4 render; performance depends on the computer and source codecs.</p>
+ <div class="actions"><button class="btn primary" id="longVideoExport" disabled>Assemble 60-second sequence · WebM</button></div>
+ <p id="longVideoStatus" class="lv-intro" style="margin-top:10px">Waiting for the starting image and scene clips.</p>
+ <p id="longVideoResult" class="lv-intro"></p>
+ <p class="lv-intro">Local-only storage: imported media remains in this browser's IndexedDB Media Vault. The existing 200 MB per-file limit applies. The public generator may queue, change limits or become unavailable; no free service uptime is guaranteed.</p>
+</div>
 </section>
 <section class="section" id="production">
 <h1 class="sectiontitle">Production Desk</h1>
@@ -696,6 +746,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/media-vault.js" defer></script>
 <script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/generation-studio.js" defer></script>
+<script src="/aquarelle/long-video-workbench.js" defer></script>
 <script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>
