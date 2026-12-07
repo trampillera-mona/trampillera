@@ -1,0 +1,79 @@
+{
+  "schema_version": "toce.provider-registry.v0.1",
+  "policy": {
+    "mode": "OBSERVE_AND_DRY_RUN",
+    "paid_execution_enabled": false,
+    "dispatch_enabled": false,
+    "default_spend_limit": 0,
+    "require_explicit_opt_in": true,
+    "allow_unverified_nodes": false
+  },
+  "providers": [
+    {
+      "id": "salad-community-cloud",
+      "name": "Salad Community Cloud",
+      "category": "commercial_or_community_gpu",
+      "regions": ["global"],
+      "capabilities": ["gpu-inference", "container-jobs"],
+      "discovery_status": "DISCOVERY_LEAD",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://salad.com/",
+      "notes": "Provider lead only. No live capacity, price, eligibility or availability has been verified by this broker."
+    },
+    {
+      "id": "akash-network",
+      "name": "Akash Network",
+      "category": "decentralized-marketplace",
+      "regions": ["global"],
+      "capabilities": ["gpu-compute", "container-jobs"],
+      "discovery_status": "DISCOVERY_LEAD",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://akash.network/",
+      "notes": "Marketplace lead only. Offers and provider terms require live verification."
+    },
+    {
+      "id": "vast-ai",
+      "name": "Vast.ai",
+      "category": "gpu-marketplace",
+      "regions": ["global"],
+      "capabilities": ["gpu-compute"],
+      "discovery_status": "DISCOVERY_LEAD",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://vast.ai/",
+      "notes": "Marketplace lead only. Host reliability, interruption policy and total price require per-offer checks."
+    },
+    {
+      "id": "runpod",
+      "name": "RunPod",
+      "category": "commercial-gpu-cloud",
+      "regions": ["global"],
+      "capabilities": ["gpu-inference", "container-jobs"],
+      "discovery_status": "DISCOVERY_LEAD",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://www.runpod.io/",
+      "notes": "Commercial fallback lead only. No account connection or price check is active."
+    },
+    {
+      "id": "eurohpc",
+      "name": "EuroHPC JU",
+      "category": "research-access",
+      "regions": ["europe"],
+      "capabilities": ["hpc", "gpu-compute", "research"],
+      "discovery_status": "ELIGIBILITY_REVIEW_REQUIRED",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://eurohpc-ju.europa.eu/",
+      "notes": "Research access route, not a general free commercial GPU pool. Eligibility and calls must be checked."
+    },
+    {
+      "id": "boinc",
+      "name": "BOINC ecosystem",
+      "category": "volunteer-research-computing",
+      "regions": ["global"],
+      "capabilities": ["cpu-batch", "research"],
+      "discovery_status": "RESEARCH_ONLY",
+      "capacity_status": "UNKNOWN",
+      "evidence_url": "https://boinc.berkeley.edu/",
+      "notes": "Volunteer research computing; not a generic commercial image/video generation marketplace."
+    }
+  ]
+}
