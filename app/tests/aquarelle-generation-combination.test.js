@@ -50,3 +50,37 @@ test("changing the modality changes the candidate set without changing the regis
   assert.ok(image.combinations.every(item=>item.modality==="image"));
   assert.ok(video.combinations.every(item=>item.modality==="video"));
 });
+
+test("Hugging Face is absent from model sources and compute routes",()=>{
+  const serialized=JSON.stringify({models:MODEL_PROFILES,routes:COMPUTE_ROUTES}).toLowerCase();
+  assert.ok(!serialized.includes("hugging face"));
+  assert.ok(!serialized.includes("huggingface"));
+  assert.ok(!COMPUTE_ROUTES.some(route=>route.id==="public-spaces"));
+});
+test("automatic discovery fails closed when registry is unavailable",async()=>{
+  const original=globalThis.fetch;
+  globalThis.fetch=async()=>({ok:false,status:503});
+  try{
+    const {discoverOptimalComputeRoute}=await import("../public/aquarelle/generation-combination-engine.js");
+    const result=await discoverOptimalComputeRoute({modality:"video"});
+    assert.equal(result.status,"DISCOVERY_UNAVAILABLE");
+    assert.equal(result.selected,null);
+  } finally {globalThis.fetch=original;}
+});
+test("automatic discovery requires verified, opted-in, live free capacity",async()=>{
+  const original=globalThis.fetch;
+  globalThis.fetch=async()=>({ok:true,json:async()=>({offers:[
+    {name:"Unverified",status:"DISCOVERY_LEAD",optedIn:true,available:true,capabilities:["video","gpu"],free:true},
+    {name:"No consent",status:"VERIFIED",optedIn:false,available:true,capabilities:["video","gpu"],free:true},
+    {name:"No capacity",status:"VERIFIED",optedIn:true,available:false,capabilities:["video","gpu"],free:true},
+    {name:"Paid offer",status:"VERIFIED",optedIn:true,available:true,capabilities:["video","gpu"],pricePerSecond:0.02},
+    {name:"Eligible free node",status:"VERIFIED",optedIn:true,available:true,capabilities:["video","gpu"],free:true,vramGB:24}
+  ]})});
+  try{
+    const {discoverOptimalComputeRoute}=await import("../public/aquarelle/generation-combination-engine.js");
+    const result=await discoverOptimalComputeRoute({modality:"video"});
+    assert.equal(result.status,"ELIGIBLE_OFFER_FOUND");
+    assert.equal(result.selected.provider,"Eligible free node");
+    assert.equal(result.candidates,1);
+  } finally {globalThis.fetch=original;}
+});
