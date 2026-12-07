@@ -36,7 +36,7 @@
     if ($("longVideoProgress")) $("longVideoProgress").textContent = count + " / " + SCENE_COUNT + " clips imported";
     if ($("longVideoDuration")) $("longVideoDuration").textContent = total.toFixed(1) + " / " + TARGET_SECONDS + " sec";
     if ($("longVideoProgressBar")) $("longVideoProgressBar").style.width = Math.min(100, count / SCENE_COUNT * 100) + "%";
-    if ($("longVideoExport")) $("longVideoExport").disabled = busy || count !== SCENE_COUNT || total < 1;
+    if ($("longVideoExport")) $("longVideoExport").disabled = busy || count !== SCENE_COUNT || total < TARGET_SECONDS;
     if ($("longVideoSourceState")) $("longVideoSourceState").textContent = state.sourceFrameId ? "START FRAME SAVED" : "START FRAME REQUIRED";
     if ($("longVideoDownloadSource")) $("longVideoDownloadSource").disabled = !state.sourceFrameId;
   }
@@ -170,6 +170,7 @@
     if (busy) return;
     const missing = state.scenes.findIndex(scene => !scene.assetId);
     if (missing !== -1) throw new Error("Import all 15 clips first. Missing scene " + (missing + 1) + ".");
+    if (totalDuration() < TARGET_SECONDS) throw new Error("The imported clips total " + totalDuration().toFixed(2) + " seconds. Generate longer clips (about 4.2–4.5 seconds each) until at least 60 seconds are available.");
     if (!("MediaRecorder" in window) || !HTMLCanvasElement.prototype.captureStream) throw new Error("This browser does not support local sequence recording. Keep the clips and assemble them in a supported editor.");
     busy = true; renderSummary();
     const button = $("longVideoExport");
@@ -201,7 +202,8 @@
       recorder.ondataavailable = event => { if (event.data?.size) chunks.push(event.data); };
       const stopped = new Promise((resolve, reject) => { recorder.onstop = resolve; recorder.onerror = () => reject(new Error("Browser recording failed.")); });
       recorder.start(1000);
-      for (let i = 0; i < state.scenes.length; i++) {
+      let recordedSeconds = 0;
+      for (let i = 0; i < state.scenes.length && recordedSeconds < TARGET_SECONDS; i++) {
         const asset = await getAsset(state.scenes[i].assetId);
         videoUrl = URL.createObjectURL(asset.blob);
         await new Promise((resolve, reject) => {
@@ -209,19 +211,24 @@
           video.onerror = () => reject(new Error("Scene " + (i + 1) + " uses a video codec the browser cannot decode."));
           video.src = videoUrl;
         });
+        const playFor = Math.min(video.duration, TARGET_SECONDS - recordedSeconds);
         fitCanvas(ctx, video, canvas);
         const draw = () => { if (!video.paused && !video.ended) { fitCanvas(ctx, video, canvas); requestAnimationFrame(draw); } };
-        video.onended = () => resolve();
-        await video.play();
-        requestAnimationFrame(draw);
-        await new Promise((resolve, reject) => {
-          video.onended = resolve;
+        await new Promise(async (resolve, reject) => {
+          let finished = false;
+          const finish = () => { if (finished) return; finished = true; video.ontimeupdate = null; video.onended = null; resolve(); };
+          video.onended = finish;
+          video.ontimeupdate = () => { if (video.currentTime >= playFor) { video.pause(); finish(); } };
           video.onerror = () => reject(new Error("Playback failed in scene " + (i + 1) + "."));
+          try { await video.play(); requestAnimationFrame(draw); }
+          catch (error) { reject(error); }
         });
+        recordedSeconds += Math.min(playFor, video.currentTime || playFor);
         video.pause(); video.removeAttribute("src"); video.load();
         URL.revokeObjectURL(videoUrl); videoUrl = "";
-        say("Recording local sequence: scene " + (i + 1) + " of " + SCENE_COUNT + ".");
+        say("Recording local sequence: scene " + (i + 1) + " of " + SCENE_COUNT + " · " + recordedSeconds.toFixed(1) + " / 60 sec.");
       }
+      if (recordedSeconds < TARGET_SECONDS - 0.25) throw new Error("Browser playback stopped early at " + recordedSeconds.toFixed(2) + " seconds; the sequence was not exported as a 60-second result.");
       recorder.stop();
       await stopped;
       const blob = new Blob(chunks, {type:mime});
