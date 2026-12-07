@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { dryRunSchedule } from "./scheduler.js";
+import { dryRunSchedule, validateDryRunInput } from "./scheduler.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const registry = JSON.parse(readFileSync(path.join(here, "registry.json"), "utf8"));
@@ -19,10 +19,15 @@ export function createToceRouter() {
   }));
   router.post("/api/dry-run", (req, res) => {
     const body = req.body || {};
-    if (!body.task || typeof body.task !== "object" || Array.isArray(body.task)) {
-      return res.status(400).json({ error: "task object is required" });
+    const offers = body.offers === undefined ? [] : body.offers;
+    const validation = validateDryRunInput(body.task, offers);
+    if (!validation.valid) {
+      return res.status(400).json({
+        error: "Invalid dry-run payload",
+        details: validation.errors
+      });
     }
-    const result = dryRunSchedule(body.task, Array.isArray(body.offers) ? body.offers : [], {
+    const result = dryRunSchedule(body.task, offers, {
       heartbeat_ttl_ms: 120000
     });
     return res.json({ request_id: randomUUID(), ...result, policy: registry.policy });
