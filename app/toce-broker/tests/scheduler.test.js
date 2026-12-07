@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { evaluateOffer, dryRunSchedule, validateDryRunInput, HARD_FILTERS } from "../scheduler.js";
+import { handleDryRunRequest } from "../dry-run-handler.js";
 
 const now = () => Date.now();
 const validTask = () => ({
@@ -192,4 +193,63 @@ test("strict validator rejects missing consent and isolation booleans", () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((error) => error.includes("explicit_opt_in")));
   assert.ok(result.errors.some((error) => error.includes("isolation_attested")));
+});
+
+
+test("strict validator rejects duplicate offer IDs", () => {
+  const result = validateDryRunInput(validTask(), [
+    validOffer({ id: "duplicate" }),
+    validOffer({ id: "duplicate" })
+  ]);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("must be unique")));
+});
+
+function responseRecorder() {
+  return {
+    statusCode: 200,
+    body: null,
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return body; }
+  };
+}
+
+const registryFixture = {
+  policy: {
+    mode: "OBSERVE_AND_DRY_RUN",
+    dispatch_enabled: false,
+    paid_execution_enabled: false,
+    default_spend_limit: 0
+  }
+};
+
+test("dry-run request handler returns HTTP 400 with field errors for invalid task", () => {
+  const res = responseRecorder();
+  handleDryRunRequest({ body: { task: { data_class: "public" }, offers: [] } }, res, registryFixture);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "Invalid dry-run payload");
+  assert.ok(res.body.details.some((error) => error.includes("data_class")));
+});
+
+test("dry-run request handler rejects non-array offers instead of silently discarding them", () => {
+  const res = responseRecorder();
+  handleDryRunRequest({ body: { task: validTask(), offers: {} } }, res, registryFixture);
+  assert.equal(res.statusCode, 400);
+  assert.ok(res.body.details.includes("offers must be an array"));
+});
+
+test("dry-run request handler preserves valid response shape and safety flags", () => {
+  const res = responseRecorder();
+  handleDryRunRequest(
+    { body: { task: validTask(), offers: [validOffer()] } },
+    res,
+    registryFixture,
+    () => "stable-test-request-id"
+  );
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.request_id, "stable-test-request-id");
+  assert.equal(res.body.mode, "DRY_RUN");
+  assert.equal(res.body.dispatch_performed, false);
+  assert.equal(res.body.spend_authorized, false);
+  assert.equal(res.body.policy.dispatch_enabled, false);
 });
