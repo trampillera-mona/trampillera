@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feat/aquarelle-character-performance-lipsync"
+      - "feat/aquarelle-louis-atelje-integration"
     paths:
       - "app/public/aquarelle/index.html"
       - "app/public/aquarelle/scene-generation-studio.js"
