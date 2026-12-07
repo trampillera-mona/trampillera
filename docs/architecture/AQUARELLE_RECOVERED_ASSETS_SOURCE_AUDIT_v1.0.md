@@ -249,19 +249,30 @@ This audit did not:
 
 Changes added on this documentation / integration branch:
 
-- `app/toce-broker/tests/scheduler.test.js` — 18 Node.js tests covering the hard-filter contract, one valid offer, each mandatory rejection condition, zero-price handling, heartbeat freshness, deterministic price/latency ranking, empty-offer behavior, dry-run non-dispatch guarantees, registry safety policy and optional task constraints.
+- `app/toce-broker/tests/scheduler.test.js` — 27 Node.js tests covering the hard-filter contract, valid and rejected offers, zero/unknown price handling, heartbeat freshness, deterministic ranking, empty-offer behavior, dry-run non-dispatch guarantees, registry policy, task constraints and malformed input rejection.
 - `app/package.json` — `npm run test:toce` script.
 - `.github/workflows/aquarelle-toce-contract-tests.yml` — isolated Node.js 22 workflow, triggered by relevant pull-request changes and pushes to this branch.
 - Heartbeat acceptance test uses a 119-second-old heartbeat against a 120-second TTL to avoid a wall-clock boundary race.
 
-**Verification:** GitHub Actions run `47851536186` completed successfully for commit `7a1cb4f8584549d719ce8b67f6a6307881884577`. The isolated TOCE suite passed. Earlier run `47851424847` exposed a stale Scene Studio assertion: the checker expected the Wan endpoint inside the Kokoro TTS router, although image/video generation is implemented in the separate Replicate generation router. The checker was corrected to verify the actual split (TTS voice allowlist, Replicate provider status, configured credentials, model validation, and explicit external-processing approval). Scene Studio integration checks then passed in run `47851536135` for the same commit. The old failed runs remain in history; the corrected runs are green.
+**Verification:** GitHub Actions TOCE run `47851934299` completed successfully for commit `258d8ec5bb4f4bcf31cd358bc77b8be47ef59f5d`; Scene Studio integration run `47851934335` also completed successfully for the same commit. The isolated Node.js 22 suite passed. Earlier run `47851424847` exposed a stale Scene Studio assertion: the checker expected the Wan endpoint inside the Kokoro TTS router, although image/video generation is implemented in the separate Replicate generation router. The checker was corrected to verify the actual split (TTS voice allowlist, Replicate provider status, configured credentials, model validation, and explicit external-processing approval). The old failed runs remain in history; the corrected runs are green.
 
 No Render deployment was triggered. No provider connections, credentials, paid execution, dispatch, or spend were enabled.
 
+### A1.2 — Strict dry-run input validation (implemented; CI passed)
+
+- Added `validateDryRunInput` to `app/toce-broker/scheduler.js` and called it from `POST /toce/api/dry-run`.
+- The route now rejects malformed tasks and offer entries with HTTP 400 and structured field-level errors instead of silently replacing a malformed offers value with an empty list.
+- Bounds: 250 offers per request, 32 task capabilities, 20 task regions and 64 capabilities per offer; bounded string lengths and numeric checks are enforced.
+- Unknown price remains representable as `null` so the scheduler can report `price_known:false` and reject that candidate through the existing hard filter. Missing consent/isolation booleans are rejected as malformed input.
+- Added nine malformed-input and validation tests; total TOCE suite is now 27 tests.
+- Valid dry-run requests retain the same policy-only behavior. No provider is contacted, no job is dispatched, and no spend is authorized.
+
+**Verification:** TOCE contract run `47851934299` — PASS; Scene Studio integration run `47851934335` — PASS, both on commit `258d8ec5bb4f4bcf31cd358bc77b8be47ef59f5d`.
+
 ### Required next verification steps
 
-1. Add negative tests for malformed payloads and strict input validation before considering any API-boundary changes.
-2. Review the test and scheduler contracts for null/malformed offers and deterministic time handling.
+1. Add API-level route tests to verify HTTP 400 responses and the unchanged valid dry-run response shape.
+2. Add duplicate offer-ID handling and deterministic heartbeat-clock injection if required by later broker integration.
 3. Only after review and explicit approval should this branch be merged or deployed to the isolated AQUARELLE Render service.
 
 
@@ -272,3 +283,11 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 - Earlier stale-check failure: diagnosed and corrected; retained in Actions history as evidence of the issue and fix.
 - Render: **NOT DEPLOYED**.
 - Provider connections / dispatch / spend: **NOT ENABLED**.
+
+
+### A1.2 verification snapshot — 2026-12-07
+
+- TOCE strict input validation and 27-test suite: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47851934299
+- Scene Studio syntax and integration checks: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47851934335
+- Runtime change is limited to validating the existing dry-run request boundary and returning structured HTTP 400 errors for invalid input.
+- No live provider calls, dispatch, payment, Render deployment or production branch merge occurred.
