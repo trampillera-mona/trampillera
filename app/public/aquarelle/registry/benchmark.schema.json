@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/benchmark.v1.json",
+  "title": "AQUARELLE Benchmark Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "benchmark_id",
+    "model_id",
+    "weight_artifact_id",
+    "runtime",
+    "runtime_version",
+    "provider_id",
+    "node_id",
+    "gpu_model",
+    "vram_total_mb",
+    "vram_peak_mb",
+    "precision",
+    "settings",
+    "input_sha256",
+    "output_sha256",
+    "output_media",
+    "timing",
+    "cost",
+    "validation",
+    "evidence_refs",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.benchmark.v1"
+    },
+    "benchmark_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "weight_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gpu_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vram_total_mb": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "vram_peak_mb": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "precision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "settings": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "output_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "output_media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "container",
+        "video_codec",
+        "width",
+        "height",
+        "fps",
+        "duration_seconds",
+        "audio_streams"
+      ],
+      "properties": {
+        "container": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "video_codec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "fps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "audio_streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "codec",
+              "sample_rate_hz",
+              "channels",
+              "track_role"
+            ],
+            "properties": {
+              "codec": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sample_rate_hz": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "channels": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "track_role": {
+                "enum": [
+                  "dialogue",
+                  "narration",
+                  "ambience",
+                  "sfx",
+                  "music",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_seconds",
+        "execution_seconds",
+        "total_seconds"
+      ],
+      "properties": {
+        "queue_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "execution_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimated_usd",
+        "actual_usd",
+        "free_credit_consumed"
+      ],
+      "properties": {
+        "estimated_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "actual_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "free_credit_consumed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ffprobe",
+        "decode_integrity",
+        "visual_quality",
+        "audio_quality",
+        "sync"
+      ],
+      "properties": {
+        "ffprobe": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "decode_integrity": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "visual_quality": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        },
+        "audio_quality": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "sync": {
+          "enum": [
+            "not_applicable",
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "ffprobe": {
+                "const": "passed"
+              },
+              "decode_integrity": {
+                "const": "passed"
+              }
+            },
+            "required": [
+              "ffprobe",
+              "decode_integrity"
+            ]
+          },
+          "output_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "validation",
+          "output_sha256"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
