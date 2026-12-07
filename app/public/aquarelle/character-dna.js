@@ -9,7 +9,7 @@
   const safe=(v,n=2000)=>typeof v==="string"?v.slice(0,n):"";
   function readAll(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"{}");return raw&&typeof raw==="object"?raw:{}}catch{return {}}}
   function load(){const all=readAll(),data=all[projectId()]||[];profiles=Array.isArray(data)?data.filter(p=>p&&typeof p.id==="string").map(p=>({...p,name:safe(p.name,120),identity:safe(p.identity,3000),variants:Array.isArray(p.variants)?p.variants.map(v=>({...v,label:safe(v.label,120),type:safe(v.type,40),appearance:safe(v.appearance,3000),wardrobe:safe(v.wardrobe,2000),face:safe(v.face,2000),notes:safe(v.notes,2000)})):[]})):[];selectedProfileId=profiles[0]?.id||null;}
-  function save(){const all=readAll();all[projectId()]=profiles;localStorage.setItem(KEY,JSON.stringify(all));$("dnaSaveStatus").textContent="SAVED LOCALLY · "+new Date().toLocaleTimeString();refreshSelectors();return true;}
+  function save(){const all=readAll();all[projectId()]=profiles;localStorage.setItem(KEY,JSON.stringify(all));$("dnaSaveStatus").textContent="SAVED LOCALLY · "+new Date().toLocaleTimeString();refreshSelectors();window.dispatchEvent(new Event("aquarelle-character-dna-updated"));return true;}
   const selected=()=>profiles.find(p=>p.id===selectedProfileId)||null;
   function refreshSelectors(){
     const psel=$("dnaProfileSelect"),vsel=$("dnaVariantSelect");if(!psel||!vsel)return;
