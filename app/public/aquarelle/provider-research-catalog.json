@@ -22,11 +22,11 @@
       "weightsSource": "Official repository lists ModelScope as a model source; do not use Hugging Face",
       "minVramGB": 24,
       "output": "720p, 24fps",
-      "license": "Verify exact model license before use",
+      "license": "Apache-2.0 per official model card; verify the downloaded ModelScope artifact contains the matching license/checksum before commercial use",
       "cost": "SELF_HOSTED_COMPUTE_ONLY",
       "status": "RESEARCH_CANDIDATE",
       "priority": 1,
-      "notes": "Best first I2V candidate if a 24GB+ GPU is available. Official docs specify 24GB for TI2V-5B and 80GB for A14B I2V."
+      "notes": "First benchmark candidate. Official repo documents at least 24GB VRAM for TI2V-5B single-GPU inference and lists ModelScope download. Supports 720p/24fps. Run with --offload_model True --convert_model_dtype --t5_cpu."
     },
     {
       "id": "hunyuanvideo15-i2v",
@@ -37,14 +37,14 @@
         "text_to_video"
       ],
       "officialCode": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
-      "weightsSource": "Verify a non-HF checkpoint mirror before any run",
+      "weightsSource": "Official checkpoint instructions require Hugging Face CLI for main DiT/VAE and gated vision encoder; ModelScope only hosts a separate Glyph-SDXL component",
       "minVramGB": 14,
       "output": "480p and 720p variants",
       "license": "Tencent Hunyuan Community License; legal review required",
       "cost": "SELF_HOSTED_COMPUTE_ONLY",
-      "status": "RESEARCH_CANDIDATE",
-      "priority": 2,
-      "notes": "Promising lower VRAM threshold with offloading; 480p step-distilled I2V can be faster. Must verify actual checkpoint source."
+      "status": "BLOCKED_HUGGING_FACE_DEPENDENCY",
+      "priority": 0,
+      "notes": "Do not route under user policy. Although Tencent's repo advertises 14GB minimum with offloading, its official checkpoint-download guide requires HF for primary weights and a gated HF vision encoder. Individual ModelScope side-component is not sufficient."
     },
     {
       "id": "ltx25-av",
@@ -129,22 +129,23 @@
       "quota": "Availability limited; queues at busy times; quotas apply",
       "accountRequired": true,
       "persistentWorker": false,
-      "status": "RESEARCH_CANDIDATE",
-      "priority": 1,
-      "notes": "Controlled benchmarks, not always-on production."
+      "status": "INSUFFICIENT_VRAM_FOR_WAN22_TI2V5B",
+      "priority": 0,
+      "notes": "Free GPU availability is queued/limited. 16GB P100 is below Wan 2.2 TI2V-5B's documented 24GB minimum; useful only for lightweight preprocessing or other smaller models.",
+      "gpu": "Tesla P100 (typically 16GB VRAM)"
     },
     {
       "id": "lightning-ai-free",
       "provider": "Lightning AI",
       "type": "hosted_gpu_studio",
-      "freeAccess": "Up to 30 credits advertised, up to 80 interruptible GPU hours; 5 credits on signup, extra 25 require adding a card",
-      "quota": "Credits expire; interruptible GPU; one free CPU Studio",
+      "freeAccess": "5 free Lightning credits on registration (1 credit = $1); up to 30 credits advertised but extra 25 require adding a card. No card needed for initial 5 credits.",
+      "quota": "At published L4 price of $0.79/GPU-hour, 5 credits nominally correspond to about 6.3 GPU-hours before storage/other costs and subject to live price/availability; platform advertises 31 L4 GPU hours with up to 30 credits. Free GPU slot is not guaranteed.",
       "accountRequired": true,
-      "cardRequired": "Only for additional credits; do not add card without approval",
+      "cardRequired": "No for initial 5 credits; required for extra 25. Do not add card without explicit approval.",
       "persistentWorker": false,
-      "status": "RESEARCH_CANDIDATE_LIMITED",
+      "status": "BEST_NO_CARD_BENCHMARK_CANDIDATE",
       "priority": 1,
-      "notes": "Potential trial route using signup credits only; no card or paid use."
+      "notes": "Potential first Wan 2.2 run on L4 24GB. Confirm current balance, selected GPU rate, estimated charge, and L4 availability before launch. Stop if projected spend exceeds available free credits or any payment method is requested."
     },
     {
       "id": "google-colab-free",
@@ -239,10 +240,10 @@
     "actual_cost_usd"
   ],
   "initialRecommendation": {
-    "firstExperiment": "Wan 2.2 TI2V-5B image-to-video, 5-10 seconds, only on verified 24GB+ free GPU and official non-HF ModelScope weights",
-    "alternative": "HunyuanVideo-1.5 480p I2V with offloading after non-HF checkpoint source and license verification",
+    "firstExperiment": "Wan 2.2 TI2V-5B I2V, 5 seconds, on a verified Lightning AI L4 24GB instance only if initial no-card free credit balance covers the estimate; official ModelScope weights; stop before launch if cost estimate is not zero/out-of-pocket.",
+    "alternative": "No currently verified compliant alternative video model. HunyuanVideo-1.5 is blocked by official HF checkpoint dependencies; investigate other non-HF weight-hosted models.",
     "speech": "OpenVoice V2 or Piper local CPU path; verify checkpoint source and voice asset licenses",
     "longForm": "Generate short shots, validate each, pass last frame/reference forward, assemble with FFmpeg; continuity must be measured",
-    "blocked": "LTX-2.5 remains blocked while weights require Hugging Face; paid APIs and non-commercial models excluded."
+    "blocked": "HunyuanVideo-1.5 is blocked by HF-dependent official weights; LTX-2.5 is blocked by HF-hosted weights. Kaggle P100 is below Wan TI2V-5B minimum VRAM. Paid APIs and non-commercial models remain excluded."
   }
 }
