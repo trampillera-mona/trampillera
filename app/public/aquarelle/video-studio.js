@@ -107,7 +107,8 @@
     $("videoProjectLabel").textContent = "Project: " + (projectId() === "unassigned" ? "Unassigned" : projectId().slice(0, 8));
     const canEdit = !!selectedAsset();
     $("videoAddClip").disabled = !canEdit;
-    if (!canEdit) setPreview(null);
+    if (canEdit) setPreview(selectedAsset());
+    else setPreview(null);
   }
   function renderTimeline() {
     const target = $("videoTimeline");
