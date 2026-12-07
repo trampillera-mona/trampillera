@@ -304,7 +304,7 @@ function persistProjects(){
 }
 function activeProject(){return projects.find(p=>p.id===activeProjectId)||null;}
 function updateProject(p){p.updatedAt=new Date().toISOString();const i=projects.findIndex(x=>x.id===p.id);if(i>=0)projects[i]=normalizeProject(p);return persistProjects();}
-function setActiveProject(id){if(!projects.some(p=>p.id===id))return;activeProjectId=id;persistProjects();renderWorkspace();}
+function setActiveProject(id){if(!projects.some(p=>p.id===id))return;activeProjectId=id;persistProjects();renderWorkspace();window.dispatchEvent(new Event("aquarelle-project-changed"));}
 function renderDrafts(){
  const el=document.getElementById('draftList'),banner=document.getElementById('activeProjectBanner');
  el.replaceChildren();
