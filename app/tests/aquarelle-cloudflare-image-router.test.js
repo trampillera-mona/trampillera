@@ -57,7 +57,7 @@ test("successful provider response returns image bytes and explicit provenance s
     called = true;
     assert.equal(url, "https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/run/@cf/black-forest-labs/flux-1-schnell");
     assert.equal(options.headers.Authorization, "Bearer test-cloudflare-secret");
-    assert.deepEqual(JSON.parse(options.body), { prompt: "A cinematic golden city at sunset" });
+    assert.deepEqual(JSON.parse(options.body), { prompt: "A cinematic golden city at sunset", steps: 4 });
     return { ok: true, status: 200, json: async () => ({ success: true, result: { image } }) };
   };
   const response = await request({ fetchImpl, body: { prompt: "A cinematic golden city at sunset", approveExternalProcessing: true } });
@@ -65,6 +65,7 @@ test("successful provider response returns image bytes and explicit provenance s
   const payload = await response.json();
   assert.equal(called, true);
   assert.equal(payload.status, "COMPLETED");
+  assert.equal(payload.contentType, "image/jpeg");
   assert.equal(payload.imageBase64, image);
   assert.equal(payload.provenance.persisted, false);
   assert.equal(payload.provenance.spendAuthorizedByStudio, false);
