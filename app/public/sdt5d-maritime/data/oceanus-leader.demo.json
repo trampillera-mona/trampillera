@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "0.1.0",
+  "registryId": "OCEANUS-LEADER-DEMO-REGISTRY",
+  "vessel": {
+    "assetId": "VESSEL-OCEANUS-LEADER-DEMO",
+    "displayName": "Oceanus Leader",
+    "identityStatus": "demonstration",
+    "imoNumber": null
+  },
+  "coordinateFrames": [
+    {
+      "frameId": "FRAME-DEMO-LOCAL",
+      "kind": "model-local",
+      "parentFrameId": null,
+      "units": "m",
+      "axisConvention": "Illustrative X longitudinal / Y transverse / Z vertical; sign and origin are not surveyed",
+      "origin": null,
+      "transformToParent": null,
+      "status": "local-arbitrary",
+      "sourceRef": null
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "HULL-001",
+      "assetType": "hull",
+      "name": "Primary hull structure",
+      "parentAssetId": "VESSEL-OCEANUS-LEADER-DEMO",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": null,
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "SECTION-PORT-DEMO",
+      "assetType": "section",
+      "name": "Port-side demonstration section",
+      "parentAssetId": "HULL-001",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": { "station": null, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "FRAME-042-DEMO",
+      "assetType": "frame",
+      "name": "Frame 042 (illustrative label)",
+      "parentAssetId": "SECTION-PORT-DEMO",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": { "station": 42, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "PLATE-F42-PORT",
+      "assetType": "plate",
+      "name": "Port shell plate at illustrative Frame 042",
+      "parentAssetId": "FRAME-042-DEMO",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": { "station": 42, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
+      "sourceRefs": ["DEF-842-A"],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "DECK-MAIN-01",
+      "assetType": "deck",
+      "name": "Main deck (placeholder)",
+      "parentAssetId": "VESSEL-OCEANUS-LEADER-DEMO",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": { "station": null, "side": "not-applicable", "deck": "MAIN", "zone": null },
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "BULKHEAD-041",
+      "assetType": "bulkhead",
+      "name": "Transverse bulkhead (placeholder)",
+      "parentAssetId": "HULL-001",
+      "coordinateFrameId": "FRAME-DEMO-LOCAL",
+      "location": { "station": 41, "side": "not-applicable", "deck": null, "zone": null },
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    },
+    {
+      "assetId": "MACH-ROOM-AUX",
+      "assetType": "system",
+      "name": "Auxiliary machinery group (placeholder)",
+      "parentAssetId": "VESSEL-OCEANUS-LEADER-DEMO",
+      "coordinateFrameId": null,
+      "location": null,
+      "sourceRefs": [],
+      "identityStatus": "demonstration"
+    }
+  ],
+  "provenance": {
+    "recordStatus": "synthetic-demo",
+    "createdBy": "SDT5D product prototype",
+    "createdAt": "2026-12-07T09:20:00Z",
+    "sourceRefs": [],
+    "notes": "Illustrative registry fixture only. Vessel identity, frame numbering, coordinates, dimensions and asset relationships are not externally verified. The station value 42 is an illustrative label, not a surveyed coordinate."
+  }
+}
