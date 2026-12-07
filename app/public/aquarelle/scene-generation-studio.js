@@ -48,7 +48,7 @@
     const zone = $(zoneId), input = $(inputId);
     if (!zone || !input) return;
     const valid = file => file && (accept === "image"
-      ? file.type.startsWith("image/") && /^(image\\/(png|jpeg|webp))$/.test(file.type)
+      ? file.type.startsWith("image/") && /^(image\/(png|jpeg|webp))$/.test(file.type)
       : (file.type.startsWith("image/") || file.type.startsWith("video/")));
     zone.addEventListener("click", () => input.click());
     zone.addEventListener("keydown", event => {
