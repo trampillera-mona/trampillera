@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { enumerateCombinations, selectCombinationSweep, MODEL_PROFILES, COMPUTE_ROUTES } from "../public/aquarelle/generation-combination-engine.js";
+import { enumerateCombinations, selectCombinationSweep, MODEL_PROFILES, COMPUTE_ROUTES, rankResearchCandidates } from "../public/aquarelle/generation-combination-engine.js";
 
 test("video sweep enumerates only video model profiles",()=>{
   const result=enumerateCombinations({modality:"video"});
@@ -83,4 +83,20 @@ test("automatic discovery requires verified, opted-in, live free capacity",async
     assert.equal(result.selected.provider,"Eligible free node");
     assert.equal(result.candidates,1);
   } finally {globalThis.fetch=original;}
+});
+
+test("JARVISER research ranking returns only research leads and never dispatchable offers",()=>{
+  const catalog={candidates:[
+    {id:"wan",provider:"Wan",modality:["image_to_video"],priority:1,status:"RESEARCH_CANDIDATE"},
+    {id:"paid",provider:"Paid API",modality:["video"],priority:0,status:"PAID_DISABLED"},
+    {id:"hf",provider:"Blocked",modality:["video"],priority:0,status:"BLOCKED_HF_WEIGHT_HOST"},
+    {id:"voice",provider:"OpenVoice",modality:["text_to_speech"],priority:1,status:"RESEARCH_CANDIDATE"}
+  ]};
+  const video=rankResearchCandidates(catalog,{modality:"video"});
+  assert.deepEqual(video.map(item=>item.id),["wan"]);
+  assert.equal(video[0].evidence,"STATIC_RESEARCH_ONLY");
+  assert.equal(video[0].dispatchAllowed,false);
+  assert.equal(video[0].spendAuthorized,false);
+  const audio=rankResearchCandidates(catalog,{modality:"audio"});
+  assert.deepEqual(audio.map(item=>item.id),["voice"]);
 });
