@@ -241,3 +241,26 @@ This audit did not:
 - claim a working unlimited video/audio engine.
 
 **Decision:** preserve the useful prototypes, reuse only the proven deterministic submodules, and integrate through explicit contracts. The immediate next code milestone should be TOCE dry-run contract tests and manifest alignment, not live compute dispatch.
+
+
+## 9. Implementation and verification log
+
+### A1.1 — TOCE dry-run contract tests (in progress)
+
+Changes added on this documentation / integration branch:
+
+- `app/toce-broker/tests/scheduler.test.js` — 18 Node.js tests covering the hard-filter contract, one valid offer, each mandatory rejection condition, zero-price handling, heartbeat freshness, deterministic price/latency ranking, empty-offer behavior, dry-run non-dispatch guarantees, registry safety policy and optional task constraints.
+- `app/package.json` — `npm run test:toce` script.
+- `.github/workflows/aquarelle-toce-contract-tests.yml` — isolated Node.js 22 workflow, triggered by relevant pull-request changes and pushes to this branch.
+- Heartbeat acceptance test uses a 119-second-old heartbeat against a 120-second TTL to avoid a wall-clock boundary race.
+
+**Verification state at this document revision:** GitHub Actions created run `47851348995` for commit `f641e39cf48facd19202346eda41d9fb99ec5690`; status was `queued` at last observation. The tests are therefore **not yet confirmed passing**. Do not label A1.1 complete until the workflow finishes successfully.
+
+No Render deployment was triggered. No provider connections, credentials, paid execution, dispatch, or spend were enabled.
+
+### Required next verification steps
+
+1. Confirm the GitHub Actions run completes with a successful conclusion.
+2. If it fails, inspect logs, fix the tests or implementation on this branch, and rerun.
+3. Once CI passes, add negative tests for malformed payloads and strict input validation before considering any API-boundary changes.
+4. Only after review and explicit approval should this branch be merged or deployed to the isolated AQUARELLE Render service.
