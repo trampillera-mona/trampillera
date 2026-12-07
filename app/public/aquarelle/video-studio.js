@@ -38,6 +38,18 @@
     if(selectedAsset())setPreview(selectedAsset());else setPreview(null);
     syncTrackOptions();
   }
+  function syncAppearanceOptions(selectedValue=""){
+    const select=$("videoAppearanceSelect");if(!select)return;
+    const current=selectedValue||select.value;select.replaceChildren();
+    const none=document.createElement("option");none.value="";none.textContent="No character appearance assigned";select.append(none);
+    const api=window.AquarelleCharacterDNA;
+    (api?.allVariants?.()||[]).forEach(v=>{const o=document.createElement("option");o.value=v.characterId+"::"+v.appearanceVariantId;o.textContent=v.characterName+" · "+v.appearanceVariantLabel+" ["+v.appearanceType+"]";select.append(o);});
+    select.value=[...select.options].some(o=>o.value===current)?current:"";
+  }
+  function selectedAppearance(){
+    const value=$("videoAppearanceSelect")?.value||"";if(!value||!window.AquarelleCharacterDNA)return null;
+    const [characterId,variantId]=value.split("::");return window.AquarelleCharacterDNA.getVariant(characterId,variantId);
+  }
   function syncTrackOptions(){
     const asset=selectedAsset(),select=$("videoTrackSelect"),kind=asset?.kind||"video";
     [...select.options].forEach(o=>{o.disabled=!!asset&&trackInfo(o.value)[2]!==kind;});
@@ -86,6 +98,7 @@
   function selectClip(id){
     const c=clips.find(x=>x.id===id);if(!c)return;selectedClipId=id;selectedAssetId=c.assetId;
     $("videoSourceSelect").value=c.assetId;$("videoTrackSelect").value=c.track||"V1";
+    syncAppearanceOptions(c.characterId&&c.appearanceVariantId?c.characterId+"::"+c.appearanceVariantId:"");
     $("videoInPoint").value=c.inPoint;$("videoOutPoint").value=c.outPoint;$("videoClipLabel").value=c.label||"";
     $("videoUpdateClip").disabled=false;$("videoSplitClip").disabled=durationOf(c)<=0;
     setPreview(assetById(c.assetId),c);renderSources();renderTimeline();$("videoTrackSelect").value=c.track||"V1";
@@ -104,7 +117,8 @@
     const start=sec($("videoInPoint").value),raw=$("videoOutPoint").value.trim(),end=raw===""?duration:sec(raw),track=$("videoTrackSelect").value;
     if(trackInfo(track)[2]!==asset.kind)return status("Video sources belong on V1/V2; audio sources belong on A1/A2.",true);
     if(start>=end||end>duration+0.05)return status("Check the In/Out points; they must fit inside the source duration.",true);
-    const c={id:uid(),assetId:asset.id,label:$("videoClipLabel").value.trim()||asset.name,inPoint:start,outPoint:Math.min(end,duration),track,timelineStart:laneEnd(track)};
+    const appearance=selectedAppearance();
+    const c={id:uid(),assetId:asset.id,label:$("videoClipLabel").value.trim()||asset.name,inPoint:start,outPoint:Math.min(end,duration),track,timelineStart:laneEnd(track),...(appearance?{characterId:appearance.characterId,characterName:appearance.characterName,identityAnchors:appearance.identityAnchors,appearanceVariantId:appearance.appearanceVariantId,appearanceVariantLabel:appearance.appearanceVariantLabel,appearanceType:appearance.appearanceType,appearanceDescription:appearance.appearanceDescription,wardrobe:appearance.wardrobe,faceHairMakeup:appearance.faceHairMakeup,continuityNotes:appearance.continuityNotes}:{})};
     clips.push(c);selectedClipId=c.id;selectClip(c.id);renderTimeline();
     const ok=await persist();status(ok?"Clip added to "+trackInfo(track)[1]+". Original media remains unchanged.":"Clip added in memory, but local save failed.",!ok);
   }
@@ -114,6 +128,9 @@
     if(trackInfo(track)[2]!==asset.kind)return status("The selected media type does not match this track.",true);
     if(!(end>start)||end>duration)return status("The In/Out points are invalid for this source.",true);
     c.assetId=asset.id;c.inPoint=start;c.outPoint=end;c.label=$("videoClipLabel").value.trim()||asset.name;c.track=track;
+    const appearance=selectedAppearance();
+    ["characterId","characterName","identityAnchors","appearanceVariantId","appearanceVariantLabel","appearanceType","appearanceDescription","wardrobe","faceHairMakeup","continuityNotes"].forEach(k=>delete c[k]);
+    if(appearance)Object.assign(c,{characterId:appearance.characterId,characterName:appearance.characterName,identityAnchors:appearance.identityAnchors,appearanceVariantId:appearance.appearanceVariantId,appearanceVariantLabel:appearance.appearanceVariantLabel,appearanceType:appearance.appearanceType,appearanceDescription:appearance.appearanceDescription,wardrobe:appearance.wardrobe,faceHairMakeup:appearance.faceHairMakeup,continuityNotes:appearance.continuityNotes});
     c.timelineStart=Math.min(sec(c.timelineStart),Math.max(0,laneEnd(track)-durationOf(c)));
     renderTimeline();const ok=await persist();status(ok?"Clip changes saved.":"Could not save clip changes.",!ok);
   }
@@ -132,7 +149,7 @@
     cues.push({id:uid(),start,end,text});$("videoCueText").value="";renderCues();const ok=await persist();status(ok?"Subtitle/title cue saved to this project.":"Cue added, but local save failed.",!ok);
   }
   function exportEdl(){
-    const payload={format:"AQUARELLE_VIDEO_EDIT_DECISION_LIST",version:2,projectId:projectId(),exportedAt:new Date().toISOString(),renderedVideo:false,tracks:TRACKS.map(([id,label,kind])=>({id,label,kind,clips:laneClips(id).map(c=>({sourceAssetId:c.assetId,sourceName:assetById(c.assetId)?.name||null,label:c.label,sourceInSeconds:c.inPoint,sourceOutSeconds:c.outPoint,timelineStartSeconds:c.timelineStart||0,durationSeconds:durationOf(c)}))})),subtitleCues:cues.map(c=>({startSeconds:c.start,endSeconds:c.end,text:c.text}))};
+    const payload={format:"AQUARELLE_VIDEO_EDIT_DECISION_LIST",version:2,projectId:projectId(),exportedAt:new Date().toISOString(),renderedVideo:false,tracks:TRACKS.map(([id,label,kind])=>({id,label,kind,clips:laneClips(id).map(c=>({sourceAssetId:c.assetId,sourceName:assetById(c.assetId)?.name||null,label:c.label,sourceInSeconds:c.inPoint,sourceOutSeconds:c.outPoint,timelineStartSeconds:c.timelineStart||0,durationSeconds:durationOf(c),character:c.characterId?{id:c.characterId,name:c.characterName,identityAnchors:c.identityAnchors,appearanceVariantId:c.appearanceVariantId,appearanceVariant:c.appearanceVariantLabel,appearanceType:c.appearanceType,appearanceDescription:c.appearanceDescription,wardrobe:c.wardrobe,faceHairMakeup:c.faceHairMakeup,continuityNotes:c.continuityNotes}:null}))})),subtitleCues:cues.map(c=>({startSeconds:c.start,endSeconds:c.end,text:c.text}))};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aquarelle-video-edit-list-v2.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Version 2 edit decision list exported. This is not a rendered video.");
   }
   async function refresh(){
@@ -144,12 +161,15 @@
   async function init(){
     try{
       await openDb();await window.AquarelleMediaVault.ready();await refresh();
+      syncAppearanceOptions();
       $("videoSourceSelect").addEventListener("change",()=>{selectedAssetId=$("videoSourceSelect").value||null;setPreview(selectedAsset());syncTrackOptions();$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;});
+      $("videoAppearanceSelect")?.addEventListener("change",()=>{});
       $("videoAddClip").addEventListener("click",addClip);$("videoUpdateClip").addEventListener("click",updateClip);$("videoSplitClip").addEventListener("click",splitSelected);
       $("videoAddCue").addEventListener("click",addCue);$("videoExportEdl").addEventListener("click",exportEdl);
       $("videoClearTimeline").addEventListener("click",async()=>{if(!clips.length&&!cues.length)return;if(!confirm("Clear all timeline clips and title/subtitle cues? Original media files will not be removed."))return;clips=[];cues=[];selectedClipId=null;renderTimeline();renderCues();setPreview(selectedAsset());$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;await persist();});
       document.querySelectorAll('[data-view="video"]').forEach(b=>b.addEventListener("click",refresh));
       window.addEventListener("aquarelle-project-changed",refresh);window.addEventListener("aquarelle-media-updated",refresh);
+      window.addEventListener("aquarelle-character-dna-updated",()=>syncAppearanceOptions());
       window.addEventListener("pagehide",()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);});
     }catch(e){status("Video editing desk unavailable: "+(e.message||"local storage error"),true);}
   }
