@@ -35,3 +35,10 @@ test("catalogues retain separate source, runtime and compute dimensions",()=>{
   assert.ok(MODEL_PROFILES.every(model=>model.sources.length&&model.runtimes.length));
   assert.ok(COMPUTE_ROUTES.some(route=>route.id==="kaggle"));
 });
+
+test("bounded display preserves the complete permutation set for export",()=>{
+  const result=selectCombinationSweep({modality:"video",limit:3});
+  assert.equal(result.combinations.length,3);
+  assert.equal(result.allCombinations.length,result.total);
+  assert.ok(result.allCombinations.length>=result.combinations.length);
+});
