@@ -309,3 +309,19 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 - TOCE dry-run validation, handler and duplicate-ID tests (31 total): **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852273070
 - Scene Studio integration check for the handler refactor: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852291473
 - No Render deployment, provider connection, dispatch, payment or production merge.
+
+
+
+### A1.4 — Versioned TOCE manifest schemas (implemented; CI pending)
+
+Added Draft 2020-12 JSON Schema contracts:
+
+- `app/toce-broker/schemas/task.schema.v1.json` — bounded task identity, uppercase data classification, optional capability and region constraints.
+- `app/toce-broker/schemas/offer.schema.v1.json` — provider offer identity, capabilities, explicit opt-in, isolation attestation, verification label and nullable price/heartbeat fields.
+- `app/toce-broker/schemas/node.schema.v1.json` — separate node identity/capability declaration with accepted data classes, opt-in, isolation, verification and provenance metadata.
+- `app/toce-broker/tests/schemas.test.js` — schema fixtures, positive/negative contract cases and alignment checks against the existing runtime task/offer validator.
+- `app/package.json` — `test:toce` now runs both scheduler/handler and schema contract suites.
+
+**Compatibility notes:** unknown `price_per_unit` and `last_heartbeat_ms` remain representable as JSON `null`; this preserves the existing scheduler behavior in which unknown price fails the `price_known` hard filter. Schemas permit additional properties to avoid rejecting fields that the current runtime validator intentionally ignores.
+
+**Verification boundary:** schema tests have been added but have not yet been executed by GitHub Actions. The small test helper checks the JSON Schema keywords used by these contracts; it is not a general-purpose Draft 2020-12 validator. Node manifest is a versioned declaration contract only and is not yet wired to node registration or live inventory. No dispatch, provider probing, spend, Render deployment or production merge.
