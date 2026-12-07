@@ -1,307 +1,157 @@
-/* AQUARELLE Video Studio — browser-local, non-destructive edit decision list. */
+/* AQUARELLE Video Studio Timeline Editor v2 — local edit metadata only. */
 (() => {
   "use strict";
-  const DB_NAME = "aquarelle-video-edits-v1";
-  const STORE = "sequences";
-  const ACTIVE_KEY = "aquarelle-active-project-v1";
-  let db;
-  let assets = [];
-  let clips = [];
-  let selectedClipId = null;
-  let selectedAssetId = null;
-  let previewUrl = null;
-  let previewAssetId = null;
-  const $ = id => document.getElementById(id);
-  const projectId = () => localStorage.getItem(ACTIVE_KEY) || "unassigned";
-  const makeId = () => crypto.randomUUID ? crypto.randomUUID() : "clip-" + Date.now() + "-" + Math.random().toString(36).slice(2);
-  const seconds = value => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
-  const fmt = value => {
-    const n = Math.max(0, Number(value) || 0);
-    const m = Math.floor(n / 60), s = n - m * 60;
-    return m + ":" + s.toFixed(1).padStart(4, "0");
-  };
-  function openDb() {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(DB_NAME, 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "projectId" });
-      request.onsuccess = () => { db = request.result; resolve(db); };
-      request.onerror = () => reject(request.error);
-    });
-  }
-  function readSequence(id) {
-    return new Promise((resolve, reject) => {
-      const request = db.transaction(STORE).objectStore(STORE).get(id);
-      request.onsuccess = () => resolve(request.result?.clips || []);
-      request.onerror = () => reject(request.error);
-    });
-  }
-  function saveSequence() {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).put({ projectId: projectId(), clips, updatedAt: new Date().toISOString() });
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error || new Error("Save aborted"));
-    });
-  }
-  function selectedAsset() { return assets.find(asset => asset.id === selectedAssetId) || null; }
-  function selectedClip() { return clips.find(clip => clip.id === selectedClipId) || null; }
-  function setStatus(message, error = false) {
-    const el = $("videoEditStatus");
-    if (el) { el.textContent = message; el.style.color = error ? "#e0a17f" : ""; }
-  }
-  function setPreview(asset) {
-    const wrap = $("videoPreviewWrap");
-    if (!wrap) return;
-    if (!asset) {
-      wrap.replaceChildren();
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Import footage, then select a timeline clip to preview it here.";
-      wrap.append(empty);
-      $("videoSourceStatus").textContent = "NO CLIP SELECTED";
-      $("videoDurationLabel").textContent = "Duration: —";
-      return;
-    }
-    if (previewAssetId !== asset.id) {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = URL.createObjectURL(asset.blob);
-      previewAssetId = asset.id;
-    }
+  const DB_NAME="aquarelle-video-edits-v1", STORE="sequences", ACTIVE_KEY="aquarelle-active-project-v1";
+  const TRACKS=[["V1","VIDEO 1","video"],["V2","VIDEO 2","video"],["A1","AUDIO 1","audio"],["A2","AUDIO 2","audio"]];
+  let db, assets=[], clips=[], cues=[], selectedClipId=null, selectedAssetId=null, previewUrl=null, previewAssetId=null;
+  const $=id=>document.getElementById(id);
+  const projectId=()=>localStorage.getItem(ACTIVE_KEY)||"unassigned";
+  const uid=()=>crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+  const sec=v=>Number.isFinite(Number(v))?Math.max(0,Number(v)):0;
+  const fmt=v=>{const n=Math.max(0,Number(v)||0),m=Math.floor(n/60),s=n-m*60;return m+":"+s.toFixed(1).padStart(4,"0");};
+  const trackInfo=id=>TRACKS.find(t=>t[0]===id)||TRACKS[0];
+  function openDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"projectId"});r.onsuccess=()=>{db=r.result;resolve(db);};r.onerror=()=>reject(r.error);});}
+  function readSequence(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(id);r.onsuccess=()=>resolve(r.result||{clips:[],cues:[]});r.onerror=()=>reject(r.error);});}
+  function save(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put({projectId:projectId(),clips,cues,updatedAt:new Date().toISOString(),schemaVersion:2});tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error("Save aborted"));});}
+  const assetById=id=>assets.find(a=>a.id===id)||null;
+  const selectedAsset=()=>assetById(selectedAssetId);
+  const selectedClip=()=>clips.find(c=>c.id===selectedClipId)||null;
+  function status(msg,error=false){const el=$("videoEditStatus");if(el){el.textContent=msg;el.style.color=error?"#e0a17f":"";}}
+  function setPreview(asset,clip=null){
+    const wrap=$("videoPreviewWrap");if(!wrap)return;
+    if(!asset){wrap.replaceChildren();const empty=document.createElement("div");empty.className="empty";empty.textContent="Import footage or sound, then select a source or timeline clip.";wrap.append(empty);$("videoSourceStatus").textContent="NO SOURCE SELECTED";$("videoDurationLabel").textContent="Duration: —";return;}
+    if(previewAssetId!==asset.id){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(asset.blob);previewAssetId=asset.id;}
     wrap.replaceChildren();
-    const video = document.createElement("video");
-    video.src = previewUrl;
-    video.controls = true;
-    video.preload = "metadata";
-    video.playsInline = true;
-    const clip = selectedClip();
-    video.addEventListener("loadedmetadata", () => {
-      $("videoDurationLabel").textContent = "Source: " + fmt(video.duration);
-      if (clip) {
-        const start = Math.min(clip.inPoint, video.duration || clip.inPoint);
-        try { video.currentTime = start; } catch {}
-      }
-    }, { once: true });
-    wrap.append(video);
-    $("videoSourceStatus").textContent = "LOCAL SOURCE PREVIEW";
+    const media=document.createElement(asset.kind==="audio"?"audio":"video");media.src=previewUrl;media.controls=true;media.preload="metadata";
+    if(asset.kind==="video")media.playsInline=true;
+    media.addEventListener("loadedmetadata",()=>{$("videoDurationLabel").textContent="Source: "+fmt(media.duration);if(clip&&Number.isFinite(media.duration)){try{media.currentTime=Math.min(clip.inPoint,media.duration);}catch{}}},{once:true});
+    wrap.append(media);$("videoSourceStatus").textContent=(asset.kind==="audio"?"LOCAL AUDIO PREVIEW":"LOCAL VIDEO PREVIEW");
   }
-  function renderSources() {
-    const select = $("videoSourceSelect");
-    const previous = selectedAssetId;
-    select.replaceChildren();
-    const projectAssets = assets.filter(asset => asset.kind === "video" && asset.projectId === projectId());
-    projectAssets.forEach(asset => {
-      const option = document.createElement("option");
-      option.value = asset.id;
-      option.textContent = asset.name;
-      select.append(option);
+  function renderSources(){
+    const select=$("videoSourceSelect"),previous=selectedAssetId;select.replaceChildren();
+    const list=assets.filter(a=>(a.kind==="video"||a.kind==="audio")&&a.projectId===projectId());
+    list.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=(a.kind==="audio"?"♫ ":"▶ ")+a.name;select.append(o);});
+    if(!list.length){const o=document.createElement("option");o.value="";o.textContent="No video/audio in active project";select.append(o);}
+    selectedAssetId=list.some(a=>a.id===previous)?previous:(list[0]?.id||null);select.value=selectedAssetId||"";
+    $("videoProjectLabel").textContent="Project: "+(projectId()==="unassigned"?"Unassigned":projectId().slice(0,8));
+    $("videoAddClip").disabled=!selectedAsset();
+    if(selectedAsset())setPreview(selectedAsset());else setPreview(null);
+    syncTrackOptions();
+  }
+  function syncTrackOptions(){
+    const asset=selectedAsset(),select=$("videoTrackSelect"),kind=asset?.kind||"video";
+    [...select.options].forEach(o=>{o.disabled=!!asset&&trackInfo(o.value)[2]!==kind;});
+    if(asset&&trackInfo(select.value)[2]!==kind)select.value=kind==="audio"?"A1":"V1";
+  }
+  function laneClips(track){return clips.filter(c=>(c.track||"V1")===track).sort((a,b)=>(a.timelineStart||0)-(b.timelineStart||0));}
+  function durationOf(c){return Math.max(0,sec(c.outPoint)-sec(c.inPoint));}
+  function timelineEnd(c){return sec(c.timelineStart)+durationOf(c);}
+  function laneEnd(track){return laneClips(track).reduce((max,c)=>Math.max(max,timelineEnd(c)),0);}
+  function renderTimeline(){
+    const target=$("videoTimeline");target.replaceChildren();
+    TRACKS.forEach(([id,label,kind])=>{
+      const lane=laneClips(id),section=document.createElement("section");section.className="video-track";
+      const head=document.createElement("div");head.className="video-track-head";
+      const title=document.createElement("span");title.textContent=label;
+      const count=document.createElement("span");count.textContent=lane.length+" CLIP(S)";
+      head.append(title,count);const body=document.createElement("div");body.className="video-track-lane";
+      if(!lane.length){const empty=document.createElement("span");empty.className="video-note";empty.textContent="Add "+kind+" clips to this track";body.append(empty);}
+      lane.forEach(c=>{
+        const asset=assetById(c.assetId),card=document.createElement("article");
+        card.className="video-track-clip "+(kind==="audio"?"audio ":"")+(c.id===selectedClipId?"selected":"");
+        const name=document.createElement("strong");name.textContent=c.label||asset?.name||"Missing media";
+        const meta=document.createElement("small");meta.textContent=fmt(c.timelineStart||0)+" · source "+fmt(c.inPoint)+"–"+fmt(c.outPoint)+" · "+fmt(durationOf(c));
+        const actions=document.createElement("div");actions.className="video-track-clip-actions";
+        const btn=(label,fn)=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.addEventListener("click",e=>{e.stopPropagation();fn();});return b;};
+        actions.append(btn("Select",()=>selectClip(c.id)),btn("←",()=>shiftClip(c.id,-1)),btn("→",()=>shiftClip(c.id,1)),btn("Remove",()=>removeClip(c.id)));
+        card.append(name,meta,actions);card.addEventListener("click",()=>selectClip(c.id));body.append(card);
+      });
+      section.append(head,body);target.append(section);
     });
-    if (!projectAssets.length) {
-      const option = document.createElement("option");
-      option.value = "";
-      option.textContent = "No video files in active project";
-      select.append(option);
-    }
-    selectedAssetId = projectAssets.some(asset => asset.id === previous) ? previous : (projectAssets[0]?.id || null);
-    select.value = selectedAssetId || "";
-    $("videoProjectLabel").textContent = "Project: " + (projectId() === "unassigned" ? "Unassigned" : projectId().slice(0, 8));
-    const canEdit = !!selectedAsset();
-    $("videoAddClip").disabled = !canEdit;
-    if (canEdit) setPreview(selectedAsset());
-    else setPreview(null);
+    const maxEnd=clips.reduce((m,c)=>Math.max(m,timelineEnd(c)),0);
+    $("videoTimelineCount").textContent="Timeline: "+clips.length+" clip(s)";
+    $("videoSequenceDuration").textContent="Estimated sequence: "+fmt(maxEnd);
   }
-  function renderTimeline() {
-    const target = $("videoTimeline");
-    target.replaceChildren();
-    if (!clips.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "No clips on the timeline. Select a source and add your first clip.";
-      target.append(empty);
-    }
-    clips.forEach((clip, index) => {
-      const asset = assets.find(item => item.id === clip.assetId);
-      const row = document.createElement("div");
-      row.className = "video-clip" + (clip.id === selectedClipId ? " selected" : "");
-      const info = document.createElement("div");
-      const title = document.createElement("strong");
-      title.textContent = (index + 1) + ". " + (clip.label || asset?.name || "Missing source");
-      const meta = document.createElement("small");
-      meta.textContent = (asset?.name || "Source unavailable") + " · " + fmt(clip.inPoint) + " → " + fmt(clip.outPoint) + " · " + fmt(Math.max(0, clip.outPoint - clip.inPoint));
-      info.append(title, meta);
-      const actions = document.createElement("div");
-      actions.className = "video-clip-actions";
-      const makeButton = (label, action, disabled = false) => {
-        const button = document.createElement("button");
-        button.className = "btn";
-        button.textContent = label;
-        button.disabled = disabled;
-        button.addEventListener("click", event => { event.stopPropagation(); action(); });
-        return button;
-      };
-      actions.append(
-        makeButton("Select", () => selectClip(clip.id)),
-        makeButton("↑", () => moveClip(index, -1), index === 0),
-        makeButton("↓", () => moveClip(index, 1), index === clips.length - 1),
-        makeButton("Remove", () => removeClip(clip.id))
-      );
-      row.append(info, actions);
-      row.addEventListener("click", () => selectClip(clip.id));
-      target.append(row);
+  function renderCues(){
+    const target=$("videoCueList");target.replaceChildren();
+    if(!cues.length){const e=document.createElement("div");e.className="empty";e.textContent="No subtitle or title cues yet.";target.append(e);return;}
+    cues.sort((a,b)=>a.start-b.start).forEach(c=>{
+      const row=document.createElement("div");row.className="video-cue";const text=document.createElement("div");
+      const strong=document.createElement("strong");strong.textContent=c.text;const small=document.createElement("small");small.textContent=fmt(c.start)+" → "+fmt(c.end);text.append(strong,small);
+      const del=document.createElement("button");del.className="btn";del.textContent="Remove";del.addEventListener("click",async()=>{cues=cues.filter(x=>x.id!==c.id);renderCues();await persist();});
+      row.append(text,del);target.append(row);
     });
-    const total = clips.reduce((sum, clip) => sum + Math.max(0, clip.outPoint - clip.inPoint), 0);
-    $("videoTimelineCount").textContent = "Timeline: " + clips.length + " clip(s)";
-    $("videoSequenceDuration").textContent = "Estimated sequence: " + fmt(total);
   }
-  async function persist() {
-    try {
-      await saveSequence();
-      $("videoSaveState").textContent = "SAVED LOCALLY · " + new Date().toLocaleTimeString();
-      return true;
-    } catch (error) {
-      $("videoSaveState").textContent = "SAVE ERROR · " + (error.message || "storage unavailable");
-      return false;
-    }
+  async function persist(){try{await save();$("videoSaveState").textContent="SAVED LOCALLY · "+new Date().toLocaleTimeString();return true;}catch(e){$("videoSaveState").textContent="SAVE ERROR · "+(e.message||"storage unavailable");return false;}}
+  function selectClip(id){
+    const c=clips.find(x=>x.id===id);if(!c)return;selectedClipId=id;selectedAssetId=c.assetId;
+    $("videoSourceSelect").value=c.assetId;$("videoTrackSelect").value=c.track||"V1";
+    $("videoInPoint").value=c.inPoint;$("videoOutPoint").value=c.outPoint;$("videoClipLabel").value=c.label||"";
+    $("videoUpdateClip").disabled=false;$("videoSplitClip").disabled=durationOf(c)<=0;
+    setPreview(assetById(c.assetId),c);renderSources();renderTimeline();$("videoTrackSelect").value=c.track||"V1";
   }
-  function selectClip(id) {
-    const clip = clips.find(item => item.id === id);
-    if (!clip) return;
-    selectedClipId = id;
-    const asset = assets.find(item => item.id === clip.assetId);
-    selectedAssetId = clip.assetId;
-    $("videoSourceSelect").value = selectedAssetId;
-    $("videoInPoint").value = clip.inPoint;
-    $("videoOutPoint").value = clip.outPoint;
-    $("videoClipLabel").value = clip.label || "";
-    $("videoUpdateClip").disabled = false;
-    setPreview(asset);
-    renderTimeline();
+  function shiftClip(id,delta){
+    const c=clips.find(x=>x.id===id);if(!c)return;const lane=laneClips(c.track||"V1"),i=lane.findIndex(x=>x.id===id),other=lane[i+delta];
+    if(!other)return;const pos=c.timelineStart||0;c.timelineStart=other.timelineStart||0;other.timelineStart=pos;renderTimeline();persist();
   }
-  function moveClip(index, delta) {
-    const next = index + delta;
-    if (next < 0 || next >= clips.length) return;
-    [clips[index], clips[next]] = [clips[next], clips[index]];
-    renderTimeline();
-    persist();
+  function removeClip(id){clips=clips.filter(c=>c.id!==id);if(selectedClipId===id){selectedClipId=null;$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;setPreview(selectedAsset());}renderTimeline();persist();}
+  function mediaDuration(asset){
+    return new Promise(resolve=>{const el=document.createElement(asset.kind==="audio"?"audio":"video"),url=URL.createObjectURL(asset.blob);el.preload="metadata";el.onloadedmetadata=()=>{const d=el.duration;URL.revokeObjectURL(url);resolve(d);};el.onerror=()=>{URL.revokeObjectURL(url);resolve(0);};el.src=url;});
   }
-  function removeClip(id) {
-    clips = clips.filter(clip => clip.id !== id);
-    if (selectedClipId === id) {
-      selectedClipId = null;
-      $("videoUpdateClip").disabled = true;
-      setPreview(null);
-    }
-    renderTimeline();
-    persist();
+  async function addClip(){
+    const asset=selectedAsset();if(!asset)return status("Import a video or audio file into the active project first.",true);
+    const duration=await mediaDuration(asset);if(!Number.isFinite(duration)||duration<=0)return status("The browser could not read the source duration.",true);
+    const start=sec($("videoInPoint").value),raw=$("videoOutPoint").value.trim(),end=raw===""?duration:sec(raw),track=$("videoTrackSelect").value;
+    if(trackInfo(track)[2]!==asset.kind)return status("Video sources belong on V1/V2; audio sources belong on A1/A2.",true);
+    if(start>=end||end>duration+0.05)return status("Check the In/Out points; they must fit inside the source duration.",true);
+    const c={id:uid(),assetId:asset.id,label:$("videoClipLabel").value.trim()||asset.name,inPoint:start,outPoint:Math.min(end,duration),track,timelineStart:laneEnd(track)};
+    clips.push(c);selectedClipId=c.id;selectClip(c.id);renderTimeline();
+    const ok=await persist();status(ok?"Clip added to "+trackInfo(track)[1]+". Original media remains unchanged.":"Clip added in memory, but local save failed.",!ok);
   }
-  async function addClip() {
-    const asset = selectedAsset();
-    if (!asset) return setStatus("Import a video into the active project first.", true);
-    const video = $("videoPreviewWrap").querySelector("video");
-    let duration = video?.duration;
-    if (!Number.isFinite(duration) || duration <= 0) {
-      const temp = document.createElement("video");
-      temp.preload = "metadata";
-      const url = URL.createObjectURL(asset.blob);
-      duration = await new Promise(resolve => {
-        temp.onloadedmetadata = () => { URL.revokeObjectURL(url); resolve(temp.duration); };
-        temp.onerror = () => { URL.revokeObjectURL(url); resolve(0); };
-        temp.src = url;
-      });
-    }
-    const start = seconds($("videoInPoint").value);
-    const endRaw = $("videoOutPoint").value.trim();
-    const end = endRaw === "" ? duration : seconds(endRaw);
-    if (!Number.isFinite(duration) || duration <= 0) return setStatus("Could not read video duration in this browser.", true);
-    if (start >= end || end > duration + 0.05) return setStatus("Check the in/out points. The out point must be after the in point and within the source duration.", true);
-    const clip = { id: makeId(), assetId: asset.id, label: $("videoClipLabel").value.trim() || asset.name, inPoint: start, outPoint: Math.min(end, duration) };
-    clips.push(clip);
-    selectedClipId = clip.id;
-    selectClip(clip.id);
-    renderTimeline();
-    const ok = await persist();
-    setStatus(ok ? "Clip added. Original footage is unchanged; edit instructions are saved locally." : "Clip added in memory, but the sequence could not be saved.", !ok);
+  async function updateClip(){
+    const c=selectedClip(),asset=selectedAsset();if(!c||!asset)return;
+    const duration=await mediaDuration(asset),start=sec($("videoInPoint").value),end=sec($("videoOutPoint").value),track=$("videoTrackSelect").value;
+    if(trackInfo(track)[2]!==asset.kind)return status("The selected media type does not match this track.",true);
+    if(!(end>start)||end>duration)return status("The In/Out points are invalid for this source.",true);
+    c.assetId=asset.id;c.inPoint=start;c.outPoint=end;c.label=$("videoClipLabel").value.trim()||asset.name;c.track=track;
+    c.timelineStart=Math.min(sec(c.timelineStart),Math.max(0,laneEnd(track)-durationOf(c)));
+    renderTimeline();const ok=await persist();status(ok?"Clip changes saved.":"Could not save clip changes.",!ok);
   }
-  async function updateClip() {
-    const clip = selectedClip();
-    const asset = selectedAsset();
-    if (!clip || !asset) return;
-    const start = seconds($("videoInPoint").value);
-    const end = seconds($("videoOutPoint").value);
-    if (!(end > start)) return setStatus("The out point must be greater than the in point.", true);
-    const sourceVideo = $("videoPreviewWrap").querySelector("video");
-    if (sourceVideo && Number.isFinite(sourceVideo.duration) && end > sourceVideo.duration) return setStatus("The out point exceeds the selected source duration.", true);
-    clip.assetId = asset.id;
-    clip.inPoint = start;
-    clip.outPoint = end;
-    clip.label = $("videoClipLabel").value.trim() || asset.name;
-    renderTimeline();
-    const ok = await persist();
-    setStatus(ok ? "Selected clip updated and saved." : "Changes could not be saved.", !ok);
+  async function splitSelected(){
+    const c=selectedClip();if(!c)return;
+    const raw=$("videoSplitAt").value.trim(),at=raw===""?(c.inPoint+c.outPoint)/2:sec(raw);
+    if(!(at>c.inPoint&&at<c.outPoint))return status("Split point must be inside the selected clip's source In/Out range.",true);
+    const right={...c,id:uid(),inPoint:at,timelineStart:sec(c.timelineStart)+(at-c.inPoint),label:(c.label||"Clip")+" · B"};
+    c.outPoint=at;c.label=(c.label||"Clip")+" · A";clips.push(right);renderTimeline();const ok=await persist();
+    status(ok?"Clip split into two adjacent edit segments.":"Split created, but save failed.",!ok);
   }
-  function exportEdl() {
-    const payload = {
-      format: "AQUARELLE_VIDEO_EDIT_DECISION_LIST",
-      version: 1,
-      projectId: projectId(),
-      exportedAt: new Date().toISOString(),
-      renderedVideo: false,
-      clips: clips.map((clip, index) => ({
-        order: index + 1,
-        sourceAssetId: clip.assetId,
-        sourceName: assets.find(asset => asset.id === clip.assetId)?.name || null,
-        label: clip.label,
-        inPointSeconds: clip.inPoint,
-        outPointSeconds: clip.outPoint,
-        durationSeconds: Math.max(0, clip.outPoint - clip.inPoint)
-      }))
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "aquarelle-video-edit-list.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Edit decision list exported. This is not a rendered video file.");
+  async function addCue(){
+    const start=sec($("videoCueStart").value),end=sec($("videoCueEnd").value),text=$("videoCueText").value.trim();
+    if(!text)return status("Enter subtitle or title text first.",true);
+    if(!(end>start))return status("Cue end must be later than cue start.",true);
+    cues.push({id:uid(),start,end,text});$("videoCueText").value="";renderCues();const ok=await persist();status(ok?"Subtitle/title cue saved to this project.":"Cue added, but local save failed.",!ok);
   }
-  async function refresh() {
-    await window.AquarelleMediaVault.ready();
-    assets = await window.AquarelleMediaVault.list();
-    clips = await readSequence(projectId());
-    selectedClipId = null;
-    renderSources();
-    renderTimeline();
-    $("videoUpdateClip").disabled = true;
-    setPreview(null);
+  function exportEdl(){
+    const payload={format:"AQUARELLE_VIDEO_EDIT_DECISION_LIST",version:2,projectId:projectId(),exportedAt:new Date().toISOString(),renderedVideo:false,tracks:TRACKS.map(([id,label,kind])=>({id,label,kind,clips:laneClips(id).map(c=>({sourceAssetId:c.assetId,sourceName:assetById(c.assetId)?.name||null,label:c.label,sourceInSeconds:c.inPoint,sourceOutSeconds:c.outPoint,timelineStartSeconds:c.timelineStart||0,durationSeconds:durationOf(c)}))})),subtitleCues:cues.map(c=>({startSeconds:c.start,endSeconds:c.end,text:c.text}))};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aquarelle-video-edit-list-v2.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Version 2 edit decision list exported. This is not a rendered video.");
   }
-  async function init() {
-    try {
-      await openDb();
-      await window.AquarelleMediaVault.ready();
-      await refresh();
-      $("videoSourceSelect").addEventListener("change", () => {
-        selectedAssetId = $("videoSourceSelect").value || null;
-        const asset = selectedAsset();
-        setPreview(asset);
-        $("videoUpdateClip").disabled = true;
-      });
-      $("videoAddClip").addEventListener("click", addClip);
-      $("videoUpdateClip").addEventListener("click", updateClip);
-      $("videoExportEdl").addEventListener("click", exportEdl);
-      $("videoClearTimeline").addEventListener("click", async () => {
-        if (!clips.length) return;
-        if (!window.confirm("Clear the edit timeline for this project? Original media files will not be removed.")) return;
-        clips = []; selectedClipId = null; renderTimeline(); setPreview(null); $("videoUpdateClip").disabled = true; await persist();
-      });
-      document.querySelectorAll('[data-view="video"]').forEach(button => button.addEventListener("click", refresh));
-      window.addEventListener("aquarelle-project-changed", refresh);
-      window.addEventListener("aquarelle-media-updated", refresh);
-      window.addEventListener("pagehide", () => { if (previewUrl) URL.revokeObjectURL(previewUrl); });
-    } catch (error) {
-      setStatus("Video editing desk unavailable: " + (error.message || "local storage error"), true);
-    }
+  async function refresh(){
+    await window.AquarelleMediaVault.ready();assets=await window.AquarelleMediaVault.list();
+    const data=await readSequence(projectId());clips=(data.clips||[]).map(c=>({...c,track:c.track||"V1",timelineStart:Number.isFinite(c.timelineStart)?c.timelineStart:0}));cues=data.cues||[];
+    let cursor=0;clips.filter(c=>c.track==="V1").sort((a,b)=>(a.timelineStart||0)-(b.timelineStart||0)).forEach(c=>{if(!c.timelineStart&&cursor>0)c.timelineStart=cursor;cursor=Math.max(cursor,timelineEnd(c));});
+    selectedClipId=null;renderSources();renderTimeline();renderCues();$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
+  async function init(){
+    try{
+      await openDb();await window.AquarelleMediaVault.ready();await refresh();
+      $("videoSourceSelect").addEventListener("change",()=>{selectedAssetId=$("videoSourceSelect").value||null;setPreview(selectedAsset());syncTrackOptions();$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;});
+      $("videoAddClip").addEventListener("click",addClip);$("videoUpdateClip").addEventListener("click",updateClip);$("videoSplitClip").addEventListener("click",splitSelected);
+      $("videoAddCue").addEventListener("click",addCue);$("videoExportEdl").addEventListener("click",exportEdl);
+      $("videoClearTimeline").addEventListener("click",async()=>{if(!clips.length&&!cues.length)return;if(!confirm("Clear all timeline clips and title/subtitle cues? Original media files will not be removed."))return;clips=[];cues=[];selectedClipId=null;renderTimeline();renderCues();setPreview(selectedAsset());$("videoUpdateClip").disabled=true;$("videoSplitClip").disabled=true;await persist();});
+      document.querySelectorAll('[data-view="video"]').forEach(b=>b.addEventListener("click",refresh));
+      window.addEventListener("aquarelle-project-changed",refresh);window.addEventListener("aquarelle-media-updated",refresh);
+      window.addEventListener("pagehide",()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);});
+    }catch(e){status("Video editing desk unavailable: "+(e.message||"local storage error"),true);}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
