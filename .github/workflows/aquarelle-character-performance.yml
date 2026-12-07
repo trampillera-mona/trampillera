@@ -39,7 +39,7 @@ jobs:
           grep -q 'id="characterPerformancePanel"' app/public/aquarelle/index.html
           grep -q 'id="lipSyncGenerate"' app/public/aquarelle/index.html
           grep -q 'character-performance-lipsync.js' app/public/aquarelle/index.html
-          grep -q 'getVideo: () => generatedVideo' app/public/aquarelle/scene-generation-studio.js
-          grep -q 'generatedDialogueAudio = file' app/public/aquarelle/scene-generation-studio.js
-          grep -q 'client.submit("/generate"' app/public/aquarelle/character-performance-lipsync.js
-          grep -q 'No placeholder output was created' app/public/aquarelle/character-performance-lipsync.js
+          grep -q 'getVideo:()=>null' app/public/aquarelle/scene-generation-studio.js
+          grep -q 'External video and audio generation are disabled' app/public/aquarelle/scene-generation-studio.js
+          grep -q 'button.disabled=true' app/public/aquarelle/character-performance-lipsync.js
+          ! grep -qi 'huggingface\\|gradio\\|musetalk' app/public/aquarelle/scene-generation-studio.js app/public/aquarelle/character-performance-lipsync.js
