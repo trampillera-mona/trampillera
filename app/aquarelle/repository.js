@@ -114,7 +114,7 @@ function createBoundRepository(queryable) {
       const spec = tableSpec(collection);
       if (id === undefined || id === null || id === "") throw new TypeError("A record identifier is required");
       const entries = checkedColumns(spec, values, { allowKey: false });
-      const assignments = entries.map(([column], index => `${column} = $${index + 1}`);
+      const assignments = entries.map(([column], index) => `${column} = ${index + 1}`);
       const result = await queryable.query(
         `UPDATE aquarelle.${spec.table} SET ${assignments.join(", ")} WHERE ${spec.key} = $${entries.length + 1} RETURNING *`,
         [...entries.map(([, value]) => value), id]
