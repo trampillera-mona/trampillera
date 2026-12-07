@@ -29,7 +29,7 @@ CREATE TABLE aquarelle.weight_artifacts (
   hf_excluded BOOLEAN NOT NULL DEFAULT TRUE CHECK (hf_excluded = TRUE),
   evidence JSONB NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(evidence) = 'object'),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (source_url IS NULL OR lower(source_url) !~ '(huggingface\\.co|hf\\.co|hf\\.space)')
+  CHECK (source_url IS NULL OR lower(source_url) !~ '(huggingface\.co|hf\.co|hf\.space)')
 );
 
 CREATE INDEX weight_artifacts_model_idx ON aquarelle.weight_artifacts(model_id);
@@ -148,7 +148,7 @@ CREATE TABLE aquarelle.registry_evidence (
   verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN ('unverified','verified','rejected','stale')),
   notes TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (source_url IS NULL OR lower(source_url) !~ '(huggingface\\.co|hf\\.co|hf\\.space)')
+  CHECK (source_url IS NULL OR lower(source_url) !~ '(huggingface\.co|hf\.co|hf\.space)')
 );
 
 CREATE INDEX registry_evidence_entity_idx ON aquarelle.registry_evidence(entity_type, entity_id);
