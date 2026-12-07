@@ -1,0 +1,243 @@
+# AQUARELLE — Recovered Assets Source Audit v1.0
+
+**Date:** 2026-12-07  
+**Scope:** Read-only source inspection of TOCE, OLAMAQ v0.6, PLANET ORCHESTRATOR / PLANET FORGE, and SDT5D.  
+**Repository:** `trampillera-mona/trampillera` unless otherwise stated.  
+**Purpose:** Establish what can safely be reused by AQUARELLE and what remains a prototype, design, or discovery lead.  
+**Changes made by this audit:** Documentation only. No runtime code, provider dispatch, account, credential, infrastructure, database, or Render changes.
+
+## 1. Executive findings
+
+1. **TOCE is more than a static mock-up:** the current AQUARELLE integration branch contains an Express router, a JSON provider registry, and a deterministic offer-evaluation / dry-run scheduler. It is nevertheless **not a live compute marketplace connector**. It does not discover GPU offers, call provider APIs, provision machines, execute containers, dispatch jobs, persist offers, or authorize spending.
+2. **OLAMAQ v0.6 is a real, testable structural-analysis engine:** it normalizes architecture snapshots, compares nodes/edges, checks declared dependencies and cycles, reports heuristic cross-project identifier/interface overlaps, suggests common components, hashes snapshots and exports JSON. It is not a hardware inventory agent, GPU scheduler, execution broker, or runtime integration tester.
+3. **PLANET FORGE is a real browser-side Three.js procedural visual prototype:** it creates a procedural sphere and surface texture, allows parameter changes, layer visibility, exploded layer view, bounded six-variant exploration, local command shortcuts, Planet DNA JSON import/export and PNG capture. It does not run physical/scientific simulation, import general-purpose 3D scenes, generate cinematic footage, or connect to a server-side orchestration API.
+4. **SDT5D currently appears as one large HTML source file in its public repository tree:** the repository metadata reports no declared GitHub license, and no README or LICENSE file appears in the inspected tree. Its substantial source may contain useful interface and spatial-data concepts, but reuse/copying is blocked pending an explicit license/IP decision and a structured source audit.
+5. The inspected PRs #166 (OLAMAQ v0.6) and #186 (PLANET ORCHESTRATOR) report `state=open`, `merged=false`, and `draft=true`. Do not treat their prototype code as integrated into the AQUARELLE production branch.
+
+## 2. TOCE — Trampillera Open Compute Exchange
+
+### 2.1 Source evidence
+
+Inspected on `feat/aquarelle-louis-atelje-integration`:
+
+- `app/toce-broker/README.md` — blob `827d7abff79239f020949462795650d7e0d26e81`
+- `app/toce-broker/express-router.js` — blob `c8418319e65d977cfdd474dcb39aaf18e4ec8bf0`
+- `app/toce-broker/registry.json` — blob `703c8e1964df714217d89a0d873b2d317dfa763e`
+- `app/toce-broker/scheduler.js` — blob `82f4ad462c9b88f8bf87da60f8e4f546464e2552`
+- `app/toce-broker/public/index.html` — blob `3cc3dc97eb801fe782de10459171a5b2f1719e14`
+- AQUARELLE compute dashboard in `app/public/aquarelle/index.html` on `feat/aquarelle-global-compute-exchange` — blob `9fa49ecb7da17d32d38c831a30f2b6be4622b252`
+
+### 2.2 Implemented behavior found in source
+
+The Express router exposes:
+
+- `GET /toce/health` — reports service/version, registry mode and `dispatch_enabled:false`.
+- `GET /toce/api/registry` — returns schema version, policy and provider directory.
+- `POST /toce/api/dry-run` — accepts a task and optional supplied offer list, evaluates offers with the scheduler and returns a request UUID plus policy/result.
+- Static UI at `/toce/`.
+
+The scheduler `evaluateOffer(task, offer, policy)` applies these hard filters:
+
+- explicit owner opt-in;
+- requested region;
+- required capability match;
+- data-class compatibility;
+- isolation attestation;
+- known non-negative price;
+- fresh heartbeat (default TTL 120 seconds);
+- provider verification status.
+
+`dryRunSchedule` sorts eligible supplied offers by price then latency, but always returns `mode: DRY_RUN`, `dispatch_performed: false`, and `spend_authorized: false`. It does not call the selected provider.
+
+Registry policy is explicitly:
+
+- `OBSERVE_AND_DRY_RUN`;
+- paid execution disabled;
+- dispatch disabled;
+- default spend limit zero;
+- explicit opt-in required;
+- unverified nodes disallowed.
+
+The six directory entries are leads, not active connectors: Salad, Akash, Vast.ai, RunPod, EuroHPC JU and BOINC. Their capacity fields are `UNKNOWN`; EuroHPC is eligibility-review-only; BOINC is research-only. No provider is marked verified in the registry.
+
+### 2.3 Important limits / engineering findings
+
+- There is no live provider discovery or GPU inventory polling in the inspected scheduler/router.
+- There is no provider adapter implementation or provider API client in the inspected TOCE module.
+- There is no worker agent, container runner, resource reservation, job queue, artifact transfer or dispatch path.
+- No persistent offer/node/job database is implemented in the module; the registry is read from a JSON file at process startup.
+- The scheduler only evaluates offer objects supplied by the caller. The AQUARELLE dashboard deliberately sends `offers: []` to its dry-run endpoint; therefore it is a policy-path demonstration, not a live candidate search.
+- The router source shown does not add authentication/authorization of its own. Before any future node registration or dispatch endpoint is introduced, access control, request signing, replay protection, rate limits, schema validation and audit persistence must be designed and tested at the service boundary.
+- Provider evidence URLs are reference links, not verification. A registry record must not be rendered as an active integration.
+- TOCE README explicitly says the module shares the LOUIS Express process/container and is not a separate service/container.
+
+### 2.4 Reuse decision
+
+**ADAPT — reuse the deterministic scheduler and registry contracts as the seed of a future broker.** Preserve the current safety policy. Add contract tests, strict input schemas, authenticated node/offer registration, provenance, persistence and observable health before any external integration. Provider discovery and execution adapters must be separate modules. No dispatch should be enabled in the current milestone.
+
+## 3. OLAMAQ v0.6 — Universal Architecture Intelligence Engine
+
+### 3.1 Source evidence
+
+Inspected on `feat/olamaq-architecture-intelligence-v0.6`:
+
+- `olamaq-3d-preview-v0-6/src/intelligence-engine.mjs` — blob `2ba3e215802fe4385f1d3825bbdeb0d154d92b34`
+- `olamaq-3d-preview-v0-6/tests/intelligence-engine.test.mjs` — blob `da9df1925b993ea312ee679a720e3852520d93f4`
+- `olamaq-3d-preview-v0-6/package.json` — blob `e87b6c81896f607490de386c713d6b20a8918ba2`
+- `olamaq-3d-preview-v0-6/server.mjs` — blob `27961ff2cc7d95526ac28f91b0055d55c352dcd2`
+- `.github/workflows/olamaq-v06-tests.yml` — blob `04140c852a69dae17cf18838486488749929be25`
+- PR #166 metadata and description.
+
+### 3.2 Implemented behavior found in source
+
+The pure module exports:
+
+- `normalizeSnapshot`: validates node identifiers, rejects duplicate IDs, normalizes declared interfaces/dependencies and edges.
+- `compareSnapshots`: reports added, removed and changed nodes/edges and computes SHA-256 hashes for normalized snapshots.
+- `analyzeDependencies`: reports missing declared dependencies and dependency cycles.
+- `analyzeCompatibility`: identifies repeated node IDs across supplied project snapshots and flags type/interface mismatches. Results are explicitly `UNVERIFIED` and heuristic.
+- `suggestMissingComponents`: suggests common architectural types (identity, audit log, observability, backup, access control), explicitly marked heuristic and unverified.
+- `createHistory`: creates append-only session events with UTC timestamps and snapshot hashes; storage is in-memory only.
+- `exportReport`: serializes a report as JSON.
+
+The test file contains 12 focused Node test cases covering snapshot diffs, duplicate IDs, missing dependencies, cycles, compatibility status, suggestions, session history and JSON export. The workflow runs `npm test` on Node 22.
+
+The isolated server is a small static-file HTTP server. It accepts only GET/HEAD and serves the local workbench; it is not a remote execution server.
+
+### 3.3 Limits
+
+- Input is user-supplied architecture JSON. The engine does not scan deployed services or discover hidden dependencies.
+- Compatibility is metadata-level and heuristic, not an API handshake or integration test.
+- Suggestions are generic heuristics, not a learned model or autonomous architecture authority.
+- History disappears on reload/process restart.
+- No CPU/GPU/VRAM inventory, worker heartbeat, resource reservation, job scheduling, container execution or media-generation capability is present.
+- The PR remains a draft/open isolated workstream; do not assume production integration.
+
+### 3.4 Reuse decision
+
+**REUSE / ADAPT — reuse the pure analysis module and its tests as OLAMAQ's architecture-intelligence submodule.** Keep compute-node inventory and execution management in a separate OLAMAQ capability layer. Add versioned manifests and durable storage only in a later, separately tested milestone.
+
+## 4. PLANET ORCHESTRATOR / PLANET FORGE
+
+### 4.1 Source evidence
+
+Inspected on `feat/planet-orchestrator-lab`:
+
+- `app/public/planet-orchestrator/index.html` — blob `0cbbd94580373ad7f1f1d01398e06f2830c3e373`
+- `docs/planet-orchestrator/README.md` — blob `9132f39ce9f16df26eea342631b5523cd2c5cae1`
+- PR #186 metadata and description.
+
+The prototype uses Three.js 0.160.0 and OrbitControls from jsDelivr at runtime.
+
+### 4.2 Implemented browser behavior found in source
+
+- Procedural sphere/planet rendering with a seeded surface texture.
+- Adjustable seed, ocean coverage, terrain relief and polar ice parameters.
+- Layer visibility for crust, hydrosphere, atmosphere and cloud envelope.
+- Assemble/disassemble (exploded layer) and iterate modes.
+- Six bounded candidate variants, generated from local parameters.
+- Orbit/zoom controls, rotation pause/resume and reset view.
+- Planet DNA JSON import/export and viewport PNG capture.
+- Local command shortcuts for oceanic, arid, icy, random, assemble, disassemble, rotate and reset.
+- Manifest records coordinate frame `local_sphere`, normalized units, revision/variant count and explicit provenance/validation warnings.
+
+The manifest states `browser_procedural_preview`, `scientific_validation:false`, `external_simulation:false`, and `NOT_SCIENTIFICALLY_VALIDATED`.
+
+### 4.3 Limits
+
+- It is a browser visual prototype. Its command channel is a local keyword parser, not a live JARVISER API.
+- The current procedural surface is generated in browser JavaScript; it is not a verified geophysical or climate model.
+- The prototype does not implement the broader blueprint's task graph, durable world registry, physics, hydrology/climate simulation, asset parser, scene interchange adapter, or server-side renderer.
+- It does not provide video generation or final cinematic rendering.
+- Runtime/browser tests and Render deployment were explicitly not performed in the PR description.
+- The prototype loads Three.js from a public CDN; pinning and supply-chain policy should be reviewed before production.
+
+### 4.4 Reuse decision
+
+**ADAPT — reuse the Planet DNA manifest concepts, seeded procedural preview and layer/variant UX.** Extract a versioned scene schema and renderer adapter; keep preview rendering separate from scientific simulation and production rendering. Do not import the whole single-file prototype into AQUARELLE as a production engine.
+
+## 5. SDT5D — spatial / temporal / multi-frame source
+
+### 5.1 Repository evidence
+
+Repository: `trampillera-mona/SDT5D`, default branch `main`, latest observed push 2026-12-06. The inspected Git tree contains a single file, `index.html` (371,796 bytes). GitHub repository metadata reports `license: null`. No README or LICENSE file was present in the inspected tree.
+
+### 5.2 Reuse decision
+
+**REFERENCE_ONLY / LICENSE_REVIEW_REQUIRED.** The source is large and likely deserves a dedicated component inventory and source review, but no code should be copied, vendored, bundled or redistributed until the owner establishes and records the intended license and checks embedded third-party libraries/assets. A repository being public does not itself grant a general right to reuse its code.
+
+Next audit should inventory the HTML by module, external dependency, data schema, scene/camera controls, coordinate transforms, provenance, storage, network calls and embedded assets. Compare the actual interfaces with AQUARELLE's scene/asset manifest before designing an adapter.
+
+## 6. Cross-component integration plan
+
+The correct direction is not to merge these prototypes into one large script. Define a small number of stable contracts:
+
+1. **Scene / World Manifest:** PLANET DNA and SDT5D spatial concepts map to a versioned, renderer-neutral scene graph. Coordinate frames, units, transforms, time basis, asset lineage and validation status are mandatory fields.
+2. **Architecture / Capability Manifest:** OLAMAQ can inspect the declared architecture and report missing references or incompatible interfaces; it does not claim runtime health.
+3. **Compute Node / Offer Manifest:** TOCE owns provider/offer eligibility, trust, opt-in, capacity freshness, region, capability, privacy, price and isolation evidence.
+4. **Job / Task Contract:** JARVISER decomposes a creative request into typed tasks. Each task declares inputs, outputs, required capabilities, data classification, resource bounds and approval references.
+5. **Execution Adapter:** a separately tested adapter executes one specific capability (e.g. ComfyUI image workflow, video model, TTS, Blender render or FFmpeg validation) on an explicitly eligible node.
+6. **Evidence / Provenance Record:** every output links to input hashes, task, engine/adapter versions, provider/node, prompt/parameters, timestamps, license evidence and independent output validation.
+
+### Proposed responsibility split
+
+- **LOUIS:** creative intent, story/shot/scene design and final creative approval.
+- **RIMA:** research, source/benchmark/license evaluation and evidence ranking.
+- **JARVISER:** task planning, permissions, job orchestration, retries, event trace and approval gates.
+- **OLAMAQ:** architecture intelligence plus future authenticated compute-node inventory/capability intelligence.
+- **TOCE:** opted-in provider/node registry, offer verification, dry-run routing and future governed dispatch.
+- **AQUARELLE:** production workspace, asset/scene registry, timeline and final delivery validation.
+
+## 7. Priority order and exit criteria
+
+### A0 — Preserve and classify
+- Keep the existing feature branches isolated.
+- Record immutable source SHAs and licenses.
+- Label each component as `SOURCE_PRESENT`, `PROTOTYPE`, `DISCOVERY_LEAD` or `VERIFIED_IMPLEMENTATION`.
+
+**Exit:** source and license inventory reviewed; no accidental branch merge.
+
+### A1 — TOCE contract hardening (dry-run only)
+- Add tests for every hard filter, malformed task/offer, stale heartbeat, zero price, incompatible data class, missing opt-in and provider status.
+- Add strict schemas and bounded payload validation.
+- Add a read-only broker status report and explicit evidence timestamps.
+- Keep dispatch disabled and spend limit zero.
+
+**Exit:** test suite proves no dispatch/payment path exists and all rejected offers explain why.
+
+### A2 — OLAMAQ capability bridge
+- Add JSON schema for engine/node/scene manifests.
+- Feed TOCE registry and AQUARELLE engine manifests into OLAMAQ as snapshots.
+- Show declared capability gaps as unverified findings.
+- Do not equate metadata presence with a healthy runtime.
+
+**Exit:** reproducible report identifies missing/changed capabilities from pinned manifests.
+
+### A3 — Scene graph bridge
+- Convert Planet DNA to the shared scene/world manifest without losing seed, layer, coordinate and provenance fields.
+- Add import/export validation and fixtures.
+- Audit SDT5D license and source modules before any code reuse.
+
+**Exit:** a Planet Forge scene manifest imports into AQUARELLE's scene registry and can be previewed with a pinned renderer; SDT5D remains reference-only until approved.
+
+### A4 — Real execution adapter
+- Select one task and one executor only after model license, hardware, isolation, cost and data policy are verified.
+- Keep public Spaces as experimental fallbacks, not the production foundation.
+- Add output fetch, media inspection, checksums and validation.
+- No paid execution until explicit approval.
+
+**Exit:** one real non-sensitive job completes and the output independently validates; no simulated result is accepted.
+
+## 8. Explicit non-actions
+
+This audit did not:
+- merge PR #166 or #186;
+- merge PR #205;
+- change the AQUARELLE production branch;
+- trigger or modify Render deployments;
+- connect a provider, GPU, node, API key or external account;
+- enable dispatch, payment or provider probing;
+- copy SDT5D code or assets;
+- claim a working unlimited video/audio engine.
+
+**Decision:** preserve the useful prototypes, reuse only the proven deterministic submodules, and integrate through explicit contracts. The immediate next code milestone should be TOCE dry-run contract tests and manifest alignment, not live compute dispatch.
