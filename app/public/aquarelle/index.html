@@ -379,7 +379,24 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <div class="field"><label>Studio access token · stored in this browser tab only</label><input id="generationAccessToken" type="password" autocomplete="off" placeholder="Enter the access token configured in Render"></div>
  <p class="video-note">Provider credentials remain on Render. Never paste a provider API key here. The studio access token is a separate gate for this workspace.</p>
 </div>
+<article class="card" id="generationCombinationLab" style="margin-top:15px">
+ <div class="cardhead"><h2>JARVISER · Generation Combination Lock</h2><span class="tag demo">LIVE LOCAL SWEEP · NO EXECUTION</span></div>
+ <p>JARVISER enumerates combinations across model family, model source, runtime, compute route and quantization. Think of it as a digital combination lock: change one condition and the candidate space is recalculated on the spot. This first release is a deterministic planner, not an AI agent or a provider probe.</p>
+ <div class="compute-controls">
+  <div class="field"><label>Workload</label><select id="combinationModality"><option value="video" selected>Video generation</option><option value="image">Image generation</option><option value="audio">Audio / speech</option></select></div>
+  <div class="field"><label>Compute route</label><select id="combinationRoute"><option value="ALL">All available route classes</option><option value="kaggle">Kaggle</option><option value="lightning">Lightning AI</option><option value="public-spaces">Public Spaces</option><option value="toce-node">TOCE trusted node</option><option value="replicate">Replicate</option><option value="runpod">RunPod</option><option value="vast">Vast.ai</option><option value="modal">Modal</option><option value="fal">fal.ai</option></select></div>
+  <div class="field"><label>Quantization</label><select id="combinationPrecision"><option value="ALL">Try all formats</option><option>FP16</option><option>BF16</option><option>FP8</option><option>INT8</option><option>INT4</option><option>GGUF Q4_K_M</option><option>GGUF Q5_K_M</option><option>GGUF Q8_0</option></select></div>
+  <div class="field"><label>Available GPU VRAM</label><select id="combinationVram"><option value="unknown">Unknown / not measured</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
+ </div>
+ <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 14px"><input type="checkbox" id="combinationIncludePaid" style="margin-top:2px"> Include paid routes in the search list (this does not authorize spending or connect an account)</label>
+ <div class="actions"><button class="btn primary" id="combinationSweepRun">Run combination sweep</button><button class="btn" id="combinationSweepExport" disabled>Export sweep JSON</button></div>
+ <div id="combinationSweepStatus" class="notice" style="margin-top:13px">Ready. No provider has been contacted. Select constraints and run the local permutation sweep.</div>
+ <div id="combinationSweepResults" class="combination-list" style="margin-top:12px"><div class="empty">No combinations enumerated yet.</div></div>
+ <p class="video-note" style="margin-top:12px">Important: FP16, BF16, FP8, INT8, INT4 and GGUF are not interchangeable. Compatibility, model-specific VRAM, speed, output quality, licence and actual provider capacity must be verified for each exact model/runtime combination. All entries currently remain UNVERIFIED. Paid routes are excluded by default.</p>
+</article>
 <style>
+.combination-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.combination-row{display:grid;gap:6px;padding:12px;background:#20232b;border:1px solid #30343e;border-radius:11px;min-width:0}.combination-row strong{font-size:11px}.combination-row small{font-size:10px;color:var(--muted);line-height:1.5}.combination-row code{font-size:9px;color:#b9b4ca;overflow-wrap:anywhere}.combination-row .tag{justify-self:start}@media(max-width:720px){.combination-list{grid-template-columns:1fr}}
+
 .scene-studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.scene-dialogue-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:9px;align-items:end;padding:12px;margin:9px 0;background:#f7f5fc;border:1px solid #e2deed;border-radius:12px}.scene-line-text textarea{min-height:46px}#sceneSourcePreview{min-height:110px;display:grid;place-items:center;background:#f7f5fc;border:1px dashed #d8d2e8;border-radius:12px;padding:10px}body[data-theme="dark"] .scene-dialogue-row,body[data-theme="dark"] #sceneSourcePreview{background:#20232b;border-color:#3b3e48}@media(max-width:800px){.scene-studio-grid{grid-template-columns:1fr}.scene-dialogue-row{grid-template-columns:1fr 1fr}.scene-line-text{grid-column:1/-1}}
 </style>
 <div class="card" id="sceneStudioPanel" style="margin-top:15px">
@@ -751,6 +768,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/media-vault.js" defer></script>
 <script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/generation-studio.js" defer></script>
+<script type="module" src="/aquarelle/generation-combination-engine.js"></script>
 <script src="/aquarelle/scene-generation-studio.js" defer></script>
 <script src="/aquarelle/character-performance-lipsync.js" defer></script>
 <script src="/aquarelle/production-desk.js" defer></script>
