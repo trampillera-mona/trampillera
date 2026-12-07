@@ -1,6 +1,15 @@
 name: AQUARELLE Character Performance Checks
 
 on:
+  push:
+    branches:
+      - "feat/aquarelle-character-performance-lipsync"
+    paths:
+      - "app/public/aquarelle/index.html"
+      - "app/public/aquarelle/scene-generation-studio.js"
+      - "app/public/aquarelle/character-performance-lipsync.js"
+      - "docs/platform/aquarelle/CHARACTER-PERFORMANCE-LIP-SYNC.md"
+      - ".github/workflows/aquarelle-character-performance.yml"
   pull_request:
     paths:
       - "app/public/aquarelle/index.html"
