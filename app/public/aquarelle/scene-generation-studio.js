@@ -224,6 +224,8 @@
   }
   function init() {
     if (!$("sceneStudioPanel")) return;
+    // Bind the visible drop target as well as the file input.
+    bindImageDropZone("sceneImageDropZone", "sceneImageInput", "image");
     $("sceneImageInput").addEventListener("change", event => {
       sourceFile = event.target.files?.[0] || null;
       if (!sourceFile) return;
