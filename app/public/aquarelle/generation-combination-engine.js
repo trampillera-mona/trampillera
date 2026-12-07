@@ -48,6 +48,31 @@ export function selectCombinationSweep(options = {}) {
   return {...result,shown:Math.min(limit,result.total),combinations:result.combinations.slice(0,limit),allCombinations:result.combinations};
 }
 
+/* Read-only research catalog ingestion. Research leads are never live provider offers. */
+export async function loadProviderResearchCatalog() {
+  try {
+    const response=await fetch("/aquarelle/provider-research-catalog.json",{cache:"no-store",headers:{"Accept":"application/json"}});
+    if(!response.ok) return {status:"CATALOG_UNAVAILABLE",catalog:null,reason:"Research catalog returned HTTP "+response.status+"."};
+    const catalog=await response.json();
+    if(catalog?.schema!=="aquarelle.provider-research-catalog.v1" || !Array.isArray(catalog.candidates) || !Array.isArray(catalog.compute))
+      return {status:"CATALOG_SCHEMA_UNKNOWN",catalog:null,reason:"Research catalog schema is not recognized."};
+    return {status:"CATALOG_LOADED",catalog,reason:"Static research corpus loaded; entries are not live-verified."};
+  } catch(error) {
+    return {status:"CATALOG_UNAVAILABLE",catalog:null,reason:"Research catalog could not be loaded: "+error.message};
+  }
+}
+export function rankResearchCandidates(catalog,{modality="video"}={}) {
+  if(!catalog || !Array.isArray(catalog.candidates)) return [];
+  const matches=modality==="audio"
+    ? ["audio","text_to_speech","music_generation","voice_style_transfer"]
+    : modality==="image" ? ["image","image_generation"] : ["video","image_to_video","text_to_video","video_to_video","audio_video"];
+  return catalog.candidates
+    .filter(item=>Array.isArray(item.modality) && item.modality.some(value=>matches.includes(value)))
+    .filter(item=>String(item.status||"").startsWith("RESEARCH_CANDIDATE"))
+    .sort((a,b)=>(Number(a.priority??99)-Number(b.priority??99)) || String(a.provider).localeCompare(String(b.provider)))
+    .map(item=>({...item,evidence:"STATIC_RESEARCH_ONLY",dispatchAllowed:false,spendAuthorized:false}));
+}
+
 /* Read-only TOCE registry discovery. Only explicit opt-in + verified + live capacity can be selected. */
 function flattenRegistry(value, out=[], depth=0) {
   if(depth>7 || value==null) return out;
@@ -100,16 +125,18 @@ function initCombinationLab(){
     const vram=Number(byId("combinationVram")?.value||0);
     let discovery=null;
     if(options.route==="AUTO") discovery=await discoverOptimalComputeRoute({modality:options.modality,minVram:vram,includePaid:options.includePaid});
+    const researchLoad=await loadProviderResearchCatalog();
+    const researchShortlist=rankResearchCandidates(researchLoad.catalog,{modality:options.modality});
     const candidates=discovery?.selected
       ? lastResult.allCombinations.filter(item=>item.routeId==="toce-node")
       : lastResult.allCombinations.filter(item=>item.routeId!=="public-spaces");
-    if(status) status.textContent=options.route==="AUTO"
-      ? "JARVISER discovery: "+discovery.status+". "+discovery.reason+" No job was dispatched and no spending occurred."
-      : "Catalogue sweep: "+lastResult.total+" mathematical candidates. Selected route is not provider-verified; no provider job was dispatched.";
+    if(status) status.textContent=(options.route==="AUTO"
+      ? "JARVISER discovery: "+discovery.status+". "+discovery.reason
+      : "Catalogue sweep: "+lastResult.total+" mathematical candidates. Selected route is not provider-verified.")+" Research corpus: "+researchLoad.status+"; "+researchShortlist.length+" "+options.modality+" research leads (not live offers). No job was dispatched and no spending occurred.";
     if(output){
       output.replaceChildren();
       const info=document.createElement("div");info.className="notice";
-      info.textContent=options.route==="AUTO"?(discovery?.selected?"Eligible TOCE offer: "+discovery.selected.provider+" · "+discovery.selected.vramGB+" GB VRAM":"No verified eligible route found. JARVISER will not pretend a provider is available."):"Manual route filter. Provider status remains UNVERIFIED.";
+      info.textContent=(options.route==="AUTO"?(discovery?.selected?"Eligible TOCE offer: "+discovery.selected.provider+" · "+discovery.selected.vramGB+" GB VRAM":"No verified eligible route found. JARVISER will not pretend a provider is available."):"Manual route filter. Provider status remains UNVERIFIED.")+" Research leads: "+(researchShortlist.length?researchShortlist.slice(0,4).map(item=>item.provider+" / "+item.id).join("; "):"none")+". These are static research leads, not available compute offers.";
       output.append(info);
       for(const item of lastResult.combinations.slice(0,20)){
         const card=document.createElement("article");card.className="combination-row";
@@ -120,6 +147,7 @@ function initCombinationLab(){
       }
     }
     lastResult.discovery=discovery;
+    lastResult.research={status:researchLoad.status,reason:researchLoad.reason,shortlist:researchShortlist};
     if(exportButton)exportButton.disabled=!lastResult.total;
   }
   run.addEventListener("click",performSweep);
