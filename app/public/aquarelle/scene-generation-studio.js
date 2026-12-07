@@ -93,20 +93,34 @@
     try {
       const { Client, handle_file } = await loadGradio();
       say("Connecting to Wan 2.2. The public GPU may need 1–2 minutes to wake.");
-      const app = await Client.connect(VIDEO_SPACE);
+      const app = await Client.connect(VIDEO_SPACE, { events: ["status", "data"] });
       say("Image and prompt are being sent to the public GPU queue. Do not close this tab.");
-      const job = app.submit("/generate_video", [
+      const submission = app.submit("/generate_video", [
         handle_file(sourceFile), prompt, 6,
         "blurry, distorted face, extra limbs, duplicate subject, flicker, text, watermark",
         Number($("sceneVideoDuration").value), 1, 1, 42, true
       ]);
-      for await (const message of job) {
+      // @gradio/client submit() returns an async iterator, not a Python-style
+      // Job with result(). The final prediction arrives in a "data" event.
+      let finalOutput = null;
+      let completed = false;
+      for await (const message of submission) {
         if (message.type === "status") {
+          const stage = message.stage || message.status || "processing";
           const position = message.position != null ? " · queue position " + message.position : "";
-          say("Wan 2.2 status: " + (message.stage || message.status || "processing") + position);
+          say("Wan 2.2 status: " + stage + position);
+          if (stage === "error" || message.success === false) {
+            throw new Error(message.message || "Wan 2.2 reported a queue or generation error.");
+          }
+          if (stage === "complete") completed = true;
+        } else if (message.type === "data") {
+          finalOutput = message.data;
         }
       }
-      const result = await job.result();
+      if (!finalOutput) throw new Error(completed
+        ? "Wan 2.2 completed without returning output data."
+        : "Wan 2.2 queue ended without a completed result.");
+      const result = { data: finalOutput };
       const videoData = result?.data?.find(item => item && (item.url || item.path));
       if (!videoData) throw new Error("Wan 2.2 completed without a downloadable video result.");
       const url = videoData.url || videoData.path;
