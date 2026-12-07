@@ -25,7 +25,7 @@ Never commit these values, put them in browser storage, or paste them into chat.
 - `POST /api/aquarelle/cloudflare-image/generate` — requires the studio bearer token and JSON:
   `{"prompt":"...","approveExternalProcessing":true}`
 
-The adapter enforces prompt bounds, explicit per-request external-processing approval, a three-request/15-minute per-connection rate limit, a 60-second timeout, response success validation, base64 validation and an 18 MiB encoded output limit.
+The adapter enforces the model documented 2,048-character prompt limit, sends 4 diffusion steps (the model supports up to 8), requires explicit per-request external-processing approval, applies a three-request/15-minute per-connection rate limit, a 60-second timeout, response success validation, base64 validation and an 18 MiB encoded output limit. The returned image is JPEG.
 
 Successful responses contain the image as base64 with provenance fields. The response is not persisted by the server; client-side import/local vault integration remains a separate step. No queue, database, background worker, upload, provider discovery, automatic retry, or spend authorization is added.
 
