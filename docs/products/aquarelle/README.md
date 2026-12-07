@@ -3,7 +3,7 @@
 
 **Status:** Product foundation specification.  
 **Parent ecosystem:** TRAMPILLERA MEDIA.  
-**Branch:** feat/aquarelle-louis-studio-foundation.
+**Branch:** `feat/aquarelle-louis-atelje-integration`.
 
 AQUARELLE STUDIO is a modular creative and audiovisual production environment. LOUIS is its specialist creative intelligence: director, story developer and production coordinator. The product covers the journey from an initial idea to a finished, reviewed and distributable audiovisual work.
 
@@ -16,7 +16,9 @@ This directory is the source of truth for the product definition. It describes i
 ## Documents
 - PRODUCT_SPEC.md — vision, users, workflows and module catalogue.
 - ARCHITECTURE.md — service boundaries, data flow, workers and storage.
+- PROJECT_DATA_MODEL.md — versioned project, script, scene, shot, storyboard and asset contracts.
 - FEATURE_STATUS.md — evidence-based implementation status and acceptance criteria.
+- INITIAL_AUDIT_2026-12-07.md — first source/deployment audit and immediate engineering priorities.
 - ROADMAP.md — phased delivery and release gates.
 - MEDIA_PIPELINE.md — FFmpeg conversion, rendering and validation.
 - LOUIS_DIRECTOR.md — creative reasoning, direction and human approval.
