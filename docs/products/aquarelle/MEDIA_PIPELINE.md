@@ -62,3 +62,15 @@ MediaRecorder may be used for browser capture/recording where supported by the b
 
 ## 10. Acceptance tests
 Maintain small licensed fixtures for each supported input/profile pair. Test MP4 transcode/remux, MOV to MP4, MP4 to MOV, video to multi-frame GIF, supported source to AVI, audio to MP3/WAV, unsupported codec rejection, corrupt input rejection, cancellation/retry, output download and owner isolation. Record FFmpeg version, profile ID, probe summary and validation result.
+
+
+## Browser-local import and preview layer (implemented in source, 2026-12-07)
+The AQUARELLE page now includes a browser-local media vault in `app/public/aquarelle/media-vault.js`:
+- IndexedDB stores imported image, video and audio Blobs in `aquarelle-media-v1`.
+- Each imported file is associated with the currently active local project.
+- Image Studio renders image previews; Video Studio renders native video players; Asset Library lists all imported media and supports removal.
+- Maximum individual file size is 200 MB. Browser codec support determines whether a video can play.
+- This is local browser storage, not cloud storage. It does not sync across devices, survive browser site-data deletion, or create a server-side backup.
+- AI image/video generation is a separate integration and is not activated by this import feature.
+
+Acceptance tests still required on the deployed site: import a JPEG/PNG, import an MP4 with a supported codec, navigate away and back, reload the page, confirm previews remain, switch projects and confirm project scoping, remove an asset, and test a file over the size limit. Record browser/device and actual result before marking WORKING/VERIFIED.
