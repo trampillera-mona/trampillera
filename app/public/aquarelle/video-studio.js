@@ -100,6 +100,7 @@
     $("videoSourceSelect").value=c.assetId;$("videoTrackSelect").value=c.track||"V1";
     syncAppearanceOptions(c.characterId&&c.appearanceVariantId?c.characterId+"::"+c.appearanceVariantId:"");
     $("videoInPoint").value=c.inPoint;$("videoOutPoint").value=c.outPoint;$("videoClipLabel").value=c.label||"";
+    $("videoClipGain").value=c.gainPercent??100;$("videoFadeIn").value=c.fadeInSeconds??0;$("videoFadeOut").value=c.fadeOutSeconds??0;
     $("videoUpdateClip").disabled=false;$("videoSplitClip").disabled=durationOf(c)<=0;
     setPreview(assetById(c.assetId),c);renderSources();renderTimeline();$("videoTrackSelect").value=c.track||"V1";
   }
@@ -117,8 +118,10 @@
     const start=sec($("videoInPoint").value),raw=$("videoOutPoint").value.trim(),end=raw===""?duration:sec(raw),track=$("videoTrackSelect").value;
     if(trackInfo(track)[2]!==asset.kind)return status("Video sources belong on V1/V2; audio sources belong on A1/A2.",true);
     if(start>=end||end>duration+0.05)return status("Check the In/Out points; they must fit inside the source duration.",true);
+    const gain=Math.max(0,Math.min(200,Number($("videoClipGain").value)||0)),fadeIn=sec($("videoFadeIn").value),fadeOut=sec($("videoFadeOut").value);
+    if(asset.kind==="audio"&&(fadeIn+fadeOut>=(end-start)))return status("Audio fades must fit inside the selected clip duration.",true);
     const appearance=selectedAppearance();
-    const c={id:uid(),assetId:asset.id,label:$("videoClipLabel").value.trim()||asset.name,inPoint:start,outPoint:Math.min(end,duration),track,timelineStart:laneEnd(track),...(appearance?{characterId:appearance.characterId,characterName:appearance.characterName,identityAnchors:appearance.identityAnchors,appearanceVariantId:appearance.appearanceVariantId,appearanceVariantLabel:appearance.appearanceVariantLabel,appearanceType:appearance.appearanceType,appearanceDescription:appearance.appearanceDescription,wardrobe:appearance.wardrobe,faceHairMakeup:appearance.faceHairMakeup,continuityNotes:appearance.continuityNotes}:{})};
+    const c={id:uid(),assetId:asset.id,label:$("videoClipLabel").value.trim()||asset.name,inPoint:start,outPoint:Math.min(end,duration),track,timelineStart:laneEnd(track),gainPercent:asset.kind==="audio"?gain:100,fadeInSeconds:asset.kind==="audio"?fadeIn:0,fadeOutSeconds:asset.kind==="audio"?fadeOut:0,...(appearance?{characterId:appearance.characterId,characterName:appearance.characterName,identityAnchors:appearance.identityAnchors,appearanceVariantId:appearance.appearanceVariantId,appearanceVariantLabel:appearance.appearanceVariantLabel,appearanceType:appearance.appearanceType,appearanceDescription:appearance.appearanceDescription,wardrobe:appearance.wardrobe,faceHairMakeup:appearance.faceHairMakeup,continuityNotes:appearance.continuityNotes}:{})};
     clips.push(c);selectedClipId=c.id;selectClip(c.id);renderTimeline();
     const ok=await persist();status(ok?"Clip added to "+trackInfo(track)[1]+". Original media remains unchanged.":"Clip added in memory, but local save failed.",!ok);
   }
@@ -128,6 +131,9 @@
     if(trackInfo(track)[2]!==asset.kind)return status("The selected media type does not match this track.",true);
     if(!(end>start)||end>duration)return status("The In/Out points are invalid for this source.",true);
     c.assetId=asset.id;c.inPoint=start;c.outPoint=end;c.label=$("videoClipLabel").value.trim()||asset.name;c.track=track;
+    const gain=Math.max(0,Math.min(200,Number($("videoClipGain").value)||0)),fadeIn=sec($("videoFadeIn").value),fadeOut=sec($("videoFadeOut").value);
+    if(asset.kind==="audio"&&(fadeIn+fadeOut>=end-start))return status("Audio fades must fit inside the selected clip duration.",true);
+    c.gainPercent=asset.kind==="audio"?gain:100;c.fadeInSeconds=asset.kind==="audio"?fadeIn:0;c.fadeOutSeconds=asset.kind==="audio"?fadeOut:0;
     const appearance=selectedAppearance();
     ["characterId","characterName","identityAnchors","appearanceVariantId","appearanceVariantLabel","appearanceType","appearanceDescription","wardrobe","faceHairMakeup","continuityNotes"].forEach(k=>delete c[k]);
     if(appearance)Object.assign(c,{characterId:appearance.characterId,characterName:appearance.characterName,identityAnchors:appearance.identityAnchors,appearanceVariantId:appearance.appearanceVariantId,appearanceVariantLabel:appearance.appearanceVariantLabel,appearanceType:appearance.appearanceType,appearanceDescription:appearance.appearanceDescription,wardrobe:appearance.wardrobe,faceHairMakeup:appearance.faceHairMakeup,continuityNotes:appearance.continuityNotes});
@@ -149,7 +155,7 @@
     cues.push({id:uid(),start,end,text});$("videoCueText").value="";renderCues();const ok=await persist();status(ok?"Subtitle/title cue saved to this project.":"Cue added, but local save failed.",!ok);
   }
   function exportEdl(){
-    const payload={format:"AQUARELLE_VIDEO_EDIT_DECISION_LIST",version:2,projectId:projectId(),exportedAt:new Date().toISOString(),renderedVideo:false,tracks:TRACKS.map(([id,label,kind])=>({id,label,kind,clips:laneClips(id).map(c=>({sourceAssetId:c.assetId,sourceName:assetById(c.assetId)?.name||null,label:c.label,sourceInSeconds:c.inPoint,sourceOutSeconds:c.outPoint,timelineStartSeconds:c.timelineStart||0,durationSeconds:durationOf(c),character:c.characterId?{id:c.characterId,name:c.characterName,identityAnchors:c.identityAnchors,appearanceVariantId:c.appearanceVariantId,appearanceVariant:c.appearanceVariantLabel,appearanceType:c.appearanceType,appearanceDescription:c.appearanceDescription,wardrobe:c.wardrobe,faceHairMakeup:c.faceHairMakeup,continuityNotes:c.continuityNotes}:null}))})),subtitleCues:cues.map(c=>({startSeconds:c.start,endSeconds:c.end,text:c.text}))};
+    const payload={format:"AQUARELLE_VIDEO_EDIT_DECISION_LIST",version:3,projectId:projectId(),exportedAt:new Date().toISOString(),renderedVideo:false,tracks:TRACKS.map(([id,label,kind])=>({id,label,kind,clips:laneClips(id).map(c=>({sourceAssetId:c.assetId,sourceName:assetById(c.assetId)?.name||null,label:c.label,sourceInSeconds:c.inPoint,sourceOutSeconds:c.outPoint,timelineStartSeconds:c.timelineStart||0,durationSeconds:durationOf(c),audioMix:{gainPercent:c.gainPercent??100,fadeInSeconds:c.fadeInSeconds??0,fadeOutSeconds:c.fadeOutSeconds??0},character:c.characterId?{id:c.characterId,name:c.characterName,identityAnchors:c.identityAnchors,appearanceVariantId:c.appearanceVariantId,appearanceVariant:c.appearanceVariantLabel,appearanceType:c.appearanceType,appearanceDescription:c.appearanceDescription,wardrobe:c.wardrobe,faceHairMakeup:c.faceHairMakeup,continuityNotes:c.continuityNotes}:null}))})),subtitleCues:cues.map(c=>({startSeconds:c.start,endSeconds:c.end,text:c.text}))};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aquarelle-video-edit-list-v2.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Version 2 edit decision list exported. This is not a rendered video.");
   }
   async function refresh(){
