@@ -75,6 +75,7 @@
       const count=$("mediaCount"); if(count) count.textContent=assets.length+" FILES";
       const statusText=assets.length+" local file(s) · "+current.length+" in active project · browser storage only";
       ["mediaStatusImage","mediaStatusVideo","mediaStatusLibrary"].forEach(id=>{const el=$(id);if(el)el.textContent=statusText;});
+      window.dispatchEvent(new Event("aquarelle-media-updated"));
       document.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
         await deleteAsset(btn.dataset.delete);
         const url=objectUrls.get(btn.dataset.delete); if(url) URL.revokeObjectURL(url);
