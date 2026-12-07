@@ -1,6 +1,7 @@
 import express from "express";
 import { fileURLToPath } from "node:url";
 import { createArchitectAssistantRouter } from "../jarviser-architect/router.js";
+import { createToceRouter } from "../toce-broker/express-router.js";
 
 const app = express();
 const port = Number(process.env.PORT || 10000);
@@ -39,11 +40,15 @@ app.use("/aquarelle", express.static(fileURLToPath(new URL("../public/aquarelle"
     if (filePath.endsWith(".html")) res.setHeader("Cache-Control", "no-store");
   }
 }));
+app.use("/toce", createToceRouter());
 app.get("/ready", (_req, res) => res.json({
   ok: true,
   service: "atelje-gea-jarviser",
   profile: "ATELJE_GEA",
   profiles: ["ATELJE_GEA","LUXIMMO_REALTOR"],
+  modules: ["AQUARELLE_LOUIS", "TRAMPILLERA_OPEN_COMPUTE_EXCHANGE"],
+  toce_mode: "OBSERVE_AND_DRY_RUN",
+  toce_dispatch_enabled: false,
   persistence: "disabled"
 }));
 app.use("/api/jarviser-architect", createArchitectAssistantRouter("atelje-gea"));
