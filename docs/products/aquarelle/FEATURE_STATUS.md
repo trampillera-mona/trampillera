@@ -40,13 +40,14 @@ This is a source-code inspection plus a limited deployment check. The user's rep
 | Storyboard | PARTIAL | Frames are project-linked and locally persisted; title/description are editable and frames can be added or removed. No image generation, drag reorder, scene hierarchy or cloud sync. |
 | Camera settings | PARTIAL | Movement, lens and lighting metadata persist on the active local project. They remain planning metadata; no real camera, 3D scene or generation engine is controlled. |
 | Audio upload/playback | PARTIAL | Browser-local object URL preview; prior object URL is revoked on replacement and page teardown. No server upload, durable storage, processing, waveform or editing. |
+| Image/video/audio import library | PARTIAL | New IndexedDB media vault accepts image/video/audio MIME types up to 200 MB per file, associates files with the active local project, renders image previews and browser-native video playback, and lists/removes assets. Source committed; deployment and browser acceptance test pending. Browser-local only; no server/cloud upload, backup, cross-device sync or guaranteed codec support. |
 | Animation | DEMO | CSS-animated sun glyph only; no animation asset is generated or exported. |
 | LOUIS Director | UI ONLY | Director method is explanatory content; no live LOUIS model/API conversation or orchestration endpoint is connected. |
 | Video generation | UI ONLY | Controls are disabled and explicitly state provider not connected. |
 | Image generation | UI ONLY | Explanatory placeholder; no provider adapter or generation job. |
 | Video editor | UI ONLY | No timeline engine, media processing or validated export. |
 | MP4 / MOV / GIF / AVI conversion | NOT IMPLEMENTED | No converter action or FFmpeg/FFprobe worker integration found in this page. |
-| Cloud storage / Asset Library | NOT IMPLEMENTED | No asset API or object storage integration. |
+| Cloud storage / Asset Library | PARTIAL (LOCAL ONLY) | Browser-local IndexedDB Asset Library is implemented for imported media; cloud asset API, object storage, backups and cross-device sync remain NOT IMPLEMENTED. |
 | Publishing | UI ONLY | No destination adapter or publish action. |
 | Beauty & Fashion | UI ONLY | Product concept copy only; no executable workflow. No Wella partnership or product catalogue integration is claimed. |
 | 12-language UI | NOT IMPLEMENTED | No locale selector or translation resource system found. |
@@ -85,3 +86,15 @@ Browser MediaRecorder is a capture/recording API, not a universal converter. Cha
 
 ## Release gate
 No production feature claim until evidence exists. The current deployment is a foundation preview, not a complete production video studio.
+
+
+## Media import implementation — 2026-12-07
+- New source file: `app/public/aquarelle/media-vault.js`.
+- Image Studio accepts `image/*`; Video Studio accepts `video/*`; Asset Library accepts image, video and audio.
+- Files are stored as Blob records in IndexedDB database `aquarelle-media-v1`, with a local active-project association read from the existing project selector key.
+- Image previews use browser object URLs; video previews use native HTML video controls. Asset Library displays all imported types and supports removal.
+- Per-file limit is 200 MB. MIME type is checked; actual playback depends on browser codec support.
+- The media vault is isolated from the existing localStorage project records; it does not change project schema or upload files to the server.
+- Browser site-data clearing, private browsing restrictions, quota limits or device/browser changes may make local files unavailable. No cloud backup is claimed.
+- JavaScript syntax and HTML duplicate-ID checks passed in source inspection. No real browser/device end-to-end import, reload, quota, or codec test has yet been run.
+- AI image/video generation remains UI-only and disabled pending provider selection, server-side secrets, queue, cost limits, moderation/rights checks and validated outputs.
