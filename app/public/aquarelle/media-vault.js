@@ -94,7 +94,22 @@
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error);
     }),
-    activeProjectId
+    activeProjectId,
+    async importBlob(blob, name) {
+      if (!(blob instanceof Blob) || !blob.size) throw new Error("Generated media is empty or invalid.");
+      if (blob.size > MAX_FILE_BYTES) throw new Error("Generated media exceeds the 200 MB per-file limit.");
+      const kind = String(blob.type || "").split("/")[0];
+      if (!["image", "video", "audio"].includes(kind)) throw new Error("Generated media type is not supported.");
+      let projectTitle = "Unassigned";
+      try {
+        const projects = JSON.parse(localStorage.getItem("aquarelle-projects-v1") || "[]");
+        projectTitle = projects.find(p => p.id === activeProjectId())?.title || "Unassigned";
+      } catch {}
+      const id = crypto.randomUUID ? crypto.randomUUID() : "media-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+      await saveAsset({ id, name: String(name || "generated-media").slice(0, 180), type: blob.type, kind, size: blob.size, createdAt: new Date().toISOString(), projectId: activeProjectId(), projectTitle, blob });
+      await render();
+      return id;
+    }
   };
   async function importFiles(input) {
     const status=$("mediaStatus");

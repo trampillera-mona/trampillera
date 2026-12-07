@@ -2,6 +2,7 @@ import express from "express";
 import { fileURLToPath } from "node:url";
 import { createArchitectAssistantRouter } from "../jarviser-architect/router.js";
 import { createToceRouter } from "../toce-broker/express-router.js";
+import { createAquarelleGenerationRouter } from "./aquarelle-generation-router.js";
 
 const app = express();
 const port = Number(process.env.PORT || 10000);
@@ -24,7 +25,7 @@ app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
     res.setHeader("Access-Control-Max-Age", "600");
   }
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -41,6 +42,7 @@ app.use("/aquarelle", express.static(fileURLToPath(new URL("../public/aquarelle"
   }
 }));
 app.use("/toce", createToceRouter());
+app.use("/api/aquarelle/generation", createAquarelleGenerationRouter());
 app.get("/ready", (_req, res) => res.json({
   ok: true,
   service: "atelje-gea-jarviser",

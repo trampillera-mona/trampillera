@@ -5,7 +5,7 @@
   const $=id=>document.getElementById(id);
   const MODULES=[
     ["overview","Creative Desk"],["projects","My Projects"],["director","LOUIS Director"],
-    ["video","Video Studio"],["image","Image Studio"],["script","Script Room"],
+    ["video","Video Studio"],["image","Image Studio"],["generation","Generation Studio"],["production","Production Desk"],["script","Script Room"],
     ["storyboard","Storyboard"],["characters","Characters & Worlds"],["animation","Animation"],
     ["virtual","Virtual Production"],["audio","Audio Studio"],["editor","Video Editor"],
     ["converter","Media Converter"],["assets","Asset Library"],["publishing","Publishing"],

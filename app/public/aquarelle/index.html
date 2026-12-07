@@ -109,6 +109,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  <div><div class="navlabel">Production</div><nav class="nav">
  <button data-view="video"><span class="ico">▶</span>Video Studio</button>
  <button data-view="image"><span class="ico">▧</span>Image Studio</button>
+ <button data-view="generation"><span class="ico">✧</span>Generation Studio</button>
+ <button data-view="production"><span class="ico">◉</span>Production Desk</button>
  <button data-view="script"><span class="ico">✎</span>Script Room</button>
  <button data-view="storyboard"><span class="ico">▤</span>Storyboard</button>
  <button data-view="characters"><span class="ico">♙</span>Characters & Worlds</button>
@@ -239,6 +241,58 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 </div>
 </section>
 <section class="section" id="image"><h1 class="sectiontitle">Image Studio</h1><p class="sectiondesc">Import and view your own images in the active project. AI image creation and editing will be enabled only after a real engine is connected and tested.</p><div class="card"><div class="cardhead"><h2>Import images</h2><span class="tag">LOCAL MEDIA VAULT</span></div><div class="media-tools"><input type="file" id="imageImport" accept="image/*" multiple><span class="tag off">200 MB per file · browser storage</span></div><div id="mediaStatusImage" class="notice">Opening local media vault…</div><div id="imageMediaGrid" class="media-grid"></div><div class="notice" style="margin-top:14px">Files are saved in this browser using IndexedDB and attached to the currently selected project. They are not uploaded to a cloud server and are not shared across devices.</div></div><div class="card" style="margin-top:15px"><span class="tag off">AI IMAGE PROVIDER NOT CONNECTED</span><div class="empty">Text-to-image, image editing, inpainting and outpainting are not yet connected to a verified provider.</div></div></section>
+<section class="section" id="generation">
+<h1 class="sectiontitle">Generation Studio</h1>
+<p class="sectiondesc">LOUIS turns approved text prompts into real image and video generation jobs. Provider availability is read from the server; no preview or placeholder is ever reported as a generated asset.</p>
+<div class="card">
+ <div class="cardhead"><h2>Engine status</h2><button class="btn" id="generationRefresh">Refresh status</button></div>
+ <div id="generationGlobalStatus" class="notice">Checking connected generation engines…</div>
+ <div class="field"><label>Studio access token · stored in this browser tab only</label><input id="generationAccessToken" type="password" autocomplete="off" placeholder="Enter the access token configured in Render"></div>
+ <p class="video-note">Provider credentials remain on Render. Never paste a provider API key here. The studio access token is a separate gate for this workspace.</p>
+</div>
+<div class="grid" style="margin-top:15px">
+ <article class="card span6">
+  <div class="cardhead"><h2>Text to Image</h2><span class="tag off" id="imageEngineState">CHECKING</span></div>
+  <div class="field"><label>Visual prompt</label><textarea id="imageGenerationPrompt" placeholder="Describe the subject, composition, lighting, lens, mood, materials, environment and visual style…"></textarea></div>
+  <div class="field"><label>Aspect ratio</label><select id="imageAspectRatio"><option value="1:1">Square · 1:1</option><option value="16:9">Cinematic · 16:9</option><option value="9:16">Vertical · 9:16</option><option value="4:3">Classic · 4:3</option><option value="3:2">Photo · 3:2</option></select></div>
+  <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="imageExternalApproval" type="checkbox" style="margin-top:2px"> I approve sending this prompt to the configured external provider. Provider charges may apply under its own pricing.</label>
+  <div class="actions" style="margin-top:12px"><button class="btn primary" id="imageGenerateButton" disabled>Generate Image</button></div>
+  <p id="imageGenerationStatus" class="video-note" style="margin-top:10px">Image engine status is being checked.</p>
+  <div id="imageGenerationResult" style="margin-top:12px"></div>
+ </article>
+ <article class="card span6">
+  <div class="cardhead"><h2>Text to Video</h2><span class="tag off" id="videoEngineState">CHECKING</span></div>
+  <div class="field"><label>Motion prompt</label><textarea id="videoGenerationPrompt" placeholder="Describe the scene, subject movement, camera movement, environment, lighting, timing and cinematic language…"></textarea></div>
+  <div class="field"><label>Aspect ratio</label><select id="videoAspectRatio"><option value="16:9">Cinematic · 16:9</option><option value="9:16">Vertical · 9:16</option><option value="1:1">Square · 1:1</option></select></div>
+  <div class="field"><label>Duration requested</label><select id="videoDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+  <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="videoExternalApproval" type="checkbox" style="margin-top:2px"> I approve sending this prompt to the configured external provider. Provider charges may apply under its own pricing.</label>
+  <div class="actions" style="margin-top:12px"><button class="btn primary" id="videoGenerateButton" disabled>Generate Video</button></div>
+  <p id="videoGenerationStatus" class="video-note" style="margin-top:10px">Video engine status is being checked.</p>
+  <div id="videoGenerationResult" style="margin-top:12px"></div>
+ </article>
+</div>
+<div class="notice" style="margin-top:15px">First release uses a configurable Replicate model adapter. Model input fields differ: optional model-specific JSON can be supplied in Render. Jobs are polled in process memory; a Render restart clears local job tracking. Completed files are imported into this browser's local Media Vault.</div>
+</section>
+<section class="section" id="production">
+<h1 class="sectiontitle">Production Desk</h1>
+<p class="sectiondesc">Camera Hub, Operator Camera and Director Monitor essentials inspired by SDT5D, implemented with browser-native media APIs and explicit device permission.</p>
+<div class="grid">
+ <article class="card span4">
+  <div class="cardhead"><h2>Source Registry</h2><span class="tag">LOCAL DEVICES</span></div>
+  <p id="cameraSourceCount">Discovering camera sources…</p>
+  <div class="field"><label>Camera input</label><select id="cameraDeviceSelect" class="wm-select"><option value="">Default camera</option></select></div>
+  <div class="actions"><button class="btn" id="cameraRefresh">Refresh devices</button><button class="btn primary" id="cameraStart">Start camera</button><button class="btn" id="cameraStop" disabled>Stop</button></div>
+  <div id="sourceRegistryList" class="video-timeline" style="margin-top:12px"><div class="empty">Camera source discovery has not completed.</div></div>
+ </article>
+ <article class="card span8">
+  <div class="cardhead"><h2>Operator Camera · Director Monitor</h2><span class="tag off" id="operatorCameraState">OFFLINE</span></div>
+  <div class="video-screen"><video id="operatorCameraPreview" autoplay muted playsinline style="width:100%;max-height:520px;object-fit:contain;background:#08090c"></video></div>
+  <div class="actions" style="margin-top:12px"><button class="btn" id="cameraSnapshot" disabled>Capture still</button><button class="btn primary" id="cameraRecord" disabled>Record take</button><button class="btn" id="cameraRecordStop" disabled>Stop recording</button></div>
+  <p class="video-note" style="margin-top:10px">One active camera stream is supported in this lightweight release. Camera preview is not automatically transmitted to another device. Snapshots and recordings are saved to the active project's local Media Vault.</p>
+ </article>
+ <article class="card span12"><div class="cardhead"><h2>Production status</h2><span class="tag">SOURCE REGISTRY 1.0</span></div><div id="productionStatus" class="notice">Camera device discovery is initializing. Browser permission is requested only when you start the camera.</div></article>
+</div>
+</section>
 <section class="section" id="script"><h1 class="sectiontitle">Script Room</h1><p class="sectiondesc">The script is stored inside the selected project and remains editable when you return to it.</p><div class="card"><div id="scriptProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Working title</label><input id="scriptTitle" placeholder="Untitled screenplay"></div><div class="field"><label>Script draft / scene notes</label><textarea id="scriptBody" placeholder="Write or paste your scene here..."></textarea></div><button class="btn primary" id="saveScript">Save script to active project</button> <span id="scriptSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
 <section class="section" id="storyboard"><h1 class="sectiontitle">Storyboard Studio</h1><p class="sectiondesc">Frames belong to the active project. Edit shot names and descriptions, add or remove frames, and return later to continue.</p><div class="card"><div class="cardhead"><h2 id="storyboardHeading">Project sequence</h2><button class="btn" id="addFrame">＋ Add frame</button></div><div id="storyboardProjectState" class="notice">Select or create a project in My Projects.</div><div class="storyframes" id="frames"><div class="empty">No storyboard frames yet. Select a project and add the first frame.</div></div><p id="storyboardSaveStatus">Changes are saved to this browser automatically. No cloud sync.</p></div></section>
 <section class="section" id="characters"><h1 class="sectiontitle">Characters & Worlds</h1><p class="sectiondesc">Reusable character and environment bibles with references, approved versions and continuity notes.</p><div class="card"><div class="empty">Character registry and world registry are specified but not yet connected to persistent project storage.</div></div></section>
@@ -512,6 +566,8 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 </script>
 <script src="/aquarelle/media-vault.js" defer></script>
 <script src="/aquarelle/character-dna.js" defer></script>
+<script src="/aquarelle/generation-studio.js" defer></script>
+<script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>
 </body>
