@@ -25,7 +25,7 @@
       say("Image loaded locally. JARVISER provider discovery is separate; no external upload has occurred.");
     });
     $("sceneAddDialogue")?.addEventListener("click",()=>say("Dialogue scripting is available in the project notes. Audio synthesis is disabled until a non-Hugging-Face voice provider is verified."));
-    $("sceneGenerateVideo")?.addEventListener("click",()=>say("Video generation is paused: Hugging Face is disabled and no alternative video adapter has passed a real execution test. Use Generation Combination Lock to inspect eligible routes.",true));
+    $("sceneGenerateVideo")?.addEventListener("click",()=>say("Video generation is paused: the previous provider has been removed and no alternative video adapter has passed a real execution test. Use Generation Combination Lock to inspect eligible routes.",true));
     $("sceneGenerateVoice")?.addEventListener("click",()=>say("Voice generation is paused until JARVISER verifies a non-Hugging-Face audio provider.",true));
     if($("sceneGenerateVideo"))$("sceneGenerateVideo").disabled=true;
     if($("sceneGenerateVoice"))$("sceneGenerateVoice").disabled=true;
