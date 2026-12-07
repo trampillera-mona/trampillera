@@ -10,7 +10,8 @@
     ["am_fenrir","Fenrir · male / US"],["am_puck","Puck · male / US"],["bf_emma","Emma · female / UK"],
     ["bf_isabella","Isabella · female / UK"],["bm_george","George · male / UK"],["bm_fable","Fable · male / UK"]
   ];
-  let sourceFile = null, outputUrl = "", generatedVideo = null, busy = false;
+  let sourceFile = null, outputUrl = "", generatedVideo = null, generatedDialogueAudio = null, busy = false;
+  window.AquarelleSceneMedia = { getVideo: () => generatedVideo, getAudio: () => generatedDialogueAudio };
   const say = (message, error = false) => {
     const el = $("sceneStudioStatus");
     if (el) { el.textContent = message; el.style.color = error ? "#b54d46" : ""; }
@@ -151,6 +152,7 @@
       const wav = encodeWav(merged);
       await context.close();
       const file = new Blob([wav], { type: "audio/wav" });
+      generatedDialogueAudio = file;
       const host = $("sceneDialogueResult"); host.replaceChildren();
       const audio = document.createElement("audio"); audio.controls = true; audio.src = URL.createObjectURL(file); audio.style.width = "100%";
       const info = document.createElement("p"); info.className = "video-note"; info.textContent = lines.map(line => line.speaker + " · " + line.voice).join("  |  ");

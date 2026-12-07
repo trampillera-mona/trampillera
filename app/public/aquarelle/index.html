@@ -407,6 +407,31 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
  <div id="sceneStudioStatus" class="notice" style="margin-top:14px">Waiting for input.</div>
  <p class="video-note">The generated video and dialogue WAV are separate deliverables in this first integration. Add the WAV to Audio 1 in Video Studio and align it to the shot. Automatic lip-sync and final MP4 muxing are later milestones, not claimed as active yet.</p>
 </div>
+
+<style>
+.lipsync-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lipsync-result{margin-top:12px}.lipsync-result video{width:100%;max-height:440px;background:#090a0d;border-radius:10px}.lipsync-status{padding:10px 12px;border-left:2px solid #8f7acb;background:#f2effa;border-radius:0 9px 9px 0;font-size:11px;line-height:1.6;color:#4b4560}body[data-theme="dark"] .lipsync-status{background:#252331;color:#d4cbed}@media(max-width:800px){.lipsync-grid{grid-template-columns:1fr}}
+</style>
+<div class="card" id="characterPerformancePanel" style="margin-top:15px">
+ <div class="cardhead"><h2>Character Performance · Lip Sync</h2><span class="tag">MUSETALK 1.5 · EXPERIMENTAL</span></div>
+ <p class="video-note">Drive a character's mouth from the generated dialogue audio. Use the latest video and WAV from the scene above, or select files manually. MuseTalk is a separate public GPU job; it returns a new video with the driving audio muxed in.</p>
+ <div class="lipsync-grid">
+  <div>
+   <div class="field"><label>Reference image or video · JPG / PNG / MP4 / MOV</label><input id="lipSyncMediaInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,video/x-matroska"></div>
+   <div class="field"><label>Driving dialogue · WAV / MP3 / M4A</label><input id="lipSyncAudioInput" type="file" accept="audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/*"></div>
+   <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.5"><input id="lipSyncExternalConsent" type="checkbox" style="margin-top:2px"> I approve sending this reference media and dialogue audio to the public MuseTalk Hugging Face Space. I have permission to use both files.</label>
+   <div class="actions" style="margin-top:12px"><button class="btn primary" id="lipSyncGenerate">Generate Lip-Synced Scene</button></div>
+  </div>
+  <div>
+   <div class="notice">Recommended: a front-facing face with visible mouth, steady framing, and a short dialogue clip. An image produces a talking-head shot; a video keeps the original scene while replacing mouth movement. Multiple speaking characters should be processed as separate shots unless only one face is intended to speak.</div>
+   <div class="field"><label>Face / jaw margin</label><select id="lipSyncMargin"><option value="10">Standard · 10 px</option><option value="15">Expanded · 15 px</option><option value="20">Wide · 20 px</option></select></div>
+   <div class="field"><label>Mouth blend mode</label><select id="lipSyncBlend"><option value="jaw">Jaw-aware blend</option><option value="raw">Raw blend</option></select></div>
+   <div id="lipSyncStatus" class="lipsync-status">Waiting for source media and dialogue audio.</div>
+  </div>
+ </div>
+ <div id="lipSyncResult" class="lipsync-result"></div>
+ <p class="video-note">This is a real neural lip-sync adapter, not a mouth-wobble or audio-amplitude animation. Public ZeroGPU capacity may queue, throttle or fail. Output must be reviewed. Commercial use is not enabled by this experiment until all model and dependency licenses are audited.</p>
+</div>
+
 <div class="grid" style="margin-top:15px">
  <article class="card span6">
   <div class="cardhead"><h2>Text to Image</h2><span class="tag off" id="imageEngineState">CHECKING</span></div>
@@ -725,6 +750,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/generation-studio.js" defer></script>
 <script src="/aquarelle/scene-generation-studio.js" defer></script>
+<script src="/aquarelle/character-performance-lipsync.js" defer></script>
 <script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>

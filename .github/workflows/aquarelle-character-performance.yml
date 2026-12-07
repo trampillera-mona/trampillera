@@ -1,0 +1,44 @@
+name: AQUARELLE Character Performance Checks
+
+on:
+  push:
+    branches:
+      - "feat/aquarelle-character-performance-lipsync"
+    paths:
+      - "app/public/aquarelle/index.html"
+      - "app/public/aquarelle/scene-generation-studio.js"
+      - "app/public/aquarelle/character-performance-lipsync.js"
+      - "docs/platform/aquarelle/CHARACTER-PERFORMANCE-LIP-SYNC.md"
+      - ".github/workflows/aquarelle-character-performance.yml"
+  pull_request:
+    paths:
+      - "app/public/aquarelle/index.html"
+      - "app/public/aquarelle/scene-generation-studio.js"
+      - "app/public/aquarelle/character-performance-lipsync.js"
+      - "docs/platform/aquarelle/CHARACTER-PERFORMANCE-LIP-SYNC.md"
+      - ".github/workflows/aquarelle-character-performance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser module syntax
+        run: |
+          node --check app/public/aquarelle/scene-generation-studio.js
+          node --check app/public/aquarelle/character-performance-lipsync.js
+      - name: Check required UI and handoff contracts
+        run: |
+          grep -q 'id="characterPerformancePanel"' app/public/aquarelle/index.html
+          grep -q 'id="lipSyncGenerate"' app/public/aquarelle/index.html
+          grep -q 'character-performance-lipsync.js' app/public/aquarelle/index.html
+          grep -q 'getVideo: () => generatedVideo' app/public/aquarelle/scene-generation-studio.js
+          grep -q 'generatedDialogueAudio = file' app/public/aquarelle/scene-generation-studio.js
+          grep -q 'client.submit("/generate"' app/public/aquarelle/character-performance-lipsync.js
+          grep -q 'No placeholder output was created' app/public/aquarelle/character-performance-lipsync.js
