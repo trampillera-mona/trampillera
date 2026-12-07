@@ -36,6 +36,22 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 @media(max-width:850px){.video-workspace{grid-template-columns:1fr}}
 @media(max-width:520px){.video-edit-controls{grid-template-columns:1fr}.video-clip{grid-template-columns:1fr}.video-clip-actions{justify-content:flex-start}}
 
+
+.video-track{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0;background:#12141a}
+.video-track-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:#1b1e26;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em}
+.video-track-lane{display:flex;gap:7px;align-items:stretch;min-height:58px;padding:8px;overflow-x:auto}
+.video-track-clip{min-width:150px;max-width:280px;flex:1 0 150px;border:1px solid #75603d;background:linear-gradient(135deg,#34303a,#242832);border-radius:8px;padding:8px;cursor:pointer}
+.video-track-clip.audio{border-color:#547d8a;background:linear-gradient(135deg,#253b42,#202b35)}
+.video-track-clip.selected{outline:2px solid var(--gold);outline-offset:1px}
+.video-track-clip strong{display:block;font-size:10px;overflow-wrap:anywhere}
+.video-track-clip small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.video-track-clip-actions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.video-track-clip-actions button{font-size:9px;padding:4px 6px}
+.video-cue{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#1a1d24}
+.video-cue strong{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.video-cue small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.video-screen audio{width:95%;margin:16px}
+
 </style>
 </head>
 <body>
@@ -103,42 +119,55 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 <section class="section" id="director"><h1 class="sectiontitle">LOUIS Director</h1><p class="sectiondesc">The creative director specification. This screen is an explanatory preview, not a live AI conversation or connected director engine.</p><div class="grid"><article class="card span8"><div class="cardhead"><h2>Director's Method</h2><span class="tag off">ENGINE NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">01</div><b>Understand</b><small>Interpret the creative brief</small></div><div class="module"><div class="mi">02</div><b>Develop</b><small>Concept, story and script</small></div><div class="module"><div class="mi">03</div><b>Direct</b><small>Scenes, shots and visual language</small></div><div class="module"><div class="mi">04</div><b>Coordinate</b><small>Real connected production tools</small></div><div class="module"><div class="mi">05</div><b>Review</b><small>Inspect returned assets</small></div><div class="module"><div class="mi">06</div><b>Refine</b><small>Suggest revisions for approval</small></div></div></article><article class="card span4"><h2>Human Authority</h2><p>LOUIS proposes and coordinates. The creator approves scripts, paid generation, final edits, rights-sensitive operations and publication.</p><div class="notice">No provider credentials or real AI director endpoint are configured by this preview.</div></article></div></section>
 <section class="section" id="video">
 <h1 class="sectiontitle">Video Studio</h1>
-<p class="sectiondesc">Import and preview footage, build a non-destructive local cut list, trim clip ranges and arrange the sequence. The edit decision list is saved in this browser and can be exported as JSON.</p>
+<p class="sectiondesc">A browser-local, non-destructive editing desk for video and audio clips, multiple tracks and subtitle cues. Source files remain unchanged; the project stores edit instructions.</p>
 <div class="card">
- <div class="cardhead"><h2>Import video footage</h2><span class="tag">LOCAL MEDIA VAULT</span></div>
- <div class="media-tools"><input type="file" id="videoImport" accept="video/*" multiple><span class="tag off">200 MB per file · browser storage</span></div>
+ <div class="cardhead"><h2>Import footage & sound</h2><span class="tag">LOCAL MEDIA VAULT</span></div>
+ <div class="media-tools"><input type="file" id="videoImport" accept="video/*,audio/*" multiple><span class="tag off">200 MB per file · browser storage</span></div>
  <div id="mediaStatusVideo" class="notice">Opening local media vault…</div>
  <div class="media-grid" id="videoMediaGrid"></div>
 </div>
 <div class="video-workspace">
  <article class="card">
-  <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO CLIP SELECTED</span></div>
-  <div class="video-screen" id="videoPreviewWrap"><div class="empty">Import footage, then add a clip to the timeline to preview it here.</div></div>
+  <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO SOURCE SELECTED</span></div>
+  <div class="video-screen" id="videoPreviewWrap"><div class="empty">Import footage or sound, then select a source.</div></div>
   <div class="video-summary"><span id="videoDurationLabel">Duration: —</span><span id="videoProjectLabel">Project: —</span><span id="videoTimelineCount">Timeline: 0 clips</span></div>
-  <div class="video-note" id="videoPreviewNote">Preview uses the original local file. No media is uploaded.</div>
+  <div class="video-note">Preview is local to this browser. No footage is uploaded.</div>
  </article>
  <article class="card">
   <div class="cardhead"><h2>Clip editor</h2><span class="tag">NON-DESTRUCTIVE</span></div>
-  <div class="field"><label>Source footage</label><select id="videoSourceSelect"><option value="">Import a video first</option></select></div>
+  <div class="field"><label>Source media</label><select id="videoSourceSelect"><option value="">Import media first</option></select></div>
   <div class="video-edit-controls">
-   <div class="field"><label>In point (seconds)</label><input id="videoInPoint" type="number" min="0" step="0.1" value="0"></div>
-   <div class="field"><label>Out point (seconds)</label><input id="videoOutPoint" type="number" min="0" step="0.1" placeholder="End of source"></div>
+   <div class="field"><label>Source In (seconds)</label><input id="videoInPoint" type="number" min="0" step="0.1" value="0"></div>
+   <div class="field"><label>Source Out (seconds)</label><input id="videoOutPoint" type="number" min="0" step="0.1" placeholder="End of source"></div>
   </div>
-  <div class="field"><label>Clip label</label><input id="videoClipLabel" placeholder="Scene / shot name"></div>
-  <div class="actions"><button class="btn primary" id="videoAddClip">＋ Add to timeline</button><button class="btn" id="videoUpdateClip" disabled>Update selected clip</button></div>
-  <p class="video-note" id="videoEditStatus">Choose a source file. In/out points are stored as edit instructions; original footage remains unchanged.</p>
+  <div class="field"><label>Destination track</label><select id="videoTrackSelect"><option value="V1">Video 1</option><option value="V2">Video 2</option><option value="A1">Audio 1</option><option value="A2">Audio 2</option></select></div>
+  <div class="field"><label>Clip label</label><input id="videoClipLabel" placeholder="Scene / shot / music cue"></div>
+  <div class="actions"><button class="btn primary" id="videoAddClip">＋ Add to track</button><button class="btn" id="videoUpdateClip" disabled>Update selected</button><button class="btn" id="videoSplitClip" disabled>Split selected</button></div>
+  <div class="field"><label>Split at source time (seconds)</label><input id="videoSplitAt" type="number" min="0" step="0.1" placeholder="Middle of selected clip"></div>
+  <p class="video-note" id="videoEditStatus">Select a source. Add video to V1/V2 or audio to A1/A2. Split creates two edit segments; it does not modify the source file.</p>
  </article>
 </div>
 <div class="card" style="margin-top:15px">
- <div class="cardhead"><h2>Editing timeline</h2><div class="actions"><button class="btn" id="videoExportEdl">Export EDL JSON</button><button class="btn" id="videoClearTimeline">Clear timeline</button></div></div>
- <div class="video-summary"><span id="videoSequenceDuration">Estimated sequence: 0.0 sec</span><span id="videoSaveState">LOCAL PROJECT · READY</span></div>
- <div id="videoTimeline" class="video-timeline"><div class="empty">No clips on the timeline. Select a source and add your first clip.</div></div>
- <p class="video-note">This first editing layer saves a portable cut list, not a rendered MP4. Video rendering, transitions, audio mixing and final export require a verified FFmpeg processing worker and are not enabled yet.</p>
+ <div class="cardhead"><h2>Multitrack timeline</h2><div class="actions"><button class="btn" id="videoExportEdl">Export EDL JSON</button><button class="btn" id="videoClearTimeline">Clear timeline</button></div></div>
+ <div class="video-summary"><span id="videoSequenceDuration">Estimated sequence: 0:00.0</span><span id="videoSaveState">LOCAL PROJECT · READY</span></div>
+ <div id="videoTimeline" class="video-timeline"><div class="empty">No clips yet. Add a source to a track.</div></div>
+ <p class="video-note">Tracks and timing are saved locally as an edit decision list. This is not a rendered MP4; transitions, audio mixing, effects and final encoding require the later FFmpeg render worker.</p>
+</div>
+<div class="card" style="margin-top:15px">
+ <div class="cardhead"><h2>Subtitle & title cues</h2><span class="tag">PROJECT METADATA</span></div>
+ <div class="video-edit-controls">
+  <div class="field"><label>Start (sequence seconds)</label><input id="videoCueStart" type="number" min="0" step="0.1" value="0"></div>
+  <div class="field"><label>End (sequence seconds)</label><input id="videoCueEnd" type="number" min="0" step="0.1" value="3"></div>
+ </div>
+ <div class="field"><label>Text / subtitle</label><textarea id="videoCueText" rows="2" placeholder="Enter title, dialogue or subtitle text"></textarea></div>
+ <div class="actions"><button class="btn primary" id="videoAddCue">＋ Add cue</button></div>
+ <div id="videoCueList" class="video-timeline"><div class="empty">No subtitle or title cues yet.</div></div>
+ <p class="video-note">Cues are saved and exported as metadata. Burning subtitles into a video is not enabled until the render worker is connected.</p>
 </div>
 <div class="card" style="margin-top:15px">
  <span class="tag off">AI VIDEO PROVIDER NOT CONNECTED</span>
  <div class="field"><label>Text-to-video / image-to-video prompt</label><textarea placeholder="Describe the scene you want LOUIS to create…" disabled></textarea></div>
- <p>Generation is not enabled. A real provider adapter, server-side credentials, job queue, cost limits and output validation are required.</p>
+ <p>Generation is disabled until a real provider adapter, server-side credentials, job queue, cost limits and output validation are implemented.</p>
 </div>
 </section>
 <section class="section" id="image"><h1 class="sectiontitle">Image Studio</h1><p class="sectiondesc">Import and view your own images in the active project. AI image creation and editing will be enabled only after a real engine is connected and tested.</p><div class="card"><div class="cardhead"><h2>Import images</h2><span class="tag">LOCAL MEDIA VAULT</span></div><div class="media-tools"><input type="file" id="imageImport" accept="image/*" multiple><span class="tag off">200 MB per file · browser storage</span></div><div id="mediaStatusImage" class="notice">Opening local media vault…</div><div id="imageMediaGrid" class="media-grid"></div><div class="notice" style="margin-top:14px">Files are saved in this browser using IndexedDB and attached to the currently selected project. They are not uploaded to a cloud server and are not shared across devices.</div></div><div class="card" style="margin-top:15px"><span class="tag off">AI IMAGE PROVIDER NOT CONNECTED</span><div class="empty">Text-to-image, image editing, inpainting and outpainting are not yet connected to a verified provider.</div></div></section>
