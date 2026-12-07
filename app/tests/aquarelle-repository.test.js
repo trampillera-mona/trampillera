@@ -44,7 +44,7 @@ test("findById binds the identifier as a parameter", async () => {
   const repository = createAquarelleRepository({ pool, databaseVerified: true });
   assert.deepEqual(await repository.findById("models", "x' OR TRUE --"), { model_id: "m-1" });
   assert.deepEqual(pool.calls[0].params, ["x' OR TRUE --"]);
-  assert.match(pool.calls[0].sql, /WHERE model_id = \\$1/);
+  assert.match(pool.calls[0].sql, /WHERE model_id = \$1/);
 });
 
 test("create uses allowlisted identifiers and parameterized values", async () => {
