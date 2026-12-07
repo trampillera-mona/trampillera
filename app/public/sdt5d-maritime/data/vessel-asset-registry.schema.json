@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/sdt5d/vessel-asset-registry-0.1.schema.json",
+  "title": "SDT5D Vessel Asset Registry",
+  "description": "Identity and spatial-reference contract for federated maritime asset records. It does not define class rules or engineering acceptance criteria.",
+  "type": "object",
+  "required": ["schemaVersion", "registryId", "vessel", "coordinateFrames", "assets", "provenance"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "registryId": { "type": "string", "minLength": 1 },
+    "vessel": {
+      "type": "object",
+      "required": ["assetId", "displayName", "identityStatus"],
+      "properties": {
+        "assetId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "identityStatus": { "enum": ["verified", "provisional", "demonstration"] },
+        "imoNumber": { "type": ["string", "null"], "pattern": "^[0-9]{7}$" }
+      },
+      "additionalProperties": false
+    },
+    "coordinateFrames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frameId", "kind", "units", "status"],
+        "properties": {
+          "frameId": { "type": "string" },
+          "kind": { "enum": ["vessel-local", "projected", "geographic", "model-local"] },
+          "parentFrameId": { "type": ["string", "null"] },
+          "units": { "enum": ["m", "mm", "ft", "deg"] },
+          "axisConvention": { "type": ["string", "null"] },
+          "origin": {
+            "type": ["object", "null"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" }
+            },
+            "required": ["x", "y", "z"],
+            "additionalProperties": false
+          },
+          "transformToParent": {
+            "type": ["array", "null"],
+            "items": { "type": "number" },
+            "minItems": 16,
+            "maxItems": 16
+          },
+          "status": { "enum": ["surveyed", "imported-unverified", "local-arbitrary", "unknown"] },
+          "sourceRef": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["assetId", "assetType", "name", "parentAssetId", "identityStatus"],
+        "properties": {
+          "assetId": { "type": "string" },
+          "assetType": { "enum": ["vessel", "hull", "section", "deck", "frame", "plate", "bulkhead", "equipment", "system", "component"] },
+          "name": { "type": "string" },
+          "parentAssetId": { "type": ["string", "null"] },
+          "coordinateFrameId": { "type": ["string", "null"] },
+          "location": {
+            "type": ["object", "null"],
+            "properties": {
+              "station": { "type": ["number", "null"] },
+              "side": { "enum": ["port", "starboard", "centerline", "not-applicable", null] },
+              "deck": { "type": ["string", "null"] },
+              "zone": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          },
+          "sourceRefs": { "type": "array", "items": { "type": "string" } },
+          "identityStatus": { "enum": ["verified", "provisional", "demonstration"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["recordStatus", "createdBy", "createdAt", "sourceRefs"],
+      "properties": {
+        "recordStatus": { "enum": ["synthetic-demo", "imported-unverified", "externally-verified"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sourceRefs": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
