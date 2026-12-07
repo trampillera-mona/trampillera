@@ -29,6 +29,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install runtime dependencies
+        working-directory: app
+        run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
       - name: Run PostgreSQL adapter contract tests
         working-directory: app
         run: npm run test:aquarelle-postgres-adapter
