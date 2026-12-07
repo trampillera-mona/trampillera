@@ -4,6 +4,7 @@ import { createArchitectAssistantRouter } from "../jarviser-architect/router.js"
 import { createToceRouter } from "../toce-broker/express-router.js";
 import { createAquarelleGenerationRouter } from "./aquarelle-generation-router.js";
 import { createAquarelleSceneStudioRouter } from "./aquarelle-scene-studio-router.js";
+import { createAquarelleCloudflareImageRouter } from "./aquarelle-cloudflare-image-router.js";
 
 const app = express();
 const port = Number(process.env.PORT || 10000);
@@ -44,6 +45,7 @@ app.use("/aquarelle", express.static(fileURLToPath(new URL("../public/aquarelle"
 }));
 app.use("/toce", createToceRouter());
 app.use("/api/aquarelle/generation", createAquarelleGenerationRouter());
+app.use("/api/aquarelle/cloudflare-image", createAquarelleCloudflareImageRouter());
 app.use("/api/aquarelle/scene-studio", createAquarelleSceneStudioRouter());
 app.get("/ready", (_req, res) => res.json({
   ok: true,
