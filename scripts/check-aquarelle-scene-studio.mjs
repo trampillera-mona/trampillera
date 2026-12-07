@@ -23,4 +23,5 @@ assert.match(generation, /image:\{available:provider&&access&&safeModel\(imageMo
 assert.match(generation, /video:\{available:provider&&access&&safeModel\(videoModel\)/, "Video availability must require provider, access gate and a valid model");
 assert.match(generation, /approveExternalProcessing/, "External generation must require explicit creator approval");
 assert.match(router, /VOICES\.has\(voice\)/, "TTS voice must be allowlisted");
+// Keep this contract aligned with the active Replicate generation adapter.
 console.log("AQUARELLE Scene Studio integration checks passed.");
