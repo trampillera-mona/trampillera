@@ -33,6 +33,40 @@
     host.append(row); populateVoices();
     row.querySelector("[data-remove-line]").addEventListener("click", () => row.remove());
   }
+  function assignDroppedFile(input, file) {
+    if (!input || !file) return;
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (error) {
+      say("This browser could not attach the dropped file. Use the file picker instead.", true);
+    }
+  }
+  function bindImageDropZone(zoneId, inputId, accept) {
+    const zone = $(zoneId), input = $(inputId);
+    if (!zone || !input) return;
+    const valid = file => file && (accept === "image"
+      ? file.type.startsWith("image/") && /^(image\\/(png|jpeg|webp))$/.test(file.type)
+      : (file.type.startsWith("image/") || file.type.startsWith("video/")));
+    zone.addEventListener("click", () => input.click());
+    zone.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); input.click(); }
+    });
+    ["dragenter", "dragover"].forEach(type => zone.addEventListener(type, event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.add("is-dragover");
+    }));
+    ["dragleave", "dragend"].forEach(type => zone.addEventListener(type, event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.remove("is-dragover");
+    }));
+    zone.addEventListener("drop", event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.remove("is-dragover");
+      const file = [...(event.dataTransfer?.files || [])].find(valid);
+      if (!file) return say(accept === "image" ? "Drop a PNG, JPEG or WebP image (up to 8 MB)." : "Drop a supported image or video file.", true);
+      assignDroppedFile(input, file);
+    });
+  }
   function showImage(file) {
     if (outputUrl) URL.revokeObjectURL(outputUrl);
     outputUrl = URL.createObjectURL(file);
