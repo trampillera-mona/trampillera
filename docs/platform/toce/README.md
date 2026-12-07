@@ -164,3 +164,136 @@ Pass criteria: real artifact retrieved; no unapproved spend; no secret in payloa
 - fal.ai inference catalogue and serverless docs: https://fal.ai/inference and https://fal.ai/docs/documentation/serverless
 
 This document is an architecture and evidence snapshot, not a statement that any candidate is connected, free for commercial use, secure for confidential data, or currently accepting our jobs.
+
+
+## 9. Global discovery and regional coverage
+
+TOCE is global by design. The registry must not assume that North America and Western Europe are the whole market. Discovery is organized by operational region and then by country / metro / provider zone:
+
+- North America: US, Canada, Mexico, Central America and Caribbean.
+- Latin America: Brazil, Argentina, Chile, Colombia, Peru and other markets.
+- Europe: EU/EEA, UK, Balkans, Eastern Europe, Caucasus and Türkiye.
+- Middle East: Gulf states, Israel, Jordan and neighbouring markets.
+- Africa: North, West, Central, East and Southern Africa.
+- South Asia: India, Pakistan, Bangladesh, Sri Lanka and neighbouring markets.
+- East Asia: China, Japan, South Korea, Taiwan and Hong Kong, subject to legal and provider restrictions.
+- Southeast Asia: Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines and neighbouring markets.
+- Oceania: Australia, New Zealand and Pacific Islands.
+
+Each provider may serve multiple regions, but actual GPU location must be recorded per offer or deployment. A provider's global sales footprint is not proof that a particular GPU is physically available in every region.
+
+### Initial global discovery leads (not endorsements)
+
+| Region / reach | Candidate | Resource type | Evidence / qualification |
+|---|---|---|---|
+| Global, 190+ countries claimed | Salad Community Cloud | Consumer GPUs, container workloads | Provider describes a global community pool and interruption-tolerant workloads. Treat inventory and price as live-offer data, not guaranteed capacity. |
+| Global / multi-region | OpenGPU Network | GPU marketplace / routing | Public site claims 40+ locations and GPU routing. Claims require live dashboard/API verification and independent benchmarking. |
+| Worldwide marketplace | Nosana | Distributed GPU compute | Provider advertises worldwide on-demand GPU for inference, rendering and simulation. Check live offers and terms. |
+| Global marketplace | Akash Network | Decentralized CPU/GPU deployments | Provider marketplace with provider bidding; verify GPU availability and region for each deployment. |
+| Multi-region | RunPod | Pods, serverless GPU and clusters | Region/stock varies by product and time; check actual endpoint/offer before routing. |
+| Multi-region | Vast.ai | Third-party GPU marketplace | Offers are host-dependent and preemption/reliability vary; use only with retries and data controls. |
+| Global / multi-region | Shadeform | GPU provider aggregator | Candidate for multi-provider discovery and provisioning; verify provider coverage and API terms. |
+| Multi-region / emerging markets | Zenlayer | Edge and cloud infrastructure | Candidate for regional edge reach; GPU capability and exact country must be verified per service. |
+| Europe / eligible research institutions | EuroHPC JU | National supercomputing access | Free access calls exist for eligible organisations and approved open-science / industrial research; not walk-up commercial creative compute. |
+| Global volunteer science | BOINC / BOINC Central and VCOMP directory | Volunteer CPU/GPU research | Useful for eligible open research and independent batch tasks, not general commercial image/video generation. |
+| Browser / private circles | Osiris Compute | WebAssembly / WebGPU / WebRTC peer compute | Private trusted circles; not a public global pool. |
+| Browser / research prototype | Distributive DCP | Browser workers and compute credits | Browser worker documentation exists; test current public network availability, supported workloads and terms before treating as capacity. |
+| Distributed AI research | AI Commons, AIs@home | Volunteer / experimental AI compute | Early or restricted programmes; watchlist, not production capacity. |
+
+The regional inventory is a discovery map, not a guarantee of live capacity. Every candidate is rechecked before a job is dispatched.
+
+## 10. Mandatory filters, aggregators, distributors and balancers
+
+TOCE is composed of independent services/adapters. These are not optional UI filters; they are part of the control plane.
+
+### 10.1 Aggregator layer — PROVIDER AGGREGATORS
+- Pull offers from provider APIs, public marketplaces, research calls, volunteer directories and approved community coordinators.
+- Normalize all offers into one canonical schema.
+- Deduplicate the same physical host or resold capacity where detectable.
+- Preserve source, timestamp, raw offer ID and terms version.
+- Refresh on a schedule appropriate to source volatility; do not label stale inventory as available.
+- Support pull APIs, webhooks, provider agents and manual verified submissions.
+
+### 10.2 Hard filters — ELIGIBILITY GATE
+Reject before scoring if any condition fails:
+- no explicit permission / no valid opt-in / unacceptable terms;
+- unsupported country, sanctions, export-control or residency restriction;
+- model/runtime or GPU/VRAM incompatibility;
+- insufficient RAM, storage, network or execution time;
+- privacy / confidentiality / intellectual-property mismatch;
+- no verifiable identity or unacceptable worker isolation;
+- missing price, unclear billing, no spend ceiling, or no cancellation path;
+- no result retrieval mechanism or unacceptable output retention;
+- provider health, stale heartbeat or failed benchmark below threshold.
+
+### 10.3 Soft filters and scoring — QUALITY GATE
+Score eligible offers on:
+- region and network latency;
+- actual GPU model, VRAM and measured throughput;
+- model/runtime readiness and cold-start time;
+- historical success, failure, preemption and retry rate;
+- queue depth and expected wait;
+- total cost including storage, egress, startup, minimum billing and taxes where applicable;
+- data residency, privacy controls and isolation level;
+- energy/carbon data only where measured and attributable;
+- provider diversity to avoid correlated failures.
+
+Do not let a cheap headline GPU-hour hide egress, minimum runtime, storage or failed-job costs.
+
+### 10.4 Distributor — JOB ROUTER
+- Select one or more workers according to task type and deadline.
+- Dispatch independent shots, image variants, upscales and evaluation units in parallel.
+- Keep dependent stages ordered: generate → verify → upscale → edit → package.
+- Support region affinity for large assets and data-locality routing.
+- Maintain idempotency, leases, deadlines, retries and cancellation.
+- Never split a monolithic model inference across unrelated nodes unless its framework explicitly supports distributed execution.
+
+### 10.5 Load balancer — CAPACITY EQUILIBRIUM
+Balance across:
+- region and provider;
+- queue depth and active leases;
+- GPU memory and compute capability;
+- throughput and cold-start;
+- price and approved budget;
+- reliability and failure domains;
+- contributor fairness and reserved capacity.
+
+Use weighted scheduling with admission control, per-provider concurrency caps, circuit breakers, backpressure and exponential retry. Prevent a single popular provider or region from receiving all work. For a time-critical job, prefer a reliable nearby worker; for a non-urgent batch, allow slower donated capacity.
+
+### 10.6 Reference implementation candidates
+- Kubernetes Kueue / MultiKueue: queue admission, fair sharing, hierarchical quotas, resource flavors, multi-cluster dispatch and GPU device quotas.
+- Ray / KubeRay: distributed task execution and workload-level orchestration where the workload is designed for it.
+- Provider-native serverless APIs: adapter-based dispatch for RunPod, fal.ai and other compatible providers.
+- BOINC: separate research adapter for permitted high-throughput scientific workloads, not a generic commercial GPU backend.
+- Custom TOCE broker: canonical registry, policy engine, routing, cost ledger, verification and adapters. Do not force all volunteer networks into a Kubernetes model.
+
+Kueue is a scheduler component, not a global provider marketplace. It can inform or support the execution layer, but TOCE still needs its own discovery, trust, policy and federation layers.
+
+## 11. Regional decision policy
+
+Routing order:
+1. permission, legal eligibility and data classification;
+2. exact model/runtime and hardware compatibility;
+3. data residency and security requirements;
+4. region proximity / transfer cost;
+5. verified reliability and queue time;
+6. total cost and budget;
+7. fairness and provider diversity.
+
+For public non-sensitive assets, global routing is permitted if terms allow. For personal, confidential, embargoed or rights-restricted material, use only approved trusted providers and allowed jurisdictions. The user's project data is never broadcast to volunteer nodes merely because they advertise spare capacity.
+
+## 12. Global research references reviewed (7 December 2026)
+
+- Salad Community Cloud: https://app.salad.io/salad-container-engine-community
+- OpenGPU Network: https://opengpu.network/
+- Nosana: https://nosana.com/
+- Akash Network: https://akash.network/
+- GPU region comparison directory (discovery aid; verify with provider): https://computecomparison.com/regions
+- DeployGPU region and offer caveats: https://docs.deploygpu.ai/platform/regions
+- EuroHPC access policy and free calls: https://www.eurohpc-ju.europa.eu/supercomputers/supercomputers-access-policy-and-faq_en
+- Volunteer Computing for Everyone directory: https://vcomp.org/en/directory
+- BOINC Central eligibility and workload requirements: https://boinc.berkeley.edu/central/scientist.php
+- Distributive browser worker documentation: https://distributive.network/docs/worker-browser.pdf
+- Kueue scheduling and MultiKueue: https://kueue.sigs.k8s.io/docs/overview/ and https://github.com/kubernetes-sigs/kueue
+
+Regional coverage and provider claims are research leads. Actual availability, pricing, legal eligibility, model compatibility, security and performance must be checked against primary provider data at dispatch time.
