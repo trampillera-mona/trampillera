@@ -142,6 +142,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
   </div>
   <div class="field"><label>Destination track</label><select id="videoTrackSelect"><option value="V1">Video 1</option><option value="V2">Video 2</option><option value="A1">Audio 1</option><option value="A2">Audio 2</option></select></div>
   <div class="field"><label>Clip label</label><input id="videoClipLabel" placeholder="Scene / shot / music cue"></div>
+  <div class="field"><label>Character / appearance variant</label><select id="videoAppearanceSelect"><option value="">No character appearance assigned</option></select></div>
+  <div class="video-edit-controls"><div class="field"><label>Audio gain (%)</label><input id="videoClipGain" type="number" min="0" max="200" step="1" value="100"></div><div class="field"><label>Fade in (seconds)</label><input id="videoFadeIn" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Fade out (seconds)</label><input id="videoFadeOut" type="number" min="0" step="0.1" value="0"></div></div><p class="video-note">Audio gain and fades are stored as mix instructions. Actual waveform mixing and MP4 rendering require the FFmpeg worker, which is not connected yet.</p>
   <div class="actions"><button class="btn primary" id="videoAddClip">＋ Add to track</button><button class="btn" id="videoUpdateClip" disabled>Update selected</button><button class="btn" id="videoSplitClip" disabled>Split selected</button></div>
   <div class="field"><label>Split at source time (seconds)</label><input id="videoSplitAt" type="number" min="0" step="0.1" placeholder="Middle of selected clip"></div>
   <p class="video-note" id="videoEditStatus">Select a source. Add video to V1/V2 or audio to A1/A2. Split creates two edit segments; it does not modify the source file.</p>
@@ -163,6 +165,29 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  <div class="actions"><button class="btn primary" id="videoAddCue">＋ Add cue</button></div>
  <div id="videoCueList" class="video-timeline"><div class="empty">No subtitle or title cues yet.</div></div>
  <p class="video-note">Cues are saved and exported as metadata. Burning subtitles into a video is not enabled until the render worker is connected.</p>
+</div>
+<div class="card" style="margin-top:15px">
+ <div class="cardhead"><h2>Character & Appearance DNA</h2><span class="tag">PROJECT-LOCAL CONTINUITY</span></div>
+ <p class="video-note">One character can have many approved looks. Identity anchors help preserve recognition; each scene may deliberately change wardrobe, hair, makeup, age cues, disguise or facial styling. Nothing is locked permanently.</p>
+ <div class="video-edit-controls">
+  <div class="field"><label>Character name</label><input id="dnaCharacterName" placeholder="e.g. Elena"></div>
+  <div class="field"><label>Identity anchors (stable traits)</label><input id="dnaIdentityAnchors" placeholder="Distinctive features, voice, mannerisms, identity notes"></div>
+ </div>
+ <div class="actions"><button class="btn primary" id="dnaCreateCharacter">＋ Create character profile</button></div>
+ <div class="video-edit-controls">
+  <div class="field"><label>Selected character</label><select id="dnaProfileSelect"><option value="">No character profiles</option></select></div>
+  <div class="field"><label>Variant type</label><select id="dnaVariantType"><option>HOME</option><option>BALL / EVENING</option><option>RECON / FIELD</option><option>PERFORMANCE</option><option>DISGUISE</option><option>AGE / TRANSFORMATION</option><option>CUSTOM</option></select></div>
+ </div>
+ <div class="video-edit-controls">
+  <div class="field"><label>Variant label</label><input id="dnaVariantLabel" placeholder="e.g. Elena at the winter ball"></div>
+  <div class="field"><label>Appearance / scene context</label><input id="dnaAppearance" placeholder="Mood, scene, time, environment"></div>
+ </div>
+ <div class="field"><label>Wardrobe / costume</label><input id="dnaWardrobe" placeholder="Clothing, accessories, footwear, practical gear"></div>
+ <div class="field"><label>Face / hair / makeup / age / disguise</label><textarea id="dnaFaceHair" rows="2" placeholder="Describe intentional changes and what should remain recognizable"></textarea></div>
+ <div class="field"><label>Continuity notes</label><textarea id="dnaVariantNotes" rows="2" placeholder="What must match this look across its shots? What may change?"></textarea></div>
+ <div class="actions"><button class="btn primary" id="dnaAddVariant">＋ Save appearance variant</button><span id="dnaSaveStatus" class="tag off">LOCAL PROJECT STORAGE</span></div>
+ <div id="dnaVariantList" class="video-timeline" style="margin-top:12px"><div class="empty">Create a character profile to begin.</div></div>
+ <p class="video-note">Saved in this browser for the active project. These are creative reference instructions, not an AI-generated or face-edited image. Attach a saved variant to any timeline clip using the Character / appearance field above.</p>
 </div>
 <div class="card" style="margin-top:15px">
  <span class="tag off">AI VIDEO PROVIDER NOT CONNECTED</span>
@@ -420,6 +445,7 @@ document.getElementById('audioFile').addEventListener('change',e=>{const f=e.tar
 window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}});
 </script>
 <script src="/aquarelle/media-vault.js" defer></script>
+<script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 </body>
 </html>
