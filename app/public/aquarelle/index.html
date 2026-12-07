@@ -73,15 +73,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
   <article class="card span6"><div class="cardhead"><h2>LOUIS — Creative Intelligence</h2><span class="tag off">NOT CONNECTED</span></div><p>LOUIS is specified as a specialist director and production coordinator: story development, scene breakdown, visual direction, storyboard planning, continuity review and production orchestration.</p><button class="btn" data-go="director">Open Director Brief ↗</button></article>
  </div>
 </section>
-<section class="section" id="projects"><h1 class="sectiontitle">My Projects</h1><p class="sectiondesc">Create a local draft workspace. This preview does not yet persist projects to a cloud backend.</p><div class="grid"><article class="card span6"><div class="field"><label>Project title</label><input id="projectTitle" placeholder="A new cinematic idea"></div><div class="field"><label>Project type</label><select id="projectType"><option>Short Film</option><option>Feature Film</option><option>Series</option><option>Documentary</option><option>Music Video</option><option>Advertisement</option><option>Animation</option><option>Beauty Campaign</option></select></div><div class="field"><label>Creative brief</label><textarea id="projectBrief" placeholder="Describe the idea, atmosphere and story..."></textarea></div><button class="btn primary" id="createProject">Create local draft</button><p id="projectMessage"></p></article><article class="card span6"><div class="cardhead"><h2>Project Lifecycle</h2><span class="tag">WORKFLOW</span></div><div class="notice">IDEA → IN DEVELOPMENT → IN PRODUCTION → REVIEW → APPROVED → COMPLETED → PUBLISHED</div><p>These are planned project states. Each state will be tied to actual saved work and approval events in the backend.</p><div id="draftList" class="empty">No local drafts created in this session.</div></article></div></section>
+<section class="section" id="projects"><h1 class="sectiontitle">My Projects</h1><p class="sectiondesc">Create a local draft workspace. This preview does not yet persist projects to a cloud backend.</p><div class="grid"><article class="card span6"><div class="field"><label>Project title</label><input id="projectTitle" placeholder="A new cinematic idea"></div><div class="field"><label>Project type</label><select id="projectType"><option>Short Film</option><option>Feature Film</option><option>Series</option><option>Documentary</option><option>Music Video</option><option>Advertisement</option><option>Animation</option><option>Beauty Campaign</option></select></div><div class="field"><label>Creative brief</label><textarea id="projectBrief" placeholder="Describe the idea, atmosphere and story..."></textarea></div><button class="btn primary" id="createProject">Create local draft</button><p id="projectMessage"></p></article><article class="card span6"><div class="cardhead"><h2>Project Lifecycle</h2><span class="tag">WORKFLOW</span></div><div class="notice">IDEA → IN DEVELOPMENT → IN PRODUCTION → REVIEW → APPROVED → COMPLETED → PUBLISHED</div><p>These are planned project states. Each state will be tied to actual saved work and approval events in the backend.</p><div id="activeProjectBanner" class="notice">No active project selected. Create a project to begin.</div><div id="draftList" class="empty">No local drafts created in this browser.</div></article></div></section>
 <section class="section" id="director"><h1 class="sectiontitle">LOUIS Director</h1><p class="sectiondesc">The creative director specification. This screen is an explanatory preview, not a live AI conversation or connected director engine.</p><div class="grid"><article class="card span8"><div class="cardhead"><h2>Director's Method</h2><span class="tag off">ENGINE NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">01</div><b>Understand</b><small>Interpret the creative brief</small></div><div class="module"><div class="mi">02</div><b>Develop</b><small>Concept, story and script</small></div><div class="module"><div class="mi">03</div><b>Direct</b><small>Scenes, shots and visual language</small></div><div class="module"><div class="mi">04</div><b>Coordinate</b><small>Real connected production tools</small></div><div class="module"><div class="mi">05</div><b>Review</b><small>Inspect returned assets</small></div><div class="module"><div class="mi">06</div><b>Refine</b><small>Suggest revisions for approval</small></div></div></article><article class="card span4"><h2>Human Authority</h2><p>LOUIS proposes and coordinates. The creator approves scripts, paid generation, final edits, rights-sensitive operations and publication.</p><div class="notice">No provider credentials or real AI director endpoint are configured by this preview.</div></article></div></section>
 <section class="section" id="video"><h1 class="sectiontitle">Video Studio</h1><p class="sectiondesc">Planned generation workspace for text-to-video, image-to-video, video-to-video and multi-shot production.</p><div class="card"><span class="tag off">PROVIDER NOT CONNECTED</span><div class="field"><label>Creative prompt</label><textarea placeholder="Describe the scene you want to create..." disabled></textarea></div><div class="grid"><div class="span4 field"><label>Aspect ratio</label><select disabled><option>16:9</option></select></div><div class="span4 field"><label>Duration</label><select disabled><option>Provider-defined</option></select></div><div class="span4 field"><label>Model</label><select disabled><option>No provider configured</option></select></div></div><button class="btn" disabled>Generate video — unavailable</button><p>Generation controls remain disabled until a real provider adapter, credentials, queue and output validation are configured.</p></div></section>
 <section class="section" id="image"><h1 class="sectiontitle">Image Studio</h1><p class="sectiondesc">Image generation, editing, inpainting, outpainting, concept art and visual development.</p><div class="card"><span class="tag off">PROVIDER NOT CONNECTED</span><div class="empty">Image generation and editing will be enabled when a real image provider is connected and tested.</div></div></section>
-<section class="section" id="script"><h1 class="sectiontitle">Script Room</h1><p class="sectiondesc">Screenplay structure, scene development, dialogue and production breakdown.</p><div class="card"><div class="field"><label>Working title</label><input placeholder="Untitled screenplay"></div><div class="field"><label>Script notes / draft</label><textarea placeholder="Write or paste your scene here..."></textarea></div><span class="tag demo">LOCAL EDITOR PREVIEW · NOT CLOUD-SAVED</span></div></section>
-<section class="section" id="storyboard"><h1 class="sectiontitle">Storyboard Studio</h1><p class="sectiondesc">A storyboard frame model with scene, shot, camera and action notes. Frame editing in this preview is local to the current page.</p><div class="card"><div class="cardhead"><h2>Sequence — Scene 01</h2><button class="btn" id="addFrame">＋ Add frame</button></div><div class="storyframes" id="frames"><div class="frame"><div class="frameart">01 · WIDE</div><b>Establishing shot</b><p>A city at first light. Camera slowly advances.</p></div><div class="frame"><div class="frameart">02 · MEDIUM</div><b>Character entrance</b><p>The protagonist enters the empty square.</p></div><div class="frame"><div class="frameart">03 · CLOSE</div><b>Discovery</b><p>A reflection reveals a second timeline.</p></div></div><p>Sample frames are illustrative, not generated AI images.</p></div></section>
+<section class="section" id="script"><h1 class="sectiontitle">Script Room</h1><p class="sectiondesc">The script is stored inside the selected project and remains editable when you return to it.</p><div class="card"><div id="scriptProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Working title</label><input id="scriptTitle" placeholder="Untitled screenplay"></div><div class="field"><label>Script draft / scene notes</label><textarea id="scriptBody" placeholder="Write or paste your scene here..."></textarea></div><button class="btn primary" id="saveScript">Save script to active project</button> <span id="scriptSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
+<section class="section" id="storyboard"><h1 class="sectiontitle">Storyboard Studio</h1><p class="sectiondesc">Frames belong to the active project. Edit shot names and descriptions, add or remove frames, and return later to continue.</p><div class="card"><div class="cardhead"><h2 id="storyboardHeading">Project sequence</h2><button class="btn" id="addFrame">＋ Add frame</button></div><div id="storyboardProjectState" class="notice">Select or create a project in My Projects.</div><div class="storyframes" id="frames"><div class="empty">No storyboard frames yet. Select a project and add the first frame.</div></div><p id="storyboardSaveStatus">Changes are saved to this browser automatically. No cloud sync.</p></div></section>
 <section class="section" id="characters"><h1 class="sectiontitle">Characters & Worlds</h1><p class="sectiondesc">Reusable character and environment bibles with references, approved versions and continuity notes.</p><div class="card"><div class="empty">Character registry and world registry are specified but not yet connected to persistent project storage.</div></div></section>
 <section class="section" id="animation"><h1 class="sectiontitle">Animation Studio</h1><p class="sectiondesc">2D/3D animation, motion graphics, keyframes, character animation and lip-sync.</p><div class="card"><span class="tag demo">DEMONSTRATION ONLY</span><div class="empty"><div style="font-size:32px;color:var(--gold);animation:glow 2s ease-in-out infinite alternate">☼</div>Motion and animation engine not connected. No AI-generated animation is being shown here.</div></div></section>
-<section class="section" id="virtual"><h1 class="sectiontitle">Virtual Production</h1><p class="sectiondesc">Camera intent and scene planning. Controls below are planning metadata only in this preview.</p><div class="card"><div class="field"><label>Camera movement</label><select id="cameraMove"><option>Static</option><option>Dolly in</option><option>Dolly out</option><option>Pan left</option><option>Pan right</option><option>Tracking shot</option><option>Crane</option><option>Handheld</option></select></div><div class="field"><label>Lens intent</label><select id="lens"><option>35mm — natural perspective</option><option>24mm — wide</option><option>50mm — neutral</option><option>85mm — portrait</option><option>135mm — compressed</option></select></div><div class="field"><label>Lighting</label><select id="lighting"><option>Golden hour</option><option>Soft daylight</option><option>High contrast</option><option>Low-key cinematic</option><option>Neon night</option></select></div><p id="cameraSummary">Static · 35mm · Golden hour</p></div></section>
+<section class="section" id="virtual"><h1 class="sectiontitle">Virtual Production</h1><p class="sectiondesc">Camera intent is stored as planning metadata on the active project. It does not control a physical or virtual camera in this build.</p><div class="card"><div id="cameraProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Camera movement</label><select id="cameraMove"><option>Static</option><option>Dolly in</option><option>Dolly out</option><option>Pan left</option><option>Pan right</option><option>Tracking shot</option><option>Crane</option><option>Handheld</option></select></div><div class="field"><label>Lens intent</label><select id="lens"><option>35mm — natural perspective</option><option>24mm — wide</option><option>50mm — neutral</option><option>85mm — portrait</option><option>135mm — compressed</option></select></div><div class="field"><label>Lighting</label><select id="lighting"><option>Golden hour</option><option>Soft daylight</option><option>High contrast</option><option>Low-key cinematic</option><option>Neon night</option></select></div><p id="cameraSummary">Static · 35mm · Golden hour</p><span id="cameraSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
 <section class="section" id="audio"><h1 class="sectiontitle">Audio Studio</h1><p class="sectiondesc">Audio upload and preview in this browser session. Cloud persistence and audio processing are not connected.</p><div class="card"><div class="field"><label>Select audio file</label><input type="file" id="audioFile" accept="audio/*"></div><audio id="audioPlayer" controls style="width:100%;display:none"></audio><p id="audioInfo">Supported browser playback depends on the selected file and browser codecs.</p><div class="notice">Local preview only. No cloud upload, audio editing, voice cloning or AI sound generation is performed by this page.</div></div></section>
 <section class="section" id="editor"><h1 class="sectiontitle">Video Editor</h1><p class="sectiondesc">Planned non-destructive multi-track editor with a separate render pipeline.</p><div class="card"><div class="empty">Timeline engine, project persistence and validated export are not connected in this foundation preview.</div></div></section>
 <section class="section" id="converter"><h1 class="sectiontitle">Media Converter</h1><p class="sectiondesc">The production converter must use FFmpeg/FFprobe in a background worker. This page does not perform conversion.</p><div class="card"><div class="cardhead"><h2>Conversion profiles</h2><span class="tag off">WORKER NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">MP4</div><b>H.264 / AAC</b><small>Target profile pending</small></div><div class="module"><div class="mi">MOV</div><b>QuickTime</b><small>Target profile pending</small></div><div class="module"><div class="mi">GIF</div><b>Animated GIF</b><small>Frame validation required</small></div><div class="module"><div class="mi">AVI</div><b>AVI container</b><small>Codec matrix pending</small></div></div><div class="notice" style="margin-top:16px">Browser MediaRecorder is not a universal media converter. No file is converted in this preview. Format buttons are intentionally not represented as working controls.</div></div></section>
@@ -100,14 +100,123 @@ function show(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));na
 nav.forEach(n=>n.addEventListener('click',()=>show(n.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-const draftStorageKey='aquarelle-local-drafts';
-function readDrafts(){try{const value=JSON.parse(localStorage.getItem(draftStorageKey)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.title==='string'):[];}catch{return [];}}
-function writeDrafts(items){try{localStorage.setItem(draftStorageKey,JSON.stringify(items));return true;}catch{return false;}}
-document.getElementById('createProject').addEventListener('click',()=>{const title=document.getElementById('projectTitle').value.trim(),message=document.getElementById('projectMessage');if(!title){message.textContent='Add a project title first.';return;}const item={title,type:document.getElementById('projectType').value,brief:document.getElementById('projectBrief').value,createdAt:new Date().toISOString()};const items=readDrafts();items.unshift(item);if(!writeDrafts(items)){message.textContent='Could not save this draft in browser storage. Check browser storage settings or available space.';return;}renderDrafts();message.textContent='Local draft saved in this browser. It is not stored in cloud.';});
-function renderDrafts(){const items=readDrafts(),el=document.getElementById('draftList');if(!items.length){el.className='empty';el.textContent='No local drafts found in this browser.';return;}el.className='';el.innerHTML=items.map(()=>'<div class="project"><div class="thumb">✧</div><div><strong></strong><small></small></div></div>').join('');[...el.querySelectorAll('.project')].forEach((row,i)=>{row.querySelector('strong').textContent=items[i].title;row.querySelector('small').textContent=(items[i].type||'Project')+' · Local browser draft';});}
-renderDrafts();
-document.getElementById('addFrame').addEventListener('click',()=>{const box=document.getElementById('frames'),n=box.children.length+1,el=document.createElement('div');el.className='frame';const art=document.createElement('div');art.className='frameart';art.textContent=String(n).padStart(2,'0')+' · NEW';const title=document.createElement('b');title.textContent='New storyboard frame';const p=document.createElement('p');p.textContent='Add a shot description in the project storyboard editor.';el.append(art,title,p);box.append(el);});
-['cameraMove','lens','lighting'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{document.getElementById('cameraSummary').textContent=[...['cameraMove','lens','lighting'].map(k=>document.getElementById(k).selectedOptions[0].text)].join(' · ');}));
+
+const PROJECTS_KEY='aquarelle-projects-v1';
+const ACTIVE_KEY='aquarelle-active-project-v1';
+const LEGACY_KEY='aquarelle-local-drafts';
+let projects=[];
+let activeProjectId=null;
+const makeId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'aq-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+const safeText=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
+function normalizeProject(p){
+ if(!p||typeof p!=='object'||typeof p.id!=='string'||typeof p.title!=='string')return null;
+ const camera=p.camera&&typeof p.camera==='object'?p.camera:{};
+ const frames=Array.isArray(p.storyboard?.frames)?p.storyboard.frames.filter(f=>f&&typeof f.id==='string').map(f=>({id:f.id,title:safeText(f.title,240),description:safeText(f.description,4000)})):[];
+ return {schemaVersion:1,id:p.id,title:safeText(p.title,240)||'Untitled project',type:safeText(p.type,80)||'Short Film',brief:safeText(p.brief),status:safeText(p.status,40)||'IDEA',createdAt:safeText(p.createdAt,80)||new Date().toISOString(),updatedAt:safeText(p.updatedAt,80)||new Date().toISOString(),script:{title:safeText(p.script?.title,240),body:safeText(p.script?.body)},storyboard:{frames},camera:{movement:safeText(camera.movement,100)||'Static',lens:safeText(camera.lens,120)||'35mm — natural perspective',lighting:safeText(camera.lighting,100)||'Golden hour'}};
+}
+function loadProjects(){
+ try{
+  const raw=localStorage.getItem(PROJECTS_KEY);
+  if(raw!==null){const parsed=JSON.parse(raw);projects=Array.isArray(parsed)?parsed.map(normalizeProject).filter(Boolean):[];}
+  else{
+   const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'[]');
+   projects=Array.isArray(legacy)?legacy.filter(x=>x&&typeof x.title==='string').map(x=>normalizeProject({id:makeId(),title:x.title,type:x.type,brief:x.brief,createdAt:x.createdAt,updatedAt:x.createdAt,status:'IDEA',script:{title:'',body:''},storyboard:{frames:[]},camera:{}})).filter(Boolean):[];
+   if(projects.length)localStorage.setItem(PROJECTS_KEY,JSON.stringify(projects));
+  }
+  activeProjectId=localStorage.getItem(ACTIVE_KEY);
+  if(!projects.some(p=>p.id===activeProjectId))activeProjectId=projects[0]?.id||null;
+  if(activeProjectId)localStorage.setItem(ACTIVE_KEY,activeProjectId);
+ }catch{projects=[];activeProjectId=null;storageError=true;}
+}
+let storageError=false;
+function persistProjects(){
+ try{localStorage.setItem(PROJECTS_KEY,JSON.stringify(projects));if(activeProjectId)localStorage.setItem(ACTIVE_KEY,activeProjectId);else localStorage.removeItem(ACTIVE_KEY);storageError=false;return true;}
+ catch{storageError=true;return false;}
+}
+function activeProject(){return projects.find(p=>p.id===activeProjectId)||null;}
+function updateProject(p){p.updatedAt=new Date().toISOString();const i=projects.findIndex(x=>x.id===p.id);if(i>=0)projects[i]=normalizeProject(p);return persistProjects();}
+function setActiveProject(id){if(!projects.some(p=>p.id===id))return;activeProjectId=id;persistProjects();renderWorkspace();}
+function renderDrafts(){
+ const el=document.getElementById('draftList'),banner=document.getElementById('activeProjectBanner');
+ el.replaceChildren();
+ if(!projects.length){el.className='empty';el.textContent='No local projects found in this browser. Create one to begin.';}
+ else{
+  el.className='';
+  projects.forEach(p=>{
+   const row=document.createElement('div');row.className='project';
+   const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='✧';
+   const info=document.createElement('div');info.style.flex='1';
+   const title=document.createElement('strong');title.textContent=p.title;
+   const meta=document.createElement('small');meta.textContent=p.type+' · '+p.status+' · '+p.storyboard.frames.length+' frames';
+   info.append(title,meta);
+   const open=document.createElement('button');open.className='btn';open.textContent=p.id===activeProjectId?'Active':'Open';open.disabled=p.id===activeProjectId;open.addEventListener('click',()=>setActiveProject(p.id));
+   row.append(thumb,info,open);el.append(row);
+  });
+ }
+ const active=activeProject();
+ banner.textContent=active?'Active project: '+active.title+' · '+active.type+' · '+active.status:'No active project selected. Create a project to begin.';
+}
+function renderWorkspace(){
+ const p=activeProject();
+ renderDrafts();
+ const stateText=p?'Active project: '+p.title:'No active project selected.';
+ ['scriptProjectState','storyboardProjectState','cameraProjectState'].forEach(id=>document.getElementById(id).textContent=stateText);
+ document.getElementById('scriptTitle').value=p?p.script.title:'';
+ document.getElementById('scriptBody').value=p?p.script.body:'';
+ document.getElementById('scriptTitle').disabled=!p;document.getElementById('scriptBody').disabled=!p;document.getElementById('saveScript').disabled=!p;
+ document.getElementById('scriptSaveStatus').textContent=p?'LOCAL · SAVED IN THIS BROWSER':'NO ACTIVE PROJECT';
+ const framesEl=document.getElementById('frames');framesEl.replaceChildren();
+ document.getElementById('storyboardHeading').textContent=p?'Sequence · '+p.title:'Project sequence';
+ document.getElementById('addFrame').disabled=!p;
+ if(!p){const empty=document.createElement('div');empty.className='empty';empty.textContent='Select or create a project in My Projects.';framesEl.append(empty);}
+ else if(!p.storyboard.frames.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No storyboard frames yet. Add the first frame to this project.';framesEl.append(empty);}
+ else p.storyboard.frames.forEach((frame,index)=>{
+  const card=document.createElement('div');card.className='frame';
+  const art=document.createElement('div');art.className='frameart';art.textContent=String(index+1).padStart(2,'0')+' · SHOT';
+  const title=document.createElement('input');title.value=frame.title;title.placeholder='Shot title';title.setAttribute('aria-label','Frame '+(index+1)+' title');title.style.cssText='width:100%;background:#111319;border:1px solid #30333d;border-radius:7px;color:#f3f0e9;padding:8px;font-size:11px';
+  const desc=document.createElement('textarea');desc.value=frame.description;desc.placeholder='Describe action, framing and camera...';desc.setAttribute('aria-label','Frame '+(index+1)+' description');desc.style.cssText='width:100%;min-height:75px;margin-top:7px;background:#111319;border:1px solid #30333d;border-radius:7px;color:#f3f0e9;padding:8px;font-size:10px;resize:vertical';
+  const remove=document.createElement('button');remove.className='btn';remove.textContent='Remove frame';remove.style.marginTop='7px';
+  title.addEventListener('input',()=>{const current=activeProject();if(!current)return;const f=current.storyboard.frames.find(x=>x.id===frame.id);if(f){f.title=title.value;updateProject(current);document.getElementById('storyboardSaveStatus').textContent=storageError?'Storage error — changes could not be saved':'Saved locally';}});
+  desc.addEventListener('input',()=>{const current=activeProject();if(!current)return;const f=current.storyboard.frames.find(x=>x.id===frame.id);if(f){f.description=desc.value;updateProject(current);document.getElementById('storyboardSaveStatus').textContent=storageError?'Storage error — changes could not be saved':'Saved locally';}});
+  remove.addEventListener('click',()=>{const current=activeProject();if(!current)return;current.storyboard.frames=current.storyboard.frames.filter(x=>x.id!==frame.id);updateProject(current);renderWorkspace();});
+  card.append(art,title,desc,remove);framesEl.append(card);
+ });
+ const camera=p?p.camera:{movement:'Static',lens:'35mm — natural perspective',lighting:'Golden hour'};
+ ['cameraMove','lens','lighting'].forEach((id,i)=>{const value=[camera.movement,camera.lens,camera.lighting][i];const select=document.getElementById(id);const option=[...select.options].find(o=>o.text===value||o.value===value);if(option)select.value=option.value;select.disabled=!p;});
+ document.getElementById('cameraSummary').textContent=[camera.movement,camera.lens,camera.lighting].join(' · ');
+ document.getElementById('cameraSaveStatus').textContent=p?'LOCAL · SAVED IN THIS BROWSER':'NO ACTIVE PROJECT';
+}
+document.getElementById('createProject').addEventListener('click',()=>{
+ const title=document.getElementById('projectTitle').value.trim(),message=document.getElementById('projectMessage');
+ if(!title){message.textContent='Add a project title first.';return;}
+ const now=new Date().toISOString();
+ const p=normalizeProject({schemaVersion:1,id:makeId(),title,type:document.getElementById('projectType').value,brief:document.getElementById('projectBrief').value,status:'IDEA',createdAt:now,updatedAt:now,script:{title:'',body:''},storyboard:{frames:[]},camera:{movement:'Static',lens:'35mm — natural perspective',lighting:'Golden hour'}});
+ projects.unshift(p);activeProjectId=p.id;
+ if(!persistProjects()){projects.shift();activeProjectId=projects[0]?.id||null;message.textContent='Browser storage could not save this project. Check available storage.';renderWorkspace();return;}
+ document.getElementById('projectTitle').value='';document.getElementById('projectBrief').value='';
+ message.textContent='Project created and selected. Saved locally in this browser — not in cloud.';
+ renderWorkspace();
+});
+document.getElementById('saveScript').addEventListener('click',()=>{
+ const p=activeProject(),status=document.getElementById('scriptSaveStatus');if(!p){status.textContent='Select a project first';return;}
+ p.script.title=document.getElementById('scriptTitle').value;p.script.body=document.getElementById('scriptBody').value;
+ status.textContent=updateProject(p)?'Script saved to active project':'Storage error — script was not saved';
+});
+document.getElementById('addFrame').addEventListener('click',()=>{
+ const p=activeProject();if(!p)return;
+ p.storyboard.frames.push({id:makeId(),title:'New shot',description:''});
+ const ok=updateProject(p);renderWorkspace();
+ document.getElementById('storyboardSaveStatus').textContent=ok?'Frame added and saved locally':'Storage error — frame was not saved';
+});
+['cameraMove','lens','lighting'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
+ const p=activeProject();if(!p)return;
+ p.camera={movement:document.getElementById('cameraMove').value,lens:document.getElementById('lens').value,lighting:document.getElementById('lighting').value};
+ document.getElementById('cameraSummary').textContent=[p.camera.movement,p.camera.lens,p.camera.lighting].join(' · ');
+ document.getElementById('cameraSaveStatus').textContent=updateProject(p)?'Camera intent saved locally':'Storage error — changes were not saved';
+}));
+loadProjects();
+renderWorkspace();
+if(storageError)document.getElementById('projectMessage').textContent='Browser storage could not be read. Existing data may be unavailable in this browser session.';
 let activeAudioUrl=null;
 document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('audioPlayer'),info=document.getElementById('audioInfo');if(!f)return;if(!f.type.startsWith('audio/')){info.textContent='This file is not identified by the browser as audio.';e.target.value='';return;}if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}try{activeAudioUrl=URL.createObjectURL(f);p.src=activeAudioUrl;p.style.display='block';p.load();info.textContent=f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB · Local browser preview only.';}catch{info.textContent='The browser could not create a local preview for this audio file.';p.removeAttribute('src');p.style.display='none';}});
 window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}});
