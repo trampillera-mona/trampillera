@@ -333,3 +333,22 @@ Added Draft 2020-12 JSON Schema contracts:
 - Schema fixtures cover valid task/offer/node declarations, missing opt-in/isolation, malformed labels, bounded capability lists, negative price and nullable unknown price/heartbeat.
 - CI run was triggered by the package-script commit and includes the preceding schema/test files on the same branch head.
 - Render: **NOT DEPLOYED**. Provider discovery/connection: **NOT ENABLED**. Dispatch/payment: **DISABLED**. Production branch: **UNCHANGED**.
+
+
+## 10. A2 — Read-only TOCE / OLAMAQ capability bridge
+
+Added `app/toce-broker/olamaq-capability-bridge.js` as a pure adapter from TOCE v1 node and offer declarations to the OLAMAQ v0.6 snapshot shape:
+
+- Emits provider, compute-node, compute-offer and TOCE execution-policy nodes.
+- Maps declared capabilities to OLAMAQ-style interfaces and declared relationships to dependencies/edges.
+- Deduplicates provider declarations and rejects duplicate node/offer identifiers.
+- Carries data classification, region, opt-in, isolation declaration, verification label and nullable heartbeat/price metadata.
+- Marks compute declarations `DECLARED_NOT_PROBED`, runtime status `UNKNOWN`, and analysis status `UNVERIFIED`.
+- Refuses any policy that enables dispatch, paid execution or nonzero spend.
+- Emits explicit metadata showing no runtime probes, provider calls, dispatch or spend authorization occurred.
+
+Added `app/toce-broker/tests/olamaq-capability-bridge.test.js` and included it in `npm run test:toce`. The focused command `npm run test:toce:bridge` is also available.
+
+**Verification:** GitHub Actions TOCE contract run `47854953442` — **PASS**; Scene Studio integration run `47854953318` — **PASS** on commit `6798003178ef7943203797132472af41689777ac`. The TOCE workflow runs scheduler/handler, schema and bridge tests together (45 test cases total).
+
+**Integration boundary:** the adapter targets OLAMAQ v0.6's normalized snapshot shape but does not import the isolated OLAMAQ feature branch or execute OLAMAQ analysis inside AQUARELLE yet. The next step is to validate the generated snapshot against OLAMAQ's normalizer and analysis functions in an isolated test harness, without merging the separate OLAMAQ branch. No live node registration, provider probe, execution, Render deployment or production merge.
