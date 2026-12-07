@@ -129,7 +129,13 @@
       say("Last frame extracted and saved. Download it, then use it as the image input for scene " + (index + 2) + ".");
     } finally { URL.revokeObjectURL(url); }
   }
-  async function downloadSource() {\n    if (!state.sourceFrameId) throw new Error("Upload the starting image first.");\n    const asset = await getAsset(state.sourceFrameId);\n    const ext = asset.type && asset.type.includes("png") ? "png" : "jpg";\n    downloadBlob(asset.blob, "aquarelle-long-video-start-frame." + ext);\n  }\n  async function downloadFrame(index) {
+  async function downloadSource() {
+    if (!state.sourceFrameId) throw new Error("Upload the starting image first.");
+    const asset = await getAsset(state.sourceFrameId);
+    const ext = asset.type && asset.type.includes("png") ? "png" : "jpg";
+    downloadBlob(asset.blob, "aquarelle-long-video-start-frame." + ext);
+  }
+  async function downloadFrame(index) {
     const id = state.scenes[index].continuityFrameId;
     if (!id) throw new Error("No continuity frame is saved for this scene.");
     const asset = await getAsset(id);
@@ -265,7 +271,8 @@
         }
       } catch (error) { say(error.message, true); }
     });
-    $("longVideoDownloadSource")?.addEventListener("click", () => downloadSource().catch(error => say(error.message, true)));\n    $("longVideoExport")?.addEventListener("click", () => exportSequence().catch(error => say(error.message, true)));
+    $("longVideoDownloadSource")?.addEventListener("click", () => downloadSource().catch(error => say(error.message, true)));
+    $("longVideoExport")?.addEventListener("click", () => exportSequence().catch(error => say(error.message, true)));
     $("longVideoReset")?.addEventListener("click", () => {
       if (!confirm("Reset this 60-second plan? Imported media will remain in the local Media Vault.")) return;
       state = {sourceFrameId:"", scenario:"", scenes:Array.from({length:SCENE_COUNT}, (_, i) => blankScene(i))};
