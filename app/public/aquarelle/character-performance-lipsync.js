@@ -106,7 +106,8 @@
   }
   function init() {
     if (!$("characterPerformancePanel")) return;
-    $("lipSyncGenerate").addEventListener("click", run);\n    bindReferenceDropZone();
+    $("lipSyncGenerate").addEventListener("click", run);
+    bindReferenceDropZone();
     status("MuseTalk 1.5 adapter loaded. Generate dialogue above, then run lip-sync here.");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true }); else init();
