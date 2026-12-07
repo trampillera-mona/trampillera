@@ -1,0 +1,57 @@
+name: AQUARELLE Disposable PostgreSQL Integration
+
+on:
+  pull_request:
+    branches:
+      - feat/aquarelle-postgres-isolated-adapter
+    paths:
+      - "app/aquarelle/postgres-adapter.js"
+      - "app/migrations/aquarelle/0001_registry_core.sql"
+      - "app/tests/aquarelle-postgres-integration.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-postgres-integration.yml"
+  push:
+    branches:
+      - feat/aquarelle-postgres-integration-tests
+    paths:
+      - "app/aquarelle/postgres-adapter.js"
+      - "app/migrations/aquarelle/0001_registry_core.sql"
+      - "app/tests/aquarelle-postgres-integration.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-postgres-integration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: aquarelle
+          POSTGRES_USER: aquarelle_test
+          POSTGRES_PASSWORD: aquarelle_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aquarelle_test -d aquarelle"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AQUARELLE_PERSISTENCE_ENABLED: "true"
+      AQUARELLE_DATABASE_URL: postgresql://aquarelle_test:aquarelle_ci_password@localhost:5432/aquarelle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install runtime dependencies
+        working-directory: app
+        run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Run real PostgreSQL integration tests
+        working-directory: app
+        run: npm run test:aquarelle-postgres-integration
