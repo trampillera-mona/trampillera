@@ -1,15 +1,14 @@
-/* AQUARELLE Generation Combination Engine — deterministic planning, never a provider probe. */
+/* AQUARELLE Generation Combination Engine — provider-independent planning and TOCE discovery. */
 export const MODEL_PROFILES = Object.freeze([
-  { id:"wan-2.2", name:"Wan 2.2", modality:"video", sources:["ModelScope","Hugging Face"], runtimes:["ComfyUI","Diffusers"], family:"video diffusion" },
-  { id:"ltx-video", name:"LTX-Video", modality:"video", sources:["Hugging Face"], runtimes:["ComfyUI","Diffusers"], family:"video diffusion" },
-  { id:"sdxl-1.0", name:"Stable Diffusion XL 1.0", modality:"image", sources:["Hugging Face","Civitai"], runtimes:["ComfyUI","Diffusers"], family:"image diffusion" },
-  { id:"flux-dev", name:"FLUX.1-dev", modality:"image", sources:["Hugging Face","Civitai"], runtimes:["ComfyUI","Diffusers"], family:"image diffusion" },
-  { id:"kokoro-tts", name:"Kokoro TTS", modality:"audio", sources:["Hugging Face"], runtimes:["Transformers","ONNX"], family:"speech synthesis" }
+  { id:"wan-2.2", name:"Wan 2.2", modality:"video", sources:["ModelScope"], runtimes:["ComfyUI","Diffusers"], family:"video diffusion" },
+  { id:"ltx-video", name:"LTX-Video", modality:"video", sources:["ModelScope","GitHub Releases"], runtimes:["ComfyUI","Diffusers"], family:"video diffusion" },
+  { id:"sdxl-1.0", name:"Stable Diffusion XL 1.0", modality:"image", sources:["Civitai","GitHub Releases"], runtimes:["ComfyUI","Diffusers"], family:"image diffusion" },
+  { id:"flux-dev", name:"FLUX.1-dev", modality:"image", sources:["Civitai","GitHub Releases"], runtimes:["ComfyUI","Diffusers"], family:"image diffusion" },
+  { id:"kokoro-tts", name:"Kokoro TTS", modality:"audio", sources:["GitHub Releases"], runtimes:["ONNX"], family:"speech synthesis" }
 ]);
 export const COMPUTE_ROUTES = Object.freeze([
-  { id:"kaggle", name:"Kaggle GPU notebook", cost:"FREE_TRIAL", access:"LOGIN_REQUIRED", evidence:"NOT_TESTED" },
-  { id:"lightning", name:"Lightning AI Studio", cost:"FREE_TIER", access:"LOGIN_REQUIRED", evidence:"NOT_TESTED" },
-  { id:"public-spaces", name:"Public model Spaces", cost:"QUOTA_LIMITED", access:"PUBLIC_QUEUE", evidence:"NOT_TESTED" },
+  { id:"kaggle", name:"Kaggle GPU notebook", cost:"FREE_TIER_SUBJECT_TO_QUOTA", access:"LOGIN_REQUIRED", evidence:"NOT_TESTED" },
+  { id:"lightning", name:"Lightning AI Studio", cost:"FREE_CREDITS_SUBJECT_TO_TERMS", access:"LOGIN_REQUIRED", evidence:"NOT_TESTED" },
   { id:"toce-node", name:"TOCE trusted node", cost:"FEDERATED", access:"OPT_IN_REQUIRED", evidence:"NO_VERIFIED_NODES" },
   { id:"replicate", name:"Replicate API", cost:"PAID", access:"CREDENTIAL_REQUIRED", evidence:"NOT_CONNECTED" },
   { id:"runpod", name:"RunPod GPU", cost:"PAID", access:"ACCOUNT_REQUIRED", evidence:"NOT_CONNECTED" },
@@ -17,104 +16,120 @@ export const COMPUTE_ROUTES = Object.freeze([
   { id:"modal", name:"Modal GPU", cost:"PAID_OR_CREDIT", access:"ACCOUNT_REQUIRED", evidence:"NOT_CONNECTED" },
   { id:"fal", name:"fal.ai API", cost:"PAID_OR_TRIAL", access:"CREDENTIAL_REQUIRED", evidence:"NOT_CONNECTED" }
 ]);
-export const QUANTIZATION_MODES = Object.freeze([
-  "FP16","BF16","FP8","INT8","INT4","GGUF Q4_K_M","GGUF Q5_K_M","GGUF Q8_0"
-]);
-
-const asSet = value => new Set(Array.isArray(value) ? value : []);
+export const QUANTIZATION_MODES = Object.freeze(["FP16","BF16","FP8","INT8","INT4","GGUF Q4_K_M","GGUF Q5_K_M","GGUF Q8_0"]);
+const paidRoute = route => route.cost.startsWith("PAID") || route.cost.includes("CREDIT");
 export function enumerateCombinations(options = {}) {
   const modality = ["image","video","audio"].includes(options.modality) ? options.modality : "video";
   const paid = options.includePaid === true;
-  const routeFilter = options.route && options.route !== "ALL" ? options.route : null;
+  const routeFilter = options.route && !["ALL","AUTO"].includes(options.route) ? options.route : null;
   const precision = options.precision && options.precision !== "ALL" ? options.precision : null;
   const models = MODEL_PROFILES.filter(model => model.modality === modality);
-  const routes = COMPUTE_ROUTES.filter(route => (paid || !route.cost.startsWith("PAID")) &&
-    (paid || !["PAID_OR_CREDIT","PAID_OR_TRIAL"].includes(route.cost)) &&
-    (!routeFilter || route.id === routeFilter));
+  const routes = COMPUTE_ROUTES.filter(route => (paid || !paidRoute(route)) && (!routeFilter || route.id === routeFilter));
   const modes = precision ? QUANTIZATION_MODES.filter(mode => mode === precision) : [...QUANTIZATION_MODES];
   const combinations = [];
   for (const model of models) for (const source of model.sources) for (const runtime of model.runtimes)
     for (const route of routes) for (const quantization of modes) {
       const key = [model.id,source,runtime,route.id,quantization].join("|");
-      combinations.push({
-        id:key, model:model.name, modelId:model.id, modality, source, runtime,
+      combinations.push({ id:key, model:model.name, modelId:model.id, modality, source, runtime,
         compute:route.name, routeId:route.id, costClass:route.cost, quantization,
-        modelEvidence:"MODEL_PROFILE_NOT_RUNTIME_VERIFIED",
-        quantizationEvidence:"COMPATIBILITY_NOT_VERIFIED",
-        computeEvidence:route.evidence,
-        status:"UNVERIFIED",
-        lockKey:key.toUpperCase().replace(/[^A-Z0-9]+/g,"-")
-      });
+        modelEvidence:"MODEL_PROFILE_NOT_RUNTIME_VERIFIED", quantizationEvidence:"COMPATIBILITY_NOT_VERIFIED",
+        computeEvidence:route.evidence, status:"UNVERIFIED", lockKey:key.toUpperCase().replace(/[^A-Z0-9]+/g,"-") });
     }
-  const preferredOrder = new Map(["kaggle","lightning","public-spaces","toce-node","replicate","runpod","vast","modal","fal"].map((id,i)=>[id,i]));
-  combinations.sort((a,b)=>(preferredOrder.get(a.routeId)-preferredOrder.get(b.routeId)) ||
-    a.model.localeCompare(b.model) || a.source.localeCompare(b.source) ||
-    a.runtime.localeCompare(b.runtime) || a.quantization.localeCompare(b.quantization));
-  return {
-    modality, total:combinations.length, combinations,
-    policy:{ providerProbesPerformed:false, jobsDispatched:false, spendAuthorized:false,
-      note:"This is a deterministic catalogue permutation sweep. It does not log in, probe providers, download weights or execute models." }
-  };
+  const order = new Map(["kaggle","lightning","toce-node","replicate","runpod","vast","modal","fal"].map((id,i)=>[id,i]));
+  combinations.sort((a,b)=>(order.get(a.routeId)-order.get(b.routeId)) || a.model.localeCompare(b.model) ||
+    a.source.localeCompare(b.source) || a.runtime.localeCompare(b.runtime) || a.quantization.localeCompare(b.quantization));
+  return { modality, total:combinations.length, combinations,
+    policy:{providerProbesPerformed:false,jobsDispatched:false,spendAuthorized:false,
+      note:"Catalogue permutations only. Runtime compatibility and execution are not implied."} };
 }
 export function selectCombinationSweep(options = {}) {
-  const result = enumerateCombinations(options);
-  const limit = Number.isInteger(options.limit) ? Math.max(1,Math.min(100,options.limit)) : 16;
-  return {...result, shown:Math.min(limit,result.total), combinations:result.combinations.slice(0,limit), allCombinations:result.combinations};
+  const result=enumerateCombinations(options);
+  const limit=Number.isInteger(options.limit)?Math.max(1,Math.min(100,options.limit)):16;
+  return {...result,shown:Math.min(limit,result.total),combinations:result.combinations.slice(0,limit),allCombinations:result.combinations};
 }
 
-function byId(id) { return document.getElementById(id); }
-function initCombinationLab() {
-  const run = byId("combinationSweepRun");
-  if (!run || run.dataset.bound === "true") return;
-  run.dataset.bound = "true";
-  let lastResult = null;
-  const status = byId("combinationSweepStatus");
-  const output = byId("combinationSweepResults");
-  const exportButton = byId("combinationSweepExport");
-  function performSweep() {
-    const options = {
-      modality:byId("combinationModality")?.value || "video",
-      route:byId("combinationRoute")?.value || "ALL",
-      precision:byId("combinationPrecision")?.value || "ALL",
-      includePaid:byId("combinationIncludePaid")?.checked === true,
-      limit:20
-    };
-    lastResult = selectCombinationSweep(options);
-    const vram = byId("combinationVram")?.value || "unknown";
-    if (status) status.textContent = "Live sweep: "+lastResult.total+" candidate combinations enumerated. "+(vram==="unknown"?"GPU memory target not supplied.":"Target GPU memory: "+vram+" GB; model-specific memory fit remains UNVERIFIED.")+" No provider was contacted and no job was launched.";
-    if (output) {
+/* Read-only TOCE registry discovery. Only explicit opt-in + verified + live capacity can be selected. */
+function flattenRegistry(value, out=[], depth=0) {
+  if(depth>7 || value==null) return out;
+  if(Array.isArray(value)){ for(const item of value) flattenRegistry(item,out,depth+1); return out; }
+  if(typeof value==="object"){
+    out.push(value);
+    for(const [key,child] of Object.entries(value)) if(["offers","capacityOffers","providers","entries","nodes","data","results","registry"].includes(key))
+      flattenRegistry(child,out,depth+1);
+  }
+  return out;
+}
+export async function discoverOptimalComputeRoute({modality="video",minVram=0,includePaid=false}={}) {
+  let response;
+  try { response=await fetch("/toce/api/registry",{cache:"no-store",headers:{"Accept":"application/json"}}); }
+  catch(error){ return {status:"DISCOVERY_UNAVAILABLE",selected:null,reason:"TOCE registry could not be reached: "+error.message}; }
+  if(!response.ok) return {status:"DISCOVERY_UNAVAILABLE",selected:null,reason:"TOCE registry returned HTTP "+response.status+"."};
+  let payload; try{payload=await response.json();}catch{return {status:"REGISTRY_SCHEMA_UNKNOWN",selected:null,reason:"TOCE registry did not return JSON."};}
+  const entries=flattenRegistry(payload);
+  const eligible=entries.filter(item=>{
+    const state=String(item.status||item.verificationStatus||"").toUpperCase();
+    const verified=item.verified===true || item.isVerified===true || state==="VERIFIED";
+    const opted=item.optedIn===true || item.ownerOptIn===true || item.explicitOptIn===true;
+    const capacity=item.available===true || item.capacityAvailable===true ||
+      Number(item.availableSlots||item.capacityAvailableSlots||0)>0;
+    const caps=Array.isArray(item.capabilities)?item.capabilities.map(String).join(" ").toLowerCase():String(item.capability||"").toLowerCase();
+    const supports=caps.includes(modality) || caps.includes("gpu") || caps.includes("inference");
+    const vram=Number(item.vramGB??item.vram_gb??item.gpuMemoryGB??0);
+    const cost=Number(item.pricePerSecond??item.price_per_second??item.costPerHour??item.cost_per_hour??-1);
+    const explicitlyFree=item.free===true || item.costClass==="FREE" || item.pricing==="FREE" || cost===0;
+    return verified && opted && capacity && supports && (!minVram || (vram>0 && vram>=minVram)) &&
+      (includePaid || explicitlyFree);
+  }).map(item=>({provider:item.providerName||item.provider||item.name||item.id||"Unnamed provider",
+    modality, vramGB:Number(item.vramGB??item.vram_gb??item.gpuMemoryGB??0),
+    price:item.pricePerSecond??item.price_per_second??item.costPerHour??item.cost_per_hour??0,
+    evidence:"TOCE_REGISTRY_VERIFIED_OPT_IN_LIVE_CAPACITY"}));
+  eligible.sort((a,b)=>Number(a.price)-Number(b.price)||b.vramGB-a.vramGB);
+  return eligible.length
+    ? {status:"ELIGIBLE_OFFER_FOUND",selected:eligible[0],candidates:eligible.length,reason:"Selected from verified, opted-in TOCE offers with live capacity."}
+    : {status:"NO_ELIGIBLE_OFFER",selected:null,candidates:0,reason:"No registry entry currently proves all required gates: verified identity, explicit opt-in, live capacity, matching capability and an allowed price."};
+}
+function byId(id){return document.getElementById(id);}
+function initCombinationLab(){
+  const run=byId("combinationSweepRun"); if(!run||run.dataset.bound==="true")return; run.dataset.bound="true";
+  let lastResult=null;
+  const status=byId("combinationSweepStatus"),output=byId("combinationSweepResults"),exportButton=byId("combinationSweepExport");
+  async function performSweep(){
+    const options={modality:byId("combinationModality")?.value||"video",route:byId("combinationRoute")?.value||"AUTO",
+      precision:byId("combinationPrecision")?.value||"ALL",includePaid:byId("combinationIncludePaid")?.checked===true,limit:20};
+    lastResult=selectCombinationSweep({...options,route:options.route==="AUTO"?"ALL":options.route});
+    const vram=Number(byId("combinationVram")?.value||0);
+    let discovery=null;
+    if(options.route==="AUTO") discovery=await discoverOptimalComputeRoute({modality:options.modality,minVram:vram,includePaid:options.includePaid});
+    const candidates=discovery?.selected
+      ? lastResult.allCombinations.filter(item=>item.routeId==="toce-node")
+      : lastResult.allCombinations.filter(item=>item.routeId!=="public-spaces");
+    if(status) status.textContent=options.route==="AUTO"
+      ? "JARVISER discovery: "+discovery.status+". "+discovery.reason+" No job was dispatched and no spending occurred."
+      : "Catalogue sweep: "+lastResult.total+" mathematical candidates. Selected route is not provider-verified; no provider job was dispatched.";
+    if(output){
       output.replaceChildren();
-      if (!lastResult.combinations.length) {
-        const empty=document.createElement("div"); empty.className="empty";
-        empty.textContent="No candidates match these filters. If you selected a paid route, enable the paid-route search option to include it.";
-        output.append(empty);
-      }
-      for (const item of lastResult.combinations) {
-        const card=document.createElement("article"); card.className="combination-row";
-        const title=document.createElement("strong"); title.textContent=item.model+" · "+item.quantization;
-        const detail=document.createElement("small"); detail.textContent=item.source+" → "+item.runtime+" → "+item.compute;
-        const state=document.createElement("span"); state.className="tag off"; state.textContent="UNVERIFIED";
-        const key=document.createElement("code"); key.textContent=item.lockKey;
-        card.append(title,detail,state,key); output.append(card);
+      const info=document.createElement("div");info.className="notice";
+      info.textContent=options.route==="AUTO"?(discovery?.selected?"Eligible TOCE offer: "+discovery.selected.provider+" · "+discovery.selected.vramGB+" GB VRAM":"No verified eligible route found. JARVISER will not pretend a provider is available."):"Manual route filter. Provider status remains UNVERIFIED.";
+      output.append(info);
+      for(const item of lastResult.combinations.slice(0,20)){
+        const card=document.createElement("article");card.className="combination-row";
+        const title=document.createElement("strong");title.textContent=item.model+" · "+item.quantization;
+        const detail=document.createElement("small");detail.textContent=item.source+" → "+item.runtime+" → "+item.compute;
+        const state=document.createElement("span");state.className="tag off";state.textContent="UNVERIFIED";
+        const key=document.createElement("code");key.textContent=item.lockKey;card.append(title,detail,state,key);output.append(card);
       }
     }
-    if (exportButton) exportButton.disabled = !lastResult.total;
+    lastResult.discovery=discovery;
+    if(exportButton)exportButton.disabled=!lastResult.total;
   }
-  run.addEventListener("click", performSweep);
-  for (const id of ["combinationModality","combinationRoute","combinationPrecision","combinationVram","combinationIncludePaid"]) {
-    byId(id)?.addEventListener("change", performSweep);
-  }
+  run.addEventListener("click",performSweep);
+  for(const id of ["combinationModality","combinationRoute","combinationPrecision","combinationVram","combinationIncludePaid"])byId(id)?.addEventListener("change",performSweep);
   performSweep();
-  exportButton?.addEventListener("click", () => {
-    if (!lastResult) return;
-    const payload={schema:"aquarelle.generation-combination-sweep.v1",createdAt:new Date().toISOString(),...lastResult,combinations:lastResult.allCombinations};
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob), anchor=document.createElement("a");
-    anchor.href=url; anchor.download="aquarelle-combination-sweep.json"; anchor.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  exportButton?.addEventListener("click",()=>{
+    if(!lastResult)return;
+    const payload={schema:"aquarelle.generation-combination-sweep.v2",createdAt:new Date().toISOString(),...lastResult,combinations:lastResult.allCombinations};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),anchor=document.createElement("a");
+    anchor.href=url;anchor.download="aquarelle-combination-sweep.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
 }
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",initCombinationLab,{once:true});
-  else initCombinationLab();
-}
+if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCombinationLab,{once:true});else initCombinationLab();}
