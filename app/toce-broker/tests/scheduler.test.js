@@ -67,8 +67,8 @@ test("zero price is valid and is not confused with an unknown price", () => {
   assert.equal(result.eligible, true);
 });
 
-test("heartbeat exactly at TTL boundary is accepted", () => {
-  const timestamp = now();
+test("heartbeat within the TTL window is accepted", () => {
+  const timestamp = now() - 119000;
   const result = evaluateOffer(validTask(), validOffer({ last_heartbeat_ms: timestamp }), {
     heartbeat_ttl_ms: 120000
   });
