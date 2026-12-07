@@ -94,6 +94,134 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 @media(max-width:950px){.workspace-shell{grid-template-columns:1fr}.workspace-tools{position:static}.wm-stage{height:75vh;min-height:620px}}
 @media(max-width:560px){.wm-window{min-width:240px}.wm-stage{min-height:680px}.workspace-tools{padding:11px}}
 
+
+/* AQUARELLE VIBRANT CREATIVE SKIN — light-first, dark remains available */
+:root{color-scheme:light;--bg:#f5f4fb;--panel:#ffffff;--panel2:#f0eff8;--line:#e2dfef;--text:#242338;--muted:#77758d;--gold:#8064d8;--gold2:#654bc2;--cyan:#168f9b;--violet:#a18be8;--amber:#d66a58}
+body{background:radial-gradient(ellipse at 8% 0%,#ffe4e8 0,transparent 28%),radial-gradient(ellipse at 88% 4%,#e4e2ff 0,transparent 32%),radial-gradient(ellipse at 55% 65%,#e2f7f5 0,transparent 36%),var(--bg);color:var(--text)}
+.sidebar{background:rgba(255,255,255,.88);border-color:var(--line);box-shadow:8px 0 35px #51428b0a}
+.sun{border-color:#d8cafa;color:#8064d8;background:linear-gradient(135deg,#fff,#f0eaff);box-shadow:0 5px 22px #9b83e52b}
+.brandname span,.nav .ico{color:var(--gold)}
+.navlabel{color:#9995ad}
+.nav button{color:#625f78}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,#eee9ff,#fff0f0);border-color:#ddd2fb;color:#39304f}
+.nav button.active{box-shadow:inset 3px 0 var(--gold)}
+.sidebarfoot{background:#faf9ff;border-color:var(--line);color:var(--muted)}
+.sidebarfoot b{color:var(--gold2)}
+.topbar{background:#ffffffdf;border-color:var(--line);box-shadow:0 5px 24px #51428b08}
+.pill{border-color:var(--line);background:#fff;color:var(--muted)}
+.pill.gold{border-color:#ded3ff;color:#7054c9;background:#f6f2ff}
+.avatar{background:linear-gradient(135deg,#e9ddff,#ffdfe5);color:#654bc2}
+.hero h1 em{color:#8064d8}
+.eyebrow{color:#8064d8}
+.btn{background:#fff;border-color:var(--line);color:var(--text);box-shadow:0 2px 8px #46377b0a}
+.btn:hover{border-color:#b9a8f0;background:#faf8ff}
+.btn.primary{background:linear-gradient(110deg,#8064d8,#b17be5 58%,#ed8a9b);color:#fff;box-shadow:0 7px 20px #8c70d52b}
+.card{background:rgba(255,255,255,.91);border-color:var(--line);box-shadow:0 8px 28px #4e43820a}
+.tag{border-color:#ded7ef;color:#7765a6;background:#faf8ff}
+.tag.demo{color:#b85f4e;border-color:#f0c9c1;background:#fff4f1}
+.tag.off{color:#7c7a8d;border-color:#e4e1ed;background:#fafafd}
+.project{border-color:#eeecf5}
+.thumb{background:linear-gradient(135deg,#f5dce9,#dcd9ff 58%,#d6f0ee);color:#6e55be}
+.progress{background:#ece9f3}.progress i{background:linear-gradient(90deg,#8a70df,#ee8eaa)}
+.stat,.module,.compute-region,.compute-kpi,.provider-row{background:linear-gradient(135deg,#faf9ff,#f4f2fb);border:1px solid var(--line)}
+.stat b,.compute-kpi b{color:#7359ca}
+.module .mi{color:#8064d8}
+.notice{background:#fff4ee;color:#925447;border-color:#e58a72}
+.field input,.field textarea,.field select,.video-edit-controls input,.video-edit-controls select,.compute-controls select,.wm-select{background:#fff;border-color:#dedbea;color:#28263a}
+.empty{border-color:#d8d3e7;background:#fbfaff}
+.frame{background:#faf9ff;border-color:var(--line)}
+.frame .frameart{background:linear-gradient(135deg,#f7d9e7,#dcd8ff,#ccefeb);color:#6e55be}
+.compute-output{background:#fbfaff;border-color:var(--line);color:#4b4860}
+.provider-row{background:#fbfaff}
+.provider-meta span{border-color:#e1dced;color:#69647e}
+.media-card{background:#fff;border-color:var(--line);box-shadow:0 5px 18px #46377b0a}
+.media-preview{background:#f0eff6}
+.media-preview img,.media-preview video{background:#171821}
+.media-audio{color:#8064d8}
+.video-screen{background:#171821;border-color:#d9d5e4}
+.video-screen video{background:#171821}
+.video-clip,.video-summary span,.video-cue{background:#f7f5fc;border-color:#e2deed;color:var(--text)}
+.video-clip.selected{border-color:#9a80e5;box-shadow:inset 3px 0 #8064d8}
+.video-track{background:#faf9ff;border-color:#ddd8eb}
+.video-track-head{background:#eeeafd;color:#7055c8}
+.video-track-clip{border-color:#c5b4f0;background:linear-gradient(135deg,#eee8ff,#fce8ef)}
+.video-track-clip.audio{border-color:#9ed7d8;background:linear-gradient(135deg,#dff4f2,#edf0ff)}
+.video-track-clip.selected{outline-color:#8064d8}
+.workspace-tools{background:#fff;border-color:var(--line);box-shadow:0 5px 22px #46377b0a}
+.wm-module-option{background:#faf9ff;border-color:var(--line)}
+.wm-module-option input{accent-color:#8064d8}
+.wm-stage{background-color:#f7f6fc;background-image:linear-gradient(#dcd9e833 1px,transparent 1px),linear-gradient(90deg,#dcd9e833 1px,transparent 1px);border-color:#ded9eb}
+.wm-window{background:#fff;border-color:#cbbef1;box-shadow:0 14px 35px #51428b20}
+.wm-window-head{background:linear-gradient(90deg,#eee8ff,#fff0f1);border-color:#e0d8f2}
+.wm-window-title{color:#654bc2}
+.wm-window-actions button{background:#fff;border-color:#e2dced;color:#504b65}
+.wm-detached-banner{background:#f3efff;border-color:#ded3fb;color:#654bc2}
+.footer{color:#9692a6}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff;color:#625b7a;font-size:10px;font-weight:650}
+.theme-toggle:hover{border-color:#b8a7ee;background:#faf8ff}
+@media(max-width:520px){.theme-toggle span{display:none}.theme-toggle{padding:8px}}
+body[data-theme="dark"]{color-scheme:dark;--bg:#101115;--panel:#181a20;--panel2:#20232b;--line:#30333d;--text:#f3f0e9;--muted:#a4a5ac;--gold:#c9a45b;--gold2:#f0d59a;--cyan:#77cbd2;--violet:#a69ad8;--amber:#d9a35e;background:radial-gradient(ellipse at 80% -10%,#30271b 0,transparent 36%),var(--bg);color:var(--text)}
+body[data-theme="dark"] .sidebar{background:#121318;border-color:var(--line);box-shadow:none}
+body[data-theme="dark"] .sun{border-color:#876b39;color:var(--gold2);background:transparent;box-shadow:0 0 25px #c9a45b20}
+body[data-theme="dark"] .brandname span,body[data-theme="dark"] .nav .ico{color:var(--gold)}
+body[data-theme="dark"] .navlabel{color:#777b86}
+body[data-theme="dark"] .nav button{color:#b7b8bf}
+body[data-theme="dark"] .nav button:hover,body[data-theme="dark"] .nav button.active{background:#24232a;border-color:#51432b;color:#f4dfb5}
+body[data-theme="dark"] .nav button.active{box-shadow:inset 2px 0 var(--gold)}
+body[data-theme="dark"] .sidebarfoot{background:transparent;border-color:var(--line);color:var(--muted)}
+body[data-theme="dark"] .sidebarfoot b{color:var(--gold2)}
+body[data-theme="dark"] .topbar{background:#101115ef;border-color:var(--line);box-shadow:none}
+body[data-theme="dark"] .pill{background:transparent;border-color:var(--line);color:var(--muted)}
+body[data-theme="dark"] .pill.gold{border-color:#79613a;color:var(--gold2)}
+body[data-theme="dark"] .avatar{background:#3a3022;color:var(--gold2)}
+body[data-theme="dark"] .eyebrow{color:var(--gold)}
+body[data-theme="dark"] .hero h1 em{color:var(--gold2)}
+body[data-theme="dark"] .btn{background:#202229;border-color:var(--line);color:var(--text);box-shadow:none}
+body[data-theme="dark"] .btn:hover{border-color:#8d7041;background:#202229}
+body[data-theme="dark"] .btn.primary{background:linear-gradient(135deg,#d4b36d,#9c7538);color:#19150f}
+body[data-theme="dark"] .card{background:linear-gradient(145deg,#1b1d24,#16181e);border-color:var(--line);box-shadow:none}
+body[data-theme="dark"] .tag{background:transparent;border-color:#55505a;color:#b8a9cb}
+body[data-theme="dark"] .tag.demo{color:var(--amber);border-color:#735a38}
+body[data-theme="dark"] .tag.off{color:#a9abb4;border-color:#4b4d55}
+body[data-theme="dark"] .project{border-color:#2b2e37}
+body[data-theme="dark"] .thumb{background:linear-gradient(135deg,#5d4930,#1c2732 65%,#16171c);color:#e4c47f}
+body[data-theme="dark"] .progress{background:#343741}
+body[data-theme="dark"] .progress i{background:var(--gold)}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .module,body[data-theme="dark"] .compute-region,body[data-theme="dark"] .compute-kpi,body[data-theme="dark"] .provider-row{background:#20232b;border-color:#30343e}
+body[data-theme="dark"] .stat b,body[data-theme="dark"] .compute-kpi b{color:var(--gold2)}
+body[data-theme="dark"] .module .mi{color:var(--gold2)}
+body[data-theme="dark"] .notice{background:#2a241d;color:#d7c6a8;border-color:var(--amber)}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field textarea,body[data-theme="dark"] .field select,body[data-theme="dark"] .video-edit-controls input,body[data-theme="dark"] .video-edit-controls select,body[data-theme="dark"] .compute-controls select,body[data-theme="dark"] .wm-select{background:#111319;border-color:var(--line);color:var(--text)}
+body[data-theme="dark"] .empty{border-color:#444752;background:transparent}
+body[data-theme="dark"] .frame{background:#20232b;border-color:var(--line)}
+body[data-theme="dark"] .frame .frameart{background:linear-gradient(135deg,#463b30,#263342,#14171c);color:#e4c47f}
+body[data-theme="dark"] .compute-output{background:#111319;border-color:var(--line);color:#c7c8ce}
+body[data-theme="dark"] .provider-meta span{border-color:#454954;color:#c3c5cc}
+body[data-theme="dark"] .media-card{background:#20232b;border-color:var(--line);box-shadow:none}
+body[data-theme="dark"] .media-preview{background:#111319}
+body[data-theme="dark"] .media-preview img,body[data-theme="dark"] .media-preview video{background:#090a0d}
+body[data-theme="dark"] .media-audio{color:var(--gold2)}
+body[data-theme="dark"] .video-screen{background:#08090c;border-color:var(--line)}
+body[data-theme="dark"] .video-screen video{background:#08090c}
+body[data-theme="dark"] .video-clip,body[data-theme="dark"] .video-summary span,body[data-theme="dark"] .video-cue{background:#20232b;border-color:#3a3d47;color:var(--text)}
+body[data-theme="dark"] .video-clip.selected{border-color:#b28d4d;box-shadow:inset 2px 0 var(--gold)}
+body[data-theme="dark"] .video-track{background:#12141a;border-color:var(--line)}
+body[data-theme="dark"] .video-track-head{background:#1b1e26;color:var(--gold)}
+body[data-theme="dark"] .video-track-clip{border-color:#75603d;background:linear-gradient(135deg,#34303a,#242832)}
+body[data-theme="dark"] .video-track-clip.audio{border-color:#547d8a;background:linear-gradient(135deg,#253b42,#202b35)}
+body[data-theme="dark"] .video-track-clip.selected{outline-color:var(--gold)}
+body[data-theme="dark"] .workspace-tools{background:#181a20;border-color:var(--line);box-shadow:none}
+body[data-theme="dark"] .wm-module-option{background:#20232b;border-color:#30333d}
+body[data-theme="dark"] .wm-module-option input{accent-color:#c9a45b}
+body[data-theme="dark"] .wm-stage{background-color:#111319;background-image:linear-gradient(#292c3533 1px,transparent 1px),linear-gradient(90deg,#292c3533 1px,transparent 1px);border-color:#45404a}
+body[data-theme="dark"] .wm-window{background:#171920;border-color:#6e5b3b;box-shadow:0 14px 35px #0008}
+body[data-theme="dark"] .wm-window-head{background:linear-gradient(90deg,#29251f,#20232b);border-color:#4a4030}
+body[data-theme="dark"] .wm-window-title{color:#f0d59a}
+body[data-theme="dark"] .wm-window-actions button{background:#181a20;border-color:#48444a;color:#ddd}
+body[data-theme="dark"] .wm-detached-banner{background:#24232a;border-color:#51432b;color:#f0d59a}
+body[data-theme="dark"] .footer{color:#777b84}
+body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line);color:#ddd}
+
 </style>
 </head>
 <body>
@@ -131,7 +259,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  <div class="sidebarfoot"><b>FOUNDATION PREVIEW</b><br>Interface and product specification. AI providers, cloud storage and server-side media workers are not connected in this preview.</div>
 </aside>
 <main class="main">
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobilemenu" id="menuBtn">☰</button><div class="crumb">TRAMPILLERA MEDIA / <b id="crumb">CREATIVE DESK</b></div></div><div class="topright"><span class="pill gold">LOUIS · SUN KING</span><span class="pill">FOUNDATION BUILD</span><div class="avatar">L</div></div></header>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobilemenu" id="menuBtn">☰</button><div class="crumb">TRAMPILLERA MEDIA / <b id="crumb">CREATIVE DESK</b></div></div><div class="topright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme"><b id="themeGlyph">☾</b><span id="themeLabel">Dark mode</span></button><span class="pill gold">LOUIS · SUN KING</span><span class="pill">FOUNDATION BUILD</span><div class="avatar">L</div></div></header>
 <div class="content">
 <section class="section active" id="overview">
  <div class="hero"><div><div class="eyebrow">The Sun King of Cinema</div><h1>Your world. Your canvas.<br><em>Your cinema.</em></h1><div class="sub">A creative production environment for stories, images, motion, sound and film. LOUIS is designed to guide the journey from the first idea to a finished work.</div></div><div class="actions"><button class="btn primary" data-go="projects">＋ New Project</button><button class="btn" data-go="director">Meet LOUIS ↗</button></div></div>
@@ -571,5 +699,30 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>
+
+<script>
+(function(){
+ const key='aquarelle-theme-v1';
+ const body=document.body;
+ const button=document.getElementById('themeToggle');
+ const glyph=document.getElementById('themeGlyph');
+ const label=document.getElementById('themeLabel');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ let theme='light';
+ try{const saved=localStorage.getItem(key);if(saved==='dark'||saved==='light')theme=saved;}catch{}
+ function apply(next){
+  theme=next==='dark'?'dark':'light';
+  body.dataset.theme=theme;
+  if(glyph)glyph.textContent=theme==='light'?'☾':'☀';
+  if(label)label.textContent=theme==='light'?'Dark mode':'Light mode';
+  if(button)button.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme');
+  if(meta)meta.setAttribute('content',theme==='light'?'#f5f4fb':'#101115');
+  try{localStorage.setItem(key,theme);}catch{}
+ }
+ apply(theme);
+ if(button)button.addEventListener('click',()=>apply(theme==='light'?'dark':'light'));
+})();
+</script>
+
 </body>
 </html>
