@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/resource-unit.v1.json",
+  "title": "AQUARELLE Resource Unit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "unit_id",
+    "resource_class",
+    "quantity",
+    "unit",
+    "valuation_status",
+    "cash_redeemable"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.resource-unit.v1"
+    },
+    "unit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_class": {
+      "enum": [
+        "compute",
+        "creative",
+        "intelligence",
+        "data_storage",
+        "network"
+      ]
+    },
+    "quantity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality_grade": {
+      "enum": [
+        "unrated",
+        "bronze",
+        "silver",
+        "gold",
+        "verified"
+      ]
+    },
+    "valuation_status": {
+      "enum": [
+        "pending",
+        "valued",
+        "disputed",
+        "rejected"
+      ]
+    },
+    "valuation_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valuation_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cash_redeemable": {
+      "const": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
