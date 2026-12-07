@@ -52,6 +52,48 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 .video-cue small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .video-screen audio{width:95%;margin:16px}
 
+
+/* Workspace Manager 1.0 */
+.workspace-shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+.workspace-tools{background:#181a20;border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:84px}
+.workspace-tools h2{font-size:13px;margin:0 0 10px}
+.workspace-tools p{font-size:11px;color:var(--muted);line-height:1.55}
+.wm-select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:12px}
+.wm-module-list{display:grid;gap:6px;max-height:330px;overflow:auto;margin:12px 0}
+.wm-module-option{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #30333d;border-radius:8px;background:#20232b;font-size:11px}
+.wm-module-option input{accent-color:#c9a45b}
+.wm-stage-wrap{min-width:0}
+.wm-stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wm-stage{position:relative;min-height:720px;height:calc(100vh - 220px);max-height:1100px;overflow:auto;border:1px solid #45404a;border-radius:15px;background-color:#111319;background-image:linear-gradient(#292c3533 1px,transparent 1px),linear-gradient(90deg,#292c3533 1px,transparent 1px);background-size:24px 24px}
+.wm-stage-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted);font-size:12px;pointer-events:none}
+.wm-window{position:absolute;display:flex;flex-direction:column;min-width:280px;min-height:190px;max-width:calc(100% - 12px);max-height:calc(100% - 12px);resize:both;overflow:hidden;background:#171920;border:1px solid #6e5b3b;border-radius:12px;box-shadow:0 14px 35px #0008}
+.wm-window.minimized{height:42px!important;min-height:42px;resize:none}
+.wm-window-head{height:40px;min-height:40px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;background:linear-gradient(90deg,#29251f,#20232b);border-bottom:1px solid #4a4030;cursor:grab;user-select:none}
+.wm-window-head:active{cursor:grabbing}
+.wm-window-title{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f0d59a;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wm-window-actions{display:flex;gap:4px}
+.wm-window-actions button{border:1px solid #48444a;background:#181a20;color:#ddd;border-radius:6px;padding:4px 7px;font-size:10px}
+.wm-window-body{min-height:0;overflow:auto;padding:10px;flex:1}
+.wm-window-body>.section{display:block!important;margin:0!important;width:100%}
+.wm-window-body>.section>.sectiontitle{font-size:23px}
+.wm-window-body>.section>.sectiondesc{margin-bottom:12px}
+.wm-window-body>.section .card{margin-top:10px!important}
+.wm-window-body>.section .hero{margin-bottom:12px}
+.wm-window-body>.section .grid{gap:9px}
+.wm-window-body>.section .card{padding:12px}
+.wm-window-body>.section .span8,.wm-window-body>.section .span4,.wm-window-body>.section .span6,.wm-window-body>.section .span12{grid-column:span 12}
+.wm-window-body>.section .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wm-stage-status{font-size:10px;color:var(--muted)}
+.wm-detached .sidebar,.wm-detached .topbar,.wm-detached .footer{display:none!important}
+.wm-detached .app{display:block;min-height:100vh}
+.wm-detached .content{max-width:none;padding:12px}
+.wm-detached .section{display:block!important}
+.wm-detached .section:not(.wm-detached-active){display:none!important}
+.wm-detached .wm-detached-banner{display:flex}
+.wm-detached-banner{display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#24232a;border:1px solid #51432b;border-radius:10px;margin-bottom:12px;color:#f0d59a;font-size:11px}
+@media(max-width:950px){.workspace-shell{grid-template-columns:1fr}.workspace-tools{position:static}.wm-stage{height:75vh;min-height:620px}}
+@media(max-width:560px){.wm-window{min-width:240px}.wm-stage{min-height:680px}.workspace-tools{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -60,6 +102,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  <div class="brand"><div class="brandrow"><div class="sun">☼</div><div class="brandname">AQUARELLE<span>STUDIO · LOUIS</span></div></div></div>
  <div><div class="navlabel">Workspace</div><nav class="nav">
  <button class="active" data-view="overview"><span class="ico">⌂</span>Creative Desk</button>
+ <button data-view="workspace"><span class="ico">▦</span>Workspace Manager</button>
  <button data-view="projects"><span class="ico">▣</span>My Projects</button>
  <button data-view="director"><span class="ico">✧</span>LOUIS Director</button>
  </nav></div>
@@ -248,14 +291,37 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  </div>
 </section>
 
-<div class="footer">AQUARELLE STUDIO · LOUIS — FOUNDATION PREVIEW · TRAMPILLERA MEDIA</div>
+
+<section class="section" id="workspace">
+ <div class="hero"><div><div class="eyebrow">AQUARELLE · PERSONAL STUDIO BUILDER</div><h1>Workspace <em>Manager.</em></h1><div class="sub">Build your own studio from the real AQUARELLE modules. Arrange, resize, minimize, save and reopen panels. Pop out a module into a separate browser window and move it to another monitor.</div></div><div class="actions"><span class="tag">WORKSPACE ENGINE 1.0</span><span class="tag demo">BROWSER LOCAL LAYOUTS</span></div></div>
+ <div class="workspace-shell">
+  <aside class="workspace-tools">
+   <h2>Workspace configuration</h2>
+   <div class="field"><label>Preset</label><select class="wm-select" id="wmPreset"><option value="editing">Editing Desk</option><option value="director">Director Desk</option><option value="media">Media Manager</option><option value="compact">Compact Desk</option><option value="custom">Custom layout</option></select></div>
+   <div class="field"><label>Saved layout name</label><input id="wmLayoutName" value="My Studio" maxlength="60" placeholder="My Studio"></div>
+   <div class="actions"><button class="btn primary" id="wmApplyPreset">Apply preset</button><button class="btn" id="wmSave">Save layout</button></div>
+   <div class="field"><label>Add a module</label><select class="wm-select" id="wmModuleSelect"></select></div>
+   <button class="btn" id="wmAddModule">＋ Add selected module</button>
+   <div class="field"><label>Available modules</label><div class="wm-module-list" id="wmModuleList"></div></div>
+   <div class="actions"><button class="btn" id="wmReset">Reset layout</button><button class="btn" id="wmClear">Clear workspace</button></div>
+   <p id="wmStatus" class="notice" style="margin-top:12px">Layouts are saved in this browser. Module data continues to use its existing project and media storage.</p>
+   <p>Multi-monitor use: pop out a module into its own browser window, then drag that window to another physical screen. Browser permissions and operating-system window management apply.</p>
+  </aside>
+  <div class="wm-stage-wrap">
+   <div class="wm-stage-head"><div><b>Studio canvas</b><div class="wm-stage-status" id="wmStageStatus">No panels opened</div></div><div class="actions"><button class="btn" id="wmPopAll">Open modules in separate windows</button></div></div>
+   <div class="wm-stage" id="wmStage"><div class="wm-stage-empty" id="wmStageEmpty">Choose a preset or add modules to build your studio.</div></div>
+  </div>
+ </div>
+</section>
+
+ <div class="footer">AQUARELLE STUDIO · LOUIS — FOUNDATION PREVIEW · TRAMPILLERA MEDIA</div>
 </div>
 </main>
 </div>
 <style>@keyframes glow{from{transform:scale(.94);opacity:.55}to{transform:scale(1.08);opacity:1}}</style>
 <script>
 const nav=[...document.querySelectorAll('.nav button')],sections=[...document.querySelectorAll('.section')],crumb=document.getElementById('crumb');
-function show(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.view===id));const n=nav.find(x=>x.dataset.view===id);crumb.textContent=n?n.textContent.trim().toUpperCase():id.toUpperCase();document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){if(id!=='workspace'&&window.AquarelleWorkspace?.isActive())window.AquarelleWorkspace.exit(false);sections.forEach(s=>s.classList.toggle('active',s.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.view===id));const n=nav.find(x=>x.dataset.view===id);crumb.textContent=n?n.textContent.trim().toUpperCase():id.toUpperCase();document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 nav.forEach(n=>n.addEventListener('click',()=>show(n.dataset.view)));
 const otlRunChecks=document.getElementById('otlRunChecks');
 if(otlRunChecks)otlRunChecks.addEventListener('click',async()=>{
@@ -447,5 +513,6 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/media-vault.js" defer></script>
 <script src="/aquarelle/character-dna.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
+<script src="/aquarelle/workspace-manager.js" defer></script>
 </body>
 </html>
