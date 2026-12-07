@@ -14,6 +14,28 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 @media(max-width:700px){.compute-regions{grid-template-columns:repeat(2,minmax(0,1fr))}.compute-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.provider-row{grid-template-columns:1fr}}
 @media(max-width:520px){.statrow{grid-template-columns:1fr 1fr}.storyframes{grid-template-columns:1fr 1fr}.topright .pill{display:none}.content{padding:18px 12px}.card{padding:14px}}
 .compute-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.compute-region{padding:12px;background:#20232b;border:1px solid #30343e;border-radius:11px}.compute-region b{display:block;font-size:11px}.compute-region small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.provider-list{display:grid;gap:9px}.provider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;background:#20232b;border:1px solid #30343e;border-radius:11px}.provider-row b{font-size:12px}.provider-row small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}.provider-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.provider-meta span{font-size:9px;border:1px solid #454954;border-radius:20px;padding:4px 7px;color:#c3c5cc}.compute-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.compute-kpi{padding:13px;background:#20232b;border-radius:11px}.compute-kpi b{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400;color:var(--gold2)}.compute-kpi small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.compute-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.compute-controls .field{flex:1;min-width:160px;margin:4px 0}.compute-controls select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:12px}.compute-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#111319;border:1px solid var(--line);border-radius:9px;padding:12px;color:#c7c8ce;font-size:11px;min-height:65px}.media-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.media-tools input[type=file]{max-width:100%;font-size:11px;color:var(--muted)}.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:16px}.media-card{min-width:0;background:#20232b;border:1px solid var(--line);border-radius:12px;overflow:hidden}.media-preview{height:155px;background:#111319;display:grid;place-items:center}.media-preview img,.media-preview video{width:100%;height:100%;object-fit:contain;background:#090a0d}.media-audio{color:var(--gold2);font-size:26px}.media-meta{padding:10px;display:grid;gap:6px}.media-meta b{font-size:11px;overflow-wrap:anywhere}.media-meta small{font-size:10px;color:var(--muted)}.media-delete{justify-self:start;padding:6px 9px;font-size:10px}
+
+/* Video Studio edit desk */
+.video-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:15px;margin-top:15px}
+.video-screen{background:#08090c;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:210px;display:grid;place-items:center}
+.video-screen video{display:block;width:100%;max-height:440px;background:#08090c}
+.video-screen .empty{border:0}
+.video-edit-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.video-edit-controls .field{margin:5px 0}
+.video-edit-controls input,.video-edit-controls select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:12px}
+.video-timeline{display:grid;gap:8px}
+.video-clip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;background:#20232b;border:1px solid #3a3d47;border-radius:10px}
+.video-clip.selected{border-color:#b28d4d;box-shadow:inset 2px 0 var(--gold)}
+.video-clip strong{font-size:11px;display:block;overflow-wrap:anywhere}
+.video-clip small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.video-clip-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.video-clip-actions button{padding:6px 8px;font-size:10px}
+.video-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.video-summary span{font-size:10px;padding:7px 9px;background:#20232b;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.video-note{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){.video-workspace{grid-template-columns:1fr}}
+@media(max-width:520px){.video-edit-controls{grid-template-columns:1fr}.video-clip{grid-template-columns:1fr}.video-clip-actions{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -79,7 +101,46 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 </section>
 <section class="section" id="projects"><h1 class="sectiontitle">My Projects</h1><p class="sectiondesc">Create a local draft workspace. This preview does not yet persist projects to a cloud backend.</p><div class="grid"><article class="card span6"><div class="field"><label>Project title</label><input id="projectTitle" placeholder="A new cinematic idea"></div><div class="field"><label>Project type</label><select id="projectType"><option>Short Film</option><option>Feature Film</option><option>Series</option><option>Documentary</option><option>Music Video</option><option>Advertisement</option><option>Animation</option><option>Beauty Campaign</option></select></div><div class="field"><label>Creative brief</label><textarea id="projectBrief" placeholder="Describe the idea, atmosphere and story..."></textarea></div><button class="btn primary" id="createProject">Create local draft</button><p id="projectMessage"></p></article><article class="card span6"><div class="cardhead"><h2>Project Lifecycle</h2><span class="tag">WORKFLOW</span></div><div class="notice">IDEA → IN DEVELOPMENT → IN PRODUCTION → REVIEW → APPROVED → COMPLETED → PUBLISHED</div><p>These are planned project states. Each state will be tied to actual saved work and approval events in the backend.</p><div id="activeProjectBanner" class="notice">No active project selected. Create a project to begin.</div><div id="draftList" class="empty">No local drafts created in this browser.</div></article></div></section>
 <section class="section" id="director"><h1 class="sectiontitle">LOUIS Director</h1><p class="sectiondesc">The creative director specification. This screen is an explanatory preview, not a live AI conversation or connected director engine.</p><div class="grid"><article class="card span8"><div class="cardhead"><h2>Director's Method</h2><span class="tag off">ENGINE NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">01</div><b>Understand</b><small>Interpret the creative brief</small></div><div class="module"><div class="mi">02</div><b>Develop</b><small>Concept, story and script</small></div><div class="module"><div class="mi">03</div><b>Direct</b><small>Scenes, shots and visual language</small></div><div class="module"><div class="mi">04</div><b>Coordinate</b><small>Real connected production tools</small></div><div class="module"><div class="mi">05</div><b>Review</b><small>Inspect returned assets</small></div><div class="module"><div class="mi">06</div><b>Refine</b><small>Suggest revisions for approval</small></div></div></article><article class="card span4"><h2>Human Authority</h2><p>LOUIS proposes and coordinates. The creator approves scripts, paid generation, final edits, rights-sensitive operations and publication.</p><div class="notice">No provider credentials or real AI director endpoint are configured by this preview.</div></article></div></section>
-<section class="section" id="video"><h1 class="sectiontitle">Video Studio</h1><p class="sectiondesc">Import and preview your own video files. AI video generation is a separate provider connection and remains clearly marked as unavailable until verified.</p><div class="card"><div class="cardhead"><h2>Import video footage</h2><span class="tag">LOCAL MEDIA VAULT</span></div><div class="media-tools"><input type="file" id="videoImport" accept="video/*" multiple><span class="tag off">200 MB per file · browser storage</span></div><div id="mediaStatusVideo" class="notice">Opening local media vault…</div><div class="media-grid" id="videoMediaGrid"></div></div><div class="card" style="margin-top:15px"><span class="tag off">AI VIDEO PROVIDER NOT CONNECTED</span><div class="field"><label>Text-to-video / image-to-video prompt</label><textarea placeholder="Describe the scene you want LOUIS to create…" disabled></textarea></div><p>Generation is not enabled yet. A real provider adapter, server-side credentials, job queue, cost limits and output validation are required. Imported videos can be previewed locally now.</p></div></section>
+<section class="section" id="video">
+<h1 class="sectiontitle">Video Studio</h1>
+<p class="sectiondesc">Import and preview footage, build a non-destructive local cut list, trim clip ranges and arrange the sequence. The edit decision list is saved in this browser and can be exported as JSON.</p>
+<div class="card">
+ <div class="cardhead"><h2>Import video footage</h2><span class="tag">LOCAL MEDIA VAULT</span></div>
+ <div class="media-tools"><input type="file" id="videoImport" accept="video/*" multiple><span class="tag off">200 MB per file · browser storage</span></div>
+ <div id="mediaStatusVideo" class="notice">Opening local media vault…</div>
+ <div class="media-grid" id="videoMediaGrid"></div>
+</div>
+<div class="video-workspace">
+ <article class="card">
+  <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO CLIP SELECTED</span></div>
+  <div class="video-screen" id="videoPreviewWrap"><div class="empty">Import footage, then add a clip to the timeline to preview it here.</div></div>
+  <div class="video-summary"><span id="videoDurationLabel">Duration: —</span><span id="videoProjectLabel">Project: —</span><span id="videoTimelineCount">Timeline: 0 clips</span></div>
+  <div class="video-note" id="videoPreviewNote">Preview uses the original local file. No media is uploaded.</div>
+ </article>
+ <article class="card">
+  <div class="cardhead"><h2>Clip editor</h2><span class="tag">NON-DESTRUCTIVE</span></div>
+  <div class="field"><label>Source footage</label><select id="videoSourceSelect"><option value="">Import a video first</option></select></div>
+  <div class="video-edit-controls">
+   <div class="field"><label>In point (seconds)</label><input id="videoInPoint" type="number" min="0" step="0.1" value="0"></div>
+   <div class="field"><label>Out point (seconds)</label><input id="videoOutPoint" type="number" min="0" step="0.1" placeholder="End of source"></div>
+  </div>
+  <div class="field"><label>Clip label</label><input id="videoClipLabel" placeholder="Scene / shot name"></div>
+  <div class="actions"><button class="btn primary" id="videoAddClip">＋ Add to timeline</button><button class="btn" id="videoUpdateClip" disabled>Update selected clip</button></div>
+  <p class="video-note" id="videoEditStatus">Choose a source file. In/out points are stored as edit instructions; original footage remains unchanged.</p>
+ </article>
+</div>
+<div class="card" style="margin-top:15px">
+ <div class="cardhead"><h2>Editing timeline</h2><div class="actions"><button class="btn" id="videoExportEdl">Export EDL JSON</button><button class="btn" id="videoClearTimeline">Clear timeline</button></div></div>
+ <div class="video-summary"><span id="videoSequenceDuration">Estimated sequence: 0.0 sec</span><span id="videoSaveState">LOCAL PROJECT · READY</span></div>
+ <div id="videoTimeline" class="video-timeline"><div class="empty">No clips on the timeline. Select a source and add your first clip.</div></div>
+ <p class="video-note">This first editing layer saves a portable cut list, not a rendered MP4. Video rendering, transitions, audio mixing and final export require a verified FFmpeg processing worker and are not enabled yet.</p>
+</div>
+<div class="card" style="margin-top:15px">
+ <span class="tag off">AI VIDEO PROVIDER NOT CONNECTED</span>
+ <div class="field"><label>Text-to-video / image-to-video prompt</label><textarea placeholder="Describe the scene you want LOUIS to create…" disabled></textarea></div>
+ <p>Generation is not enabled. A real provider adapter, server-side credentials, job queue, cost limits and output validation are required.</p>
+</div>
+</section>
 <section class="section" id="image"><h1 class="sectiontitle">Image Studio</h1><p class="sectiondesc">Import and view your own images in the active project. AI image creation and editing will be enabled only after a real engine is connected and tested.</p><div class="card"><div class="cardhead"><h2>Import images</h2><span class="tag">LOCAL MEDIA VAULT</span></div><div class="media-tools"><input type="file" id="imageImport" accept="image/*" multiple><span class="tag off">200 MB per file · browser storage</span></div><div id="mediaStatusImage" class="notice">Opening local media vault…</div><div id="imageMediaGrid" class="media-grid"></div><div class="notice" style="margin-top:14px">Files are saved in this browser using IndexedDB and attached to the currently selected project. They are not uploaded to a cloud server and are not shared across devices.</div></div><div class="card" style="margin-top:15px"><span class="tag off">AI IMAGE PROVIDER NOT CONNECTED</span><div class="empty">Text-to-image, image editing, inpainting and outpainting are not yet connected to a verified provider.</div></div></section>
 <section class="section" id="script"><h1 class="sectiontitle">Script Room</h1><p class="sectiondesc">The script is stored inside the selected project and remains editable when you return to it.</p><div class="card"><div id="scriptProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Working title</label><input id="scriptTitle" placeholder="Untitled screenplay"></div><div class="field"><label>Script draft / scene notes</label><textarea id="scriptBody" placeholder="Write or paste your scene here..."></textarea></div><button class="btn primary" id="saveScript">Save script to active project</button> <span id="scriptSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
 <section class="section" id="storyboard"><h1 class="sectiontitle">Storyboard Studio</h1><p class="sectiondesc">Frames belong to the active project. Edit shot names and descriptions, add or remove frames, and return later to continue.</p><div class="card"><div class="cardhead"><h2 id="storyboardHeading">Project sequence</h2><button class="btn" id="addFrame">＋ Add frame</button></div><div id="storyboardProjectState" class="notice">Select or create a project in My Projects.</div><div class="storyframes" id="frames"><div class="empty">No storyboard frames yet. Select a project and add the first frame.</div></div><p id="storyboardSaveStatus">Changes are saved to this browser automatically. No cloud sync.</p></div></section>
@@ -330,5 +391,6 @@ document.getElementById('audioFile').addEventListener('change',e=>{const f=e.tar
 window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}});
 </script>
 <script src="/aquarelle/media-vault.js" defer></script>
+<script src="/aquarelle/video-studio.js" defer></script>
 </body>
 </html>
