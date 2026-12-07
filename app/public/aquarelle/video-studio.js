@@ -229,6 +229,9 @@
     const start = seconds($("videoInPoint").value);
     const end = seconds($("videoOutPoint").value);
     if (!(end > start)) return setStatus("The out point must be greater than the in point.", true);
+    const sourceVideo = $("videoPreviewWrap").querySelector("video");
+    if (sourceVideo && Number.isFinite(sourceVideo.duration) && end > sourceVideo.duration) return setStatus("The out point exceeds the selected source duration.", true);
+    clip.assetId = asset.id;
     clip.inPoint = start;
     clip.outPoint = end;
     clip.label = $("videoClipLabel").value.trim() || asset.name;
@@ -293,6 +296,7 @@
       });
       document.querySelectorAll('[data-view="video"]').forEach(button => button.addEventListener("click", refresh));
       window.addEventListener("aquarelle-project-changed", refresh);
+      window.addEventListener("aquarelle-media-updated", refresh);
       window.addEventListener("pagehide", () => { if (previewUrl) URL.revokeObjectURL(previewUrl); });
     } catch (error) {
       setStatus("Video editing desk unavailable: " + (error.message || "local storage error"), true);
