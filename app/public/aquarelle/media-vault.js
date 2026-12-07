@@ -63,25 +63,25 @@
     return '<article class="media-card"><div class="media-preview">'+visual+'</div><div class="media-meta"><b>'+escapeHtml(asset.name)+'</b><small>'+asset.kind.toUpperCase()+' · '+formatBytes(asset.size)+' · '+escapeHtml(asset.projectId==="unassigned"?"No project":asset.projectTitle||"Project")+'</small><button class="btn media-delete" data-delete="'+asset.id+'">Remove</button></div></article>';
   }
   async function render() {
-    const status=$("mediaStatus");
     if(!db) return;
     try {
       const assets=await allAssets();
       const projectId=activeProjectId();
       const current=assets.filter(a=>a.projectId===projectId);
-      const target=$("mediaGrid");
-      if(target) target.innerHTML=current.length?current.map(mediaCard).join(""):'<div class="empty">No media in this project yet. Import an image, video or audio file to begin.</div>';
-      const library=$("assetGrid");
+      const imageGrid=$("imageMediaGrid"), videoGrid=$("videoMediaGrid"), library=$("assetGrid");
+      if(imageGrid) { const list=current.filter(a=>a.kind==="image"); imageGrid.innerHTML=list.length?list.map(mediaCard).join(""):'<div class="empty">No images in this project yet. Import image files to begin.</div>'; }
+      if(videoGrid) { const list=current.filter(a=>a.kind==="video"); videoGrid.innerHTML=list.length?list.map(mediaCard).join(""):'<div class="empty">No videos in this project yet. Import video files to preview them here.</div>'; }
       if(library) library.innerHTML=assets.length?assets.map(mediaCard).join(""):'<div class="empty">Your local media library is empty.</div>';
       const count=$("mediaCount"); if(count) count.textContent=assets.length+" FILES";
-      if(status) status.textContent=assets.length+" local file(s) · "+current.length+" in active project · browser storage only";
+      const statusText=assets.length+" local file(s) · "+current.length+" in active project · browser storage only";
+      ["mediaStatusImage","mediaStatusVideo","mediaStatusLibrary"].forEach(id=>{const el=$(id);if(el)el.textContent=statusText;});
       document.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
         await deleteAsset(btn.dataset.delete);
         const url=objectUrls.get(btn.dataset.delete); if(url) URL.revokeObjectURL(url);
         objectUrls.delete(btn.dataset.delete); await render();
       }));
     } catch(error) {
-      if(status) status.textContent="Could not read local media storage: "+(error.message||"unknown error");
+      ["mediaStatusImage","mediaStatusVideo","mediaStatusLibrary"].forEach(id=>{const el=$(id);if(el)el.textContent="Could not read local media storage: "+(error.message||"unknown error");});
     }
   }
   async function importFiles(input) {
@@ -115,7 +115,6 @@
       await openDb();
       bind("imageImport"); bind("videoImport"); bind("libraryImport");
       document.querySelectorAll('[data-view="assets"],[data-view="image"],[data-view="video"]').forEach(el=>el.addEventListener("click",render));
-      const originalShow=window.show;
       window.addEventListener("storage",render);
       await render();
       if($("mediaRefresh")) $("mediaRefresh").addEventListener("click",render);
