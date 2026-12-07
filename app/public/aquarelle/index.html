@@ -41,6 +41,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
  <button data-view="publishing"><span class="ico">↗</span>Publishing</button>
  <button data-view="beauty"><span class="ico">✿</span>Beauty & Fashion</button>
  <button data-view="settings"><span class="ico">⚙</span>Engines & Settings</button>
+ <button data-view="openlab"><span class="ico">⌘</span>Open Technology Lab</button>
  </nav></div>
  <div class="sidebarfoot"><b>FOUNDATION PREVIEW</b><br>Interface and product specification. AI providers, cloud storage and server-side media workers are not connected in this preview.</div>
 </aside>
@@ -90,6 +91,31 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 <section class="section" id="publishing"><h1 class="sectiontitle">Publishing</h1><p class="sectiondesc">Release packaging, rights checks, creator approval and authorized destination adapters.</p><div class="card"><div class="empty">Publishing integrations are not connected. No publication action is available in this preview.</div></div></section>
 <section class="section" id="beauty"><h1 class="sectiontitle">Beauty & Fashion</h1><p class="sectiondesc">A vertical for salon content, hair concepts, beauty photography, fashion campaigns and product advertising.</p><div class="grid"><article class="card span6"><h2>Hair & Beauty Concepts</h2><p>Hair-style concepts, colour previews, lookbooks, before/after content and salon campaign planning.</p></article><article class="card span6"><h2>Fashion & Brand Campaigns</h2><p>Editorial portraits, product photography, short-form video and social-ready campaign packages.</p></article></div><p>Wella Professionals is an example of the professional hair industry, not a claimed partner or connected product catalogue.</p></section>
 <section class="section" id="settings"><h1 class="sectiontitle">Engines & Settings</h1><p class="sectiondesc">Provider adapters, capability registry, server-side credentials and job monitoring.</p><div class="card"><div class="cardhead"><h2>Connected engines</h2><span class="tag off">NONE VERIFIED IN THIS PREVIEW</span></div><div class="empty">No provider is represented as connected. Credentials must be configured server-side and tested before an engine is enabled.</div></div></section>
+<section class="section" id="openlab">
+ <div class="hero"><div><div class="eyebrow">TRAMPILLERA · OPEN COLLABORATION</div><h1>Open Technology <em>Lab.</em></h1><div class="sub">Research, engineering and reciprocal contribution. LOUIS provides the workspace; JARVISER governs tasks, RIMA evaluates evidence, OLAMAQ supplies execution capacity and TOCE coordinates eligible compute offers.</div></div><div class="actions"><span class="tag">DOCUMENTATION FOUNDATION</span></div></div>
+ <div class="grid">
+  <article class="card span8"><div class="cardhead"><h2>Laboratory workstreams</h2><span class="tag">PLANNED PROGRAMME</span></div><div class="modules">
+   <div class="module"><div class="mi">🐧</div><b>Linux & Open Source</b><small>Adoption, compatibility and upstream fixes</small></div>
+   <div class="module"><div class="mi">♧</div><b>Supply-chain security</b><small>SBOM, provenance and reproducible builds</small></div>
+   <div class="module"><div class="mi">⌘</div><b>Distributed compute</b><small>TOCE, workload portability and fair queues</small></div>
+   <div class="module"><div class="mi">◉</div><b>Observability</b><small>Metrics, traces, reliability and audit</small></div>
+   <div class="module"><div class="mi">▶</div><b>Media engineering</b><small>FFmpeg, FFprobe and validated pipelines</small></div>
+   <div class="module"><div class="mi">↗</div><b>Upstream contributions</b><small>Documentation, tests, fixes and adapters</small></div>
+  </div></article>
+  <article class="card span4"><div class="cardhead"><h2>Governance</h2><span class="tag demo">HUMAN APPROVAL</span></div><p><b>JARVISER</b> routes and enforces policy.</p><p><b>RIMA</b> researches and evaluates.</p><p><b>OLAMAQ</b> provides compute and execution.</p><p><b>TOCE</b> discovers opted-in compute and dry-runs scheduling.</p><p><b>LOUIS</b> is the creative and engineering workspace host.</p><div class="notice">No external contribution, production dependency change or paid compute is published or triggered automatically.</div></article>
+  <article class="card span12"><div class="cardhead"><h2>Technology adoption map</h2><span class="tag">CANDIDATES · NOT CLAIMED INTEGRATIONS</span></div><div class="modules">
+   <div class="module"><b>Kubernetes / Kueue</b><small>Container orchestration, admission, quotas and fair sharing</small></div>
+   <div class="module"><b>Ray / KubeRay</b><small>Distributed independent jobs where measured useful</small></div>
+   <div class="module"><b>SPDX / OpenSSF</b><small>License inventory, SBOM and supply-chain safeguards</small></div>
+   <div class="module"><b>OpenTelemetry</b><small>Portable traces, metrics and logs</small></div>
+   <div class="module"><b>Yocto / Zephyr</b><small>Specialized edge and embedded systems, if needed</small></div>
+   <div class="module"><b>FFmpeg / FFprobe</b><small>Media probing, remuxing, transcoding and validation</small></div>
+  </div><p>These are candidates for research and controlled adoption. Each integration requires a versioned source, license review, compatibility tests and evidence before being marked active.</p></article>
+  <article class="card span6"><div class="cardhead"><h2>Contribution policy</h2><span class="tag">RECIPROCAL ENGINEERING</span></div><p>We share reusable fixes, tests, documentation, generic adapters and non-sensitive research results when TRAMPILLERA has the right to publish them.</p><p>We protect customer data, credentials, proprietary code, unreleased commercial logic and security-sensitive information. Third-party license obligations remain intact.</p><div class="notice">No false Linux Foundation affiliation or endorsement is implied. Upstream submissions require maintainer approval and the project's own contribution process.</div></article>
+  <article class="card span6"><div class="cardhead"><h2>Live integration checks</h2><span class="tag off">READ-ONLY CHECKS</span></div><p>Check the actual LOUIS service readiness and TOCE broker health. A successful health check does not mean provider dispatch or billing is enabled.</p><div class="actions"><button class="btn primary" id="otlRunChecks">Run system checks</button><a class="btn" href="/toce/" target="_blank" rel="noopener">Open TOCE Broker ↗</a></div><div id="otlCheckStatus" class="notice" style="margin-top:14px">Not checked in this session.</div><pre id="otlCheckOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111319;border:1px solid var(--line);border-radius:9px;padding:12px;color:#c7c8ce;font-size:11px;min-height:70px">No results yet.</pre></article>
+  <article class="card span12"><div class="cardhead"><h2>Engineering lifecycle</h2><span class="tag">EVIDENCE GATES</span></div><div class="notice">DISCOVERED → LICENSE REVIEW → DESIGN REVIEW → PROTOTYPE → TESTED → SECURITY REVIEW → HUMAN APPROVAL → PUBLISHED → UPSTREAM SUBMITTED → UPSTREAM ACCEPTED</div><p>PLANNED, IMPLEMENTED, TESTED, DEPLOYED, VERIFIED and UPSTREAM ACCEPTED are separate states. The lab never reports a later state without evidence.</p></article>
+ </div>
+</section>
 <div class="footer">AQUARELLE STUDIO · LOUIS — FOUNDATION PREVIEW · TRAMPILLERA MEDIA</div>
 </div>
 </main>
@@ -99,6 +125,22 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 const nav=[...document.querySelectorAll('.nav button')],sections=[...document.querySelectorAll('.section')],crumb=document.getElementById('crumb');
 function show(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.view===id));const n=nav.find(x=>x.dataset.view===id);crumb.textContent=n?n.textContent.trim().toUpperCase():id.toUpperCase();document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 nav.forEach(n=>n.addEventListener('click',()=>show(n.dataset.view)));
+const otlRunChecks=document.getElementById('otlRunChecks');
+if(otlRunChecks)otlRunChecks.addEventListener('click',async()=>{
+ const status=document.getElementById('otlCheckStatus'),output=document.getElementById('otlCheckOutput');
+ otlRunChecks.disabled=true;status.textContent='Checking live endpoints…';output.textContent='Running read-only GET checks.';
+ const checks=[['LOUIS readiness','/ready'],['TOCE broker health','/toce/health'],['TOCE provider registry','/toce/api/registry']];
+ const results=[];
+ for(const [label,url] of checks){
+  try{const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'same-origin'});let data=null;try{data=await response.json()}catch{}results.push({check:label,url,http_status:response.status,ok:response.ok,response:data});}
+  catch(error){results.push({check:label,url,ok:false,error:'Request failed: '+String(error)});}
+ }
+ output.textContent=JSON.stringify(results,null,2);
+ const allOk=results.every(x=>x.ok);
+ const toce=results.find(x=>x.check==='TOCE broker health')?.response;
+ status.textContent=(allOk?'Endpoint checks passed. ':'One or more checks failed. ')+(toce?'TOCE mode: '+toce.mode+' · dispatch enabled: '+String(toce.dispatch_enabled):'TOCE status unavailable')+'. No jobs were dispatched and no charges were made.';
+ otlRunChecks.disabled=false;
+});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 

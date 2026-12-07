@@ -46,7 +46,7 @@ app.get("/ready", (_req, res) => res.json({
   service: "atelje-gea-jarviser",
   profile: "ATELJE_GEA",
   profiles: ["ATELJE_GEA","LUXIMMO_REALTOR"],
-  modules: ["AQUARELLE_LOUIS", "TRAMPILLERA_OPEN_COMPUTE_EXCHANGE"],
+  modules: ["AQUARELLE_LOUIS", "TRAMPILLERA_OPEN_COMPUTE_EXCHANGE", "TRAMPILLERA_OPEN_TECHNOLOGY_LAB"],
   toce_mode: "OBSERVE_AND_DRY_RUN",
   toce_dispatch_enabled: false,
   persistence: "disabled"
