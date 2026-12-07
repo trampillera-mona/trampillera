@@ -59,7 +59,7 @@ export function enumerateCombinations(options = {}) {
 export function selectCombinationSweep(options = {}) {
   const result = enumerateCombinations(options);
   const limit = Number.isInteger(options.limit) ? Math.max(1,Math.min(100,options.limit)) : 16;
-  return {...result, shown:Math.min(limit,result.total), combinations:result.combinations.slice(0,limit)};
+  return {...result, shown:Math.min(limit,result.total), combinations:result.combinations.slice(0,limit), allCombinations:result.combinations};
 }
 
 function byId(id) { return document.getElementById(id); }
@@ -71,7 +71,7 @@ function initCombinationLab() {
   const status = byId("combinationSweepStatus");
   const output = byId("combinationSweepResults");
   const exportButton = byId("combinationSweepExport");
-  run.addEventListener("click", () => {
+  function performSweep() {
     const options = {
       modality:byId("combinationModality")?.value || "video",
       route:byId("combinationRoute")?.value || "ALL",
@@ -81,9 +81,14 @@ function initCombinationLab() {
     };
     lastResult = selectCombinationSweep(options);
     const vram = byId("combinationVram")?.value || "unknown";
-    if (status) status.textContent = "Sweep complete: "+lastResult.total+" candidate combinations enumerated. "+(vram==="unknown"?"GPU memory target not supplied.":"Target GPU memory: "+vram+" GB; model-specific memory fit remains UNVERIFIED.")+" No provider was contacted and no job was launched.";
+    if (status) status.textContent = "Live sweep: "+lastResult.total+" candidate combinations enumerated. "+(vram==="unknown"?"GPU memory target not supplied.":"Target GPU memory: "+vram+" GB; model-specific memory fit remains UNVERIFIED.")+" No provider was contacted and no job was launched.";
     if (output) {
       output.replaceChildren();
+      if (!lastResult.combinations.length) {
+        const empty=document.createElement("div"); empty.className="empty";
+        empty.textContent="No candidates match these filters. If you selected a paid route, enable the paid-route search option to include it.";
+        output.append(empty);
+      }
       for (const item of lastResult.combinations) {
         const card=document.createElement("article"); card.className="combination-row";
         const title=document.createElement("strong"); title.textContent=item.model+" · "+item.quantization;
@@ -93,11 +98,16 @@ function initCombinationLab() {
         card.append(title,detail,state,key); output.append(card);
       }
     }
-    if (exportButton) exportButton.disabled = false;
-  });
+    if (exportButton) exportButton.disabled = !lastResult.total;
+  }
+  run.addEventListener("click", performSweep);
+  for (const id of ["combinationModality","combinationRoute","combinationPrecision","combinationVram","combinationIncludePaid"]) {
+    byId(id)?.addEventListener("change", performSweep);
+  }
+  performSweep();
   exportButton?.addEventListener("click", () => {
     if (!lastResult) return;
-    const payload={schema:"aquarelle.generation-combination-sweep.v1",createdAt:new Date().toISOString(),...lastResult};
+    const payload={schema:"aquarelle.generation-combination-sweep.v1",createdAt:new Date().toISOString(),...lastResult,combinations:lastResult.allCombinations};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob), anchor=document.createElement("a");
     anchor.href=url; anchor.download="aquarelle-combination-sweep.json"; anchor.click();
