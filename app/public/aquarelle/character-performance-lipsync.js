@@ -73,9 +73,40 @@
       status("Lip-sync did not complete: " + (error?.message || String(error)) + ". No placeholder output was created.", true);
     } finally { busy = false; $("lipSyncGenerate").disabled = false; }
   }
+  function bindReferenceDropZone() {
+    const zone = $("lipSyncMediaDropZone"), input = $("lipSyncMediaInput");
+    if (!zone || !input) return;
+    const valid = file => file && (file.type.startsWith("image/") || file.type.startsWith("video/"));
+    const attach = file => {
+      if (!valid(file)) return status("Drop a supported image or video file.", true);
+      if (file.size > MAX_MEDIA) return status("Reference media exceeds the 80 MB limit.", true);
+      try {
+        const transfer = new DataTransfer(); transfer.items.add(file); input.files = transfer.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      } catch { status("This browser could not attach the dropped file. Use the file picker instead.", true); }
+    };
+    zone.addEventListener("click", () => input.click());
+    zone.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); input.click(); }
+    });
+    ["dragenter", "dragover"].forEach(type => zone.addEventListener(type, event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.add("is-dragover");
+    }));
+    ["dragleave", "dragend"].forEach(type => zone.addEventListener(type, event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.remove("is-dragover");
+    }));
+    zone.addEventListener("drop", event => {
+      event.preventDefault(); event.stopPropagation(); zone.classList.remove("is-dragover");
+      attach([...(event.dataTransfer?.files || [])].find(valid));
+    });
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (file) status("Reference selected: " + file.name + ". Approve external processing before generating.");
+    });
+  }
   function init() {
     if (!$("characterPerformancePanel")) return;
-    $("lipSyncGenerate").addEventListener("click", run);
+    $("lipSyncGenerate").addEventListener("click", run);\n    bindReferenceDropZone();
     status("MuseTalk 1.5 adapter loaded. Generate dialogue above, then run lip-sync here.");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true }); else init();
