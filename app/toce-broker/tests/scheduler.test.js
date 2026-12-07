@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { evaluateOffer, dryRunSchedule, HARD_FILTERS } from "../scheduler.js";
+import { evaluateOffer, dryRunSchedule, validateDryRunInput, HARD_FILTERS } from "../scheduler.js";
 
 const now = () => Date.now();
 const validTask = () => ({
@@ -120,4 +120,76 @@ test("task with no optional region or capability restrictions remains evaluable"
     accepts_data_class: "PUBLIC"
   }));
   assert.equal(result.eligible, true);
+});
+
+
+test("strict validator accepts a well-formed dry-run request", () => {
+  const result = validateDryRunInput(validTask(), [validOffer()]);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+});
+
+test("strict validator rejects a missing or non-object task", () => {
+  assert.equal(validateDryRunInput(null, []).valid, false);
+  assert.equal(validateDryRunInput("task", []).valid, false);
+});
+
+test("strict validator rejects malformed task labels and list fields", () => {
+  const result = validateDryRunInput({
+    data_class: "public",
+    required_capabilities: "gpu-inference",
+    allowed_regions: ["europe", 42]
+  }, []);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("data_class")));
+  assert.ok(result.errors.some((error) => error.includes("required_capabilities")));
+  assert.ok(result.errors.some((error) => error.includes("allowed_regions")));
+});
+
+test("strict validator rejects a non-array offers field", () => {
+  const result = validateDryRunInput(validTask(), {});
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("offers must be an array"));
+});
+
+test("strict validator rejects null and primitive offer entries", () => {
+  const result = validateDryRunInput(validTask(), [null, "offer"]);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("offers[0] must be an object")));
+  assert.ok(result.errors.some((error) => error.includes("offers[1] must be an object")));
+});
+
+test("strict validator enforces a bounded offer list", () => {
+  const result = validateDryRunInput(validTask(), Array.from({ length: 251 }, () => validOffer()));
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("offers may contain at most 250 entries"));
+});
+
+test("strict validator rejects negative price and invalid latency values", () => {
+  const result = validateDryRunInput(validTask(), [validOffer({
+    price_per_unit: -0.01,
+    latency_ms: Number.NaN
+  })]);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("price_per_unit")));
+  assert.ok(result.errors.some((error) => error.includes("latency_ms")));
+});
+
+test("unknown price remains representable but can never pass the price hard filter", () => {
+  const offer = validOffer({ price_per_unit: null });
+  const validation = validateDryRunInput(validTask(), [offer]);
+  assert.equal(validation.valid, true);
+  const result = evaluateOffer(validTask(), offer);
+  assert.equal(result.checks.price_known, false);
+  assert.equal(result.eligible, false);
+});
+
+test("strict validator rejects missing consent and isolation booleans", () => {
+  const offer = validOffer();
+  delete offer.explicit_opt_in;
+  delete offer.isolation_attested;
+  const result = validateDryRunInput(validTask(), [offer]);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("explicit_opt_in")));
+  assert.ok(result.errors.some((error) => error.includes("isolation_attested")));
 });
