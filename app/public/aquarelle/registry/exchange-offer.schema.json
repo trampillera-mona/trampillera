@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/exchange-offer.v1.json",
+  "title": "AQUARELLE Bilateral Exchange Offer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "offer_id",
+    "maker_id",
+    "counterparty_id",
+    "give_contribution_refs",
+    "request_resource_class",
+    "request_quantity",
+    "request_unit",
+    "terms_hash",
+    "status",
+    "dispatch_allowed"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.exchange-offer.v1"
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maker_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counterparty_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "give_contribution_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "request_resource_class": {
+      "enum": [
+        "compute",
+        "creative",
+        "intelligence",
+        "data_storage",
+        "network"
+      ]
+    },
+    "request_quantity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "request_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "terms_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "offered",
+        "accepted",
+        "in_delivery",
+        "settled",
+        "cancelled",
+        "disputed",
+        "expired"
+      ]
+    },
+    "maker_approval_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "counterparty_approval_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dispatch_allowed": {
+      "const": false
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "in_delivery",
+              "settled"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "maker_approval_ref",
+          "counterparty_approval_ref"
+        ]
+      }
+    }
+  ]
+}
