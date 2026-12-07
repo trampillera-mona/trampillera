@@ -2,7 +2,7 @@ import express from "express";
 import crypto from "node:crypto";
 
 const MODEL = "@cf/black-forest-labs/flux-1-schnell";
-const MAX_PROMPT = 4000;
+const MAX_PROMPT = 2048;
 const MAX_IMAGE_BASE64 = 18 * 1024 * 1024;
 const clean = (value, limit = 500) => typeof value === "string" ? value.trim().slice(0, limit) : "";
 const safeEqual = (left, right) => {
@@ -80,7 +80,7 @@ export function createAquarelleCloudflareImageRouter({
           Authorization: "Bearer " + env.CLOUDFLARE_WORKERS_AI_API_TOKEN,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ prompt })
+        body: JSON.stringify({ prompt, steps: 4 })
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || payload.success !== true) {
@@ -101,7 +101,7 @@ export function createAquarelleCloudflareImageRouter({
         provider: "Cloudflare Workers AI",
         model: MODEL,
         status: "COMPLETED",
-        contentType: "image/png",
+        contentType: "image/jpeg",
         imageBase64: image,
         provenance: {
           providerResponseVerified: true,
