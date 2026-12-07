@@ -352,3 +352,15 @@ Added `app/toce-broker/tests/olamaq-capability-bridge.test.js` and included it i
 **Verification:** GitHub Actions TOCE contract run `47854953442` — **PASS**; Scene Studio integration run `47854953318` — **PASS** on commit `6798003178ef7943203797132472af41689777ac`. The TOCE workflow runs scheduler/handler, schema and bridge tests together (45 test cases total).
 
 **Integration boundary:** the adapter targets OLAMAQ v0.6's normalized snapshot shape but does not import the isolated OLAMAQ feature branch or execute OLAMAQ analysis inside AQUARELLE yet. The next step is to validate the generated snapshot against OLAMAQ's normalizer and analysis functions in an isolated test harness, without merging the separate OLAMAQ branch. No live node registration, provider probe, execution, Render deployment or production merge.
+
+
+### A2.1 — OLAMAQ v0.6 normalizer compatibility (CI passed)
+
+- Added a test-only, pinned reference copy of `olamaq-3d-preview-v0-6/src/intelligence-engine.mjs` from the isolated OLAMAQ v0.6 branch. It is not imported by production runtime.
+- Added compatibility tests that pass TOCE bridge output through the actual v0.6 `normalizeSnapshot`, `analyzeDependencies` and `compareSnapshots` functions.
+- Confirmed the generated graph normalizes, all declared dependencies resolve, no dependency cycles are introduced, repeated normalization produces stable hashes, and compute metadata remains explicitly `UNVERIFIED` / `UNKNOWN`.
+- The pinned source oracle must be refreshed only after reviewing changes to the upstream OLAMAQ source.
+
+**Verification:** TOCE + schema + bridge + OLAMAQ normalizer compatibility workflow `47855276760` — **PASS**; Scene Studio integration workflow `47855276748` — **PASS**, both on commit `0cd06b13a4440fdb6c1341e94707e8e84a33b0c2`. Combined TOCE suite: 49 test cases.
+
+**Boundary:** This proves compatibility with the pinned OLAMAQ v0.6 source snapshot, not that the isolated OLAMAQ branch is deployed or live-integrated. No provider calls, probes, dispatch, spend, Render deployment or production merge.
