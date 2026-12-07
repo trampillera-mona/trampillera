@@ -235,7 +235,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
 .lv-scene-meta,.lv-source{font-size:10px;color:#77758d}
 .lv-source{min-height:28px;margin:8px 0}
 .lv-label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#77758d;margin:7px 0}
-.lv-scene textarea,.lv-workbench textarea{width:100%;border:1px solid #e2dfef;background:#fbfaff;color:#29263d;border-radius:9px;padding:9px;font:11px/1.5 inherit;resize:vertical}
+.lv-scene textarea,.lv-workbench textarea{width:100%;border:1px solid #e2dfef;background:#fbfaff;color:#29263d;border-radius:9px;padding:9px;font-family:inherit;font-size:11px;line-height:1.5;resize:vertical}
 .lv-scene textarea{min-height:76px}
 .lv-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .lv-workbench .btn{background:#f5f2ff;border-color:#ddd5f3;color:#4d427a;padding:7px 9px;font-size:10px}
@@ -433,7 +433,7 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
 
 <div class="card lv-workbench" id="longVideoWorkbench">
  <div class="cardhead"><h2>LOUIS · LONG VIDEO WORKBENCH</h2><span class="tag">FREE / LOCAL · 60 SEC TARGET</span></div>
- <p class="lv-intro">Build a longer film from short image-to-video clips. Generate each clip manually with the free public NiftyVid workspace, import it here, extract its final frame, and use that frame as the next scene's image input. No paid API, provider key or automatic external request is used by this workbench.</p>
+ <p class="lv-intro">Build a longer film from short image-to-video clips. Generate each clip manually with the free public NiftyVid workspace, import it here, extract its final frame, and use that frame as the next scene's image input. Aim for 4.2–4.5 seconds per clip: the workbench measures actual durations, unlocks assembly only when at least 60 seconds are available, and trims the final clip at the 60-second mark. No paid API, provider key or automatic external request is used by this workbench.</p>
  <div class="field"><label>Master scenario · creative brief</label><textarea id="longVideoScenario" rows="3" placeholder="Paste the complete story, action, characters, setting, visual style and ending. LOUIS can turn it into 15 connected scene prompts in chat."></textarea></div>
  <div class="lv-source-grid">
   <div class="field"><label>Starting image · scene 01</label><input id="longVideoStartImage" type="file" accept="image/*"><small id="longVideoSourceState" class="lv-scene-meta">START FRAME REQUIRED</small></div>
