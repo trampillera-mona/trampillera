@@ -42,3 +42,11 @@ test("bounded display preserves the complete permutation set for export",()=>{
   assert.equal(result.allCombinations.length,result.total);
   assert.ok(result.allCombinations.length>=result.combinations.length);
 });
+
+test("changing the modality changes the candidate set without changing the registry",()=>{
+  const image=enumerateCombinations({modality:"image"});
+  const video=enumerateCombinations({modality:"video"});
+  assert.notEqual(image.total,video.total);
+  assert.ok(image.combinations.every(item=>item.modality==="image"));
+  assert.ok(video.combinations.every(item=>item.modality==="video"));
+});
