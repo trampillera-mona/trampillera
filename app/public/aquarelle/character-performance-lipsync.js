@@ -6,7 +6,7 @@
   function init(){
     if(!$("characterPerformancePanel"))return;
     const button=$("lipSyncGenerate");
-    if(button){button.disabled=true;button.addEventListener("click",()=>status("Lip-sync is paused. Hugging Face/MuseTalk has been removed; no alternative adapter is verified yet.",true));}
+    if(button){button.disabled=true;button.addEventListener("click",()=>status("Lip-sync is paused. The previous adapter has been removed; no alternative adapter is verified yet.",true));}
     status("External lip-sync adapter disabled. Reference files remain local; no upload or provider call is made.");
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
