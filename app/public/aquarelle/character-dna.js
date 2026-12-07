@@ -16,7 +16,7 @@
     const oldP=psel.value,oldV=vsel.value;psel.replaceChildren();
     profiles.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;psel.append(o)});
     if(!profiles.length){const o=document.createElement("option");o.value="";o.textContent="No character profiles";psel.append(o);}
-    selectedProfileId=profiles.some(p=>p.id===oldP)?oldP:(selectedProfileId&&profiles.some(p=>p.id===selectedProfileId)?selectedProfileId:(profiles[0]?.id||null));
+    selectedProfileId=profiles.some(p=>p.id===selectedProfileId)?selectedProfileId:(profiles.some(p=>p.id===oldP)?oldP:(profiles[0]?.id||null));
     psel.value=selectedProfileId||"";
     const profile=selected();vsel.replaceChildren();
     (profile?.variants||[]).forEach(v=>{const o=document.createElement("option");o.value=v.id;o.textContent=v.label+" · "+v.type;vsel.append(o)});
