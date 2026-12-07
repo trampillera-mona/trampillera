@@ -53,6 +53,7 @@
   }
   function getVariant(profileId,variantId){const p=profiles.find(x=>x.id===profileId);const v=p?.variants.find(x=>x.id===variantId);return p&&v?{characterId:p.id,characterName:p.name,identityAnchors:p.identity,appearanceVariantId:v.id,appearanceVariantLabel:v.label,appearanceType:v.type,appearanceDescription:v.appearance,wardrobe:v.wardrobe,faceHairMakeup:v.face,continuityNotes:v.notes}:null;}
   function findVariant(clip){return clip?.appearanceVariantId?getVariant(clip.characterId,clip.appearanceVariantId):null;}
+  function allVariants(){return profiles.flatMap(p=>(p.variants||[]).map(v=>getVariant(p.id,v.id))).filter(Boolean);}
   function setFromClip(clip){if(!clip?.characterId)return;selectedProfileId=clip.characterId;refreshSelectors();if($("dnaVariantSelect"))$("dnaVariantSelect").value=clip.appearanceVariantId||"";}
   function currentSelection(){return getVariant($("dnaProfileSelect")?.value,$("dnaVariantSelect")?.value);}
   function init(){
@@ -61,6 +62,6 @@
     $("dnaCreateCharacter").addEventListener("click",createProfile);$("dnaAddVariant").addEventListener("click",addVariant);
     window.addEventListener("aquarelle-project-changed",()=>{load();render();});
   }
-  window.AquarelleCharacterDNA={currentSelection,findVariant,setFromClip,refreshSelectors,projectChanged:()=>{load();render();}};
+  window.AquarelleCharacterDNA={currentSelection,findVariant,getVariant,allVariants,setFromClip,refreshSelectors,projectChanged:()=>{load();render();}};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
