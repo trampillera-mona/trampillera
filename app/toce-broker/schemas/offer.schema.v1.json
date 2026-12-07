@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/toce/offer.v1.json",
+  "title": "TOCE Compute Offer Manifest v1",
+  "type": "object",
+  "required": [
+    "id",
+    "provider_id",
+    "region",
+    "capabilities",
+    "accepts_data_class",
+    "explicit_opt_in",
+    "isolation_attested",
+    "verification_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "accepts_data_class": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,39}$"
+    },
+    "explicit_opt_in": {
+      "type": "boolean"
+    },
+    "isolation_attested": {
+      "type": "boolean"
+    },
+    "verification_status": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,39}$"
+    },
+    "price_per_unit": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "last_heartbeat_ms": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "additionalProperties": true
+}
