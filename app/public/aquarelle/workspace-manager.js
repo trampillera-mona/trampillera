@@ -30,7 +30,7 @@
     const list=[];
     panels.forEach((panel,id)=>{
       const r=panel.getBoundingClientRect(),s=stage.getBoundingClientRect();
-      list.push({id,x:Math.max(0,Math.round((r.left-s.left)/s.width*100)),y:Math.max(0,Math.round((r.top-s.top)/s.height*100)),w:Math.min(100,Math.round(r.width/s.width*100)),h:Math.min(100,Math.round(r.height/s.height*100)),minimized:panel.classList.contains("minimized")});
+      const minimized=panel.classList.contains("minimized");const savedHeight=minimized&&panel.dataset.oldHeight?parseFloat(panel.dataset.oldHeight):r.height;list.push({id,x:Math.max(0,Math.round((r.left-s.left)/s.width*100)),y:Math.max(0,Math.round((r.top-s.top)/s.height*100)),w:Math.min(100,Math.round(r.width/s.width*100)),h:Math.min(100,Math.round(savedHeight/s.height*100)),minimized});
     });
     saved.current={panels:list};saved.currentName=$("wmLayoutName")?.value.trim()||"My Studio";
     const ok=writeSaved();setStageStatus();if(ok)status("Workspace layout saved locally in this browser.");else status("Browser storage could not save this layout.",true);return ok;
@@ -46,7 +46,7 @@
     const placeholder=document.createComment("AQUARELLE workspace return point: "+id);
     section.parentNode.insertBefore(placeholder,section);placeholders.set(id,placeholder);
     const panel=document.createElement("article");panel.className="wm-window";panel.dataset.module=id;
-    panel.style.left=(layout.x??4)+"%";panel.style.top=(layout.y??4)+"%";panel.style.width=(layout.w??48)+"%";panel.style.height=(layout.h??44)+"%";
+    panel.style.left=(layout.x??4)+"%";panel.style.top=(layout.y??4)+"%";panel.style.width=(layout.w??48)+"%";panel.style.height=(layout.h??44)+"%";if(layout.minimized){panel.dataset.oldHeight=(layout.h??44)+"%";panel.classList.add("minimized");}
     const head=document.createElement("header");head.className="wm-window-head";
     const title=document.createElement("span");title.className="wm-window-title";title.textContent=moduleLabel(id);
     const actions=document.createElement("div");actions.className="wm-window-actions";
