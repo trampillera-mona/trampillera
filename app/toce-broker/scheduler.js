@@ -32,16 +32,27 @@ export function validateDryRunInput(task, offers = []) {
   }
   if (offers.length > 250) errors.push("offers may contain at most 250 entries");
 
+  const seenOfferIds = new Set();
   offers.slice(0, 250).forEach((offer, index) => {
     const prefix = `offers[${index}]`;
     if (!isRecord(offer)) {
       errors.push(`${prefix} must be an object`);
       return;
     }
+    if (typeof offer.id === "string" && offer.id.trim()) {
+      if (seenOfferIds.has(offer.id)) errors.push(`${prefix}.id must be unique within the request`);
+      seenOfferIds.add(offer.id);
+    }
     for (const field of ["id", "provider_id", "region", "accepts_data_class", "verification_status"]) {
-      if (typeof offer[field] !== "string" || offer[field].length > 120) {
+      if (typeof offer[field] !== "string" || offer[field].trim().length === 0 || offer[field].length > 120) {
         errors.push(`${prefix}.${field} must be a string of at most 120 characters`);
       }
+    }
+    if (!isLabel(offer.accepts_data_class)) {
+      errors.push(`${prefix}.accepts_data_class must be an uppercase data-class label`);
+    }
+    if (!isLabel(offer.verification_status)) {
+      errors.push(`${prefix}.verification_status must be an uppercase status label`);
     }
     if (!isStringList(offer.capabilities, 64, 80)) {
       errors.push(`${prefix}.capabilities must be an array of at most 64 non-empty strings (80 characters each)`);
