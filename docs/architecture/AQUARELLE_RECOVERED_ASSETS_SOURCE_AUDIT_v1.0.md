@@ -312,7 +312,7 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 
 
 
-### A1.4 — Versioned TOCE manifest schemas (implemented; CI pending)
+### A1.4 — Versioned TOCE manifest schemas (implemented; CI passed)
 
 Added Draft 2020-12 JSON Schema contracts:
 
@@ -324,4 +324,12 @@ Added Draft 2020-12 JSON Schema contracts:
 
 **Compatibility notes:** unknown `price_per_unit` and `last_heartbeat_ms` remain representable as JSON `null`; this preserves the existing scheduler behavior in which unknown price fails the `price_known` hard filter. Schemas permit additional properties to avoid rejecting fields that the current runtime validator intentionally ignores.
 
-**Verification boundary:** schema tests have been added but have not yet been executed by GitHub Actions. The small test helper checks the JSON Schema keywords used by these contracts; it is not a general-purpose Draft 2020-12 validator. Node manifest is a versioned declaration contract only and is not yet wired to node registration or live inventory. No dispatch, provider probing, spend, Render deployment or production merge.
+**Verification:** GitHub Actions run `47854301474` — **PASS** on commit `fe8fad7da32b8f03a15380fccbb731f915d83957`. The workflow runs the scheduler/handler suite together with the new schema contract suite. The small test helper checks the JSON Schema keywords used by these contracts; it is not a general-purpose Draft 2020-12 validator. Node manifest is a versioned declaration contract only and is not yet wired to node registration or live inventory. No dispatch, provider probing, spend, Render deployment or production merge.
+
+
+### A1.4 verification snapshot — 2026-12-07
+
+- TOCE scheduler / handler + versioned schema contract workflow: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47854301474
+- Schema fixtures cover valid task/offer/node declarations, missing opt-in/isolation, malformed labels, bounded capability lists, negative price and nullable unknown price/heartbeat.
+- CI run was triggered by the package-script commit and includes the preceding schema/test files on the same branch head.
+- Render: **NOT DEPLOYED**. Provider discovery/connection: **NOT ENABLED**. Dispatch/payment: **DISABLED**. Production branch: **UNCHANGED**.
