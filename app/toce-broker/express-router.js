@@ -1,4 +1,5 @@
 import express from "express";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,7 +25,7 @@ export function createToceRouter() {
     const result = dryRunSchedule(body.task, Array.isArray(body.offers) ? body.offers : [], {
       heartbeat_ttl_ms: 120000
     });
-    return res.json({ request_id: crypto.randomUUID(), ...result, policy: registry.policy });
+    return res.json({ request_id: randomUUID(), ...result, policy: registry.policy });
   });
   router.use(express.static(path.join(here, "public"), {
     index: "index.html",
