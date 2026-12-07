@@ -37,6 +37,8 @@ export function buildOlamaqCapabilitySnapshot({
   const graphNodes = [];
   const edges = [];
   const providers = new Set();
+  const nodeIds = new Set();
+  const offerIds = new Set();
   const addProvider = (providerId) => {
     if (providers.has(providerId)) return;
     providers.add(providerId);
@@ -78,6 +80,8 @@ export function buildOlamaqCapabilitySnapshot({
   for (const [index, manifest] of nodes.entries()) {
     if (!isRecord(manifest)) throw new TypeError(`nodes[${index}] must be an object`);
     const nodeId = safeId(manifest.node_id, `nodes[${index}].node_id`);
+    if (nodeIds.has(nodeId)) throw new Error(`Duplicate node manifest id: ${nodeId}`);
+    nodeIds.add(nodeId);
     const providerId = safeId(manifest.provider_id, `nodes[${index}].provider_id`);
     const region = safeId(manifest.region, `nodes[${index}].region`);
     const capabilities = stringList(manifest.capabilities, `nodes[${index}].capabilities`);
@@ -111,6 +115,8 @@ export function buildOlamaqCapabilitySnapshot({
   for (const [index, manifest] of offers.entries()) {
     if (!isRecord(manifest)) throw new TypeError(`offers[${index}] must be an object`);
     const offerId = safeId(manifest.id, `offers[${index}].id`);
+    if (offerIds.has(offerId)) throw new Error(`Duplicate offer manifest id: ${offerId}`);
+    offerIds.add(offerId);
     const providerId = safeId(manifest.provider_id, `offers[${index}].provider_id`);
     const region = safeId(manifest.region, `offers[${index}].region`);
     const capabilities = stringList(manifest.capabilities, `offers[${index}].capabilities`);
