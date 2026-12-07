@@ -249,7 +249,7 @@ This audit did not:
 
 Changes added on this documentation / integration branch:
 
-- `app/toce-broker/tests/scheduler.test.js` — 27 Node.js tests covering the hard-filter contract, valid and rejected offers, zero/unknown price handling, heartbeat freshness, deterministic ranking, empty-offer behavior, dry-run non-dispatch guarantees, registry policy, task constraints and malformed input rejection.
+- `app/toce-broker/tests/scheduler.test.js` — 31 Node.js tests covering the hard-filter contract, valid and rejected offers, zero/unknown price handling, heartbeat freshness, deterministic ranking, empty-offer behavior, dry-run non-dispatch guarantees, registry policy, task constraints, malformed input, duplicate IDs and dry-run request-handler responses.
 - `app/package.json` — `npm run test:toce` script.
 - `.github/workflows/aquarelle-toce-contract-tests.yml` — isolated Node.js 22 workflow, triggered by relevant pull-request changes and pushes to this branch.
 - Heartbeat acceptance test uses a 119-second-old heartbeat against a 120-second TTL to avoid a wall-clock boundary race.
@@ -267,12 +267,23 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 - Added nine malformed-input and validation tests; total TOCE suite is now 27 tests.
 - Valid dry-run requests retain the same policy-only behavior. No provider is contacted, no job is dispatched, and no spend is authorized.
 
-**Verification:** TOCE contract run `47851934299` — PASS; Scene Studio integration run `47851934335` — PASS, both on commit `258d8ec5bb4f4bcf31cd358bc77b8be47ef59f5d`.
+**Verification:** latest TOCE contract run `47852273070` — PASS on commit `7bd323fc8822c9e0f61a314cda5e2cb5d8101d25`. Scene Studio integration run `47851934335` — PASS on commit `258d8ec5bb4f4bcf31cd358bc77b8be47ef59f5d`; the additional handler extraction does not change its routes.
+
+### A1.3 — Dry-run handler contract and duplicate IDs (implemented; CI passed)
+
+- Extracted the route's validation/response logic into `app/toce-broker/dry-run-handler.js` so it can be tested without installing or starting the Express server.
+- Express now delegates `POST /toce/api/dry-run` to this pure handler.
+- Added tests for HTTP-style 400 status and structured errors on invalid tasks/offers, plus the valid response shape and immutable non-dispatch/non-spend flags.
+- Duplicate offer IDs are rejected to prevent ambiguous ranking and lookup behavior.
+- Offer data-class and verification-status fields must be uppercase labels; required identifiers cannot be empty.
+- TOCE suite now contains 31 tests. Latest run `47852273070` — PASS.
+
+**Boundary:** these are request-handler contract tests using a response recorder, not a live HTTP socket test. Express transport wiring is syntax-checked by the existing Scene Studio workflow. A true HTTP integration test remains optional before any live broker capability is added.
 
 ### Required next verification steps
 
-1. Add API-level route tests to verify HTTP 400 responses and the unchanged valid dry-run response shape.
-2. Add duplicate offer-ID handling and deterministic heartbeat-clock injection if required by later broker integration.
+1. Add deterministic clock injection for heartbeat tests if the scheduler later needs simulated-time replay.
+2. Add versioned JSON Schemas for task, offer and node manifests, and contract tests against those fixtures.
 3. Only after review and explicit approval should this branch be merged or deployed to the isolated AQUARELLE Render service.
 
 
@@ -291,3 +302,10 @@ No Render deployment was triggered. No provider connections, credentials, paid e
 - Scene Studio syntax and integration checks: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47851934335
 - Runtime change is limited to validating the existing dry-run request boundary and returning structured HTTP 400 errors for invalid input.
 - No live provider calls, dispatch, payment, Render deployment or production branch merge occurred.
+
+
+### A1.3 verification snapshot — 2026-12-07
+
+- TOCE dry-run validation, handler and duplicate-ID tests (31 total): **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852273070
+- Scene Studio integration check for the handler refactor: **PASS** — https://github.com/trampillera-mona/trampillera/actions/runs/47852223201
+- No Render deployment, provider connection, dispatch, payment or production merge.
