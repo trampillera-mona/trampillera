@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/settlement.v1.json",
+  "title": "AQUARELLE Exchange Settlement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "settlement_id",
+    "offer_id",
+    "delivery_receipt_refs",
+    "accepted_by_maker",
+    "accepted_by_counterparty",
+    "status",
+    "cash_amount"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.settlement.v1"
+    },
+    "settlement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delivery_receipt_refs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "accepted_by_maker": {
+      "type": "boolean"
+    },
+    "accepted_by_counterparty": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "settled",
+        "disputed",
+        "reversed"
+      ]
+    },
+    "cash_amount": {
+      "const": 0
+    },
+    "settled_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reversal_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "settled"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "accepted_by_maker": {
+            "const": true
+          },
+          "accepted_by_counterparty": {
+            "const": true
+          }
+        },
+        "required": [
+          "settled_at"
+        ]
+      }
+    }
+  ]
+}
