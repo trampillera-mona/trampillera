@@ -100,3 +100,12 @@ test("capabilities and policy edges remain declarative rather than execution com
   assert.deepEqual(nodeEntry.dependencies, ["provider:provider-001"]);
   assert.ok(snapshot.edges.some((edge) => edge.from === "node:node-001" && edge.to === "provider:provider-001"));
 });
+
+test("bridge rejects duplicate node and offer manifest identifiers", () => {
+  assert.throws(() => buildOlamaqCapabilitySnapshot({
+    nodes: [node(), node({ provider_id: "provider-002" })]
+  }), /Duplicate node manifest id/);
+  assert.throws(() => buildOlamaqCapabilitySnapshot({
+    offers: [offer(), offer({ provider_id: "provider-002" })]
+  }), /Duplicate offer manifest id/);
+});
