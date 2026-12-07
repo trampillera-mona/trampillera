@@ -47,7 +47,7 @@
     const hue=Math.max(-180,Math.min(180,Number(g.hueDeg)||0));
     media.style.filter=`brightness(${Math.pow(2,exposure).toFixed(3)}) contrast(${contrast}%) saturate(${saturation}%) hue-rotate(${hue}deg)`;
   }
-  function readColorGrade(){return {exposureEV:Number($("videoGradeExposure").value)||0,contrast:Number($("videoGradeContrast").value)||100,saturation:Number($("videoGradeSaturation").value)||100,hueDeg:Number($("videoGradeHue").value)||0};}
+  function readColorGrade(){const n=(id,fallback)=>{const v=Number($(id).value);return Number.isFinite(v)?v:fallback;};return {exposureEV:Math.max(-2,Math.min(2,n("videoGradeExposure",0))),contrast:Math.max(50,Math.min(150,n("videoGradeContrast",100))),saturation:Math.max(0,Math.min(200,n("videoGradeSaturation",100))),hueDeg:Math.max(-180,Math.min(180,n("videoGradeHue",0)))};}
   function writeColorGrade(g={}){$("videoGradeExposure").value=g.exposureEV??0;$("videoGradeContrast").value=g.contrast??100;$("videoGradeSaturation").value=g.saturation??100;$("videoGradeHue").value=g.hueDeg??0;applyPreviewGrade({colorGrade:readColorGrade()});}
   function syncAppearanceOptions(selectedValue=""){
     const select=$("videoAppearanceSelect");if(!select)return;
