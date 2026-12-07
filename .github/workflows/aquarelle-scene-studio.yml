@@ -1,0 +1,29 @@
+name: AQUARELLE Scene Studio Checks
+
+on:
+  push:
+    branches:
+      - feat/aquarelle-scene-generation-studio
+  pull_request:
+    branches:
+      - feat/aquarelle-louis-atelje-integration
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser module syntax
+        run: node --check app/public/aquarelle/scene-generation-studio.js
+      - name: Check server route syntax
+        run: node --check app/jarviser-architect-service/aquarelle-scene-studio-router.js
+      - name: Check server integration syntax
+        run: node --check app/jarviser-architect-service/server.js
+      - name: Verify UI and provider wiring
+        run: node scripts/check-aquarelle-scene-studio.mjs
