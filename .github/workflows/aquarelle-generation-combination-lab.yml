@@ -1,0 +1,28 @@
+name: AQUARELLE Generation Combination Lab
+on:
+  pull_request:
+    paths:
+      - "app/public/aquarelle/generation-combination-engine.js"
+      - "app/public/aquarelle/index.html"
+      - "app/tests/aquarelle-generation-combination.test.js"
+      - ".github/workflows/aquarelle-generation-combination-lab.yml"
+  push:
+    branches:
+      - "feat/aquarelle-louis-atelje-integration"
+    paths:
+      - "app/public/aquarelle/generation-combination-engine.js"
+      - "app/public/aquarelle/index.html"
+      - "app/tests/aquarelle-generation-combination.test.js"
+      - ".github/workflows/aquarelle-generation-combination-lab.yml"
+permissions:
+  contents: read
+jobs:
+  generation-combination-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test app/tests/aquarelle-generation-combination.test.js
