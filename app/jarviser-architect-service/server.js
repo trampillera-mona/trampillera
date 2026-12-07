@@ -1,10 +1,12 @@
 import express from "express";
+import { fileURLToPath } from "node:url";
 import { createArchitectAssistantRouter } from "../jarviser-architect/router.js";
 
 const app = express();
 const port = Number(process.env.PORT || 10000);
 const allowedOrigins = new Set([
   "https://atelje-gea-showcase.onrender.com",
+  "https://atelje-gea-jarviser.onrender.com",
   "https://realty.trampillera.com",
   "https://trampillera.onrender.com",
   "https://trampillera.com"
@@ -31,6 +33,12 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "32kb" }));
+app.use("/aquarelle", express.static(fileURLToPath(new URL("../public/aquarelle", import.meta.url)), {
+  index: "index.html",
+  setHeaders(res, filePath) {
+    if (filePath.endsWith(".html")) res.setHeader("Cache-Control", "no-store");
+  }
+}));
 app.get("/ready", (_req, res) => res.json({
   ok: true,
   service: "atelje-gea-jarviser",
