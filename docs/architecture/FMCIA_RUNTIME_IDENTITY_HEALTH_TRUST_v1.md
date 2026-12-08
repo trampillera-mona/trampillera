@@ -90,3 +90,8 @@ The pure utility `app/federated-core-attestation.js` is implemented and tested w
 ## 9. Lifecycle transition authority
 
 The pure state machine `app/federated-core-lifecycle.js` encodes the lifecycle transitions and authority split. Operator-only transitions (registration, configuration, enablement, disablement, retirement and recovery) require an approval reference. Health-monitor transitions (HEALTHY, DEGRADED, FAILED) require a verified attestation. A core instance cannot change its own lifecycle; RETIRED is terminal. The evaluator authorizes a transition for persistence but does not write state or activate a service.
+
+
+## 10. Persistence foundation
+
+Migration `0022_federated_core_registry.sql` adds schema-only PostgreSQL foundations for core manifest identities, scoped public trust keys, runtime instances, signed heartbeat metadata, lifecycle events, trust-key events and inter-core message audit. Runtime heartbeats, lifecycle events, trust-key events and message audit are append-only, including TRUNCATE protection. Mutation audit rows require an idempotency-key hash, and duplicate idempotency keys are constrained per sender/target/capability. The migration seeds no core, key, instance or worker; it stores no private key, bearer token or raw message payload. It has been added to the feature branch but has not been applied to production.
