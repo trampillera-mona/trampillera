@@ -2099,7 +2099,7 @@ let newsroomFeedChild=null;
 function launchNewsroomFeedSync() {
   if(!NEWSROOM_INGEST_TOKEN || process.env.NEWSROOM_AUTO_SYNC==="false" || newsroomFeedChild) return;
   newsroomFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-newsroom-feeds.mjs")],{
-    env:{...process.env,NEWSROOM_API_BASE:process.env.NEWSROOM_API_BASE||"https://trampillera.com"},
+    env:{...process.env,NEWSROOM_API_BASE:`http://127.0.0.1:${PORT}`},
     stdio:"inherit"
   });
   newsroomFeedChild.on("error",error=>console.error(JSON.stringify({event:"newsroom_feed_worker_error",message:error.message})));
