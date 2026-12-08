@@ -6,15 +6,15 @@ export const M49_SOURCE_URL = "https://unstats.un.org/unsd/methodology/m49/overv
 
 function cleanCell(value) {
   return value
-    .replace(/<br\\s*\\/?\\s*>/gi, " ")
+    .replace(/<br\s*\/?\s*>/gi, " ")
     .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/gi, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -24,17 +24,17 @@ function cleanCell(value) {
  */
 export function parseM49Html(html, { snapshotDate = null } = {}) {
   if (typeof html !== "string" || !html.trim()) throw new TypeError("M49 HTML input is required");
-  const rows = [...html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)];
+  const rows = [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
   const records = [];
   const seen = new Set();
 
   for (const [, row] of rows) {
-    const cells = [...row.matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map((m) => cleanCell(m[1]));
-    if (cells.length < 12) continue;
+    const cells = [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => cleanCell(m[1]));
+    if (cells.length < 15) continue;
     const [globalCode, globalName, regionCode, regionName, subRegionCode, subRegionName,
       intermediateRegionCode, intermediateRegionName, countryOrArea, m49Code,
       isoAlpha2, isoAlpha3, ldc = "", lldc = "", sids = ""] = cells;
-    if (!/^\\d{3}$/.test(m49Code) || !countryOrArea) continue;
+    if (!/^\d{3}$/.test(m49Code) || !countryOrArea) continue;
     if (seen.has(m49Code)) throw new Error(`Duplicate M49 code in source table: ${m49Code}`);
     seen.add(m49Code);
 
@@ -102,17 +102,41 @@ export function parseM49Html(html, { snapshotDate = null } = {}) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+async function main() {
   const inputPath = process.argv[2];
   const outputPath = process.argv[3] || "app/public/defence-industry-live/regions/m49-country-area-register.json";
   if (!inputPath) {
-    process.stderr.write("Usage: node scripts/import-dil-m49.mjs <downloaded-m49-html> [output-json]\\n");
+    process.stderr.write("Usage: node scripts/import-dil-m49.mjs <local-html-path|official-https-url> [output-json]\n");
     process.exitCode = 2;
-  } else {
-    const snapshotDate = new Date().toISOString().slice(0, 10);
-    const parsed = parseM49Html(readFileSync(inputPath, "utf8"), { snapshotDate });
-    writeFileSync(outputPath, `${JSON.stringify(parsed, null, 2)}\\n`);
-    process.stdout.write(`Wrote ${parsed.recordCount} M49 country-or-area records to ${outputPath}\\n`);
-    process.stdout.write("All records remain pending editorial review; recognition and control are not inferred.\\n");
+    return;
   }
+
+  let html;
+  if (/^https:\/\//i.test(inputPath)) {
+    const url = new URL(inputPath);
+    if (url.hostname !== "unstats.un.org" || url.pathname !== "/unsd/methodology/m49/overview/") {
+      throw new Error("Remote import is restricted to the official UNSD M49 overview URL");
+    }
+    const response = await fetch(url, { headers: { "user-agent": "TRAMPILLERA-DIL-M49-import/1.0" } });
+    if (!response.ok) throw new Error(`UNSD M49 download failed: HTTP ${response.status}`);
+    html = await response.text();
+  } else {
+    html = readFileSync(inputPath, "utf8");
+  }
+
+  const snapshotDate = new Date().toISOString().slice(0, 10);
+  const parsed = parseM49Html(html, { snapshotDate });
+  if (parsed.recordCount < 200) {
+    throw new Error(`Refusing incomplete M49 snapshot: parsed only ${parsed.recordCount} records (minimum 200)`);
+  }
+  writeFileSync(outputPath, `${JSON.stringify(parsed, null, 2)}\n`);
+  process.stdout.write(`Wrote ${parsed.recordCount} M49 country-or-area records to ${outputPath}\n`);
+  process.stdout.write("All records remain pending editorial review; recognition and control are not inferred.\n");
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch((error) => {
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = 1;
+  });
 }
