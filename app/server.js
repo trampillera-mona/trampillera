@@ -908,10 +908,35 @@ app.post("/api/control/ministry/work-orders", asyncRoute(async (req,res) => {
   finally { client.release(); }
 }));
 
+app.post("/api/control/ministry/work-orders/:id/assign", asyncRoute(async (req,res) => {
+  const id=Number(req.params.id),employeeId=Number(req.body?.employeeId);
+  if(!Number.isSafeInteger(id)||id<1||!Number.isSafeInteger(employeeId)||employeeId<1)
+    return res.status(400).json({error:"Provide a valid work-order ID and employee ID."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const order=await client.query("SELECT id,role_key,status FROM ministry_work_orders WHERE id=$1 FOR UPDATE",[id]);
+    if(!order.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Work order not found."});}
+    if(!["QUEUED","HOLD"].includes(order.rows[0].status)){await client.query("ROLLBACK");return res.status(409).json({error:"Only queued or held work orders can be assigned."});}
+    const eligible=await client.query(`SELECT 1 FROM employees e JOIN ministry_staff_role_assignments a ON a.employee_id=e.id
+      WHERE e.id=$1 AND e.active=TRUE AND a.role_key=$2 AND a.status='ACTIVE'
+      AND a.valid_from<=NOW() AND (a.valid_until IS NULL OR a.valid_until>NOW())`,[employeeId,order.rows[0].role_key]);
+    if(!eligible.rowCount){await client.query("ROLLBACK");return res.status(400).json({error:"Employee has no active registered assignment to the required role queue."});}
+    await client.query("UPDATE ministry_work_orders SET assigned_employee_id=$2,status='ASSIGNED',updated_at=NOW() WHERE id=$1",[id,employeeId]);
+    await client.query("INSERT INTO ministry_work_order_events(work_order_id,event_type,actor,details) VALUES($1,'ASSIGNED',$2,$3::jsonb)",
+      [id,req.session.actor||"admin",JSON.stringify({employeeId,roleKey:order.rows[0].role_key})]);
+    await auditWithClient(client,"MINISTRY_WORK_ORDER_ASSIGNED","ministry_work_order",String(id),
+      JSON.stringify({employeeId,roleKey:order.rows[0].role_key}),req.session.actor||"admin");
+    await client.query("COMMIT");
+    res.json({id,status:"ASSIGNED",employeeId});
+  } catch(error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+}));
+
 app.post("/api/control/ministry/work-orders/:id/status", asyncRoute(async (req,res) => {
   const id=Number(req.params.id),nextStatus=String(req.body?.status||"").toUpperCase();
   const transitions={
-    QUEUED:["ASSIGNED","HOLD","CANCELLED"],ASSIGNED:["IN_PROGRESS","HOLD","CANCELLED"],
+    QUEUED:["HOLD","CANCELLED"],ASSIGNED:["IN_PROGRESS","HOLD","CANCELLED"],
     IN_PROGRESS:["SUBMITTED","HOLD"],SUBMITTED:["VERIFIED","REJECTED","HOLD"],
     REJECTED:["IN_PROGRESS","HOLD","CANCELLED"],HOLD:["QUEUED","ASSIGNED","CANCELLED"],
     VERIFIED:[],CANCELLED:[]
