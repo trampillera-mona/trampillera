@@ -5,7 +5,7 @@
 A provider-neutral cinematic workspace at `/aquarelle-studio/`. Added as a new static directory under `app/public`; no existing server routes, database schema, project pages or Render settings are changed.
 
 ### Existing work preserved
-The previously supplied `WELLA Black Hole Video Engine — AI Cinema Studio` HTML remains in the user's Library unchanged. The new studio links to an archived legacy path; before publishing the original file itself, its exact Library source must be copied into that path. The legacy tool is treated as a prototype: its local canvas/video output is not represented as a connected generative AI provider.
+The supplied `WELLA Black Hole Video Engine — AI Cinema Studio` source is archived at `app/public/aquarelle-studio/legacy/wella-video-engine-v2-original.html` and remains separately accessible from the new workspace. The source in the user's Library remains untouched. The legacy tool is retained for reference and selective future migration; its browser-side canvas renderer must not be represented as a connected generative AI provider.
 
 ### New modules
 - Studio Desk: editable creative brief, storyboard, camera intent and scene continuity constraints.
