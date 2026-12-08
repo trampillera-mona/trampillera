@@ -129,3 +129,117 @@ for(const source of sources) {
 }
 console.log(JSON.stringify({sources:sources.length,fetched,stored,failed,publication:"UNVERIFIED_DRAFT_ONLY"}));
 if(failed===sources.length && sources.length) process.exitCode=1;
+
+
+// FeedBridge donor adapter: reuses the registered Shared Newsroom source identities.
+// Intake remains private UNVERIFIED/DRAFT material; this never grants publication rights.
+const FEEDBRIDGE_API_BASE = String(
+  process.env.FEEDBRIDGE_API_BASE || "https://trampillera-media-feedbridge.onrender.com"
+).replace(/\\/+$/, "");
+const FEEDBRIDGE_SOURCE_KEYS = new Map([
+  ["bbc world", "bbc-world"],
+  ["bbc technology", "bbc-tech"],
+  ["the guardian world", "guardian-world"],
+  ["sky news", "sky-news"],
+  ["sciencedaily", "science-daily"]
+]);
+
+async function collectFeedBridge() {
+  const sourceByKey = new Map(sources.map(source => [source.source_key, source]));
+  const groups = new Map();
+  let fetchedFromBridge = 0;
+  let skipped = 0;
+  let storedFromBridge = 0;
+  let failedGroups = 0;
+
+  try {
+    const bridgeUrl = new URL("/api/articles", FEEDBRIDGE_API_BASE);
+    if (bridgeUrl.protocol !== "https:") throw new Error("FeedBridge endpoint must use HTTPS");
+    const response = await fetch(bridgeUrl, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(60000)
+    });
+    if (!response.ok) throw new Error("FeedBridge HTTP " + response.status);
+    const payload = await response.json();
+    const connectedNames = new Set(
+      (Array.isArray(payload.sources) ? payload.sources : [])
+        .filter(source => source.status === "CONNECTED")
+        .map(source => String(source.name || "").trim().toLowerCase())
+    );
+
+    for (const item of (Array.isArray(payload.items) ? payload.items : []).slice(0, 150)) {
+      fetchedFromBridge++;
+      const sourceName = String(item?.source || "").trim().toLowerCase();
+      const sourceKey = FEEDBRIDGE_SOURCE_KEYS.get(sourceName);
+      const source = sourceKey ? sourceByKey.get(sourceKey) : null;
+      const originalUrl = String(item?.link || "").trim();
+      if (!source || !connectedNames.has(sourceName) ||
+          !isPublisherArticleUrl(originalUrl, source.publisher_url)) {
+        skipped++;
+        continue;
+      }
+
+      const title = String(item?.title || "").trim().slice(0, 500);
+      if (!title) { skipped++; continue; }
+      const summary = String(item?.description || "").trim().slice(0, 700);
+      const countryCode = inferNewsCountry(title + " " + summary, source.country_code || "INT");
+      const audienceMode = countryCode === "WB"
+        ? "REGIONAL_CONTEXT"
+        : countryCode === "INT" ? "INTERNATIONAL_CONTEXT" : "LOCAL_IMPACT";
+      const thumbnail = String(item?.thumbnail || "").trim();
+      const normalized = {
+        externalId: String(item?.id || originalUrl).slice(0, 2048),
+        title,
+        originalUrl,
+        summary,
+        publishedAt: item?.pubDate || "",
+        imageUrl: thumbnail,
+        imageOrigin: thumbnail ? "PUBLISHER_IMAGE" : "UNKNOWN",
+        imageCredit: thumbnail ? String(item?.attribution || item?.source || "Publisher-provided feed image") : "",
+        imageLicense: thumbnail ? "Rights review required" : "",
+        imageSourceUrl: thumbnail ? originalUrl : "",
+        countryCode,
+        regionName: regionName(countryCode),
+        category: classifyCategory(title + " " + summary + " " + String(item?.category || "")),
+        regionTags: [regionTag(countryCode)],
+        localRelevance: buildLocalRelevance(audienceMode)
+      };
+      if (!groups.has(sourceKey)) groups.set(sourceKey, []);
+      groups.get(sourceKey).push(normalized);
+    }
+
+    for (const [sourceKey, items] of groups) {
+      try {
+        const result = await request("/api/internal/newsroom/ingest", {
+          method: "POST",
+          body: JSON.stringify({ sourceKey, items: items.slice(0, 30) })
+        });
+        storedFromBridge += result.inserted || 0;
+      } catch (error) {
+        failedGroups++;
+        console.error(JSON.stringify({ event: "feedbridge_newsroom_ingest_error", source: sourceKey, error: error.message }));
+      }
+    }
+
+    console.log(JSON.stringify({
+      event: "feedbridge_newsroom_sync",
+      state: payload.state || "UNKNOWN",
+      sourcesConnected: connectedNames.size,
+      fetched: fetchedFromBridge,
+      accepted: [...groups.values()].reduce((sum, rows) => sum + rows.length, 0),
+      skipped,
+      stored: storedFromBridge,
+      failedGroups,
+      publication: "UNVERIFIED_DRAFT_ONLY"
+    }));
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "feedbridge_newsroom_unavailable",
+      endpoint: FEEDBRIDGE_API_BASE,
+      error: error.message,
+      publication: "UNCHANGED"
+    }));
+  }
+}
+
+await collectFeedBridge();
