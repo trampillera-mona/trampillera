@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetStatus": "FOUNDATION_REGISTER_NOT_EXHAUSTIVE",
+  "purpose": "DIL geographic indexing for research, sourcing, industrial monitoring and procurement context.",
+  "countPolicy": {
+    "sovereignStateBaseline": {
+      "count": 195,
+      "definition": "193 UN Member States plus the two UN non-member observer states (Holy See and State of Palestine). Reference convention, not a universal legal determination."
+    },
+    "iso3166_1Baseline": {
+      "count": 249,
+      "definition": "ISO 3166-1 coded country and territory entries; geographic coding inventory, not a count of sovereign states."
+    },
+    "additionalEntities": "Disputed, de facto or otherwise relevant entities without an ISO entry may receive a DIL internal stable identifier without implying statehood or recognition."
+  },
+  "principles": [
+    "DIL operational inclusion is a platform and client-service decision; it is not a diplomatic act or a universal legal determination.",
+    "Do not make UN membership, M49 inclusion or recognition by a particular government a prerequisite for ordinary DIL indexing, research, discovery or contact functions.",
+    "Record self-declared authorities and functioning administrations as operational counterparties where DIL policy accepts them; distinguish claims, observed administration and independently verified documents.",
+    "Show DIL operational standing, client-specific acceptance, external recognition positions and legal compliance as separate fields.",
+    "Request documentary proof when the specific transaction, contract, regulated activity, counterparty-risk check or applicable law requires it; do not demand documents merely to suppress an entity from the geographic index.",
+    "A DIL operational acceptance does not establish sovereignty, diplomatic recognition, legal personality in every jurisdiction, title to territory or authority to bind third parties.",
+    "Client preferences may widen discovery and contact eligibility but cannot waive applicable sanctions, export controls, anti-money-laundering, anti-bribery, safety or other mandatory legal restrictions.",
+    "Store geographic classification separately from political or constitutional status.",
+    "Every status assertion requires source, effective date, review date and confidence.",
+    "Use neutral names and aliases; preserve source wording in evidence records.",
+    "Do not silently merge separately administered entities into a parent record."
+  ],
+  "classificationDimensions": {
+    "geography": [
+      "UN M49 region/subregion where available",
+      "ISO mapping only when explicitly sourced",
+      "DIL multi-region tags"
+    ],
+    "entityType": [
+      "UN_MEMBER_STATE",
+      "UN_OBSERVER_STATE",
+      "DEPENDENT_TERRITORY",
+      "SPECIAL_ADMINISTRATIVE_REGION",
+      "DE_FACTO_ADMINISTRATION",
+      "DISPUTED_TERRITORY",
+      "SELF_GOVERNING_ASSOCIATED_STATE",
+      "OTHER_GEOGRAPHIC_ENTITY",
+      "UN_M49_COUNTRY_OR_AREA",
+      "SELF_DECLARED_POLITICAL_ENTITY"
+    ],
+    "recognitionStatus": [
+      "UN_MEMBER",
+      "UN_OBSERVER",
+      "RECOGNITION_VARIES",
+      "LIMITED_RECOGNITION",
+      "NO_WIDESPREAD_RECOGNITION",
+      "NOT_APPLICABLE",
+      "UNDER_REVIEW",
+      "NOT_ASSESSED"
+    ],
+    "controlStatus": [
+      "EFFECTIVE_CONTROL_REPORTED",
+      "CONTROL_CONTESTED",
+      "ADMINISTERED_BY_OTHER_AUTHORITY",
+      "NOT_ASSESSED"
+    ],
+    "iso3166_1": [
+      "official alpha-2/alpha-3/numeric code",
+      "NO_ISO_CODE"
+    ],
+    "operationalStanding": [
+      "DIL_OPERATIONALLY_ACCEPTED",
+      "CLIENT_ACCEPTED",
+      "CONDITIONAL_OPERATIONAL_ACCESS",
+      "PENDING_DIL_REVIEW",
+      "NOT_ACCEPTED"
+    ],
+    "governanceEvidence": [
+      "SELF_DECLARED_PUBLIC_AUTHORITY",
+      "EFFECTIVE_PUBLIC_ADMINISTRATION_REPORTED",
+      "DOCUMENTED_BY_PRIMARY_SOURCE",
+      "CONTESTED_OR_CONFLICTING_EVIDENCE",
+      "NOT_ASSESSED"
+    ]
+  },
+  "seedEntitiesForEditorialReview": [
+    {
+      "id": "DIL-GEO-TW",
+      "name": "Taiwan",
+      "entityType": "OTHER_GEOGRAPHIC_ENTITY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Political status and international recognition positions differ by government; do not encode one universal sovereignty claim."
+    },
+    {
+      "id": "DIL-GEO-XK",
+      "name": "Kosovo",
+      "entityType": "SELF_DECLARED_POLITICAL_ENTITY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "No officially assigned ISO 3166-1 alpha-2 code; XK is a user-assigned application alias, not an official ISO alpha-2 assignment.",
+      "note": "Do not require UN membership or universal recognition as a condition for DIL indexing or ordinary platform operations. Keep the legal and recognition fields distinct.",
+      "operationalStanding": "DIL_OPERATIONALLY_ACCEPTED",
+      "governanceEvidence": "SELF_DECLARED_PUBLIC_AUTHORITY",
+      "administrationAssessment": "EFFECTIVE_PUBLIC_ADMINISTRATION_REPORTED",
+      "aliases": [
+        "Kosova",
+        "Republic of Kosovo"
+      ],
+      "dilPosition": "DIL accepts Kosovo as a separately indexed operational entity for platform functions and client workflows, subject to applicable law and transaction-specific checks.",
+      "scope": [
+        "geographic indexing",
+        "research and monitoring",
+        "business discovery",
+        "supplier and counterparty discovery",
+        "communications",
+        "ordinary commercial workflow intake"
+      ],
+      "legalBoundary": "This DIL operational position is not a statement of universal diplomatic recognition or a legal conclusion about sovereignty. Transaction-specific documents and mandatory legal restrictions remain applicable.",
+      "evidence": [
+        {
+          "source": "International Court of Justice, Advisory Opinion, 22 July 2010",
+          "url": "https://www.icj-cij.org/case/141",
+          "finding": "The Court concluded that the declaration of independence did not violate international law; the question before it did not require a determination of whether Kosovo had achieved statehood.",
+          "sourceDate": "2010-07-22",
+          "evidenceType": "PRIMARY_LEGAL_SOURCE"
+        }
+      ],
+      "reviewState": "DIL_POLICY_ACCEPTED"
+    },
+    {
+      "id": "DIL-GEO-EH",
+      "name": "Western Sahara",
+      "entityType": "DISPUTED_TERRITORY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Political status and administration must be sourced and dated."
+    },
+    {
+      "id": "DIL-GEO-NC",
+      "name": "Northern Cyprus",
+      "entityType": "DE_FACTO_ADMINISTRATION",
+      "recognitionStatus": "NO_WIDESPREAD_RECOGNITION",
+      "iso3166_1": "NO_ISO_CODE",
+      "note": "Do not represent as universally recognized sovereign state."
+    },
+    {
+      "id": "DIL-GEO-SO",
+      "name": "Somaliland",
+      "entityType": "DE_FACTO_ADMINISTRATION",
+      "recognitionStatus": "NO_WIDESPREAD_RECOGNITION",
+      "iso3166_1": "NO_ISO_CODE",
+      "note": "Separate factual administration data from recognition claims."
+    },
+    {
+      "id": "DIL-GEO-CK",
+      "name": "Cook Islands",
+      "entityType": "SELF_GOVERNING_ASSOCIATED_STATE",
+      "recognitionStatus": "NOT_APPLICABLE",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Do not collapse free association into ordinary dependent-territory status."
+    },
+    {
+      "id": "DIL-GEO-NU",
+      "name": "Niue",
+      "entityType": "SELF_GOVERNING_ASSOCIATED_STATE",
+      "recognitionStatus": "NOT_APPLICABLE",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Represent constitutional relationship accurately."
+    }
+  ],
+  "recordRequirements": [
+    "stableId",
+    "preferredName",
+    "aliases",
+    "entityType",
+    "isoCodeOrNoIsoCode",
+    "geographicClassification",
+    "recognitionStatus",
+    "controlStatus",
+    "statusSourceUrls",
+    "effectiveDate",
+    "lastReviewedAt",
+    "reviewer",
+    "confidence",
+    "changeHistory"
+  ],
+  "sourcePolicy": {
+    "preferred": [
+      "United Nations and UN M49",
+      "ISO official country-code maintenance agency",
+      "relevant treaty and government documents",
+      "reputable specialist legal/geographic references",
+      "UNSD M49 official country-or-area table: https://unstats.un.org/unsd/methodology/m49/overview/",
+      "ISO 3166-1 official standard page: https://www.iso.org/standard/72482.html",
+      "ISO Country Codes Collection page for official current downloadable files: https://www.iso.org/publication/PUB500001.html"
+    ],
+    "prohibited": [
+      "unsourced map labels",
+      "automatically inferred recognition",
+      "Treating a single international organization's geographic taxonomy as a gatekeeper for DIL commercial discovery or client eligibility"
+    ],
+    "licensing": "Do not redistribute ISO-maintained code tables as a commercial dataset without confirming applicable ISO reuse terms. Keep official identifiers as sourced references; prefer UN M49 as the open statistical geography framework and retain attribution.",
+    "m49Disclaimer": "M49 region assignments are for statistical convenience and do not imply political or other affiliation."
+  },
+  "warning": "This policy governs DIL's internal indexing and service decisions; it is not a diplomatic recognition instrument or a legal opinion.",
+  "snapshotDate": "2026-12-08",
+  "classificationAuthority": "UN M49 is retained as one statistical geography cross-reference only. It does not control DIL's operational entity register, client preferences or commercial eligibility.",
+  "importPipeline": {
+    "importer": "scripts/import-dil-m49.mjs",
+    "source": "UNSD M49 official HTML overview table",
+    "command": "node scripts/import-dil-m49.mjs https://unstats.un.org/unsd/methodology/m49/overview/ [output-json]",
+    "output": "app/public/defence-industry-live/regions/m49-country-area-register.json",
+    "initialReviewState": "PENDING_EDITORIAL_REVIEW",
+    "safeguards": [
+      "M49 country-or-area inclusion does not imply sovereignty or recognition",
+      "Recognition and effective control remain NOT_ASSESSED unless separately sourced",
+      "ISO alpha codes are retained only as the M49-published crosswalk; no independent ISO dataset is redistributed",
+      "Duplicate M49 codes and changed or empty source layouts fail closed"
+    ]
+  },
+  "clientPolicy": {
+    "defaultDiscovery": "Entities may be indexed and discovered without requiring universal diplomatic recognition.",
+    "clientPreferences": "Clients may record their own acceptance, exclusion or enhanced-review preferences for an entity; the preference is labelled as that client's policy, not as a legal status.",
+    "documentThreshold": "Request documents at the point where the transaction, contract, regulated activity or applicable law requires them.",
+    "nonWaivableControls": [
+      "applicable sanctions",
+      "export controls",
+      "AML/KYC where legally required",
+      "anti-bribery",
+      "contractual authority",
+      "product safety and end-use controls"
+    ],
+    "audit": "Record the decision maker, client or platform scope, evidence, effective date, review date and any restrictions in an append-only audit trail."
+  },
+  "operationalAcceptanceRule": {
+    "trigger": "A formal public declaration of statehood or independent political status issued by an identifiable authority is sufficient for DIL to create a separately indexed entity and grant baseline operational standing within DIL.",
+    "defaultStanding": "DIL_OPERATIONALLY_ACCEPTED",
+    "recognitionPrerequisite": "NONE",
+    "effectiveAdministration": "Record evidence of effective administration as a separate factual field; it is not a prerequisite for indexing or baseline platform access.",
+    "clientChoice": "Clients may independently accept, restrict or exclude an entity in their own workspace, subject to mandatory law.",
+    "limits": "The rule does not certify sovereignty, diplomatic recognition, legal personality in every jurisdiction, territorial title, signatory authority or permission to conduct a regulated transaction.",
+    "documentTiming": "Request proof at the point a specific transaction, contract, regulated activity or applicable legal duty requires it; do not make documentary proof a blanket prerequisite for index visibility or ordinary platform access."
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111519">
+<title>Global Geographic Register — DEFENCE INDUSTRY LIVE</title>
+<style>
+:root{color-scheme:dark;--bg:#101519;--panel:#1a2329;--line:#ffffff20;--text:#e8edf0;--muted:#9ba8af;--cyan:#6fc8d8;--amber:#e5b66d;--green:#9bc9a9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#38556855,transparent 38%),linear-gradient(145deg,#0c1013,#172027 60%,#101519);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}.wrap{width:min(1280px,calc(100% - 32px));margin:auto}a{color:var(--cyan)}.top{border-bottom:1px solid var(--line);padding:10px 0;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.12em}.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}.brand{font-weight:850;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.12em;margin-top:5px}.back{border:1px solid var(--line);padding:9px 12px;border-radius:4px;text-decoration:none;font:10px ui-monospace,monospace}.hero{padding:22px 0}.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.2em}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1;letter-spacing:-.045em;margin:12px 0}.hero p{color:var(--muted);max-width:900px}.panel{background:linear-gradient(135deg,#ffffff0d,transparent 35%),var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:14px 0;box-shadow:0 16px 42px #0003}.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:11px;color:var(--muted);margin:0 0 16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.metric{background:#ffffff08;border:1px solid var(--line);padding:12px;border-radius:5px}.metric b{display:block;font:22px ui-monospace,monospace}.metric span{font-size:9px;color:var(--muted);letter-spacing:.08em}.filters{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:14px 0}.field label{display:block;font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}.field select,.field input{width:100%;background:#0c1216;border:1px solid var(--line);border-radius:4px;padding:11px;color:var(--text)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;min-width:780px;font-size:11px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font:9px ui-monospace,monospace;color:var(--cyan);letter-spacing:.08em;background:#ffffff07;position:sticky;top:0}td{color:#d6dfe3}.muted{color:var(--muted)}.status{font:9px ui-monospace,monospace;color:var(--amber)}.callout{border-left:3px solid var(--amber);padding:10px 13px;background:#e5b66d0d;color:var(--muted);font-size:10px;margin-top:14px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.button{background:#23343c;border:1px solid #6fc8d866;border-radius:4px;padding:9px 14px;color:var(--text);cursor:pointer;font:10px ui-monospace,monospace}.button:disabled{opacity:.35;cursor:not-allowed}.footer{border-top:1px solid var(--line);margin-top:24px;padding:22px 0;color:var(--muted);font-size:10px}.pill{display:inline-block;border:1px solid var(--line);padding:3px 7px;border-radius:20px;color:var(--muted);font:9px ui-monospace,monospace}.error{color:#ffb0a6}
+@media(max-width:720px){.wrap{width:calc(100% - 22px)}.metrics{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}.mast{align-items:flex-start}.actions{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">TRAMPILLERA MEDIA / DEFENCE INDUSTRY LIVE · SOURCE-LED GEOGRAPHIC INDEX</div></div>
+<header class="wrap mast"><div class="brand">DEFENCE INDUSTRY LIVE<small>GLOBAL GEOGRAPHIC REGISTER · M49 + DIL REVIEW QUEUE</small></div><a class="back" href="/defence-industry-live/regions/">← REGIONAL INTELLIGENCE</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">02 / GLOBAL GEOGRAPHIC & OPERATIONAL INDEX</div><h1>One index.<br>Different recognition frameworks.</h1><p>DIL maintains its own operational entity policy alongside external geographic references. UN M49 is one statistical cross-reference, not a gatekeeper for DIL indexing or client access. DIL may accept self-declared authorities and functioning administrations for platform and commercial workflows while keeping external recognition positions and transaction-specific legal checks separate.</p></section>
+<section class="panel">
+<h2>UN M49 country-or-area register</h2><p class="sub">Official source snapshot · English table · every record awaits editorial review</p>
+<div class="metrics">
+<div class="metric"><b id="m49Count">—</b><span>M49 RECORDS</span></div>
+<div class="metric"><b id="regionCount">—</b><span>GEOGRAPHIC REGIONS</span></div>
+<div class="metric"><b id="reviewCount">—</b><span>PENDING REVIEW</span></div>
+<div class="metric"><b id="snapshotDate">—</b><span>SNAPSHOT DATE (UTC)</span></div>
+</div>
+<div class="filters">
+<div class="field"><label for="regionFilter">UN M49 REGION</label><select id="regionFilter"><option value="">All regions</option></select></div>
+<div class="field"><label for="searchInput">COUNTRY / AREA / CODE</label><input id="searchInput" type="search" placeholder="Search name, M49 code, ISO alpha-2 or alpha-3"></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>COUNTRY OR AREA</th><th>M49</th><th>REGION</th><th>SUB-REGION</th><th>ISO A2</th><th>ISO A3</th><th>REVIEW</th></tr></thead><tbody id="m49Rows"><tr><td colspan="7" class="muted">Loading official register…</td></tr></tbody></table></div>
+<div class="actions"><span id="resultCount" class="muted">Loading source snapshot…</span><button id="showMore" class="button" type="button" disabled>SHOW MORE</button></div>
+<div class="callout">M49 groups are assigned for statistical convenience and do not imply political or other affiliation. Recognition and effective control are deliberately stored as NOT_ASSESSED in this import. ISO alpha codes shown here are only the crosswalk values published in the M49 table; this is not an independently licensed ISO 3166-1 distribution.</div>
+<p class="sub" style="margin-top:12px">Source: <a href="https://unstats.un.org/unsd/methodology/m49/overview/" target="_blank" rel="noopener">United Nations Statistics Division — M49</a>. Records: <span id="sourceLabel">pending source validation</span>.</p>
+</section>
+<section class="panel">
+<h2>DIL operational entity register</h2><p class="sub">Entities not represented as separate entries in the current M49 country-or-area table, plus DIL's own operational standing and client-facing service scope.</p>
+<div class="tablewrap"><table><thead><tr><th>DIL ID</th><th>ENTITY</th><th>ISO MAPPING</th><th>DIL OPERATIONAL STANDING</th><th>GOVERNANCE / REVIEW</th></tr></thead><tbody id="supplementRows"><tr><td colspan="4" class="muted">Loading review candidates…</td></tr></tbody></table></div>
+<div class="callout">DIL operational standing is a platform decision, not diplomatic recognition. Kosovo is accepted as a separately indexed operational entity for research, discovery, communications and ordinary commercial workflow intake. This does not waive mandatory sanctions, export controls, legally required KYC/AML, contractual authority or transaction-specific documentation. Client-specific acceptance or restrictions must be labelled as that client's policy.</div>
+</section>
+</main>
+<footer class="footer"><div class="wrap">DIL GEOGRAPHIC REGISTER · SOURCE SNAPSHOT + DIL OPERATIONAL POLICY · CLIENT PREFERENCES · LEGAL CHECKS WHERE REQUIRED</div></footer>
+<script>
+const PAGE_SIZE=50;
+const rows=document.getElementById("m49Rows");
+const regionFilter=document.getElementById("regionFilter");
+const searchInput=document.getElementById("searchInput");
+const resultCount=document.getElementById("resultCount");
+const showMore=document.getElementById("showMore");
+let records=[];
+let filtered=[];
+let visible=PAGE_SIZE;
+
+function cell(value){
+  const td=document.createElement("td");
+  td.textContent=value || "—";
+  return td;
+}
+function render(){
+  const q=searchInput.value.trim().toLocaleLowerCase();
+  const region=regionFilter.value;
+  filtered=records.filter(record=>{
+    const m=record.m49||{};
+    const matchesRegion=!region||(region==="__unassigned__"?!m.regionName:m.regionName===region);
+    const haystack=[record.preferredName,m.code,m.regionName,m.subRegionName,record.iso3166?.alpha2,record.iso3166?.alpha3].filter(Boolean).join(" ").toLocaleLowerCase();
+    return matchesRegion&&(!q||haystack.includes(q));
+  });
+  const page=filtered.slice(0,visible);
+  rows.replaceChildren();
+  for(const record of page){
+    const tr=document.createElement("tr");
+    tr.append(cell(record.preferredName),cell(record.m49?.code),cell(record.m49?.regionName),cell(record.m49?.subRegionName),cell(record.iso3166?.alpha2),cell(record.iso3166?.alpha3));
+    const review=cell(record.reviewState);
+    review.className="status";
+    tr.append(review);
+    rows.append(tr);
+  }
+  if(!page.length) rows.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="7" class="muted">No matching records.</td>'}));
+  resultCount.textContent="Showing "+page.length+" of "+filtered.length+" matching records · "+records.length+" total M49 records";
+  showMore.disabled=visible>=filtered.length;
+  showMore.textContent=visible>=filtered.length?"ALL MATCHING RECORDS SHOWN":"SHOW NEXT "+Math.min(PAGE_SIZE,filtered.length-visible);
+}
+async function load(){
+  try{
+    const response=await fetch("/defence-industry-live/regions/m49-country-area-register.json",{cache:"no-cache"});
+    if(!response.ok) throw new Error("M49 source returned HTTP "+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data.records)||data.recordCount!==data.records.length) throw new Error("Register count does not match its records");
+    const codes=data.records.map(record=>record.m49?.code);
+    if(new Set(codes).size!==codes.length) throw new Error("Duplicate M49 codes detected in delivered register");
+    records=data.records;
+    const regionNames=[...new Set(records.map(record=>record.m49?.regionName).filter(Boolean))].sort();
+    for(const name of regionNames){const option=document.createElement("option");option.value=name;option.textContent=name;regionFilter.append(option);}
+    const unassigned=document.createElement("option");unassigned.value="__unassigned__";unassigned.textContent="Unassigned in M49";regionFilter.append(unassigned);
+    document.getElementById("m49Count").textContent=data.recordCount;
+    document.getElementById("regionCount").textContent=regionNames.length;
+    document.getElementById("reviewCount").textContent=records.filter(record=>record.reviewState==="PENDING_EDITORIAL_REVIEW").length;
+    document.getElementById("snapshotDate").textContent=data.snapshotDate||"—";
+    document.getElementById("sourceLabel").textContent=data.sourceAuthority+" · "+data.sourceUrl;
+    render();
+  }catch(error){
+    rows.innerHTML='<tr><td colspan="7" class="error">Register unavailable: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';
+    resultCount.textContent="Source snapshot could not be validated.";
+    document.getElementById("m49Count").textContent="ERROR";
+  }
+}
+async function loadSupplementary(){
+  const target=document.getElementById("supplementRows");
+  try{
+    const response=await fetch("/defence-industry-live/regions/geographic-register-policy.json",{cache:"no-cache"});
+    if(!response.ok) throw new Error("Policy returned HTTP "+response.status);
+    const policy=await response.json();
+    const candidates=policy.seedEntitiesForEditorialReview||[];
+    target.replaceChildren();
+    for(const entity of candidates){
+      const tr=document.createElement("tr");
+      tr.append(cell(entity.id),cell(entity.name),cell(entity.iso3166_1),cell(entity.operationalStanding||"PENDING_DIL_REVIEW"),cell(entity.governanceEvidence||entity.reviewState||"PENDING EDITORIAL REVIEW"));
+      target.append(tr);
+    }
+    if(!candidates.length) target.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="5" class="muted">No supplementary candidates registered.</td>'}));
+  }catch(error){
+    target.innerHTML='<tr><td colspan="5" class="error">Review queue unavailable: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';
+  }
+}
+regionFilter.addEventListener("change",()=>{visible=PAGE_SIZE;render();});
+searchInput.addEventListener("input",()=>{visible=PAGE_SIZE;render();});
+showMore.addEventListener("click",()=>{visible+=PAGE_SIZE;render();});
+load();
+loadSupplementary();
+</script>
+</body>
+</html>

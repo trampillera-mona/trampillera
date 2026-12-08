@@ -1,0 +1,60 @@
+name: DIL geographic register import
+
+on:
+  push:
+    branches: [feat/dil-regional-industry-intelligence]
+  pull_request:
+    branches: [feat/defence-industry-live-prototype]
+
+jobs:
+  import-and-validate-m49:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Download and import official UNSD M49 snapshot
+        run: |
+          node scripts/import-dil-m49.mjs https://unstats.un.org/unsd/methodology/m49/overview/ /tmp/m49-country-area-register.json
+          jq -e '
+            .recordCount >= 200
+            and (.records | length) == .recordCount
+            and ([.records[].m49.code] | unique | length) == .recordCount
+            and all(.records[];
+              .recognitionStatus == "NOT_ASSESSED"
+              and .controlStatus == "NOT_ASSESSED"
+              and .reviewState == "PENDING_EDITORIAL_REVIEW"
+            )
+          ' /tmp/m49-country-area-register.json
+
+      - name: Commit validated snapshot to the isolated feature branch
+        if: github.event_name == 'push'
+        run: |
+          target=app/public/defence-industry-live/regions/m49-country-area-register.json
+          mkdir -p "$(dirname "$target")"
+          cp /tmp/m49-country-area-register.json "$target"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$target"
+          if git diff --cached --quiet; then
+            echo "The validated M49 snapshot is unchanged."
+          else
+            git commit -m "Add validated UN M49 geographic register snapshot"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Preserve imported register as a review artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dil-un-m49-country-area-register
+          path: /tmp/m49-country-area-register.json
+          if-no-files-found: error
+          retention-days: 14
