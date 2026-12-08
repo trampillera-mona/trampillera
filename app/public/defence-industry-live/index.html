@@ -375,6 +375,14 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-approved-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.dil-approved-tags span{border:1px solid var(--line);padding:2px 6px;border-radius:3px;color:var(--steel);font:8px ui-monospace,monospace}
 .dil-api-empty{padding:16px 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:600px){.dil-approved-story{grid-template-columns:1fr}.dil-approved-story .dil-approved-image{max-height:190px}}
+
+/* EDITORIAL SOURCE CHECK / P-8A POSEIDON */
+.featured-case{margin:0 0 14px;padding:18px;border:1px solid #b78b4e66;border-left:3px solid var(--amber);background:linear-gradient(115deg,#b78b4e12,transparent 58%),var(--panel)}
+.featured-case-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.featured-case h3{font-size:clamp(18px,2.4vw,24px);line-height:1.2;margin:12px 0 8px}
+.featured-case p{max-width:1000px;color:var(--muted);font-size:12px;margin:7px 0}
+.featured-case .case-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font:10px ui-monospace,monospace;color:var(--cyan)}
+.featured-case .case-note{margin-top:12px;padding:10px 12px;border:1px solid var(--line);background:#0002;color:var(--muted);font-size:10px}
 </style>
 </head>
 <body>
@@ -469,7 +477,17 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </div></section>
 <section class="section" id="news">
 <div class="sectionhead"><div><div class="kicker">02 / CONNECTED NEWSROOM</div><h2>Industry news by editorial desk</h2></div><p>External source feeds · update on load · editor verification required</p></div>
-<div class="feed-toolbar"><span class="feed-status"><i class="feed-pulse"></i><b id="feedStatus">CONNECTING TO SOURCE NETWORK</b></span><button class="filter-reset" id="refreshFeeds" type="button">↻ REFRESH FEEDS</button></div>
+<div class="feed-toolbar">
+<article class="glass featured-case" aria-labelledby="poseidon-case-title">
+ <div class="featured-case-head"><span class="eyebrow">EDITORIAL SOURCE CHECK · AEROSPACE / MARITIME</span><span class="pill warn">UNVERIFIED IN TRAMPILLERA · SOURCE REVIEW</span></div>
+ <h3 id="poseidon-case-title">Germany receives its fifth Boeing P-8A Poseidon — first five-aircraft batch complete</h3>
+ <p><strong>What is reported:</strong> Defense News reports that Germany has received the fifth P-8A at Nordholz, completing the initial order of five aircraft. Germany's overall programme covers eight aircraft: five in the first order and three follow-on aircraft, with the remaining deliveries scheduled across 2027–2029.</p>
+ <p><strong>Timeline to reconcile:</strong> Defense News reports the Bundeswehr announcement on 4 December 2026. German specialist coverage describes the aircraft's arrival on 3 December and the official announcement on 4 December. Keep the landing date and announcement date as separate fields until the original service record is checked.</p>
+ <p><strong>Image context:</strong> The Boris Pistorius cockpit photograph is from ILA Berlin in June 2026; it is not a photograph of the fifth aircraft's arrival. The original publisher image is not republished in this panel.</p>
+ <div class="case-links"><a href="https://www.defensenews.com/global/europe/2026/12/04/fifth-poseidon-submarine-hunter-lands-in-germany-completing-berlins-first-batch/" target="_blank" rel="noopener noreferrer">DEFENSE NEWS · ORIGINAL REPORT ↗</a><a href="https://www.navalnews.com/naval-news/2026/12/german-navys-fifth-p-8a-poseidon-has-arrived-in-germany/" target="_blank" rel="noopener noreferrer">NAVAL NEWS · SECONDARY REPORT ↗</a><a href="https://www.hartpunkt.de/fuenfte-p-8a-poseidon-der-marine-in-deutschland-angekommen/" target="_blank" rel="noopener noreferrer">HARTPUNKT · GERMAN SPECIALIST SOURCE ↗</a></div>
+ <div class="case-note">This is a source-review card, not a public editorial approval. The story remains outside the VERIFIED / PUBLISHED stream until the Newsroom evidence packet, source-rights review and editor decision are complete.</div>
+</article>
+<span class="feed-status"><i class="feed-pulse"></i><b id="feedStatus">CONNECTING TO SOURCE NETWORK</b></span><button class="filter-reset" id="refreshFeeds" type="button">↻ REFRESH FEEDS</button></div>
 <div class="feed-grid">
  <article class="glass feed-panel"><div class="feed-head"><div><small>01 / AEROSPACE</small><h3>Aerospace & Air Systems</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-air"><div class="feed-loading">Loading aerospace headlines…</div></div><div class="feed-foot">DEFENSE NEWS · AIR CATEGORY · SOURCE LINKS RETAINED</div></article>
  <article class="glass feed-panel"><div class="feed-head"><div><small>02 / MARITIME</small><h3>Naval & Shipbuilding</h3></div><a href="https://www.defensenews.com/rss-2/" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-naval"><div class="feed-loading">Loading maritime headlines…</div></div><div class="feed-foot">DEFENSE NEWS · NAVAL CATEGORY · SOURCE LINKS RETAINED</div></article>
