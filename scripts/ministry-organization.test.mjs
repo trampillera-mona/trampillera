@@ -71,7 +71,7 @@ test("Ministry dashboard inline JavaScript parses and exposes the role-queue wor
   assert.match(page, /No employee or agent identity is generated automatically/);
   assert.match(page, /ministryStaffRoleForm/);
   assert.match(page, /\/api\/control\/ministry\/staff-role-assignments/);
-  assert.match(page, /\/api\/control\/ministry\/work-orders\/\+item\.id\+\/assign/);
+  assert.match(page, /\/api\/control\/ministry\/work-orders\/"\+item\.id\+"\/assign/);
   assert.match(page, /ministryEmployees\.filter/);
   assert.match(page, /No active employee registered for this role queue/);
   assert.match(page, /\/api\/control\/team\/employees/);
