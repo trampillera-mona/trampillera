@@ -9,6 +9,7 @@ const manifest=registry.items.find(item=>item.metadata.key==="rima.serendipity")
 const {publicKey,privateKey}=generateKeyPairSync("ed25519");
 const trustRecord={
  keyId:"rima-test-key-01",
+ algorithm:"Ed25519",
  issuerId:"trampillera-test-issuer",
  coreKey:"rima.serendipity",
  active:true,
@@ -98,7 +99,7 @@ test("trusted key cannot authorize another core, environment or capability scope
 
 test("revoked or expired trusted keys are rejected",()=>{
  const value=signed();
- assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,revokedAt:"2026-12-09T11:59:00.000Z"},now}).errors.includes("TRUSTED_KEY_REVOKED"));
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,revokedAt:"2026-12-09T11:59:00.000Z"},now}).errors.includes("TRUSTED_KEY_REVOKED_OR_INVALID"));
  assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,validUntil:"2026-12-09T11:59:00.000Z"},now}).errors.includes("TRUSTED_KEY_OUTSIDE_VALIDITY_WINDOW"));
 });
 
