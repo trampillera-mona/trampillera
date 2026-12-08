@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetStatus": "FOUNDATION_REGISTER_NOT_EXHAUSTIVE",
+  "purpose": "DIL geographic indexing for research, sourcing, industrial monitoring and procurement context.",
+  "countPolicy": {
+    "sovereignStateBaseline": {
+      "count": 195,
+      "definition": "193 UN Member States plus the two UN non-member observer states (Holy See and State of Palestine). Reference convention, not a universal legal determination."
+    },
+    "iso3166_1Baseline": {
+      "count": 249,
+      "definition": "ISO 3166-1 coded country and territory entries; geographic coding inventory, not a count of sovereign states."
+    },
+    "additionalEntities": "Disputed, de facto or otherwise relevant entities without an ISO entry may receive a DIL internal stable identifier without implying statehood or recognition."
+  },
+  "principles": [
+    "Never equate an ISO code with sovereign statehood.",
+    "Never infer recognition, sovereignty or legal status from inclusion.",
+    "Store geographic classification separately from political or constitutional status.",
+    "Allow multiple regional memberships where justified; retain classification system and version.",
+    "Every status assertion requires source, effective date, review date and confidence.",
+    "Use neutral names and aliases; preserve source wording in evidence records.",
+    "Do not silently merge disputed entities into a parent state or represent them as independent states."
+  ],
+  "classificationDimensions": {
+    "geography": [
+      "UN M49 region/subregion where available",
+      "ISO mapping only when explicitly sourced",
+      "DIL multi-region tags"
+    ],
+    "entityType": [
+      "UN_MEMBER_STATE",
+      "UN_OBSERVER_STATE",
+      "DEPENDENT_TERRITORY",
+      "SPECIAL_ADMINISTRATIVE_REGION",
+      "DE_FACTO_ADMINISTRATION",
+      "DISPUTED_TERRITORY",
+      "SELF_GOVERNING_ASSOCIATED_STATE",
+      "OTHER_GEOGRAPHIC_ENTITY"
+    ],
+    "recognitionStatus": [
+      "UN_MEMBER",
+      "UN_OBSERVER",
+      "RECOGNITION_VARIES",
+      "LIMITED_RECOGNITION",
+      "NO_WIDESPREAD_RECOGNITION",
+      "NOT_APPLICABLE",
+      "UNDER_REVIEW"
+    ],
+    "controlStatus": [
+      "EFFECTIVE_CONTROL_REPORTED",
+      "CONTROL_CONTESTED",
+      "ADMINISTERED_BY_OTHER_AUTHORITY",
+      "NOT_ASSESSED"
+    ],
+    "iso3166_1": [
+      "official alpha-2/alpha-3/numeric code",
+      "NO_ISO_CODE"
+    ]
+  },
+  "seedEntitiesForEditorialReview": [
+    {
+      "id": "DIL-GEO-TW",
+      "name": "Taiwan",
+      "entityType": "DISPUTED_TERRITORY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Do not encode a single universal recognition position."
+    },
+    {
+      "id": "DIL-GEO-XK",
+      "name": "Kosovo",
+      "entityType": "DISPUTED_TERRITORY",
+      "recognitionStatus": "LIMITED_RECOGNITION",
+      "iso3166_1": "No officially assigned ISO 3166-1 alpha-2 code; XK is a user-assigned code, not an official ISO alpha-2 assignment",
+      "note": "Keep XK as an explicitly non-ISO application alias where needed."
+    },
+    {
+      "id": "DIL-GEO-EH",
+      "name": "Western Sahara",
+      "entityType": "DISPUTED_TERRITORY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Political status and administration must be sourced and dated."
+    },
+    {
+      "id": "DIL-GEO-NC",
+      "name": "Northern Cyprus",
+      "entityType": "DE_FACTO_ADMINISTRATION",
+      "recognitionStatus": "NO_WIDESPREAD_RECOGNITION",
+      "iso3166_1": "NO_ISO_CODE",
+      "note": "Do not represent as universally recognized sovereign state."
+    },
+    {
+      "id": "DIL-GEO-SO",
+      "name": "Somaliland",
+      "entityType": "DE_FACTO_ADMINISTRATION",
+      "recognitionStatus": "NO_WIDESPREAD_RECOGNITION",
+      "iso3166_1": "NO_ISO_CODE",
+      "note": "Separate factual administration data from recognition claims."
+    },
+    {
+      "id": "DIL-GEO-CK",
+      "name": "Cook Islands",
+      "entityType": "SELF_GOVERNING_ASSOCIATED_STATE",
+      "recognitionStatus": "NOT_APPLICABLE",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Do not collapse free association into ordinary dependent-territory status."
+    },
+    {
+      "id": "DIL-GEO-NU",
+      "name": "Niue",
+      "entityType": "SELF_GOVERNING_ASSOCIATED_STATE",
+      "recognitionStatus": "NOT_APPLICABLE",
+      "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
+      "note": "Represent constitutional relationship accurately."
+    }
+  ],
+  "recordRequirements": [
+    "stableId",
+    "preferredName",
+    "aliases",
+    "entityType",
+    "isoCodeOrNoIsoCode",
+    "geographicClassification",
+    "recognitionStatus",
+    "controlStatus",
+    "statusSourceUrls",
+    "effectiveDate",
+    "lastReviewedAt",
+    "reviewer",
+    "confidence",
+    "changeHistory"
+  ],
+  "sourcePolicy": {
+    "preferred": [
+      "United Nations and UN M49",
+      "ISO official country-code maintenance agency",
+      "relevant treaty and government documents",
+      "reputable specialist legal/geographic references"
+    ],
+    "prohibited": [
+      "unsourced map labels",
+      "automatically inferred recognition",
+      "user-generated lists treated as legal authority"
+    ]
+  },
+  "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion."
+}
