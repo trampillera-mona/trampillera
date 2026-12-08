@@ -669,6 +669,11 @@ app.get("/api/v1/news/monitor", newsReadCors, asyncRoute(async (req,res) => {
     WHERE i.verification_status='UNVERIFIED'
       AND i.publication_status='DRAFT'
       AND s.monitor_enabled=TRUE
+      AND (
+        s.source_key IN ('defense-news-global','rtcg-arsenal')
+        OR i.title ~* '(defen[cs]e|military|armed forces|air force|aircraft|aerospace|navy|naval|submarine|frigate|warship|missile|air defense|air defence|drone|uncrewed|UAV|radar|munitions|arms deal|procurement|shipbuilding|NATO|KFOR|peacekeeping|fighter|helicopter|tank|artillery|weapons|military industry|defen[cs]e industry|military production|military contract|military aid|military equipment|military exercise|defen[cs]e cooperation|defen[cs]e minister|ministry of defen[cs]e)'
+        OR COALESCE(i.summary,'') ~* '(defen[cs]e|military|armed forces|air force|aircraft|aerospace|navy|naval|submarine|frigate|warship|missile|air defense|air defence|drone|uncrewed|UAV|radar|munitions|arms deal|procurement|shipbuilding|NATO|KFOR|peacekeeping|fighter|helicopter|tank|artillery|weapons|military industry|defen[cs]e industry|military production|military contract|military aid|military equipment|military exercise|defen[cs]e cooperation|defen[cs]e minister|ministry of defen[cs]e)'
+      )
     ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
     LIMIT $1 OFFSET $2
   `,[limit,offset]);
