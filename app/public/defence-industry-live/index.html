@@ -391,7 +391,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .featured-case p{max-width:1000px;color:var(--muted);font-size:12px;margin:7px 0}
 .featured-case .case-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font:10px ui-monospace,monospace;color:var(--cyan)}
 .featured-case .case-note{margin-top:12px;padding:10px 12px;border:1px solid var(--line);background:#0002;color:var(--muted);font-size:10px}
-</style>
+\n.ministry-oversight{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 15px;margin:10px 0 14px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(110deg,#e5b66d12,transparent)}.ministry-oversight b{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--amber)}.ministry-oversight p{margin:5px 0 0;color:var(--muted);font-size:11px}.ministry-oversight a{white-space:nowrap;color:var(--cyan);font:10px ui-monospace,monospace;border:1px solid var(--line);padding:9px 11px;border-radius:4px}.dil-monitor-meta span{display:inline-block}\n@media(max-width:680px){.ministry-oversight{align-items:flex-start;flex-direction:column}.ministry-oversight a{white-space:normal}}\n</style>
 </head>
 <body>
 
@@ -506,7 +506,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </div>
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
 <article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="verifiedNewsStatus">SHARED API</span><button class="tool" id="refreshSharedNews" type="button">REFRESH</button></div></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared editorial API…</div></div><div class="sync-state" id="verifiedNewsSources">APPROVED SOURCES: CHECKING</div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR FROM RIGHTS-APPROVED, ENABLED SOURCES ARE DISPLAYED HERE</div></article>
-<article class="glass ops-panel" style="margin-top:14px;border-left:3px solid var(--amber)"><div class="ops-head"><h3>CENTRAL NEWSROOM · MONITORING / SOURCE REVIEW</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill warn" id="monitorNewsStatus">CONNECTING TO JARVISER</span><button class="tool" id="refreshMonitorNews" type="button">SYNC NOW</button></div></div><div id="monitorNewsItems" class="feed-items"><div class="feed-loading">Reading unverified source material from the central newsroom…</div></div><div class="sync-state" id="monitorNewsUpdated">CENTRAL MONITORING FEED · READ ONLY</div><div class="sync-state">UNVERIFIED / DRAFT ONLY · NO AUTOMATIC PUBLICATION · SOURCE LINKS RETAINED · HUMAN EDITORIAL REVIEW REQUIRED</div></article>
+<article class="glass ops-panel" style="margin-top:14px;border-left:3px solid var(--amber)"><div class="ops-head"><h3>JARVISER MINISTRY · DEFENCE DESK / SOURCE REVIEW</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill warn" id="monitorNewsStatus">CONNECTING TO MINISTRY</span><button class="tool" id="refreshMonitorNews" type="button">SYNC NOW</button></div></div><div class="ministry-oversight"><div><b>MINISTERIAL OVERSIGHT</b><p>Joint journal reconciliation target: 08:00 and 20:00 · Europe/Belgrade. Minister review target: 20:30. These are governance schedule targets; this display does not claim that a scheduled audit has run.</p></div><a href="https://trampillera.onrender.com/control/ministry/" target="_blank" rel="noopener noreferrer">OPEN MINISTRY CONTROL ↗</a></div><div id="monitorNewsItems" class="feed-items"><div class="feed-loading">Reading unverified defence-industry material from the central newsroom…</div></div><div class="sync-state" id="monitorNewsUpdated">CENTRAL MONITORING FEED · READ ONLY</div><div class="sync-state">UNVERIFIED / DRAFT ONLY · JARVISER INTAKE · NO AUTOMATIC PUBLICATION · SOURCE LINKS RETAINED · HUMAN EDITORIAL REVIEW REQUIRED</div></article>
 </section>
 <section class="section" id="balkans">
  <div class="sectionhead"><div><div class="kicker">REGIONAL DESK / SOUTH-EAST EUROPE</div><h2>Balkans News & Industry Desk</h2></div><p>Regional reporting within an international editorial network</p></div>
@@ -841,17 +841,20 @@ function renderSharedNews(host,items,emptyMessage){
 function renderMonitoringNews(host,items,emptyMessage){
  if(!host)return;host.replaceChildren();
  if(!items.length){const empty=document.createElement("div");empty.className="dil-api-empty";empty.textContent=emptyMessage;host.append(empty);return}
- items.forEach(item=>{
+ const ordered=[...items].sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));
+ ordered.forEach(item=>{
   const row=document.createElement("article");row.className="dil-monitor-story";
+  const state=document.createElement("span");state.className="dil-monitor-state";state.textContent="UNVERIFIED · DRAFT";
   const title=document.createElement("a");title.textContent=item.title||"Untitled source item";
   const articleUrl=safeSharedUrl(item.original_url);if(articleUrl!=="#"){title.href=articleUrl;title.target="_blank";title.rel="noopener noreferrer"}
-  const state=document.createElement("span");state.className="dil-monitor-state";state.textContent="UNVERIFIED · DRAFT";
   const summary=document.createElement("p");summary.textContent=plainText(item.summary||"");
   const meta=document.createElement("div");meta.className="dil-monitor-meta";
   const date=item.published_at?new Date(item.published_at):null;
-  const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED";
-  const source=document.createElement("span");source.textContent=item.source_name||"CENTRAL NEWSROOM SOURCE";
-  meta.append(dateLabel,source);
+  const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?"PUBLISHED · "+date.toLocaleString("en-GB",{timeZone:"Europe/Belgrade"})+" · BELGRADE":"PUBLISH DATE NOT PROVIDED";
+  const category=document.createElement("span");category.textContent="DESK · "+String(item.category||"UNCLASSIFIED").replace(/-/g," ").toUpperCase();
+  const source=document.createElement("span");source.textContent="SOURCE · "+(item.source_name||"CENTRAL NEWSROOM");
+  const rights=document.createElement("span");rights.textContent="SOURCE RIGHTS · "+String(item.source_rights_status||"NOT RETURNED").replace(/_/g," ");
+  meta.append(dateLabel,category,source,rights);
   if(item.source_url){const sourceUrl=safeSharedUrl(item.source_url);if(sourceUrl!=="#"){const sourceLink=document.createElement("a");sourceLink.className="dil-monitor-source";sourceLink.href=sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="PUBLISHER ↗";meta.append(sourceLink)}}
   row.append(state,title,summary,meta);host.append(row);
  });
