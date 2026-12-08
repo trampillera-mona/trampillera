@@ -81,7 +81,7 @@ async function loadStatus(){
   byId("published").textContent=i.published_verified??0;
   const sync=data.automaticFeedSync||"UNKNOWN";
   byId("sync").textContent="Collector: "+sync;
-  byId("sync").className=sync==="BEST_EFFORT_WHILE_SERVICE_AWAKE"?"status":"warn";
+  byId("sync").className=sync==="CONTINUOUS"?"status":"warn";
   byId("apiState").textContent="API responded successfully · "+new Date().toLocaleString();
  }catch(error){
   byId("apiState").textContent="Live API unavailable: "+error.message+". The staffing model remains available; no live status is being fabricated.";
