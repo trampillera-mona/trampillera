@@ -14,6 +14,7 @@ test("Ministry API routes are behind the existing administrator guard", () => {
     'app.get("/api/control/ministry/work-orders"',
     'app.post("/api/control/ministry/staff-role-assignments"',
     'app.post("/api/control/ministry/work-orders"',
+    'app.post("/api/control/ministry/work-orders/:id/assign"',
     'app.post("/api/control/ministry/work-orders/:id/status"'
   ]) assert.ok(guard >= 0 && server.indexOf(route) > guard, route + " must be admin protected");
 });
@@ -35,6 +36,7 @@ test("Ministry work orders are role-queue first and direct assignment requires a
 
 test("work-order state transitions are explicit and do not imply news publication", () => {
   assert.match(server, /QUEUED:\["ASSIGNED","HOLD","CANCELLED"\]/);
+  assert.match(server, /Only queued or held work orders can be assigned/);
   assert.match(server, /SUBMITTED:\["VERIFIED","REJECTED","HOLD"\]/);
   assert.match(server, /VERIFIED:\[\],CANCELLED:\[\]/);
   assert.match(server, /Task state is separate from news verification and publication approval/);
