@@ -1,3 +1,3 @@
 # Legacy source preservation
 
-The original user-supplied file `deepseek_html_20260710_ceb0b3 (4).html` (WELLA Black Hole Video Engine / AI Cinema Studio) remains unchanged in the user's ChatGPT Library. It is not overwritten by the AQUARELLE foundation page. This placeholder exists so the legacy path is reserved; copy the exact source here only after byte-for-byte verification.
+The original user-supplied WELLA Black Hole Video Engine / AI Cinema Studio source is preserved at `wella-video-engine-v2-original.html` in this directory. The AQUARELLE Studio foundation does not overwrite or replace it. The legacy file is retained for reference and selective future migration; its browser-side canvas renderer must not be represented as a connected generative AI provider.
