@@ -15,7 +15,7 @@
 <div class="top"><div class="wrap">TRAMPILLERA MEDIA / DEFENCE INDUSTRY LIVE · SOURCE-LED GEOGRAPHIC INDEX</div></div>
 <header class="wrap mast"><div class="brand">DEFENCE INDUSTRY LIVE<small>GLOBAL GEOGRAPHIC REGISTER · M49 + DIL REVIEW QUEUE</small></div><a class="back" href="/defence-industry-live/regions/">← REGIONAL INTELLIGENCE</a></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">02 / GLOBAL COUNTRY-OR-AREA INDEX</div><h1>One geographic index.<br>Separate legal questions.</h1><p>The register imports the current United Nations Statistics Division M49 country-or-area table as a geographic and statistical reference. DIL supplementary entities are held in a separate editorial review queue. Neither inclusion in M49 nor an internal DIL ID establishes statehood, sovereignty or recognition.</p></section>
+<section class="hero"><div class="eyebrow">02 / GLOBAL GEOGRAPHIC & OPERATIONAL INDEX</div><h1>One index.<br>Different recognition frameworks.</h1><p>DIL maintains its own operational entity policy alongside external geographic references. UN M49 is one statistical cross-reference, not a gatekeeper for DIL indexing or client access. DIL may accept self-declared authorities and functioning administrations for platform and commercial workflows while keeping external recognition positions and transaction-specific legal checks separate.</p></section>
 <section class="panel">
 <h2>UN M49 country-or-area register</h2><p class="sub">Official source snapshot · English table · every record awaits editorial review</p>
 <div class="metrics">
@@ -34,12 +34,12 @@
 <p class="sub" style="margin-top:12px">Source: <a href="https://unstats.un.org/unsd/methodology/m49/overview/" target="_blank" rel="noopener">United Nations Statistics Division — M49</a>. Records: <span id="sourceLabel">pending source validation</span>.</p>
 </section>
 <section class="panel">
-<h2>DIL supplementary entity review queue</h2><p class="sub">Additional geographic or political entities not represented as separate entries in the current M49 country-or-area table. These are editorial review candidates, not a declaration of legal status.</p>
-<div class="tablewrap"><table><thead><tr><th>DIL ID</th><th>ENTITY</th><th>ISO MAPPING</th><th>EDITORIAL STATE</th></tr></thead><tbody id="supplementRows"><tr><td colspan="4" class="muted">Loading review candidates…</td></tr></tbody></table></div>
-<div class="callout">Supplementary candidates are kept separate from the UN source register. A DIL internal identifier is a research index only. Recognition, administration, control and legal status require separately sourced, dated assessments before any status label is published.</div>
+<h2>DIL operational entity register</h2><p class="sub">Entities not represented as separate entries in the current M49 country-or-area table, plus DIL's own operational standing and client-facing service scope.</p>
+<div class="tablewrap"><table><thead><tr><th>DIL ID</th><th>ENTITY</th><th>ISO MAPPING</th><th>DIL OPERATIONAL STANDING</th><th>GOVERNANCE / REVIEW</th></tr></thead><tbody id="supplementRows"><tr><td colspan="4" class="muted">Loading review candidates…</td></tr></tbody></table></div>
+<div class="callout">DIL operational standing is a platform decision, not diplomatic recognition. Kosovo is accepted as a separately indexed operational entity for research, discovery, communications and ordinary commercial workflow intake. This does not waive mandatory sanctions, export controls, legally required KYC/AML, contractual authority or transaction-specific documentation. Client-specific acceptance or restrictions must be labelled as that client's policy.</div>
 </section>
 </main>
-<footer class="footer"><div class="wrap">DIL GEOGRAPHIC REGISTER · SOURCE SNAPSHOT + EDITORIAL REVIEW QUEUE · NO AUTOMATIC RECOGNITION CLAIMS · HUMAN REVIEW REQUIRED</div></footer>
+<footer class="footer"><div class="wrap">DIL GEOGRAPHIC REGISTER · SOURCE SNAPSHOT + DIL OPERATIONAL POLICY · CLIENT PREFERENCES · LEGAL CHECKS WHERE REQUIRED</div></footer>
 <script>
 const PAGE_SIZE=50;
 const rows=document.getElementById("m49Rows");
@@ -114,12 +114,12 @@ async function loadSupplementary(){
     target.replaceChildren();
     for(const entity of candidates){
       const tr=document.createElement("tr");
-      tr.append(cell(entity.id),cell(entity.name),cell(entity.iso3166_1),cell("PENDING EDITORIAL REVIEW"));
+      tr.append(cell(entity.id),cell(entity.name),cell(entity.iso3166_1),cell(entity.operationalStanding||"PENDING_DIL_REVIEW"),cell(entity.governanceEvidence||entity.reviewState||"PENDING EDITORIAL REVIEW"));
       target.append(tr);
     }
-    if(!candidates.length) target.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="4" class="muted">No supplementary candidates registered.</td>'}));
+    if(!candidates.length) target.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="5" class="muted">No supplementary candidates registered.</td>'}));
   }catch(error){
-    target.innerHTML='<tr><td colspan="4" class="error">Review queue unavailable: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';
+    target.innerHTML='<tr><td colspan="5" class="error">Review queue unavailable: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';
   }
 }
 regionFilter.addEventListener("change",()=>{visible=PAGE_SIZE;render();});
