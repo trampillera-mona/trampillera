@@ -56,6 +56,21 @@ test("static manifest loader rejects activation through a file edit", async () =
   }
 });
 
+test("static manifest loader rejects duplicate stable core keys", async () => {
+  const source = JSON.parse(await readFile(path.join(manifestDir,"rima.serendipity.json"),"utf8"));
+  const temp = await mkdtemp(path.join(os.tmpdir(),"fmcia-duplicate-"));
+  try {
+    await writeFile(path.join(temp,"rima-a.json"),JSON.stringify(source));
+    await writeFile(path.join(temp,"rima-b.json"),JSON.stringify(source));
+    await assert.rejects(
+      loadProposedCoreManifests({manifestDir:temp}),
+      /Duplicate core key: rima.serendipity/
+    );
+  } finally {
+    await rm(temp,{recursive:true,force:true});
+  }
+});
+
 test("Control Plane exposes the registry only after administrator middleware", async () => {
   const server = await readFile(path.join(root,"app/server.js"),"utf8");
   const desk = await readFile(path.join(root,"app/public/control/index.html"),"utf8");
