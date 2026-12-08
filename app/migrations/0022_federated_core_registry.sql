@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS federated_core_registry (
   retired_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (lifecycle <> 'RETIRED' OR retired_at IS NOT NULL)
+  CHECK ((lifecycle='RETIRED')=(retired_at IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS federated_core_registry_lifecycle_idx
   ON federated_core_registry(lifecycle,core_type,core_key);
@@ -43,7 +43,8 @@ CREATE TABLE IF NOT EXISTS federated_core_trust_keys (
   revoked_at TIMESTAMPTZ,
   revoked_by TEXT,
   CHECK (valid_until>valid_from),
-  CHECK ((status='REVOKED')=(revoked_at IS NOT NULL))
+  CHECK ((status='REVOKED')=(revoked_at IS NOT NULL)),
+  UNIQUE(key_id,core_key)
 );
 CREATE INDEX IF NOT EXISTS federated_core_trust_keys_core_status_idx
   ON federated_core_trust_keys(core_key,status,valid_until);
@@ -53,7 +54,7 @@ CREATE TABLE IF NOT EXISTS federated_core_instances (
   core_key TEXT NOT NULL REFERENCES federated_core_registry(core_key) ON DELETE RESTRICT,
   runtime_version TEXT NOT NULL CHECK (length(btrim(runtime_version)) BETWEEN 1 AND 40),
   environment TEXT NOT NULL CHECK (environment IN ('LOCAL','EDGE','STAGING','PRODUCTION')),
-  current_key_id TEXT REFERENCES federated_core_trust_keys(key_id) ON DELETE RESTRICT,
+  current_key_id TEXT,
   lifecycle TEXT NOT NULL DEFAULT 'REGISTERED'
     CHECK (lifecycle IN ('REGISTERED','CONFIGURED','ENABLED','HEALTHY','DEGRADED','FAILED','DISABLED','RETIRED')),
   last_sequence BIGINT NOT NULL DEFAULT 0 CHECK (last_sequence>=0),
@@ -65,16 +66,18 @@ CREATE TABLE IF NOT EXISTS federated_core_instances (
   registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   revoked_at TIMESTAMPTZ,
-  CHECK (active_jobs<=max_concurrent_jobs)
+  CHECK (active_jobs<=max_concurrent_jobs),
+  FOREIGN KEY(current_key_id,core_key) REFERENCES federated_core_trust_keys(key_id,core_key) ON DELETE RESTRICT,
+  UNIQUE(instance_id,core_key)
 );
 CREATE INDEX IF NOT EXISTS federated_core_instances_core_lifecycle_idx
   ON federated_core_instances(core_key,lifecycle,environment);
 
 CREATE TABLE IF NOT EXISTS federated_core_runtime_heartbeats (
   id BIGSERIAL PRIMARY KEY,
-  instance_id TEXT NOT NULL REFERENCES federated_core_instances(instance_id) ON DELETE RESTRICT,
+  instance_id TEXT NOT NULL,
   core_key TEXT NOT NULL REFERENCES federated_core_registry(core_key) ON DELETE RESTRICT,
-  key_id TEXT NOT NULL REFERENCES federated_core_trust_keys(key_id) ON DELETE RESTRICT,
+  key_id TEXT NOT NULL,
   sequence BIGINT NOT NULL CHECK (sequence>0),
   lifecycle TEXT NOT NULL CHECK (lifecycle IN ('ENABLED','HEALTHY','DEGRADED','FAILED','DISABLED')),
   health_status TEXT NOT NULL CHECK (health_status IN ('PASS','DEGRADED','FAIL','UNKNOWN')),
@@ -84,6 +87,8 @@ CREATE TABLE IF NOT EXISTS federated_core_runtime_heartbeats (
   payload_sha256 TEXT NOT NULL CHECK (payload_sha256 ~ '^[a-f0-9]{64}$'),
   received_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE(instance_id,sequence),
+  FOREIGN KEY(instance_id,core_key) REFERENCES federated_core_instances(instance_id,core_key) ON DELETE RESTRICT,
+  FOREIGN KEY(key_id,core_key) REFERENCES federated_core_trust_keys(key_id,core_key) ON DELETE RESTRICT,
   CHECK (valid_until>observed_at)
 );
 CREATE INDEX IF NOT EXISTS federated_core_runtime_heartbeats_latest_idx
@@ -100,7 +105,8 @@ CREATE TABLE IF NOT EXISTS federated_core_lifecycle_events (
   attestation_verified BOOLEAN NOT NULL DEFAULT FALSE,
   reason TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (actor_kind<>'OPERATOR' OR approval_ref IS NOT NULL),
+  CHECK (actor_kind<>'OPERATOR' OR length(btrim(approval_ref))>=4),
+  CHECK ((from_state IS NULL AND to_state='PROPOSED') OR (from_state IS NOT NULL AND to_state<>'PROPOSED')),
   CHECK (to_state NOT IN ('HEALTHY','DEGRADED','FAILED') OR (actor_kind='SYSTEM_HEALTH_MONITOR' AND attestation_verified=TRUE)),
   CHECK (actor_kind<>'CORE_INSTANCE')
 );
