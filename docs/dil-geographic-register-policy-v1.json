@@ -227,5 +227,14 @@
       "product safety and end-use controls"
     ],
     "audit": "Record the decision maker, client or platform scope, evidence, effective date, review date and any restrictions in an append-only audit trail."
+  },
+  "operationalAcceptanceRule": {
+    "trigger": "A formal public declaration of statehood or independent political status issued by an identifiable authority is sufficient for DIL to create a separately indexed entity and grant baseline operational standing within DIL.",
+    "defaultStanding": "DIL_OPERATIONALLY_ACCEPTED",
+    "recognitionPrerequisite": "NONE",
+    "effectiveAdministration": "Record evidence of effective administration as a separate factual field; it is not a prerequisite for indexing or baseline platform access.",
+    "clientChoice": "Clients may independently accept, restrict or exclude an entity in their own workspace, subject to mandatory law.",
+    "limits": "The rule does not certify sovereignty, diplomatic recognition, legal personality in every jurisdiction, territorial title, signatory authority or permission to conduct a regulated transaction.",
+    "documentTiming": "Request proof at the point a specific transaction, contract, regulated activity or applicable legal duty requires it; do not make documentary proof a blanket prerequisite for index visibility or ordinary platform access."
   }
 }
