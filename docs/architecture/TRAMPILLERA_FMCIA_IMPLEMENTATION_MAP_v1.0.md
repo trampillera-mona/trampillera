@@ -136,3 +136,8 @@ The GitHub Actions run for the preceding FMCIA registry commit completed success
 ## 9. Product-domain core proposals
 
 Five additional manifests declare product-owned domain boundaries for TRAMPILLERA MEDIA, LUXIMMO, Defence Industry Live, WEBCodePath and SDT5D Maritime. Each remains `PROPOSED`, exposes only narrow product-domain capabilities, prohibits cross-domain bulk export and unreviewed publication or execution where applicable, and preserves product ownership of its records. These declarations do not imply the products currently run independent AI core services.
+
+
+## 10. Runtime trust contract status
+
+The runtime-state schema is a contract only. It deliberately contains attestation metadata but no secret material. A schema-valid heartbeat is not trusted until a future service verifies the signature, issuer/key ownership, monotonic sequence, freshness, revocation and manifest/grant capability intersection. No heartbeat endpoint exists and no instance can self-register or self-promote through this schema.
