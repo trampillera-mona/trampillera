@@ -747,7 +747,7 @@ function recentUniqueItems(items){
   const title=String(item.title||"").trim();
   if(!title||!Number.isFinite(published)||published<cutoff||published>now)return;
   const link=safeHttps(item.link||"");
-  const key=link!=="#"?link.split("#")[0].replace(/\\/$/,""):title.toLowerCase().replace(/\\s+/g," ");
+  const key=link!=="#"?link.split("#")[0]:title.toLowerCase();
   if(!unique.has(key))unique.set(key,item);
  });
  return [...unique.values()].sort((a,b)=>Date.parse(b.pubDate||b.date)-Date.parse(a.pubDate||a.date)).slice(0,8);
