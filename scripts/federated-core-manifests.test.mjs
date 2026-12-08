@@ -90,4 +90,7 @@ test("Control Plane exposes the registry only after administrator middleware", a
   assert.match(desk,/FMCIA target topology/);
   assert.match(desk,/LOGICAL LAYERS AND INTENDED BOUNDARIES|Logical layers and intended boundaries/);
   assert.match(desk,/PROVIDER\/MODEL POOL IS A SEPARATE LOWER-LEVEL ADAPTER|Provider\/model pool is a separate lower-level adapter/);
+  assert.match(desk,/Lifecycle authority matrix/);
+  assert.match(desk,/A core instance cannot change its own lifecycle/);
+  assert.match(desk,/NO ACTIVATION CONTROLS/);
 });
