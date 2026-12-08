@@ -11,7 +11,7 @@ Every core has a stable manifest identity (`metadata.key`). Every deployed insta
 - Service identity: who is calling and which target/capabilities it has been granted.
 - Runtime state: short-lived observation; never a permission grant.
 
-No secret, bearer token or private key belongs in a manifest or runtime-state document. Runtime instances sign attestations with their private Ed25519 key; the platform stores only trusted public keys.
+No secret, bearer token or private key belongs in a manifest or runtime-state document. Runtime instances sign attestations with their private Ed25519 key; the platform stores only trusted public keys. A trust record binds each key to one core, allowed environments, an explicit capability set, validity window, approval actor and revocation state.
 
 ## 2. Runtime heartbeat contract
 
