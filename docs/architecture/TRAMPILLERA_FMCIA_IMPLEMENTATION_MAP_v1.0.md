@@ -79,10 +79,17 @@ Keep FMCIA v1.0 and the manifest schema as the target contract. Complete reposit
 Implement a registry service over declarative manifests. Validate each manifest against JSON Schema; enforce unique stable keys and semantic versions; store lifecycle, owner, capabilities, dependencies, interfaces, policy references and audit metadata. Expose authenticated read-only inspection first. Manifest self-registration must never grant executable permissions.
 
 ### Phase 2 — Capability and policy resolver
-Resolve requested capabilities to eligible cores using declared capability, lifecycle, compatibility and policy. Reject unknown, disabled, incompatible or unauthorized cores. Record route selection/rejection reasons. Keep provider/model selection as a separate downstream decision.
+- **Pure policy resolver added on this feature branch:** matches declared capabilities, requires a HEALTHY runtime state, explicit caller core grants, explicit capability grants and all manifest-required permissions; returns candidate and rejection reasons without executing work.
+- Runtime state is supplied as a trusted internal input; it is not accepted from public request payloads. The current static registry supplies PROPOSED declarations only, so no core is presently dispatchable.
+- Unit tests cover proposed-core rejection, missing grants, missing permissions, disabled state and positive policy resolution under an injected HEALTHY test state.
+- Remaining work: connect a separately governed runtime-state source and a least-privilege service identity before any real routing.
 
 ### Phase 3 — Core-to-core bridge
-Define versioned request/response/event envelopes. Require caller identity, capability, correlation ID, deadline, data classification and idempotency for mutations. Validate permissions at the receiver. Start with read-only calls and contract tests; no arbitrary shell, filesystem or external side-effect tools.
+- **Contract and receiver authorization primitives added on this feature branch:** versioned envelopes, message type, sender/target core keys, capability, correlation ID, deadline, data classification, operation and bounded payload; mutations require an idempotency key.
+- Receiver-side checks verify target identity, HEALTHY receiver state, declared capability, sender identity, target grant, capability grant and separate mutation grant. Restricted data requires an explicit grant.
+- Authorization returns `AUTHORIZED_FOR_RECEIVER_REVIEW`; it does not invoke a worker or execute the payload.
+- Unit tests cover malformed/missing metadata, mutation idempotency, sender/receiver mismatch, restricted data and no-execution semantics.
+- Remaining work: add authenticated transport, trusted service identities, replay protection, durable audit and contract-level integration tests.
 
 ### Phase 4 — Memory and evidence fabric
 Expose scoped retrieval adapters over existing knowledge/evidence records. Preserve source, ownership, classification, rights, freshness and retention metadata. Do not create unrestricted shared memory or duplicate private domain records.
@@ -119,3 +126,8 @@ Add health probes distinguishing CONFIGURED, ENABLED, HEALTHY, DEGRADED and FAIL
 ## 7. Preservation and rollback
 
 This feature branch now includes documentation, declarative manifests, a read-only registry loader/API, an authenticated Control Plane view and automated tests. It does not alter database schema, credentials, employee records, service configuration or deployment settings. Runtime phases must proceed on a dedicated feature branch, each with isolated tests and a rollback path. Existing JARVISER, evidence, provider, product and DIL components remain intact.
+
+
+## 8. Latest branch verification
+
+The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The next commit adds policy/bridge modules and their tests; its own workflow run must complete before those changes are considered verified.
