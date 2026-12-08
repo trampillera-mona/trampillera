@@ -168,45 +168,7 @@ DROP TRIGGER IF EXISTS federated_core_heartbeats_append_only ON federated_core_r
 CREATE TRIGGER federated_core_heartbeats_append_only
   BEFORE UPDATE OR DELETE ON federated_core_runtime_heartbeats
   FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_lifecycle_append_only ON federated_core_lifecycle_events;
-CREATE TRIGGER federated_core_lifecycle_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_lifecycle_events
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_trust_events_append_only ON federated_core_trust_key_events;
-CREATE TRIGGER federated_core_trust_events_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_trust_key_events
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_message_audit_append_only ON federated_core_message_audit;
-CREATE TRIGGER federated_core_message_audit_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_message_audit
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (operation<>'MUTATION' OR idempotency_key_sha256 IS NOT NULL)
-);
-CREATE INDEX IF NOT EXISTS federated_core_message_audit_correlation_idx
-  ON federated_core_message_audit(correlation_id,created_at);
-CREATE INDEX IF NOT EXISTS federated_core_message_audit_sender_idx
-  ON federated_core_message_audit(sender_core_key,created_at DESC);
-CREATE UNIQUE INDEX IF NOT EXISTS federated_core_message_audit_idempotency_idx
-  ON federated_core_message_audit(sender_core_key,target_core_key,capability,idempotency_key_sha256)
-  WHERE idempotency_key_sha256 IS NOT NULL AND decision='AUTHORIZED_FOR_RECEIVER_REVIEW';
-
--- Append-only evidence and audit records. Corrections are new events, never edits.
-CREATE OR REPLACE FUNCTION prevent_federated_core_audit_mutation()
-RETURNS TRIGGER AS $$
-BEGIN
-  RAISE EXCEPTION 'FMCIA audit records are append-only: % on % is prohibited', TG_OP, TG_TABLE_NAME;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS federated_core_heartbeats_append_only ON federated_core_runtime_heartbeats;
-CREATE TRIGGER federated_core_heartbeats_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_runtime_heartbeats
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
+DROP TRIGGER IF EXISTS federated_core_runtime_heartbeats_truncate_append_only ON federated_core_runtime_heartbeats;
 CREATE TRIGGER federated_core_runtime_heartbeats_truncate_append_only
   BEFORE TRUNCATE ON federated_core_runtime_heartbeats
   FOR EACH STATEMENT EXECUTE FUNCTION prevent_federated_core_audit_mutation();
@@ -215,6 +177,7 @@ DROP TRIGGER IF EXISTS federated_core_lifecycle_append_only ON federated_core_li
 CREATE TRIGGER federated_core_lifecycle_append_only
   BEFORE UPDATE OR DELETE ON federated_core_lifecycle_events
   FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
+DROP TRIGGER IF EXISTS federated_core_lifecycle_events_truncate_append_only ON federated_core_lifecycle_events;
 CREATE TRIGGER federated_core_lifecycle_events_truncate_append_only
   BEFORE TRUNCATE ON federated_core_lifecycle_events
   FOR EACH STATEMENT EXECUTE FUNCTION prevent_federated_core_audit_mutation();
@@ -223,6 +186,7 @@ DROP TRIGGER IF EXISTS federated_core_trust_events_append_only ON federated_core
 CREATE TRIGGER federated_core_trust_events_append_only
   BEFORE UPDATE OR DELETE ON federated_core_trust_key_events
   FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
+DROP TRIGGER IF EXISTS federated_core_trust_key_events_truncate_append_only ON federated_core_trust_key_events;
 CREATE TRIGGER federated_core_trust_key_events_truncate_append_only
   BEFORE TRUNCATE ON federated_core_trust_key_events
   FOR EACH STATEMENT EXECUTE FUNCTION prevent_federated_core_audit_mutation();
@@ -231,42 +195,11 @@ DROP TRIGGER IF EXISTS federated_core_message_audit_append_only ON federated_cor
 CREATE TRIGGER federated_core_message_audit_append_only
   BEFORE UPDATE OR DELETE ON federated_core_message_audit
   FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
+DROP TRIGGER IF EXISTS federated_core_message_audit_truncate_append_only ON federated_core_message_audit;
 CREATE TRIGGER federated_core_message_audit_truncate_append_only
   BEFORE TRUNCATE ON federated_core_message_audit
   FOR EACH STATEMENT EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (operation<>'MUTATION' OR idempotency_key_sha256 IS NOT NULL)
-);
-CREATE INDEX IF NOT EXISTS federated_core_message_audit_correlation_idx
-  ON federated_core_message_audit(correlation_id,created_at);
-CREATE INDEX IF NOT EXISTS federated_core_message_audit_sender_idx
-  ON federated_core_message_audit(sender_core_key,created_at DESC);
 
--- Append-only evidence and audit records. Corrections are new events, never edits.
-CREATE OR REPLACE FUNCTION prevent_federated_core_audit_mutation()
-RETURNS TRIGGER AS $$
-BEGIN
-  RAISE EXCEPTION 'FMCIA audit records are append-only: % on % is prohibited', TG_OP, TG_TABLE_NAME;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS federated_core_heartbeats_append_only ON federated_core_runtime_heartbeats;
-CREATE TRIGGER federated_core_heartbeats_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_runtime_heartbeats
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_lifecycle_append_only ON federated_core_lifecycle_events;
-CREATE TRIGGER federated_core_lifecycle_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_lifecycle_events
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_trust_events_append_only ON federated_core_trust_key_events;
-CREATE TRIGGER federated_core_trust_events_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_trust_key_events
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
-
-DROP TRIGGER IF EXISTS federated_core_message_audit_append_only ON federated_core_message_audit;
-CREATE TRIGGER federated_core_message_audit_append_only
-  BEFORE UPDATE OR DELETE ON federated_core_message_audit
-  FOR EACH ROW EXECUTE FUNCTION prevent_federated_core_audit_mutation();
+CREATE UNIQUE INDEX IF NOT EXISTS federated_core_message_audit_idempotency_idx
+  ON federated_core_message_audit(sender_core_key,target_core_key,capability,idempotency_key_sha256)
+  WHERE idempotency_key_sha256 IS NOT NULL AND decision='AUTHORIZED_FOR_RECEIVER_REVIEW';
