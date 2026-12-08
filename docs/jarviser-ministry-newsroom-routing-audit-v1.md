@@ -418,4 +418,13 @@ The organization uses bounded exceptions rather than rigid all-or-nothing workfl
 
 ## 15. Organizational implementation boundary
 
-This hierarchy and remit map are the proposed governance model for implementation. They do not create real staff identities, appoint agents, grant credentials, or activate new application feeds. The existing Ministry's 170 modeled positions, where present in the interface, remain role/position capacity models until linked to registered identities and verified assignments. Implementation should first add a versioned organization registry and role/permission map in a testable branch, then expose read-only structure and vacancies in the Ministry UI, then add assignment workflows and continuity controls. Production activation remains subject to operator authorization and test evidence.
+The hierarchy and remit map are the proposed governance model. Phase 1 now has an executable implementation in this branch:
+- Versioned SQL migration `0021_ministry_organization_and_work_queue.sql` seeds 29 organizational units and 19 role queues, all in REGISTERED state.
+- The migration creates explicit employee-to-role assignments, role-queue work orders, and append-only work-order event history.
+- Authenticated administrator APIs expose the registry, create role-queue tasks, register staff-to-role assignments, explicitly assign queued tasks to qualified staff, and enforce bounded task-state transitions.
+- The Ministry dashboard renders the registry, vacancies, role queues, and a role-queue task creation desk.
+- CI tests cover route authorization, no invented staff, role-matched assignment, invalid state transitions, event immutability, catalogue seeds and dashboard script syntax.
+
+This implementation does not create real staff identities, appoint agents, grant application permissions, activate feeds, or activate the twice-daily journal audits. The existing 170 modeled positions remain a separate legacy staffing plan until explicitly reconciled with the new registry. The new 29-unit/19-role catalogue is not a claim that the 170 model positions have been migrated or filled.
+
+The branch and PR are not production. No production database migration, Render service configuration, or deployment is performed by these commits. The next implementation stages are: employee-facing work-order execution with scoped permissions; independent review-gate workflows; scheduled journal reconciliation with durable run records and missed-run handling; and controlled application subscriptions/routing. Each stage must be tested in CI and an isolated environment before any operator-authorized production activation.
