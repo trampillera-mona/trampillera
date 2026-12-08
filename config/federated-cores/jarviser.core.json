@@ -1,0 +1,76 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "jarviser.coordination",
+    "name": "JARVISER CORE",
+    "version": "0.1.0",
+    "coreType": "COORDINATION",
+    "owner": "TRAMPILLERA Platform Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Coordinate intent decomposition, capability routing, task lifecycle, delegated work and audit correlation without overriding specialist ownership or Operator authority.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "task.plan",
+      "core.route",
+      "policy.check",
+      "workflow.coordinate",
+      "audit.correlate"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "credential.rotate",
+        "permission.escalate",
+        "production.release",
+        "unapproved.external_mutation"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "EXECUTION_LEDGER",
+        "OPERATOR_POLICY"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Caller identity and capability are checked before routing",
+        "Every delegated task carries a correlation ID",
+        "Operator-only actions are rejected by policy"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}
