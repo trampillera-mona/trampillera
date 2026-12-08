@@ -1,0 +1,75 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "security.policy",
+    "name": "SECURITY CORE",
+    "version": "0.1.0",
+    "coreType": "SECURITY",
+    "owner": "TRAMPILLERA Security Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Evaluate identity, capability scope, policy constraints and security events for federated core interactions.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "identity.scope.read",
+      "policy.evaluate",
+      "security.event.record",
+      "capability.authorize"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "self.grant.privilege",
+        "disable.audit",
+        "secret.disclose",
+        "credential.rotate"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "OPERATOR_POLICY",
+        "EXECUTION_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Authorization is evaluated at the receiving core",
+        "Denied actions are auditable",
+        "The core cannot grant itself new privileges"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}

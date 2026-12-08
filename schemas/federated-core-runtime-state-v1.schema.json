@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.io/schemas/federated-core-runtime-state-v1.schema.json",
+  "title": "TRAMPILLERA FMCIA Core Runtime State v1",
+  "description": "A signed, short-lived runtime heartbeat/status record. This contract does not register or activate a core by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec",
+    "attestation"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "trampillera.io/core-runtime/v1"
+    },
+    "kind": {
+      "const": "FederatedCoreRuntimeState"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coreKey",
+        "instanceId",
+        "runtimeVersion",
+        "environment",
+        "issuerId",
+        "sequence"
+      ],
+      "properties": {
+        "coreKey": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$",
+          "maxLength": 128
+        },
+        "instanceId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{7,127}$"
+        },
+        "runtimeVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "environment": {
+          "enum": [
+            "LOCAL",
+            "EDGE",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "issuerId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifecycle",
+        "health",
+        "observedAt",
+        "validUntil",
+        "capabilities"
+      ],
+      "properties": {
+        "lifecycle": {
+          "enum": [
+            "REGISTERED",
+            "CONFIGURED",
+            "ENABLED",
+            "HEALTHY",
+            "DEGRADED",
+            "FAILED",
+            "DISABLED",
+            "RETIRED"
+          ]
+        },
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checks"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "PASS",
+                "DEGRADED",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "status",
+                  "checkedAt"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "status": {
+                    "enum": [
+                      "PASS",
+                      "DEGRADED",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "checkedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$"
+          },
+          "minItems": 1
+        },
+        "resourceUsage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "activeJobs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxConcurrentJobs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memoryBytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpuMillis": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "keyId",
+        "signature"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "keyId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      }
+    }
+  }
+}

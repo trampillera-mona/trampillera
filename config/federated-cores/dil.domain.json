@@ -1,0 +1,77 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "dil.domain",
+    "name": "DEFENCE INDUSTRY LIVE DOMAIN CORE",
+    "version": "0.1.0",
+    "coreType": "DOMAIN",
+    "owner": "DIL Editorial and Research Governance",
+    "description": "Proposed product-domain core declaration. Not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Analyze public defence-industry company, procurement, industrial-capacity and regional economic information for editorial and B2B context without operational combat optimization.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "dil.public.source.read",
+      "dil.industry.profile.analyze",
+      "dil.region.sector.compare",
+      "dil.procurement.context.read"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "targeting.optimize",
+        "lethality.rank",
+        "weapon.employment.plan",
+        "classified.data.ingest",
+        "publish.without.editorial.review"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "PRODUCT_DOMAIN",
+        "SHARED_INDEX",
+        "EVIDENCE_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Only public and rights-permitted sources enter retrieval",
+        "Comparisons remain industrial and non-operational",
+        "Country recognition and statistical taxonomy are not conflated"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "DIL.DOMAIN"
+    }
+  }
+}

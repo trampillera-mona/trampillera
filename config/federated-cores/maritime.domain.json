@@ -1,0 +1,76 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "maritime.domain",
+    "name": "SDT5D MARITIME DOMAIN CORE",
+    "version": "0.1.0",
+    "coreType": "DOMAIN",
+    "owner": "SDT5D Maritime Governance",
+    "description": "Proposed product-domain core declaration. Not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Synthesize public maritime, ocean-environment, port-infrastructure and geospatial context with explicit source provenance and temporal validity.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "maritime.public.source.read",
+      "maritime.environment.analyze",
+      "maritime.port.infrastructure.read",
+      "maritime.geospatial.context.synthesize"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "classified.data.ingest",
+        "weapon.employment.plan",
+        "targeting.optimize",
+        "publish.unverified.alert"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "PRODUCT_DOMAIN",
+        "SHARED_INDEX",
+        "EVIDENCE_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Environmental and infrastructure observations include timestamps and source provenance",
+        "Public context is distinguished from operational command data",
+        "Unverified observations are never promoted to confirmed events automatically"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "MARITIME.DOMAIN"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "olamaq.execution",
+    "name": "OLAMAQ",
+    "version": "0.1.0",
+    "coreType": "EXECUTION",
+    "owner": "TRAMPILLERA Infrastructure Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Provide bounded compute, local and edge execution adapters, resource inventory, memory/storage adapters and resource accounting.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "resource.inventory.read",
+      "runtime.health.read",
+      "compute.request.plan",
+      "storage.adapter.read"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "grant.permission",
+        "credential.manage",
+        "budget.expand",
+        "unapproved.external_mutation"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "EXECUTION_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Health results identify the exact checked dependency",
+        "Resource requests respect declared budgets",
+        "No permission or budget escalation is possible"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}
