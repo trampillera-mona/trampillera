@@ -128,7 +128,7 @@ jobs:
           echo "CI: verify Ministry organizational registry and protected role queue"
           MINISTRY_UNAUTH_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/control/ministry/registry)
           test "$MINISTRY_UNAUTH_STATUS" = "401"
-          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/ministry/registry | jq -e '.summary.role_queues == 19 and .summary.active_employee_accounts == 0 and .summary.active_role_assignments == 0 and .staffAssignments == [] and .safeguards.staffIdentitiesInvented == false'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/ministry/registry | jq -e '.summary.units == 29 and .summary.role_queues == 19 and .summary.active_employee_accounts == 0 and .summary.active_role_assignments == 0 and .staffAssignments == [] and .safeguards.staffIdentitiesInvented == false'
           MINISTRY_TASK=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"title":"CI Ministry role queue test","description":"Verify that a work order waits for an explicitly registered role assignee.","unitKey":"defence-security","roleKey":"researcher","priority":"NORMAL"}' http://127.0.0.1:3000/api/control/ministry/work-orders)
           MINISTRY_TASK_ID=$(printf '%s' "$MINISTRY_TASK" | jq -r '.item.id')
           printf '%s' "$MINISTRY_TASK" | jq -e '.item.status == "QUEUED" and .item.assigned_employee_id == null'
