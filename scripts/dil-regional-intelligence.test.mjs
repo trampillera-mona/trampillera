@@ -136,6 +136,9 @@ test("DIL operational entity policy accepts Kosovo independently of external rec
   assert.ok(kosovo.scope.includes("ordinary commercial workflow intake"));
   assert.match(kosovo.legalBoundary, /Transaction-specific documents and mandatory legal restrictions remain applicable/);
   assert.ok(policy.classificationDimensions.operationalStanding.includes("DIL_OPERATIONALLY_ACCEPTED"));
+  assert.equal(policy.operationalAcceptanceRule.defaultStanding, "DIL_OPERATIONALLY_ACCEPTED");
+  assert.equal(policy.operationalAcceptanceRule.recognitionPrerequisite, "NONE");
+  assert.match(policy.operationalAcceptanceRule.documentTiming, /do not make documentary proof a blanket prerequisite/);
   assert.match(policy.clientPolicy.documentThreshold, /applicable law requires/);
   const registerHtml = readFileSync(resolve(root, "app/public/defence-industry-live/regions/register/index.html"), "utf8");
   assert.match(registerHtml, /DIL OPERATIONAL STANDING/);
