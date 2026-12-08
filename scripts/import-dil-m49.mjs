@@ -18,13 +18,25 @@ function cleanCell(value) {
     .trim();
 }
 
+function extractEnglishM49Table(html) {
+  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map((match) => match[1]);
+  const table = tables.find((candidate) => {
+    const header = candidate.match(/<tr\b[^>]*>([\s\S]*?)<\/tr>/i)?.[1] || "";
+    const labels = [...header.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => cleanCell(m[1]));
+    return ["Global Code", "Country or Area", "M49 Code", "ISO-alpha2 Code"].every((label) => labels.includes(label));
+  });
+  if (!table) throw new Error("Could not locate the English UNSD M49 table; source layout may have changed");
+  return table;
+}
+
 /**
- * Parse the official UNSD M49 HTML table into neutral country-or-area records.
+ * Parse only the English UNSD M49 table into neutral country-or-area records.
  * M49 is a statistical geography reference; it does not establish sovereignty.
  */
 export function parseM49Html(html, { snapshotDate = null } = {}) {
   if (typeof html !== "string" || !html.trim()) throw new TypeError("M49 HTML input is required");
-  const rows = [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
+  const table = extractEnglishM49Table(html);
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
   const records = [];
   const seen = new Set();
 
@@ -35,7 +47,7 @@ export function parseM49Html(html, { snapshotDate = null } = {}) {
       intermediateRegionCode, intermediateRegionName, countryOrArea, m49Code,
       isoAlpha2, isoAlpha3, ldc = "", lldc = "", sids = ""] = cells;
     if (!/^\d{3}$/.test(m49Code) || !countryOrArea) continue;
-    if (seen.has(m49Code)) throw new Error(`Duplicate M49 code in source table: ${m49Code}`);
+    if (seen.has(m49Code)) throw new Error(`Duplicate M49 code in English source table: ${m49Code}`);
     seen.add(m49Code);
 
     records.push({
