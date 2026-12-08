@@ -35,7 +35,7 @@ test("Ministry work orders are role-queue first and direct assignment requires a
 });
 
 test("work-order state transitions are explicit and do not imply news publication", () => {
-  assert.match(server, /QUEUED:\["ASSIGNED","HOLD","CANCELLED"\]/);
+  assert.match(server, /QUEUED:\["HOLD","CANCELLED"\]/);
   assert.match(server, /Only queued or held work orders can be assigned/);
   assert.match(server, /SUBMITTED:\["VERIFIED","REJECTED","HOLD"\]/);
   assert.match(server, /VERIFIED:\[\],CANCELLED:\[\]/);
