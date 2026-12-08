@@ -1,0 +1,45 @@
+name: DIL geographic register import
+
+on:
+  push:
+    branches: [feat/dil-regional-industry-intelligence]
+  pull_request:
+    branches: [feat/defence-industry-live-prototype]
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-validate-m49:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Download and import official UNSD M49 snapshot
+        run: |
+          node scripts/import-dil-m49.mjs https://unstats.un.org/unsd/methodology/m49/overview/ /tmp/m49-country-area-register.json
+          jq -e '
+            .recordCount >= 200
+            and (.records | length) == .recordCount
+            and ([.records[].m49.code] | unique | length) == .recordCount
+            and all(.records[];
+              .recognitionStatus == "NOT_ASSESSED"
+              and .controlStatus == "NOT_ASSESSED"
+              and .reviewState == "PENDING_EDITORIAL_REVIEW"
+            )
+          ' /tmp/m49-country-area-register.json
+
+      - name: Preserve imported register as a review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dil-un-m49-country-area-register
+          path: /tmp/m49-country-area-register.json
+          if-no-files-found: error
+          retention-days: 14
