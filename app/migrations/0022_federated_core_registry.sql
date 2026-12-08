@@ -18,7 +18,13 @@ CREATE TABLE IF NOT EXISTS federated_core_registry (
   retired_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK ((lifecycle='RETIRED')=(retired_at IS NOT NULL))
+  CHECK ((lifecycle='RETIRED')=(retired_at IS NOT NULL)),
+  CHECK (manifest->'metadata'->>'key'=core_key),
+  CHECK (manifest->'metadata'->>'name'=core_name),
+  CHECK (manifest->'metadata'->>'version'=manifest_version),
+  CHECK (manifest->'metadata'->>'owner'=owner),
+  CHECK (manifest->'metadata'->>'coreType'=core_type),
+  CHECK (manifest->'spec'->>'lifecycle'='PROPOSED')
 );
 CREATE INDEX IF NOT EXISTS federated_core_registry_lifecycle_idx
   ON federated_core_registry(lifecycle,core_type,core_key);
@@ -44,6 +50,7 @@ CREATE TABLE IF NOT EXISTS federated_core_trust_keys (
   revoked_by TEXT,
   CHECK (valid_until>valid_from),
   CHECK ((status='REVOKED')=(revoked_at IS NOT NULL)),
+  CHECK ((status='REVOKED')=(revoked_by IS NOT NULL)),
   UNIQUE(key_id,core_key)
 );
 CREATE INDEX IF NOT EXISTS federated_core_trust_keys_core_status_idx
@@ -105,7 +112,8 @@ CREATE TABLE IF NOT EXISTS federated_core_lifecycle_events (
   attestation_verified BOOLEAN NOT NULL DEFAULT FALSE,
   reason TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (actor_kind<>'OPERATOR' OR length(btrim(approval_ref))>=4),
+  CHECK (actor_kind<>'OPERATOR' OR (approval_ref IS NOT NULL AND length(btrim(approval_ref))>=4)),
+  CHECK (from_state IS NULL OR from_state<>to_state),
   CHECK ((from_state IS NULL AND to_state='PROPOSED') OR (from_state IS NOT NULL AND to_state<>'PROPOSED')),
   CHECK (to_state NOT IN ('HEALTHY','DEGRADED','FAILED') OR (actor_kind='SYSTEM_HEALTH_MONITOR' AND attestation_verified=TRUE)),
   CHECK (actor_kind<>'CORE_INSTANCE')
