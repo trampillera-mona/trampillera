@@ -74,6 +74,15 @@ test("bridge envelope requires idempotency key for mutations",()=>{
  assert.ok(validateCoreBridgeEnvelope(mutation,{now}).includes("IDEMPOTENCY_KEY_REQUIRED"));
 });
 
+test("bridge rejects malformed core identities, expired deadlines and oversized payloads",()=>{
+ const badIdentity={...envelope,senderCoreKey:"not a core key"};
+ assert.ok(validateCoreBridgeEnvelope(badIdentity,{now}).includes("SENDER_REQUIRED"));
+ const expired={...envelope,deadlineAt:"2026-12-09T11:59:00.000Z"};
+ assert.ok(validateCoreBridgeEnvelope(expired,{now}).includes("DEADLINE_EXPIRED_OR_INVALID"));
+ const oversized={...envelope,payload:{blob:"x".repeat(70000)}};
+ assert.ok(validateCoreBridgeEnvelope(oversized,{now}).includes("PAYLOAD_TOO_LARGE"));
+});
+
 test("receiver authorization is explicit and performs no execution",()=>{
  const result=authorizeCoreBridgeEnvelope({envelope,receiverManifest:rima,senderGrant,senderLifecycle:"HEALTHY",receiverLifecycle:"HEALTHY",now});
  assert.equal(result.allowed,true);
