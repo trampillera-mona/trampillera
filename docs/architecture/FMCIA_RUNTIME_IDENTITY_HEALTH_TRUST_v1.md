@@ -11,7 +11,7 @@ Every core has a stable manifest identity (`metadata.key`). Every deployed insta
 - Service identity: who is calling and which target/capabilities it has been granted.
 - Runtime state: short-lived observation; never a permission grant.
 
-No secret, bearer token, private key or shared HMAC key belongs in a manifest or runtime-state document.
+No secret, bearer token or private key belongs in a manifest or runtime-state document. Runtime instances sign attestations with their private Ed25519 key; the platform stores only trusted public keys.
 
 ## 2. Runtime heartbeat contract
 
@@ -24,9 +24,9 @@ A runtime-state record carries:
 - observation time and short validity deadline;
 - capabilities actually exposed by the instance;
 - bounded resource usage;
-- cryptographic attestation metadata.
+- Ed25519 attestation metadata (key ID and detached signature).
 
-The record is not trusted merely because it is valid JSON. A future receiver must verify signature, key ownership, issuer status, replay/sequence protection, expiry and capability subset against the approved manifest. The current implementation has no heartbeat receiver and no signature verifier.
+The record is not trusted merely because it is valid JSON. A future receiver must verify signature, key ownership, issuer status, replay/sequence protection, expiry and capability subset against the approved manifest. The schema specifies Ed25519. Signature verification is being added as a pure utility; there is still no heartbeat receiver or persistent trusted-key registry.
 
 ## 3. Health and lifecycle policy
 
@@ -75,3 +75,8 @@ Not implemented:
 - durable per-message audit integration.
 
 No core is currently activated by these contracts. The next implementation step is to align the shared migration sequence with the other open TRAMPILLERA branches, then add isolated persistence and identity tests before any production migration.
+
+
+## 7. Cryptographic verification boundary
+
+The verifier must check the Ed25519 signature over a canonical representation of the runtime-state record, excluding only the signature bytes. It must then check key ID and issuer against a trusted, active public-key record; core identity against the approved manifest; reported capabilities as a subset of declared capabilities; monotonically increasing sequence; observation freshness; expiry; and HEALTHY probe consistency. Signature validity alone never authorizes execution. Public keys and last accepted sequence must come from a trusted store, not from the incoming record.
