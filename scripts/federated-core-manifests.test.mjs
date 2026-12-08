@@ -15,11 +15,11 @@ test("proposed core manifest catalogue contains twelve declarations", () => {
   assert.deepEqual(manifestFiles, [
     "dil.domain.json",
     "domain.core.template.json",
+    "jarviser.core.json",
+    "laminaria.resilience.json",
     "luximmo.domain.json",
     "maritime.domain.json",
     "media.domain.json",
-    "jarviser.core.json",
-    "laminaria.resilience.json",
     "olamaq.execution.json",
     "rima.serendipity.json",
     "security.policy.json",
