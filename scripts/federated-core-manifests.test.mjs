@@ -11,15 +11,20 @@ const schema = JSON.parse(await readFile(path.join(root, "schemas/federated-core
 const manifestDir = path.join(root, "config/federated-cores");
 const manifestFiles = (await readdir(manifestDir)).filter(name => name.endsWith(".json")).sort();
 
-test("proposed core manifest catalogue contains seven declarations", () => {
+test("proposed core manifest catalogue contains twelve declarations", () => {
   assert.deepEqual(manifestFiles, [
+    "dil.domain.json",
     "domain.core.template.json",
+    "luximmo.domain.json",
+    "maritime.domain.json",
+    "media.domain.json",
     "jarviser.core.json",
     "laminaria.resilience.json",
     "olamaq.execution.json",
     "rima.serendipity.json",
     "security.policy.json",
-    "verification.evidence.json"
+    "verification.evidence.json",
+    "webcodepath.domain.json"
   ]);
 });
 
@@ -37,7 +42,7 @@ test("read-only registry returns proposed declarations and cannot activate them"
   const registry = await loadProposedCoreManifests();
   assert.equal(registry.registryMode,"DECLARATIVE_READ_ONLY");
   assert.equal(registry.activationEnabled,false);
-  assert.equal(registry.count,7);
+  assert.equal(registry.count,12);
   assert.ok(registry.items.every(item => item.spec.lifecycle==="PROPOSED"));
 });
 
