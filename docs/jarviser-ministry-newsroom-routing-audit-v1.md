@@ -169,3 +169,63 @@ Phase D — controlled rollout:
 ## 10. Current implementation boundary
 
 This document defines the required operating contract. It does not claim that ministerial work allocation, application subscription routing, journal adapters, twice-daily reconciliation jobs, or the daily minister review are already implemented or running. Existing Shared Newsroom intake and the DIL monitor bridge are not equivalent to this full governed workflow. Implementation must be delivered in tested increments and verified from runtime evidence before any feature is described as active.
+
+
+## 11. Ecosystem-wide thematic intelligence catalogue
+
+The central Shared Newsroom maintains a platform-wide catalogue of thematic desks covering every TRAMPILLERA application that contains, or may later contain, a news, intelligence, market-monitoring, or research block. The catalogue is broader than the currently active feeds of any one application.
+
+This is a federated catalogue of thematic capabilities, not a requirement to install every news channel in every application. Each desk has:
+- stable desk ID, human-readable name, scope, taxonomy version, and owner role;
+- topic definitions, inclusion/exclusion rules, synonyms, languages, regions, and entity/topic tags;
+- registered sources and source health/last-success metadata;
+- source licensing/terms and allowed-use notes;
+- supported content types (news, official notices, market data, research, product releases, datasets, analysis);
+- verification requirements and risk class;
+- potential application consumers and subscription state (AVAILABLE, ACTIVE, PAUSED, NOT_APPROVED);
+- last collected, last reviewed, and last ministerial status timestamps.
+
+The Minister's overview must show the entire catalogue, including desks with no active feeds, no current subscribers, paused sources, and known coverage gaps. “Available in catalogue” must never be presented as “currently collected”, “verified”, or “live”.
+
+Illustrative ecosystem coverage (not an exhaustive fixed list):
+- DEFENCE INDUSTRY LIVE: defence procurement, armed forces, maritime security, naval shipbuilding, aerospace, military aviation, space/security, defence technology, industrial capacity, contracts, budgets, supply chains, and regional security.
+- LUXIMMO / real-estate applications: property listings, transaction and rental markets, prices, yields, supply, demand, construction, permits, mortgage/finance conditions, infrastructure, demographics, regional market indicators, and luxury assets where relevant.
+- Gaming and interactive entertainment applications: new games, release dates, studios/publishers, platforms, patches, esports, game engines, graphics technologies, VR/AR, consoles, PC components, handhelds, peripherals, and gaming devices.
+- Technology and innovation applications: AI, software, open source, semiconductors, robotics, cybersecurity, networks, energy systems, and research.
+- Media and culture applications: film, television, music, publishing, creator economy, festivals, rights, distribution, and cultural policy.
+- Other application-specific domains: created as new desks through the same governed catalogue process.
+
+A single source or story may be relevant to multiple desks. Use shared canonical records and explicit multi-desk classification rather than copying untracked independent records into every section. Application-specific editorial adaptations may be separate derived records linked to the same canonical source dossier.
+
+## 12. Dormant channels, on-demand activation, and application deployment
+
+News channels and source connectors may remain uninstalled or inactive in individual applications. The Ministry nevertheless keeps their catalogue definitions, source candidates, terms, health history, verification rules, and activation prerequisites available for review.
+
+When an operator requests a new thematic news capability, the request enters a ministerial change proposal:
+1. Operator / superior authority issues a scoped instruction or authorizes a proposal.
+2. Ministry checks the request against the global thematic catalogue and existing application capabilities.
+3. Research, editorial, rights, security, and technical roles assess source availability, licensing, privacy, risk, cost, and operational impact.
+4. Minister prepares the routing/application proposal: target application, desk subscriptions, source set, user-facing placement, review gates, staffing, journal adapter, retention, and rollback plan.
+5. The proposal is submitted to the operator / superior authority for approval where required by the instruction hierarchy.
+6. Only after the required approval does the technical team implement and test the new news block or application integration.
+7. The Minister verifies deployment evidence, source status, audit logging, and routing behaviour; the operator's authorized acceptance is recorded before public activation.
+
+The Ministry may recommend and prepare work, but it cannot promote its own proposal into an operator order. The Minister cannot bypass the superior authority's approval boundary or grant itself additional authority.
+
+Every activation has a change ID, originating instruction/approval reference, scope, affected applications, approved budget/resources (if applicable), code revision, test evidence, deployment record, rollback path, and acceptance record. If approval is absent, status remains PROPOSED / AWAITING_OPERATOR_AUTHORIZATION and no production change is made.
+
+## 13. Ministry command overview and situational awareness
+
+The Ministry dashboard is the control-room view of the whole news/intelligence ecosystem. It should expose, at minimum:
+- all thematic desks and their current lifecycle state;
+- all registered sources, source health, last successful collection, freshness, and failures;
+- active, paused, dormant, and proposed application subscriptions;
+- incoming volume, verification backlog, editorial/rights backlog, approved queue, holds, corrections, and retractions;
+- routing deliveries, retries, acknowledgements, destination freshness, and failures;
+- application journal connectivity and last received snapshot;
+- upcoming and completed reconciliation cycles, role attendance, unresolved discrepancies, and ministerial decisions;
+- operator instructions, pending approvals, change proposals, and deployment/rollback status.
+
+The Minister must be able to see what exists even when a source is not installed in an application, and to distinguish catalogue capability from configured connector, successful collection, verified material, approved routing, and public publication. Dashboard counts must be derived from persisted records and carry an “as of” timestamp; simulated or inferred activity must not be shown as completed work.
+
+The Ministry's situational awareness is ecosystem-wide, while each application retains local editorial control and its own journal. The operator / superior authority remains the source of higher-level mandates and approvals.
