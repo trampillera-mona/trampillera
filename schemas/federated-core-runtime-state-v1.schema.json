@@ -190,7 +190,7 @@
       ],
       "properties": {
         "algorithm": {
-          "const": "HMAC-SHA256"
+          "const": "Ed25519"
         },
         "keyId": {
           "type": "string",
@@ -199,7 +199,7 @@
         },
         "signature": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_-]{43,128}$"
+          "pattern": "^[A-Za-z0-9_-]{86}$"
         }
       }
     }
