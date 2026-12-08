@@ -58,9 +58,13 @@ test("static manifest loader rejects activation through a file edit", async () =
 
 test("Control Plane exposes the registry only after administrator middleware", async () => {
   const server = await readFile(path.join(root,"app/server.js"),"utf8");
+  const desk = await readFile(path.join(root,"app/public/control/index.html"),"utf8");
   const gate = server.indexOf('app.use("/api/control", requireAuth, requireAdmin)');
   const route = server.indexOf('app.get("/api/control/federated-cores"');
   assert.ok(gate>=0);
   assert.ok(route>gate);
   assert.match(server,/loadProposedCoreManifests/);
+  assert.match(desk,/data-page="Federated Core Registry"/);
+  assert.match(desk,/function renderFederatedCoreRegistry\(\)/);
+  assert.match(desk,/request\(\x27\/federated-cores\x27\)/);
 });
