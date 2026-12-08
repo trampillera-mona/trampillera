@@ -3733,8 +3733,10 @@ function renderWindowContent(winId) {
     body.innerHTML = `<div id="${cid}" class="w-full h-full min-h-[110px] rounded bg-black/40"></div>`;
     setTimeout(() => initEmbeddedMini3DViewer(cid), 0);
   } else if (win.connectType === 'article') {
-    const top = Feeds.items[0] || PREVIEW_SNAPSHOT[0];
-    body.innerHTML = `<div class="text-[10px] space-y-1"><div class="text-[var(--fui-orange)] font-bold">${esc(top.source)}</div><div class="font-bold">${esc(top.title)}</div><p class="text-fuiMuted">${esc(top.description)}</p></div>`;
+    const top = Feeds.items[0];
+    body.innerHTML = top
+      ? `<div class="text-[10px] space-y-1"><div class="text-[var(--fui-orange)] font-bold">${esc(top.source)}</div><div class="font-bold">${esc(top.title)}</div><p class="text-fuiMuted">${esc(top.description)}</p></div>`
+      : '<div class="text-[10px] text-fuiMuted">NO CURRENT PUBLISHER ITEM · WAITING FOR LIVE RSS</div>';
   } else if (win.connectType === 'audio') {
     body.innerHTML = `<div class="text-[10px] space-y-1.5"><div class="font-bold text-[var(--fui-cyan)]">📻 Synth Radio CH-${UNIFIED_STATE.radioChannel}</div><button onclick="toggleAmbientRadio()" class="px-2.5 py-1 rounded bg-[var(--fui-orange)] text-black font-bold text-[9px]">${UNIFIED_STATE.radioPlaying ? 'STOP' : 'PLAY SYNTH'}</button></div>`;
   } else {
@@ -5581,7 +5583,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (fb) fb.textContent = r.ok ? '✓ Feed gateway reachable · trampillera.com snapshot mode OK' : 'Gateway error ' + r.status;
       showToast(r.ok ? 'API / feed gateway OK' : 'Gateway issue');
     } catch (_) {
-      if (fb) fb.textContent = 'Unreachable (offline / CORS) · using verified snapshot';
+      if (fb) fb.textContent = 'Unreachable (offline / CORS) · live feed unavailable; demo snapshot disabled';
       showToast('Gateway unreachable — snapshot mode');
     }
   });
