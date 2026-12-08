@@ -3957,20 +3957,22 @@ const Feeds = {
     this.renderTicker();
     this.renderArticles();
     this.load();
+    if (!this.refreshTimer) this.refreshTimer = setInterval(() => { if (!document.hidden) this.load(); }, 10 * 60 * 1000);
+    if (!this.visibilityRefreshBound) { document.addEventListener('visibilitychange', () => { if (!document.hidden) this.load(); }); this.visibilityRefreshBound = true; }
   },
   async load() {
     const upd = $('#feed-updated');
     if (upd) upd.textContent = 'Syncing feeds…';
     let all = [];
     const results = await Promise.allSettled(this.sources.map(async src => {
-      const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url));
+      const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url), { cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       return (Array.isArray(data.items) ? data.items : []).slice(0, 20).map(it => ({
         title: (it.title || 'Dispatch').trim(),
         description: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
         link: it.link || '',
-        date: it.pubDate || new Date().toISOString(),
+        date: it.pubDate || it.date || '',
         author: it.author || '',
         sourceFeed: src.url,
         image: it.thumbnail || (it.enclosure && it.enclosure.link) || '',
@@ -3991,7 +3993,7 @@ const Feeds = {
         const description = (it.description || it.content || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 420);
         const record = {
           title: (it.title || 'Regional dispatch').trim(), description, link: it.link || '',
-          date: it.pubDate || new Date().toISOString(), author: it.author || '',
+          date: it.pubDate || it.date || '', author: it.author || '',
           sourceFeed: src.url, image: it.thumbnail || (it.enclosure && (it.enclosure.link || it.enclosure.url)) || '',
           source: src.name, category: 'regional'
         };
@@ -4021,18 +4023,30 @@ const Feeds = {
         }));
       }
     } catch (_) { /* RSS monitoring remains available if the shared API is temporarily unreachable. */ }
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const futureLimit = Date.now() + 5 * 60 * 1000;
+    all = all.filter(item => {
+      const published = Date.parse(item.date || '');
+      return item.title && Number.isFinite(published) && published >= cutoff && published <= futureLimit;
+    });
     const seenLinks = new Set();
     all = all.filter(item => {
-      const key = item.link || (item.title + '|' + item.source);
+      const key = item.link ? item.link.split('#')[0].replace(/\\/$/, '') : (item.title.toLowerCase().replace(/\\s+/g, ' ') + '|' + item.source);
       if (seenLinks.has(key)) return false;
       seenLinks.add(key);
       return true;
     });
-    if (all.length) {
-      this.items = all.sort((a, b) => new Date(b.date) - new Date(a.date));
-      if (upd) upd.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    } else if (upd) {
-      upd.textContent = 'No live headlines returned · no demo stories displayed';
+    all.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    this.items = all.slice(0, 100);
+    const recentFeeds = new Set(this.items.map(item => item.sourceFeed));
+    live.clear();
+    [...this.sources, ...this.regionalSources].forEach(src => { if (recentFeeds.has(src.url)) live.add(src.id); });
+    const failed = results.filter(x => x.status === 'rejected').length + regionalResults.filter(x => x.status === 'rejected').length;
+    if (upd) {
+      upd.textContent = this.items.length
+        ? 'Live update ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + this.items.length + ' recent items · 7-day window'
+        : 'NO RECENT LIVE ITEMS · OLD / UNDATED RECORDS HIDDEN';
+      if (failed) upd.textContent += ' · ' + failed + ' source(s) unavailable';
     }
     this.renderSources(live);
     this.renderTicker();
@@ -4042,12 +4056,12 @@ const Feeds = {
     const el = $('#source-list'); const cnt = $('#source-count');
     const sources = [...this.sources, ...this.regionalSources];
     if (cnt) cnt.textContent = `${liveSet.size}/${sources.length} FEEDS LIVE`;
-    if (el) el.innerHTML = sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
+    if (el) el.innerHTML = sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● RECENT ITEMS':'○ NO RECENT DATA'}</span></div>`).join('');
   },
   renderTicker() {
     const tr = $('#ticker-track'); if (!tr) return;
     const html = this.items.slice(0, 8).map(it => `<a href="#article" data-story-index="${this.items.indexOf(it)}">[${esc(it.source)}] ${esc(it.title)}</a>`).join('');
-    tr.innerHTML = html + html;
+    tr.innerHTML = html ? html + html : '<span>NO CURRENT PUBLISHER ITEMS · WAITING FOR LIVE RSS</span>';
   },
   renderArticles() {
     let pool;
