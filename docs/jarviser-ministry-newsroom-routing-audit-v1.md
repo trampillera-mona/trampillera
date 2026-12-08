@@ -229,3 +229,193 @@ The Ministry dashboard is the control-room view of the whole news/intelligence e
 The Minister must be able to see what exists even when a source is not installed in an application, and to distinguish catalogue capability from configured connector, successful collection, verified material, approved routing, and public publication. Dashboard counts must be derived from persisted records and carry an “as of” timestamp; simulated or inferred activity must not be shown as completed work.
 
 The Ministry's situational awareness is ecosystem-wide, while each application retains local editorial control and its own journal. The operator / superior authority remains the source of higher-level mandates and approvals.
+
+
+## 14. Ministry organizational hierarchy and separation of powers
+
+The Ministry is a federated operating organization, not a single editorial team and not an unrestricted autonomous authority. Its hierarchy provides accountability and continuity while preserving independent review gates.
+
+### 14.1 Authority levels
+
+1. **Operator / Superior Authority**
+   - Sets the mandate, strategic priorities, resource limits, and reserved approval boundaries.
+   - Issues or authorizes material change instructions, new application activations, and exceptional policy changes.
+   - Receives escalations and may accept or reject ministerial proposals.
+   - Does not need to perform routine newsroom operations.
+
+2. **Minister / JARVISER Orchestrator**
+   - Maintains the ecosystem-wide operational picture and assigns work to registered roles.
+   - Coordinates deputies, directorates, thematic desks, and application liaisons.
+   - Balances workloads, resolves routine cross-unit conflicts, monitors deadlines, and issues ministerial decisions within delegated authority.
+   - Cannot approve its own request for expanded authority, bypass required verification/rights/editorial gates, alter application-local journals, or convert a proposal into an operator instruction.
+
+3. **Deputy Ministers / Central Coordination**
+   - Deputy for Operations and Newsroom Delivery: intake, research, editorial production, desk coordination, routing readiness.
+   - Deputy for Governance, Assurance and Resilience: internal control, security, standards/compliance, journal reconciliation, continuity and incident coordination.
+   - Deputy for Technology and Ecosystem Integration: platform engineering, source connectors, application adapters, data contracts, observability and recovery.
+   - A deputy acts only within a written delegation scope and records the acting period, reason, and decisions. Deputy roles do not combine incompatible approval gates for the same item.
+
+4. **Directorates / Central Services**
+   - Manage specialist functions across all thematic desks and applications.
+   - Own procedures, staff capability profiles, service levels, quality metrics, and escalation queues.
+   - May coordinate shared specialists without taking ownership away from the relevant desk or application.
+
+5. **Thematic Departments / News Desks**
+   - Own domain classification, subject expertise, source coverage, analysis and desk-specific editorial preparation.
+   - Can serve multiple applications through explicit subscriptions.
+   - Do not independently authorize publication or bypass the central review gates.
+
+6. **Working Groups / Registered Staff and Agents**
+   - Execute scoped tasks with a named registered identity, role, due time, dependencies, and required evidence.
+   - Can request assistance or escalation; they cannot silently reassign accountability or mark another role's gate as passed.
+
+### 14.2 Central directorates and their remit
+
+**A. Office of the Minister / Secretariat**
+- Ministerial agenda, task register, decision register, incoming operator instructions, deadlines, meeting records and escalations.
+- Maintains the authoritative map of organizational roles and delegations.
+- Tracks decisions; does not verify stories or certify its own control findings.
+
+**B. Operations and Newsroom Directorate**
+- Intake and Source Registry Unit.
+- Research and Verification Directorate.
+- Editorial Standards and Production Directorate.
+- Thematic Desk Coordination Unit.
+- Routing and Application Liaison Unit.
+- Translation, Localization and Accessibility Unit.
+- Corrections, Retractions and Follow-up Unit.
+
+**C. Governance, Assurance and Resilience Directorate**
+- Internal Control and Audit Unit.
+- Security, Integrity and Access Control Unit.
+- Standards, Legal, Privacy and Restricted-Content Review Unit (the internal “censor” function is a standards/safety gate, not authority to falsify or silently erase source records).
+- Rights, Licensing and Attribution Unit.
+- Continuity, Incident and Recovery Unit.
+- Journal Reconciliation Unit.
+
+**D. Technology and Ecosystem Integration Directorate**
+- Newsroom Platform and Data Contracts Unit.
+- Feed and Source Connector Engineering Unit.
+- Application Integration and Subscription Registry Unit.
+- Reliability, Monitoring and Release Engineering Unit.
+- Backup, Restore and Rollback Unit.
+- AI/Automation Governance Unit.
+
+**E. Research, Intelligence and Strategic Analysis Directorate**
+- Cross-domain Research and Foresight Unit.
+- Data, Statistics and Market Intelligence Unit.
+- Geopolitical and Regional Analysis Unit.
+- Methodology and Evidence Quality Unit.
+- Scenario and Risk Analysis Unit.
+- Analysis must label facts, estimates, hypotheses and forecasts separately.
+
+**F. Administration and Capability Directorate**
+- Registered Staff and Agent Registry.
+- Skills, Training and Qualification Unit.
+- Capacity and Workload Planning Unit.
+- Documentation and Knowledge Management Unit.
+- Procurement/Cost and Resource Planning Unit (proposal and tracking only within operator-approved limits).
+
+### 14.3 Thematic departments and ecosystem coverage
+
+The following are standing catalogue departments. A department may be active, dormant, or proposed; the organizational definition does not imply that feeds, staff, or application modules are already deployed.
+
+1. **Defence, Security and Strategic Industry**
+   - Armed forces and public defence policy; procurement and contracts; maritime security; naval construction; aerospace and military aviation; space and security; defence electronics and systems; industrial production; supply chains; budgets and defence markets; regional security.
+   - Primary consumer: DEFENCE INDUSTRY LIVE. Cross-tags may route suitable material to technology, industry, energy or regional analysis desks.
+
+2. **Real Estate, Construction and Urban Systems**
+   - Listings and supply; transaction and rental markets; prices, yields and affordability; developers and construction; permits and planning; mortgages and finance; infrastructure and transport; demographics; regional comparisons; luxury property and related assets.
+   - Primary consumer: LUXIMMO and related real-estate workspaces.
+
+3. **Gaming and Interactive Entertainment**
+   - Game releases and studios; publishers and platforms; patches and live services; esports; engines and graphics; VR/AR; consoles and handhelds; PC hardware; peripherals and gaming devices; creator and distribution ecosystems.
+   - Consumers: gaming applications and relevant technology/media desks.
+
+4. **Technology, AI and Digital Infrastructure**
+   - AI and models; software and open source; semiconductors; robotics; cybersecurity; networks and cloud; developer tools; operating systems; data infrastructure; digital policy.
+   - Consumers: technology applications and cross-domain technical desks.
+
+5. **Economy, Finance and Industry**
+   - Macroeconomic indicators; public company and sector developments; manufacturing; trade; logistics; energy markets; investment and financing conditions; labour and productivity.
+   - Consumer applications subscribe only to relevant subtopics and approved data types.
+
+6. **Energy, Climate and Infrastructure**
+   - Power generation and grids; renewables; storage; fuels; climate and environmental indicators; transport, ports, water and critical infrastructure; resilience and major projects.
+
+7. **Science, Research and Education**
+   - Scientific publications; universities and laboratories; public research funding; patents and technology transfer; education systems; research policy; reproducibility and evidence quality.
+
+8. **Media, Film, Music and Creator Economy**
+   - Film and television; music and publishing; festivals; creator platforms; production technology; rights and licensing; distribution; media policy and documented restrictions.
+
+9. **Society, Public Policy and Regional Affairs**
+   - Public institutions; laws and regulation; elections and policy (factual, sourced coverage); demographics; health and education policy (without exposing private personal data); regional and international developments.
+
+10. **Transport, Mobility and Logistics**
+    - Aviation, rail, road, shipping, ports, logistics networks, mobility technology, fleet markets, public transport and supply-chain disruptions.
+
+11. **Culture, Travel and Lifestyle**
+    - Cultural heritage; tourism; hospitality; design; architecture; food systems; events and destination intelligence, subject to each application's scope.
+
+12. **Cross-Domain Emerging Topics**
+    - Temporary desks for new sectors or emerging events. Each has an owner, scope, expiry/review date, source and evidence policy, and explicit consumer subscriptions. It is not a permanent catch-all queue.
+
+A single canonical item may carry several thematic tags. The responsible primary desk owns its dossier; secondary desks may add scoped analysis or application-specific derivatives, each linked to the canonical record and its provenance.
+
+### 14.4 Independent review gates and incompatible duties
+
+For each item, the system records separate accountable identities for:
+- source intake / collection;
+- research and verification;
+- rights and attribution;
+- standards, safety and privacy review;
+- editorial review;
+- ministerial routing decision;
+- destination application acceptance / publication, where applicable.
+
+Where staffing is limited, a person or agent may temporarily cover multiple routine duties only if policy permits and the conflict is explicitly recorded. The same identity must not be the sole verifier and sole final approver of the same material. A P0/P1 security or integrity incident must not be investigated and closed solely by the person or agent whose action is under review. Missing independent coverage means HOLD or PARTIAL, not automatic approval.
+
+### 14.5 Work allocation contract
+
+Every assignment must contain:
+- immutable task ID and parent work-order ID;
+- originating mandate or approved operational objective;
+- owning directorate, department, desk and destination application (if any);
+- accountable registered role and assigned identity/agent ID;
+- optional supporting roles, each with a bounded contribution;
+- priority and severity, due time and time zone;
+- required inputs, dependencies, expected output and evidence checklist;
+- permission scope and prohibited actions;
+- current state, attempt count, blocker, handoff and escalation path;
+- completion result and reviewer decision.
+
+The Minister assigns work to role queues first and to available registered identities second. Assignment selection considers qualifications, permissions, availability, current workload and continuity coverage. No identity is fabricated to fill a vacant post. Vacancies remain visible as UNSTAFFED; work is held, reduced in scope or reassigned to a qualified deputy.
+
+### 14.6 Controlled flexibility and exception handling
+
+The organization uses bounded exceptions rather than rigid all-or-nothing workflows:
+- A deputy may act for an unavailable director within a predeclared delegation and time window.
+- A neighboring desk may provide temporary support without changing the accountable owner.
+- A lower-risk task may proceed with a documented PARTIAL review if the missing gate is not mandatory for that task; publication, rights-sensitive delivery and high-risk material remain blocked until all mandatory gates pass.
+- An emergency HOLD, destination isolation or source pause may be applied immediately by authorized security/operations roles; restoration requires a second-person review and a recorded reason.
+- If the Minister is unavailable, the designated acting minister may maintain routine operations within delegated authority. Operator-reserved decisions remain pending.
+- If the central orchestrator is unavailable, local applications continue their own permitted work and journals. They queue outbound events and delivery requests; they do not bypass verification or publication gates.
+- Every exception has an exception ID, reason, scope, authorizing role, start/expiry, affected records, compensating controls and post-event review.
+- Expired exceptions close automatically to the safer state (HOLD / PAUSED / NEEDS_REVIEW), never to APPROVED.
+
+### 14.7 Continuity and anti-paralysis rules
+
+- No single person, agent, service or database process is the only path for ordinary intake, review, or journal capture.
+- Critical functions have a primary owner and at least one qualified alternate role; the alternate's identity must be registered before activation.
+- Queues are durable and retryable; retries are idempotent and preserve original task and event IDs.
+- Failure of one thematic desk must not stop unrelated desks.
+- Failure of the central routing service must not erase application-local journals or prevent local read-only access to previously approved material.
+- On central outage, applications may continue collecting into local quarantine/UNVERIFIED queues if their local policy permits; no new central approval is inferred.
+- Recovery replays queued events with deduplication and records replay outcomes.
+- Daily operational status distinguishes RUNNING, DEGRADED, PAUSED, BLOCKED and UNKNOWN. UNKNOWN is never rendered as healthy.
+- A continuity drill must test deputy substitution, isolated desk failure, central routing outage, duplicate replay, missing evidence, and safe rollback before production activation.
+
+## 15. Organizational implementation boundary
+
+This hierarchy and remit map are the proposed governance model for implementation. They do not create real staff identities, appoint agents, grant credentials, or activate new application feeds. The existing Ministry's 170 modeled positions, where present in the interface, remain role/position capacity models until linked to registered identities and verified assignments. Implementation should first add a versioned organization registry and role/permission map in a testable branch, then expose read-only structure and vacancies in the Ministry UI, then add assignment workflows and continuity controls. Production activation remains subject to operator authorization and test evidence.
