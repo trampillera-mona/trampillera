@@ -1,0 +1,75 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "rima.serendipity",
+    "name": "RIMA SERENDIPITY",
+    "version": "0.1.0",
+    "coreType": "INTELLIGENCE",
+    "owner": "TRAMPILLERA Research Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Perform research, discovery, synthesis, strategic analysis and hypothesis generation using attributable sources and explicit confidence labels.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "research.search",
+      "research.synthesize",
+      "research.hypothesis",
+      "research.compare"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "publish.content",
+        "mark.evidence.verified",
+        "financial.execute",
+        "credential.manage"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "SHARED_INDEX",
+        "EVIDENCE_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Research claims retain source references",
+        "Hypotheses are distinguished from verified facts",
+        "No publication or external side effects occur"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}
