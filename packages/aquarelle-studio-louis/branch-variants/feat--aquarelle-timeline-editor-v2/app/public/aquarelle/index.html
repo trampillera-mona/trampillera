@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111216">
+<meta name="description" content="AQUARELLE STUDIO — LOUIS, The Sun King of Cinema. Creative production workspace preview.">
+<title>AQUARELLE STUDIO — LOUIS</title>
+<style>
+:root{color-scheme:dark;--bg:#101115;--panel:#181a20;--panel2:#20232b;--line:#30333d;--text:#f3f0e9;--muted:#a4a5ac;--gold:#c9a45b;--gold2:#f0d59a;--cyan:#77cbd2;--violet:#a69ad8;--amber:#d9a35e;--radius:17px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30271b 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#121318;padding:22px 15px;display:flex;flex-direction:column;gap:22px}.brand{padding:7px 10px 18px;border-bottom:1px solid var(--line)}.sun{width:39px;height:39px;border:1px solid #876b39;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:23px;box-shadow:0 0 25px #c9a45b20}.brandrow{display:flex;align-items:center;gap:11px}.brandname{font-size:14px;letter-spacing:.18em;font-weight:800}.brandname span{display:block;color:var(--gold);font-size:10px;letter-spacing:.24em;margin-top:4px}.navlabel{color:#777b86;font-size:10px;letter-spacing:.17em;padding:0 11px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:none;color:#b7b8bf;text-align:left;padding:10px 11px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:11px}.nav button:hover,.nav button.active{background:#24232a;border-color:#51432b;color:#f4dfb5}.nav button.active{box-shadow:inset 2px 0 var(--gold)}.nav .ico{width:18px;text-align:center;color:var(--gold)}.sidebarfoot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--muted);font-size:11px;line-height:1.6}.sidebarfoot b{color:var(--gold2);font-weight:600}.main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:#101115eF;backdrop-filter:blur(14px);z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--text);font-weight:600}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:10px;color:var(--muted)}.pill.gold{border-color:#79613a;color:var(--gold2)}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#3a3022;color:var(--gold2);font-size:12px}.content{max-width:1480px;margin:auto;padding:30px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,4vw,54px);font-weight:400;letter-spacing:-.04em;margin:9px 0 8px}.hero h1 em{color:var(--gold2);font-style:normal}.sub{color:var(--muted);font-size:13px;max-width:650px;line-height:1.65}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202229;color:var(--text);border-radius:10px;padding:10px 14px;font-size:12px}.btn:hover{border-color:#8d7041}.btn.primary{background:linear-gradient(135deg,#d4b36d,#9c7538);color:#19150f;border:0;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#1b1d24,#16181e);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.card h2{font-size:14px;margin:0;font-weight:650}.card p{font-size:12px;color:var(--muted);line-height:1.6}.tag{font-size:9px;text-transform:uppercase;letter-spacing:.1em;border:1px solid #55505a;color:#b8a9cb;padding:5px 8px;border-radius:20px;white-space:nowrap}.tag.demo{color:var(--amber);border-color:#735a38}.tag.off{color:#a9abb4;border-color:#4b4d55}.project{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #2b2e37}.project:first-of-type{border-top:0}.thumb{width:66px;height:53px;border-radius:9px;background:linear-gradient(135deg,#5d4930,#1c2732 65%,#16171c);display:grid;place-items:center;color:#e4c47f;font-size:20px}.project strong{font-size:12px;display:block}.project small{color:var(--muted);font-size:10px;display:block;margin-top:5px}.progress{height:4px;background:#343741;border-radius:5px;margin-top:9px;max-width:250px}.progress i{display:block;height:100%;background:var(--gold);border-radius:5px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:12px;background:#20232b;border-radius:11px}.stat b{font-family:Georgia,serif;font-size:25px;font-weight:400;color:var(--gold2)}.stat span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.module{padding:13px;background:#20232a;border:1px solid #30343e;border-radius:12px;min-height:95px}.module .mi{font-size:18px;color:var(--gold2)}.module b{display:block;font-size:11px;margin-top:9px}.module small{font-size:10px;color:var(--muted)}.notice{border-left:2px solid var(--amber);padding:10px 12px;background:#2a241d;border-radius:0 9px 9px 0;color:#d7c6a8;font-size:11px;line-height:1.6}.section{display:none}.section.active{display:block}.sectiontitle{margin:0 0 5px;font-family:Georgia,serif;font-weight:400;font-size:30px}.sectiondesc{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.6}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.field input,.field textarea,.field select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;font-size:12px}.field textarea{min-height:100px;resize:vertical}.empty{border:1px dashed #444752;border-radius:12px;padding:26px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}.storyframes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.frame{background:#20232b;border:1px solid var(--line);border-radius:11px;padding:12px;min-height:115px}.frame b{font-size:11px}.frame p{font-size:10px}.frame .frameart{height:55px;border-radius:7px;margin-bottom:9px;background:linear-gradient(135deg,#463b30,#263342,#14171c);display:grid;place-items:center;color:#e4c47f}.footer{color:#777b84;font-size:10px;text-align:center;padding:30px 0 10px}.mobilemenu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:20;inset:0 auto 0 0;width:260px;box-shadow:15px 0 50px #0008}.sidebar.open{display:flex}.mobilemenu{display:inline-flex}.topbar{padding:0 16px}.content{padding:22px 16px}.span8,.span4,.span6{grid-column:span 12}.hero{align-items:flex-start;flex-direction:column}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.compute-regions{grid-template-columns:repeat(2,minmax(0,1fr))}.compute-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.provider-row{grid-template-columns:1fr}}
+@media(max-width:520px){.statrow{grid-template-columns:1fr 1fr}.storyframes{grid-template-columns:1fr 1fr}.topright .pill{display:none}.content{padding:18px 12px}.card{padding:14px}}
+.compute-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.compute-region{padding:12px;background:#20232b;border:1px solid #30343e;border-radius:11px}.compute-region b{display:block;font-size:11px}.compute-region small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.provider-list{display:grid;gap:9px}.provider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;background:#20232b;border:1px solid #30343e;border-radius:11px}.provider-row b{font-size:12px}.provider-row small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}.provider-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.provider-meta span{font-size:9px;border:1px solid #454954;border-radius:20px;padding:4px 7px;color:#c3c5cc}.compute-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.compute-kpi{padding:13px;background:#20232b;border-radius:11px}.compute-kpi b{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400;color:var(--gold2)}.compute-kpi small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.compute-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.compute-controls .field{flex:1;min-width:160px;margin:4px 0}.compute-controls select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:12px}.compute-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#111319;border:1px solid var(--line);border-radius:9px;padding:12px;color:#c7c8ce;font-size:11px;min-height:65px}.media-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.media-tools input[type=file]{max-width:100%;font-size:11px;color:var(--muted)}.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:16px}.media-card{min-width:0;background:#20232b;border:1px solid var(--line);border-radius:12px;overflow:hidden}.media-preview{height:155px;background:#111319;display:grid;place-items:center}.media-preview img,.media-preview video{width:100%;height:100%;object-fit:contain;background:#090a0d}.media-audio{color:var(--gold2);font-size:26px}.media-meta{padding:10px;display:grid;gap:6px}.media-meta b{font-size:11px;overflow-wrap:anywhere}.media-meta small{font-size:10px;color:var(--muted)}.media-delete{justify-self:start;padding:6px 9px;font-size:10px}
+
+/* Video Studio edit desk */
+.video-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:15px;margin-top:15px}
+.video-screen{background:#08090c;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:210px;display:grid;place-items:center}
+.video-screen video{display:block;width:100%;max-height:440px;background:#08090c}
+.video-screen .empty{border:0}
+.video-edit-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.video-edit-controls .field{margin:5px 0}
+.video-edit-controls input,.video-edit-controls select{width:100%;background:#111319;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:12px}
+.video-timeline{display:grid;gap:8px}
+.video-clip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;background:#20232b;border:1px solid #3a3d47;border-radius:10px}
+.video-clip.selected{border-color:#b28d4d;box-shadow:inset 2px 0 var(--gold)}
+.video-clip strong{font-size:11px;display:block;overflow-wrap:anywhere}
+.video-clip small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.video-clip-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.video-clip-actions button{padding:6px 8px;font-size:10px}
+.video-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.video-summary span{font-size:10px;padding:7px 9px;background:#20232b;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.video-note{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){.video-workspace{grid-template-columns:1fr}}
+@media(max-width:520px){.video-edit-controls{grid-template-columns:1fr}.video-clip{grid-template-columns:1fr}.video-clip-actions{justify-content:flex-start}}
+
+
+.video-track{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0;background:#12141a}
+.video-track-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:#1b1e26;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em}
+.video-track-lane{display:flex;gap:7px;align-items:stretch;min-height:58px;padding:8px;overflow-x:auto}
+.video-track-clip{min-width:150px;max-width:280px;flex:1 0 150px;border:1px solid #75603d;background:linear-gradient(135deg,#34303a,#242832);border-radius:8px;padding:8px;cursor:pointer}
+.video-track-clip.audio{border-color:#547d8a;background:linear-gradient(135deg,#253b42,#202b35)}
+.video-track-clip.selected{outline:2px solid var(--gold);outline-offset:1px}
+.video-track-clip strong{display:block;font-size:10px;overflow-wrap:anywhere}
+.video-track-clip small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.video-track-clip-actions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.video-track-clip-actions button{font-size:9px;padding:4px 6px}
+.video-cue{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#1a1d24}
+.video-cue strong{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.video-cue small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.video-screen audio{width:95%;margin:16px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandrow"><div class="sun">☼</div><div class="brandname">AQUARELLE<span>STUDIO · LOUIS</span></div></div></div>
+ <div><div class="navlabel">Workspace</div><nav class="nav">
+ <button class="active" data-view="overview"><span class="ico">⌂</span>Creative Desk</button>
+ <button data-view="projects"><span class="ico">▣</span>My Projects</button>
+ <button data-view="director"><span class="ico">✧</span>LOUIS Director</button>
+ </nav></div>
+ <div><div class="navlabel">Production</div><nav class="nav">
+ <button data-view="video"><span class="ico">▶</span>Video Studio</button>
+ <button data-view="image"><span class="ico">▧</span>Image Studio</button>
+ <button data-view="script"><span class="ico">✎</span>Script Room</button>
+ <button data-view="storyboard"><span class="ico">▤</span>Storyboard</button>
+ <button data-view="characters"><span class="ico">♙</span>Characters & Worlds</button>
+ <button data-view="animation"><span class="ico">◉</span>Animation</button>
+ <button data-view="virtual"><span class="ico">⌖</span>Virtual Production</button>
+ <button data-view="audio"><span class="ico">♫</span>Audio Studio</button>
+ <button data-view="editor"><span class="ico">▥</span>Video Editor</button>
+ <button data-view="converter"><span class="ico">⇄</span>Media Converter</button>
+ </nav></div>
+ <div><div class="navlabel">Library & Release</div><nav class="nav">
+ <button data-view="assets"><span class="ico">▦</span>Asset Library</button>
+ <button data-view="publishing"><span class="ico">↗</span>Publishing</button>
+ <button data-view="beauty"><span class="ico">✿</span>Beauty & Fashion</button>
+ <button data-view="settings"><span class="ico">⚙</span>Engines & Settings</button>
+ <button data-view="openlab"><span class="ico">⌘</span>Open Technology Lab</button>
+ <button data-view="compute"><span class="ico">◎</span>Global Compute Exchange</button>
+ </nav></div>
+ <div class="sidebarfoot"><b>FOUNDATION PREVIEW</b><br>Interface and product specification. AI providers, cloud storage and server-side media workers are not connected in this preview.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobilemenu" id="menuBtn">☰</button><div class="crumb">TRAMPILLERA MEDIA / <b id="crumb">CREATIVE DESK</b></div></div><div class="topright"><span class="pill gold">LOUIS · SUN KING</span><span class="pill">FOUNDATION BUILD</span><div class="avatar">L</div></div></header>
+<div class="content">
+<section class="section active" id="overview">
+ <div class="hero"><div><div class="eyebrow">The Sun King of Cinema</div><h1>Your world. Your canvas.<br><em>Your cinema.</em></h1><div class="sub">A creative production environment for stories, images, motion, sound and film. LOUIS is designed to guide the journey from the first idea to a finished work.</div></div><div class="actions"><button class="btn primary" data-go="projects">＋ New Project</button><button class="btn" data-go="director">Meet LOUIS ↗</button></div></div>
+ <div class="grid">
+  <article class="card span8"><div class="cardhead"><h2>Recent Projects</h2><span class="tag">LOCAL PREVIEW</span></div>
+   <div class="project"><div class="thumb">☼</div><div style="flex:1"><strong>The City Between Times</strong><small>Concept development · Sample project</small><div class="progress"><i style="width:32%"></i></div></div><span class="tag demo">SAMPLE</span></div>
+   <div class="project"><div class="thumb">✧</div><div style="flex:1"><strong>Golden Hour — Beauty Campaign</strong><small>Visual direction · Sample project</small><div class="progress"><i style="width:18%"></i></div></div><span class="tag demo">SAMPLE</span></div>
+   <div class="project"><div class="thumb">◈</div><div style="flex:1"><strong>Untitled Production</strong><small>New project workspace</small><div class="progress"><i style="width:0%"></i></div></div><span class="tag off">DRAFT</span></div>
+  </article>
+  <article class="card span4"><div class="cardhead"><h2>Studio Overview</h2><span class="tag off">FOUNDATION</span></div><div class="statrow"><div class="stat"><b>18</b><span>Planned modules</span></div><div class="stat"><b>12</b><span>Target languages</span></div><div class="stat"><b>0</b><span>Verified engines here</span></div></div><p style="margin-top:14px">The interface preview does not connect external AI providers or persistent cloud storage.</p></article>
+  <article class="card span12"><div class="cardhead"><h2>Production Modules</h2><span class="tag">PRODUCT MAP</span></div><div class="modules">
+   <div class="module"><div class="mi">▶</div><b>Video Creator</b><small>Text, image and video workflows</small></div>
+   <div class="module"><div class="mi">▧</div><b>Image Creator</b><small>Visual generation and editing</small></div>
+   <div class="module"><div class="mi">✎</div><b>Script Room</b><small>Stories, scenes and dialogue</small></div>
+   <div class="module"><div class="mi">▤</div><b>Storyboard</b><small>Frames, shots and camera intent</small></div>
+   <div class="module"><div class="mi">♙</div><b>Characters & Worlds</b><small>Reusable creative references</small></div>
+   <div class="module"><div class="mi">◉</div><b>Animation</b><small>2D, 3D and motion workflows</small></div>
+   <div class="module"><div class="mi">⌖</div><b>Virtual Production</b><small>Camera and virtual sets</small></div>
+   <div class="module"><div class="mi">♫</div><b>Audio & Voice</b><small>Upload, record and sound design</small></div>
+   <div class="module"><div class="mi">▥</div><b>Video Editor</b><small>Timeline, titles and colour</small></div>
+   <div class="module"><div class="mi">⇄</div><b>Media Converter</b><small>FFmpeg-based real conversion</small></div>
+   <div class="module"><div class="mi">☁</div><b>Cloud Storage</b><small>Persistent assets and versions</small></div>
+   <div class="module"><div class="mi">✿</div><b>Beauty & Fashion</b><small>Campaigns and salon content</small></div>
+  </div></article>
+  <article class="card span6"><div class="cardhead"><h2>Production Integrity</h2><span class="tag demo">RULES</span></div><div class="notice">NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS. A planned capability is not a connected engine. A demo is never presented as a generated deliverable.</div><p>Every real operation will require a job record, truthful status, output validation and a traceable result.</p></article>
+  <article class="card span6"><div class="cardhead"><h2>LOUIS — Creative Intelligence</h2><span class="tag off">NOT CONNECTED</span></div><p>LOUIS is specified as a specialist director and production coordinator: story development, scene breakdown, visual direction, storyboard planning, continuity review and production orchestration.</p><button class="btn" data-go="director">Open Director Brief ↗</button></article>
+ </div>
+</section>
+<section class="section" id="projects"><h1 class="sectiontitle">My Projects</h1><p class="sectiondesc">Create a local draft workspace. This preview does not yet persist projects to a cloud backend.</p><div class="grid"><article class="card span6"><div class="field"><label>Project title</label><input id="projectTitle" placeholder="A new cinematic idea"></div><div class="field"><label>Project type</label><select id="projectType"><option>Short Film</option><option>Feature Film</option><option>Series</option><option>Documentary</option><option>Music Video</option><option>Advertisement</option><option>Animation</option><option>Beauty Campaign</option></select></div><div class="field"><label>Creative brief</label><textarea id="projectBrief" placeholder="Describe the idea, atmosphere and story..."></textarea></div><button class="btn primary" id="createProject">Create local draft</button><p id="projectMessage"></p></article><article class="card span6"><div class="cardhead"><h2>Project Lifecycle</h2><span class="tag">WORKFLOW</span></div><div class="notice">IDEA → IN DEVELOPMENT → IN PRODUCTION → REVIEW → APPROVED → COMPLETED → PUBLISHED</div><p>These are planned project states. Each state will be tied to actual saved work and approval events in the backend.</p><div id="activeProjectBanner" class="notice">No active project selected. Create a project to begin.</div><div id="draftList" class="empty">No local drafts created in this browser.</div></article></div></section>
+<section class="section" id="director"><h1 class="sectiontitle">LOUIS Director</h1><p class="sectiondesc">The creative director specification. This screen is an explanatory preview, not a live AI conversation or connected director engine.</p><div class="grid"><article class="card span8"><div class="cardhead"><h2>Director's Method</h2><span class="tag off">ENGINE NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">01</div><b>Understand</b><small>Interpret the creative brief</small></div><div class="module"><div class="mi">02</div><b>Develop</b><small>Concept, story and script</small></div><div class="module"><div class="mi">03</div><b>Direct</b><small>Scenes, shots and visual language</small></div><div class="module"><div class="mi">04</div><b>Coordinate</b><small>Real connected production tools</small></div><div class="module"><div class="mi">05</div><b>Review</b><small>Inspect returned assets</small></div><div class="module"><div class="mi">06</div><b>Refine</b><small>Suggest revisions for approval</small></div></div></article><article class="card span4"><h2>Human Authority</h2><p>LOUIS proposes and coordinates. The creator approves scripts, paid generation, final edits, rights-sensitive operations and publication.</p><div class="notice">No provider credentials or real AI director endpoint are configured by this preview.</div></article></div></section>
+<section class="section" id="video">
+<h1 class="sectiontitle">Video Studio</h1>
+<p class="sectiondesc">A browser-local, non-destructive editing desk for video and audio clips, multiple tracks and subtitle cues. Source files remain unchanged; the project stores edit instructions.</p>
+<div class="card">
+ <div class="cardhead"><h2>Import footage & sound</h2><span class="tag">LOCAL MEDIA VAULT</span></div>
+ <div class="media-tools"><input type="file" id="videoImport" accept="video/*,audio/*" multiple><span class="tag off">200 MB per file · browser storage</span></div>
+ <div id="mediaStatusVideo" class="notice">Opening local media vault…</div>
+ <div class="media-grid" id="videoMediaGrid"></div>
+</div>
+<div class="video-workspace">
+ <article class="card">
+  <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO SOURCE SELECTED</span></div>
+  <div class="video-screen" id="videoPreviewWrap"><div class="empty">Import footage or sound, then select a source.</div></div>
+  <div class="video-summary"><span id="videoDurationLabel">Duration: —</span><span id="videoProjectLabel">Project: —</span><span id="videoTimelineCount">Timeline: 0 clips</span></div>
+  <div class="video-note">Preview is local to this browser. No footage is uploaded.</div>
+ </article>
+ <article class="card">
+  <div class="cardhead"><h2>Clip editor</h2><span class="tag">NON-DESTRUCTIVE</span></div>
+  <div class="field"><label>Source media</label><select id="videoSourceSelect"><option value="">Import media first</option></select></div>
+  <div class="video-edit-controls">
+   <div class="field"><label>Source In (seconds)</label><input id="videoInPoint" type="number" min="0" step="0.1" value="0"></div>
+   <div class="field"><label>Source Out (seconds)</label><input id="videoOutPoint" type="number" min="0" step="0.1" placeholder="End of source"></div>
+  </div>
+  <div class="field"><label>Destination track</label><select id="videoTrackSelect"><option value="V1">Video 1</option><option value="V2">Video 2</option><option value="A1">Audio 1</option><option value="A2">Audio 2</option></select></div>
+  <div class="field"><label>Clip label</label><input id="videoClipLabel" placeholder="Scene / shot / music cue"></div>
+  <div class="actions"><button class="btn primary" id="videoAddClip">＋ Add to track</button><button class="btn" id="videoUpdateClip" disabled>Update selected</button><button class="btn" id="videoSplitClip" disabled>Split selected</button></div>
+  <div class="field"><label>Split at source time (seconds)</label><input id="videoSplitAt" type="number" min="0" step="0.1" placeholder="Middle of selected clip"></div>
+  <p class="video-note" id="videoEditStatus">Select a source. Add video to V1/V2 or audio to A1/A2. Split creates two edit segments; it does not modify the source file.</p>
+ </article>
+</div>
+<div class="card" style="margin-top:15px">
+ <div class="cardhead"><h2>Multitrack timeline</h2><div class="actions"><button class="btn" id="videoExportEdl">Export EDL JSON</button><button class="btn" id="videoClearTimeline">Clear timeline</button></div></div>
+ <div class="video-summary"><span id="videoSequenceDuration">Estimated sequence: 0:00.0</span><span id="videoSaveState">LOCAL PROJECT · READY</span></div>
+ <div id="videoTimeline" class="video-timeline"><div class="empty">No clips yet. Add a source to a track.</div></div>
+ <p class="video-note">Tracks and timing are saved locally as an edit decision list. This is not a rendered MP4; transitions, audio mixing, effects and final encoding require the later FFmpeg render worker.</p>
+</div>
+<div class="card" style="margin-top:15px">
+ <div class="cardhead"><h2>Subtitle & title cues</h2><span class="tag">PROJECT METADATA</span></div>
+ <div class="video-edit-controls">
+  <div class="field"><label>Start (sequence seconds)</label><input id="videoCueStart" type="number" min="0" step="0.1" value="0"></div>
+  <div class="field"><label>End (sequence seconds)</label><input id="videoCueEnd" type="number" min="0" step="0.1" value="3"></div>
+ </div>
+ <div class="field"><label>Text / subtitle</label><textarea id="videoCueText" rows="2" placeholder="Enter title, dialogue or subtitle text"></textarea></div>
+ <div class="actions"><button class="btn primary" id="videoAddCue">＋ Add cue</button></div>
+ <div id="videoCueList" class="video-timeline"><div class="empty">No subtitle or title cues yet.</div></div>
+ <p class="video-note">Cues are saved and exported as metadata. Burning subtitles into a video is not enabled until the render worker is connected.</p>
+</div>
+<div class="card" style="margin-top:15px">
+ <span class="tag off">AI VIDEO PROVIDER NOT CONNECTED</span>
+ <div class="field"><label>Text-to-video / image-to-video prompt</label><textarea placeholder="Describe the scene you want LOUIS to create…" disabled></textarea></div>
+ <p>Generation is disabled until a real provider adapter, server-side credentials, job queue, cost limits and output validation are implemented.</p>
+</div>
+</section>
+<section class="section" id="image"><h1 class="sectiontitle">Image Studio</h1><p class="sectiondesc">Import and view your own images in the active project. AI image creation and editing will be enabled only after a real engine is connected and tested.</p><div class="card"><div class="cardhead"><h2>Import images</h2><span class="tag">LOCAL MEDIA VAULT</span></div><div class="media-tools"><input type="file" id="imageImport" accept="image/*" multiple><span class="tag off">200 MB per file · browser storage</span></div><div id="mediaStatusImage" class="notice">Opening local media vault…</div><div id="imageMediaGrid" class="media-grid"></div><div class="notice" style="margin-top:14px">Files are saved in this browser using IndexedDB and attached to the currently selected project. They are not uploaded to a cloud server and are not shared across devices.</div></div><div class="card" style="margin-top:15px"><span class="tag off">AI IMAGE PROVIDER NOT CONNECTED</span><div class="empty">Text-to-image, image editing, inpainting and outpainting are not yet connected to a verified provider.</div></div></section>
+<section class="section" id="script"><h1 class="sectiontitle">Script Room</h1><p class="sectiondesc">The script is stored inside the selected project and remains editable when you return to it.</p><div class="card"><div id="scriptProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Working title</label><input id="scriptTitle" placeholder="Untitled screenplay"></div><div class="field"><label>Script draft / scene notes</label><textarea id="scriptBody" placeholder="Write or paste your scene here..."></textarea></div><button class="btn primary" id="saveScript">Save script to active project</button> <span id="scriptSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
+<section class="section" id="storyboard"><h1 class="sectiontitle">Storyboard Studio</h1><p class="sectiondesc">Frames belong to the active project. Edit shot names and descriptions, add or remove frames, and return later to continue.</p><div class="card"><div class="cardhead"><h2 id="storyboardHeading">Project sequence</h2><button class="btn" id="addFrame">＋ Add frame</button></div><div id="storyboardProjectState" class="notice">Select or create a project in My Projects.</div><div class="storyframes" id="frames"><div class="empty">No storyboard frames yet. Select a project and add the first frame.</div></div><p id="storyboardSaveStatus">Changes are saved to this browser automatically. No cloud sync.</p></div></section>
+<section class="section" id="characters"><h1 class="sectiontitle">Characters & Worlds</h1><p class="sectiondesc">Reusable character and environment bibles with references, approved versions and continuity notes.</p><div class="card"><div class="empty">Character registry and world registry are specified but not yet connected to persistent project storage.</div></div></section>
+<section class="section" id="animation"><h1 class="sectiontitle">Animation Studio</h1><p class="sectiondesc">2D/3D animation, motion graphics, keyframes, character animation and lip-sync.</p><div class="card"><span class="tag demo">DEMONSTRATION ONLY</span><div class="empty"><div style="font-size:32px;color:var(--gold);animation:glow 2s ease-in-out infinite alternate">☼</div>Motion and animation engine not connected. No AI-generated animation is being shown here.</div></div></section>
+<section class="section" id="virtual"><h1 class="sectiontitle">Virtual Production</h1><p class="sectiondesc">Camera intent is stored as planning metadata on the active project. It does not control a physical or virtual camera in this build.</p><div class="card"><div id="cameraProjectState" class="notice">Select or create a project in My Projects.</div><div class="field"><label>Camera movement</label><select id="cameraMove"><option>Static</option><option>Dolly in</option><option>Dolly out</option><option>Pan left</option><option>Pan right</option><option>Tracking shot</option><option>Crane</option><option>Handheld</option></select></div><div class="field"><label>Lens intent</label><select id="lens"><option>35mm — natural perspective</option><option>24mm — wide</option><option>50mm — neutral</option><option>85mm — portrait</option><option>135mm — compressed</option></select></div><div class="field"><label>Lighting</label><select id="lighting"><option>Golden hour</option><option>Soft daylight</option><option>High contrast</option><option>Low-key cinematic</option><option>Neon night</option></select></div><p id="cameraSummary">Static · 35mm · Golden hour</p><span id="cameraSaveStatus" class="tag demo">LOCAL BROWSER STORAGE</span></div></section>
+<section class="section" id="audio"><h1 class="sectiontitle">Audio Studio</h1><p class="sectiondesc">Audio upload and preview in this browser session. Cloud persistence and audio processing are not connected.</p><div class="card"><div class="field"><label>Select audio file</label><input type="file" id="audioFile" accept="audio/*"></div><audio id="audioPlayer" controls style="width:100%;display:none"></audio><p id="audioInfo">Supported browser playback depends on the selected file and browser codecs.</p><div class="notice">Local preview only. No cloud upload, audio editing, voice cloning or AI sound generation is performed by this page.</div></div></section>
+<section class="section" id="editor"><h1 class="sectiontitle">Video Editor</h1><p class="sectiondesc">Planned non-destructive multi-track editor with a separate render pipeline.</p><div class="card"><div class="empty">Timeline engine, project persistence and validated export are not connected in this foundation preview.</div></div></section>
+<section class="section" id="converter"><h1 class="sectiontitle">Media Converter</h1><p class="sectiondesc">The production converter must use FFmpeg/FFprobe in a background worker. This page does not perform conversion.</p><div class="card"><div class="cardhead"><h2>Conversion profiles</h2><span class="tag off">WORKER NOT CONNECTED</span></div><div class="modules"><div class="module"><div class="mi">MP4</div><b>H.264 / AAC</b><small>Target profile pending</small></div><div class="module"><div class="mi">MOV</div><b>QuickTime</b><small>Target profile pending</small></div><div class="module"><div class="mi">GIF</div><b>Animated GIF</b><small>Frame validation required</small></div><div class="module"><div class="mi">AVI</div><b>AVI container</b><small>Codec matrix pending</small></div></div><div class="notice" style="margin-top:16px">Browser MediaRecorder is not a universal media converter. No file is converted in this preview. Format buttons are intentionally not represented as working controls.</div></div></section>
+<section class="section" id="assets"><h1 class="sectiontitle">Asset Library</h1><p class="sectiondesc">A browser-local library for imported images, video and audio. Cloud storage and cross-device sync are not connected.</p><div class="card"><div class="cardhead"><h2>All imported media</h2><span class="tag" id="mediaCount">0 FILES</span></div><div class="media-tools"><input type="file" id="libraryImport" accept="image/*,video/*,audio/*" multiple><button class="btn" id="mediaRefreshLibrary">Refresh library</button></div><div id="mediaStatusLibrary" class="notice">Opening local media vault…</div><div class="media-grid" id="assetGrid"></div><div class="notice" style="margin-top:14px">Local browser storage only. Clearing browser site data can delete these files. No cloud backup is currently available.</div></div></section>
+<section class="section" id="publishing"><h1 class="sectiontitle">Publishing</h1><p class="sectiondesc">Release packaging, rights checks, creator approval and authorized destination adapters.</p><div class="card"><div class="empty">Publishing integrations are not connected. No publication action is available in this preview.</div></div></section>
+<section class="section" id="beauty"><h1 class="sectiontitle">Beauty & Fashion</h1><p class="sectiondesc">A vertical for salon content, hair concepts, beauty photography, fashion campaigns and product advertising.</p><div class="grid"><article class="card span6"><h2>Hair & Beauty Concepts</h2><p>Hair-style concepts, colour previews, lookbooks, before/after content and salon campaign planning.</p></article><article class="card span6"><h2>Fashion & Brand Campaigns</h2><p>Editorial portraits, product photography, short-form video and social-ready campaign packages.</p></article></div><p>Wella Professionals is an example of the professional hair industry, not a claimed partner or connected product catalogue.</p></section>
+<section class="section" id="settings"><h1 class="sectiontitle">Engines & Settings</h1><p class="sectiondesc">Provider adapters, capability registry, server-side credentials and job monitoring.</p><div class="card"><div class="cardhead"><h2>Connected engines</h2><span class="tag off">NONE VERIFIED IN THIS PREVIEW</span></div><div class="empty">No provider is represented as connected. Credentials must be configured server-side and tested before an engine is enabled.</div></div></section>
+<section class="section" id="openlab">
+ <div class="hero"><div><div class="eyebrow">TRAMPILLERA · OPEN COLLABORATION</div><h1>Open Technology <em>Lab.</em></h1><div class="sub">Research, engineering and reciprocal contribution. LOUIS provides the workspace; JARVISER governs tasks, RIMA evaluates evidence, OLAMAQ supplies execution capacity and TOCE coordinates eligible compute offers.</div></div><div class="actions"><span class="tag">DOCUMENTATION FOUNDATION</span></div></div>
+ <div class="grid">
+  <article class="card span8"><div class="cardhead"><h2>Laboratory workstreams</h2><span class="tag">PLANNED PROGRAMME</span></div><div class="modules">
+   <div class="module"><div class="mi">🐧</div><b>Linux & Open Source</b><small>Adoption, compatibility and upstream fixes</small></div>
+   <div class="module"><div class="mi">♧</div><b>Supply-chain security</b><small>SBOM, provenance and reproducible builds</small></div>
+   <div class="module"><div class="mi">⌘</div><b>Distributed compute</b><small>TOCE, workload portability and fair queues</small></div>
+   <div class="module"><div class="mi">◉</div><b>Observability</b><small>Metrics, traces, reliability and audit</small></div>
+   <div class="module"><div class="mi">▶</div><b>Media engineering</b><small>FFmpeg, FFprobe and validated pipelines</small></div>
+   <div class="module"><div class="mi">↗</div><b>Upstream contributions</b><small>Documentation, tests, fixes and adapters</small></div>
+  </div></article>
+  <article class="card span4"><div class="cardhead"><h2>Governance</h2><span class="tag demo">HUMAN APPROVAL</span></div><p><b>JARVISER</b> routes and enforces policy.</p><p><b>RIMA</b> researches and evaluates.</p><p><b>OLAMAQ</b> provides compute and execution.</p><p><b>TOCE</b> discovers opted-in compute and dry-runs scheduling.</p><p><b>LOUIS</b> is the creative and engineering workspace host.</p><div class="notice">No external contribution, production dependency change or paid compute is published or triggered automatically.</div></article>
+  <article class="card span12"><div class="cardhead"><h2>Technology adoption map</h2><span class="tag">CANDIDATES · NOT CLAIMED INTEGRATIONS</span></div><div class="modules">
+   <div class="module"><b>Kubernetes / Kueue</b><small>Container orchestration, admission, quotas and fair sharing</small></div>
+   <div class="module"><b>Ray / KubeRay</b><small>Distributed independent jobs where measured useful</small></div>
+   <div class="module"><b>SPDX / OpenSSF</b><small>License inventory, SBOM and supply-chain safeguards</small></div>
+   <div class="module"><b>OpenTelemetry</b><small>Portable traces, metrics and logs</small></div>
+   <div class="module"><b>Yocto / Zephyr</b><small>Specialized edge and embedded systems, if needed</small></div>
+   <div class="module"><b>FFmpeg / FFprobe</b><small>Media probing, remuxing, transcoding and validation</small></div>
+  </div><p>These are candidates for research and controlled adoption. Each integration requires a versioned source, license review, compatibility tests and evidence before being marked active.</p></article>
+  <article class="card span6"><div class="cardhead"><h2>Contribution policy</h2><span class="tag">RECIPROCAL ENGINEERING</span></div><p>We share reusable fixes, tests, documentation, generic adapters and non-sensitive research results when TRAMPILLERA has the right to publish them.</p><p>We protect customer data, credentials, proprietary code, unreleased commercial logic and security-sensitive information. Third-party license obligations remain intact.</p><div class="notice">No false Linux Foundation affiliation or endorsement is implied. Upstream submissions require maintainer approval and the project's own contribution process.</div></article>
+  <article class="card span6"><div class="cardhead"><h2>Live integration checks</h2><span class="tag off">READ-ONLY CHECKS</span></div><p>Check the actual LOUIS service readiness and TOCE broker health. A successful health check does not mean provider dispatch or billing is enabled.</p><div class="actions"><button class="btn primary" id="otlRunChecks">Run system checks</button><a class="btn" href="/toce/" target="_blank" rel="noopener">Open TOCE Broker ↗</a></div><div id="otlCheckStatus" class="notice" style="margin-top:14px">Not checked in this session.</div><pre id="otlCheckOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111319;border:1px solid var(--line);border-radius:9px;padding:12px;color:#c7c8ce;font-size:11px;min-height:70px">No results yet.</pre></article>
+  <article class="card span12"><div class="cardhead"><h2>Engineering lifecycle</h2><span class="tag">EVIDENCE GATES</span></div><div class="notice">DISCOVERED → LICENSE REVIEW → DESIGN REVIEW → PROTOTYPE → TESTED → SECURITY REVIEW → HUMAN APPROVAL → PUBLISHED → UPSTREAM SUBMITTED → UPSTREAM ACCEPTED</div><p>PLANNED, IMPLEMENTED, TESTED, DEPLOYED, VERIFIED and UPSTREAM ACCEPTED are separate states. The lab never reports a later state without evidence.</p></article>
+ </div>
+</section>
+
+<section class="section" id="compute">
+ <div class="hero"><div><div class="eyebrow">TRAMPILLERA · FEDERATED COMPUTE INFRASTRUCTURE</div><h1>Global Compute <em>Exchange.</em></h1><div class="sub">A governed discovery and routing desk for opted-in compute resources worldwide. JARVISER controls permissions, RIMA evaluates evidence, and TOCE prepares eligible workloads. This panel is connected to the live registry; it does not dispatch jobs.</div></div><div class="actions"><span class="tag">TOCE BROKER · v0.1.0</span><span class="tag demo">OBSERVE & DRY-RUN</span></div></div>
+ <div class="grid">
+  <article class="card span12"><div class="cardhead"><h2>Exchange status</h2><span class="tag off" id="computeConnection">NOT CHECKED</span></div><div class="compute-kpis">
+   <div class="compute-kpi"><b id="computeProviderCount">—</b><small>Registry entries</small></div><div class="compute-kpi"><b id="computeVerifiedCount">—</b><small>Verified providers</small></div><div class="compute-kpi"><b id="computeCapacityCount">—</b><small>Live capacity offers</small></div><div class="compute-kpi"><b id="computeSpend">$0</b><small>Authorized spend</small></div>
+  </div><p id="computePolicyText" class="notice" style="margin-top:14px">Registry has not been loaded. No compute job can be dispatched from this panel.</p><div class="actions" style="margin-top:12px"><button class="btn primary" id="computeRefresh">Refresh provider registry</button><a class="btn" href="/toce/health" target="_blank" rel="noopener">Broker health ↗</a><a class="btn" href="/toce/api/registry" target="_blank" rel="noopener">Raw registry ↗</a></div><small id="computeUpdated" style="display:block;color:var(--muted);margin-top:10px">Last checked: never</small></article>
+  <article class="card span12"><div class="cardhead"><h2>Global discovery regions</h2><span class="tag">SEARCH COVERAGE · NOT CAPACITY</span></div><div class="compute-regions"><div class="compute-region"><b>North America</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>Latin America</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>Europe & Balkans</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>Middle East</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>Africa</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>South Asia</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>East & Southeast Asia</b><small>Discovery scope · offers not yet verified</small></div><div class="compute-region"><b>Oceania</b><small>Discovery scope · offers not yet verified</small></div></div><p>Regions describe the intended discovery map. They do not imply that a provider has a live data centre, free capacity or an eligible offer in that region.</p></article>
+  <article class="card span12"><div class="cardhead"><h2>Provider registry</h2><span class="tag">LIVE API DATA</span></div><div class="compute-controls"><div class="field"><label>Filter providers</label><select id="computeStatusFilter"><option value="ALL">All discovery statuses</option><option value="DISCOVERY_LEAD">Discovery leads</option><option value="ELIGIBILITY_REVIEW_REQUIRED">Eligibility review</option><option value="RESEARCH_ONLY">Research only</option><option value="VERIFIED">Verified only</option></select></div><div class="field"><label>Search</label><input id="computeSearch" placeholder="Provider, region or capability"></div></div><div id="computeProviderList" class="provider-list"><div class="empty">Load the registry to view current entries.</div></div><p class="notice" style="margin-top:12px">DISCOVERY_LEAD is not a verified provider. Capacity UNKNOWN means no live GPU inventory or offer has been confirmed. Provider websites are reference links, not active integrations.</p></article>
+  <article class="card span6"><div class="cardhead"><h2>Routing policy</h2><span class="tag demo">HARD FILTERS</span></div><p>Every candidate offer must pass all mandatory checks before it can be considered:</p><div class="modules"><div class="module"><b>Explicit opt-in</b><small>Owner consent required</small></div><div class="module"><b>Region allowed</b><small>Residency and eligibility</small></div><div class="module"><b>Capability match</b><small>GPU, runtime and model fit</small></div><div class="module"><b>Privacy compatible</b><small>Data class and retention</small></div><div class="module"><b>Isolation attested</b><small>Execution boundary evidence</small></div><div class="module"><b>Price & heartbeat</b><small>Known cost and fresh capacity</small></div></div></article>
+  <article class="card span6"><div class="cardhead"><h2>Compute governance</h2><span class="tag">JARVISER CONTROL</span></div><p><b>JARVISER</b> validates access, budgets and task contracts.</p><p><b>RIMA</b> checks provider evidence, performance and reliability.</p><p><b>LOUIS</b> prepares creative workloads and splits independent tasks.</p><p><b>OLAMAQ</b> supplies local execution when a node is connected and measured.</p><p><b>TOCE</b> discovers offers and selects eligible candidates.</p><div class="notice">No automatic provisioning, payment, dispatch, data upload or public node probing. Only explicitly opted-in resources may enter the exchange.</div></article>
+  <article class="card span12"><div class="cardhead"><h2>Routing simulator</h2><span class="tag demo">NO EXECUTION · NO SPEND</span></div><p>Submit a sample task contract to the real TOCE dry-run endpoint. No provider offers are fabricated or passed into the scheduler; this tests policy handling and confirms that no candidate is selected without verified offer data.</p><div class="compute-controls"><div class="field"><label>Allowed region</label><select id="computeTaskRegion"><option value="europe">Europe</option><option value="north-america">North America</option><option value="asia">Asia</option><option value="global">Global</option></select></div><div class="field"><label>Required capability</label><select id="computeTaskCapability"><option value="gpu-inference">GPU inference</option><option value="gpu-compute">GPU compute</option><option value="container-jobs">Container jobs</option><option value="cpu-batch">CPU batch</option><option value="hpc">HPC</option></select></div><div class="field"><label>Data classification</label><select id="computeTaskData"><option value="PUBLIC">Public</option></select></div><button class="btn primary" id="computeDryRun">Run routing dry-run</button></div><div id="computeDryRunStatus" class="notice" style="margin-top:12px">No dry-run submitted in this session.</div><pre id="computeDryRunOutput" class="compute-output">No routing result yet.</pre></article>
+ </div>
+</section>
+
+<div class="footer">AQUARELLE STUDIO · LOUIS — FOUNDATION PREVIEW · TRAMPILLERA MEDIA</div>
+</div>
+</main>
+</div>
+<style>@keyframes glow{from{transform:scale(.94);opacity:.55}to{transform:scale(1.08);opacity:1}}</style>
+<script>
+const nav=[...document.querySelectorAll('.nav button')],sections=[...document.querySelectorAll('.section')],crumb=document.getElementById('crumb');
+function show(id){sections.forEach(s=>s.classList.toggle('active',s.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.view===id));const n=nav.find(x=>x.dataset.view===id);crumb.textContent=n?n.textContent.trim().toUpperCase():id.toUpperCase();document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(n=>n.addEventListener('click',()=>show(n.dataset.view)));
+const otlRunChecks=document.getElementById('otlRunChecks');
+if(otlRunChecks)otlRunChecks.addEventListener('click',async()=>{
+ const status=document.getElementById('otlCheckStatus'),output=document.getElementById('otlCheckOutput');
+ otlRunChecks.disabled=true;status.textContent='Checking live endpoints…';output.textContent='Running read-only GET checks.';
+ const checks=[['LOUIS readiness','/ready'],['TOCE broker health','/toce/health'],['TOCE provider registry','/toce/api/registry']];
+ const results=[];
+ for(const [label,url] of checks){
+  try{const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'same-origin'});let data=null;try{data=await response.json()}catch{}results.push({check:label,url,http_status:response.status,ok:response.ok,response:data});}
+  catch(error){results.push({check:label,url,ok:false,error:'Request failed: '+String(error)});}
+ }
+ output.textContent=JSON.stringify(results,null,2);
+ const allOk=results.every(x=>x.ok);
+ const toce=results.find(x=>x.check==='TOCE broker health')?.response;
+ status.textContent=(allOk?'Endpoint checks passed. ':'One or more checks failed. ')+(toce?'TOCE mode: '+toce.mode+' · dispatch enabled: '+String(toce.dispatch_enabled):'TOCE status unavailable')+'. No jobs were dispatched and no charges were made.';
+ otlRunChecks.disabled=false;
+});
+
+const computeRefresh=document.getElementById('computeRefresh');
+let computeRegistry=null;
+function computeNode(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function renderComputeProviders(){
+ const list=document.getElementById('computeProviderList');list.replaceChildren();
+ if(!computeRegistry){list.append(computeNode('div','empty','Registry data unavailable. Refresh to retry.'));return;}
+ const status=document.getElementById('computeStatusFilter').value,query=document.getElementById('computeSearch').value.trim().toLowerCase();
+ const items=(computeRegistry.providers||[]).filter(p=>(status==='ALL'||p.discovery_status===status)&&(!query||[p.name,p.id,p.category,...(p.regions||[]),...(p.capabilities||[])].join(' ').toLowerCase().includes(query)));
+ if(!items.length){list.append(computeNode('div','empty','No registry entries match these filters.'));return;}
+ items.forEach(p=>{
+  const row=computeNode('div','provider-row'),info=computeNode('div',''),title=computeNode('b','',p.name||p.id),desc=computeNode('small','',(p.category||'Provider')+' · '+(p.notes||'No additional evidence notes.'));
+  const meta=computeNode('div','provider-meta');
+  [p.discovery_status||'UNKNOWN','CAPACITY: '+(p.capacity_status||'UNKNOWN'),(p.regions||[]).join(', ')||'Region unknown'].forEach(v=>meta.append(computeNode('span','',v)));
+  const caps=computeNode('small','',(p.capabilities||[]).join(' · ')||'Capabilities not listed');info.append(title,desc,meta,caps);
+  const link=document.createElement('a');link.className='btn';link.href=p.evidence_url||'#';link.target='_blank';link.rel='noopener';link.textContent='Evidence ↗';row.append(info,link);list.append(row);
+ });
+}
+async function loadComputeRegistry(){
+ const status=document.getElementById('computeConnection'),policy=document.getElementById('computePolicyText');
+ computeRefresh.disabled=true;status.textContent='CONNECTING';status.className='tag demo';
+ try{
+  const response=await fetch('/toce/api/registry',{method:'GET',cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)throw new Error('Registry returned HTTP '+response.status);
+  computeRegistry=await response.json();const providers=computeRegistry.providers||[];
+  const verified=providers.filter(p=>p.discovery_status==='VERIFIED').length,live=providers.filter(p=>p.capacity_status==='AVAILABLE'||p.capacity_status==='LIVE').length;
+  document.getElementById('computeProviderCount').textContent=providers.length;document.getElementById('computeVerifiedCount').textContent=verified;document.getElementById('computeCapacityCount').textContent=live;document.getElementById('computeSpend').textContent='$0';
+  status.textContent='CONNECTED · HTTP '+response.status;status.className='tag';
+  const pol=computeRegistry.policy||{};policy.textContent='Mode: '+(pol.mode||'UNKNOWN')+' · Paid execution: '+String(pol.paid_execution_enabled===true)+' · Dispatch: '+String(pol.dispatch_enabled===true)+' · Spend limit: '+String(pol.default_spend_limit??'not specified')+'. Registry records are discovery evidence only.';
+  document.getElementById('computeUpdated').textContent='Last checked: '+new Date().toLocaleString();renderComputeProviders();
+ }catch(error){status.textContent='CONNECTION ERROR';status.className='tag demo';policy.textContent=String(error);computeRegistry=null;renderComputeProviders();}
+ finally{computeRefresh.disabled=false;}
+}
+if(computeRefresh)computeRefresh.addEventListener('click',loadComputeRegistry);
+document.getElementById('computeStatusFilter').addEventListener('change',renderComputeProviders);
+document.getElementById('computeSearch').addEventListener('input',renderComputeProviders);
+document.getElementById('computeDryRun').addEventListener('click',async()=>{
+ const btn=document.getElementById('computeDryRun'),status=document.getElementById('computeDryRunStatus'),output=document.getElementById('computeDryRunOutput');
+ btn.disabled=true;status.textContent='Submitting a dry-run with an empty, non-fabricated offer list…';output.textContent='Waiting for TOCE response.';
+ const task={task_type:'compute-discovery-test',allowed_regions:[document.getElementById('computeTaskRegion').value],required_capabilities:[document.getElementById('computeTaskCapability').value],data_class:document.getElementById('computeTaskData').value};
+ try{
+  const response=await fetch('/toce/api/dry-run',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({task,offers:[]})});
+  const data=await response.json();output.textContent=JSON.stringify({http_status:response.status,...data},null,2);
+  status.textContent=response.ok?'Dry-run completed. Dispatch: '+String(data.dispatch_performed)+' · Spend authorized: '+String(data.spend_authorized)+' · Eligible offers: '+String(data.eligible_count)+'.':'Dry-run request failed with HTTP '+response.status+'.';
+ }catch(error){status.textContent='Dry-run request failed: '+String(error);output.textContent='No result received.';}
+ finally{btn.disabled=false;}
+});
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+
+const PROJECTS_KEY='aquarelle-projects-v1';
+const ACTIVE_KEY='aquarelle-active-project-v1';
+const LEGACY_KEY='aquarelle-local-drafts';
+let projects=[];
+let activeProjectId=null;
+const makeId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'aq-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+const safeText=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
+function normalizeProject(p){
+ if(!p||typeof p!=='object'||typeof p.id!=='string'||typeof p.title!=='string')return null;
+ const camera=p.camera&&typeof p.camera==='object'?p.camera:{};
+ const frames=Array.isArray(p.storyboard?.frames)?p.storyboard.frames.filter(f=>f&&typeof f.id==='string').map(f=>({id:f.id,title:safeText(f.title,240),description:safeText(f.description,4000)})):[];
+ return {schemaVersion:1,id:p.id,title:safeText(p.title,240)||'Untitled project',type:safeText(p.type,80)||'Short Film',brief:safeText(p.brief),status:safeText(p.status,40)||'IDEA',createdAt:safeText(p.createdAt,80)||new Date().toISOString(),updatedAt:safeText(p.updatedAt,80)||new Date().toISOString(),script:{title:safeText(p.script?.title,240),body:safeText(p.script?.body)},storyboard:{frames},camera:{movement:safeText(camera.movement,100)||'Static',lens:safeText(camera.lens,120)||'35mm — natural perspective',lighting:safeText(camera.lighting,100)||'Golden hour'}};
+}
+function loadProjects(){
+ try{
+  const raw=localStorage.getItem(PROJECTS_KEY);
+  if(raw!==null){const parsed=JSON.parse(raw);projects=Array.isArray(parsed)?parsed.map(normalizeProject).filter(Boolean):[];}
+  else{
+   const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'[]');
+   projects=Array.isArray(legacy)?legacy.filter(x=>x&&typeof x.title==='string').map(x=>normalizeProject({id:makeId(),title:x.title,type:x.type,brief:x.brief,createdAt:x.createdAt,updatedAt:x.createdAt,status:'IDEA',script:{title:'',body:''},storyboard:{frames:[]},camera:{}})).filter(Boolean):[];
+   if(projects.length)localStorage.setItem(PROJECTS_KEY,JSON.stringify(projects));
+  }
+  activeProjectId=localStorage.getItem(ACTIVE_KEY);
+  if(!projects.some(p=>p.id===activeProjectId))activeProjectId=projects[0]?.id||null;
+  if(activeProjectId)localStorage.setItem(ACTIVE_KEY,activeProjectId);
+ }catch{projects=[];activeProjectId=null;storageError=true;}
+}
+let storageError=false;
+function persistProjects(){
+ try{localStorage.setItem(PROJECTS_KEY,JSON.stringify(projects));if(activeProjectId)localStorage.setItem(ACTIVE_KEY,activeProjectId);else localStorage.removeItem(ACTIVE_KEY);storageError=false;return true;}
+ catch{storageError=true;return false;}
+}
+function activeProject(){return projects.find(p=>p.id===activeProjectId)||null;}
+function updateProject(p){p.updatedAt=new Date().toISOString();const i=projects.findIndex(x=>x.id===p.id);if(i>=0)projects[i]=normalizeProject(p);return persistProjects();}
+function setActiveProject(id){if(!projects.some(p=>p.id===id))return;activeProjectId=id;persistProjects();renderWorkspace();window.dispatchEvent(new Event("aquarelle-project-changed"));}
+function renderDrafts(){
+ const el=document.getElementById('draftList'),banner=document.getElementById('activeProjectBanner');
+ el.replaceChildren();
+ if(!projects.length){el.className='empty';el.textContent='No local projects found in this browser. Create one to begin.';}
+ else{
+  el.className='';
+  projects.forEach(p=>{
+   const row=document.createElement('div');row.className='project';
+   const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='✧';
+   const info=document.createElement('div');info.style.flex='1';
+   const title=document.createElement('strong');title.textContent=p.title;
+   const meta=document.createElement('small');meta.textContent=p.type+' · '+p.status+' · '+p.storyboard.frames.length+' frames';
+   info.append(title,meta);
+   const open=document.createElement('button');open.className='btn';open.textContent=p.id===activeProjectId?'Active':'Open';open.disabled=p.id===activeProjectId;open.addEventListener('click',()=>setActiveProject(p.id));
+   row.append(thumb,info,open);el.append(row);
+  });
+ }
+ const active=activeProject();
+ banner.textContent=active?'Active project: '+active.title+' · '+active.type+' · '+active.status:'No active project selected. Create a project to begin.';
+}
+function renderWorkspace(){
+ const p=activeProject();
+ renderDrafts();
+ const stateText=p?'Active project: '+p.title:'No active project selected.';
+ ['scriptProjectState','storyboardProjectState','cameraProjectState'].forEach(id=>document.getElementById(id).textContent=stateText);
+ document.getElementById('scriptTitle').value=p?p.script.title:'';
+ document.getElementById('scriptBody').value=p?p.script.body:'';
+ document.getElementById('scriptTitle').disabled=!p;document.getElementById('scriptBody').disabled=!p;document.getElementById('saveScript').disabled=!p;
+ document.getElementById('scriptSaveStatus').textContent=p?'LOCAL · SAVED IN THIS BROWSER':'NO ACTIVE PROJECT';
+ const framesEl=document.getElementById('frames');framesEl.replaceChildren();
+ document.getElementById('storyboardHeading').textContent=p?'Sequence · '+p.title:'Project sequence';
+ document.getElementById('addFrame').disabled=!p;
+ if(!p){const empty=document.createElement('div');empty.className='empty';empty.textContent='Select or create a project in My Projects.';framesEl.append(empty);}
+ else if(!p.storyboard.frames.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No storyboard frames yet. Add the first frame to this project.';framesEl.append(empty);}
+ else p.storyboard.frames.forEach((frame,index)=>{
+  const card=document.createElement('div');card.className='frame';
+  const art=document.createElement('div');art.className='frameart';art.textContent=String(index+1).padStart(2,'0')+' · SHOT';
+  const title=document.createElement('input');title.value=frame.title;title.placeholder='Shot title';title.setAttribute('aria-label','Frame '+(index+1)+' title');title.style.cssText='width:100%;background:#111319;border:1px solid #30333d;border-radius:7px;color:#f3f0e9;padding:8px;font-size:11px';
+  const desc=document.createElement('textarea');desc.value=frame.description;desc.placeholder='Describe action, framing and camera...';desc.setAttribute('aria-label','Frame '+(index+1)+' description');desc.style.cssText='width:100%;min-height:75px;margin-top:7px;background:#111319;border:1px solid #30333d;border-radius:7px;color:#f3f0e9;padding:8px;font-size:10px;resize:vertical';
+  const remove=document.createElement('button');remove.className='btn';remove.textContent='Remove frame';remove.style.marginTop='7px';
+  title.addEventListener('input',()=>{const current=activeProject();if(!current)return;const f=current.storyboard.frames.find(x=>x.id===frame.id);if(f){f.title=title.value;updateProject(current);document.getElementById('storyboardSaveStatus').textContent=storageError?'Storage error — changes could not be saved':'Saved locally';}});
+  desc.addEventListener('input',()=>{const current=activeProject();if(!current)return;const f=current.storyboard.frames.find(x=>x.id===frame.id);if(f){f.description=desc.value;updateProject(current);document.getElementById('storyboardSaveStatus').textContent=storageError?'Storage error — changes could not be saved':'Saved locally';}});
+  remove.addEventListener('click',()=>{const current=activeProject();if(!current)return;current.storyboard.frames=current.storyboard.frames.filter(x=>x.id!==frame.id);updateProject(current);renderWorkspace();});
+  card.append(art,title,desc,remove);framesEl.append(card);
+ });
+ const camera=p?p.camera:{movement:'Static',lens:'35mm — natural perspective',lighting:'Golden hour'};
+ ['cameraMove','lens','lighting'].forEach((id,i)=>{const value=[camera.movement,camera.lens,camera.lighting][i];const select=document.getElementById(id);const option=[...select.options].find(o=>o.text===value||o.value===value);if(option)select.value=option.value;select.disabled=!p;});
+ document.getElementById('cameraSummary').textContent=[camera.movement,camera.lens,camera.lighting].join(' · ');
+ document.getElementById('cameraSaveStatus').textContent=p?'LOCAL · SAVED IN THIS BROWSER':'NO ACTIVE PROJECT';
+}
+document.getElementById('createProject').addEventListener('click',()=>{
+ const title=document.getElementById('projectTitle').value.trim(),message=document.getElementById('projectMessage');
+ if(!title){message.textContent='Add a project title first.';return;}
+ const now=new Date().toISOString();
+ const p=normalizeProject({schemaVersion:1,id:makeId(),title,type:document.getElementById('projectType').value,brief:document.getElementById('projectBrief').value,status:'IDEA',createdAt:now,updatedAt:now,script:{title:'',body:''},storyboard:{frames:[]},camera:{movement:'Static',lens:'35mm — natural perspective',lighting:'Golden hour'}});
+ projects.unshift(p);activeProjectId=p.id;
+ if(!persistProjects()){projects.shift();activeProjectId=projects[0]?.id||null;message.textContent='Browser storage could not save this project. Check available storage.';renderWorkspace();return;}
+ document.getElementById('projectTitle').value='';document.getElementById('projectBrief').value='';
+ message.textContent='Project created and selected. Saved locally in this browser — not in cloud.';
+ renderWorkspace();
+});
+document.getElementById('saveScript').addEventListener('click',()=>{
+ const p=activeProject(),status=document.getElementById('scriptSaveStatus');if(!p){status.textContent='Select a project first';return;}
+ p.script.title=document.getElementById('scriptTitle').value;p.script.body=document.getElementById('scriptBody').value;
+ status.textContent=updateProject(p)?'Script saved to active project':'Storage error — script was not saved';
+});
+document.getElementById('addFrame').addEventListener('click',()=>{
+ const p=activeProject();if(!p)return;
+ p.storyboard.frames.push({id:makeId(),title:'New shot',description:''});
+ const ok=updateProject(p);renderWorkspace();
+ document.getElementById('storyboardSaveStatus').textContent=ok?'Frame added and saved locally':'Storage error — frame was not saved';
+});
+['cameraMove','lens','lighting'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
+ const p=activeProject();if(!p)return;
+ p.camera={movement:document.getElementById('cameraMove').value,lens:document.getElementById('lens').value,lighting:document.getElementById('lighting').value};
+ document.getElementById('cameraSummary').textContent=[p.camera.movement,p.camera.lens,p.camera.lighting].join(' · ');
+ document.getElementById('cameraSaveStatus').textContent=updateProject(p)?'Camera intent saved locally':'Storage error — changes were not saved';
+}));
+loadProjects();
+renderWorkspace();
+if(storageError)document.getElementById('projectMessage').textContent='Browser storage could not be read. Existing data may be unavailable in this browser session.';
+let activeAudioUrl=null;
+document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0],p=document.getElementById('audioPlayer'),info=document.getElementById('audioInfo');if(!f)return;if(!f.type.startsWith('audio/')){info.textContent='This file is not identified by the browser as audio.';e.target.value='';return;}if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}try{activeAudioUrl=URL.createObjectURL(f);p.src=activeAudioUrl;p.style.display='block';p.load();info.textContent=f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB · Local browser preview only.';}catch{info.textContent='The browser could not create a local preview for this audio file.';p.removeAttribute('src');p.style.display='none';}});
+window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(activeAudioUrl);activeAudioUrl=null;}});
+</script>
+<script src="/aquarelle/media-vault.js" defer></script>
+<script src="/aquarelle/video-studio.js" defer></script>
+</body>
+</html>
