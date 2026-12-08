@@ -444,6 +444,38 @@ body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
 @media(max-width:760px){.aq-wrap{width:min(100% - 32px,600px)}.aq-menu-toggle{display:block}.aq-links{display:none;position:absolute;top:76px;left:0;right:0;padding:17px 24px;background:#fbfaff;border-bottom:1px solid #e9e4f1;box-shadow:0 18px 30px #30234b12;grid-template-columns:repeat(2,1fr);gap:16px}.aq-links.open{display:grid}.aq-nav-actions .aq-nav-cta{padding:9px 12px;font-size:10px}.aq-hero{padding:54px 0 46px}.aq-hero-grid,.aq-feature{grid-template-columns:1fr}.aq-hero-visual{min-height:350px}.aq-hero-photo{inset:0 0 18px 16px}.aq-feature.reverse .aq-feature-image{order:0}.aq-card-grid,.aq-agent-grid,.aq-plan-grid{grid-template-columns:1fr 1fr}.aq-model-grid{grid-template-columns:repeat(2,1fr)}.aq-section{padding:64px 0}.aq-footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.aq-nav-inner{height:68px}.aq-links{top:68px}.aq-logo b{font-size:10px}.aq-nav-actions .aq-nav-cta{font-size:9px}.aq-hero h1{font-size:43px}.aq-card-grid,.aq-agent-grid,.aq-plan-grid,.aq-workflow{grid-template-columns:1fr}.aq-feature-image,.aq-feature-image img{min-height:245px}.aq-hero-visual{min-height:290px}.aq-floating-card{width:195px;padding:13px}.aq-section-head h2{font-size:34px}.aq-footer-grid{grid-template-columns:1fr 1fr}}
 
+
+/* LOUIS SCENE CONCEPT — 24/7 mixed-era television shop window */
+.aq-storefront-scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#72503d 0%,#39283a 38%,#171521 100%);isolation:isolate}
+.aq-storefront-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100f18 0 5%,transparent 10% 90%,#100f18 96%),repeating-linear-gradient(90deg,transparent 0 23%,#d9a66b18 23.2% 23.6%,transparent 24% 48%);border:10px solid #211b2a;box-shadow:inset 0 0 65px #090811}
+.aq-store-glass{position:absolute;inset:5% 4%;border:2px solid #c18a624d;box-shadow:inset 0 0 35px #f3b36a20,0 0 22px #c58b6530;pointer-events:none}
+.aq-store-sign{position:absolute;z-index:3;left:5%;top:7%;display:grid;gap:1px;padding:8px 12px;border:1px solid #e7b36a99;background:#1b1420cc;color:#ffd79b;box-shadow:0 0 24px #e7a65b66;text-align:center;transform:rotate(-2deg)}
+.aq-store-sign span{font-size:clamp(7px,.8vw,11px);letter-spacing:.24em}.aq-store-sign b{font:700 clamp(15px,2vw,25px)/1 Georgia,serif;letter-spacing:.08em}
+.aq-tv-stack{position:absolute;inset:15% 5% 8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2.2%;align-items:center;transform:perspective(900px) rotateY(-3deg)}
+.aq-tv{position:relative;min-width:0;min-height:0;padding:5px 5px 13px;border:2px solid #655448;border-radius:8px 8px 5px 5px;background:linear-gradient(145deg,#50443d,#17151a 65%);box-shadow:0 8px 16px #09070bcc,inset 0 1px 2px #e7c79a66;overflow:hidden}
+.aq-tv:after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:3px;border-radius:50%;background:#b18c6b66}
+.aq-tv-screen{position:relative;width:100%;height:100%;min-height:20px;overflow:hidden;border:2px solid #0a0a0d;border-radius:3px;background:#262235;box-shadow:inset 0 0 14px #000}
+.aq-tv-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff30,transparent 24% 70%,#0005);pointer-events:none}
+.aq-tv>span{position:absolute;left:5px;right:5px;bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#e2c7a7;font-size:5px;letter-spacing:.08em;text-align:center}
+.aq-tv-screen b{position:absolute;z-index:1;right:4px;top:3px;color:white;font:700 6px Arial;letter-spacing:.1em;text-shadow:0 1px 3px #000}
+.tv-news{grid-column:1;grid-row:1;transform:rotate(-3deg) scale(.92)}.tv-noir{grid-column:2;grid-row:1;transform:translateY(8px) rotate(2deg)}.tv-city{grid-column:4;grid-row:1;transform:rotate(-2deg)}.tv-sport{grid-column:5;grid-row:1 / span 2;transform:rotate(2deg) scale(.96)}
+.tv-main{grid-column:2 / span 2;grid-row:2;z-index:2;transform:scale(1.08);padding:7px 7px 16px;border-color:#b58b65;border-radius:10px;background:linear-gradient(145deg,#76604b,#1c1719);box-shadow:0 14px 28px #09070be6,0 0 20px #b8844a55}
+.tv-retro{grid-column:1;grid-row:3;transform:rotate(2deg)}.tv-nature{grid-column:3;grid-row:3;transform:rotate(-2deg)}.tv-art{grid-column:4;grid-row:3;transform:translateY(4px)}.tv-cinema{grid-column:5;grid-row:3;transform:rotate(3deg)}
+.tv-news .aq-tv-screen{background:linear-gradient(90deg,#242a48,#526a83 48%,#20243a)}.aq-news-anchor{position:absolute;left:38%;top:12%;width:25%;height:78%;border-radius:45% 45% 15% 15%;background:linear-gradient(#e5c5b1 0 25%,#302d45 26% 100%)}
+.tv-noir .aq-tv-screen{background:radial-gradient(ellipse at 50% 36%,#c8b9a6 0 14%,#4a4241 15% 31%,#18171c 65%)}.tv-noir .aq-tv-screen i{position:absolute;inset:18% 38%;border-radius:50% 50% 35% 35%;background:linear-gradient(90deg,#252329,#d0bda7,#28242b)}
+.tv-city .aq-tv-screen{background:linear-gradient(#d49a79,#35375d 60%,#15172d)}.tv-city .aq-tv-screen i{position:absolute;inset:35% 0 0;background:repeating-linear-gradient(90deg,#22243b 0 8%,#e5b47a 9% 10%,#34334c 11% 19%)}
+.tv-sport .aq-tv-screen{background:linear-gradient(#476d9a 0 30%,#5e9b58 31% 75%,#d8c8a0 76%)}.tv-sport .aq-tv-screen i{position:absolute;inset:48% 8% 8%;border:1px solid #fff9;border-radius:50%}
+.tv-main .aq-tv-screen{background:radial-gradient(ellipse at 50% 55%,#d7a06f 0,#5a486c 42%,#1b1930 80%)}.tv-main .aq-tv-screen i{position:absolute;inset:0;background:linear-gradient(145deg,transparent 36%,#e9b47788 37% 39%,transparent 40%),linear-gradient(35deg,#252039 35%,transparent 36%)}
+.tv-retro .aq-tv-screen{background:repeating-linear-gradient(0deg,#20232d 0 8%,#777 9% 10%,#171923 11% 18%)}.tv-nature .aq-tv-screen{background:linear-gradient(#9b8a72 0 40%,#506c46 41% 65%,#182c25 66%)}.tv-nature .aq-tv-screen i{position:absolute;left:45%;bottom:5%;width:12%;height:60%;background:#c2a77c;clip-path:polygon(50% 0,100% 30%,70% 35%,100% 70%,0 70%,30% 35%,0 30%)}
+.tv-art .aq-tv-screen{background:radial-gradient(circle at 55% 50%,#a77be0,#25203d 55%,#101018)}.tv-cinema .aq-tv-screen{background:linear-gradient(140deg,#090b15 0 35%,#a58d70 36% 39%,#191b2b 40% 70%,#090b15 71%)}
+.aq-store-reflection{position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 0 22%,#fff1 23%,transparent 26% 67%,#fff1 68%,transparent 72%),linear-gradient(0deg,#09081077,transparent 28%)}
+.aq-player-title{z-index:5;text-shadow:0 2px 12px #08060d}.aq-player-mark{z-index:5}
+.aq-video-storefront{background:#171521}.aq-video-storefront .aq-storefront-scene{inset:0}
+.aq-video-storefront .aq-store-sign{top:6%}.aq-video-storefront .aq-tv-stack{inset:16% 5% 7%}
+.aq-video-storefront .aq-video-poster-shade{z-index:4;background:linear-gradient(90deg,#17121d99,transparent 55%),linear-gradient(0deg,#17121d99,transparent 55%)}
+.aq-video-storefront .aq-video-poster-copy{z-index:5}
+@media(max-width:760px){.aq-tv-stack{inset:18% 4% 9%;gap:1.5%}.aq-tv{padding:3px 3px 10px}.aq-tv>span{font-size:4px}.aq-store-sign{left:4%;top:5%;padding:5px 8px}}
+@media(max-width:520px){.aq-tv-stack{inset:22% 3% 10%;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2%;transform:none}.aq-tv{border-width:1px;padding:2px 2px 8px}.aq-tv>span{font-size:3px}.aq-store-sign{top:5%;left:5%}.aq-player-title{left:5%;bottom:5%}.aq-player-title b{font-size:22px}.aq-player-title small{font-size:7px}.aq-player-title span{font-size:6px}}
 /* AQUARELLE CINEMA PLAYER — Veo-inspired layout, original studio identity */
 .aq-player-wrap{min-height:470px;padding:10px 0 36px 12px}
 .aq-cinema-player{position:relative;overflow:hidden;border:1px solid #55456f;border-radius:22px;background:#15131d;box-shadow:0 28px 70px #34224c30,0 0 0 5px #8064d812}
@@ -491,7 +523,23 @@ body[data-theme="dark"] .aq-player-caption{background:#211b2beF;border-color:#4d
 <div class="aq-hero-visual aq-player-wrap">
  <div class="aq-cinema-player" aria-label="AQUARELLE cinematic visual preview">
   <div class="aq-player-top"><span class="aq-player-brand"><i>✧</i> LOUIS / CINEMA PREVIEW</span><span class="aq-player-live"><i></i> VISUAL DEVELOPMENT</span></div>
-  <div class="aq-player-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=88" alt="Cinematic mountain landscape at twilight, visual development frame"><div class="aq-player-vignette"></div><div class="aq-player-title"><small>SEQUENCE 01 · THE FIRST LIGHT</small><b>Every world<br>begins somewhere.</b><span>VISUAL CONCEPT · 16:9</span></div><div class="aq-player-mark" aria-hidden="true">✧</div></div>
+  <div class="aq-player-image">
+<div class="aq-storefront-scene" role="img" aria-label="A night-time shop window filled with vintage and modern television screens showing different programmes and films">
+ <div class="aq-store-sign"><span>OPEN</span><b>24 / 7</b></div>
+ <div class="aq-store-glass"></div>
+ <div class="aq-tv-stack">
+  <div class="aq-tv tv-news"><div class="aq-tv-screen"><i class="aq-news-anchor"></i><b>LIVE</b></div><span>CRT · NEWS</span></div>
+  <div class="aq-tv tv-noir"><div class="aq-tv-screen"><i></i></div><span>VINTAGE FILM</span></div>
+  <div class="aq-tv tv-city"><div class="aq-tv-screen"><i></i></div><span>WORLD VIEW</span></div>
+  <div class="aq-tv tv-sport"><div class="aq-tv-screen"><i></i><b>SPORT</b></div><span>LIVE MATCH</span></div>
+  <div class="aq-tv tv-main"><div class="aq-tv-screen"><i></i><b>TONIGHT</b></div><span>AQUARELLE · CHANNEL 01</span></div>
+  <div class="aq-tv tv-retro"><div class="aq-tv-screen"><i></i></div><span>ARCHIVE · 1984</span></div>
+  <div class="aq-tv tv-nature"><div class="aq-tv-screen"><i></i></div><span>DOCUMENTARY</span></div>
+  <div class="aq-tv tv-art"><div class="aq-tv-screen"><i></i></div><span>ART / CULTURE</span></div>
+  <div class="aq-tv tv-cinema"><div class="aq-tv-screen"><i></i></div><span>LATE NIGHT CINEMA</span></div>
+ </div>
+ <div class="aq-store-reflection"></div>
+</div><div class="aq-player-vignette"></div><div class="aq-player-title"><small>SCENE 01 · NIGHT WINDOW / 24H</small><b>Many screens.<br>One city awake.</b><span>URBAN SCENE · VISUAL CONCEPT</span></div><div class="aq-player-mark" aria-hidden="true">✧</div></div>
   <div class="aq-player-controls"><span class="aq-player-time">00:00 <i>/</i> CONCEPT FRAME</span><div class="aq-player-track"><i></i></div><span class="aq-player-format">4K · WIDE</span></div>
  </div>
  <div class="aq-player-caption"><span>THE CREATIVE ENGINE</span><b>From vision to frame.</b><small>Story · Frame · Character · Scene · Edit · Release</small></div>
@@ -621,7 +669,23 @@ body[data-theme="dark"] .aq-player-caption{background:#211b2beF;border-color:#4d
 <div class="video-workspace">
  <article class="card">
   <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO SOURCE SELECTED</span></div>
-  <div class="video-screen aq-video-empty" id="videoPreviewWrap"><div class="aq-video-poster"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=82" alt="Cinematic landscape preview placeholder"><div class="aq-video-poster-shade"></div><div class="aq-video-poster-copy"><span>LOUIS · SOURCE MONITOR</span><b>Your next scene<br>starts here.</b><small>IMPORT FOOTAGE TO BEGIN · LOCAL PREVIEW</small></div></div><div class="aq-video-empty-note">Import footage or sound, then select a source. This still is a visual placeholder, not a generated video.</div></div>
+  <div class="video-screen aq-video-empty" id="videoPreviewWrap"><div class="aq-video-poster aq-video-storefront">
+<div class="aq-storefront-scene" role="img" aria-label="A night-time shop window filled with vintage and modern television screens showing different programmes and films">
+ <div class="aq-store-sign"><span>OPEN</span><b>24 / 7</b></div>
+ <div class="aq-store-glass"></div>
+ <div class="aq-tv-stack">
+  <div class="aq-tv tv-news"><div class="aq-tv-screen"><i class="aq-news-anchor"></i><b>LIVE</b></div><span>CRT · NEWS</span></div>
+  <div class="aq-tv tv-noir"><div class="aq-tv-screen"><i></i></div><span>VINTAGE FILM</span></div>
+  <div class="aq-tv tv-city"><div class="aq-tv-screen"><i></i></div><span>WORLD VIEW</span></div>
+  <div class="aq-tv tv-sport"><div class="aq-tv-screen"><i></i><b>SPORT</b></div><span>LIVE MATCH</span></div>
+  <div class="aq-tv tv-main"><div class="aq-tv-screen"><i></i><b>TONIGHT</b></div><span>AQUARELLE · CHANNEL 01</span></div>
+  <div class="aq-tv tv-retro"><div class="aq-tv-screen"><i></i></div><span>ARCHIVE · 1984</span></div>
+  <div class="aq-tv tv-nature"><div class="aq-tv-screen"><i></i></div><span>DOCUMENTARY</span></div>
+  <div class="aq-tv tv-art"><div class="aq-tv-screen"><i></i></div><span>ART / CULTURE</span></div>
+  <div class="aq-tv tv-cinema"><div class="aq-tv-screen"><i></i></div><span>LATE NIGHT CINEMA</span></div>
+ </div>
+ <div class="aq-store-reflection"></div>
+</div><div class="aq-video-poster-shade"></div><div class="aq-video-poster-copy"><span>LOUIS · SOURCE MONITOR</span><b>24/7 Window<br>Broadcast.</b><small>SCENE CONCEPT · IMPORT FOOTAGE TO REPLACE</small></div></div><div class="aq-video-empty-note">Import footage or sound, then select a source. This still is a visual placeholder, not a generated video.</div></div>
   <div class="video-summary"><span id="videoDurationLabel">Duration: —</span><span id="videoProjectLabel">Project: —</span><span id="videoTimelineCount">Timeline: 0 clips</span></div>
   <div class="video-note">Preview is local to this browser. No footage is uploaded.</div>
  </article>
