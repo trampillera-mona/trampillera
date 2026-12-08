@@ -376,6 +376,14 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .dil-api-empty{padding:16px 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:600px){.dil-approved-story{grid-template-columns:1fr}.dil-approved-story .dil-approved-image{max-height:190px}}
 
+/* Central JARVISER monitoring stream — intentionally distinct from approved news */
+.dil-monitor-story{padding:13px 0;border-bottom:1px solid var(--line)}
+.dil-monitor-story:last-child{border-bottom:0}
+.dil-monitor-story>a{color:var(--silver);font-weight:650;font-size:13px;line-height:1.45}
+.dil-monitor-story p{margin:6px 0;color:var(--muted);font-size:11px;line-height:1.55}
+.dil-monitor-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font:8px ui-monospace,monospace}
+.dil-monitor-state{display:inline-flex;padding:3px 6px;border:1px solid #b78b4e88;color:var(--amber);font:8px ui-monospace,monospace;letter-spacing:.08em}
+.dil-monitor-story .dil-monitor-source{color:var(--cyan)}
 /* EDITORIAL SOURCE CHECK / P-8A POSEIDON */
 .featured-case{margin:0 0 14px;padding:18px;border:1px solid #b78b4e66;border-left:3px solid var(--amber);background:linear-gradient(115deg,#b78b4e12,transparent 58%),var(--panel)}
 .featured-case-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -498,6 +506,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </div>
 <div class="feed-note">HEADLINES ARE INGESTED FROM PUBLISHER RSS THROUGH RSS2JSON. This is source monitoring, not independent verification or editorial approval. Feed availability depends on the publisher and third-party conversion service.</div>
 <article class="glass ops-panel" style="margin-top:14px"><div class="ops-head"><h3>EDITOR-APPROVED NEWS</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="verifiedNewsStatus">SHARED API</span><button class="tool" id="refreshSharedNews" type="button">REFRESH</button></div></div><div id="verifiedNewsItems" class="feed-items"><div class="feed-loading">Connecting to the shared editorial API…</div></div><div class="sync-state" id="verifiedNewsSources">APPROVED SOURCES: CHECKING</div><div class="sync-state">ONLY ITEMS MARKED VERIFIED AND PUBLISHED BY AN EDITOR FROM RIGHTS-APPROVED, ENABLED SOURCES ARE DISPLAYED HERE</div></article>
+<article class="glass ops-panel" style="margin-top:14px;border-left:3px solid var(--amber)"><div class="ops-head"><h3>CENTRAL NEWSROOM · MONITORING / SOURCE REVIEW</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill warn" id="monitorNewsStatus">CONNECTING TO JARVISER</span><button class="tool" id="refreshMonitorNews" type="button">SYNC NOW</button></div></div><div id="monitorNewsItems" class="feed-items"><div class="feed-loading">Reading unverified source material from the central newsroom…</div></div><div class="sync-state" id="monitorNewsUpdated">CENTRAL MONITORING FEED · READ ONLY</div><div class="sync-state">UNVERIFIED / DRAFT ONLY · NO AUTOMATIC PUBLICATION · SOURCE LINKS RETAINED · HUMAN EDITORIAL REVIEW REQUIRED</div></article>
 </section>
 <section class="section" id="balkans">
  <div class="sectionhead"><div><div class="kicker">REGIONAL DESK / SOUTH-EAST EUROPE</div><h2>Balkans News & Industry Desk</h2></div><p>Regional reporting within an international editorial network</p></div>
@@ -803,6 +812,7 @@ if(!window.__dilNewsVisibilityBound){document.addEventListener("visibilitychange
    VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
 const SHARED_NEWS_API = "https://trampillera.com/api/v1/news";
 const SHARED_NEWS_SOURCES_API = "https://trampillera.com/api/v1/news/sources";
+const SHARED_MONITOR_API = "https://trampillera.com/api/v1/news/monitor";
 const BALKANS_REGION_TAGS = new Set(["southern-serbia","kosovo-metohija","serbia","western-balkans","regional"]);
 function safeSharedUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}}
 function renderSharedNews(host,items,emptyMessage){
@@ -827,6 +837,41 @@ function renderSharedNews(host,items,emptyMessage){
   [item.category,...(Array.isArray(item.region_tags)?item.region_tags:[])].filter(Boolean).forEach(tag=>{const chip=document.createElement("span");chip.textContent=String(tag).replace(/-/g," ").toUpperCase();tags.append(chip)});
   copy.append(title,summary,meta,tags);row.append(copy);host.append(row);
  });
+}
+function renderMonitoringNews(host,items,emptyMessage){
+ if(!host)return;host.replaceChildren();
+ if(!items.length){const empty=document.createElement("div");empty.className="dil-api-empty";empty.textContent=emptyMessage;host.append(empty);return}
+ items.forEach(item=>{
+  const row=document.createElement("article");row.className="dil-monitor-story";
+  const title=document.createElement("a");title.textContent=item.title||"Untitled source item";
+  const articleUrl=safeSharedUrl(item.original_url);if(articleUrl!=="#"){title.href=articleUrl;title.target="_blank";title.rel="noopener noreferrer"}
+  const state=document.createElement("span");state.className="dil-monitor-state";state.textContent="UNVERIFIED · DRAFT";
+  const summary=document.createElement("p");summary.textContent=plainText(item.summary||"");
+  const meta=document.createElement("div");meta.className="dil-monitor-meta";
+  const date=item.published_at?new Date(item.published_at):null;
+  const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleString():"DATE NOT PROVIDED";
+  const source=document.createElement("span");source.textContent=item.source_name||"CENTRAL NEWSROOM SOURCE";
+  meta.append(dateLabel,source);
+  if(item.source_url){const sourceUrl=safeSharedUrl(item.source_url);if(sourceUrl!=="#"){const sourceLink=document.createElement("a");sourceLink.className="dil-monitor-source";sourceLink.href=sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="PUBLISHER ↗";meta.append(sourceLink)}}
+  row.append(state,title,summary,meta);host.append(row);
+ });
+}
+async function refreshMonitoringNews(){
+ const host=document.getElementById("monitorNewsItems"),status=document.getElementById("monitorNewsStatus"),updated=document.getElementById("monitorNewsUpdated");
+ if(status)status.textContent="SYNCING CENTRAL NEWSROOM";
+ try{
+  const response=await fetch(SHARED_MONITOR_API+"?limit=50",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  if(payload.feedMode!=="MONITORING_ONLY"||payload.publicationAllowed!==false||payload.editorialGate!=="HUMAN_REVIEW_REQUIRED"||!Array.isArray(payload.items))throw new Error("Monitoring feed contract mismatch");
+  renderMonitoringNews(host,payload.items,"Central Newsroom is connected. No unverified draft items are currently waiting for source review.");
+  if(status)status.textContent="JARVISER CONNECTED · "+payload.items.length+" MONITORING ITEMS";
+  if(updated)updated.textContent="LAST CENTRAL SYNC · "+new Date().toLocaleString()+" · READ ONLY";
+ }catch(error){
+  if(status)status.textContent="CENTRAL MONITORING API UNAVAILABLE";
+  if(updated)updated.textContent="SYNC ERROR · "+error.message;
+  renderMonitoringNews(host,[],"The central monitoring feed is temporarily unavailable. Publisher RSS monitoring remains a separate fallback.");
+ }
 }
 async function refreshSharedNewsroom(){
  const globalHost=document.getElementById("verifiedNewsItems"),balkansHost=document.getElementById("balkansNewsItems");
@@ -861,7 +906,11 @@ async function refreshSharedNewsroom(){
  }
 }
 document.getElementById("refreshSharedNews")?.addEventListener("click",refreshSharedNewsroom);
+document.getElementById("refreshMonitorNews")?.addEventListener("click",refreshMonitoringNews);
 refreshSharedNewsroom();
+refreshMonitoringNews();
+if(!window.__dilCentralNewsRefreshTimer)window.__dilCentralNewsRefreshTimer=setInterval(()=>{if(!document.hidden){refreshSharedNewsroom();refreshMonitoringNews()}},5*60*1000);
+if(!window.__dilCentralNewsVisibilityBound){document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshSharedNewsroom();refreshMonitoringNews()}});window.__dilCentralNewsVisibilityBound=true;}
 document.querySelectorAll(".media-choice").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll(".media-choice").forEach(x=>x.classList.remove("active"));button.classList.add("active");
  const frame=document.getElementById("mediaFrame");frame.src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(button.dataset.playlist)+"&rel=0";

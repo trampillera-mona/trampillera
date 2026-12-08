@@ -42,8 +42,11 @@ test("existing six publisher RSS monitoring panels remain intact and separate", 
     assert.match(html, new RegExp('id:"' + id + '"'));
   }
   assert.match(html, /api\.rss2json\.com/);
-  assert.match(html, /refreshNewsFeeds\(false\)/);
+  assert.match(html, /refreshNewsFeeds\(true\)/);
   assert.match(html, /UNVERIFIED/);
+  assert.match(html, /SHARED_MONITOR_API/);
+  assert.match(html, /MONITORING_ONLY/);
+  assert.match(html, /refreshMonitoringNews/);
 });
 
 test("dedicated Balkans News page provides multilingual interface and shared approved newsroom feed", () => {
