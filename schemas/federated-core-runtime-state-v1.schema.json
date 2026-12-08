@@ -136,7 +136,8 @@
                     "maxLength": 500
                   }
                 }
-              }
+              },
+              "minItems": 1
             }
           }
         },
@@ -154,7 +155,8 @@
           "items": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$"
-          }
+          },
+          "minItems": 1
         },
         "resourceUsage": {
           "type": "object",
