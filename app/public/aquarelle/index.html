@@ -226,7 +226,145 @@ body[data-theme="dark"] .theme-toggle{background:#202229;border-color:var(--line
 </style>
 </head>
 <body>
-<div class="app">
+<style>
+/* AQUARELLE public-facing cinematic landing */
+.studio-app-hidden{display:none!important}
+# a{scroll-margin-top:88px}
+.aq-landing{--aq-ink:#221d35;--aq-muted:#716c84;--aq-violet:#7658c9;--aq-pink:#e58ca5;--aq-line:#e7e1f1;color:var(--aq-ink);background:#fbfaff;overflow:hidden}
+.aq-landing *{box-sizing:border-box}
+.aq-wrap{width:min(1220px,calc(100% - 48px));margin:auto}
+.aq-nav{position:sticky;top:0;z-index:40;background:#fbfaffed;backdrop-filter:blur(18px);border-bottom:1px solid #e9e4f1}
+.aq-nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.aq-logo{display:flex;align-items:center;gap:11px;color:#2c2540;text-decoration:none;flex-shrink:0}
+.aq-logo-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e8dcff,#ffe2e9);color:#775bc8;font-size:24px;box-shadow:0 5px 20px #8064d822}
+.aq-logo b{font-size:12px;letter-spacing:.16em}.aq-logo small{display:block;color:#887eaa;font-size:9px;letter-spacing:.22em;margin-top:4px}
+.aq-links{display:flex;align-items:center;gap:22px}.aq-links a,.aq-nav-actions a{font-size:11px;color:#625b78;text-decoration:none;white-space:nowrap}.aq-links a:hover,.aq-nav-actions a:hover{color:#7658c9}
+.aq-nav-actions{display:flex;align-items:center;gap:13px}.aq-nav-actions .aq-nav-cta{padding:10px 15px;border-radius:999px;background:#7658c9;color:white;font-weight:700}
+.aq-menu-toggle{display:none;border:1px solid #e5def1;background:white;border-radius:10px;padding:9px 12px;color:#51466e}
+.aq-hero{position:relative;padding:78px 0 66px;background:radial-gradient(ellipse at 85% 15%,#e7dfff 0,transparent 38%),radial-gradient(ellipse at 10% 85%,#ffe8ed 0,transparent 35%),linear-gradient(135deg,#fbfaff,#f6f3ff 58%,#fff8f8)}
+.aq-hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:48px;align-items:center}
+.aq-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8064d8;font-weight:800}
+.aq-hero h1{font:400 clamp(42px,5.3vw,70px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:18px 0;color:#29233b}
+.aq-hero h1 em{font-style:normal;color:#8064d8}
+.aq-lead{font-size:15px;line-height:1.8;color:#706b83;max-width:560px}
+.aq-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.aq-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ded6ef;border-radius:999px;padding:13px 19px;background:white;color:#51466e;font-size:12px;font-weight:750;text-decoration:none;cursor:pointer;transition:.2s}
+.aq-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px #6850aa20}
+.aq-button.primary{background:linear-gradient(110deg,#7658c9,#a77be0 60%,#e58ca5);border:0;color:white;box-shadow:0 9px 24px #8b6bd52d}
+.aq-hero-note{font-size:10px;color:#8b849d;margin-top:17px}
+.aq-hero-visual{position:relative;min-height:450px}
+.aq-hero-photo{position:absolute;inset:0 0 24px 24px;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px #51417b26}
+.aq-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.aq-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#20142a05 40%,#20142a99)}
+.aq-floating-card{position:absolute;left:0;bottom:0;width:230px;padding:17px;border:1px solid #ffffffb5;border-radius:17px;background:#ffffffeb;backdrop-filter:blur(15px);box-shadow:0 14px 40px #43315b24}
+.aq-floating-card small{font-size:9px;letter-spacing:.16em;color:#8064d8}.aq-floating-card b{display:block;font:22px Georgia,serif;margin:8px 0 5px}.aq-floating-card span{font-size:10px;color:#77718a;line-height:1.5}
+.aq-proof{padding:24px 0;border-bottom:1px solid #eee9f5;background:white}
+.aq-proof-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.aq-proof-label{font-size:10px;letter-spacing:.14em;color:#9891a8;text-transform:uppercase}
+.aq-proof-items{display:flex;gap:24px;align-items:center;flex-wrap:wrap;color:#77718a;font-size:11px;font-weight:700}
+.aq-proof-items span{display:flex;align-items:center;gap:7px}.aq-proof-items i{font-style:normal;color:#9a82df;font-size:16px}
+.aq-section{padding:88px 0;scroll-margin-top:82px}
+.aq-section.soft{background:#f6f3fc}.aq-section.dark{background:#211d31;color:#fff}
+.aq-section-head{max-width:720px;margin:0 auto 38px;text-align:center}
+.aq-section-head .aq-kicker{margin-bottom:12px}
+.aq-section-head h2{font:400 clamp(32px,4vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:0 0 14px}
+.aq-section-head p{font-size:13px;line-height:1.8;color:#77718a;margin:0}
+.aq-section.dark .aq-section-head p{color:#c1b9d2}
+.aq-feature{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin:42px 0}
+.aq-feature.reverse .aq-feature-image{order:2}
+.aq-feature-image{min-height:340px;border-radius:22px;overflow:hidden;background:#e8e0f4;box-shadow:0 18px 45px #43315b18}
+.aq-feature-image img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.aq-feature-copy .aq-kicker{font-size:9px}
+.aq-feature-copy h3{font:400 34px/1.12 Georgia,serif;margin:13px 0;color:#2c2540}
+.aq-feature-copy p{font-size:13px;line-height:1.85;color:#77718a}
+.aq-text-link{display:inline-flex;margin-top:12px;color:#7658c9;font-weight:800;font-size:11px;text-decoration:none;align-items:center;gap:8px}
+.aq-text-link:hover{gap:13px}
+.aq-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.aq-card{background:white;border:1px solid #e8e2f1;border-radius:18px;overflow:hidden;box-shadow:0 9px 28px #4c3b7010}
+.aq-card img{width:100%;height:190px;object-fit:cover;display:block}
+.aq-card-body{padding:19px}.aq-card-body small{color:#8064d8;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.aq-card-body h3{font:24px Georgia,serif;margin:9px 0;color:#2c2540}.aq-card-body p{font-size:11px;line-height:1.75;color:#77718a;margin:0}
+.aq-agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.aq-agent{padding:19px;border:1px solid #49415d;border-radius:15px;background:#2c263e}
+.aq-agent-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#45385f;color:#e8dfff;font-size:18px}
+.aq-agent b{display:block;margin:13px 0 6px;font-size:12px;color:#fff}.aq-agent p{font-size:10px;line-height:1.7;color:#c1b9d2;margin:0}
+.aq-workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:flow}
+.aq-step{padding:19px;border:1px solid #e6e0ef;border-radius:14px;background:#fff;counter-increment:flow}
+.aq-step:before{content:"0" counter(flow);font:24px Georgia,serif;color:#9278d7}.aq-step b{display:block;margin:12px 0 7px;font-size:12px}.aq-step p{font-size:10px;line-height:1.7;color:#77718a;margin:0}
+.aq-model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.aq-model{padding:15px;background:#fff;border:1px solid #e6e0ef;border-radius:13px}.aq-model b{font-size:11px;display:block}.aq-model small{font-size:9px;color:#89839b;display:block;margin-top:5px}
+.aq-plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.aq-plan{padding:23px;background:white;border:1px solid #e6e0ef;border-radius:17px}.aq-plan.featured{border:2px solid #9b82dc;box-shadow:0 14px 38px #7658c91c}.aq-plan small{color:#8064d8;font-size:9px;font-weight:800;letter-spacing:.15em}.aq-plan h3{font:28px Georgia,serif;margin:12px 0}.aq-plan p{font-size:11px;color:#77718a;line-height:1.7}.aq-plan ul{padding-left:17px;color:#625b78;font-size:10px;line-height:2}
+.aq-integrations{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.aq-integration{border:1px solid #4a425d;background:#2c263e;color:#e8e1f2;border-radius:999px;padding:10px 14px;font-size:10px}
+.aq-cta{padding:75px 0;background:linear-gradient(120deg,#e9e0ff,#ffe8ec 55%,#e4f6f3);text-align:center}
+.aq-cta h2{font:400 clamp(34px,4vw,52px)/1.1 Georgia,serif;margin:0 0 15px;color:#29233b}
+.aq-cta p{font-size:13px;color:#716b83;line-height:1.8;margin:0 auto 24px;max-width:600px}
+.aq-footer{background:#211d31;color:#c5bdd5;padding:46px 0 25px}
+.aq-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:25px}
+.aq-footer h4{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.aq-footer a{display:block;color:#c5bdd5;text-decoration:none;font-size:10px;margin:11px 0}.aq-footer a:hover{color:#fff}
+.aq-footer-note{border-top:1px solid #49415b;margin-top:30px;padding-top:18px;font-size:9px;color:#938ba6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1000px){.aq-links{gap:12px}.aq-links a{font-size:10px}.aq-nav-actions a:not(.aq-nav-cta){display:none}.aq-hero-grid{gap:25px}.aq-workflow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.aq-wrap{width:min(100% - 32px,600px)}.aq-menu-toggle{display:block}.aq-links{display:none;position:absolute;top:76px;left:0;right:0;padding:17px 24px;background:#fbfaff;border-bottom:1px solid #e9e4f1;box-shadow:0 18px 30px #30234b12;grid-template-columns:repeat(2,1fr);gap:16px}.aq-links.open{display:grid}.aq-nav-actions .aq-nav-cta{padding:9px 12px;font-size:10px}.aq-hero{padding:54px 0 46px}.aq-hero-grid,.aq-feature{grid-template-columns:1fr}.aq-hero-visual{min-height:350px}.aq-hero-photo{inset:0 0 18px 16px}.aq-feature.reverse .aq-feature-image{order:0}.aq-card-grid,.aq-agent-grid,.aq-plan-grid{grid-template-columns:1fr 1fr}.aq-model-grid{grid-template-columns:repeat(2,1fr)}.aq-section{padding:64px 0}.aq-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.aq-nav-inner{height:68px}.aq-links{top:68px}.aq-logo b{font-size:10px}.aq-nav-actions .aq-nav-cta{font-size:9px}.aq-hero h1{font-size:43px}.aq-card-grid,.aq-agent-grid,.aq-plan-grid,.aq-workflow{grid-template-columns:1fr}.aq-feature-image,.aq-feature-image img{min-height:245px}.aq-hero-visual{min-height:290px}.aq-floating-card{width:195px;padding:13px}.aq-section-head h2{font-size:34px}.aq-footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+<div class="aq-landing" id="aquarelleLanding">
+<header class="aq-nav"><div class="aq-wrap aq-nav-inner">
+<a class="aq-logo" href="#aq-home"><span class="aq-logo-mark">✧</span><span><b>AQUARELLE STUDIO</b><small>LOUIS · THE SUN KING OF CINEMA</small></span></a>
+<button class="aq-menu-toggle" id="aqMenuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+<nav class="aq-links" id="aqLinks">
+<a href="#aq-product">Продукт</a><a href="#aq-models">Модели</a><a href="#aq-business">Для бизнеса</a><a href="#aq-plans">Планы</a><a href="#aq-mcp">MCP</a><a href="#aq-resources">Ресурсы</a><a href="#aq-community">Сообщество</a>
+</nav>
+<div class="aq-nav-actions"><a href="#" data-open-studio="overview">Войти</a><a href="#" class="aq-nav-cta" data-open-studio="projects">Начать работу ↗</a></div>
+</div></header>
+<section class="aq-hero" id="aq-home"><div class="aq-wrap aq-hero-grid">
+<div><div class="aq-kicker">TRAMPILLERA MEDIA PRESENTS · CREATIVE INTELLIGENCE</div>
+<h1>Кино начинается<br>с идеи.<br><em>LOUIS создаёт мир.</em></h1>
+<p class="aq-lead">AQUARELLE STUDIO — творческая среда для разработки историй, персонажей и визуальных миров, подготовки сцен, работы с медиа и организации кинопроизводства. Вы задаёте направление. LOUIS помогает пройти путь от замысла до производственного плана.</p>
+<div class="aq-hero-actions"><a href="#" class="aq-button primary" data-open-studio="director">Открыть творческую студию <span>→</span></a><a href="#aq-product" class="aq-button">Изучить возможности</a></div>
+<div class="aq-hero-note">Человек — автор и режиссёр. ИИ — соавтор и производственный инструмент.</div></div>
+<div class="aq-hero-visual"><div class="aq-hero-photo"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85" alt="Кинозал и экран в мягком свете"><div class="aq-photo-shade"></div></div><div class="aq-floating-card"><small>THE CREATIVE ENGINE</small><b>From vision to frame.</b><span>История · Кадр · Персонаж · Сцена · Монтаж · Выпуск</span></div></div>
+</div></section>
+<section class="aq-proof"><div class="aq-wrap aq-proof-inner"><div class="aq-proof-label">Одна среда — полный творческий цикл</div><div class="aq-proof-items"><span><i>✧</i> LOUIS · Direction</span><span><i>◈</i> JARVISER · Orchestration</span><span><i>◎</i> OLAMAQ · Runtime</span><span><i>▣</i> TRAMPILLERA · Ecosystem</span></div></div></section>
+<section class="aq-section" id="aq-product"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">A CREATIVE PRODUCTION ECOSYSTEM</div><h2>От первой мысли до готовой сцены</h2><p>Не набор разрозненных генераторов, а рабочий процесс, в котором сценарий, визуальный язык, персонажи, медиа и монтаж связаны между собой.</p></div>
+<div class="aq-feature"><div class="aq-feature-image"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1100&q=85" alt="Кинопроектор и кинозал"></div><div class="aq-feature-copy"><div class="aq-kicker">01 · STORY DEVELOPMENT</div><h3>История, сценарий и раскадровка</h3><p>Разрабатывайте идею, логлайн, структуру и сцены. Сохраняйте сценарные заметки, разбивайте историю на кадры и уточняйте режиссёрское видение в одном проекте.</p><a class="aq-text-link" href="#" data-open-studio="script">Открыть Script Room →</a></div></div>
+<div class="aq-feature reverse"><div class="aq-feature-image"><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1100&q=85" alt="Камера на съёмочной площадке"></div><div class="aq-feature-copy"><div class="aq-kicker">02 · VISUAL DIRECTION</div><h3>Каждый кадр — осознанное решение</h3><p>Формируйте визуальные референсы, движение камеры, объектив, свет, композицию и атмосферу. LOUIS помогает структурировать постановочные решения, сохраняя за человеком последнее слово.</p><a class="aq-text-link" href="#" data-open-studio="director">Открыть LOUIS Director →</a></div></div>
+<div class="aq-feature"><div class="aq-feature-image"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1100&q=85" alt="Большой кинозал и экран"></div><div class="aq-feature-copy"><div class="aq-kicker">03 · POST-PRODUCTION</div><h3>Медиа, монтаж и звук</h3><p>Собирайте локальные видео- и аудиоматериалы, просматривайте исходники, раскладывайте клипы по дорожкам, задавайте точки входа и выхода, создавайте монтажные заметки и экспортируйте структуру проекта.</p><a class="aq-text-link" href="#" data-open-studio="video">Открыть Video Studio →</a></div></div>
+</div></section>
+<section class="aq-section soft" id="aq-business"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">MADE FOR CREATIVE WORK</div><h2>Одна студия. Разные производственные задачи.</h2><p>От авторского кино и коротких форм до брендового контента, fashion-проектов и виртуального производства.</p></div>
+<div class="aq-card-grid">
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" alt="Киноэкран"><div class="aq-card-body"><small>FILM & SERIES</small><h3>Кинопроизводство</h3><p>Разработка концепции, сценария, персонажей, сцен, раскадровок и производственной документации.</p></div></article>
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80" alt="Камера для видеопроизводства"><div class="aq-card-body"><small>BRAND & CAMPAIGN</small><h3>Реклама и бренды</h3><p>Рекламные ролики, презентационные фильмы, визуальные кампании и адаптация контента под форматы.</p></div></article>
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Модель на fashion-съёмке"><div class="aq-card-body"><small>FASHION & BEAUTY</small><h3>Fashion и beauty</h3><p>Образы, стилистика, каталожные и редакционные истории, визуальные концепции и контент-производство.</p></div></article>
+</div></div></section>
+<section class="aq-section dark" id="aq-agents"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">A TEAM OF CREATIVE AGENTS</div><h2>Не один универсальный бот. Команда ролей.</h2><p>LOUIS координирует творческие задачи; JARVISER отвечает за маршрутизацию и контроль; вычислительные и генеративные инструменты подключаются по фактической доступности.</p></div>
+<div class="aq-agent-grid">
+<div class="aq-agent"><div class="aq-agent-icon">✎</div><b>Сценарист</b><p>Идея, драматургия, структура, диалоги и редактура текста.</p></div>
+<div class="aq-agent"><div class="aq-agent-icon">◉</div><b>Режиссёр и оператор</b><p>Постановка сцены, кадрирование, движение камеры, свет и визуальная непрерывность.</p></div>
+<div class="aq-agent"><div class="aq-agent-icon">▤</div><b>Художник раскадровки</b><p>Разбивка сценария на кадры, последовательность действий и визуальные опорные точки.</p></div>
+<div class="aq-agent"><div class="aq-agent-icon">♫</div><b>Музыкальный дизайнер</b><p>Музыкальные направления, звуковые референсы и планирование аудиослоя.</p></div>
+<div class="aq-agent"><div class="aq-agent-icon">✧</div><b>Монтажёр</b><p>Организация материала, монтажные заметки, структура дорожек и экспорт EDL.</p></div>
+<div class="aq-agent"><div class="aq-agent-icon">◈</div><b>Продюсер</b><p>Производственные этапы, задачи, ресурсы, контроль статусов и согласования.</p></div>
+</div></div></section>
+<section class="aq-section" id="aq-models"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">MODEL-AGNOSTIC WORKFLOW</div><h2>Инструменты и модели — по задаче</h2><p>Не привязываем студию к одному поставщику. Реестр и маршрутизация должны показывать, что действительно обнаружено, проверено и доступно в текущей конфигурации.</p></div>
+<div class="aq-model-grid">
+<div class="aq-model"><b>Image generation</b><small>Text-to-image · Image-to-image</small></div><div class="aq-model"><b>Video generation</b><small>Text/image-to-video · Motion</small></div><div class="aq-model"><b>Speech & voice</b><small>Speech synthesis · Dialogue</small></div><div class="aq-model"><b>Music & sound</b><small>Music concepts · Audio assets</small></div><div class="aq-model"><b>Local models</b><small>OLAMAQ · Ollama-compatible runtime</small></div><div class="aq-model"><b>Cloud providers</b><small>Only when configured and verified</small></div><div class="aq-model"><b>Media analysis</b><small>Parsing · Metadata · Scene notes</small></div><div class="aq-model"><b>Open technology</b><small>Adapters · APIs · Community tools</small></div>
+</div><div style="text-align:center;margin-top:25px"><a href="#" class="aq-button primary" data-open-studio="generation">Перейти к Generation Studio →</a></div></div></section>
+<section class="aq-section soft" id="aq-workflow"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">A CLEAR PRODUCTION PATH</div><h2>Творческий процесс без чёрного ящика</h2><p>Каждый этап виден. Данные проекта остаются отделены от предположений и непроверенных возможностей.</p></div>
+<div class="aq-workflow"><div class="aq-step"><b>Определите замысел</b><p>Создайте проект, задайте формат, тему и творческий бриф.</p></div><div class="aq-step"><b>Разработайте материал</b><p>Напишите сценарий, персонажей, сцены и раскадровку.</p></div><div class="aq-step"><b>Подготовьте производство</b><p>Соберите медиа, монтажные решения и производственные заметки.</p></div><div class="aq-step"><b>Проверьте и выпустите</b><p>Сверьте источники, права, статусы и экспортируйте подготовленные материалы.</p></div></div></div></section>
+<section class="aq-section dark" id="aq-mcp"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">OPEN INTERFACES · CONTROLLED EXECUTION</div><h2>MCP, API и открытая интеграция</h2><p>Архитектура рассчитана на подключение внешних инструментов и специализированных агентов. Наличие интерфейса не означает, что каждый удалённый провайдер уже подключён или разрешён к запуску.</p></div><div class="aq-integrations"><span class="aq-integration">MCP-ready architecture</span><span class="aq-integration">REST API</span><span class="aq-integration">JARVISER orchestration</span><span class="aq-integration">OLAMAQ local runtime</span><span class="aq-integration">Human approval</span><span class="aq-integration">Read-only diagnostics</span></div><div style="text-align:center;margin-top:28px"><a href="#" class="aq-button" data-open-studio="compute">Посмотреть реестр вычислительных ресурсов →</a></div></div></section>
+<section class="aq-section" id="aq-plans"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">TRANSPARENT ACCESS</div><h2>Планы доступа</h2><p>Сейчас это ранняя студийная версия. Мы не показываем фиктивные цены, кредиты или обещания без готовой биллинговой и производственной инфраструктуры.</p></div>
+<div class="aq-plan-grid"><article class="aq-plan"><small>CREATOR</small><h3>Автор</h3><p>Для индивидуальной разработки творческих проектов.</p><ul><li>Локальные проекты и заметки</li><li>Сценарий и раскадровка</li><li>Локальный просмотр медиа</li></ul><a href="#" class="aq-text-link" data-open-studio="projects">Начать проект →</a></article><article class="aq-plan featured"><small>PRODUCTION</small><h3>Производство</h3><p>Для организованного процесса и работы с несколькими инструментами.</p><ul><li>Production Desk и Workspace</li><li>Видео и аудио инструменты</li><li>Реестр моделей и ресурсов</li></ul><a href="#" class="aq-text-link" data-open-studio="workspace">Открыть Workspace →</a></article><article class="aq-plan"><small>STUDIO / PARTNER</small><h3>Студия</h3><p>Для команд, партнёров и интеграционных сценариев.</p><ul><li>Ролевые рабочие процессы</li><li>Интеграции по согласованию</li><li>Проверка доступности сервисов</li></ul><a href="#" class="aq-text-link" data-open-studio="settings">Изучить настройки →</a></article></div></div></section>
+<section class="aq-section soft" id="aq-resources"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">TOOLS FOR THE CREATOR</div><h2>Всё необходимое — в рабочем пространстве</h2><p>Откройте отдельные инструменты, не теряя связи с основным проектом.</p></div><div class="aq-card-grid">
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="Фотоаппарат и объектив"><div class="aq-card-body"><small>MEDIA LIBRARY</small><h3>Библиотека активов</h3><p>Материалы, изображения, звук и видео, добавленные в рабочую среду.</p><a class="aq-text-link" href="#" data-open-studio="assets">Открыть библиотеку →</a></div></article>
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80" alt="Съёмка на площадке"><div class="aq-card-body"><small>PRODUCTION TOOLS</small><h3>Рабочий стол</h3><p>Панели сценария, персонажей, видео, звука и производственных задач.</p><a class="aq-text-link" href="#" data-open-studio="workspace">Собрать рабочее место →</a></div></article>
+<article class="aq-card"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Команда работает вместе"><div class="aq-card-body"><small>OPEN ECOSYSTEM</small><h3>Технологическая лаборатория</h3><p>Открытые инструменты, адаптеры и исследование доступных вычислительных ресурсов.</p><a class="aq-text-link" href="#" data-open-studio="openlab">Открыть лабораторию →</a></div></article>
+</div></div></section>
+<section class="aq-section" id="aq-community"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">BUILT WITH CREATORS</div><h2>Студия растёт вместе с сообществом</h2><p>Обмениваемся производственными методами, проверенными решениями и открытыми компонентами. Закрытые активы, секреты и пользовательские материалы остаются защищёнными.</p></div><div class="aq-workflow"><div class="aq-step"><b>Практика</b><p>Делитесь рабочими процессами и реальными результатами.</p></div><div class="aq-step"><b>Открытые технологии</b><p>Используйте совместимые разработки с соблюдением лицензий.</p></div><div class="aq-step"><b>Верификация</b><p>Отделяйте подтверждённые возможности от экспериментов.</p></div><div class="aq-step"><b>Симбиоз</b><p>Человек, авторские инструменты и ИИ работают как команда.</p></div></div></div></section>
+<section class="aq-cta"><div class="aq-wrap"><div class="aq-kicker">YOUR STORY. YOUR FINAL CUT.</div><h2>Ваша идея заслуживает большого экрана.</h2><p>Начните с проекта, соберите творческую команду и превратите замысел в последовательный производственный процесс.</p><a href="#" class="aq-button primary" data-open-studio="projects">Создать первый проект →</a></div></section>
+<footer class="aq-footer"><div class="aq-wrap"><div class="aq-footer-grid"><div><a class="aq-logo" href="#aq-home" style="color:white"><span class="aq-logo-mark">✧</span><span><b style="color:white">AQUARELLE STUDIO</b><small>LOUIS · THE SUN KING OF CINEMA</small></span></a><p style="font-size:10px;line-height:1.8;color:#aaa2bb;max-width:250px;margin-top:16px">Creative production environment by TRAMPILLERA MEDIA.</p></div><div><h4>Студия</h4><a href="#aq-product">Возможности</a><a href="#aq-models">Модели</a><a href="#aq-plans">Планы доступа</a></div><div><h4>Рабочее пространство</h4><a href="#" data-open-studio="director">LOUIS Director</a><a href="#" data-open-studio="video">Video Studio</a><a href="#" data-open-studio="workspace">Workspace Manager</a></div><div><h4>Экосистема</h4><a href="#aq-mcp">MCP и API</a><a href="#aq-resources">Ресурсы</a><a href="#aq-community">Сообщество</a></div></div><div class="aq-footer-note"><span>© 2026 AQUARELLE STUDIO — LOUIS · TRAMPILLERA MEDIA</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></div></div></footer>
+</div>
+\n<div class="app studio-app-hidden" id="studioApp">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandrow"><div class="sun">☼</div><div class="brandname">AQUARELLE<span>STUDIO · LOUIS</span></div></div></div>
  <div><div class="navlabel">Workspace</div><nav class="nav">
@@ -801,5 +939,27 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 })();
 </script>
 
-</body>
+<script>
+(function(){
+ const landing=document.getElementById('aquarelleLanding'),app=document.getElementById('studioApp');
+ const menu=document.getElementById('aqMenuToggle'),links=document.getElementById('aqLinks');
+ function openStudio(view){
+  if(!landing||!app)return;
+  landing.style.display='none';app.classList.remove('studio-app-hidden');
+  if(typeof show==='function')show(view||'overview');
+  else window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.querySelectorAll('[data-open-studio]').forEach(el=>el.addEventListener('click',e=>{
+  e.preventDefault();openStudio(el.getAttribute('data-open-studio'));
+ }));
+ document.getElementById('backToLanding')?.addEventListener('click',()=>{
+  app.classList.add('studio-app-hidden');landing.style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+ });
+ menu?.addEventListener('click',()=>{
+  const opened=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));
+ });
+ links?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));
+})();
+</script>
+\n</body>
 </html>
