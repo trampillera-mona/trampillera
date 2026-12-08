@@ -22,7 +22,7 @@ test("country explorer filters have matching registered leads", () => {
   const cardRegions = new Set(cards.map((m) => m[1]));
   const regionOptions = regions.filter((v) => ["North America","Europe","Western Balkans","Eastern Europe","Middle East","Western Asia","Asia-Pacific"].includes(v));
   for (const region of regionOptions) assert.ok(cardRegions.has(region), `region filter has no lead: ${region}`);
-  for (const [, sector] of cards) assert.ok(sector.trim().length > 0, "each lead needs a sector tag");
+  for (const [, , sector] of cards) assert.ok(sector.trim().length > 0, "each lead needs a sector tag");
   assert.match(html, /filter results are not a production or capability ranking/);
 });
 
