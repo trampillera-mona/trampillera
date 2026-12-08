@@ -17,6 +17,8 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 
 - [Unified Platform Architecture Specification v1.0](TRAMPILLERA_MEDIA_UNIFIED_PLATFORM_ARCHITECTURE_SPEC_v1.0.md)
 - [Federated Architecture Recovery & Conformance Specification v1.0](TRAMPILLERA_FEDERATED_ARCHITECTURE_RECOVERY_v1.0.md)
+- [Federated Multi-Core Intelligence Architecture v1.0](TRAMPILLERA_FEDERATED_MULTI_CORE_INTELLIGENCE_ARCHITECTURE_v1.0.md)
+- [Federated Core Manifest JSON Schema v1](../../schemas/federated-core-manifest-v1.schema.json)
 - [Module Inventory and Capability Map v1.0](TRAMPILLERA_MEDIA_MODULE_INVENTORY_v1.0.md)
 - [Independent Technology & Research Portfolio — 2026-11-25](TRAMPILLERA_ECOSYSTEM_PORTFOLIO_2026-11-25.md)
 - [ORIGAMI MAPS PLANNER — Product & Architecture Foundation v0.1](ORIGAMI_MAPS_PLANNER_FOUNDATION_v0.1.md)
