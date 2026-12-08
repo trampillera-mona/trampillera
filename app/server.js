@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 import { createLuximmoIngestionService } from "./luximmo-ingestion-service.js";
 import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
+import { loadProposedCoreManifests } from "./federated-core-registry.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -788,6 +789,13 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
 }));
 
 app.use("/api/control", requireAuth, requireAdmin);
+
+// Declarative FMCIA registry. Read-only: loading a manifest never activates a core.
+app.get("/api/control/federated-cores", asyncRoute(async (_req,res) => {
+  const registry=await loadProposedCoreManifests();
+  res.set("Cache-Control","no-store");
+  res.json(registry);
+}));
 
 // JARVISER source registry, capture, evidence review and claim provenance desk.
 
