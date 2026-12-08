@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="description" content="AQUARELLE STUDIO — cinematic creation workspace with LOUIS, the Sun King of Cinema.">
+  <title>AQUARELLE STUDIO — LOUIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090a0e;--panel:#11131a;--panel2:#171923;--line:rgba(231,211,165,.15);--gold:#d9bd7a;--gold2:#f0dca8;--muted:#8e909b;--text:#f4f0e7;--green:#9dc8a8}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#272116 0,#101116 36%,var(--bg) 72%);color:var(--text);font-family:'DM Sans',sans-serif}
+    button,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
+    aside{border-right:1px solid var(--line);background:rgba(9,10,14,.82);padding:25px 17px;display:flex;flex-direction:column;gap:28px}
+    .brand{padding:3px 9px 20px;border-bottom:1px solid var(--line)}.brand small{font:10px 'Space Mono';letter-spacing:.22em;color:var(--gold)}.brand strong{display:block;font:600 27px 'Cormorant Garamond';letter-spacing:.12em;margin-top:7px}.brand span{font-size:10px;color:var(--muted);letter-spacing:.16em}
+    .nav-label{font:10px 'Space Mono';letter-spacing:.18em;color:#777985;padding:0 10px 10px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:none;color:#b9bac2;text-align:left;padding:11px 12px;border-radius:9px;font-size:13px;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:linear-gradient(90deg,rgba(217,189,122,.13),rgba(217,189,122,.035));border-color:var(--line);color:var(--gold2)}.ico{width:17px;text-align:center;color:var(--gold)}
+    .sidebar-foot{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:13px;background:linear-gradient(145deg,rgba(217,189,122,.09),transparent)}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d4aa61;margin-right:7px;box-shadow:0 0 10px #d4aa61}.sidebar-foot b{font-size:11px;letter-spacing:.08em}.sidebar-foot p{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0 0}
+    main{min-width:0;padding:25px clamp(18px,3vw,46px) 42px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.crumb{font:10px 'Space Mono';letter-spacing:.17em;color:var(--muted)}.crumb b{color:var(--gold);font-weight:400}.top-actions{display:flex;gap:9px}.ghost{border:1px solid var(--line);background:#11131a;color:#d7d0bf;border-radius:8px;padding:9px 12px;font-size:11px}.hero{text-align:center;padding:8px 0 26px}.sun-mark{width:48px;height:48px;border:1px solid rgba(217,189,122,.55);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold2);font-size:23px;box-shadow:0 0 38px rgba(217,189,122,.13)}.eyebrow{font:10px 'Space Mono';letter-spacing:.28em;color:var(--gold)}h1{font:500 clamp(37px,5vw,62px)/.98 'Cormorant Garamond';letter-spacing:.13em;margin:0;text-shadow:0 4px 35px #000}h1 span{color:var(--gold2)}.tagline{font:11px 'Space Mono';letter-spacing:.17em;color:#a6a2a0;margin:12px 0 0}.intro{font-size:13px;color:var(--muted);margin:14px auto 0;max-width:560px;line-height:1.65}
+    .workspace{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:17px;align-items:start}.card{background:linear-gradient(145deg,rgba(24,26,34,.96),rgba(14,15,21,.96));border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.22)}.card-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.card-head h2{font:500 19px 'Cormorant Garamond';letter-spacing:.06em;margin:0}.micro{font:9px 'Space Mono';letter-spacing:.14em;color:var(--muted)}
+    .preview{min-height:310px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,rgba(218,181,105,.21),transparent 25%),radial-gradient(ellipse at 50% 100%,rgba(85,68,44,.24),transparent 55%),linear-gradient(135deg,#171923,#090a0e 70%)}.preview:before,.preview:after{content:"";position:absolute;border:1px solid rgba(217,189,122,.16);border-radius:50%;width:300px;height:300px;box-shadow:0 0 0 28px rgba(217,189,122,.025),0 0 0 58px rgba(217,189,122,.02)}.preview:after{width:420px;height:420px}.preview-inner{position:relative;z-index:1;text-align:center;padding:30px}.film-icon{font-size:45px;color:var(--gold2);filter:drop-shadow(0 0 18px rgba(217,189,122,.45))}.preview-title{font:500 26px 'Cormorant Garamond';letter-spacing:.12em;margin:12px 0 5px}.preview-sub{font:9px 'Space Mono';letter-spacing:.18em;color:#9d9ba0}.preview-hint{max-width:350px;font-size:11px;color:#777985;line-height:1.6;margin:14px auto 0}.preview-foot{position:absolute;z-index:2;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;font:9px 'Space Mono';letter-spacing:.1em;color:#7e7e87}
+    .composer{padding:17px}.prompt-label{display:flex;justify-content:space-between;font:10px 'Space Mono';letter-spacing:.13em;color:var(--gold);margin-bottom:10px}textarea{width:100%;min-height:112px;resize:vertical;border:1px solid rgba(255,255,255,.1);background:#0c0e13;color:var(--text);border-radius:10px;padding:14px;outline:none;font-size:13px;line-height:1.65}textarea:focus{border-color:rgba(217,189,122,.55);box-shadow:0 0 0 3px rgba(217,189,122,.07)}textarea::placeholder{color:#666873}.prompt-tools{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:11px;flex-wrap:wrap}.tool-group{display:flex;gap:7px;flex-wrap:wrap}.tool{background:#171923;border:1px solid rgba(255,255,255,.09);color:#b8b8c0;border-radius:7px;padding:8px 10px;font-size:10px}.tool.selected{border-color:rgba(217,189,122,.55);color:var(--gold2);background:rgba(217,189,122,.08)}.primary{background:linear-gradient(120deg,#e4cb91,#b99451);border:0;color:#18140c;border-radius:8px;padding:11px 16px;font-weight:700;font-size:11px;letter-spacing:.04em;box-shadow:0 5px 22px rgba(190,151,78,.15)}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.side-stack{display:grid;gap:17px}.settings{padding:16px;display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font:9px 'Space Mono';letter-spacing:.13em;color:#a8a6a0}.field select{width:100%;background:#0c0e13;border:1px solid rgba(255,255,255,.1);color:#ddd7ca;padding:10px;border-radius:8px;font-size:11px;outline:none}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.seg button{padding:9px 5px;border:1px solid rgba(255,255,255,.09);background:#0c0e13;color:#9a9ba4;border-radius:7px;font-size:10px}.seg button.active{color:var(--gold2);border-color:rgba(217,189,122,.55);background:rgba(217,189,122,.08)}.notice{padding:13px 14px;border:1px solid rgba(217,189,122,.2);border-radius:10px;background:rgba(217,189,122,.055);font-size:10px;color:#aaa69c;line-height:1.6}.notice b{color:var(--gold2);font-weight:600}.jobs{max-width:1180px;margin:18px auto 0}.job-list{padding:14px 17px;display:grid;gap:9px}.empty{font-size:11px;color:#777985;padding:9px 0}.job{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:#0d0f15}.job strong{font-size:11px;font-weight:500}.job small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.pill{font:9px 'Space Mono';color:#d7bd82;border:1px solid rgba(217,189,122,.28);border-radius:20px;padding:5px 8px;white-space:nowrap}.toast{position:fixed;bottom:20px;right:20px;background:#191b22;border:1px solid var(--line);border-radius:9px;padding:12px 15px;font-size:11px;color:var(--gold2);box-shadow:0 10px 35px #000;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}footer{text-align:center;color:#62636c;font:9px 'Space Mono';letter-spacing:.12em;margin:34px 0 0}
+    @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:17px 14px 32px}.workspace{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.hero{padding-top:0}.preview{min-height:250px}}
+    @media(max-width:560px){.side-stack{grid-template-columns:1fr}.topbar{margin-bottom:20px}.top-actions .ghost:last-child{display:none}.preview{min-height:220px}.prompt-tools{align-items:stretch}.prompt-tools .primary{width:100%}.hero .intro{font-size:12px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><small>TRAMPILLERA MEDIA</small><strong>AQUARELLE</strong><span>THE HOUSE OF CREATION</span></div>
+    <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+      <button class="active" data-view="create"><span class="ico">✦</span> Create</button>
+      <button data-view="storyboard"><span class="ico">▤</span> Storyboard</button>
+      <button data-view="library"><span class="ico">▧</span> My Library</button>
+    </nav></div>
+    <div><div class="nav-label">LOUIS' DESK</div><nav class="nav">
+      <button data-view="director"><span class="ico">☼</span> Creative Director</button>
+      <button data-view="settings"><span class="ico">⚙</span> Studio Settings</button>
+    </nav></div>
+    <div class="sidebar-foot"><b><i class="status-dot"></i> STUDIO PREVIEW</b><p>Creative workspace prototype. Video generation and social publishing adapters are not connected yet.</p></div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="crumb">AQUARELLE STUDIO <b>/</b> <span id="crumb-view">CREATE</span></div><div class="top-actions"><button class="ghost" id="helpBtn">Studio guide</button><button class="ghost" id="louisBtn">☼ Meet LOUIS</button></div></div>
+    <header class="hero">
+      <div class="sun-mark">☼</div><div class="eyebrow">THE SUN KING OF CINEMA</div>
+      <h1>LOUIS<span>™</span></h1>
+      <p class="tagline">IMAGINE · COMPOSE · BRING TO LIFE</p>
+      <p class="intro">A creative desk for cinematic ideas. Give LOUIS a vision — shape the story, define the frame, and prepare the production.</p>
+    </header>
+    <section class="workspace">
+      <div class="card">
+        <div class="card-head"><h2 id="work-title">Create a new film</h2><span class="micro">01 / CREATIVE DESK</span></div>
+        <div class="preview" id="preview">
+          <div class="preview-inner"><div class="film-icon">✧</div><div class="preview-title">YOUR NEXT SCENE BEGINS HERE</div><div class="preview-sub">AQUARELLE · VISUAL DEVELOPMENT</div><p class="preview-hint">Your cinematic preview will appear here when a generation provider is connected. For now, compose a production brief and let LOUIS shape the idea.</p></div>
+          <div class="preview-foot"><span>LOUIS CREATIVE SYSTEM</span><span>PREVIEW CANVAS · 16:9</span></div>
+        </div>
+        <div class="composer">
+          <div class="prompt-label"><span>DESCRIBE YOUR VISION</span><span id="charCount">0 / 1200</span></div>
+          <textarea id="prompt" maxlength="1200" placeholder="A golden-hour tracking shot through the gardens of Versailles. A young violinist crosses the frame as the fountains awaken..."></textarea>
+          <div class="prompt-tools">
+            <div class="tool-group"><button class="tool selected" data-style="Cinematic">Cinematic</button><button class="tool" data-style="Watercolor">Watercolor</button><button class="tool" data-style="Documentary">Documentary</button><button class="tool" data-style="Animation">Animation</button></div>
+            <button class="primary" id="prepareBtn">✦ Prepare production brief</button>
+          </div>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-head"><h2>Production settings</h2><span class="micro">02 / FORMAT</span></div>
+          <div class="settings">
+            <div class="field"><label>FRAME FORMAT</label><div class="seg" id="ratio"><button class="active" data-value="16:9">16:9</button><button data-value="9:16">9:16</button><button data-value="1:1">1:1</button></div></div>
+            <div class="field"><label>SCENE LENGTH</label><div class="seg" id="duration"><button data-value="5 sec">5 sec</button><button class="active" data-value="10 sec">10 sec</button><button data-value="15 sec">15 sec</button></div></div>
+            <div class="field"><label>PRODUCTION TYPE</label><select id="production"><option>Text to video</option><option>Image to video</option><option>Storyboard to video</option><option>Trailer / teaser</option><option>Social media cut</option></select></div>
+            <div class="field"><label>VISUAL MOOD</label><select id="mood"><option>Golden cinematic</option><option>Baroque / classical</option><option>Modern realism</option><option>Dreamlike watercolor</option><option>Futuristic / sci-fi</option><option>Minimal editorial</option></select></div>
+          </div>
+        </div>
+        <div class="notice"><b>LOUIS' NOTE</b><br>“A beautiful image is only the beginning. Tell me what the audience should feel.”<br><span style="color:#777">— LOUIS, Creative Director</span></div>
+      </div>
+    </section>
+    <section class="jobs">
+      <div class="card"><div class="card-head"><h2>Production desk</h2><span class="micro">03 / YOUR BRIEFS</span></div><div class="job-list" id="jobList"><div class="empty">No production briefs yet. Your first idea is waiting.</div></div></div>
+    </section>
+    <footer>© 2026 TRAMPILLERA MEDIA · AQUARELLE STUDIO · LOUIS™ · CREATIVE PREVIEW</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  let style='Cinematic',ratio='16:9',duration='10 sec',briefs=[];
+  const toast=(msg)=>{const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2600)};
+  $('#prompt').addEventListener('input',e=>$('#charCount').textContent=e.target.value.length+' / 1200');
+  $$('.tool[data-style]').forEach(b=>b.addEventListener('click',()=>{$$('.tool[data-style]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');style=b.dataset.style}));
+  [['#ratio',v=>ratio=v],['#duration',v=>duration=v]].forEach(([sel,set])=>{$$(sel+' button').forEach(b=>b.addEventListener('click',()=>{$$(sel+' button').forEach(x=>x.classList.remove('active'));b.classList.add('active');set(b.dataset.value);$('.preview-foot span:last-child').textContent='PREVIEW CANVAS · '+ratio}))});
+  $('#prepareBtn').addEventListener('click',()=>{
+    const prompt=$('#prompt').value.trim();if(!prompt){toast('Add a scene description first.');$('#prompt').focus();return}
+    const brief={id:'AQ-'+String(Date.now()).slice(-6),prompt,style,ratio,duration,production:$('#production').value,mood:$('#mood').value,created:new Date().toLocaleString()};
+    briefs.unshift(brief);renderBriefs();toast('Production brief prepared — no video has been generated.');
+  });
+  function renderBriefs(){const root=$('#jobList');root.innerHTML='';if(!briefs.length){root.innerHTML='<div class="empty">No production briefs yet. Your first idea is waiting.</div>';return}
+    briefs.forEach(b=>{const el=document.createElement('div');el.className='job';const left=document.createElement('div');const title=document.createElement('strong');title.textContent=b.prompt.length>92?b.prompt.slice(0,92)+'…':b.prompt;const meta=document.createElement('small');meta.textContent=b.id+' · '+b.style+' · '+b.ratio+' · '+b.duration+' · '+b.created;left.append(title,meta);const badge=document.createElement('span');badge.className='pill';badge.textContent='BRIEF READY';el.append(left,badge);root.append(el)})}
+  const views={create:['CREATE','Create a new film'],storyboard:['STORYBOARD','Storyboard workspace'],library:['LIBRARY','My creative library'],director:['LOUIS','Meet your creative director'],settings:['SETTINGS','Studio settings']};
+  $$('.nav button[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;$$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#crumb-view').textContent=views[v][0];$('#work-title').textContent=views[v][1];if(v!=='create')toast(v==='director'?'LOUIS is your creative guide. Production tools are being assembled.':v==='storyboard'?'Storyboard tools are planned for the next studio iteration.':v==='library'?'The library will connect to project storage in a later integration.':'Studio configuration is a prototype.')})); 
+  $('#louisBtn').addEventListener('click',()=>toast('LOUIS: “Give me a vision. I shall give it a frame.”'));
+  $('#helpBtn').addEventListener('click',()=>toast('Compose a prompt, choose a format, then prepare a brief for production.'));
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/model.v1.json",
+  "title": "AQUARELLE Model Registry Entry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "model_id",
+    "family",
+    "version",
+    "task_types",
+    "source",
+    "code_license",
+    "weight_artifacts",
+    "capabilities",
+    "commercial_use",
+    "verification",
+    "dispatch_allowed",
+    "spend_authorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.model.v1"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "text_to_video",
+          "image_to_video",
+          "video_to_video",
+          "text_to_image",
+          "image_editing",
+          "text_to_speech",
+          "speech_to_speech",
+          "speech_recognition",
+          "diarization",
+          "music_generation",
+          "sound_effect_generation",
+          "lip_sync",
+          "upscaling",
+          "interpolation"
+        ]
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_url",
+        "revision",
+        "provenance_status"
+      ],
+      "properties": {
+        "repository_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(?!.*(?:huggingface\\.co|hf\\.co|hf\\.space)).*$"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance_status": {
+          "enum": [
+            "discovered",
+            "source_verified",
+            "source_unverified"
+          ]
+        }
+      }
+    },
+    "code_license": {
+      "$ref": "#/$defs/license"
+    },
+    "weight_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "source_url",
+          "revision",
+          "sha256",
+          "license",
+          "status",
+          "hf_excluded"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "pattern": "^(?!.*(?:huggingface\\.co|hf\\.co|hf\\.space)).*$"
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "license": {
+            "$ref": "#/$defs/license"
+          },
+          "status": {
+            "enum": [
+              "research_lead",
+              "source_verified",
+              "artifact_verified",
+              "blocked",
+              "unavailable"
+            ]
+          },
+          "hf_excluded": {
+            "const": true
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documented_tasks",
+        "tested_tasks",
+        "hardware_requirements",
+        "inference_backends"
+      ],
+      "properties": {
+        "documented_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tested_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hardware_requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "minimum_vram_gb",
+            "recommended_vram_gb",
+            "evidence_url"
+          ],
+          "properties": {
+            "minimum_vram_gb": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "recommended_vram_gb": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "evidence_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "inference_backends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "commercial_use": {
+      "enum": [
+        "allowed",
+        "restricted",
+        "prohibited",
+        "unknown",
+        "pending_legal_review"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "code_license",
+        "weight_license",
+        "artifact_integrity",
+        "hardware",
+        "runtime",
+        "production"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "discovered",
+            "source_verified",
+            "source_unverified"
+          ]
+        },
+        "code_license": {
+          "enum": [
+            "verified",
+            "pending",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "weight_license": {
+          "enum": [
+            "verified",
+            "pending",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "artifact_integrity": {
+          "enum": [
+            "verified",
+            "pending",
+            "mismatch",
+            "unknown"
+          ]
+        },
+        "hardware": {
+          "enum": [
+            "verified",
+            "pending",
+            "incompatible",
+            "unknown"
+          ]
+        },
+        "runtime": {
+          "enum": [
+            "not_tested",
+            "passed",
+            "failed"
+          ]
+        },
+        "production": {
+          "enum": [
+            "pending",
+            "approved",
+            "blocked"
+          ]
+        }
+      }
+    },
+    "dispatch_allowed": {
+      "type": "boolean"
+    },
+    "spend_authorized": {
+      "const": false
+    },
+    "last_checked_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spdx",
+        "evidence_url",
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "spdx": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "pending",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

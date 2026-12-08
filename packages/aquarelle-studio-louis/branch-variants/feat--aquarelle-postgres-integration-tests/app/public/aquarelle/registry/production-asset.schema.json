@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/production-asset.v1.json",
+  "title": "AQUARELLE Production Asset v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "job_id",
+    "shot_id",
+    "asset_id",
+    "model_id",
+    "weight_artifact_id",
+    "benchmark_id",
+    "execution_provider",
+    "node_id",
+    "input_asset_refs",
+    "generation_settings",
+    "output_file_ref",
+    "sha256",
+    "media_probe",
+    "quality_review",
+    "rights_review",
+    "estimated_cost_usd",
+    "actual_cost_usd",
+    "validation_status",
+    "vault_status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.production-asset.v1"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "weight_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "benchmark_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_asset_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generation_settings": {
+      "type": "object"
+    },
+    "output_file_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "media_probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "container",
+        "video_streams",
+        "audio_streams",
+        "duration_seconds"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "container": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "video_streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "codec",
+              "width",
+              "height",
+              "fps"
+            ],
+            "properties": {
+              "codec": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "height": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "fps": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "audio_streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "codec",
+              "sample_rate_hz",
+              "channels",
+              "track_role"
+            ],
+            "properties": {
+              "codec": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sample_rate_hz": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "channels": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "track_role": {
+                "enum": [
+                  "dialogue",
+                  "narration",
+                  "ambience",
+                  "sfx",
+                  "music",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "quality_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual",
+        "audio",
+        "continuity",
+        "lip_sync"
+      ],
+      "properties": {
+        "visual": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        },
+        "audio": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "continuity": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        },
+        "lip_sync": {
+          "enum": [
+            "not_applicable",
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        }
+      }
+    },
+    "rights_review": {
+      "enum": [
+        "pending",
+        "approved",
+        "blocked"
+      ]
+    },
+    "estimated_cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "actual_cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "validation_status": {
+      "enum": [
+        "pending",
+        "passed",
+        "failed",
+        "quarantined"
+      ]
+    },
+    "vault_status": {
+      "enum": [
+        "staged",
+        "quarantined",
+        "verified",
+        "rejected"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "passed"
+          },
+          "vault_status": {
+            "const": "verified"
+          },
+          "rights_review": {
+            "const": "approved"
+          },
+          "media_probe": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "quality_review": {
+            "properties": {
+              "visual": {
+                "const": "passed"
+              },
+              "audio": {
+                "enum": [
+                  "passed",
+                  "not_applicable"
+                ]
+              },
+              "continuity": {
+                "const": "passed"
+              }
+            },
+            "required": [
+              "visual",
+              "audio",
+              "continuity"
+            ]
+          }
+        },
+        "required": [
+          "validation_status",
+          "vault_status",
+          "rights_review",
+          "media_probe",
+          "sha256",
+          "quality_review"
+        ]
+      },
+      "then": {
+        "properties": {
+          "output_file_ref": {
+            "type": "string"
+          },
+          "media_probe": {
+            "properties": {
+              "video_streams": {
+                "minItems": 1
+              },
+              "duration_seconds": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "output_file_ref"
+        ]
+      }
+    }
+  ]
+}
