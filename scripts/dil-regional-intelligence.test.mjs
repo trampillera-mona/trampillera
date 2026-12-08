@@ -106,7 +106,7 @@ test("geographic policy declares the M49 import pipeline and neutral review stat
   assert.ok(policy.classificationDimensions.recognitionStatus.includes("NOT_ASSESSED"));
   assert.equal(policy.importPipeline.importer, "scripts/import-dil-m49.mjs");
   assert.equal(policy.importPipeline.initialReviewState, "PENDING_EDITORIAL_REVIEW");
-  assert.match(policy.importPipeline.command, /https:\\/\\/unstats\\.un\\.org\\/unsd\\/methodology\\/m49\\/overview/);
+  assert.ok(policy.importPipeline.command.includes("https://unstats.un.org/unsd/methodology/m49/overview/"));
   assert.ok(policy.importPipeline.safeguards.some((item) => item.includes("does not imply sovereignty")));
 });
 
