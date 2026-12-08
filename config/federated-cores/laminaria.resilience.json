@@ -1,0 +1,75 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "laminaria.resilience",
+    "name": "LAMINARIA",
+    "version": "0.1.0",
+    "coreType": "INTELLIGENCE",
+    "owner": "TRAMPILLERA Information Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Coordinate resilient information processing, source-aware knowledge handling and verification workflows while preserving UNVERIFIED as distinct from FALSE.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "knowledge.classify",
+      "verification.workflow.coordinate",
+      "claim.status.read",
+      "source.context.retrieve"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "self.verify.claim",
+        "erase.provenance",
+        "bypass.rights.review",
+        "publish.content"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "CORE_LOCAL",
+        "SHARED_INDEX",
+        "EVIDENCE_LEDGER"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "UNVERIFIED is never rewritten as FALSE by default",
+        "Source and rights states remain distinct",
+        "Every status transition has provenance"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}

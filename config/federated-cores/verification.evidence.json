@@ -1,0 +1,74 @@
+{
+  "apiVersion": "trampillera.io/core/v1",
+  "kind": "FederatedCoreManifest",
+  "metadata": {
+    "key": "verification.evidence",
+    "name": "VERIFICATION / EVIDENCE CORE",
+    "version": "0.1.0",
+    "coreType": "VERIFICATION",
+    "owner": "TRAMPILLERA Evidence Governance",
+    "description": "Proposed FMCIA core declaration. This manifest is not runtime registration or activation."
+  },
+  "spec": {
+    "purpose": "Maintain provenance references, evidence relations, review decisions and rights-aware verification records.",
+    "lifecycle": "PROPOSED",
+    "capabilities": [
+      "evidence.retrieve.approved",
+      "evidence.provenance.read",
+      "claim.evidence.link",
+      "review.status.read"
+    ],
+    "permissions": {
+      "required": [
+        "core.registry.read",
+        "policy.evaluate"
+      ],
+      "prohibited": [
+        "self.approve.rights",
+        "publish.content",
+        "delete.audit.history",
+        "convert.model_output.to_verified"
+      ]
+    },
+    "data": {
+      "ownership": "CORE",
+      "memoryClass": [
+        "EVIDENCE_LEDGER",
+        "SHARED_INDEX"
+      ],
+      "retentionPolicy": "Owner-defined retention; preserve source provenance and access controls. No unrestricted cross-core copying."
+    },
+    "interfaces": {
+      "api": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      }
+    },
+    "dependencies": {
+      "cores": [],
+      "models": [],
+      "tools": []
+    },
+    "execution": {
+      "timeoutMs": 30000,
+      "idempotency": "REQUIRED_FOR_MUTATIONS",
+      "correlationRequired": true,
+      "maxRetries": 1
+    },
+    "evidence": {
+      "acceptanceChecks": [
+        "Only eligible approved evidence is returned for scoped use",
+        "Model output alone cannot establish verification",
+        "Review decisions retain actor and timestamp"
+      ],
+      "verificationPolicy": "INDEPENDENT_CHECK_REQUIRED",
+      "healthProbe": null
+    },
+    "resourceBudget": {
+      "maxConcurrentJobs": 2,
+      "maxRuntimeSeconds": 300,
+      "costCenter": "TRAMPILLERA-CORE"
+    }
+  }
+}

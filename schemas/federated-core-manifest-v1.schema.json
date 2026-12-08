@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/federated-core-manifest-v1.schema.json",
+  "title": "TRAMPILLERA Federated Core Manifest v1",
+  "description": "Declaration contract for a bounded federated intelligence core. Validation does not register, authorize, activate, or execute a core.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "trampillera.io/core/v1" },
+    "kind": { "const": "FederatedCoreManifest" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "version", "coreType", "owner"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$",
+          "maxLength": 120
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+        },
+        "coreType": {
+          "enum": ["COORDINATION", "INTELLIGENCE", "EXECUTION", "VERIFICATION", "SECURITY", "DOMAIN", "INFRASTRUCTURE"]
+        },
+        "owner": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "lifecycle", "capabilities", "permissions", "data", "interfaces", "dependencies", "execution", "evidence"],
+      "properties": {
+        "purpose": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "lifecycle": {
+          "enum": ["PROPOSED", "REGISTERED", "CONFIGURED", "ENABLED", "HEALTHY", "DEGRADED", "FAILED", "DISABLED", "RETIRED"]
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9-]+)+$", "maxLength": 120 }
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "prohibited"],
+          "properties": {
+            "required": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } },
+            "prohibited": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } }
+          }
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ownership", "memoryClass", "retentionPolicy"],
+          "properties": {
+            "ownership": { "enum": ["CORE", "DOMAIN", "PLATFORM", "REFERENCE_ONLY"] },
+            "memoryClass": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["CORE_LOCAL", "PRODUCT_DOMAIN", "SHARED_INDEX", "EVIDENCE_LEDGER", "EXECUTION_LEDGER", "OPERATOR_POLICY"] }
+            },
+            "retentionPolicy": { "type": "string", "minLength": 3, "maxLength": 500 },
+            "stores": { "type": "array", "items": { "type": "string", "maxLength": 160 } }
+          }
+        },
+        "interfaces": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["api", "events"],
+          "properties": {
+            "api": { "type": "array", "items": { "type": "string", "format": "uri-reference" } },
+            "events": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["publishes", "subscribes"],
+              "properties": {
+                "publishes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } },
+                "subscribes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } }
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cores", "models", "tools"],
+          "properties": {
+            "cores": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 120 } },
+            "models": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } },
+            "tools": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 160 } }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["timeoutMs", "idempotency", "correlationRequired"],
+          "properties": {
+            "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 300000 },
+            "idempotency": { "enum": ["REQUIRED_FOR_MUTATIONS", "NOT_APPLICABLE"] },
+            "correlationRequired": { "const": true },
+            "maxRetries": { "type": "integer", "minimum": 0, "maximum": 10 }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["acceptanceChecks", "verificationPolicy"],
+          "properties": {
+            "acceptanceChecks": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 5, "maxLength": 500 }
+            },
+            "verificationPolicy": {
+              "enum": ["EXPLICIT", "INDEPENDENT_CHECK_REQUIRED", "HUMAN_REVIEW_REQUIRED"]
+            },
+            "healthProbe": { "type": ["string", "null"], "maxLength": 500 }
+          }
+        },
+        "resourceBudget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxConcurrentJobs": { "type": "integer", "minimum": 1, "maximum": 10000 },
+            "maxRuntimeSeconds": { "type": "integer", "minimum": 1, "maximum": 86400 },
+            "costCenter": { "type": "string", "maxLength": 120 }
+          }
+        }
+      }
+    }
+  }
+}
