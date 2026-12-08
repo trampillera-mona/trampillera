@@ -48,3 +48,44 @@ test("interactive explorer references required controls and avoids empty result 
   assert.match(html, /NOT CONNECTED TO A LIVE PRODUCT DATABASE/);
   assert.match(html, /Human approval remains mandatory/);
 });
+
+
+test("UN M49 importer preserves geographic hierarchy and does not infer sovereignty", async () => {
+  const { parseM49Html } = await import("./import-dil-m49.mjs");
+  const fixture = `
+    <table><tr>
+      <th>Global Code</th><th>Global Name</th><th>Region Code</th><th>Region Name</th>
+      <th>Sub-region Code</th><th>Sub-region Name</th><th>Intermediate Region Code</th>
+      <th>Intermediate Region Name</th><th>Country or Area</th><th>M49 Code</th>
+      <th>ISO-alpha2 Code</th><th>ISO-alpha3 Code</th><th>LDC</th><th>LLDC</th><th>SIDS</th>
+    </tr>
+    <tr><td>001</td><td>World</td><td>150</td><td>Europe</td><td>039</td><td>Southern Europe</td><td></td><td></td><td>Serbia</td><td>688</td><td>RS</td><td>SRB</td><td></td><td></td><td></td></tr>
+    <tr><td>001</td><td>World</td><td>142</td><td>Asia</td><td>030</td><td>Eastern Asia</td><td></td><td></td><td>China, Hong Kong Special Administrative Region</td><td>344</td><td>HK</td><td>HKG</td><td></td><td></td><td></td></tr>
+    <tr><td>001</td><td>World</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Antarctica</td><td>010</td><td>AQ</td><td>ATA</td><td></td><td></td><td></td></tr>
+    </table>`;
+  const data = parseM49Html(fixture, { snapshotDate: "2026-12-09" });
+  assert.equal(data.recordCount, 3);
+  const serbia = data.records.find((record) => record.m49.code === "688");
+  assert.equal(serbia.stableId, "UN-M49-688");
+  assert.equal(serbia.m49.regionName, "Europe");
+  assert.equal(serbia.m49.subRegionName, "Southern Europe");
+  assert.equal(serbia.iso3166.alpha2, "RS");
+  assert.equal(serbia.entityType, "UN_M49_COUNTRY_OR_AREA");
+  assert.equal(serbia.recognitionStatus, "NOT_ASSESSED");
+  assert.equal(serbia.controlStatus, "NOT_ASSESSED");
+  assert.equal(serbia.reviewState, "PENDING_EDITORIAL_REVIEW");
+  const hk = data.records.find((record) => record.m49.code === "344");
+  assert.equal(hk.preferredName, "China, Hong Kong Special Administrative Region");
+  assert.equal(hk.entityType, "UN_M49_COUNTRY_OR_AREA");
+  const antarctica = data.records.find((record) => record.m49.code === "010");
+  assert.equal(antarctica.m49.regionCode, null);
+  assert.equal(antarctica.iso3166.alpha3, "ATA");
+  assert.match(data.classificationDisclaimer, /do not imply political or other affiliation/);
+});
+
+test("UN M49 importer rejects duplicate codes and changed or empty source layouts", async () => {
+  const { parseM49Html } = await import("./import-dil-m49.mjs");
+  assert.throws(() => parseM49Html("<html><body>no table</body></html>"), /No M49 country-or-area rows/);
+  const row = "<tr><td>001</td><td>World</td><td>150</td><td>Europe</td><td>039</td><td>Southern Europe</td><td></td><td></td><td>Serbia</td><td>688</td><td>RS</td><td>SRB</td></tr>";
+  assert.throws(() => parseM49Html(`<table>${row}${row}</table>`), /Duplicate M49 code/);
+});
