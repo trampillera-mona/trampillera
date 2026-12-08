@@ -3976,12 +3976,12 @@ const Feeds = {
   renderSources(liveSet) {
     const el = $('#source-list'); const cnt = $('#source-count');
     if (cnt) cnt.textContent = `${liveSet.size}/${this.sources.length} FEEDS LIVE`;
-    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
+    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● RECENT ITEMS':'○ NO RECENT DATA'}</span></div>`).join('');
   },
   renderTicker() {
     const tr = $('#ticker-track'); if (!tr) return;
     const html = this.items.slice(0, 8).map(it => `<a href="#article" data-story-index="${this.items.indexOf(it)}">[${esc(it.source)}] ${esc(it.title)}</a>`).join('');
-    tr.innerHTML = html + html;
+    tr.innerHTML = html ? html + html : '<span>NO CURRENT PUBLISHER ITEMS · WAITING FOR A FRESH RSS UPDATE</span>';
   },
   renderArticles() {
     const pool = this.active === 'all' ? this.items : this.items.filter(x => x.category === this.active);
