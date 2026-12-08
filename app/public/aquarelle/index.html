@@ -319,6 +319,47 @@ body[data-theme="dark"] .studio-footer h4{color:var(--gold2)}
  .aq-footer-grid>div:first-child,.aq-footer-map{grid-column:auto}
 }
 </style>
+<style>
+
+/* Unified studio palette: the workspace opens in the same light family as the public landing. */
+body[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f5f4fb;--panel:#ffffff;--panel2:#efedf7;--line:#e2dfef;
+ --text:#29243a;--muted:#77758d;--gold:#8064d8;--gold2:#654bc2;
+ --cyan:#168f9b;--violet:#8064d8;--amber:#d66a58;
+ background:radial-gradient(ellipse at 80% -10%,#e9e2fb 0,transparent 38%),var(--bg);
+ color:var(--text)
+}
+body[data-theme="light"] .sidebar{background:#f0eef8;border-color:var(--line);box-shadow:none}
+body[data-theme="light"] .brand{border-color:var(--line)}
+body[data-theme="light"] .sun{background:linear-gradient(135deg,#e8dcff,#ffe2e9);border-color:#d8c9f3;color:#8064d8;box-shadow:0 5px 20px #8064d822}
+body[data-theme="light"] .brandname span,body[data-theme="light"] .nav .ico{color:#8064d8}
+body[data-theme="light"] .navlabel{color:#817b98}
+body[data-theme="light"] .nav button{color:#5f5a73}
+body[data-theme="light"] .nav button:hover,body[data-theme="light"] .nav button.active{background:#e7e1f4;border-color:#d5c9ed;color:#4f3c88}
+body[data-theme="light"] .nav button.active{box-shadow:inset 2px 0 #8064d8}
+body[data-theme="light"] .sidebarfoot{background:#faf9fd;border-color:var(--line);color:var(--muted)}
+body[data-theme="light"] .sidebarfoot b{color:#654bc2}
+body[data-theme="light"] .topbar{background:#fbfaffed;border-color:var(--line)}
+body[data-theme="light"] .crumb,body[data-theme="light"] .sub{color:var(--muted)}
+body[data-theme="light"] .crumb b{color:var(--text)}
+body[data-theme="light"] .pill{background:#fff;border-color:var(--line);color:var(--muted)}
+body[data-theme="light"] .pill.gold{border-color:#d7c8f1;color:#654bc2}
+body[data-theme="light"] .avatar{background:#e8dcff;color:#654bc2}
+body[data-theme="light"] .content{color:var(--text)}
+body[data-theme="light"] .card,body[data-theme="light"] .panel,body[data-theme="light"] .window,body[data-theme="light"] .wm-window{background:#fff;border-color:var(--line);color:var(--text);box-shadow:0 8px 28px #4d3c7b0c}
+body[data-theme="light"] .btn{background:#fff;border-color:var(--line);color:#51466e}
+body[data-theme="light"] .btn.primary{background:linear-gradient(135deg,#d8c9fa,#b7a2ed);color:#30234f;border:0}
+body[data-theme="light"] input,body[data-theme="light"] textarea,body[data-theme="light"] select{background:#fff;border-color:var(--line);color:var(--text)}
+body[data-theme="light"] .theme-toggle{background:#fff;border-color:var(--line);color:#625b7a}
+body[data-theme="light"] .project,body[data-theme="light"] .timeline,body[data-theme="light"] .empty-state{background:#faf9fd;border-color:var(--line);color:var(--text)}
+body[data-theme="light"] .footer,body[data-theme="light"] .studio-footer{color:var(--muted)}
+body[data-theme="light"] .studio-footer{border-color:var(--line)}
+body[data-theme="light"] .studio-footer h4{color:#654bc2}
+body[data-theme="light"] .studio-footer a{color:#6e6685}
+body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
+@media(max-width:900px){body[data-theme="light"] .sidebar{background:#f0eef8;box-shadow:12px 0 35px #33265b18}}
+</style>
 </head>
 <body>
 <style>
@@ -464,7 +505,8 @@ body[data-theme="dark"] .studio-footer h4{color:var(--gold2)}
 <div class="aq-footer-map"><h4>Location reference · Kalmar, Sweden</h4><iframe title="Google map — Kalmar, Sweden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kalmar%2C%20Sweden&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe><small>Map reference: Kalmar, Sweden · <a href="https://www.google.com/maps/search/?api=1&query=Kalmar%2C%20Sweden" target="_blank" rel="noopener">Open in Google Maps ↗</a></small></div>
 </div><div class="aq-footer-note"><span>© 2026 AQUARELLE STUDIO — LOUIS · TRAMPILLERA MEDIA</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span><span>Architecture & integrations are subject to verification.</span></div></div></footer>
 </div>
-\n<div class="app studio-app-hidden" id="studioApp">
+
+<div class="app studio-app-hidden" id="studioApp">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandrow"><div class="sun">☼</div><div class="brandname">AQUARELLE<span>STUDIO · LOUIS</span></div></div></div>
  <div><div class="navlabel">Workspace</div><nav class="nav">
@@ -1029,7 +1071,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
  const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  let locale='EN';
  function themeSet(v){
-  const t=v==='light'?'light':'dark';
+  const t=v==='dark'?'dark':'light';
   document.documentElement.dataset.theme=t;document.body.dataset.theme=t;
   const g=document.getElementById('themeGlyph'),l=document.getElementById('themeLabel');
   if(g)g.textContent=t==='dark'?'☀':'☾';
@@ -1061,12 +1103,12 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
   const selectors=['#aqLinks a:nth-child(1)','#aqLinks a:nth-child(2)','#aqLinks a:nth-child(3)','#aqLinks a:nth-child(4)','#aqLinks a:nth-child(6)','#aqLinks a:nth-child(7)','.aq-nav-actions a:not(.aq-nav-cta)','.aq-nav-actions .aq-nav-cta'];
   selectors.forEach((sel,i)=>{const el=document.querySelector(sel);if(el)el.textContent=values[i]});
  }
- themeSet(read('trp3-theme',read('aquarelle-theme-v1','dark')));
+ themeSet(read('trp3-theme',read('aquarelle-theme-v1','light')));
  localeSet(read('trampillera.locale.v1','EN'));
  document.getElementById('themeToggle')?.addEventListener('click',()=>themeSet(document.documentElement.dataset.theme==='dark'?'light':'dark'));
  document.getElementById('aqThemeToggle')?.addEventListener('click',()=>themeSet(document.documentElement.dataset.theme==='dark'?'light':'dark'));
  document.querySelectorAll('.aq-language-select').forEach(s=>s.addEventListener('change',()=>localeSet(s.value)));
- window.addEventListener('storage',e=>{if(e.key==='trp3-theme'||e.key==='aquarelle-theme-v1')themeSet(read('trp3-theme',read('aquarelle-theme-v1','dark')));if(e.key==='trampillera.locale.v1')localeSet(read('trampillera.locale.v1','EN'))});
+ window.addEventListener('storage',e=>{if(e.key==='trp3-theme'||e.key==='aquarelle-theme-v1')themeSet(read('trp3-theme',read('aquarelle-theme-v1','light')));if(e.key==='trampillera.locale.v1')localeSet(read('trampillera.locale.v1','EN'))});
 })();
 </script>
 
