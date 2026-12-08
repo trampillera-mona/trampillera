@@ -19,12 +19,15 @@ CREATE TABLE IF NOT EXISTS federated_core_registry (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CHECK ((lifecycle='RETIRED')=(retired_at IS NOT NULL)),
-  CHECK (manifest->'metadata'->>'key'=core_key),
-  CHECK (manifest->'metadata'->>'name'=core_name),
-  CHECK (manifest->'metadata'->>'version'=manifest_version),
-  CHECK (manifest->'metadata'->>'owner'=owner),
-  CHECK (manifest->'metadata'->>'coreType'=core_type),
-  CHECK (manifest->'spec'->>'lifecycle'='PROPOSED')
+  CHECK ((
+    manifest->>'apiVersion'='trampillera.io/core/v1' AND
+    manifest->'metadata'->>'key'=core_key AND
+    manifest->'metadata'->>'name'=core_name AND
+    manifest->'metadata'->>'version'=manifest_version AND
+    manifest->'metadata'->>'owner'=owner AND
+    manifest->'metadata'->>'coreType'=core_type AND
+    manifest->'spec'->>'lifecycle'='PROPOSED'
+  ) IS TRUE)
 );
 CREATE INDEX IF NOT EXISTS federated_core_registry_lifecycle_idx
   ON federated_core_registry(lifecycle,core_type,core_key);
