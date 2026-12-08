@@ -86,12 +86,26 @@
   </div>
   <div class="panel" style="padding:15px"><h3>Work queue</h3><p class="registry-note">Task state is separate from news verification and publication approval.</p><div id="ministryWorkOrders"><span class="registry-note">Loading…</span></div></div>
  </div>
+ <div class="ministry-grid" style="margin-top:12px">
+  <div class="panel" style="padding:15px"><h3>Register an existing employee to a role</h3><p class="registry-note">Only existing active employee accounts are selectable. This links a person to a Ministry role; it does not grant application permissions. <a href="/control/team/" style="color:var(--cyan)">Open employee registry</a>.</p>
+   <form class="registry-form" id="ministryStaffRoleForm">
+    <label>Registered employee<select name="employeeId" id="ministryEmployeeSelect" required><option value="">Loading employee accounts…</option></select></label>
+    <label>Role queue<select name="roleKey" id="ministryStaffRoleSelect" required><option value="">Load registry first</option></select></label>
+    <label>Assignment type<select name="assignmentType"><option>PRIMARY</option><option>ACTING</option><option>SUPPORT</option></select></label>
+    <button type="submit">REGISTER ROLE ASSIGNMENT</button>
+   </form><p class="registry-note" id="ministryStaffState" aria-live="polite"></p>
+  </div>
+  <div class="panel" style="padding:15px"><h3>Registered role assignments</h3><p class="registry-note">Active, time-valid employee-to-role mappings. No synthetic identities are shown.</p><div id="ministryStaffAssignments"><span class="registry-note">Loading…</span></div></div>
+ </div>
 </section>
 </main>
 <footer class="footer"><span>TRAMPILLERA · JARVISER MINISTRY MODEL · INTERNAL SIMULATION</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></footer>
 </div>
 <script>
 const byId=id=>document.getElementById(id);
+let ministryEmployees=[];
+let ministryStaffAssignments=[];
+
 async function loadStatus(){
  byId("apiState").textContent="Checking Shared Newsroom API…";
  try{
@@ -125,6 +139,17 @@ async function ministryApi(path,options={}){
 function ministryNode(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function renderMinistryRegistry(data){
  const s=data.summary||{};
+ ministryStaffAssignments=data.staffAssignments||[];
+ byId("ministryStaffAssignments").replaceChildren(...(ministryStaffAssignments.length?ministryStaffAssignments.map(a=>{
+  const row=ministryNode("div","registry-item"),title=ministryNode("strong","",a.display_name);
+  const detail=ministryNode("small","",a.role_title+" · "+a.assignment_type+" · employee #"+a.employee_id);
+  row.append(title,detail);return row;
+ }):[ministryNode("p","registry-note","No active role assignments. Role queues remain vacant until an administrator registers an existing employee.")]));
+ const staffRoleSelect=byId("ministryStaffRoleSelect");
+ staffRoleSelect.replaceChildren(new Option("Choose role queue",""));
+ for(const r of (data.roles||[]).filter(x=>!["PAUSED","BLOCKED","RETIRED"].includes(x.lifecycle)))
+  staffRoleSelect.add(new Option(r.title+" ["+r.role_key+"]",r.role_key));
+
  byId("ministryStats").replaceChildren(...[
   "UNITS "+(s.units??0),"ROLE QUEUES "+(s.role_queues??0),"ACTIVE EMPLOYEE ACCOUNTS "+(s.active_employee_accounts??0),
   "EXPLICIT ROLE ASSIGNMENTS "+(s.active_role_assignments??0),"OPEN TASKS "+(s.open_work_orders??0)
@@ -158,13 +183,38 @@ async function loadMinistryWorkOrders(){
   const row=ministryNode("div","queue-row"),left=ministryNode("div",""),title=ministryNode("b","",item.title);
   const detail=ministryNode("small","",item.unit_name+" → "+item.role_title+(item.assignee?" · "+item.assignee:" · Awaiting role-queue pickup"));
   const state=ministryNode("small","queue-state",item.priority+" · "+item.status);
-  left.append(title,detail);row.append(left,state);root.append(row);
+  left.append(title,detail);
+  if(["QUEUED","HOLD"].includes(item.status)){
+   const eligible=ministryEmployees.filter(e=>e.active&&ministryStaffAssignments.some(a=>Number(a.employee_id)===Number(e.id)&&a.role_key===item.role_key));
+   if(eligible.length){
+    const controls=ministryNode("div","registry-form");
+    const select=ministryNode("select");select.setAttribute("aria-label","Assign employee to "+item.title);
+    select.add(new Option("Choose qualified employee",""));
+    eligible.forEach(e=>select.add(new Option(e.display_name+" · #"+e.id,String(e.id))));
+    const assign=ministryNode("button","","ASSIGN TO ROLE");
+    assign.addEventListener("click",async()=>{
+     if(!select.value)return;
+     assign.disabled=true;assign.textContent="ASSIGNING…";
+     try{await ministryApi("/api/control/ministry/work-orders/"+item.id+"/assign",{method:"POST",body:JSON.stringify({employeeId:Number(select.value)})});await loadMinistryRegistry();}
+     catch(error){assign.disabled=false;assign.textContent="ASSIGN TO ROLE";state.textContent="Assignment blocked: "+error.message;}
+    });
+    controls.append(select,assign);left.append(controls);
+   }else left.append(ministryNode("small","registry-note","No active employee registered for this role queue."));
+  }
+  row.append(left,state);root.append(row);
  }
 }
 async function loadMinistryRegistry(){
  byId("ministryAccess").textContent="Loading authenticated Ministry registry…";
  try{
-  const data=await ministryApi("/api/control/ministry/registry");
+  const [data,employeeData]=await Promise.all([
+   ministryApi("/api/control/ministry/registry"),
+   ministryApi("/api/control/team/employees")
+  ]);
+  ministryEmployees=(employeeData.items||[]).filter(e=>e.active);
+  const employeeSelect=byId("ministryEmployeeSelect");
+  employeeSelect.replaceChildren(new Option("Choose active employee",""));
+  ministryEmployees.forEach(e=>employeeSelect.add(new Option(e.display_name+" · "+e.email+" · #"+e.id,String(e.id))));
   renderMinistryRegistry(data);
   await loadMinistryWorkOrders();
  }catch(error){
@@ -187,6 +237,17 @@ byId("ministryWorkForm").addEventListener("submit",async event=>{
   byId("ministryFormState").textContent="Created task #"+result.item.id+" · "+result.item.status+". "+result.message;
   form.reset();await loadMinistryRegistry();
  }catch(error){byId("ministryFormState").textContent="Not created: "+error.message;}
+});
+byId("ministryStaffRoleForm").addEventListener("submit",async event=>{
+ event.preventDefault();const values=Object.fromEntries(new FormData(event.currentTarget).entries());
+ byId("ministryStaffState").textContent="Registering explicit role assignment…";
+ try{
+  const result=await ministryApi("/api/control/ministry/staff-role-assignments",{method:"POST",body:JSON.stringify({
+   employeeId:Number(values.employeeId),roleKey:values.roleKey,assignmentType:values.assignmentType
+  })});
+  byId("ministryStaffState").textContent="Registered employee #"+result.item.employee_id+" as "+result.item.role_key+". "+result.message;
+  event.currentTarget.reset();await loadMinistryRegistry();
+ }catch(error){byId("ministryStaffState").textContent="Assignment not registered: "+error.message;}
 });
 loadMinistryRegistry();
 
