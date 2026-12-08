@@ -68,7 +68,7 @@ jobs:
           done
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
           echo "CI checkpoint: migration count"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '20'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '21'
           echo "CI checkpoint: seeded video count"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM webcodepath_video_catalog WHERE active=TRUE"' | tr -d '\r' | grep -qx '11'
           echo "CI checkpoint: WEBCodePath video API"
@@ -90,7 +90,7 @@ jobs:
             sleep 2
           done
           echo "CI checkpoint: migration count"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '20'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '21'
           echo "CI checkpoint: empty organization assignments"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           curl --fail --silent http://127.0.0.1:3000/
@@ -124,6 +124,16 @@ jobs:
           MISSING_ORIGIN_STATUS=$(command curl --silent --output /dev/null --write-out '%{http_code}' -H 'Content-Type: application/json' -d '{"password":"not-a-real-password"}' http://127.0.0.1:3000/api/auth/login)
           test "$MISSING_ORIGIN_STATUS" = "403"
           curl --fail --silent -c /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"password":"ci-temporary-admin-password-123"}' http://127.0.0.1:3000/api/auth/login
+
+          echo "CI: verify Ministry organizational registry and protected role queue"
+          MINISTRY_UNAUTH_STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/control/ministry/registry)
+          test "$MINISTRY_UNAUTH_STATUS" = "401"
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/ministry/registry | jq -e '.summary.units == 29 and .summary.role_queues == 19 and .summary.active_employee_accounts == 0 and .summary.active_role_assignments == 0 and .staffAssignments == [] and .safeguards.staffIdentitiesInvented == false'
+          MINISTRY_TASK=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"title":"CI Ministry role queue test","description":"Verify that a work order waits for an explicitly registered role assignee.","unitKey":"defence-security","roleKey":"researcher","priority":"NORMAL"}' http://127.0.0.1:3000/api/control/ministry/work-orders)
+          MINISTRY_TASK_ID=$(printf '%s' "$MINISTRY_TASK" | jq -r '.item.id')
+          printf '%s' "$MINISTRY_TASK" | jq -e '.item.status == "QUEUED" and .item.assigned_employee_id == null'
+          MINISTRY_BAD_TRANSITION=$(curl --silent --output /dev/null --write-out '%{http_code}' -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"status":"IN_PROGRESS"}' "http://127.0.0.1:3000/api/control/ministry/work-orders/$MINISTRY_TASK_ID/status")
+          test "$MINISTRY_BAD_TRANSITION" = "409"
           curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/luximmo/platform/sources | jq -e '.items | length >= 5'
           PROPERTY_IMPORT=$(curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"sourceKey":"licensed-listing-feeds","items":[{"source_record_id":"CI-LUX-0001","title":"CI placeholder property","transaction_type":"SALE","country_code":"RS","latitude":null,"longitude":null,"asking_price":null,"currency":null,"area_sqm":null,"bedrooms":null,"bathrooms":null,"location_precision":"UNKNOWN","attributes":{},"media":[]}]}' http://127.0.0.1:3000/api/luximmo/platform/properties/import)
           printf '%s' "$PROPERTY_IMPORT" | jq -e '.imported == 1 and .items[0].verification_status == "UNVERIFIED" and .items[0].publication_status == "DRAFT" and .items[0].rights_status == "UNCONFIRMED"'
@@ -191,6 +201,13 @@ jobs:
           TEMP_PASSWORD=$(printf '%s' "$EMPLOYEE_JSON" | jq -r '.temporaryPassword')
           test -n "$EMPLOYEE_ID"
           test -n "$TEMP_PASSWORD"
+
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"employeeId\":$EMPLOYEE_ID,\"roleKey\":\"researcher\",\"assignmentType\":\"PRIMARY\"}" http://127.0.0.1:3000/api/control/ministry/staff-role-assignments | jq -e '.item.role_key == "researcher" and .item.status == "ACTIVE"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d "{\"employeeId\":$EMPLOYEE_ID}" "http://127.0.0.1:3000/api/control/ministry/work-orders/$MINISTRY_TASK_ID/assign" | jq -e '.status == "ASSIGNED"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt http://127.0.0.1:3000/api/control/ministry/work-orders | jq -e --arg id "$MINISTRY_TASK_ID" '.items[] | select((.id|tostring)==$id and .status=="ASSIGNED" and .assignee=="CI Teammate")'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"status":"IN_PROGRESS"}' "http://127.0.0.1:3000/api/control/ministry/work-orders/$MINISTRY_TASK_ID/status" | jq -e '.status == "IN_PROGRESS"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"status":"SUBMITTED"}' "http://127.0.0.1:3000/api/control/ministry/work-orders/$MINISTRY_TASK_ID/status" | jq -e '.status == "SUBMITTED"'
+          curl --fail --silent -b /tmp/trampillera-cookies.txt -H 'Content-Type: application/json' -d '{"status":"VERIFIED"}' "http://127.0.0.1:3000/api/control/ministry/work-orders/$MINISTRY_TASK_ID/status" | jq -e '.status == "VERIFIED"'
           echo "CI checkpoint: empty organization assignments"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM employee_org_assignments"' | tr -d '\r' | grep -qx '0'
           bash scripts/organization-migration.integration.sh "$EMPLOYEE_ID"

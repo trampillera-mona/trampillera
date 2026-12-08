@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "PROPOSED_NOT_ACTIVE",
+  "authorityModel": [
+    {
+      "id": "operator",
+      "level": 1,
+      "title": "Operator / Superior Authority",
+      "scope": [
+        "mandate",
+        "reserved_approvals",
+        "strategic_priorities",
+        "resource_limits"
+      ]
+    },
+    {
+      "id": "minister",
+      "level": 2,
+      "title": "Minister / JARVISER Orchestrator",
+      "parentId": "operator",
+      "scope": [
+        "coordination",
+        "task_assignment",
+        "workload_balancing",
+        "ministerial_routing_decisions_within_delegation"
+      ]
+    },
+    {
+      "id": "deputy",
+      "level": 3,
+      "title": "Deputy Ministers / Central Coordination",
+      "parentId": "minister",
+      "scope": [
+        "bounded_delegation",
+        "directorate_coordination",
+        "continuity_cover"
+      ]
+    },
+    {
+      "id": "directorate",
+      "level": 4,
+      "title": "Directorates / Central Services",
+      "parentId": "deputy",
+      "scope": [
+        "specialist_governance",
+        "capacity",
+        "quality",
+        "escalation"
+      ]
+    },
+    {
+      "id": "department",
+      "level": 5,
+      "title": "Thematic Departments / News Desks",
+      "parentId": "directorate",
+      "scope": [
+        "domain_classification",
+        "research",
+        "desk_editorial_preparation"
+      ]
+    },
+    {
+      "id": "working_group",
+      "level": 6,
+      "title": "Working Groups / Registered Staff and Agents",
+      "parentId": "department",
+      "scope": [
+        "scoped_execution",
+        "evidence_submission",
+        "handoff_and_escalation"
+      ]
+    }
+  ],
+  "deputyPortfolios": [
+    {
+      "id": "operations",
+      "title": "Deputy for Operations and Newsroom Delivery",
+      "directorates": [
+        "newsroom_operations",
+        "research_intelligence"
+      ]
+    },
+    {
+      "id": "assurance",
+      "title": "Deputy for Governance, Assurance and Resilience",
+      "directorates": [
+        "governance_assurance"
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "Deputy for Technology and Ecosystem Integration",
+      "directorates": [
+        "technology_integration"
+      ]
+    }
+  ],
+  "directorates": [
+    {
+      "id": "minister_secretariat",
+      "title": "Office of the Minister / Secretariat",
+      "parentId": "minister",
+      "units": [
+        "ministerial_agenda",
+        "decision_register",
+        "operator_instructions",
+        "delegation_registry"
+      ]
+    },
+    {
+      "id": "newsroom_operations",
+      "title": "Operations and Newsroom Directorate",
+      "parentId": "operations",
+      "units": [
+        "intake_source_registry",
+        "editorial_production",
+        "thematic_desk_coordination",
+        "routing_application_liaison",
+        "translation_localization",
+        "corrections_retractions"
+      ]
+    },
+    {
+      "id": "governance_assurance",
+      "title": "Governance, Assurance and Resilience Directorate",
+      "parentId": "assurance",
+      "units": [
+        "internal_control_audit",
+        "security_integrity_access",
+        "standards_legal_privacy",
+        "rights_licensing",
+        "continuity_recovery",
+        "journal_reconciliation"
+      ]
+    },
+    {
+      "id": "technology_integration",
+      "title": "Technology and Ecosystem Integration Directorate",
+      "parentId": "technology",
+      "units": [
+        "newsroom_data_contracts",
+        "feed_connector_engineering",
+        "application_integration",
+        "reliability_release",
+        "backup_rollback",
+        "automation_governance"
+      ]
+    },
+    {
+      "id": "research_intelligence",
+      "title": "Research, Intelligence and Strategic Analysis Directorate",
+      "parentId": "operations",
+      "units": [
+        "cross_domain_research",
+        "data_statistics_market_intelligence",
+        "geopolitical_regional_analysis",
+        "methodology_evidence_quality",
+        "scenario_risk_analysis"
+      ]
+    },
+    {
+      "id": "administration_capability",
+      "title": "Administration and Capability Directorate",
+      "parentId": "minister",
+      "units": [
+        "staff_agent_registry",
+        "skills_qualification",
+        "capacity_workload",
+        "documentation_knowledge",
+        "cost_resource_planning"
+      ]
+    }
+  ],
+  "thematicDepartments": [
+    {
+      "id": "defence_security",
+      "title": "Defence, Security and Strategic Industry",
+      "consumers": [
+        "defence-industry-live"
+      ],
+      "topics": [
+        "defence-policy",
+        "procurement",
+        "maritime-security",
+        "naval-construction",
+        "aerospace",
+        "military-aviation",
+        "space-security",
+        "defence-systems",
+        "industrial-production",
+        "supply-chains",
+        "defence-economics",
+        "regional-security"
+      ]
+    },
+    {
+      "id": "real_estate_urban",
+      "title": "Real Estate, Construction and Urban Systems",
+      "consumers": [
+        "luximmo"
+      ],
+      "topics": [
+        "property-listings",
+        "transactions",
+        "rental-markets",
+        "prices-yields",
+        "construction",
+        "permits-planning",
+        "mortgages",
+        "infrastructure",
+        "demographics",
+        "luxury-assets"
+      ]
+    },
+    {
+      "id": "gaming_interactive",
+      "title": "Gaming and Interactive Entertainment",
+      "consumers": [
+        "gaming-applications"
+      ],
+      "topics": [
+        "game-releases",
+        "studios-publishers",
+        "platforms",
+        "patches-live-services",
+        "esports",
+        "game-engines",
+        "graphics",
+        "vr-ar",
+        "consoles-handhelds",
+        "pc-hardware",
+        "peripherals"
+      ]
+    },
+    {
+      "id": "technology_ai",
+      "title": "Technology, AI and Digital Infrastructure",
+      "consumers": [
+        "technology-applications"
+      ],
+      "topics": [
+        "ai-models",
+        "software",
+        "open-source",
+        "semiconductors",
+        "robotics",
+        "cybersecurity",
+        "networks-cloud",
+        "developer-tools",
+        "data-infrastructure"
+      ]
+    },
+    {
+      "id": "economy_industry",
+      "title": "Economy, Finance and Industry",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "macroeconomics",
+        "manufacturing",
+        "trade",
+        "logistics",
+        "energy-markets",
+        "investment-conditions",
+        "labour-productivity"
+      ]
+    },
+    {
+      "id": "energy_climate",
+      "title": "Energy, Climate and Infrastructure",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "power-grids",
+        "renewables",
+        "storage",
+        "fuels",
+        "climate-indicators",
+        "transport-infrastructure",
+        "water",
+        "resilience"
+      ]
+    },
+    {
+      "id": "science_research",
+      "title": "Science, Research and Education",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "scientific-publications",
+        "universities",
+        "laboratories",
+        "research-funding",
+        "patents",
+        "education-policy",
+        "reproducibility"
+      ]
+    },
+    {
+      "id": "media_culture",
+      "title": "Media, Film, Music and Creator Economy",
+      "consumers": [
+        "media-applications"
+      ],
+      "topics": [
+        "film-tv",
+        "music",
+        "publishing",
+        "festivals",
+        "creator-platforms",
+        "production-technology",
+        "rights-licensing",
+        "distribution"
+      ]
+    },
+    {
+      "id": "society_policy",
+      "title": "Society, Public Policy and Regional Affairs",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "public-institutions",
+        "law-regulation",
+        "public-policy",
+        "demographics",
+        "education-policy",
+        "regional-affairs"
+      ]
+    },
+    {
+      "id": "transport_mobility",
+      "title": "Transport, Mobility and Logistics",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "aviation",
+        "rail",
+        "road",
+        "shipping",
+        "ports",
+        "logistics",
+        "mobility-tech",
+        "public-transport"
+      ]
+    },
+    {
+      "id": "culture_travel",
+      "title": "Culture, Travel and Lifestyle",
+      "consumers": [
+        "eligible-applications"
+      ],
+      "topics": [
+        "heritage",
+        "tourism",
+        "hospitality",
+        "design",
+        "architecture",
+        "events",
+        "destination-intelligence"
+      ]
+    },
+    {
+      "id": "emerging_topics",
+      "title": "Cross-Domain Emerging Topics",
+      "consumers": [
+        "operator-approved-on-demand"
+      ],
+      "topics": [
+        "temporary-scoped-topics"
+      ]
+    }
+  ],
+  "reviewGates": [
+    {
+      "id": "source_intake",
+      "required": true
+    },
+    {
+      "id": "research_verification",
+      "required": true
+    },
+    {
+      "id": "rights_attribution",
+      "required": true
+    },
+    {
+      "id": "standards_safety_privacy",
+      "required": true
+    },
+    {
+      "id": "editorial_review",
+      "required": true
+    },
+    {
+      "id": "ministerial_routing_decision",
+      "required": true
+    },
+    {
+      "id": "destination_acceptance_publication",
+      "required": "destination_policy"
+    }
+  ],
+  "reconciliationSchedule": {
+    "timezone": "Europe/Belgrade",
+    "jointAudits": [
+      "08:00",
+      "20:00"
+    ],
+    "participants": [
+      "internal_control",
+      "security",
+      "standards_compliance",
+      "editor"
+    ],
+    "ministerReview": "20:30",
+    "missedRunState": "MISSED",
+    "partialAttendanceState": "PARTIAL_ROLE_ABSENT"
+  },
+  "resilience": {
+    "noInventedStaffIdentities": true,
+    "deputiesRequireExplicitDelegation": true,
+    "preserveApplicationLocalJournals": true,
+    "centralOutageDoesNotImplyApproval": true,
+    "retryIdempotencyRequired": true,
+    "expiredExceptionFallback": "HOLD",
+    "mandatoryGateFailureFallback": "HOLD",
+    "exceptionsRequire": [
+      "exception_id",
+      "reason",
+      "scope",
+      "authorizing_role",
+      "starts_at",
+      "expires_at",
+      "affected_records",
+      "compensating_controls",
+      "post_event_review"
+    ]
+  },
+  "lifecycleStates": [
+    "PROPOSED",
+    "REGISTERED",
+    "AVAILABLE",
+    "ACTIVE",
+    "PAUSED",
+    "BLOCKED",
+    "RETIRED"
+  ],
+  "notes": [
+    "This is an organizational blueprint, not a roster of real people or a live staffing assignment.",
+    "Catalogue presence does not imply that a feed is configured, collecting, verified, approved, or deployed.",
+    "The operator retains reserved approval authority; the Minister cannot self-authorize expanded powers.",
+    "Application-local journals remain authoritative for their own events; Ministry reconciliation is read-only."
+  ]
+}
