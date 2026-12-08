@@ -248,6 +248,75 @@ body[data-theme="dark"] .aq-button:not(.primary){background:#262132;border-color
 body[data-theme="dark"] .aq-language-select,body[data-theme="dark"] .aq-theme-control{background:#262132;border-color:#51465f;color:#eee8f5}
 @media(max-width:760px){.aq-nav-actions{gap:5px!important;flex-wrap:wrap;justify-content:flex-end}.aq-language-select{max-width:96px;min-width:88px;padding:7px 6px}.aq-theme-control{padding:7px 8px}}
 </style>
+<style>
+/* AQUARELLE responsive polish + shared studio tokens */
+:root{--aq-accent:#8064d8;--aq-cyan:#168f9b;--aq-amber:#d66a58;--aq-surface:#fff;--aq-border:#e2dfef}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+img,video,iframe{max-width:100%}
+button,select,a{-webkit-tap-highlight-color:transparent}
+.aq-footer{background:linear-gradient(135deg,#211d31,#29233b 58%,#18383e);color:#d4cde2}
+.aq-footer-grid{grid-template-columns:1.35fr 1fr 1fr 1.2fr;align-items:start}
+.aq-footer-map{min-width:0}
+.aq-footer-map iframe,.studio-footer-map iframe,.arch-map iframe{display:block;width:100%;height:150px;border:0;border-radius:11px;filter:saturate(.82)}
+.aq-footer-map small,.studio-footer-map small,.arch-map small{display:block;color:#b7aec8;font-size:9px;line-height:1.5;margin-top:7px}
+.aq-footer a,.studio-footer a{transition:color .18s ease}
+.studio-footer{margin:28px 0 0;padding:25px 0 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr 1fr 1.25fr;gap:20px;text-align:left;color:var(--muted);font-size:10px;line-height:1.7}
+.studio-footer h4{margin:0 0 9px;color:var(--gold2);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.studio-footer a{display:block;color:var(--muted);text-decoration:none;margin:6px 0}
+.studio-footer a:hover{color:var(--gold)}
+.studio-footer-brand{font-weight:800;letter-spacing:.12em;color:var(--text)}
+.studio-footer-note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9px}
+body[data-theme="dark"] .studio-footer{border-color:var(--line)}
+body[data-theme="dark"] .studio-footer h4{color:var(--gold2)}
+@media(max-width:900px){
+ .topbar{height:auto;min-height:62px;padding:10px 13px;gap:8px;flex-wrap:wrap}
+ .topbar>div:first-child{min-width:0;flex:1}
+ .crumb{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .topright{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+ .topright .aq-studio-language{max-width:112px;min-width:0}
+ .topright .theme-toggle{padding:7px 9px;font-size:10px}
+ .topright .pill{font-size:8px;padding:6px 7px}
+ .content{min-width:0}
+ .workspace-shell,.video-workspace{min-width:0}
+ .wm-stage{height:70vh;min-height:520px}
+}
+@media(max-width:640px){
+ .topbar{align-items:center}
+ .topright .pill{display:none}
+ .topright .aq-studio-language{width:74px;font-size:10px;padding:7px 4px}
+ .topright .theme-toggle span{display:none}
+ .topright .theme-toggle{min-width:35px;justify-content:center}
+ .hero h1{font-size:clamp(30px,9vw,42px)}
+ .sectiontitle{font-size:26px}
+ .grid{gap:10px}
+ .card{padding:13px;border-radius:13px}
+ .statrow,.compute-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modules,.storyframes,.compute-regions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .provider-row{grid-template-columns:minmax(0,1fr)}
+ .video-workspace,.workspace-shell{grid-template-columns:minmax(0,1fr)}
+ .wm-stage{height:68vh;min-height:470px}
+ .wm-window{min-width:225px}
+ .studio-footer{grid-template-columns:1fr 1fr;gap:16px;padding:20px 0 14px}
+ .studio-footer-map{grid-column:1/-1}
+ .aq-footer{padding:34px 0 22px}
+ .aq-footer-grid{grid-template-columns:1fr 1fr;gap:18px}
+ .aq-footer-grid>div:first-child{grid-column:1/-1}
+ .aq-footer-map{grid-column:1/-1}
+ .aq-footer-map iframe{height:145px}
+ .aq-footer-note{margin-top:20px;font-size:8px}
+}
+@media(max-width:380px){
+ .aq-nav-actions .aq-language-select{width:54px;padding:7px 3px}
+ .aq-nav-actions .aq-theme-control{padding:7px}
+ .aq-nav-actions .aq-theme-control span{display:none}
+ .aq-logo small{font-size:7px}
+ .aq-hero h1{font-size:37px}
+ .studio-footer{grid-template-columns:1fr}
+ .studio-footer-map{grid-column:auto}
+ .aq-footer-grid{grid-template-columns:1fr}
+ .aq-footer-grid>div:first-child,.aq-footer-map{grid-column:auto}
+}
+</style>
 </head>
 <body>
 <style>
@@ -386,7 +455,12 @@ body[data-theme="dark"] .aq-language-select,body[data-theme="dark"] .aq-theme-co
 </div></div></section>
 <section class="aq-section" id="aq-community"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">BUILT WITH CREATORS</div><h2>The studio grows with its community</h2><p>We share production methods, verified solutions and open components. Proprietary assets, secrets and user materials remain protected.</p></div><div class="aq-workflow"><div class="aq-step"><b>Practice</b><p>Share workflows and real results.</p></div><div class="aq-step"><b>Open technologies</b><p>Use compatible technologies in accordance with their licences.</p></div><div class="aq-step"><b>Verification</b><p>Separate verified capabilities from experiments.</p></div><div class="aq-step"><b>Symbiosis</b><p>People, original tools and AI work as a team.</p></div></div></div></section>
 <section class="aq-cta"><div class="aq-wrap"><div class="aq-kicker">YOUR STORY. YOUR FINAL CUT.</div><h2>Your idea deserves the big screen.</h2><p>Start a project, assemble your creative team and turn an idea into a structured production workflow.</p><a href="#" class="aq-button primary" data-open-studio="projects">Create your first project →</a></div></section>
-<footer class="aq-footer"><div class="aq-wrap"><div class="aq-footer-grid"><div><a class="aq-logo" href="#aq-home" style="color:white"><span class="aq-logo-mark">✧</span><span><b style="color:white">AQUARELLE STUDIO</b><small>LOUIS · THE SUN KING OF CINEMA</small></span></a><p style="font-size:10px;line-height:1.8;color:#aaa2bb;max-width:250px;margin-top:16px">Creative production environment by TRAMPILLERA MEDIA.</p></div><div><h4>Studio</h4><a href="#aq-product">Capabilities</a><a href="#aq-models">Модели</a><a href="#aq-plans">Access plans</a></div><div><h4>Workspace</h4><a href="#" data-open-studio="director">LOUIS Director</a><a href="#" data-open-studio="video">Video Studio</a><a href="#" data-open-studio="workspace">Workspace Manager</a></div><div><h4>Ecosystem</h4><a href="#aq-mcp">MCP and APIs</a><a href="#aq-resources">Resources</a><a href="#aq-community">Community</a></div></div><div class="aq-footer-note"><span>© 2026 AQUARELLE STUDIO — LOUIS · TRAMPILLERA MEDIA</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></div></div></footer>
+<footer class="aq-footer"><div class="aq-wrap"><div class="aq-footer-grid">
+<div><a class="aq-logo" href="#aq-home" style="color:white"><span class="aq-logo-mark">✧</span><span><b style="color:white">AQUARELLE STUDIO</b><small>LOUIS · THE SUN KING OF CINEMA</small></span></a><p style="font-size:10px;line-height:1.8;color:#c5bdd5;max-width:270px;margin-top:16px">An agentic creative-production environment by TRAMPILLERA MEDIA. Human-directed, provider-neutral and verification-first.</p></div>
+<div><h4>Studio</h4><a href="#aq-product">Capabilities</a><a href="#aq-models">Model ecosystem</a><a href="#aq-plans">Access plans</a><a href="/aquarelle/architecture.html">System architecture ↗</a></div>
+<div><h4>Workspace</h4><a href="#" data-open-studio="director">LOUIS Director</a><a href="#" data-open-studio="video">Video Studio</a><a href="#" data-open-studio="workspace">Workspace Manager</a><a href="/aquarelle/resource-exchange.html">TEE Resource Exchange</a></div>
+<div class="aq-footer-map"><h4>Studio location · Kalmar, Sweden</h4><iframe title="Google map — Kalmar, Sweden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kalmar%2C%20Sweden&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe><small>Map reference: Kalmar, Sweden · <a href="https://www.google.com/maps/search/?api=1&query=Kalmar%2C%20Sweden" target="_blank" rel="noopener">Open in Google Maps ↗</a></small></div>
+</div><div class="aq-footer-note"><span>© 2026 AQUARELLE STUDIO — LOUIS · TRAMPILLERA MEDIA</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span><span>Architecture & integrations are subject to verification.</span></div></div></footer>
 </div>
 \n<div class="app studio-app-hidden" id="studioApp">
 <aside class="sidebar" id="sidebar">
@@ -418,6 +492,7 @@ body[data-theme="dark"] .aq-language-select,body[data-theme="dark"] .aq-theme-co
  <button data-view="settings"><span class="ico">⚙</span>Engines & Settings</button>
  <button data-view="openlab"><span class="ico">⌘</span>Open Technology Lab</button>
  <button data-view="compute"><span class="ico">◎</span>Global Compute Exchange</button>
+ <a class="nav-resource" href="/aquarelle/architecture.html"><span class="ico">⌘</span>System Architecture <small>LOUIS / JARVISER</small></a>
  <a class="nav-resource" href="/aquarelle/resource-exchange.html"><span class="ico">⇄</span>TEE Resource Exchange <small>RESOURCE ECONOMY</small></a>
  </nav></div>
  <div class="sidebarfoot"><b>AQUARELLE STUDIO · FOUNDATION</b><br>Creative workspace with local project tools and experimental generation adapters. Provider availability is checked inside each studio. Cloud project storage and final film rendering are not connected.</div>
@@ -733,7 +808,13 @@ body[data-theme="dark"] .aq-language-select,body[data-theme="dark"] .aq-theme-co
  </div>
 </section>
 
- <div class="footer">AQUARELLE STUDIO · LOUIS — FOUNDATION + EXPERIMENTAL GENERATION · TRAMPILLERA MEDIA</div>
+ <footer class="studio-footer">
+<div><div class="studio-footer-brand">AQUARELLE STUDIO · LOUIS</div><p>Creative production workspace by TRAMPILLERA MEDIA. LOUIS directs the creative process; JARVISER coordinates tools and agents.</p></div>
+<div><h4>Studio</h4><a href="/aquarelle/">Studio home</a><a href="/aquarelle/architecture.html">System architecture</a><a href="/aquarelle/resource-exchange.html">TEE Resource Exchange</a></div>
+<div><h4>Production</h4><a href="#" data-open-studio="director">Creative Director</a><a href="#" data-open-studio="video">Video Studio</a><a href="#" data-open-studio="compute">Compute Exchange</a></div>
+<div class="studio-footer-map"><h4>Location reference · Kalmar, Sweden</h4><iframe title="Google map — Kalmar, Sweden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kalmar%2C%20Sweden&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe><small><a href="https://www.google.com/maps/search/?api=1&query=Kalmar%2C%20Sweden" target="_blank" rel="noopener">Open Google Maps ↗</a></small></div>
+<div class="studio-footer-note"><span>© 2026 AQUARELLE STUDIO — LOUIS · TRAMPILLERA MEDIA</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS · UNVERIFIED ≠ FALSE</span></div>
+</footer>
 </div>
 </main>
 </div>
@@ -1009,5 +1090,8 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
  links?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));
 })();
 </script>
-\n</body>
+\n<script>
+(function(){const b=document.getElementById('menuBtn'),s=document.getElementById('sidebar');if(!b||!s)return;b.setAttribute('aria-label','Open studio navigation');b.setAttribute('aria-expanded','false');const close=()=>{s.classList.remove('open');b.setAttribute('aria-expanded','false')};b.addEventListener('click',e=>{e.stopPropagation();const on=s.classList.toggle('open');b.setAttribute('aria-expanded',String(on))});document.addEventListener('click',e=>{if(s.classList.contains('open')&&!s.contains(e.target)&&!b.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});s.querySelectorAll('.nav button,.nav a').forEach(x=>x.addEventListener('click',close))})();
+</script>
+</body>
 </html>
