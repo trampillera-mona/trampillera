@@ -13,6 +13,11 @@ These manifests establish stable candidate identities and responsibility boundar
 | `verification.evidence.json` | VERIFICATION / EVIDENCE CORE | PROPOSED | Provenance, evidence and review records |
 | `security.policy.json` | SECURITY CORE | PROPOSED | Identity and policy evaluation |
 | `domain.core.template.json` | DOMAIN CORE TEMPLATE | PROPOSED | Template for product-owned specialist cores |
+| `media.domain.json` | TRAMPILLERA MEDIA DOMAIN CORE | PROPOSED | Media and editorial workflows |
+| `luximmo.domain.json` | LUXIMMO DOMAIN CORE | PROPOSED | Real-estate discovery and market intelligence |
+| `dil.domain.json` | DEFENCE INDUSTRY LIVE DOMAIN CORE | PROPOSED | Public industrial and regional analysis |
+| `webcodepath.domain.json` | WEBCODEPATH DOMAIN CORE | PROPOSED | Learning paths and educational artifact quality |
+| `maritime.domain.json` | SDT5D MARITIME DOMAIN CORE | PROPOSED | Public maritime and ocean-environment context |
 
 ## Review rules
 
