@@ -500,7 +500,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </details>
 <span class="feed-status"><i class="feed-pulse"></i><b id="feedStatus">CONNECTING TO SOURCE NETWORK</b></span><button class="filter-reset" id="refreshFeeds" type="button">↻ REFRESH FEEDS</button></div>
 <div class="feed-grid">
- <article class="glass feed-panel"><div class="feed-head"><div><small>01 / AEROSPACE</small><h3>Aerospace & Air Systems</h3></div><a href="https://www.defensenews.com/arc/outboundfeeds/rss/category/air/?outputType=xml" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-air"><div class="feed-loading">Loading aerospace headlines…</div></div><div class="feed-foot">DEFENSE NEWS · AIR CATEGORY · SOURCE LINKS RETAINED</div></article>
+ <article class="glass feed-panel"><div class="feed-head"><div><small>01 / AEROSPACE</small><h3>Aerospace & Air Systems</h3></div><div><a href="https://www.defensenews.com/arc/outboundfeeds/rss/category/air/?outputType=xml" target="_blank" rel="noopener noreferrer">DEFENSE NEWS RSS ↗</a> · <a href="https://www.airandspaceforces.com/feed/" target="_blank" rel="noopener noreferrer">AIR & SPACE FORCES RSS ↗</a></div></div><div class="feed-items" id="feed-air"><div class="feed-loading">Loading aerospace headlines…</div></div><div class="feed-foot" id="feed-air-status">TWO PUBLISHER SOURCES · DATED ITEMS ONLY · ORIGINAL SOURCE IMAGES WHEN PROVIDED</div></article>
  <article class="glass feed-panel"><div class="feed-head"><div><small>02 / MARITIME</small><h3>Naval & Shipbuilding</h3></div><a href="https://www.defensenews.com/arc/outboundfeeds/rss/category/naval/?outputType=xml" target="_blank" rel="noopener noreferrer">DEFENSE NEWS ↗</a> · <a href="https://www.navalnews.com/feed/" target="_blank" rel="noopener noreferrer">NAVAL NEWS RSS ↗</a></div><div class="feed-items" id="feed-naval"><div class="feed-loading">Loading maritime headlines…</div></div><div class="feed-foot">DEFENSE NEWS · NAVAL CATEGORY · SOURCE LINKS RETAINED</div></article>
  <article class="glass feed-panel"><div class="feed-head"><div><small>03 / SPACE</small><h3>Space & Satellite Industry</h3></div><a href="https://www.defensenews.com/arc/outboundfeeds/rss/category/space/?outputType=xml" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-space"><div class="feed-loading">Loading space headlines…</div></div><div class="feed-foot">DEFENSE NEWS · SPACE CATEGORY · SOURCE LINKS RETAINED</div></article>
  <article class="glass feed-panel"><div class="feed-head"><div><small>04 / TECHNOLOGY</small><h3>Robotics & Uncrewed Systems</h3></div><a href="https://www.defensenews.com/arc/outboundfeeds/rss/category/unmanned/?outputType=xml" target="_blank" rel="noopener noreferrer">RSS SOURCE ↗</a></div><div class="feed-items" id="feed-unmanned"><div class="feed-loading">Loading technology headlines…</div></div><div class="feed-foot">DEFENSE NEWS · UNMANNED CATEGORY · SOURCE LINKS RETAINED</div></article>
@@ -746,6 +746,7 @@ document.querySelectorAll(".programme").forEach((row,index)=>row.addEventListene
 /* External publisher RSS ingestion. RSS headlines remain source material, never verified editorial copy. */
 const sourceFeeds = [
  {id:"air",panel:"air",publisher:"DEFENSE NEWS",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/air/?outputType=xml"},
+ {id:"airspaceforces",panel:"air",publisher:"AIR & SPACE FORCES",url:"https://www.airandspaceforces.com/feed/"},
  {id:"naval",panel:"naval",publisher:"DEFENSE NEWS",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/naval/?outputType=xml"},
  {id:"navalnews",panel:"naval",publisher:"NAVAL NEWS",url:"https://www.navalnews.com/feed/"},
  {id:"space",panel:"space",publisher:"DEFENSE NEWS",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/space/?outputType=xml"},
@@ -754,7 +755,7 @@ const sourceFeeds = [
  {id:"global",panel:"global",publisher:"DEFENSE NEWS",url:"https://www.defensenews.com/arc/outboundfeeds/rss/category/global/?outputType=xml"}
 ];
 const safeHttps = value => {try{const u=new URL(value);return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}};
-function feedLabel(id){return ({air:"AEROSPACE / DEFENSE NEWS",naval:"MARITIME / NAVAL PUBLISHERS",space:"SPACE / DEFENSE NEWS",unmanned:"UNCREWED SYSTEMS / DEFENSE NEWS",industry:"INDUSTRY / DEFENSE NEWS",global:"INTERNATIONAL / DEFENSE NEWS"})[id]||"PUBLISHER SOURCE"}
+function feedLabel(id){return ({air:"AEROSPACE / AIR SYSTEMS",naval:"MARITIME / NAVAL PUBLISHERS",space:"SPACE / DEFENSE NEWS",unmanned:"UNCREWED SYSTEMS / DEFENSE NEWS",industry:"INDUSTRY / DEFENSE NEWS",global:"INTERNATIONAL / DEFENSE NEWS"})[id]||"PUBLISHER SOURCE"}
 function plainText(value){const doc=new DOMParser().parseFromString(String(value||""),"text/html");return (doc.body.textContent||"").replace(/\s+/g," ").trim()}
 function buildArticleUrl(data){const p=new URLSearchParams();Object.entries(data||{}).forEach(([k,v])=>{if(v)p.set(k,String(v).slice(0,k==="summary"?12000:1600))});return "/article/?"+p.toString()}
 function publisherImage(item){
@@ -772,7 +773,7 @@ function renderFeed(id,items,stale=false){
   if(imageUrl!=="#"){const image=document.createElement("img");image.className="dil-feed-media";image.src=imageUrl;image.alt=item.title||"Publisher-supplied image";image.loading="lazy";image.referrerPolicy="no-referrer";row.append(image)}else{const fallback=document.createElement("div");fallback.className="dil-card-media-fallback";const label=document.createElement("span");label.textContent="NO PUBLISHER IMAGE IN FEED";const mark=document.createElement("b");mark.textContent="DIL";fallback.append(label,mark);row.append(fallback)}
   const articleUrl=buildArticleUrl({title:item.title||"Untitled source item",summary:plainText(item.content||item.description||""),source,sourceUrl:item.link,feedUrl,date:item.pubDate||item.date||"",image:imageUrl==="#"?"":imageUrl,category,status:"UNVERIFIED · EXTERNAL SOURCE MATERIAL",imageCredit:item.image_credit||source,imageSourceUrl:item.image_source_url||item.link||"",imageLicense:item.image_license||"",imageOrigin:item.image_origin||""});const link=document.createElement("a");link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";
   const summary=document.createElement("p");summary.className="dil-feed-summary";summary.textContent=plainText(item.description||item.content||"").slice(0,260);
-  const dateValue=item.pubDate||item.date||"",date=dateValue?new Date(dateValue):null,meta=document.createElement("small");meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · BELGRADE":"DATE NOT PROVIDED")+" · "+source+(stale?" · CACHED COPY":"");
+  const dateValue=item.pubDate||item.isoDate||item.date||item.published||item.created||"",date=dateValue?new Date(dateValue):null,meta=document.createElement("small");meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · BELGRADE":"DATE NOT PROVIDED")+" · "+source+(stale?" · CACHED COPY":"");
   const dossier=document.createElement("a");dossier.className="dil-dossier-trigger";dossier.href=articleUrl;dossier.target="_blank";dossier.rel="noopener noreferrer";dossier.textContent="OPEN DIL ARTICLE PAGE ↗";
   row.append(link,summary,meta,dossier);host.append(row);
  });
@@ -780,14 +781,14 @@ function renderFeed(id,items,stale=false){
 function recentUniqueItems(items){
  const cutoff=Date.now()-7*24*60*60*1000,now=Date.now()+5*60*1000,unique=new Map();
  (Array.isArray(items)?items:[]).forEach(item=>{
-  const published=Date.parse(item.pubDate||item.date||"");
+  const published=Date.parse(item.pubDate||item.isoDate||item.date||item.published||item.created||"");
   const title=String(item.title||"").trim();
   if(!title||!Number.isFinite(published)||published<cutoff||published>now)return;
   const link=safeHttps(item.link||"");
   const key=link!=="#"?link.split("#")[0]:title.toLowerCase();
   if(!unique.has(key))unique.set(key,item);
  });
- return [...unique.values()].sort((a,b)=>Date.parse(b.pubDate||b.date)-Date.parse(a.pubDate||a.date)).slice(0,12);
+ return [...unique.values()].sort((a,b)=>Date.parse(b.pubDate||b.isoDate||b.date||b.published||b.created)-Date.parse(a.pubDate||a.isoDate||a.date||a.published||a.created)).slice(0,12);
 }
 async function loadFeed(feed,force=false){
  const cacheKey="dil_feed_"+feed.id;let cached=null;
@@ -816,7 +817,7 @@ function renderLiveLead(items){
  if(!item){const p=document.createElement("p");p.textContent="No dated publisher item is currently available. Historical material remains in the archive below.";host.append(p);return}
  const title=document.createElement("h3");title.textContent=item.title||"Untitled publisher report";
  const summary=document.createElement("p");summary.textContent=plainText(item.description||item.content||"").slice(0,500)||"Publisher feed supplied no excerpt. Open the original report for its full context.";
- const source=document.createElement("p");source.textContent=(item.__publisher||"PUBLISHER SOURCE")+" · "+new Date(item.pubDate||item.date).toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · EUROPE/BELGRADE";
+ const source=document.createElement("p");source.textContent=(item.__publisher||"PUBLISHER SOURCE")+" · "+new Date(item.pubDate||item.isoDate||item.date||item.published||item.created).toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · EUROPE/BELGRADE";
  const articleUrl=buildArticleUrl({title:item.title||"Publisher report",summary:plainText(item.content||item.description||""),source:item.__publisher||"PUBLISHER SOURCE",sourceUrl:item.link,feedUrl:item.__feedUrl||"",date:item.pubDate||item.date||"",image:publisherImage(item)==="#"?"":publisherImage(item),category:"LATEST INCOMING REPORT",status:"UNVERIFIED · EXTERNAL SOURCE MATERIAL",imageCredit:item.image_credit||item.__publisher||"PUBLISHER IMAGE",imageSourceUrl:item.image_source_url||item.link||"",imageLicense:item.image_license||"",imageOrigin:item.image_origin||""});const link=document.createElement("a");link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN DIL ARTICLE PAGE ↗";
  const imageUrl=publisherImage(item);if(imageUrl!=="#"){const image=document.createElement("img");image.src=imageUrl;image.alt=item.title||"Publisher-supplied image";image.loading="lazy";image.referrerPolicy="no-referrer";image.style.cssText="display:block;width:min(100%,760px);max-height:320px;object-fit:cover;border-radius:5px;margin:12px 0";host.append(image)}
  host.append(title,summary,source,link);
@@ -827,7 +828,7 @@ async function refreshNewsFeeds(force=false){
  const live=results.filter(x=>x.mode==="live").length,stale=results.filter(x=>x.mode==="stale").length;
  const grouped={air:[],naval:[],space:[],unmanned:[],industry:[],global:[]};
  results.forEach(result=>{const key=result.feed.panel||result.feed.id;if(grouped[key])grouped[key].push(...result.items)});
- Object.entries(grouped).forEach(([id,items])=>{const merged=recentUniqueItems(items);renderFeed(id,merged,results.some(x=>(x.feed.panel||x.feed.id)===id&&x.mode==="stale"))});
+ Object.entries(grouped).forEach(([id,items])=>{const merged=recentUniqueItems(items);renderFeed(id,merged,results.some(x=>(x.feed.panel||x.feed.id)===id&&x.mode==="stale"));const foot=document.getElementById("feed-"+id+"-status");if(foot){const sources=results.filter(x=>(x.feed.panel||x.feed.id)===id);foot.textContent=sources.length+" PUBLISHER SOURCE(S) · "+merged.length+" DATED ITEM(S) IN 7-DAY WINDOW · "+sources.filter(x=>x.mode==="live").length+" LIVE · "+sources.filter(x=>x.mode==="stale").length+" CACHED · ORIGINAL PUBLISHER IMAGES ONLY"}});
  const all=recentUniqueItems(Object.values(grouped).flat());renderLiveLead(all);
  if(status)status.textContent=live+"/"+sourceFeeds.length+" FEEDS LIVE · "+stale+" USING LAST SUCCESSFUL CACHE";
  const ticker=document.getElementById("tickertext");if(ticker)ticker.textContent=live+" of "+sourceFeeds.length+" publisher feeds freshly fetched; "+stale+" retained last-successful copies. Current stream shows dated reports from the last 7 days, newest first. All incoming material remains UNVERIFIED pending human editorial review.";
