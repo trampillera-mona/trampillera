@@ -75,23 +75,29 @@ test("bridge envelope requires idempotency key for mutations",()=>{
 });
 
 test("receiver authorization is explicit and performs no execution",()=>{
- const result=authorizeCoreBridgeEnvelope({envelope,receiverManifest:rima,senderGrant,receiverLifecycle:"HEALTHY",now});
+ const result=authorizeCoreBridgeEnvelope({envelope,receiverManifest:rima,senderGrant,senderLifecycle:"HEALTHY",receiverLifecycle:"HEALTHY",now});
  assert.equal(result.allowed,true);
  assert.equal(result.executionPerformed,false);
  assert.equal(result.decision,"AUTHORIZED_FOR_RECEIVER_REVIEW");
 });
 
 test("receiver rejects unauthorized target and restricted data",()=>{
- const wrongTarget=authorizeCoreBridgeEnvelope({envelope:{...envelope,targetCoreKey:"olamaq.execution"},receiverManifest:rima,senderGrant,receiverLifecycle:"HEALTHY",now});
+ const wrongTarget=authorizeCoreBridgeEnvelope({envelope:{...envelope,targetCoreKey:"olamaq.execution"},receiverManifest:rima,senderGrant,senderLifecycle:"HEALTHY",receiverLifecycle:"HEALTHY",now});
  assert.equal(wrongTarget.allowed,false);
- const restricted=authorizeCoreBridgeEnvelope({envelope:{...envelope,dataClassification:"RESTRICTED"},receiverManifest:rima,senderGrant,receiverLifecycle:"HEALTHY",now});
+ const restricted=authorizeCoreBridgeEnvelope({envelope:{...envelope,dataClassification:"RESTRICTED"},receiverManifest:rima,senderGrant,senderLifecycle:"HEALTHY",receiverLifecycle:"HEALTHY",now});
  assert.equal(restricted.allowed,false);
  assert.equal(restricted.reason,"DATA_CLASSIFICATION_DENIED");
 });
 
+test("bridge rejects a sender core that is not healthy",()=>{
+ const result=authorizeCoreBridgeEnvelope({envelope,receiverManifest:rima,senderGrant,senderLifecycle:"DEGRADED",receiverLifecycle:"HEALTHY",now});
+ assert.equal(result.allowed,false);
+ assert.equal(result.reason,"SENDER_NOT_HEALTHY");
+});
+
 test("receiver rejects mutation without separate mutation grant",()=>{
  const mutation={...envelope,operation:"MUTATION",idempotencyKey:"idem-20261209-0001"};
- const result=authorizeCoreBridgeEnvelope({envelope:mutation,receiverManifest:rima,senderGrant,receiverLifecycle:"HEALTHY",now});
+ const result=authorizeCoreBridgeEnvelope({envelope:mutation,receiverManifest:rima,senderGrant,senderLifecycle:"HEALTHY",receiverLifecycle:"HEALTHY",now});
  assert.equal(result.allowed,false);
  assert.equal(result.reason,"MUTATION_NOT_GRANTED");
 });
