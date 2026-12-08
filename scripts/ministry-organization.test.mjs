@@ -39,7 +39,7 @@ test("work-order state transitions are explicit and do not imply news publicatio
   assert.match(server, /Only queued or held work orders can be assigned/);
   assert.match(server, /SUBMITTED:\["VERIFIED","REJECTED","HOLD"\]/);
   assert.match(server, /VERIFIED:\[\],CANCELLED:\[\]/);
-  assert.match(server, /Task state is separate from news verification and publication approval/);
+  assert.match(page, /Task state is separate from news verification and publication approval/);
 });
 
 test("Ministry work-order events are protected by an append-only database trigger", () => {
