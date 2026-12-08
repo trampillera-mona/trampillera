@@ -18,6 +18,7 @@ export function evaluateCoreLifecycleTransition({from,to,actor,approvalRef,attes
  }
  if (!TRANSITIONS[from].has(to)) return {allowed:false,reason:from==="RETIRED"?"RETIRED_IS_TERMINAL":"TRANSITION_NOT_ALLOWED"};
  if (!actor||typeof actor.id!=="string"||!actor.id.trim()) return {allowed:false,reason:"ACTOR_IDENTITY_REQUIRED"};
+ if (actor.kind==="CORE_INSTANCE") return {allowed:false,reason:"CORE_CANNOT_CHANGE_OWN_LIFECYCLE"};
  if (OPERATOR_TARGETS.has(to)) {
   if (actor.kind!=="OPERATOR") return {allowed:false,reason:"OPERATOR_APPROVAL_REQUIRED"};
   if (typeof approvalRef!=="string"||approvalRef.trim().length<4) return {allowed:false,reason:"APPROVAL_REFERENCE_REQUIRED"};
@@ -26,7 +27,6 @@ export function evaluateCoreLifecycleTransition({from,to,actor,approvalRef,attes
   if (actor.kind!=="SYSTEM_HEALTH_MONITOR") return {allowed:false,reason:"HEALTH_MONITOR_REQUIRED"};
   if (attestationVerified!==true) return {allowed:false,reason:"VERIFIED_ATTESTATION_REQUIRED"};
  }
- if (actor.kind==="CORE_INSTANCE") return {allowed:false,reason:"CORE_CANNOT_CHANGE_OWN_LIFECYCLE"};
  return {allowed:true,from,to,actorId:actor.id,decision:"TRANSITION_AUTHORIZED_FOR_PERSISTENCE",executionPerformed:false};
 }
 
