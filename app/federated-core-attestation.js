@@ -37,13 +37,17 @@ export function verifyRuntimeStateAttestation({
  if (!LIFECYCLE.has(state.spec.lifecycle)) errors.push("LIFECYCLE_INVALID");
  if (!trustRecord||trustRecord.active!==true) errors.push("TRUST_RECORD_INACTIVE");
  if (trustRecord?.keyId!==state.attestation.keyId) errors.push("KEY_ID_NOT_TRUSTED");
+ if (trustRecord?.algorithm!=="Ed25519") errors.push("TRUSTED_KEY_ALGORITHM_INVALID");
  if (trustRecord?.issuerId!==state.metadata.issuerId) errors.push("ISSUER_NOT_TRUSTED");
  if (trustRecord?.coreKey!==state.metadata.coreKey) errors.push("TRUSTED_KEY_CORE_SCOPE_MISMATCH");
  if (!Array.isArray(trustRecord?.allowedEnvironments)||!trustRecord.allowedEnvironments.includes(state.metadata.environment)) errors.push("TRUSTED_KEY_ENVIRONMENT_SCOPE_DENIED");
  const keyValidFrom=Date.parse(trustRecord?.validFrom);
  const keyValidUntil=Date.parse(trustRecord?.validUntil);
  if (!Number.isFinite(keyValidFrom)||keyValidFrom>now||!Number.isFinite(keyValidUntil)||keyValidUntil<=now) errors.push("TRUSTED_KEY_OUTSIDE_VALIDITY_WINDOW");
- if (trustRecord?.revokedAt && Number.isFinite(Date.parse(trustRecord.revokedAt)) && Date.parse(trustRecord.revokedAt)<=now) errors.push("TRUSTED_KEY_REVOKED");
+ if (trustRecord?.revokedAt!==null && trustRecord?.revokedAt!==undefined) {
+  const revokedAt=Date.parse(trustRecord.revokedAt);
+  if (!Number.isFinite(revokedAt)||revokedAt<=now) errors.push("TRUSTED_KEY_REVOKED_OR_INVALID");
+ }
  if (state.attestation.algorithm!=="Ed25519"||!SIGNATURE_RE.test(state.attestation.signature||"")) errors.push("ATTESTATION_FORMAT_INVALID");
  const observedAt=Date.parse(state.spec.observedAt);
  const validUntil=Date.parse(state.spec.validUntil);
