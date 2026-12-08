@@ -3992,7 +3992,7 @@ const Feeds = {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       return (Array.isArray(data.items) ? data.items : []).slice(0, 12).map(it => {
-        const description = (it.description || it.content || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 420);
+        const description = (it.description || it.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420);
         const record = {
           title: (it.title || 'Regional dispatch').trim(), description, link: it.link || '',
           date: it.pubDate || it.date || '', author: it.author || '',
@@ -4033,7 +4033,7 @@ const Feeds = {
     });
     const seenLinks = new Set();
     all = all.filter(item => {
-      const key = item.link ? item.link.split('#')[0].replace(/\\/$/, '') : (item.title.toLowerCase().replace(/\\s+/g, ' ') + '|' + item.source);
+      const key = item.link ? item.link.split('#')[0].replace(/\/$/, '') : (item.title.toLowerCase().replace(/\s+/g, ' ') + '|' + item.source);
       if (seenLinks.has(key)) return false;
       seenLinks.add(key);
       return true;
