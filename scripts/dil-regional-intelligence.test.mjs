@@ -109,3 +109,19 @@ test("geographic policy declares the M49 import pipeline and neutral review stat
   assert.match(policy.importPipeline.command, /<downloaded-m49-html>/);
   assert.ok(policy.importPipeline.safeguards.some((item) => item.includes("does not imply sovereignty")));
 });
+
+test("global M49 register page is linked and consumes the imported source dataset", () => {
+  const registerPagePath = resolve(root, "app/public/defence-industry-live/regions/register/index.html");
+  assert.ok(existsSync(registerPagePath), "global register page must exist");
+  const registerHtml = readFileSync(registerPagePath, "utf8");
+  assert.match(html, /regions\/register\//);
+  assert.match(registerHtml, /m49-country-area-register\.json/);
+  assert.match(registerHtml, /geographic-register-policy\.json/);
+  assert.match(registerHtml, /M49 is a statistical|statistical convenience/);
+  assert.match(registerHtml, /PENDING EDITORIAL REVIEW/);
+  const register = JSON.parse(readFileSync(resolve(root, "app/public/defence-industry-live/regions/m49-country-area-register.json"), "utf8"));
+  assert.equal(register.recordCount, register.records.length);
+  assert.ok(register.recordCount >= 200);
+  assert.equal(new Set(register.records.map((record) => record.m49.code)).size, register.recordCount);
+  assert.ok(register.records.every((record) => record.recognitionStatus === "NOT_ASSESSED" && record.controlStatus === "NOT_ASSESSED"));
+});
