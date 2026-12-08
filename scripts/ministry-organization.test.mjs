@@ -29,7 +29,7 @@ test("Ministry registry reads only registered units, roles and explicit staff as
 
 test("Ministry work orders are role-queue first and direct assignment requires an active role mapping", () => {
   assert.match(server, /FROM employees e JOIN ministry_staff_role_assignments a ON a.employee_id=e.id/);
-  assert.match(server, /a.role_key=\\$2 AND a.status='ACTIVE'/);
+  assert.ok(server.includes("a.role_key=$2 AND a.status='ACTIVE'"));
   assert.match(server, /employeeId===null\?"QUEUED":"ASSIGNED"/);
   assert.match(server, /No staff identity was fabricated/);
 });
