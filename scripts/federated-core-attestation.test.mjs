@@ -83,6 +83,13 @@ test("HEALTHY requires every mandatory probe to pass",()=>{
  assert.ok(result.errors.includes("HEALTHY_STATE_WITH_FAILED_PROBES"));
 });
 
+test("HEALTHY state requires at least one passing probe and declared capabilities",()=>{
+ const noChecks=signed({spec:{...state().spec,health:{status:"PASS",checks:[]}}});
+ assert.ok(verifyRuntimeStateAttestation({state:noChecks,manifest,trustRecord,now}).errors.includes("HEALTHY_STATE_WITH_FAILED_PROBES"));
+ const noCapabilities=signed({spec:{...state().spec,capabilities:[]}});
+ assert.ok(verifyRuntimeStateAttestation({state:noCapabilities,manifest,trustRecord,now}).errors.includes("RUNTIME_CAPABILITIES_REQUIRED"));
+});
+
 test("DEGRADED can be attested but is never dispatchable",()=>{
  const value=signed({spec:{...state().spec,lifecycle:"DEGRADED",health:{status:"DEGRADED",checks:[{name:"provider",status:"DEGRADED",checkedAt:"2026-12-09T12:00:00.000Z"}]}}});
  const result=verifyRuntimeStateAttestation({state:value,manifest,trustRecord,now});
