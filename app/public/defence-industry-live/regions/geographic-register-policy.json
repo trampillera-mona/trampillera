@@ -62,10 +62,10 @@
     {
       "id": "DIL-GEO-TW",
       "name": "Taiwan",
-      "entityType": "DISPUTED_TERRITORY",
+      "entityType": "OTHER_GEOGRAPHIC_ENTITY",
       "recognitionStatus": "RECOGNITION_VARIES",
       "iso3166_1": "ISO 3166-1 entry; verify official code table at import",
-      "note": "Do not encode a single universal recognition position."
+      "note": "Political status and international recognition positions differ by government; do not encode one universal sovereignty claim."
     },
     {
       "id": "DIL-GEO-XK",
@@ -137,13 +137,20 @@
       "United Nations and UN M49",
       "ISO official country-code maintenance agency",
       "relevant treaty and government documents",
-      "reputable specialist legal/geographic references"
+      "reputable specialist legal/geographic references",
+      "UNSD M49 official country-or-area table: https://unstats.un.org/unsd/methodology/m49/overview/",
+      "ISO 3166-1 official standard page: https://www.iso.org/standard/72482.html",
+      "ISO Country Codes Collection page for official current downloadable files: https://www.iso.org/publication/PUB500001.html"
     ],
     "prohibited": [
       "unsourced map labels",
       "automatically inferred recognition",
       "user-generated lists treated as legal authority"
-    ]
+    ],
+    "licensing": "Do not redistribute ISO-maintained code tables as a commercial dataset without confirming applicable ISO reuse terms. Keep official identifiers as sourced references; prefer UN M49 as the open statistical geography framework and retain attribution.",
+    "m49Disclaimer": "M49 region assignments are for statistical convenience and do not imply political or other affiliation."
   },
-  "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion."
+  "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion.",
+  "snapshotDate": "2026-12-08",
+  "classificationAuthority": "Use UN M49 as the primary geographic region/subregion reference. UN explicitly states that its statistical grouping does not imply political or other affiliation. ISO 3166-1 is a separate identifier crosswalk, not a sovereignty register."
 }
