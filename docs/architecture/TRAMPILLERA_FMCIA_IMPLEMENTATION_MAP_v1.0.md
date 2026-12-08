@@ -25,7 +25,7 @@ These foundations do **not** yet constitute a live federated multi-core runtime.
 | Persistence and schema evolution | `app/migrations.js`, `app/migrations/` | IMPLEMENTED FOUNDATION — ordered, checksummed, advisory-locked migrations; no FMCIA-specific schema yet |
 | Admin governance boundary | `app/server.js` and existing `/api/control/*` routes | PARTIAL — administrator-gated control APIs exist; distinct least-privilege JARVISER service identity not evidenced |
 | Core registry | `schemas/federated-core-manifest-v1.schema.json` on FMCIA branch | CONTRACT ONLY — schema does not register, authorize, activate or execute cores |
-| Core-to-core bridge / event bus | No source implementation identified in inspected files | NOT IDENTIFIED — requires broader repository audit |
+| Core-to-core bridge / event bus | No source implementation identified in inspected files | NOT IMPLEMENTED — requires broader repository audit and a separate contract phase |
 | Shared memory fabric | Existing domain knowledge/evidence stores | PARTIAL — no unified policy-enforced cross-core memory interface identified |
 | RIMA Serendipity runtime | No dedicated runtime identified in inspected files | NOT VERIFIED — target specialist core, not marked active |
 | OLAMAQ execution/resource runtime | No dedicated runtime identified in inspected files | NOT VERIFIED — provider fallback is not OLAMAQ |
@@ -112,7 +112,8 @@ Add health probes distinguishing CONFIGURED, ENABLED, HEALTHY, DEGRADED and FAIL
 - Authenticated Control Plane inspection: NOT PERFORMED.
 - Provider connectivity checks: NOT PERFORMED.
 - Render deployment: NOT PERFORMED.
-- FMCIA Core Registry runtime: NOT IMPLEMENTED.
+- Feature-branch automated test execution: NOT VERIFIED.
+- FMCIA Core Registry: PARTIAL on feature branch — read-only static loader/API/UI implemented; no dynamic registration, core activation, capability execution or production verification.
 - Independent production status of RIMA, OLAMAQ and LAMINARIA: NOT VERIFIED.
 
 ## 7. Preservation and rollback
