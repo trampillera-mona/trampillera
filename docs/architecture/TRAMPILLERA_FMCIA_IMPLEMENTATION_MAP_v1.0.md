@@ -81,14 +81,14 @@ Implement a registry service over declarative manifests. Validate each manifest 
 ### Phase 2 — Capability and policy resolver
 - **Pure policy resolver added on this feature branch:** matches declared capabilities, requires a HEALTHY runtime state, explicit caller core grants, explicit capability grants and all manifest-required permissions; returns candidate and rejection reasons without executing work.
 - Runtime state is supplied as a trusted internal input; it is not accepted from public request payloads. The current static registry supplies PROPOSED declarations only, so no core is presently dispatchable.
-- Unit tests cover proposed-core rejection, missing grants, missing permissions, disabled state and positive policy resolution under an injected HEALTHY test state.
+- Unit tests cover proposed-core rejection, missing grants, missing permissions, disabled state, duplicate manifest keys and positive policy resolution under an injected HEALTHY test state.
 - Remaining work: connect a separately governed runtime-state source and a least-privilege service identity before any real routing.
 
 ### Phase 3 — Core-to-core bridge
 - **Contract and receiver authorization primitives added on this feature branch:** versioned envelopes, message type, sender/target core keys, capability, correlation ID, deadline, data classification, operation and bounded payload; mutations require an idempotency key.
-- Receiver-side checks verify target identity, HEALTHY receiver state, declared capability, sender identity, target grant, capability grant and separate mutation grant. Restricted data requires an explicit grant.
+- Receiver-side checks verify target identity, HEALTHY sender and receiver states, declared capability, sender identity, target grant, capability grant and separate mutation grant. Restricted data requires an explicit grant. Core keys and deadlines are format-checked; payloads are size-bounded.
 - Authorization returns `AUTHORIZED_FOR_RECEIVER_REVIEW`; it does not invoke a worker or execute the payload.
-- Unit tests cover malformed/missing metadata, mutation idempotency, sender/receiver mismatch, restricted data and no-execution semantics.
+- Unit tests cover malformed/missing metadata, invalid core keys, expired deadlines, oversized payloads, mutation idempotency, sender/receiver mismatch, unhealthy sender, restricted data and no-execution semantics.
 - Remaining work: add authenticated transport, trusted service identities, replay protection, durable audit and contract-level integration tests.
 
 ### Phase 4 — Memory and evidence fabric
@@ -130,4 +130,4 @@ This feature branch now includes documentation, declarative manifests, a read-on
 
 ## 8. Latest branch verification
 
-The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The next commit adds policy/bridge modules and their tests; its own workflow run must complete before those changes are considered verified.
+The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The registry/policy/bridge/topology slice is committed. GitHub Actions run #1197 started against commit `b6ac5bd` and was still building the isolated app/PostgreSQL test stack at last inspection. Additional hardening commits after that SHA (healthy sender requirement, stricter core-key/deadline validation and extra abuse-case tests) are newer than the running job and are not yet covered by that run.
