@@ -36,7 +36,8 @@
       "DE_FACTO_ADMINISTRATION",
       "DISPUTED_TERRITORY",
       "SELF_GOVERNING_ASSOCIATED_STATE",
-      "OTHER_GEOGRAPHIC_ENTITY"
+      "OTHER_GEOGRAPHIC_ENTITY",
+      "UN_M49_COUNTRY_OR_AREA"
     ],
     "recognitionStatus": [
       "UN_MEMBER",
@@ -45,7 +46,8 @@
       "LIMITED_RECOGNITION",
       "NO_WIDESPREAD_RECOGNITION",
       "NOT_APPLICABLE",
-      "UNDER_REVIEW"
+      "UNDER_REVIEW",
+      "NOT_ASSESSED"
     ],
     "controlStatus": [
       "EFFECTIVE_CONTROL_REPORTED",
@@ -151,6 +153,19 @@
     "m49Disclaimer": "M49 region assignments are for statistical convenience and do not imply political or other affiliation."
   },
   "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion.",
-  "snapshotDate": "2026-12-08",
-  "classificationAuthority": "Use UN M49 as the primary geographic region/subregion reference. UN explicitly states that its statistical grouping does not imply political or other affiliation. ISO 3166-1 is a separate identifier crosswalk, not a sovereignty register."
+  "snapshotDate": "2026-12-09",
+  "classificationAuthority": "Use UN M49 as the primary geographic region/subregion reference. UN explicitly states that its statistical grouping does not imply political or other affiliation. ISO 3166-1 is a separate identifier crosswalk, not a sovereignty register.",
+  "importPipeline": {
+    "importer": "scripts/import-dil-m49.mjs",
+    "source": "UNSD M49 official HTML overview table",
+    "command": "node scripts/import-dil-m49.mjs <downloaded-m49-html> [output-json]",
+    "output": "app/public/defence-industry-live/regions/m49-country-area-register.json",
+    "initialReviewState": "PENDING_EDITORIAL_REVIEW",
+    "safeguards": [
+      "M49 country-or-area inclusion does not imply sovereignty or recognition",
+      "Recognition and effective control remain NOT_ASSESSED unless separately sourced",
+      "ISO alpha codes are retained only as the M49-published crosswalk; no independent ISO dataset is redistributed",
+      "Duplicate M49 codes and changed or empty source layouts fail closed"
+    ]
+  }
 }
