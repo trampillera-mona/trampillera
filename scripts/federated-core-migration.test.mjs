@@ -31,6 +31,11 @@ test("migration keeps runtime records append-only and excludes secret payload st
  assert.match(sql,/BEFORE UPDATE OR DELETE ON federated_core_runtime_heartbeats/);
  assert.match(sql,/BEFORE UPDATE OR DELETE ON federated_core_lifecycle_events/);
  assert.match(sql,/BEFORE UPDATE OR DELETE ON federated_core_message_audit/);
+ assert.match(sql,/BEFORE TRUNCATE ON federated_core_runtime_heartbeats/);
+ assert.match(sql,/BEFORE TRUNCATE ON federated_core_lifecycle_events/);
+ assert.match(sql,/BEFORE TRUNCATE ON federated_core_message_audit/);
+ assert.match(sql,/federated_core_message_audit_idempotency_idx/);
+ assert.match(sql,/operation<>'MUTATION' OR idempotency_key_sha256 IS NOT NULL/);
  assert.doesNotMatch(sql,/INSERT INTO federated_core_registry/i);
  assert.doesNotMatch(sql,/private_key|bearer_token|payload\s+JSONB/i);
 });
