@@ -653,6 +653,35 @@ app.get("/api/v1/news/sources", newsReadCors, asyncRoute(async (_req,res) => {
   res.json({items:result.rows});
 }));
 
+/* Read-only monitoring feed for partner desks. Draft/unverified records are
+   deliberately separated from the VERIFIED + PUBLISHED distribution endpoint. */
+app.options("/api/v1/news/monitor", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/v1/news/monitor", newsReadCors, asyncRoute(async (req,res) => {
+  const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit,10) || 30));
+  const offset = Math.max(0, Number.parseInt(req.query.offset,10) || 0);
+  const result = await pool.query(`
+    SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.created_at,i.updated_at,
+      i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
+      s.name AS source_name,s.publisher_url AS source_url,s.source_key,
+      s.rights_status AS source_rights_status,s.attribution_required
+    FROM news_items i
+    JOIN news_sources s ON s.id=i.source_id
+    WHERE i.verification_status='UNVERIFIED'
+      AND i.publication_status='DRAFT'
+      AND s.monitor_enabled=TRUE
+    ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
+    LIMIT $1 OFFSET $2
+  `,[limit,offset]);
+  res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
+  res.json({
+    items:result.rows.map(item=>({...item,verification_status:"UNVERIFIED",publication_status:"DRAFT"})),
+    count:result.rowCount,limit,offset,
+    feedMode:"MONITORING_ONLY",
+    publicationAllowed:false,
+    editorialGate:"HUMAN_REVIEW_REQUIRED"
+  });
+}));
+
 app.get("/api/v1/news/visual/:id.svg", asyncRoute(async (req,res) => {
   const id=Number(req.params.id);
   if(!Number.isSafeInteger(id)||id<1) return res.sendStatus(404);
