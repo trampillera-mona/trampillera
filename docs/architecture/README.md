@@ -20,6 +20,7 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 - [Federated Multi-Core Intelligence Architecture v1.0](TRAMPILLERA_FEDERATED_MULTI_CORE_INTELLIGENCE_ARCHITECTURE_v1.0.md)
 - [Federated Core Manifest JSON Schema v1](../../schemas/federated-core-manifest-v1.schema.json)
 - [FMCIA Implementation Map & Source Conformance Audit v1.0](TRAMPILLERA_FMCIA_IMPLEMENTATION_MAP_v1.0.md)
+- [Proposed FMCIA Core Manifest Catalogue](../../config/federated-cores/README.md)
 - [Module Inventory and Capability Map v1.0](TRAMPILLERA_MEDIA_MODULE_INVENTORY_v1.0.md)
 - [Independent Technology & Research Portfolio — 2026-11-25](TRAMPILLERA_ECOSYSTEM_PORTFOLIO_2026-11-25.md)
 - [ORIGAMI MAPS PLANNER — Product & Architecture Foundation v0.1](ORIGAMI_MAPS_PLANNER_FOUNDATION_v0.1.md)
