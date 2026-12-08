@@ -365,6 +365,22 @@ var rows=items.map(function(x){return '<tr><td><strong>'+esc(x.metadata.name)+'<
 return pageHead('Federated Core Registry','Read-only catalogue of proposed intelligence cores. Manifest presence is not activation, health or execution.',button('↻ Refresh','refresh'))+
 '<div class="stats">'+stat('DECLARED CORES',r.count==null?'UNKNOWN':r.count,'Static manifests loaded')+stat('REGISTRY MODE',r.registryMode||'UNKNOWN','Read-only declaration loader')+stat('ACTIVATION',r.activationEnabled===false?'DISABLED':'UNKNOWN','No core can be activated here')+stat('EXECUTION','NOT CONNECTED','No workers or core-to-core execution')+'</div>'+
 '<div class="notice warn"><strong>Governance boundary:</strong> all entries are PROPOSED declarations. This registry does not create service identities, connect models, grant permissions, start workers or execute tasks. Promotion requires a separate reviewed runtime workflow.</div>'+
+'<section class="panel"><div class="panel-head"><div><h3>FMCIA target topology</h3><p class="panel-sub">Logical layers and intended boundaries — not a live connectivity map.</p></div><span class="tag">DESIGN VIEW</span></div>'+
+'<div style="display:grid;gap:12px">'+
+'<div style="border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center"><strong>ORCHESTRATION LAYER</strong><div style="margin-top:8px;padding:12px;border:1px solid var(--accent);border-radius:9px"><strong>JARVISER CORE</strong><div class="muted">Intent · decomposition · routing · governance · audit correlation</div></div></div>'+
+'<div style="text-align:center;color:var(--muted)">↓ capability resolution · policy gate · receiver authorization ↓</div>'+
+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>RIMA</strong><div class="muted">Research · synthesis · strategy</div></div>'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>LAMINARIA</strong><div class="muted">Resilience · knowledge workflow</div></div>'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>VERIFICATION</strong><div class="muted">Evidence · provenance · rights separation</div></div>'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>SECURITY</strong><div class="muted">Identity · capability · policy</div></div></div>'+
+'<div style="text-align:center;color:var(--muted)">↓ scoped contracts · evidence references · explicit budgets ↓</div>'+
+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>OLAMAQ</strong><div class="muted">Compute · storage adapters · resource execution</div></div>'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>SHARED MEMORY / EVIDENCE</strong><div class="muted">Scoped retrieval · provenance · ownership · retention</div></div>'+
+'<div style="border:1px solid var(--line);border-radius:10px;padding:12px"><strong>DOMAIN CORES</strong><div class="muted">MEDIA · LUXIMMO · DIL · WEBCODEPATH · MARITIME</div></div></div>'+
+'<div class="muted" style="font-size:12px">Provider/model pool is a separate lower-level adapter behind core capability routing. A product module is not automatically an independent core.</div></div></section>'+
+
 (r.error?'<div class="notice bad">'+esc(r.error)+'</div>':'')+
 '<section class="panel"><div class="panel-head"><div><h3>Core declarations</h3><p class="panel-sub">Stable identities, responsibility boundaries and declared capabilities.</p></div><span class="tag">'+items.length+' PROPOSED</span></div><div class="table-wrap"><table><thead><tr><th>CORE</th><th>TYPE</th><th>LIFECYCLE</th><th>OWNER</th><th>DECLARED CAPABILITIES</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5">No core declarations returned. Check the registry endpoint and manifest validation.</td></tr>')+'</tbody></table></div></section>'+
 '<div class="notice good"><strong>Federation rule:</strong> JARVISER coordinates; specialist and domain cores retain bounded responsibilities. Provider/model selection remains separate from core routing.</div>';
