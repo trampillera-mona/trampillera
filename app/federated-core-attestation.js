@@ -43,12 +43,14 @@ export function verifyRuntimeStateAttestation({
  const validUntil=Date.parse(state.spec.validUntil);
  if (!Number.isFinite(observedAt)||observedAt>now+clockSkewMs) errors.push("OBSERVATION_TIME_INVALID");
  if (!Number.isFinite(validUntil)||validUntil<=now||validUntil<=observedAt||validUntil-observedAt>maxTtlMs) errors.push("RUNTIME_STATE_EXPIRED_OR_TTL_INVALID");
+ if (typeof state.metadata.instanceId!=="string"||state.metadata.instanceId.length<8||state.metadata.instanceId.length>128) errors.push("INSTANCE_ID_INVALID");
  if (!Number.isSafeInteger(state.metadata.sequence)||state.metadata.sequence<1||state.metadata.sequence<=lastSequence) errors.push("SEQUENCE_REPLAY_OR_INVALID");
  const declared=new Set(Array.isArray(manifest?.spec?.capabilities)?manifest.spec.capabilities:[]);
  const reported=Array.isArray(state.spec.capabilities)?state.spec.capabilities:[];
+ if (!Array.isArray(state.spec.capabilities)||reported.length===0) errors.push("RUNTIME_CAPABILITIES_REQUIRED");
  if (reported.some(capability=>!declared.has(capability))) errors.push("UNDECLARED_CAPABILITY_REPORTED");
  if (state.spec.lifecycle==="HEALTHY") {
-  if (state.spec.health?.status!=="PASS"||!Array.isArray(state.spec.health?.checks)||state.spec.health.checks.some(check=>check.status!=="PASS")) errors.push("HEALTHY_STATE_WITH_FAILED_PROBES");
+  if (state.spec.health?.status!=="PASS"||!Array.isArray(state.spec.health?.checks)||state.spec.health.checks.length===0||state.spec.health.checks.some(check=>check.status!=="PASS")) errors.push("HEALTHY_STATE_WITH_FAILED_PROBES");
  }
  if (!errors.length) {
   try {
