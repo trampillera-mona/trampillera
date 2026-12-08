@@ -10,7 +10,13 @@ const {publicKey,privateKey}=generateKeyPairSync("ed25519");
 const trustRecord={
  keyId:"rima-test-key-01",
  issuerId:"trampillera-test-issuer",
+ coreKey:"rima.serendipity",
  active:true,
+ allowedEnvironments:["STAGING"],
+ capabilities:["research.synthesize"],
+ validFrom:"2026-12-09T11:00:00.000Z",
+ validUntil:"2026-12-09T13:00:00.000Z",
+ revokedAt:null,
  publicKey:publicKey.export({type:"spki",format:"pem"})
 };
 const now=Date.parse("2026-12-09T12:00:00.000Z");
@@ -81,6 +87,19 @@ test("HEALTHY requires every mandatory probe to pass",()=>{
  const value=signed({spec:{...state().spec,health:{status:"PASS",checks:[{name:"database",status:"FAIL",checkedAt:"2026-12-09T12:00:00.000Z"}]}}});
  const result=verifyRuntimeStateAttestation({state:value,manifest,trustRecord,now});
  assert.ok(result.errors.includes("HEALTHY_STATE_WITH_FAILED_PROBES"));
+});
+
+test("trusted key cannot authorize another core, environment or capability scope",()=>{
+ const value=signed();
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,coreKey:"olamaq.execution"},now}).errors.includes("TRUSTED_KEY_CORE_SCOPE_MISMATCH"));
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,allowedEnvironments:["PRODUCTION"]},now}).errors.includes("TRUSTED_KEY_ENVIRONMENT_SCOPE_DENIED"));
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,capabilities:["research.search"]},now}).errors.includes("TRUSTED_KEY_CAPABILITY_SCOPE_EXCEEDED"));
+});
+
+test("revoked or expired trusted keys are rejected",()=>{
+ const value=signed();
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,revokedAt:"2026-12-09T11:59:00.000Z"},now}).errors.includes("TRUSTED_KEY_REVOKED"));
+ assert.ok(verifyRuntimeStateAttestation({state:value,manifest,trustRecord:{...trustRecord,validUntil:"2026-12-09T11:59:00.000Z"},now}).errors.includes("TRUSTED_KEY_OUTSIDE_VALIDITY_WINDOW"));
 });
 
 test("HEALTHY state requires at least one passing probe and declared capabilities",()=>{
