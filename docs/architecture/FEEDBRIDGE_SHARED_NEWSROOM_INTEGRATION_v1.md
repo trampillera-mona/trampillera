@@ -16,7 +16,7 @@ Scope: preserve the existing FeedBridge service and the existing Shared Newsroom
 - FeedBridge CORS defaults currently allow TRAMPILLERA CAPITAL and Media Framework origins; it does not list the main portal origin by default.
 - Main TRAMPILLERA app contains `app/scripts/collect-newsroom-feeds.mjs`, Shared Newsroom tables and API, JARVISER ingestion/evidence modules, and a background launch hook in `app/server.js`.
 - The main app launches that collector only when `NEWSROOM_INGEST_TOKEN` is configured and `NEWSROOM_AUTO_SYNC !== "false"`; it attempts a run on process start and retries every 30 minutes. The collector reads `/api/internal/newsroom/sources` and posts to `/api/internal/newsroom/ingest`.
-- The current main-app collector reads the Shared Newsroom source registry; it is not the same as the FeedBridge five-feed API.
+- The main-app collector reads the Shared Newsroom source registry. This branch extends that same collector with a FeedBridge adapter; FeedBridge itself remains read-only.
 - Migration `0006_shared_newsroom.sql` seeds publisher sources with `enabled=FALSE` and `rights_status=PENDING_REVIEW`. Migration `0009_balkans_regional_source_expansion.sql` adds 14 Balkans sources with monitoring enabled but publication disabled and rights pending. Migration `0013_jarviser_source_evidence_registry.sql` defines the JARVISER source/document/claim/evidence registry. Migration files alone do not prove these migrations have been applied to production.
 - The Render FeedBridge and main TRAMPILLERA services both currently have auto-deploy disabled. The DIL static site is a separate static service and is not itself the ingestion worker.
 
@@ -56,16 +56,16 @@ FeedBridge GET API       Shared Newsroom source registry
                  approved publication
 ```
 
-## Required integration work (not yet performed)
+## Implementation status and remaining integration work
 
 1. **Single source of truth:** retain `news_sources` / `news_items` as the editorial intake registry; retain `jarviser_sources` / `jarviser_documents` / `jarviser_claims` / evidence tables for provenance and verification. Do not mirror article content into a second independent news store.
 2. **FeedBridge adapter — implemented in this branch:** the existing `app/scripts/collect-newsroom-feeds.mjs` now requests FeedBridge `/api/articles` server-to-server, maps the five known publisher labels to existing source keys (`bbc-world`, `bbc-tech`, `guardian-world`, `sky-news`, `science-daily`), requires the source to report CONNECTED, validates article URLs against the registered publisher domain, and posts to the existing `/api/internal/newsroom/ingest` endpoint. It does not create a second store or bypass the source registry.
-3. **Stable source identities:** register FeedBridge publishers in `news_sources` and JARVISER's source registry with canonical URLs, access basis, language, trust tier, terms/rights status, refresh interval and allowed uses. Never auto-enable publication rights.
-4. **JARVISER handoff:** after Newsroom intake, create or link a JARVISER document with source URL, capture timestamp, SHA-256, parser version, rights snapshot and verification status. Route by editorial taxonomy/region to Media, DIL and other explicitly mapped channels.
+3. **Stable source identities — partially implemented:** the adapter reuses the five publisher identities seeded in the existing Newsroom source registry. Production presence and `monitor_enabled` state must be checked after deploy. Rights remain `PENDING_REVIEW`; no source is auto-enabled for publication. JARVISER's separate source-evidence registry is not automatically populated by this adapter.
+4. **JARVISER evidence handoff — not yet implemented:** link each Newsroom intake record to a JARVISER document with source URL, capture timestamp, SHA-256, parser version, rights snapshot and verification status. Current FeedBridge adapter stops at Shared Newsroom intake; it does not claim evidence-document creation or automatic claim verification.
 5. **Evidence gate:** `VERIFIED` must require at least two independent evidence references (as enforced by migration 0013); conflicting evidence becomes `DISPUTED`. A single RSS item is never sufficient evidence.
 6. **Operational scheduling:** move collection out of an opportunistic web-process child into a dedicated always-on worker or scheduled Render job once the deployment plan and budget are approved. Render Free web services can sleep; a web-process timer is not a guaranteed continuous worker.
 7. **Observability:** publish per-source last-attempt, last-success, HTTP status, item count, parse errors, lag, dedupe count, queue age and downstream delivery state. Add alerts for stale feeds and failed recipient deliveries.
-8. **Recipient contracts:** Media and DIL should read the shared editorial API, not independently scrape RSS for their main verified-news panels. Keep raw source material visibly separate from editor-approved publications.
+8. **Recipient contracts — partially implemented:** DIL already has a read-only connection to the shared `/api/v1/news` endpoint, which exposes only verified/published items from approved/enabled sources. DIL also retains separate direct RSS panels. Media's portal has its own feed presentation. Do not imply that every screen is already routed through one shared API.
 9. **Rights and security:** keep source intake, public display and republication as separate permissions. Use a server-side secret for internal ingestion; never expose `NEWSROOM_INGEST_TOKEN` or database credentials to browsers. Restrict CORS to exact consuming origins; retain FeedBridge SSRF controls.
 10. **Replay/backfill:** make ingestion idempotent by canonical URL and content hash, preserve source snapshots and event history, and support safe replay without duplicate publication.
 
@@ -74,7 +74,7 @@ FeedBridge GET API       Shared Newsroom source registry
 - Confirm production database has migrations 0006, 0009 and 0013 applied.
 - FeedBridge's latest known Render deploy is live and its app logs show the HTTP server listening on port 8080. A live health/API request could not be confirmed through the available HTTP inspection path; verify after deployment using the links below.
 - Render confirms that the main service has the required environment-variable names `NEWSROOM_INGEST_TOKEN`, `NEWSROOM_API_BASE` and `NEWSROOM_AUTO_SYNC`; values were not read or exposed. The collector's previous run logged 24 sources, 432 feed items fetched, 8 inserted, and 0 source failures. This was the existing RSS collector before the FeedBridge adapter deploy.
-- Confirm the internal Newsroom API accepts the proposed FeedBridge adapter payload and returns stable inserted/duplicate/error counts.
+- Confirm the deployed adapter accepts the live FeedBridge payload and inspect its `feedbridge_newsroom_sync` log for inserted/duplicate/error counts.
 - The new adapter is intake-only: FeedBridge items enter the existing Newsroom as unverified drafts; URL deduplication applies and source rights/publication flags are unchanged. After deploy, verify its `feedbridge_newsroom_sync` log event and confirm inserted/duplicate counts. Database migration state and JARVISER evidence-document linkage still require separate verification.
 - Keep all external publication disabled until a human editor approves the source rights and editorial output.
 
