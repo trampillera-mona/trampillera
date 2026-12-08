@@ -1,6 +1,6 @@
 # FeedBridge ↔ Shared Newsroom ↔ JARVISER Integration Contract v1.0
 
-Status: integration specification recorded; **not yet connected or deployed**.
+Status: FeedBridge-to-Shared-Newsroom intake adapter and JARVISER Ministry dashboard are implemented on this branch; production deployment and live end-to-end verification remain pending.
 Scope: preserve the existing FeedBridge service and the existing Shared Newsroom/JARVISER pipeline. Do not create a parallel news database or bypass editorial review.
 
 ## Existing components verified in source/configuration
@@ -59,7 +59,7 @@ FeedBridge GET API       Shared Newsroom source registry
 ## Required integration work (not yet performed)
 
 1. **Single source of truth:** retain `news_sources` / `news_items` as the editorial intake registry; retain `jarviser_sources` / `jarviser_documents` / `jarviser_claims` / evidence tables for provenance and verification. Do not mirror article content into a second independent news store.
-2. **FeedBridge adapter:** add a server-to-server adapter in the main collector (or a dedicated worker) that reads FeedBridge's `/api/articles` and `/api/config`, maps each item to a registered `source_key`, and posts to the existing internal Newsroom ingest endpoint. FeedBridge is currently read-only and does not push to Newsroom itself.
+2. **FeedBridge adapter — implemented in this branch:** the existing `app/scripts/collect-newsroom-feeds.mjs` now requests FeedBridge `/api/articles` server-to-server, maps the five known publisher labels to existing source keys (`bbc-world`, `bbc-tech`, `guardian-world`, `sky-news`, `science-daily`), requires the source to report CONNECTED, validates article URLs against the registered publisher domain, and posts to the existing `/api/internal/newsroom/ingest` endpoint. It does not create a second store or bypass the source registry.
 3. **Stable source identities:** register FeedBridge publishers in `news_sources` and JARVISER's source registry with canonical URLs, access basis, language, trust tier, terms/rights status, refresh interval and allowed uses. Never auto-enable publication rights.
 4. **JARVISER handoff:** after Newsroom intake, create or link a JARVISER document with source URL, capture timestamp, SHA-256, parser version, rights snapshot and verification status. Route by editorial taxonomy/region to Media, DIL and other explicitly mapped channels.
 5. **Evidence gate:** `VERIFIED` must require at least two independent evidence references (as enforced by migration 0013); conflicting evidence becomes `DISPUTED`. A single RSS item is never sufficient evidence.
@@ -69,13 +69,13 @@ FeedBridge GET API       Shared Newsroom source registry
 9. **Rights and security:** keep source intake, public display and republication as separate permissions. Use a server-side secret for internal ingestion; never expose `NEWSROOM_INGEST_TOKEN` or database credentials to browsers. Restrict CORS to exact consuming origins; retain FeedBridge SSRF controls.
 10. **Replay/backfill:** make ingestion idempotent by canonical URL and content hash, preserve source snapshots and event history, and support safe replay without duplicate publication.
 
-## Runtime gates before enabling the connection
+## Runtime gates and current deployment status
 
 - Confirm production database has migrations 0006, 0009 and 0013 applied.
-- Confirm the FeedBridge health endpoint and configured feeds are reachable from Render; check current logs and last successful fetch.
-- Confirm the main app has `NEWSROOM_INGEST_TOKEN`, a valid `NEWSROOM_API_BASE`, and the matching source registry entries. Never print secret values.
+- FeedBridge's latest known Render deploy is live and its app logs show the HTTP server listening on port 8080. A live health/API request could not be confirmed through the available HTTP inspection path; verify after deployment using the links below.
+- Render confirms that the main service has the required environment-variable names `NEWSROOM_INGEST_TOKEN`, `NEWSROOM_API_BASE` and `NEWSROOM_AUTO_SYNC`; values were not read or exposed. The collector's previous run logged 24 sources, 432 feed items fetched, 8 inserted, and 0 source failures. This was the existing RSS collector before the FeedBridge adapter deploy.
 - Confirm the internal Newsroom API accepts the proposed FeedBridge adapter payload and returns stable inserted/duplicate/error counts.
-- Run in intake-only mode first. Verify records in the database and JARVISER evidence registry, then verify Media/DIL routing in preview.
+- The new adapter is intake-only: FeedBridge items enter the existing Newsroom as unverified drafts; URL deduplication applies and source rights/publication flags are unchanged. After deploy, verify its `feedbridge_newsroom_sync` log event and confirm inserted/duplicate counts. Database migration state and JARVISER evidence-document linkage still require separate verification.
 - Keep all external publication disabled until a human editor approves the source rights and editorial output.
 
 ## Service and source links
@@ -95,4 +95,10 @@ FeedBridge GET API       Shared Newsroom source registry
 
 ## Important operational truth
 
-This document records the verified source-level topology and the implementation contract. It does **not** claim that the FeedBridge is currently pushing to Shared Newsroom, that the JARVISER evidence pipeline is consuming every feed, that migrations are live, or that the listed endpoints have passed a live smoke test. The Render log query was unavailable during this inspection. No production code, secrets, database migrations, or Render service settings were changed by this specification.
+This document records the source-level topology and the new adapter implementation. It does **not** claim that production has deployed the new code, that the adapter has completed a successful live fetch, that every Newsroom item has a linked JARVISER evidence document, or that every migration is applied in production. The main service's existing RSS collector has been observed running successfully; FeedBridge's public health endpoint was not independently reachable through the available HTTP inspection path. The JARVISER Ministry page is an organizational simulation with 170 model positions, not a real staffing roster.
+
+
+## JARVISER Ministry model
+
+A new Control Plane page at `/control/ministry/` defines the role-play ministry led by JARVISER CORE and a 170-position model: Newsroom 38, Research & Analysis 22, Television & Radio 27, Regional & International 18, Digital & Audience 20, Verification & Rights 16, Technology & Systems 12, Administration & Services 17. The dashboard reads existing read-only Shared Newsroom counters. It does not create employees, grant permissions, or change publication policy.
+
