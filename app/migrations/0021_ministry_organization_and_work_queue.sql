@@ -139,3 +139,17 @@ INSERT INTO ministry_role_queues(role_key,unit_key,title,authority_level,remit) 
 ON CONFLICT(role_key) DO UPDATE SET
  unit_key=EXCLUDED.unit_key,title=EXCLUDED.title,authority_level=EXCLUDED.authority_level,
  remit=EXCLUDED.remit,updated_at=NOW();
+
+CREATE OR REPLACE FUNCTION trampillera_reject_ministry_event_mutation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  RAISE EXCEPTION 'Ministry work-order events are append-only'
+    USING ERRCODE = '55000';
+END;
+$$;
+DROP TRIGGER IF EXISTS ministry_work_order_events_append_only ON ministry_work_order_events;
+CREATE TRIGGER ministry_work_order_events_append_only
+BEFORE UPDATE OR DELETE ON ministry_work_order_events
+FOR EACH ROW EXECUTE FUNCTION trampillera_reject_ministry_event_mutation();
