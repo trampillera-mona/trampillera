@@ -125,3 +125,21 @@ test("global M49 register page is linked and consumes the imported source datase
   assert.equal(new Set(register.records.map((record) => record.m49.code)).size, register.recordCount);
   assert.ok(register.records.every((record) => record.recognitionStatus === "NOT_ASSESSED" && record.controlStatus === "NOT_ASSESSED"));
 });
+
+test("DIL operational entity policy accepts Kosovo independently of external recognition taxonomies", () => {
+  const policy = JSON.parse(readFileSync(resolve(root, "app/public/defence-industry-live/regions/geographic-register-policy.json"), "utf8"));
+  const kosovo = policy.seedEntitiesForEditorialReview.find((entity) => entity.id === "DIL-GEO-XK");
+  assert.ok(kosovo, "Kosovo must have a stable DIL entity record");
+  assert.equal(kosovo.operationalStanding, "DIL_OPERATIONALLY_ACCEPTED");
+  assert.equal(kosovo.entityType, "SELF_DECLARED_POLITICAL_ENTITY");
+  assert.equal(kosovo.recognitionStatus, "RECOGNITION_VARIES");
+  assert.ok(kosovo.scope.includes("ordinary commercial workflow intake"));
+  assert.match(kosovo.legalBoundary, /Transaction-specific documents and mandatory legal restrictions remain applicable/);
+  assert.ok(policy.classificationDimensions.operationalStanding.includes("DIL_OPERATIONALLY_ACCEPTED"));
+  assert.match(policy.clientPolicy.documentThreshold, /applicable law requires/);
+  const registerHtml = readFileSync(resolve(root, "app/public/defence-industry-live/regions/register/index.html"), "utf8");
+  assert.match(registerHtml, /DIL OPERATIONAL STANDING/);
+  assert.match(registerHtml, /DIL accepts Kosovo as a separately indexed operational entity|Kosovo is accepted as a separately indexed operational entity/);
+  assert.match(registerHtml, /export controls/);
+});
+
