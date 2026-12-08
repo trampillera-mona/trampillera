@@ -141,3 +141,8 @@ Five additional manifests declare product-owned domain boundaries for TRAMPILLER
 ## 10. Runtime trust contract status
 
 The runtime-state schema is a contract only and now specifies Ed25519. A pure verifier signs/verifies canonical runtime-state payloads and checks trusted issuer/key ID, signature, core identity, key validity/revocation, environment scope, capability subset, monotonic sequence, observation freshness, TTL and HEALTHY probe consistency. A separate trusted-key schema binds public keys to one core, explicit environments and capabilities. Tests use ephemeral in-memory key pairs only. A schema-valid or signature-valid heartbeat is not trusted for production until public keys and last sequence are sourced from a persistent trusted store, revocation is enforced and the heartbeat receiver is authenticated. No heartbeat endpoint exists and no instance can self-register or self-promote through this schema.
+
+
+## 11. Persistent registry schema foundation
+
+Migration `0022_federated_core_registry.sql` adds the database schema for core manifest identities, trusted public keys, runtime instances, heartbeat metadata, lifecycle events, key events and inter-core message audit. Append-only tables are protected against UPDATE, DELETE and TRUNCATE; mutation audit rows require idempotency hashes. The migration is schema-only and seeds no identities, keys, instances or workers. It has not been applied to any production database. Its sequence follows the open TRAMPILLERA migration proposals `0020_luximmo_agent_dossiers` and `0021_ministry_organization_and_work_queue`; the shared release order must still be reconciled before merge/deploy.
