@@ -69,3 +69,10 @@ The system produces decision support, not an award recommendation that substitut
 
 ## 11. Implementation status
 This document defines the proposed standard. It does not certify any supplier, product, expert or procurement. Operational workflow, verified expert registry, legal review and production data integrations remain future implementation phases.
+
+## 12. Reference standards and source governance
+- United Nations Statistics Division, M49 country-or-area table: https://unstats.un.org/unsd/methodology/m49/overview/ . M49 is a statistical geography classification; the UN states that groupings do not imply political or other affiliation.
+- ISO 3166-1:2020 official standard page: https://www.iso.org/standard/72482.html . The standard was confirmed in 2025; use the official maintenance agency for current codes.
+- ISO Country Codes Collection: https://www.iso.org/publication/PUB500001.html . Confirm reuse and licensing terms before redistributing ISO-maintained tables.
+
+The 195 and 249 figures are reference counts with different scopes, not interchangeable totals. Record the source snapshot date and do not claim a complete DIL gazetteer until the underlying records have been imported, reconciled and reviewed.
