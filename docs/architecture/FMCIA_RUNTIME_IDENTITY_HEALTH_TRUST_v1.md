@@ -85,3 +85,8 @@ The verifier must check the Ed25519 signature over a canonical representation of
 ## 8. Current implementation slice
 
 The pure utility `app/federated-core-attestation.js` is implemented and tested with ephemeral Ed25519 keys. It does not create or persist keys, issue identities, receive heartbeats, store accepted sequence numbers, or make routing decisions by itself. Production use remains disabled until the trusted public-key/issuer registry, revocation and replay store, authenticated receiver and durable audit are implemented.
+
+
+## 9. Lifecycle transition authority
+
+The pure state machine `app/federated-core-lifecycle.js` encodes the lifecycle transitions and authority split. Operator-only transitions (registration, configuration, enablement, disablement, retirement and recovery) require an approval reference. Health-monitor transitions (HEALTHY, DEGRADED, FAILED) require a verified attestation. A core instance cannot change its own lifecycle; RETIRED is terminal. The evaluator authorizes a transition for persistence but does not write state or activate a service.
