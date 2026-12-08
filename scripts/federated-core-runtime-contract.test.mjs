@@ -19,7 +19,7 @@ const sample={
   capabilities:["research.synthesize"],
   resourceUsage:{activeJobs:0,maxConcurrentJobs:2,memoryBytes:1048576,cpuMillis:120}
  },
- attestation:{algorithm:"HMAC-SHA256",keyId:"rima-key-01",signature:"A".repeat(43)}
+ attestation:{algorithm:"Ed25519",keyId:"rima-key-01",signature:"A".repeat(86)}
 };
 
 test("runtime-state schema declares an attested, short-lived, non-secret contract",()=>{
@@ -27,7 +27,7 @@ test("runtime-state schema declares an attested, short-lived, non-secret contrac
  assert.equal(schema.additionalProperties,false);
  assert.ok(schema.required.includes("attestation"));
  assert.ok(schema.properties.spec.required.includes("validUntil"));
- assert.equal(schema.properties.attestation.properties.algorithm.const,"HMAC-SHA256");
+ assert.equal(schema.properties.attestation.properties.algorithm.const,"Ed25519");
  assert.equal(schema.properties.attestation.additionalProperties,false);
 });
 
