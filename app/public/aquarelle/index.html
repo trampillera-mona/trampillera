@@ -443,6 +443,35 @@ body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
 @media(max-width:1000px){.aq-links{gap:12px}.aq-links a{font-size:10px}.aq-nav-actions a:not(.aq-nav-cta){display:none}.aq-hero-grid{gap:25px}.aq-workflow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.aq-wrap{width:min(100% - 32px,600px)}.aq-menu-toggle{display:block}.aq-links{display:none;position:absolute;top:76px;left:0;right:0;padding:17px 24px;background:#fbfaff;border-bottom:1px solid #e9e4f1;box-shadow:0 18px 30px #30234b12;grid-template-columns:repeat(2,1fr);gap:16px}.aq-links.open{display:grid}.aq-nav-actions .aq-nav-cta{padding:9px 12px;font-size:10px}.aq-hero{padding:54px 0 46px}.aq-hero-grid,.aq-feature{grid-template-columns:1fr}.aq-hero-visual{min-height:350px}.aq-hero-photo{inset:0 0 18px 16px}.aq-feature.reverse .aq-feature-image{order:0}.aq-card-grid,.aq-agent-grid,.aq-plan-grid{grid-template-columns:1fr 1fr}.aq-model-grid{grid-template-columns:repeat(2,1fr)}.aq-section{padding:64px 0}.aq-footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.aq-nav-inner{height:68px}.aq-links{top:68px}.aq-logo b{font-size:10px}.aq-nav-actions .aq-nav-cta{font-size:9px}.aq-hero h1{font-size:43px}.aq-card-grid,.aq-agent-grid,.aq-plan-grid,.aq-workflow{grid-template-columns:1fr}.aq-feature-image,.aq-feature-image img{min-height:245px}.aq-hero-visual{min-height:290px}.aq-floating-card{width:195px;padding:13px}.aq-section-head h2{font-size:34px}.aq-footer-grid{grid-template-columns:1fr 1fr}}
+
+/* AQUARELLE CINEMA PLAYER — Veo-inspired layout, original studio identity */
+.aq-player-wrap{min-height:470px;padding:10px 0 36px 12px}
+.aq-cinema-player{position:relative;overflow:hidden;border:1px solid #55456f;border-radius:22px;background:#15131d;box-shadow:0 28px 70px #34224c30,0 0 0 5px #8064d812}
+.aq-player-top,.aq-player-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;color:#e9e1f4;background:linear-gradient(100deg,#201b2b,#17151e)}
+.aq-player-brand{font-size:9px;font-weight:800;letter-spacing:.15em}.aq-player-brand i{font-style:normal;color:#c4a5ff;font-size:15px;margin-right:7px}
+.aq-player-live{font-size:8px;letter-spacing:.12em;color:#c7b8dc}.aq-player-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d7ad68;margin-right:6px;box-shadow:0 0 10px #d7ad68}
+.aq-player-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:#201b2b}
+.aq-player-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.06)}
+.aq-player-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#17121dbb 0%,#17121d40 48%,transparent 100%),linear-gradient(0deg,#17121d99,transparent 48%)}
+.aq-player-title{position:absolute;left:7%;bottom:10%;display:grid;gap:9px;color:#fff}
+.aq-player-title small{font-size:8px;letter-spacing:.2em;color:#e2c98e;font-weight:800}
+.aq-player-title b{font:400 clamp(25px,3.2vw,43px)/1.02 Georgia,serif;letter-spacing:-.035em}
+.aq-player-title span{font-size:8px;letter-spacing:.16em;color:#d6c9e3}
+.aq-player-mark{position:absolute;right:7%;top:12%;width:42px;height:42px;border:1px solid #ffffff77;border-radius:50%;display:grid;place-items:center;color:#f0d9a5;font-size:20px;background:#241c3280;backdrop-filter:blur(8px)}
+.aq-player-controls{background:#17151e;padding:11px 16px}.aq-player-time,.aq-player-format{font-size:8px;letter-spacing:.12em;color:#c7bdd4;white-space:nowrap}.aq-player-time i{font-style:normal;color:#8064d8;margin:0 5px}
+.aq-player-track{height:3px;flex:1;background:#40374d;border-radius:9px;overflow:hidden}.aq-player-track i{display:block;width:28%;height:100%;background:linear-gradient(90deg,#8064d8,#d6ad68);border-radius:9px}
+.aq-player-caption{position:absolute;left:0;bottom:0;max-width:255px;padding:14px 17px;border:1px solid #e5dafa;border-radius:14px;background:#fffdf8ed;backdrop-filter:blur(14px);box-shadow:0 14px 35px #37274c24;display:grid;gap:5px}
+.aq-player-caption span{font-size:8px;letter-spacing:.17em;color:#8064d8;font-weight:800}.aq-player-caption b{font:20px Georgia,serif;color:#292338}.aq-player-caption small{font-size:9px;color:#77718a;line-height:1.5}
+.aq-video-empty{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;gap:0;background:#15131d}
+.aq-video-poster{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+.aq-video-poster img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78)}
+.aq-video-poster-shade{position:absolute;inset:0;background:linear-gradient(90deg,#17121dcc,#17121d30 78%),linear-gradient(0deg,#17121d99,transparent 55%)}
+.aq-video-poster-copy{position:absolute;left:7%;bottom:12%;display:grid;gap:8px;color:white}
+.aq-video-poster-copy span{font-size:8px;letter-spacing:.17em;color:#e2c98e}.aq-video-poster-copy b{font:28px/1.05 Georgia,serif;font-weight:400}.aq-video-poster-copy small{font-size:8px;letter-spacing:.1em;color:#d5c9df}
+.aq-video-empty-note{padding:10px 12px;background:#1b1824;color:#c3b9d0;font-size:10px;line-height:1.5}
+body[data-theme="dark"] .aq-player-caption{background:#211b2beF;border-color:#4d405e}body[data-theme="dark"] .aq-player-caption b{color:#f1eaf8}body[data-theme="dark"] .aq-player-caption small{color:#c2b6d3}
+@media(max-width:760px){.aq-player-wrap{min-height:0;padding:0 0 28px 8px}.aq-player-top{padding:10px 12px}.aq-player-live{font-size:7px}.aq-player-image{aspect-ratio:16/11}.aq-player-title b{font-size:30px}.aq-player-caption{max-width:220px;padding:11px 13px}.aq-player-caption b{font-size:17px}}
+@media(max-width:520px){.aq-player-brand{font-size:8px}.aq-player-format{display:none}.aq-player-image{aspect-ratio:4/3}.aq-player-title{left:6%;bottom:9%}.aq-player-title b{font-size:26px}.aq-player-mark{width:34px;height:34px}.aq-player-caption{position:relative;left:auto;bottom:auto;margin:-1px 12px 0 0;max-width:none;border-radius:0 0 13px 13px}.aq-video-poster-copy b{font-size:23px}}
 </style>
 <div class="aq-landing" id="aquarelleLanding">
 <header class="aq-nav"><div class="aq-wrap aq-nav-inner">
@@ -459,7 +488,14 @@ body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
 <p class="aq-lead">AQUARELLE STUDIO is a creative production environment for developing stories, characters and visual worlds, preparing scenes, working with media and organizing film production. You set the direction. LOUIS helps take the project from concept to production plan.</p>
 <div class="aq-hero-actions"><a href="#" class="aq-button primary" data-open-studio="director">Open creative studio <span>→</span></a><a href="#aq-product" class="aq-button">Explore the platform</a></div>
 <div class="aq-hero-note">The human is the author and director. AI is the creative partner and production tool.</div></div>
-<div class="aq-hero-visual"><div class="aq-hero-photo"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85" alt="Кинозал и экран в мягком свете"><div class="aq-photo-shade"></div></div><div class="aq-floating-card"><small>THE CREATIVE ENGINE</small><b>From vision to frame.</b><span>Story · Frame · Character · Scene · Edit · Release</span></div></div>
+<div class="aq-hero-visual aq-player-wrap">
+ <div class="aq-cinema-player" aria-label="AQUARELLE cinematic visual preview">
+  <div class="aq-player-top"><span class="aq-player-brand"><i>✧</i> LOUIS / CINEMA PREVIEW</span><span class="aq-player-live"><i></i> VISUAL DEVELOPMENT</span></div>
+  <div class="aq-player-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=88" alt="Cinematic mountain landscape at twilight, visual development frame"><div class="aq-player-vignette"></div><div class="aq-player-title"><small>SEQUENCE 01 · THE FIRST LIGHT</small><b>Every world<br>begins somewhere.</b><span>VISUAL CONCEPT · 16:9</span></div><div class="aq-player-mark" aria-hidden="true">✧</div></div>
+  <div class="aq-player-controls"><span class="aq-player-time">00:00 <i>/</i> CONCEPT FRAME</span><div class="aq-player-track"><i></i></div><span class="aq-player-format">4K · WIDE</span></div>
+ </div>
+ <div class="aq-player-caption"><span>THE CREATIVE ENGINE</span><b>From vision to frame.</b><small>Story · Frame · Character · Scene · Edit · Release</small></div>
+</div>
 </div></section>
 <section class="aq-proof"><div class="aq-wrap aq-proof-inner"><div class="aq-proof-label">One environment for the complete creative cycle</div><div class="aq-proof-items"><span><i>✧</i> LOUIS · Direction</span><span><i>◈</i> JARVISER · Orchestration</span><span><i>◎</i> OLAMAQ · Runtime</span><span><i>▣</i> TRAMPILLERA · Ecosystem</span></div></div></section>
 <section class="aq-section" id="aq-product"><div class="aq-wrap"><div class="aq-section-head"><div class="aq-kicker">A CREATIVE PRODUCTION ECOSYSTEM</div><h2>From first idea to finished scene</h2><p>Not a collection of disconnected generators, but a workflow where script, visual language, characters, media and editing work together.</p></div>
@@ -585,7 +621,7 @@ body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
 <div class="video-workspace">
  <article class="card">
   <div class="cardhead"><h2>Source monitor</h2><span class="tag off" id="videoSourceStatus">NO SOURCE SELECTED</span></div>
-  <div class="video-screen" id="videoPreviewWrap"><div class="empty">Import footage or sound, then select a source.</div></div>
+  <div class="video-screen aq-video-empty" id="videoPreviewWrap"><div class="aq-video-poster"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=82" alt="Cinematic landscape preview placeholder"><div class="aq-video-poster-shade"></div><div class="aq-video-poster-copy"><span>LOUIS · SOURCE MONITOR</span><b>Your next scene<br>starts here.</b><small>IMPORT FOOTAGE TO BEGIN · LOCAL PREVIEW</small></div></div><div class="aq-video-empty-note">Import footage or sound, then select a source. This still is a visual placeholder, not a generated video.</div></div>
   <div class="video-summary"><span id="videoDurationLabel">Duration: —</span><span id="videoProjectLabel">Project: —</span><span id="videoTimelineCount">Timeline: 0 clips</span></div>
   <div class="video-note">Preview is local to this browser. No footage is uploaded.</div>
  </article>
