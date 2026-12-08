@@ -7,6 +7,7 @@ import { validateFederatedCoreManifest } from "../app/federated-core-registry.js
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const schema=JSON.parse(await readFile(path.join(root,"schemas/federated-core-runtime-state-v1.schema.json"),"utf8"));
+const trustSchema=JSON.parse(await readFile(path.join(root,"schemas/federated-core-trust-record-v1.schema.json"),"utf8"));
 const sample={
  apiVersion:"trampillera.io/core-runtime/v1",
  kind:"FederatedCoreRuntimeState",
@@ -49,6 +50,17 @@ test("runtime-state lifecycle cannot use PROPOSED as a heartbeat state",()=>{
  const invalid=JSON.parse(JSON.stringify(sample));
  invalid.spec.lifecycle="PROPOSED";
  assert.ok(validateFederatedCoreManifest(invalid,schema).some(error=>error.includes("spec.lifecycle:enum")));
+});
+
+test("trusted-key schema scopes public keys to one core, environment and capabilities",()=>{
+ assert.equal(trustSchema.properties.algorithm.const,"Ed25519");
+ assert.equal(trustSchema.additionalProperties,false);
+ assert.ok(trustSchema.required.includes("coreKey"));
+ assert.ok(trustSchema.required.includes("allowedEnvironments"));
+ assert.ok(trustSchema.required.includes("capabilities"));
+ assert.ok(trustSchema.required.includes("validUntil"));
+ assert.equal(trustSchema.properties.publicKey.type,"string");
+ assert.equal(trustSchema.properties.active.type,"boolean");
 });
 
 test("runtime-state rejects duplicate capabilities and non-positive sequence",()=>{
