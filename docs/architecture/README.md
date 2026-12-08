@@ -24,6 +24,7 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 - [FMCIA Runtime Identity, Health and Trust Contract v1](FMCIA_RUNTIME_IDENTITY_HEALTH_TRUST_v1.md)
 - [FMCIA Runtime State JSON Schema v1](../../schemas/federated-core-runtime-state-v1.schema.json)
 - [FMCIA Trusted Runtime Key Record JSON Schema v1](../../schemas/federated-core-trust-record-v1.schema.json)
+- [FMCIA Core Lifecycle State Machine](../../app/federated-core-lifecycle.js)
 - [Module Inventory and Capability Map v1.0](TRAMPILLERA_MEDIA_MODULE_INVENTORY_v1.0.md)
 - [Independent Technology & Research Portfolio — 2026-11-25](TRAMPILLERA_ECOSYSTEM_PORTFOLIO_2026-11-25.md)
 - [ORIGAMI MAPS PLANNER — Product & Architecture Foundation v0.1](ORIGAMI_MAPS_PLANNER_FOUNDATION_v0.1.md)
