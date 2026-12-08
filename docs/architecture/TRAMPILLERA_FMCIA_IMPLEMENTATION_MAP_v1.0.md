@@ -118,4 +118,4 @@ Add health probes distinguishing CONFIGURED, ENABLED, HEALTHY, DEGRADED and FAIL
 
 ## 7. Preservation and rollback
 
-This change is documentation-only. It does not alter application code, database schema, credentials, employee records, service configuration or deployment settings. Runtime phases must proceed on a dedicated feature branch, each with isolated tests and a rollback path. Existing JARVISER, evidence, provider, product and DIL components remain intact.
+This feature branch now includes documentation, declarative manifests, a read-only registry loader/API, an authenticated Control Plane view and automated tests. It does not alter database schema, credentials, employee records, service configuration or deployment settings. Runtime phases must proceed on a dedicated feature branch, each with isolated tests and a rollback path. Existing JARVISER, evidence, provider, product and DIL components remain intact.
