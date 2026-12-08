@@ -119,7 +119,7 @@ Add health probes distinguishing CONFIGURED, ENABLED, HEALTHY, DEGRADED and FAIL
 - Authenticated Control Plane inspection: NOT PERFORMED.
 - Provider connectivity checks: NOT PERFORMED.
 - Render deployment: NOT PERFORMED.
-- Feature-branch automated test execution: VERIFIED by GitHub Actions runs #1208, #1216, #1228, #1239 and #1248; latest lifecycle snapshot passed run #1248.
+- Feature-branch automated test execution: VERIFIED by GitHub Actions runs #1208, #1216, #1228, #1239, #1248 and #1252; latest lifecycle UI snapshot passed run #1252.
 - FMCIA Core Registry: PARTIAL on feature branch — read-only static loader/API/UI implemented; no dynamic registration, core activation, capability execution or production verification.
 - Independent production status of RIMA, OLAMAQ and LAMINARIA: NOT VERIFIED.
 
@@ -130,7 +130,7 @@ This feature branch now includes documentation, declarative manifests, a read-on
 
 ## 8. Latest branch verification
 
-The FMCIA registry/policy/bridge/topology and 12-manifest catalogue passed GitHub Actions run #1208 (18 FMCIA tests, 25 repository checks, isolated image build and app/PostgreSQL smoke stack). The runtime-state schema passed run #1216 (23 FMCIA tests, 25 repository checks and the same isolated smoke sequence). The Ed25519 signer/verifier passed run #1228: **32 FMCIA tests passed, 0 failed**. The trusted-key core/environment/capability scope and revocation extension passed run #1239: **35 FMCIA tests passed, 0 failed**. The latest lifecycle state-machine extension passed run #1248: **44 FMCIA tests passed, 0 failed; 25 repository checks passed, 0 failed; isolated PAY LAB image build and application/PostgreSQL smoke stack completed successfully.** LUXIMMO checks passed in run #234. Temporary validation PRs #236–#240 were closed after their checks, their trigger files were removed, and none was merged. Run #1248 tested the feature snapshot represented by commit `660eab8` plus a temporary docs-only trigger file. The current feature branch adds only subsequent documentation and PR-description updates.
+The FMCIA registry/policy/bridge/topology and 12-manifest catalogue passed GitHub Actions run #1208 (18 FMCIA tests, 25 repository checks, isolated image build and app/PostgreSQL smoke stack). The runtime-state schema passed run #1216 (23 FMCIA tests, 25 repository checks and the same isolated smoke sequence). The Ed25519 signer/verifier passed run #1228: **32 FMCIA tests passed, 0 failed**. The trusted-key core/environment/capability scope and revocation extension passed run #1239: **35 FMCIA tests passed, 0 failed**. The lifecycle state machine passed run #1248: **44 FMCIA tests passed, 0 failed**. The latest lifecycle authority UI and its read-only assertions passed run #1252: **44 FMCIA tests passed, 0 failed; 25 repository checks passed, 0 failed; isolated PAY LAB image build and application/PostgreSQL smoke stack completed successfully.** LUXIMMO checks passed in run #238. Temporary validation PRs #236–#241 were closed after their checks, their trigger files were removed, and none was merged. Run #1252 tested the feature snapshot represented by commit `4e2c23d` plus a temporary docs-only trigger file. The current feature branch adds only subsequent documentation and PR-description updates.
 
 
 ## 9. Product-domain core proposals
