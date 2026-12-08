@@ -3733,8 +3733,10 @@ function renderWindowContent(winId) {
     body.innerHTML = `<div id="${cid}" class="w-full h-full min-h-[110px] rounded bg-black/40"></div>`;
     setTimeout(() => initEmbeddedMini3DViewer(cid), 0);
   } else if (win.connectType === 'article') {
-    const top = Feeds.items[0] || PREVIEW_SNAPSHOT[0];
-    body.innerHTML = `<div class="text-[10px] space-y-1"><div class="text-[var(--fui-orange)] font-bold">${esc(top.source)}</div><div class="font-bold">${esc(top.title)}</div><p class="text-fuiMuted">${esc(top.description)}</p></div>`;
+    const top = Feeds.items[0];
+    body.innerHTML = top
+      ? `<div class="text-[10px] space-y-1"><div class="text-[var(--fui-orange)] font-bold">${esc(top.source)}</div><div class="font-bold">${esc(top.title)}</div><p class="text-fuiMuted">${esc(top.description)}</p></div>`
+      : '<div class="text-[10px] text-fuiMuted">NO CURRENT PUBLISHER ITEM · WAITING FOR LIVE RSS</div>';
   } else if (win.connectType === 'audio') {
     body.innerHTML = `<div class="text-[10px] space-y-1.5"><div class="font-bold text-[var(--fui-cyan)]">📻 Synth Radio CH-${UNIFIED_STATE.radioChannel}</div><button onclick="toggleAmbientRadio()" class="px-2.5 py-1 rounded bg-[var(--fui-orange)] text-black font-bold text-[9px]">${UNIFIED_STATE.radioPlaying ? 'STOP' : 'PLAY SYNTH'}</button></div>`;
   } else {
@@ -3911,43 +3913,63 @@ const SecurityShield = {
 
 const Feeds = {
   sources: store.get('sources', DEFAULT_SOURCES),
-  items: PREVIEW_SNAPSHOT.slice(),
+  items: [],
   active: 'all',
   init() {
     this.renderSources(new Set());
     this.renderTicker();
     this.renderArticles();
     this.load();
+    if (!this.refreshTimer) this.refreshTimer = setInterval(() => { if (!document.hidden) this.load(); }, 10 * 60 * 1000);
+    if (!this.visibilityRefreshBound) { document.addEventListener('visibilitychange', () => { if (!document.hidden) this.load(); }); this.visibilityRefreshBound = true; }
   },
   async load() {
     const upd = $('#feed-updated');
-    if (upd) upd.textContent = 'Syncing feeds…';
-    let all = [];
+    if (upd) upd.textContent = 'Syncing live publisher feeds…';
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const now = Date.now() + 5 * 60 * 1000;
     const results = await Promise.allSettled(this.sources.map(async src => {
-      const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url));
+      const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url);
+      const r = await fetch(endpoint, { cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      return (Array.isArray(data.items) ? data.items : []).slice(0, 5).map(it => ({
-        title: (it.title || 'Dispatch').trim(),
-        description: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
-        link: it.link || '',
-        date: it.pubDate || new Date().toISOString(),
-        author: it.author || '',
-        sourceFeed: src.url,
-        image: it.thumbnail || (it.enclosure && it.enclosure.link) || '',
-        source: src.name,
-        category: src.category || 'world'
-      }));
+      if (data.status && data.status !== 'ok') throw new Error(data.message || 'Feed conversion failed');
+      return (Array.isArray(data.items) ? data.items : []).map(it => {
+        const date = it.pubDate || it.date || '';
+        return {
+          title: (it.title || 'Untitled source item').trim(),
+          description: (it.description || it.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420),
+          link: it.link || '',
+          date,
+          author: it.author || '',
+          sourceFeed: src.url,
+          image: it.thumbnail || (it.enclosure && it.enclosure.link) || '',
+          source: src.name,
+          category: src.category || 'world'
+        };
+      }).filter(item => {
+        const published = Date.parse(item.date);
+        return item.title && Number.isFinite(published) && published >= cutoff && published <= now;
+      });
     }));
     const live = new Set();
+    const unique = new Map();
     results.forEach((res, idx) => {
-      if (res.status === 'fulfilled' && res.value.length) { all.push(...res.value); live.add(this.sources[idx].id); }
+      if (res.status !== 'fulfilled') return;
+      if (res.value.length) live.add(this.sources[idx].id);
+      res.value.forEach(item => {
+        const key = item.link ? item.link.split('#')[0].replace(/\/$/, '') : item.title.toLowerCase().replace(/\s+/g, ' ');
+        if (!unique.has(key)) unique.set(key, item);
+      });
     });
-    if (all.length) {
-      this.items = all.sort((a, b) => new Date(b.date) - new Date(a.date));
-      if (upd) upd.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    } else if (upd) {
-      upd.textContent = 'Verified snapshot active';
+    const all = [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 60);
+    this.items = all;
+    if (upd) {
+      const failed = results.filter(x => x.status === 'rejected').length;
+      upd.textContent = all.length
+        ? 'Live update ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + all.length + ' recent items · 7-day window'
+        : 'NO RECENT LIVE ITEMS · DEMO SNAPSHOT DISABLED';
+      if (failed) upd.textContent += ' · ' + failed + ' source(s) unavailable';
     }
     this.renderSources(live);
     this.renderTicker();
@@ -3956,17 +3978,22 @@ const Feeds = {
   renderSources(liveSet) {
     const el = $('#source-list'); const cnt = $('#source-count');
     if (cnt) cnt.textContent = `${liveSet.size}/${this.sources.length} FEEDS LIVE`;
-    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● FEED LIVE':'○ CACHED'}</span></div>`).join('');
+    if (el) el.innerHTML = this.sources.map(s => `<div class="source-row"><span>${esc(s.name)}</span><span class="${liveSet.has(s.id)?'source-ok':'source-off'}">${liveSet.has(s.id)?'● RECENT ITEMS':'○ NO RECENT DATA'}</span></div>`).join('');
   },
   renderTicker() {
     const tr = $('#ticker-track'); if (!tr) return;
     const html = this.items.slice(0, 8).map(it => `<a href="#article" data-story-index="${this.items.indexOf(it)}">[${esc(it.source)}] ${esc(it.title)}</a>`).join('');
-    tr.innerHTML = html + html;
+    tr.innerHTML = html ? html + html : '<span>NO CURRENT PUBLISHER ITEMS · WAITING FOR A FRESH RSS UPDATE</span>';
   },
   renderArticles() {
     const pool = this.active === 'all' ? this.items : this.items.filter(x => x.category === this.active);
     const list = pool.length ? pool : this.items;
     const feat = $('#featured'); const grid = $('#article-grid');
+    if (!list.length) {
+      if (feat) feat.innerHTML = '<div class="featured-copy"><span class="source-tag">LIVE NEWS MONITOR</span><h3>No recent publisher items</h3><p>Live RSS sources are checked continuously. Older, undated and demo records are not shown as current news.</p></div>';
+      if (grid) grid.innerHTML = '';
+      return;
+    }
     if (feat && list[0]) {
       const top = list[0], storyIndex = this.items.indexOf(top);
       feat.innerHTML = `${top.image ? `<img class="featured-image" src="${esc(safeUrl(top.image))}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="featured-image"></div>'}
@@ -5556,7 +5583,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (fb) fb.textContent = r.ok ? '✓ Feed gateway reachable · trampillera.com snapshot mode OK' : 'Gateway error ' + r.status;
       showToast(r.ok ? 'API / feed gateway OK' : 'Gateway issue');
     } catch (_) {
-      if (fb) fb.textContent = 'Unreachable (offline / CORS) · using verified snapshot';
+      if (fb) fb.textContent = 'Unreachable (offline / CORS) · live feed unavailable; demo snapshot disabled';
       showToast('Gateway unreachable — snapshot mode');
     }
   });

@@ -728,7 +728,7 @@ function plainText(value){const doc=new DOMParser().parseFromString(String(value
 function buildArticleUrl(data){const p=new URLSearchParams();Object.entries(data||{}).forEach(([k,v])=>{if(v)p.set(k,String(v).slice(0,k==="summary"?12000:1600))});return "/article/?"+p.toString()}
 function renderFeed(id,items){
  const host=document.getElementById("feed-"+id);if(!host)return;host.replaceChildren();
- if(!items||!items.length){const p=document.createElement("div");p.className="feed-loading";p.textContent="No headlines returned. Open the publisher RSS page to inspect the source.";host.append(p);return}
+ if(!items||!items.length){const p=document.createElement("div");p.className="feed-loading";p.textContent="No dated publisher items in the last 7 days. Older and undated records are hidden from the current-news stream.";host.append(p);return}
  items.slice(0,5).forEach(item=>{
   const row=document.createElement("article");row.className="feed-story";
   const link=document.createElement("a");link.href=buildArticleUrl({title:item.title||"Untitled source item",summary:plainText(item.content||item.description||""),source:item.author||feedLabel(id),sourceUrl:item.link,feedUrl:sourceFeeds.find(x=>x.id===id)?.url||"",date:item.pubDate||"",image:item.thumbnail||item.enclosure?.link||item.enclosure?.url||item.image||"",category:feedLabel(id)});link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";
@@ -740,30 +740,46 @@ function renderFeed(id,items){
   row.append(link,summary,meta,dossier);host.append(row);
  });
 }
+function recentUniqueItems(items){
+ const cutoff=Date.now()-7*24*60*60*1000,now=Date.now()+5*60*1000,unique=new Map();
+ (Array.isArray(items)?items:[]).forEach(item=>{
+  const published=Date.parse(item.pubDate||item.date||"");
+  const title=String(item.title||"").trim();
+  if(!title||!Number.isFinite(published)||published<cutoff||published>now)return;
+  const link=safeHttps(item.link||"");
+  const key=link!=="#"?link.split("#")[0]:title.toLowerCase();
+  if(!unique.has(key))unique.set(key,item);
+ });
+ return [...unique.values()].sort((a,b)=>Date.parse(b.pubDate||b.date)-Date.parse(a.pubDate||a.date)).slice(0,8);
+}
 async function loadFeed(feed,force=false){
  const host=document.getElementById("feed-"+feed.id);if(!host)return;
  const cacheKey="dil_feed_"+feed.id;let cached=null;
  try{cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null")}catch(e){}
- if(!force&&cached&&Date.now()-cached.time<900000){renderFeed(feed.id,cached.items);return "cached"}
+ if(!force&&cached&&Date.now()-cached.time<900000){renderFeed(feed.id,recentUniqueItems(cached.items));return "cached"}
  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url);
- const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+ const response=await fetch(endpoint,{cache:"no-store",headers:{Accept:"application/json"}});
  if(!response.ok)throw new Error("HTTP "+response.status);
  const payload=await response.json();
  if(payload.status!=="ok"||!Array.isArray(payload.items))throw new Error(payload.message||"Feed conversion unavailable");
- try{sessionStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),items:payload.items.slice(0,8)}))}catch(e){}
- renderFeed(feed.id,payload.items);return "live";
+ const recent=recentUniqueItems(payload.items);
+ try{sessionStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),items:recent}))}catch(e){}
+ renderFeed(feed.id,recent);return "live";
 }
 async function refreshNewsFeeds(force=false){
- const status=document.getElementById("feedStatus");if(status)status.textContent="UPDATING SOURCE NETWORK";
+ const status=document.getElementById("feedStatus");if(status)status.textContent="UPDATING LIVE SOURCE NETWORK";
  const outcomes=await Promise.allSettled(sourceFeeds.map(feed=>loadFeed(feed,force)));
  const ok=outcomes.filter(x=>x.status==="fulfilled").length;
- if(status)status.textContent=ok+"/"+sourceFeeds.length+" SOURCE FEEDS AVAILABLE";
+ const live=outcomes.filter(x=>x.status==="fulfilled"&&x.value==="live").length;
+ if(status)status.textContent=ok+"/"+sourceFeeds.length+" SOURCE FEEDS AVAILABLE · "+live+" LIVE FETCHED";
  const failed=outcomes.filter(x=>x.status==="rejected");
- failed.forEach((x,i)=>{const feed=sourceFeeds[outcomes.findIndex(y=>y===x)];const host=document.getElementById("feed-"+feed.id);if(host){host.replaceChildren();const msg=document.createElement("div");msg.className="feed-loading";msg.textContent="Feed temporarily unavailable. Use RSS SOURCE above to open publisher feed.";host.append(msg)}});
- const ticker=document.getElementById("tickertext");if(ticker)ticker.textContent=ok+" of "+sourceFeeds.length+" publisher feeds available. Headlines are source material and require human editorial verification.";
+ failed.forEach(x=>{const index=outcomes.indexOf(x),feed=sourceFeeds[index],host=document.getElementById("feed-"+feed.id);if(host){host.replaceChildren();const msg=document.createElement("div");msg.className="feed-loading";msg.textContent="Feed temporarily unavailable. No current result is being fabricated; open the publisher RSS page to inspect the source.";host.append(msg)}});
+ const ticker=document.getElementById("tickertext");if(ticker)ticker.textContent=ok+" of "+sourceFeeds.length+" publisher feeds responded; "+live+" were freshly fetched. Only items published within the last 7 days are displayed. Headlines remain unverified source material pending human editorial review.";
 }
 document.getElementById("refreshFeeds")?.addEventListener("click",()=>refreshNewsFeeds(true));
-refreshNewsFeeds(false);
+refreshNewsFeeds(true);
+if(!window.__dilNewsRefreshTimer)window.__dilNewsRefreshTimer=setInterval(()=>{if(!document.hidden)refreshNewsFeeds(true)},10*60*1000);
+if(!window.__dilNewsVisibilityBound){document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNewsFeeds(true)});window.__dilNewsVisibilityBound=true;}
 
 /* Read-only connection to the shared Classic Portal API. This endpoint exposes only
    VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
