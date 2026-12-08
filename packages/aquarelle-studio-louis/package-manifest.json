@@ -1,0 +1,368 @@
+{
+  "product": "AQUARELLE STUDIO — LOUIS",
+  "edition": "THE SUN KING OF CINEMA",
+  "packageVersion": "0.1.0-source-bundle",
+  "sourceRepository": "trampillera-mona/trampillera",
+  "sourceBranch": "feat/aquarelle-studio-louis-release-docs",
+  "sourceCommit": "b0d2770081df14783ab9e5e18e9bad0a7ab7f8ec",
+  "packageBranch": "release/aquarelle-studio-louis-complete-package",
+  "status": "SOURCE_BUNDLE_ASSEMBLED_RUNTIME_NOT_CERTIFIED",
+  "architecture": {
+    "orchestrator": "JARVISER CORE",
+    "creativeDirector": "LOUIS",
+    "localExecution": "OLAMAQ",
+    "studio": "AQUARELLE"
+  },
+  "modules": [
+    "IDEA & SCRIPT",
+    "CHARACTERS & WORLDS",
+    "STORYBOARD & SHOT LIST",
+    "IMAGE & VIDEO GENERATION",
+    "EDIT & FUSION",
+    "COLOR & PHOTO",
+    "FAIRLIGHT",
+    "DELIVER & DISTRIBUTION",
+    "LOUIS DIRECTOR",
+    "VISUAL CONTINUITY ENGINE",
+    "PRODUCTION INTELLIGENCE"
+  ],
+  "includedSourceFiles": [
+    {
+      "originalPath": ".github/workflows/aquarelle-character-performance.yml",
+      "packagedPath": "source/.github/workflows/aquarelle-character-performance.yml",
+      "blobSha": "754644186aca16809e164f8716aad0005cd77001",
+      "size": 1990
+    },
+    {
+      "originalPath": ".github/workflows/aquarelle-generation-combination-lab.yml",
+      "packagedPath": "source/.github/workflows/aquarelle-generation-combination-lab.yml",
+      "blobSha": "cdf9866d3779a57acb223f10508c28deedb7b199",
+      "size": 948
+    },
+    {
+      "originalPath": ".github/workflows/aquarelle-scene-studio.yml",
+      "packagedPath": "source/.github/workflows/aquarelle-scene-studio.yml",
+      "blobSha": "2f65d9e268cbcee3feab3a1cc3cbedd78d10a4db",
+      "size": 863
+    },
+    {
+      "originalPath": ".github/workflows/aquarelle-sdt5d-check.yml",
+      "packagedPath": "source/.github/workflows/aquarelle-sdt5d-check.yml",
+      "blobSha": "a8bac13cf085e62e5eebd48c6444cbb92e343707",
+      "size": 1130
+    },
+    {
+      "originalPath": "app/aquarelle/repository.js",
+      "packagedPath": "source/app/aquarelle/repository.js",
+      "blobSha": "b1aea79a7308f2887028e0a451929b066194624c",
+      "size": 6844
+    },
+    {
+      "originalPath": "app/jarviser-architect-service/aquarelle-cloudflare-image-router.js",
+      "packagedPath": "source/app/jarviser-architect-service/aquarelle-cloudflare-image-router.js",
+      "blobSha": "83ee1935e39dfe1cf70b9f6adaaac13b3e546c90",
+      "size": 5090
+    },
+    {
+      "originalPath": "app/jarviser-architect-service/aquarelle-generation-router.js",
+      "packagedPath": "source/app/jarviser-architect-service/aquarelle-generation-router.js",
+      "blobSha": "22b8c442141c31d00fd2e6ce02207cd4adcd6a27",
+      "size": 9541
+    },
+    {
+      "originalPath": "app/jarviser-architect-service/aquarelle-scene-studio-router.js",
+      "packagedPath": "source/app/jarviser-architect-service/aquarelle-scene-studio-router.js",
+      "blobSha": "da72cab8db3038f325dc0853120da6fb17f4b5c3",
+      "size": 496
+    },
+    {
+      "originalPath": "app/public/aquarelle/character-dna.js",
+      "packagedPath": "source/app/public/aquarelle/character-dna.js",
+      "blobSha": "9141a44ad29189d80f41829e334638740fc70cf4",
+      "size": 7055
+    },
+    {
+      "originalPath": "app/public/aquarelle/character-performance-lipsync.js",
+      "packagedPath": "source/app/public/aquarelle/character-performance-lipsync.js",
+      "blobSha": "488f47237ce1e65290f210a89e3e7e4e4190b764",
+      "size": 858
+    },
+    {
+      "originalPath": "app/public/aquarelle/generation-combination-engine.js",
+      "packagedPath": "source/app/public/aquarelle/generation-combination-engine.js",
+      "blobSha": "fba6af01c6de311e7f7bb3f19958dcc838cf7d5f",
+      "size": 13639
+    },
+    {
+      "originalPath": "app/public/aquarelle/generation-studio.js",
+      "packagedPath": "source/app/public/aquarelle/generation-studio.js",
+      "blobSha": "ffeb88a233600a6f30c8931b0e39daf54350f95e",
+      "size": 8980
+    },
+    {
+      "originalPath": "app/public/aquarelle/index.html",
+      "packagedPath": "source/app/public/aquarelle/index.html",
+      "blobSha": "d22fdb1818c6a9fa01dc6068a80ebd78530b2b2b",
+      "size": 116704
+    },
+    {
+      "originalPath": "app/public/aquarelle/media-vault.js",
+      "packagedPath": "source/app/public/aquarelle/media-vault.js",
+      "blobSha": "3a4a2a997401696b32c23df1a00b9e0f5fdd2478",
+      "size": 8789
+    },
+    {
+      "originalPath": "app/public/aquarelle/production-desk.js",
+      "packagedPath": "source/app/public/aquarelle/production-desk.js",
+      "blobSha": "15eef3eae5a6c6a40889bfb685181a5e0a6d36ae",
+      "size": 7897
+    },
+    {
+      "originalPath": "app/public/aquarelle/provider-research-catalog.json",
+      "packagedPath": "source/app/public/aquarelle/provider-research-catalog.json",
+      "blobSha": "c2d597ed51e7c978fe321045ca609b6743c9fad7",
+      "size": 11125
+    },
+    {
+      "originalPath": "app/public/aquarelle/registry/contribution.schema.json",
+      "packagedPath": "source/app/public/aquarelle/registry/contribution.schema.json",
+      "blobSha": "371fcae0de181ac4dde464f7bc440d917cf16ee5",
+      "size": 2267
+    },
+    {
+      "originalPath": "app/public/aquarelle/registry/exchange-offer.schema.json",
+      "packagedPath": "source/app/public/aquarelle/registry/exchange-offer.schema.json",
+      "blobSha": "264ee60972bac72081c2caf5c7cc9af32fdba703",
+      "size": 2399
+    },
+    {
+      "originalPath": "app/public/aquarelle/registry/resource-unit.schema.json",
+      "packagedPath": "source/app/public/aquarelle/registry/resource-unit.schema.json",
+      "blobSha": "930b2c73d93bca194ce0e6e2a9bc1674f445b393",
+      "size": 1430
+    },
+    {
+      "originalPath": "app/public/aquarelle/registry/settlement.schema.json",
+      "packagedPath": "source/app/public/aquarelle/registry/settlement.schema.json",
+      "blobSha": "6f432496a0f8d515dd5e8fc161609269846d8d22",
+      "size": 1772
+    },
+    {
+      "originalPath": "app/public/aquarelle/resource-exchange.html",
+      "packagedPath": "source/app/public/aquarelle/resource-exchange.html",
+      "blobSha": "bd1bbf93138bfdc320d22e7605b859361ad68ed5",
+      "size": 7136
+    },
+    {
+      "originalPath": "app/public/aquarelle/scene-generation-studio.js",
+      "packagedPath": "source/app/public/aquarelle/scene-generation-studio.js",
+      "blobSha": "3a7e9c46531ca645472a218f6300091a75e744eb",
+      "size": 3143
+    },
+    {
+      "originalPath": "app/public/aquarelle/video-studio.js",
+      "packagedPath": "source/app/public/aquarelle/video-studio.js",
+      "blobSha": "107e8513450b68e111f568735f5524458bad8412",
+      "size": 21269
+    },
+    {
+      "originalPath": "app/public/aquarelle/workspace-manager.js",
+      "packagedPath": "source/app/public/aquarelle/workspace-manager.js",
+      "blobSha": "de5ee218cba7fedd531f6f76930c5417b374bd9d",
+      "size": 10490
+    },
+    {
+      "originalPath": "app/tests/aquarelle-cloudflare-image-router.test.js",
+      "packagedPath": "source/app/tests/aquarelle-cloudflare-image-router.test.js",
+      "blobSha": "888e96c6b6308f564bdcbdc5332f9e6c41fd79b0",
+      "size": 4674
+    },
+    {
+      "originalPath": "app/tests/aquarelle-generation-combination.test.js",
+      "packagedPath": "source/app/tests/aquarelle-generation-combination.test.js",
+      "blobSha": "d0d35b909ed3491d20cddcd7da6e923f4753d607",
+      "size": 5733
+    },
+    {
+      "originalPath": "app/tests/aquarelle-repository.test.js",
+      "packagedPath": "source/app/tests/aquarelle-repository.test.js",
+      "blobSha": "6d1c93dd205682f0522034471a0154eef485fe7d",
+      "size": 4028
+    },
+    {
+      "originalPath": "app/tests/aquarelle-tee-contracts.test.js",
+      "packagedPath": "source/app/tests/aquarelle-tee-contracts.test.js",
+      "blobSha": "89c519266c0b72962c927357cde090557eeb4e53",
+      "size": 2577
+    },
+    {
+      "originalPath": "docs/aquarelle-provider-research-2026-12-07.md",
+      "packagedPath": "source/docs/aquarelle-provider-research-2026-12-07.md",
+      "blobSha": "4f9585ae30293e9ed4796fb528b15b216469051b",
+      "size": 7968
+    },
+    {
+      "originalPath": "docs/aquarelle/cloudflare-workers-ai-image-adapter-v1.md",
+      "packagedPath": "source/docs/aquarelle/cloudflare-workers-ai-image-adapter-v1.md",
+      "blobSha": "dd0e7823c707a394e39cf1be7942937adeaee428",
+      "size": 2762
+    },
+    {
+      "originalPath": "docs/aquarelle/phase1-audit-2026-12-07.md",
+      "packagedPath": "source/docs/aquarelle/phase1-audit-2026-12-07.md",
+      "blobSha": "dea48c919f607ecce61bff7e53d038120cb08100",
+      "size": 10192
+    },
+    {
+      "originalPath": "docs/aquarelle/registry-contracts-v1-design.md",
+      "packagedPath": "source/docs/aquarelle/registry-contracts-v1-design.md",
+      "blobSha": "8e6c2a74a3f80d623e534d7962bba0e5fc6a576f",
+      "size": 5354
+    },
+    {
+      "originalPath": "docs/aquarelle/render-repository-test-mode.md",
+      "packagedPath": "source/docs/aquarelle/render-repository-test-mode.md",
+      "blobSha": "cbb0a8440b6e8e947b3492c6d771c3cf25659b33",
+      "size": 987
+    },
+    {
+      "originalPath": "docs/aquarelle/tee-resource-exchange-v1.md",
+      "packagedPath": "source/docs/aquarelle/tee-resource-exchange-v1.md",
+      "blobSha": "2bdc69c84dcba7f1ff86185b998639b2fa875a35",
+      "size": 2929
+    },
+    {
+      "originalPath": "docs/architecture/scene-studio/TRAMPILLERA_SCENE_STUDIO_IMPLEMENTATION_BOUNDARY_v0.1.md",
+      "packagedPath": "source/docs/architecture/scene-studio/TRAMPILLERA_SCENE_STUDIO_IMPLEMENTATION_BOUNDARY_v0.1.md",
+      "blobSha": "753f3e4f3554b5b337b0ab3091d67d3dbaca3060",
+      "size": 3244
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/CHARACTER-PERFORMANCE-LIP-SYNC.md",
+      "packagedPath": "source/docs/platform/aquarelle/CHARACTER-PERFORMANCE-LIP-SYNC.md",
+      "blobSha": "3f9d1abe4776ad51c9244f0095093735874b2cda",
+      "size": 3235
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/CLIENT-MEDIA-ARCHITECTURE.md",
+      "packagedPath": "source/docs/platform/aquarelle/CLIENT-MEDIA-ARCHITECTURE.md",
+      "blobSha": "7cc32043562fd257f8211c9d91c696e5d286d755",
+      "size": 13734
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/GENERATION-PREFLIGHT.md",
+      "packagedPath": "source/docs/platform/aquarelle/GENERATION-PREFLIGHT.md",
+      "blobSha": "542a80db96ab38f20796816af6e67e64110780a2",
+      "size": 4471
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/SCENE-GENERATION-STUDIO.md",
+      "packagedPath": "source/docs/platform/aquarelle/SCENE-GENERATION-STUDIO.md",
+      "blobSha": "c8b4eaa0d69fcf221077b1e2be129891d25559c5",
+      "size": 2168
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/SDT5D-GENERATIVE-STUDIO-1.0.md",
+      "packagedPath": "source/docs/platform/aquarelle/SDT5D-GENERATIVE-STUDIO-1.0.md",
+      "blobSha": "31ed4b0540ca1ae139c448c8211e478668e40b88",
+      "size": 5752
+    },
+    {
+      "originalPath": "docs/platform/aquarelle/WORKSPACE-MANAGER-1.0.md",
+      "packagedPath": "source/docs/platform/aquarelle/WORKSPACE-MANAGER-1.0.md",
+      "blobSha": "80bd7b08a042d61ab90f2c5d795713ed1e9bb17e",
+      "size": 2321
+    },
+    {
+      "originalPath": "docs/products/aquarelle/ARCHITECTURE.md",
+      "packagedPath": "source/docs/products/aquarelle/ARCHITECTURE.md",
+      "blobSha": "e66211336adaef07a9092679063279770d7b228f",
+      "size": 5755
+    },
+    {
+      "originalPath": "docs/products/aquarelle/ATELJE_RENDER_INTEGRATION.md",
+      "packagedPath": "source/docs/products/aquarelle/ATELJE_RENDER_INTEGRATION.md",
+      "blobSha": "c62eac3036368dc046ec4d36786beb666b0522eb",
+      "size": 2223
+    },
+    {
+      "originalPath": "docs/products/aquarelle/FEATURE_STATUS.md",
+      "packagedPath": "source/docs/products/aquarelle/FEATURE_STATUS.md",
+      "blobSha": "7ae183bcb133e3ff6efdfc315c4d0fc70ad18f40",
+      "size": 10024
+    },
+    {
+      "originalPath": "docs/products/aquarelle/INITIAL_AUDIT_2026-12-07.md",
+      "packagedPath": "source/docs/products/aquarelle/INITIAL_AUDIT_2026-12-07.md",
+      "blobSha": "18dee5d0072a2bba8b670f26eed46858a70bb3ac",
+      "size": 4288
+    },
+    {
+      "originalPath": "docs/products/aquarelle/INTEGRATION.md",
+      "packagedPath": "source/docs/products/aquarelle/INTEGRATION.md",
+      "blobSha": "6b4b8bf95d5e47fa0c5d475601a6ad7acaa363cc",
+      "size": 2645
+    },
+    {
+      "originalPath": "docs/products/aquarelle/LOUIS_DIRECTOR.md",
+      "packagedPath": "source/docs/products/aquarelle/LOUIS_DIRECTOR.md",
+      "blobSha": "96a806bd6302d6acf9f14feca3e950c6801a3d51",
+      "size": 3334
+    },
+    {
+      "originalPath": "docs/products/aquarelle/LOUIS_PRODUCT_PASSPORT.md",
+      "packagedPath": "source/docs/products/aquarelle/LOUIS_PRODUCT_PASSPORT.md",
+      "blobSha": "8dc9d13e09b1dd5fd82ad5de3fa92cf47ed447d0",
+      "size": 8594
+    },
+    {
+      "originalPath": "docs/products/aquarelle/MEDIA_PIPELINE.md",
+      "packagedPath": "source/docs/products/aquarelle/MEDIA_PIPELINE.md",
+      "blobSha": "ad246fadfd120988840dd4469131b771223ee6bf",
+      "size": 5448
+    },
+    {
+      "originalPath": "docs/products/aquarelle/PRODUCT_SPEC.md",
+      "packagedPath": "source/docs/products/aquarelle/PRODUCT_SPEC.md",
+      "blobSha": "8ade319946baa40b8ad868028f92369f180bcd3f",
+      "size": 11112
+    },
+    {
+      "originalPath": "docs/products/aquarelle/PROJECT_DATA_MODEL.md",
+      "packagedPath": "source/docs/products/aquarelle/PROJECT_DATA_MODEL.md",
+      "blobSha": "38359c01575b4ae6c49009f55571871cbb0059ef",
+      "size": 6136
+    },
+    {
+      "originalPath": "docs/products/aquarelle/README.md",
+      "packagedPath": "source/docs/products/aquarelle/README.md",
+      "blobSha": "5a3eee6f0f050faed8f6a319805be1b5f29ba093",
+      "size": 2384
+    },
+    {
+      "originalPath": "docs/products/aquarelle/ROADMAP.md",
+      "packagedPath": "source/docs/products/aquarelle/ROADMAP.md",
+      "blobSha": "3dd8b14f6e4cb02fc5886bb1bc839748832e8be6",
+      "size": 3813
+    },
+    {
+      "originalPath": "docs/products/aquarelle/SECURITY_AND_RIGHTS.md",
+      "packagedPath": "source/docs/products/aquarelle/SECURITY_AND_RIGHTS.md",
+      "blobSha": "fab9535777678dd258a76a796b13801c43ccae5a",
+      "size": 2943
+    },
+    {
+      "originalPath": "scripts/check-aquarelle-scene-studio.mjs",
+      "packagedPath": "source/scripts/check-aquarelle-scene-studio.mjs",
+      "blobSha": "ef81cdcb7187f2cc2a8c54d2ebad57136c5b5ef1",
+      "size": 2385
+    }
+  ],
+  "constraints": [
+    "local-first OLAMAQ execution",
+    "no assistant API dependency",
+    "no paid external providers enabled by default",
+    "no production TRAMPILLERA service changes"
+  ],
+  "verification": "Source inventory only. Runtime, provider, render and end-to-end capability status must be verified separately."
+}

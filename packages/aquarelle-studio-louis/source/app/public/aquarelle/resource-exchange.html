@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1ff"><title>AQUARELLE — Resource Exchange</title>
+<style>
+:root{color-scheme:light;--ink:#29243a;--muted:#777187;--line:#e8e2f0;--violet:#7354a6;--lav:#f1ebfa;--mint:#e8f5ef;--amber:#fff3df;--paper:#fff;--bg:#f8f6fb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f8f6fb,#f1f6fb);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-size:12px;letter-spacing:.16em;color:var(--violet);font-weight:800}.nav a{color:var(--violet);text-decoration:none;font-weight:650}.hero{padding:34px 0 24px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--violet);font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-.045em;margin:10px 0}.hero p{max-width:720px;color:var(--muted);font-size:17px}.notice{border:1px solid #e5d9f3;background:#fbf8ff;border-radius:16px;padding:14px 16px;color:#5d4a78}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #39245d08}.card h2{font-size:15px;margin:0 0 8px}.metric{font-size:29px;font-weight:750;letter-spacing:-.04em}.sub{font-size:12px;color:var(--muted)}.section{margin-top:28px}.section h2{font-size:21px;letter-spacing:-.025em}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:112px}.step b{display:block;margin-bottom:6px}.step small{color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:4px 9px;background:var(--lav);color:#60458a;font-size:11px;font-weight:750}.pill.amber{background:var(--amber);color:#8b5d17}.pill.mint{background:var(--mint);color:#35664c}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#fbfaff}tr:last-child td{border-bottom:0}.guard{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.guard .card{box-shadow:none}.guard p{margin:6px 0 0;color:var(--muted);font-size:13px}.foot{margin-top:30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{padding:20px 14px 48px}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.guard{grid-template-columns:1fr}.step{min-height:0}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">TRAMPILLERA MEDIA / AQUARELLE STUDIO</div><div class="sub">LOUIS · The Sun King of Cinema</div></div><div class="nav"><a href="./">← Back to Studio</a></div></header>
+<section class="hero"><div class="eyebrow">TEE · TRAMPILLERA ECONOMIC ENGINE</div><h1>Resource Exchange</h1><p>Make production contributions visible, verifiable and exchangeable. AQUARELLE tracks what a participant provides, what the network accepts and what reciprocal resource is actually delivered.</p></section>
+<div class="notice"><b>Prototype / design state.</b> This page is an architecture preview, not a live ledger or marketplace. No balances are issued, no offers are accepted, no jobs are dispatched and no payments are made.</div>
+<section class="grid">
+<article class="card"><h2>Contribution Ledger</h2><div class="metric">Append-only</div><div class="sub">Evidence-backed records; corrections use reversal entries.</div></article>
+<article class="card"><h2>Resource Units</h2><div class="metric">Non-cash</div><div class="sub">Internal accounting units; no fixed universal exchange rate.</div></article>
+<article class="card"><h2>TOCE Exchange</h2><div class="metric">Consent-first</div><div class="sub">Discovery and dispatch remain separate permission gates.</div></article>
+</section>
+<section class="section"><h2>How the exchange cycle works</h2><div class="flow">
+<div class="step"><b>01 · Contribute</b><small>Compute, storage, media, research or network capacity.</small></div>
+<div class="step"><b>02 · Verify</b><small>Identity, evidence, quality, rights and actual delivery.</small></div>
+<div class="step"><b>03 · Credit</b><small>Issue internal RU only after acceptance.</small></div>
+<div class="step"><b>04 · Match</b><small>Agree on a specific reciprocal offer and its terms.</small></div>
+<div class="step"><b>05 · Settle</b><small>Release resource after both sides confirm delivery.</small></div>
+</div></section>
+<section class="section"><h2>Resource classes</h2><div class="tablewrap"><table><thead><tr><th>Class</th><th>Examples</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td>Compute</td><td>GPU/CPU time, memory, worker capacity</td><td>Node attestation, metering, job receipt</td></tr>
+<tr><td>Creative</td><td>Approved shots, sound, scene assets</td><td>Asset hash, rights and acceptance review</td></tr>
+<tr><td>Intelligence</td><td>Research, compatibility tests, benchmarks</td><td>Sources, reproducible method, review</td></tr>
+<tr><td>Data & Storage</td><td>Permitted datasets, storage and retention</td><td>Ownership, consent, checksum, usage log</td></tr>
+<tr><td>Network</td><td>Bandwidth, availability, node operations</td><td>Telemetry, uptime window, service receipt</td></tr>
+</tbody></table></div></section>
+<section class="section"><h2>Illustrative ledger entry</h2><div class="tablewrap"><table><tbody>
+<tr><th>Contribution</th><td>ctr-example-0001</td></tr><tr><th>Participant</th><td>trampillera-node-example</td></tr><tr><th>Resource</th><td>Compute · GPU seconds</td></tr><tr><th>Evidence</th><td>Execution receipt + benchmark + SHA-256</td></tr><tr><th>Valuation</th><td><span class="pill amber">Pending review</span></td></tr><tr><th>Exchange eligibility</th><td><span class="pill">Not eligible</span></td></tr>
+</tbody></table></div><div class="sub">All values above are illustrative placeholders, not real contributions or balances.</div></section>
+<section class="section"><h2>Economic safeguards</h2><div class="guard">
+<article class="card"><b>No double credit</b><p>Unique evidence and idempotency keys prevent duplicate contribution claims.</p></article>
+<article class="card"><b>No automatic debt</b><p>Credits do not create obligations until a bilateral exchange is accepted.</p></article>
+<article class="card"><b>No cash promise</b><p>RU are internal accounting units, not deposits, securities or redeemable money.</p></article>
+<article class="card"><b>Human approval</b><p>Paid routes, external uploads, voice cloning and dispatch require explicit authorization.</p></article>
+</div></section>
+<footer class="foot">AQUARELLE STUDIO · TRAMPILLERA RESOURCE EXCHANGE · NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.</footer>
+</main></body></html>

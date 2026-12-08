@@ -1,0 +1,249 @@
+{
+  "schema": "aquarelle.provider-research-catalog.v1",
+  "researchedAt": "2026-12-07",
+  "policy": {
+    "huggingFace": "EXCLUDED_BY_USER",
+    "paidProviders": "DISABLED_UNLESS_EXPLICIT_APPROVAL",
+    "externalJobs": "NOT_DISPATCHED",
+    "externalUploads": "NOT_ALLOWED_WITHOUT_EXPLICIT_APPROVAL",
+    "providerStatus": "RESEARCH_ONLY_UNTIL_LIVE_PROBE_AND_ARTIFACT_VERIFICATION",
+    "freeMeans": "No guaranteed unlimited capacity; quotas, queues, account checks and changing availability must be represented."
+  },
+  "candidates": [
+    {
+      "id": "wan22-ti2v-5b",
+      "type": "open_weights_video_model",
+      "provider": "Alibaba Wan",
+      "modality": [
+        "image_to_video",
+        "text_to_video"
+      ],
+      "officialCode": "https://github.com/Wan-Video/Wan2.2",
+      "weightsSource": "Official repository lists ModelScope as a model source; do not use Hugging Face",
+      "minVramGB": 24,
+      "output": "720p, 24fps",
+      "license": "Apache-2.0 per official model card; verify the downloaded ModelScope artifact contains the matching license/checksum before commercial use",
+      "cost": "SELF_HOSTED_COMPUTE_ONLY",
+      "status": "RESEARCH_CANDIDATE",
+      "priority": 1,
+      "notes": "First benchmark candidate. Official repo documents at least 24GB VRAM for TI2V-5B single-GPU inference and lists ModelScope download. Supports 720p/24fps. Run with --offload_model True --convert_model_dtype --t5_cpu."
+    },
+    {
+      "id": "hunyuanvideo15-i2v",
+      "type": "open_weights_video_model",
+      "provider": "Tencent Hunyuan",
+      "modality": [
+        "image_to_video",
+        "text_to_video"
+      ],
+      "officialCode": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "weightsSource": "Official checkpoint instructions require Hugging Face CLI for main DiT/VAE and gated vision encoder; ModelScope only hosts a separate Glyph-SDXL component",
+      "minVramGB": 14,
+      "output": "480p and 720p variants",
+      "license": "Tencent Hunyuan Community License; legal review required",
+      "cost": "SELF_HOSTED_COMPUTE_ONLY",
+      "status": "BLOCKED_HUGGING_FACE_DEPENDENCY",
+      "priority": 0,
+      "notes": "Do not route under user policy. Although Tencent's repo advertises 14GB minimum with offloading, its official checkpoint-download guide requires HF for primary weights and a gated HF vision encoder. Individual ModelScope side-component is not sufficient."
+    },
+    {
+      "id": "ltx25-av",
+      "type": "open_weights_audio_video_model",
+      "provider": "Lightricks",
+      "modality": [
+        "image_to_video",
+        "text_to_video",
+        "video_to_video",
+        "audio_video"
+      ],
+      "officialCode": "https://github.com/Lightricks/LTX-2",
+      "weightsSource": "Published weights currently hosted on Hugging Face; blocked under user policy until official non-HF mirror verified",
+      "minVramGB": 32,
+      "output": "Multi-shot video with synchronized audio; standard config recommends 80GB",
+      "license": "LTX-2.x Community License; revenue threshold and fine-tune transfer clauses apply",
+      "cost": "SELF_HOSTED_COMPUTE_ONLY",
+      "status": "BLOCKED_HF_WEIGHT_HOST",
+      "priority": 0,
+      "notes": "Strong architecture candidate but not eligible while official weights require Hugging Face."
+    },
+    {
+      "id": "openvoice-v2",
+      "type": "open_source_tts_voice",
+      "provider": "MyShell OpenVoice",
+      "modality": [
+        "text_to_speech",
+        "voice_style_transfer"
+      ],
+      "officialCode": "https://github.com/myshell-ai/OpenVoice",
+      "weightsSource": "Verify official checkpoint hosting and checksums; no HF",
+      "minVramGB": null,
+      "output": "Multilingual speech and reference tone-color cloning",
+      "license": "MIT for V1/V2 per project",
+      "cost": "SELF_HOSTED_COMPUTE_ONLY",
+      "status": "RESEARCH_CANDIDATE",
+      "priority": 1,
+      "notes": "Separate speech generation from video engine; voice rights and consent remain mandatory."
+    },
+    {
+      "id": "piper-tts",
+      "type": "local_tts",
+      "provider": "Piper",
+      "modality": [
+        "text_to_speech"
+      ],
+      "officialCode": "https://github.com/rhasspy/piper",
+      "weightsSource": "Check each voice model repository and license",
+      "minVramGB": 0,
+      "output": "Fast local CPU TTS; language/voice dependent",
+      "license": "Archived upstream repository MIT; successor and voice licenses differ",
+      "cost": "LOCAL_COMPUTE",
+      "status": "RESEARCH_CANDIDATE_WITH_MAINTENANCE_RISK",
+      "priority": 2,
+      "notes": "Potential low-resource fallback; inspect maintained successor."
+    },
+    {
+      "id": "audiocraft-musicgen",
+      "type": "open_source_music_model",
+      "provider": "Meta AudioCraft",
+      "modality": [
+        "music_generation",
+        "audio_generation"
+      ],
+      "officialCode": "https://github.com/facebookresearch/audiocraft",
+      "weightsSource": "Project model distribution",
+      "minVramGB": null,
+      "output": "Music and audio generation",
+      "license": "Code MIT; model weights CC-BY-NC-4.0",
+      "cost": "SELF_HOSTED_COMPUTE_ONLY",
+      "status": "EXCLUDED_COMMERCIAL_LICENSE",
+      "priority": 0,
+      "notes": "Exclude from commercial outputs unless licensing changes or legal clearance is obtained."
+    }
+  ],
+  "compute": [
+    {
+      "id": "kaggle-notebooks",
+      "provider": "Kaggle",
+      "type": "hosted_notebook_gpu",
+      "freeAccess": "Free GPU accelerator; official docs name Tesla P100",
+      "quota": "Availability limited; queues at busy times; quotas apply",
+      "accountRequired": true,
+      "persistentWorker": false,
+      "status": "INSUFFICIENT_VRAM_FOR_WAN22_TI2V5B",
+      "priority": 0,
+      "notes": "Free GPU availability is queued/limited. 16GB P100 is below Wan 2.2 TI2V-5B's documented 24GB minimum; useful only for lightweight preprocessing or other smaller models.",
+      "gpu": "Tesla P100 (typically 16GB VRAM)"
+    },
+    {
+      "id": "lightning-ai-free",
+      "provider": "Lightning AI",
+      "type": "hosted_gpu_studio",
+      "freeAccess": "5 free Lightning credits on registration (1 credit = $1); up to 30 credits advertised but extra 25 require adding a card. No card needed for initial 5 credits.",
+      "quota": "At published L4 price of $0.79/GPU-hour, 5 credits nominally correspond to about 6.3 GPU-hours before storage/other costs and subject to live price/availability; platform advertises 31 L4 GPU hours with up to 30 credits. Free GPU slot is not guaranteed.",
+      "accountRequired": true,
+      "cardRequired": "No for initial 5 credits; required for extra 25. Do not add card without explicit approval.",
+      "persistentWorker": false,
+      "status": "BEST_NO_CARD_BENCHMARK_CANDIDATE",
+      "priority": 1,
+      "notes": "Potential first Wan 2.2 run on L4 24GB. Confirm current balance, selected GPU rate, estimated charge, and L4 availability before launch. Stop if projected spend exceeds available free credits or any payment method is requested."
+    },
+    {
+      "id": "google-colab-free",
+      "provider": "Google Colab",
+      "type": "hosted_notebook_gpu",
+      "freeAccess": "Free tier may provide GPU/TPU",
+      "quota": "Dynamic unpublished limits; GPU not guaranteed; runtime up to 12h depending on availability and usage",
+      "accountRequired": true,
+      "persistentWorker": false,
+      "status": "RESEARCH_CANDIDATE_LIMITED",
+      "priority": 2,
+      "notes": "Interactive experiments only; not unlimited."
+    },
+    {
+      "id": "toce-federated",
+      "provider": "TOCE",
+      "type": "federated_compute",
+      "freeAccess": "Depends on opted-in node offer",
+      "quota": "No verified live nodes currently confirmed by AQUARELLE discovery",
+      "accountRequired": "Internal registry",
+      "persistentWorker": "Offer-dependent",
+      "status": "NO_VERIFIED_NODES",
+      "priority": 1,
+      "notes": "Preferred when trusted nodes publish verified live capacity and terms."
+    },
+    {
+      "id": "modal-starter",
+      "provider": "Modal",
+      "type": "serverless_gpu",
+      "freeAccess": "Starter includes compute credit, not permanently free GPU",
+      "quota": "Included monthly compute value; overages billed; Model APIs separately billed",
+      "accountRequired": true,
+      "persistentWorker": true,
+      "status": "PAID_OR_CREDIT_NOT_FREE_UNLIMITED",
+      "priority": 0,
+      "notes": "Exclude from automatic free routing."
+    },
+    {
+      "id": "runpod",
+      "provider": "RunPod",
+      "type": "gpu_cloud",
+      "freeAccess": "No standing free GPU entitlement verified",
+      "quota": "GPU usage billed by time",
+      "accountRequired": true,
+      "persistentWorker": true,
+      "status": "PAID_DISABLED",
+      "priority": 0,
+      "notes": "Discovery only; no account or deployment."
+    },
+    {
+      "id": "vast-ai",
+      "provider": "Vast.ai",
+      "type": "gpu_marketplace",
+      "freeAccess": "No standing free GPU entitlement verified",
+      "quota": "Marketplace rentals billed; host reliability varies",
+      "accountRequired": true,
+      "persistentWorker": true,
+      "status": "PAID_DISABLED",
+      "priority": 0,
+      "notes": "Discovery only; no rental."
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "provider": "Cloudflare Workers AI",
+      "type": "hosted_model_inference",
+      "freeAccess": "Check current plan quota and model availability",
+      "quota": "Not verified for free video diffusion capacity",
+      "accountRequired": true,
+      "persistentWorker": true,
+      "status": "UNVERIFIED_FOR_VIDEO",
+      "priority": 0,
+      "notes": "Do not assume it hosts Wan/LTX/Hunyuan video models."
+    }
+  ],
+  "gates": [
+    "official_source_url",
+    "model_provider_identity",
+    "license_review",
+    "weight_host_non_hf",
+    "modality_match",
+    "input_image_support",
+    "max_duration",
+    "resolution_fps",
+    "audio_support",
+    "gpu_vram_ram",
+    "free_quota_remaining",
+    "queue_worker_lifetime",
+    "data_retention_upload_policy",
+    "output_artifact_url",
+    "sha256",
+    "ffprobe_validation",
+    "actual_cost_usd"
+  ],
+  "initialRecommendation": {
+    "firstExperiment": "Wan 2.2 TI2V-5B I2V, 5 seconds, on a verified Lightning AI L4 24GB instance only if initial no-card free credit balance covers the estimate; official ModelScope weights; stop before launch if cost estimate is not zero/out-of-pocket.",
+    "alternative": "No currently verified compliant alternative video model. HunyuanVideo-1.5 is blocked by official HF checkpoint dependencies; investigate other non-HF weight-hosted models.",
+    "speech": "OpenVoice V2 or Piper local CPU path; verify checkpoint source and voice asset licenses",
+    "longForm": "Generate short shots, validate each, pass last frame/reference forward, assemble with FFmpeg; continuity must be measured",
+    "blocked": "HunyuanVideo-1.5 is blocked by HF-dependent official weights; LTX-2.5 is blocked by HF-hosted weights. Kaggle P100 is below Wan TI2V-5B minimum VRAM. Paid APIs and non-commercial models remain excluded."
+  }
+}

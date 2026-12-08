@@ -1,0 +1,33 @@
+name: AQUARELLE SDT5D checks
+on:
+  pull_request:
+    paths:
+      - "app/jarviser-architect-service/**"
+      - "app/public/aquarelle/**"
+      - "docs/platform/aquarelle/**"
+      - ".github/workflows/aquarelle-sdt5d-check.yml"
+  push:
+    branches:
+      - "feat/aquarelle-sdt5d-generative-studio"
+    paths:
+      - "app/jarviser-architect-service/**"
+      - "app/public/aquarelle/**"
+      - ".github/workflows/aquarelle-sdt5d-check.yml"
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check AQUARELLE service syntax
+        run: |
+          node --check app/jarviser-architect-service/server.js
+          node --check app/jarviser-architect-service/aquarelle-generation-router.js
+      - name: Check AQUARELLE browser modules
+        run: |
+          node --check app/public/aquarelle/generation-studio.js
+          node --check app/public/aquarelle/production-desk.js
+          node --check app/public/aquarelle/media-vault.js
+          node --check app/public/aquarelle/workspace-manager.js
