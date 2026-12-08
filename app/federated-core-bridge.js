@@ -25,13 +25,14 @@ export function validateCoreBridgeEnvelope(envelope,{now=Date.now(),maxPayloadBy
   return errors;
 }
 
-export function authorizeCoreBridgeEnvelope({envelope,receiverManifest,senderGrant,receiverLifecycle,now=Date.now()}={}) {
+export function authorizeCoreBridgeEnvelope({envelope,receiverManifest,senderGrant,senderLifecycle,receiverLifecycle,now=Date.now()}={}) {
   const errors=validateCoreBridgeEnvelope(envelope,{now});
   if (errors.length) return {allowed:false,reason:"INVALID_ENVELOPE",errors};
   if (!receiverManifest||receiverManifest.metadata?.key!==envelope.targetCoreKey) return {allowed:false,reason:"TARGET_IDENTITY_MISMATCH"};
   if (receiverLifecycle!=="HEALTHY") return {allowed:false,reason:"RECEIVER_NOT_HEALTHY"};
   if (!(receiverManifest.spec?.capabilities||[]).includes(envelope.capability)) return {allowed:false,reason:"RECEIVER_CAPABILITY_NOT_DECLARED"};
   if (!senderGrant||senderGrant.senderCoreKey!==envelope.senderCoreKey) return {allowed:false,reason:"SENDER_IDENTITY_MISMATCH"};
+  if (senderLifecycle!=="HEALTHY") return {allowed:false,reason:"SENDER_NOT_HEALTHY"};
   if (!(senderGrant.allowedTargets||[]).includes(envelope.targetCoreKey)) return {allowed:false,reason:"TARGET_NOT_GRANTED"};
   if (!(senderGrant.capabilities||[]).includes(envelope.capability)) return {allowed:false,reason:"SENDER_CAPABILITY_NOT_GRANTED"};
   if (envelope.operation==="MUTATION" && !(senderGrant.mutationCapabilities||[]).includes(envelope.capability)) return {allowed:false,reason:"MUTATION_NOT_GRANTED"};
