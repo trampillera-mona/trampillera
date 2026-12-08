@@ -2,7 +2,7 @@ const CLASSIFICATIONS=new Set(["PUBLIC","INTERNAL","CONFIDENTIAL","RESTRICTED"])
 const MESSAGE_TYPES=new Set(["REQUEST","RESPONSE","EVENT"]);
 const OPERATIONS=new Set(["READ","MUTATION","PLAN"]);
 const ID_RE=/^[a-zA-Z0-9][a-zA-Z0-9._:-]{7,127}$/;
-const CORE_KEY_RE=/^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$/;
+const CORE_KEY_RE=/^[a-z][a-z0-9]*(?:\.[a-z0-9-]+)+$/;
 
 export function validateCoreBridgeEnvelope(envelope,{now=Date.now(),maxPayloadBytes=65536}={}) {
   const errors=[];
