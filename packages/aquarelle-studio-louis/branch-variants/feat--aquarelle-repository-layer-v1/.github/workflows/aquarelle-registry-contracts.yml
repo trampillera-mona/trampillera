@@ -1,0 +1,34 @@
+name: AQUARELLE Registry Contracts
+
+on:
+  pull_request:
+    branches:
+      - feat/aquarelle-louis-atelje-integration
+    paths:
+      - "app/public/aquarelle/registry/**"
+      - "app/tests/aquarelle-registry-contracts.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-registry-contracts.yml"
+  push:
+    branches:
+      - feat/aquarelle-registry-json-schemas-v1
+    paths:
+      - "app/public/aquarelle/registry/**"
+      - "app/tests/aquarelle-registry-contracts.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-registry-contracts.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run AQUARELLE registry contract tests
+        working-directory: app
+        run: npm run test:aquarelle-registry

@@ -1,0 +1,37 @@
+name: AQUARELLE PostgreSQL Adapter Contracts
+
+on:
+  pull_request:
+    branches:
+      - feat/aquarelle-isolated-persistence-migrations
+    paths:
+      - "app/aquarelle/postgres-adapter.js"
+      - "app/tests/aquarelle-postgres-adapter.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-postgres-adapter.yml"
+  push:
+    branches:
+      - feat/aquarelle-postgres-isolated-adapter
+    paths:
+      - "app/aquarelle/postgres-adapter.js"
+      - "app/tests/aquarelle-postgres-adapter.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-postgres-adapter.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  adapter-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install runtime dependencies
+        working-directory: app
+        run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Run PostgreSQL adapter contract tests
+        working-directory: app
+        run: npm run test:aquarelle-postgres-adapter

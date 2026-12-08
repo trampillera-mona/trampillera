@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/aquarelle/compute-offer.v1.json",
+  "title": "AQUARELLE Compute Offer v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "offer_id",
+    "provider_id",
+    "node_id",
+    "identity_status",
+    "owner_opt_in",
+    "capacity_status",
+    "capabilities",
+    "gpu_model",
+    "vram_gb",
+    "available_slots",
+    "price",
+    "data_policy",
+    "evidence_refs",
+    "dispatch_allowed",
+    "last_heartbeat_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarelle.compute-offer.v1"
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "identity_status": {
+      "enum": [
+        "unverified",
+        "verified",
+        "revoked"
+      ]
+    },
+    "owner_opt_in": {
+      "type": "boolean"
+    },
+    "capacity_status": {
+      "enum": [
+        "unknown",
+        "reported",
+        "live_verified",
+        "unavailable",
+        "expired"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gpu_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vram_gb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "available_slots": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "unit",
+        "free_quota_remaining",
+        "expires_at"
+      ],
+      "properties": {
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "unit": {
+          "enum": [
+            "gpu_hour",
+            "job",
+            "second",
+            "minute",
+            "credit",
+            "free"
+          ]
+        },
+        "free_quota_remaining": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "data_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "external_upload_allowed",
+        "retention_days"
+      ],
+      "properties": {
+        "external_upload_allowed": {
+          "type": "boolean"
+        },
+        "retention_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dispatch_allowed": {
+      "const": false
+    },
+    "last_heartbeat_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "identity_status": {
+            "const": "verified"
+          },
+          "owner_opt_in": {
+            "const": true
+          },
+          "capacity_status": {
+            "const": "live_verified"
+          }
+        },
+        "required": [
+          "identity_status",
+          "owner_opt_in",
+          "capacity_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dispatch_allowed": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}
