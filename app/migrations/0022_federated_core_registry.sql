@@ -154,7 +154,7 @@ CREATE INDEX IF NOT EXISTS federated_core_message_audit_sender_idx
   ON federated_core_message_audit(sender_core_key,created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS federated_core_message_audit_idempotency_idx
   ON federated_core_message_audit(sender_core_key,target_core_key,capability,idempotency_key_sha256)
-  WHERE idempotency_key_sha256 IS NOT NULL;
+  WHERE idempotency_key_sha256 IS NOT NULL AND decision='AUTHORIZED_FOR_RECEIVER_REVIEW';
 
 -- Append-only evidence and audit records. Corrections are new events, never edits.
 CREATE OR REPLACE FUNCTION prevent_federated_core_audit_mutation()
