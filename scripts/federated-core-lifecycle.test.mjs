@@ -14,7 +14,7 @@ test("Operator approval is required to register a proposed core",()=>{
 test("a core instance cannot self-register or self-promote",()=>{
  const result=evaluateCoreLifecycleTransition({from:"PROPOSED",to:"REGISTERED",actor:core,approvalRef:"CHG-2026-002"});
  assert.equal(result.allowed,false);
- assert.equal(result.reason,"OPERATOR_APPROVAL_REQUIRED");
+ assert.equal(result.reason,"CORE_CANNOT_CHANGE_OWN_LIFECYCLE");
 });
 
 test("health monitor cannot approve configuration or activation",()=>{
