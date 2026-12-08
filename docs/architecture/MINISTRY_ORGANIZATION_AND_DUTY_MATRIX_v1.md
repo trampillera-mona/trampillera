@@ -223,9 +223,11 @@ A job title or organisational position is not an authentication role. Access mus
 
 ### Gaps / not yet verified
 
-- The current Team Administration page exposes Employees, Mission Builder, Submission Review and Mission Register; it does not expose the organisation/position/assignment API as a usable Organisation Desk UI.
+- The unified TRAMPILLERA MEDIA Control Plane at `/control/` already exposes `Organization Desk` under `VI · R&D & Operations`. It loads the normalized organization directory through `GET /api/control/organization` and provides UI workflows to create units, create positions, review active employee accounts, and record explicit PRIMARY / SECONDARY / TEMPORARY assignments with effective dates. Do not build a duplicate HR/organization console.
+- The separate `/control/team/` page exposes Employees, Mission Builder, Submission Review and Mission Register. The mission builder can assign a mission to selected active employee accounts and tracks each employee's submission separately.
 - Repository inspection does not establish the live database's employee count, active staff identities, populated organisation units, positions or assignments. Do not infer staffing from the 170-position plan.
-- The Ministry page is a status overview, not yet a complete ministerial task-routing, delegation, reconciliation and exception-management console.
+- The Ministry page is currently a Shared Newsroom status overview and planned staffing model. It fetches `/api/control/newsroom/overview`; it does not yet expose ministerial employee-pool formation, task routing, delegation, reconciliation or exception management.
+- Organization Desk and Team Administration write APIs are administrator-authenticated. The current code does not show a Minister/JARVISER service identity or scoped ministerial permission to create assignments or missions directly. Therefore the user's requested ministerial autonomy requires an explicit delegated workflow and scoped API authority; it must not be simulated by a dashboard label or by sharing administrator credentials.
 - The Newsroom page and API provide intake/review functions, but a full department-level queue assignment and multi-level editorial approval matrix is not evidenced as complete.
 - Automatic feed sync is explicitly reported as best-effort while the service is awake, not guaranteed continuous execution.
 - No claim is made here that the desired 08:00 / 20:00 audit cadence or 20:30 ministerial review is deployed.
@@ -244,17 +246,20 @@ DIL's existing page correctly states that the Control Plane connection is pendin
 
 1. Preserve the current main and DIL branch heads and their separate deployment configurations.
 2. Build an Organisation Desk UI over the existing organisation API; first display the current database state read-only.
-3. Let the Operator approve department/unit/position catalogue entries before creating or assigning them.
-4. Map existing employee records only by explicit human confirmation; retain legacy department/job-title fields and assignment history.
-5. Add department queues and accountable-owner routing without granting new permissions implicitly.
-6. Add Ministerial review dashboard for overdue tasks, blocked hand-offs, evidence gaps and reconciled outcomes.
-7. Connect calendar/timer references and append-only event journal to task IDs; never treat a timer tick as proof of work.
-8. Test with synthetic accounts and non-production data. Verify permissions, audit records, rollback and publication gates.
-9. Deploy only to the intended existing Render service after review; do not create another service or change unrelated resources.
+3. Read the existing Organization Desk first. Preserve the existing unit/position/assignment catalogue and do not create a second source of truth.
+4. Let the Minister/JARVISER build a proposed working pool from ACTIVE employee accounts and existing approved organizational assignments. Use department, documented skills, current workload, availability and task scope where those fields are actually present; do not infer skills or availability from names or free-text labels.
+5. Give the Minister a scoped ability to create and assign work missions to selected ACTIVE employees, record one accountable owner per task, and request acceptance/status updates. The Minister may organize project pools across departments, but cannot create employee identities, reset credentials, disable accounts, grant access roles, change HR records, or reassign permanent organizational positions without the authorised administrator workflow.
+6. Keep the existing `/control/team/` mission and submission workflow as the execution surface. Add a Ministry dispatch/pool view that hands tasks to it through a dedicated, audited, least-privilege API rather than sharing administrator credentials.
+7. Add department queues and accountable-owner routing; every task must have acceptance criteria, due date, contributors, blockers and evidence requirements.
+8. Add Ministerial reconciliation for overdue tasks, blocked hand-offs, evidence gaps and verified outcomes. Connect calendar/timer references and the append-only event journal to task IDs; a timer tick is never proof of completion.
+9. Test with synthetic accounts and non-production data. Verify permissions, audit records, rollback and publication gates.
+10. Deploy only to the intended existing Render service after review; do not create another service or change unrelated resources.
 
 ## 12. Acceptance criteria
 
 - Every active task has exactly one accountable owner and an explicit acceptance criterion.
+- Ministerial pool membership is drawn only from active, existing employee accounts; cross-department pool membership does not change permanent organizational placement or application permissions.
+- Ministerial mission assignment uses a dedicated, least-privilege, audited identity and never administrator credentials.
 - Department ownership and supporting roles are visible; no task is silently owned by the Ministry as a whole.
 - Organisational positions and application permissions are separate.
 - No employee is assigned automatically from legacy text.
