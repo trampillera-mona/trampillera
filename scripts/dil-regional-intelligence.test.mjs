@@ -49,7 +49,6 @@ test("interactive explorer references required controls and avoids empty result 
   assert.match(html, /Human approval remains mandatory/);
 });
 
-
 test("UN M49 importer preserves geographic hierarchy and does not infer sovereignty", async () => {
   const { parseM49Html } = await import("./import-dil-m49.mjs");
   const fixture = `
@@ -85,11 +84,21 @@ test("UN M49 importer preserves geographic hierarchy and does not infer sovereig
 
 test("UN M49 importer rejects duplicate codes and changed or empty source layouts", async () => {
   const { parseM49Html } = await import("./import-dil-m49.mjs");
-  assert.throws(() => parseM49Html("<html><body>no table</body></html>"), /No M49 country-or-area rows/);
-  const row = "<tr><td>001</td><td>World</td><td>150</td><td>Europe</td><td>039</td><td>Southern Europe</td><td></td><td></td><td>Serbia</td><td>688</td><td>RS</td><td>SRB</td></tr>";
-  assert.throws(() => parseM49Html(`<table>${row}${row}</table>`), /Duplicate M49 code/);
+  assert.throws(() => parseM49Html("<html><body>no table</body></html>"), /Could not locate the English UNSD M49 table/);
+  const header = `<tr><th>Global Code</th><th>Global Name</th><th>Region Code</th><th>Region Name</th><th>Sub-region Code</th><th>Sub-region Name</th><th>Intermediate Region Code</th><th>Intermediate Region Name</th><th>Country or Area</th><th>M49 Code</th><th>ISO-alpha2 Code</th><th>ISO-alpha3 Code</th><th>LDC</th><th>LLDC</th><th>SIDS</th></tr>`;
+  const row = "<tr><td>001</td><td>World</td><td>150</td><td>Europe</td><td>039</td><td>Southern Europe</td><td></td><td></td><td>Serbia</td><td>688</td><td>RS</td><td>SRB</td><td></td><td></td><td></td></tr>";
+  assert.throws(() => parseM49Html(`<table>${header}${row}${row}</table>`), /Duplicate M49 code/);
 });
 
+test("UN M49 importer ignores translated tables instead of double-counting their codes", async () => {
+  const { parseM49Html } = await import("./import-dil-m49.mjs");
+  const header = `<tr><th>Global Code</th><th>Global Name</th><th>Region Code</th><th>Region Name</th><th>Sub-region Code</th><th>Sub-region Name</th><th>Intermediate Region Code</th><th>Intermediate Region Name</th><th>Country or Area</th><th>M49 Code</th><th>ISO-alpha2 Code</th><th>ISO-alpha3 Code</th><th>LDC</th><th>LLDC</th><th>SIDS</th></tr>`;
+  const row = "<tr><td>001</td><td>World</td><td>150</td><td>Europe</td><td>039</td><td>Southern Europe</td><td></td><td></td><td>Serbia</td><td>688</td><td>RS</td><td>SRB</td><td></td><td></td><td></td></tr>";
+  const translated = `<tr><th>Code mondial</th><th>Nom mondial</th><th>Code de région</th><th>Nom de région</th><th>Code de sous-région</th><th>Nom de sous-région</th><th>Code région intermédiaire</th><th>Nom région intermédiaire</th><th>Pays ou zone</th><th>Code M49</th><th>Code ISO-alpha2</th><th>Code ISO-alpha3</th><th>PMA</th><th>PDSL</th><th>PEID</th></tr>`;
+  const data = parseM49Html(`<table>${header}${row}</table><table>${translated}${row}</table>`);
+  assert.equal(data.recordCount, 1);
+  assert.equal(data.records[0].m49.code, "688");
+});
 
 test("geographic policy declares the M49 import pipeline and neutral review states", () => {
   const policy = JSON.parse(readFileSync(resolve(root, "app/public/defence-industry-live/regions/geographic-register-policy.json"), "utf8"));
