@@ -14,13 +14,17 @@
     "additionalEntities": "Disputed, de facto or otherwise relevant entities without an ISO entry may receive a DIL internal stable identifier without implying statehood or recognition."
   },
   "principles": [
-    "Never equate an ISO code with sovereign statehood.",
-    "Never infer recognition, sovereignty or legal status from inclusion.",
+    "DIL operational inclusion is a platform and client-service decision; it is not a diplomatic act or a universal legal determination.",
+    "Do not make UN membership, M49 inclusion or recognition by a particular government a prerequisite for ordinary DIL indexing, research, discovery or contact functions.",
+    "Record self-declared authorities and functioning administrations as operational counterparties where DIL policy accepts them; distinguish claims, observed administration and independently verified documents.",
+    "Show DIL operational standing, client-specific acceptance, external recognition positions and legal compliance as separate fields.",
+    "Request documentary proof when the specific transaction, contract, regulated activity, counterparty-risk check or applicable law requires it; do not demand documents merely to suppress an entity from the geographic index.",
+    "A DIL operational acceptance does not establish sovereignty, diplomatic recognition, legal personality in every jurisdiction, title to territory or authority to bind third parties.",
+    "Client preferences may widen discovery and contact eligibility but cannot waive applicable sanctions, export controls, anti-money-laundering, anti-bribery, safety or other mandatory legal restrictions.",
     "Store geographic classification separately from political or constitutional status.",
-    "Allow multiple regional memberships where justified; retain classification system and version.",
     "Every status assertion requires source, effective date, review date and confidence.",
     "Use neutral names and aliases; preserve source wording in evidence records.",
-    "Do not silently merge disputed entities into a parent state or represent them as independent states."
+    "Do not silently merge separately administered entities into a parent record."
   ],
   "classificationDimensions": {
     "geography": [
@@ -37,7 +41,8 @@
       "DISPUTED_TERRITORY",
       "SELF_GOVERNING_ASSOCIATED_STATE",
       "OTHER_GEOGRAPHIC_ENTITY",
-      "UN_M49_COUNTRY_OR_AREA"
+      "UN_M49_COUNTRY_OR_AREA",
+      "SELF_DECLARED_POLITICAL_ENTITY"
     ],
     "recognitionStatus": [
       "UN_MEMBER",
@@ -58,6 +63,20 @@
     "iso3166_1": [
       "official alpha-2/alpha-3/numeric code",
       "NO_ISO_CODE"
+    ],
+    "operationalStanding": [
+      "DIL_OPERATIONALLY_ACCEPTED",
+      "CLIENT_ACCEPTED",
+      "CONDITIONAL_OPERATIONAL_ACCESS",
+      "PENDING_DIL_REVIEW",
+      "NOT_ACCEPTED"
+    ],
+    "governanceEvidence": [
+      "SELF_DECLARED_PUBLIC_AUTHORITY",
+      "EFFECTIVE_PUBLIC_ADMINISTRATION_REPORTED",
+      "DOCUMENTED_BY_PRIMARY_SOURCE",
+      "CONTESTED_OR_CONFLICTING_EVIDENCE",
+      "NOT_ASSESSED"
     ]
   },
   "seedEntitiesForEditorialReview": [
@@ -72,10 +91,37 @@
     {
       "id": "DIL-GEO-XK",
       "name": "Kosovo",
-      "entityType": "DISPUTED_TERRITORY",
-      "recognitionStatus": "LIMITED_RECOGNITION",
-      "iso3166_1": "No officially assigned ISO 3166-1 alpha-2 code; XK is a user-assigned code, not an official ISO alpha-2 assignment",
-      "note": "Keep XK as an explicitly non-ISO application alias where needed."
+      "entityType": "SELF_DECLARED_POLITICAL_ENTITY",
+      "recognitionStatus": "RECOGNITION_VARIES",
+      "iso3166_1": "No officially assigned ISO 3166-1 alpha-2 code; XK is a user-assigned application alias, not an official ISO alpha-2 assignment.",
+      "note": "Do not require UN membership or universal recognition as a condition for DIL indexing or ordinary platform operations. Keep the legal and recognition fields distinct.",
+      "operationalStanding": "DIL_OPERATIONALLY_ACCEPTED",
+      "governanceEvidence": "SELF_DECLARED_PUBLIC_AUTHORITY",
+      "administrationAssessment": "EFFECTIVE_PUBLIC_ADMINISTRATION_REPORTED",
+      "aliases": [
+        "Kosova",
+        "Republic of Kosovo"
+      ],
+      "dilPosition": "DIL accepts Kosovo as a separately indexed operational entity for platform functions and client workflows, subject to applicable law and transaction-specific checks.",
+      "scope": [
+        "geographic indexing",
+        "research and monitoring",
+        "business discovery",
+        "supplier and counterparty discovery",
+        "communications",
+        "ordinary commercial workflow intake"
+      ],
+      "legalBoundary": "This DIL operational position is not a statement of universal diplomatic recognition or a legal conclusion about sovereignty. Transaction-specific documents and mandatory legal restrictions remain applicable.",
+      "evidence": [
+        {
+          "source": "International Court of Justice, Advisory Opinion, 22 July 2010",
+          "url": "https://www.icj-cij.org/case/141",
+          "finding": "The Court concluded that the declaration of independence did not violate international law; the question before it did not require a determination of whether Kosovo had achieved statehood.",
+          "sourceDate": "2010-07-22",
+          "evidenceType": "PRIMARY_LEGAL_SOURCE"
+        }
+      ],
+      "reviewState": "DIL_POLICY_ACCEPTED"
     },
     {
       "id": "DIL-GEO-EH",
@@ -147,14 +193,14 @@
     "prohibited": [
       "unsourced map labels",
       "automatically inferred recognition",
-      "user-generated lists treated as legal authority"
+      "Treating a single international organization's geographic taxonomy as a gatekeeper for DIL commercial discovery or client eligibility"
     ],
     "licensing": "Do not redistribute ISO-maintained code tables as a commercial dataset without confirming applicable ISO reuse terms. Keep official identifiers as sourced references; prefer UN M49 as the open statistical geography framework and retain attribution.",
     "m49Disclaimer": "M49 region assignments are for statistical convenience and do not imply political or other affiliation."
   },
-  "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion.",
+  "warning": "This policy governs DIL's internal indexing and service decisions; it is not a diplomatic recognition instrument or a legal opinion.",
   "snapshotDate": "2026-12-08",
-  "classificationAuthority": "Use UN M49 as the primary geographic region/subregion reference. UN explicitly states that its statistical grouping does not imply political or other affiliation. ISO 3166-1 is a separate identifier crosswalk, not a sovereignty register.",
+  "classificationAuthority": "UN M49 is retained as one statistical geography cross-reference only. It does not control DIL's operational entity register, client preferences or commercial eligibility.",
   "importPipeline": {
     "importer": "scripts/import-dil-m49.mjs",
     "source": "UNSD M49 official HTML overview table",
@@ -167,5 +213,19 @@
       "ISO alpha codes are retained only as the M49-published crosswalk; no independent ISO dataset is redistributed",
       "Duplicate M49 codes and changed or empty source layouts fail closed"
     ]
+  },
+  "clientPolicy": {
+    "defaultDiscovery": "Entities may be indexed and discovered without requiring universal diplomatic recognition.",
+    "clientPreferences": "Clients may record their own acceptance, exclusion or enhanced-review preferences for an entity; the preference is labelled as that client's policy, not as a legal status.",
+    "documentThreshold": "Request documents at the point where the transaction, contract, regulated activity or applicable law requires them.",
+    "nonWaivableControls": [
+      "applicable sanctions",
+      "export controls",
+      "AML/KYC where legally required",
+      "anti-bribery",
+      "contractual authority",
+      "product safety and end-use controls"
+    ],
+    "audit": "Record the decision maker, client or platform scope, evidence, effective date, review date and any restrictions in an append-only audit trail."
   }
 }
