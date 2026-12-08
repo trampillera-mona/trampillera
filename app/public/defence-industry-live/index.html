@@ -810,9 +810,9 @@ if(!window.__dilNewsVisibilityBound){document.addEventListener("visibilitychange
 
 /* Read-only connection to the shared Classic Portal API. This endpoint exposes only
    VERIFIED + PUBLISHED items whose source rights are APPROVED + ENABLED. */
-const SHARED_NEWS_API = "https://trampillera.onrender.com/api/v1/news";
-const SHARED_NEWS_SOURCES_API = "https://trampillera.onrender.com/api/v1/news/sources";
-const SHARED_MONITOR_API = "https://trampillera.onrender.com/api/v1/news/monitor";
+const SHARED_NEWS_API = "https://trampillera.com/api/v1/news";
+const SHARED_NEWS_SOURCES_API = "https://trampillera.com/api/v1/news/sources";
+const SHARED_MONITOR_API = "https://trampillera.com/api/v1/news/monitor";
 const BALKANS_REGION_TAGS = new Set(["southern-serbia","kosovo-metohija","serbia","western-balkans","regional"]);
 function safeSharedUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}}
 function renderSharedNews(host,items,emptyMessage){
