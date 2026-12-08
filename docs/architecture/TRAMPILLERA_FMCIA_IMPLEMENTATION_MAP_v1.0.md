@@ -119,7 +119,7 @@ Add health probes distinguishing CONFIGURED, ENABLED, HEALTHY, DEGRADED and FAIL
 - Authenticated Control Plane inspection: NOT PERFORMED.
 - Provider connectivity checks: NOT PERFORMED.
 - Render deployment: NOT PERFORMED.
-- Feature-branch automated test execution: NOT VERIFIED.
+- Feature-branch automated test execution: VERIFIED by GitHub Actions run #1208 for commit snapshot `17b7dd3`.
 - FMCIA Core Registry: PARTIAL on feature branch — read-only static loader/API/UI implemented; no dynamic registration, core activation, capability execution or production verification.
 - Independent production status of RIMA, OLAMAQ and LAMINARIA: NOT VERIFIED.
 
@@ -130,7 +130,7 @@ This feature branch now includes documentation, declarative manifests, a read-on
 
 ## 8. Latest branch verification
 
-The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The registry/policy/bridge/topology slice is committed. GitHub Actions run #1197 started against commit `b6ac5bd` and was still building the isolated app/PostgreSQL test stack at last inspection. Additional hardening commits after that SHA (healthy sender requirement, stricter core-key/deadline validation and extra abuse-case tests) are newer than the running job and are not yet covered by that run.
+The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The registry/policy/bridge/topology and 12-manifest catalogue were validated by GitHub Actions run #1208 against a temporary validation PR whose base was this feature branch. The run completed successfully: all 18 FMCIA manifest/policy/bridge tests passed, all 25 repository static/source checks passed, the isolated PAY LAB image built, and the application/PostgreSQL smoke stack completed. The temporary validation PR was closed and its trigger file removed; no product changes were merged from it. This validates the feature-branch code snapshot represented by commit `17b7dd3` (plus a temporary docs-only trigger file).
 
 
 ## 9. Product-domain core proposals
