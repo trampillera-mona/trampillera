@@ -26,7 +26,7 @@ A runtime-state record carries:
 - bounded resource usage;
 - Ed25519 attestation metadata (key ID and detached signature).
 
-The record is not trusted merely because it is valid JSON. A future receiver must verify signature, key ownership, issuer status, replay/sequence protection, expiry and capability subset against the approved manifest. The schema specifies Ed25519. Signature verification is being added as a pure utility; there is still no heartbeat receiver or persistent trusted-key registry.
+The record is not trusted merely because it is valid JSON. A future receiver must verify signature, key ownership, issuer status, replay/sequence protection, expiry and capability subset against the approved manifest. The schema specifies Ed25519. A pure signing/verifier utility now validates canonical signatures, trusted issuer/key IDs, sequence monotonicity, freshness/TTL, manifest capability subset and HEALTHY probe consistency. There is still no heartbeat receiver, persistent trusted-key registry or durable replay store.
 
 ## 3. Health and lifecycle policy
 
@@ -80,3 +80,8 @@ No core is currently activated by these contracts. The next implementation step 
 ## 7. Cryptographic verification boundary
 
 The verifier must check the Ed25519 signature over a canonical representation of the runtime-state record, excluding only the signature bytes. It must then check key ID and issuer against a trusted, active public-key record; core identity against the approved manifest; reported capabilities as a subset of declared capabilities; monotonically increasing sequence; observation freshness; expiry; and HEALTHY probe consistency. Signature validity alone never authorizes execution. Public keys and last accepted sequence must come from a trusted store, not from the incoming record.
+
+
+## 8. Current implementation slice
+
+The pure utility `app/federated-core-attestation.js` is implemented and tested with ephemeral Ed25519 keys. It does not create or persist keys, issue identities, receive heartbeats, store accepted sequence numbers, or make routing decisions by itself. Production use remains disabled until the trusted public-key/issuer registry, revocation and replay store, authenticated receiver and durable audit are implemented.
