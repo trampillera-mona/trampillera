@@ -8,6 +8,8 @@
 :root{color-scheme:dark;--bg:#0a1118;--panel:#111d28;--panel2:#0d1822;--line:#263b4d;--text:#edf5fb;--muted:#93a9ba;--cyan:#55dbea;--green:#55d6a4;--amber:#e8bd69;--violet:#a99bff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c50604d,transparent 38%),linear-gradient(145deg,#080e14,#101b25 60%,#0a1118);color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1320px,calc(100% - 36px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}.brand{font:800 12px ui-monospace,monospace;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em;margin-top:5px}.links{display:flex;gap:8px;flex-wrap:wrap}.links a,.btn{border:1px solid var(--line);border-radius:6px;padding:8px 11px;color:var(--muted);text-decoration:none;font:10px ui-monospace,monospace;background:#ffffff08}.hero{padding:40px 0 26px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.2em}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.055em;margin:12px 0}.hero p{max-width:760px;color:var(--muted);font-size:14px}.panel,.stat,.dept{background:linear-gradient(135deg,#ffffff0b,transparent 50%),var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 16px 42px #0003}.minister{padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}.minister .name{font:700 29px ui-monospace,monospace;color:var(--cyan)}.minister .role{color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.14em}.minister .note{border-top:1px solid var(--line);padding-top:13px;color:var(--amber);font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 22px}.stat{padding:16px}.stat small{color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.12em}.stat strong{display:block;font:30px ui-monospace,monospace;margin:7px 0 3px}.stat span{color:var(--muted);font-size:10px}.section{margin:28px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section h2{font-size:17px;margin:0}.section-head p{color:var(--muted);font-size:11px;margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dept{padding:16px;min-height:174px}.dept .num{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.12em}.dept h3{font-size:14px;margin:9px 0 2px}.count{font:700 27px ui-monospace,monospace}.dept p{color:var(--muted);font-size:11px;margin:7px 0 0}.workflow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.step{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:13px;min-width:0}.step b{display:block;font-size:11px}.step small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:7px}.metric small{color:var(--muted);font:9px ui-monospace,monospace}.metric b{display:block;font:22px ui-monospace,monospace;margin:7px 0}.status{color:var(--green)}.warn{color:var(--amber)}.footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 30px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font:9px ui-monospace,monospace;margin:3px 5px 3px 0}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(3,1fr)}.stats,.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{width:calc(100% - 24px)}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:27px}.grid{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(2,1fr)}.stats,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:25px}.section-head{align-items:flex-start;flex-direction:column}}
+
+.ministry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.registry-list{display:grid;gap:7px}.registry-item{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:10px 12px}.registry-item strong{display:block;font-size:12px}.registry-item small{color:var(--muted);font-size:10px}.registry-item .meta{color:var(--cyan);font:9px ui-monospace,monospace;margin-top:4px}.registry-form{display:grid;gap:9px}.registry-form label{display:grid;gap:4px;color:var(--muted);font:10px ui-monospace,monospace}.registry-form input,.registry-form select,.registry-form textarea{width:100%;background:#08131d;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:9px;font:12px system-ui}.registry-form textarea{min-height:74px;resize:vertical}.registry-form button{cursor:pointer;background:#123542;border:1px solid #287283;color:var(--cyan);border-radius:5px;padding:10px;font:10px ui-monospace,monospace}.registry-note{color:var(--muted);font-size:10px}.queue-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.queue-row:last-child{border-bottom:0}.queue-row b{font-size:11px}.queue-row small{display:block;color:var(--muted);font-size:10px}.queue-state{font:9px ui-monospace,monospace;color:var(--amber)}.status-pills{display:flex;gap:8px;flex-wrap:wrap}.status-pills span{border:1px solid var(--line);padding:6px 9px;border-radius:20px;color:var(--muted);font:9px ui-monospace,monospace}@media(max-width:800px){.ministry-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -61,6 +63,30 @@
  </div>
  <p id="apiState" class="muted" aria-live="polite">Connecting to Shared Newsroom…</p>
 </section>
+
+<section class="section" id="ministryRegistry">
+ <div class="section-head"><div><h2>JARVISER organizational registry & task desk</h2><p>Versioned organizational catalogue · role queues · explicit staff registration · auditable work orders.</p></div><button class="btn" id="ministryRefresh">REFRESH REGISTRY</button></div>
+ <div class="status-pills" id="ministryStats"><span>Registry: loading</span></div>
+ <p class="registry-note" id="ministryAccess" aria-live="polite">Checking administrator session…</p>
+ <div class="ministry-grid">
+  <div class="panel" style="padding:15px"><h3>Organizational units</h3><p class="registry-note">Thematic departments exist in the catalogue; REGISTERED does not mean staffed or activated.</p><div class="registry-list" id="ministryUnits"><span class="registry-note">Loading…</span></div></div>
+  <div class="panel" style="padding:15px"><h3>Role queues & staffing</h3><p class="registry-note">Vacant queues remain visible. No employee or agent identity is generated automatically.</p><div class="registry-list" id="ministryRoles"><span class="registry-note">Loading…</span></div></div>
+ </div>
+ <div class="ministry-grid" style="margin-top:12px">
+  <div class="panel" style="padding:15px"><h3>Create a work order</h3><p class="registry-note">Tasks enter a role queue first. Direct assignment is allowed only after an explicit active employee-to-role registration.</p>
+   <form class="registry-form" id="ministryWorkForm">
+    <label>Task title<input name="title" minlength="3" maxlength="200" required placeholder="Example: Review new defence industry sources"></label>
+    <label>Owning department<select name="unitKey" id="ministryUnitSelect" required><option value="">Load registry first</option></select></label>
+    <label>Responsible role queue<select name="roleKey" id="ministryRoleSelect" required><option value="">Load registry first</option></select></label>
+    <label>Priority<select name="priority"><option>NORMAL</option><option>LOW</option><option>HIGH</option><option>CRITICAL</option></select></label>
+    <label>Due date (optional)<input name="dueAt" type="datetime-local"></label>
+    <label>Task brief<textarea name="description" maxlength="5000" placeholder="Scope, expected result, evidence and restrictions."></textarea></label>
+    <button type="submit">CREATE ROLE-QUEUE WORK ORDER</button>
+   </form><p class="registry-note" id="ministryFormState" aria-live="polite"></p>
+  </div>
+  <div class="panel" style="padding:15px"><h3>Work queue</h3><p class="registry-note">Task state is separate from news verification and publication approval.</p><div id="ministryWorkOrders"><span class="registry-note">Loading…</span></div></div>
+ </div>
+</section>
 </main>
 <footer class="footer"><span>TRAMPILLERA · JARVISER MINISTRY MODEL · INTERNAL SIMULATION</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span></footer>
 </div>
@@ -89,6 +115,81 @@ async function loadStatus(){
 }
 byId("refresh").addEventListener("click",loadStatus);
 loadStatus();
+
+async function ministryApi(path,options={}){
+ const response=await fetch(path,{...options,headers:{accept:"application/json","content-type":"application/json",...(options.headers||{})},cache:"no-store"});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
+ return data;
+}
+function ministryNode(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function renderMinistryRegistry(data){
+ const s=data.summary||{};
+ byId("ministryStats").replaceChildren(...[
+  "UNITS "+(s.units??0),"ROLE QUEUES "+(s.role_queues??0),"ACTIVE EMPLOYEE ACCOUNTS "+(s.active_employee_accounts??0),
+  "EXPLICIT ROLE ASSIGNMENTS "+(s.active_role_assignments??0),"OPEN TASKS "+(s.open_work_orders??0)
+ ].map(x=>ministryNode("span","",x)));
+ byId("ministryUnits").replaceChildren(...(data.units||[]).map(u=>{
+  const row=ministryNode("div","registry-item"),title=ministryNode("strong","",u.name);
+  const detail=ministryNode("small","",u.remit||"No remit description");
+  const meta=ministryNode("div","meta",u.unit_key+" · "+u.unit_type+" · "+u.lifecycle+" · "+(u.child_count||0)+" children");
+  row.append(title,detail,meta);return row;
+ }));
+ byId("ministryRoles").replaceChildren(...(data.roles||[]).map(r=>{
+  const row=ministryNode("div","registry-item"),title=ministryNode("strong","",r.title);
+  const detail=ministryNode("small","",r.unit_name+" · "+r.remit);
+  const meta=ministryNode("div","meta",r.role_key+" · LEVEL "+r.authority_level+" · "+r.assigned_staff+" registered staff · "+r.lifecycle);
+  row.append(title,detail,meta);return row;
+ }));
+ const unitSelect=byId("ministryUnitSelect"),roleSelect=byId("ministryRoleSelect");
+ unitSelect.replaceChildren(new Option("Choose owning department",""));
+ for(const u of (data.units||[]).filter(x=>["DEPARTMENT","DIRECTORATE","UNIT"].includes(x.unit_type)&&!["PAUSED","BLOCKED","RETIRED"].includes(x.lifecycle)))
+  unitSelect.add(new Option(u.name+" ["+u.unit_key+"]",u.unit_key));
+ roleSelect.replaceChildren(new Option("Choose responsible role",""));
+ for(const r of (data.roles||[]).filter(x=>!["PAUSED","BLOCKED","RETIRED"].includes(x.lifecycle)))
+  roleSelect.add(new Option(r.title+" ["+r.role_key+"]",r.role_key));
+ byId("ministryAccess").textContent="Authenticated Ministry registry loaded. Catalogue state is REGISTERED; no staff are presumed assigned.";
+}
+async function loadMinistryWorkOrders(){
+ const data=await ministryApi("/api/control/ministry/work-orders?limit=40");
+ const root=byId("ministryWorkOrders");root.replaceChildren();
+ if(!data.items?.length){root.append(ministryNode("p","registry-note","No work orders yet. Create a task to test the role queue."));return;}
+ for(const item of data.items){
+  const row=ministryNode("div","queue-row"),left=ministryNode("div",""),title=ministryNode("b","",item.title);
+  const detail=ministryNode("small","",item.unit_name+" → "+item.role_title+(item.assignee?" · "+item.assignee:" · Awaiting role-queue pickup"));
+  const state=ministryNode("small","queue-state",item.priority+" · "+item.status);
+  left.append(title,detail);row.append(left,state);root.append(row);
+ }
+}
+async function loadMinistryRegistry(){
+ byId("ministryAccess").textContent="Loading authenticated Ministry registry…";
+ try{
+  const data=await ministryApi("/api/control/ministry/registry");
+  renderMinistryRegistry(data);
+  await loadMinistryWorkOrders();
+ }catch(error){
+  byId("ministryAccess").textContent=error.message.includes("401")||error.message.includes("403")
+   ?"Administrator session required. Sign in at the Control Plane, then refresh this page."
+   :"Ministry registry unavailable: "+error.message;
+  byId("ministryUnits").replaceChildren(ministryNode("span","registry-note","No registry data returned."));
+  byId("ministryRoles").replaceChildren(ministryNode("span","registry-note","No role data returned."));
+  byId("ministryWorkOrders").replaceChildren(ministryNode("span","registry-note","Work queue unavailable."));
+ }
+}
+byId("ministryRefresh").addEventListener("click",loadMinistryRegistry);
+byId("ministryWorkForm").addEventListener("submit",async event=>{
+ event.preventDefault();const form=event.currentTarget,values=Object.fromEntries(new FormData(form).entries());
+ const payload={title:values.title,unitKey:values.unitKey,roleKey:values.roleKey,priority:values.priority,description:values.description};
+ if(values.dueAt)payload.dueAt=new Date(values.dueAt).toISOString();
+ byId("ministryFormState").textContent="Creating work order…";
+ try{
+  const result=await ministryApi("/api/control/ministry/work-orders",{method:"POST",body:JSON.stringify(payload)});
+  byId("ministryFormState").textContent="Created task #"+result.item.id+" · "+result.item.status+". "+result.message;
+  form.reset();await loadMinistryRegistry();
+ }catch(error){byId("ministryFormState").textContent="Not created: "+error.message;}
+});
+loadMinistryRegistry();
+
 </script>
 </body>
 </html>
