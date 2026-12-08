@@ -38,6 +38,12 @@ export function verifyRuntimeStateAttestation({
  if (!trustRecord||trustRecord.active!==true) errors.push("TRUST_RECORD_INACTIVE");
  if (trustRecord?.keyId!==state.attestation.keyId) errors.push("KEY_ID_NOT_TRUSTED");
  if (trustRecord?.issuerId!==state.metadata.issuerId) errors.push("ISSUER_NOT_TRUSTED");
+ if (trustRecord?.coreKey!==state.metadata.coreKey) errors.push("TRUSTED_KEY_CORE_SCOPE_MISMATCH");
+ if (!Array.isArray(trustRecord?.allowedEnvironments)||!trustRecord.allowedEnvironments.includes(state.metadata.environment)) errors.push("TRUSTED_KEY_ENVIRONMENT_SCOPE_DENIED");
+ const keyValidFrom=Date.parse(trustRecord?.validFrom);
+ const keyValidUntil=Date.parse(trustRecord?.validUntil);
+ if (!Number.isFinite(keyValidFrom)||keyValidFrom>now||!Number.isFinite(keyValidUntil)||keyValidUntil<=now) errors.push("TRUSTED_KEY_OUTSIDE_VALIDITY_WINDOW");
+ if (trustRecord?.revokedAt && Number.isFinite(Date.parse(trustRecord.revokedAt)) && Date.parse(trustRecord.revokedAt)<=now) errors.push("TRUSTED_KEY_REVOKED");
  if (state.attestation.algorithm!=="Ed25519"||!SIGNATURE_RE.test(state.attestation.signature||"")) errors.push("ATTESTATION_FORMAT_INVALID");
  const observedAt=Date.parse(state.spec.observedAt);
  const validUntil=Date.parse(state.spec.validUntil);
@@ -49,6 +55,8 @@ export function verifyRuntimeStateAttestation({
  const reported=Array.isArray(state.spec.capabilities)?state.spec.capabilities:[];
  if (!Array.isArray(state.spec.capabilities)||reported.length===0) errors.push("RUNTIME_CAPABILITIES_REQUIRED");
  if (reported.some(capability=>!declared.has(capability))) errors.push("UNDECLARED_CAPABILITY_REPORTED");
+ const trustedCapabilities=new Set(Array.isArray(trustRecord?.capabilities)?trustRecord.capabilities:[]);
+ if (reported.some(capability=>!trustedCapabilities.has(capability))) errors.push("TRUSTED_KEY_CAPABILITY_SCOPE_EXCEEDED");
  if (state.spec.lifecycle==="HEALTHY") {
   if (state.spec.health?.status!=="PASS"||!Array.isArray(state.spec.health?.checks)||state.spec.health.checks.length===0||state.spec.health.checks.some(check=>check.status!=="PASS")) errors.push("HEALTHY_STATE_WITH_FAILED_PROBES");
  }
