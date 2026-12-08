@@ -131,3 +131,8 @@ This feature branch now includes documentation, declarative manifests, a read-on
 ## 8. Latest branch verification
 
 The GitHub Actions run for the preceding FMCIA registry commit completed successfully. The log confirms all five tests in `federated-core-manifests.test.mjs` passed, including schema conformance, read-only registry behavior, activation guard and Control Plane integration. The registry/policy/bridge/topology slice is committed. GitHub Actions run #1197 started against commit `b6ac5bd` and was still building the isolated app/PostgreSQL test stack at last inspection. Additional hardening commits after that SHA (healthy sender requirement, stricter core-key/deadline validation and extra abuse-case tests) are newer than the running job and are not yet covered by that run.
+
+
+## 9. Product-domain core proposals
+
+Five additional manifests declare product-owned domain boundaries for TRAMPILLERA MEDIA, LUXIMMO, Defence Industry Live, WEBCodePath and SDT5D Maritime. Each remains `PROPOSED`, exposes only narrow product-domain capabilities, prohibits cross-domain bulk export and unreviewed publication or execution where applicable, and preserves product ownership of its records. These declarations do not imply the products currently run independent AI core services.
