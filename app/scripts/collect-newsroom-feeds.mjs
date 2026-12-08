@@ -135,7 +135,7 @@ if(failed===sources.length && sources.length) process.exitCode=1;
 // Intake remains private UNVERIFIED/DRAFT material; this never grants publication rights.
 const FEEDBRIDGE_API_BASE = String(
   process.env.FEEDBRIDGE_API_BASE || "https://trampillera-media-feedbridge.onrender.com"
-).replace(/\\/+$/, "");
+).replace(/\/+$/, "");
 const FEEDBRIDGE_SOURCE_KEYS = new Map([
   ["bbc world", "bbc-world"],
   ["bbc technology", "bbc-tech"],
