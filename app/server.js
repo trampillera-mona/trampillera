@@ -789,6 +789,154 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
 
 app.use("/api/control", requireAuth, requireAdmin);
 
+// JARVISER Ministry Registry and role-based work allocation.
+// This registry is separate from legacy staff labels and never creates staff identities.
+app.get("/api/control/ministry/registry", asyncRoute(async (_req,res) => {
+  const [units,roles,staff,orders,summary] = await Promise.all([
+    pool.query(`SELECT u.unit_key,u.name,u.unit_type,u.parent_unit_key,u.remit,u.application_scopes,u.lifecycle,
+      COUNT(DISTINCT c.unit_key)::int AS child_count
+      FROM ministry_units u LEFT JOIN ministry_units c ON c.parent_unit_key=u.unit_key
+      GROUP BY u.unit_key ORDER BY u.unit_type,u.name`),
+    pool.query(`SELECT r.role_key,r.unit_key,u.name AS unit_name,r.title,r.authority_level,r.remit,r.lifecycle,
+      COUNT(DISTINCT a.id) FILTER (WHERE a.status='ACTIVE' AND (a.valid_until IS NULL OR a.valid_until>NOW()))::int AS assigned_staff
+      FROM ministry_role_queues r JOIN ministry_units u ON u.unit_key=r.unit_key
+      LEFT JOIN ministry_staff_role_assignments a ON a.role_key=r.role_key
+      GROUP BY r.role_key,u.name ORDER BY r.authority_level,r.title`),
+    pool.query(`SELECT a.id,a.employee_id,e.display_name,e.email,a.role_key,r.title AS role_title,
+      a.assignment_type,a.valid_from,a.valid_until,a.status
+      FROM ministry_staff_role_assignments a JOIN employees e ON e.id=a.employee_id
+      JOIN ministry_role_queues r ON r.role_key=a.role_key
+      WHERE a.status='ACTIVE' AND e.active=TRUE AND (a.valid_until IS NULL OR a.valid_until>NOW())
+      ORDER BY r.title,e.display_name`),
+    pool.query(`SELECT status,COUNT(*)::int AS count FROM ministry_work_orders GROUP BY status`),
+    pool.query(`SELECT
+      (SELECT COUNT(*)::int FROM ministry_units) AS units,
+      (SELECT COUNT(*)::int FROM ministry_role_queues) AS role_queues,
+      (SELECT COUNT(*)::int FROM employees WHERE active=TRUE) AS active_employee_accounts,
+      (SELECT COUNT(*)::int FROM ministry_staff_role_assignments a JOIN employees e ON e.id=a.employee_id
+        WHERE a.status='ACTIVE' AND e.active=TRUE AND (a.valid_until IS NULL OR a.valid_until>NOW())) AS active_role_assignments,
+      (SELECT COUNT(*)::int FROM ministry_work_orders) AS work_orders,
+      (SELECT COUNT(*)::int FROM ministry_work_orders WHERE status IN ('QUEUED','ASSIGNED','IN_PROGRESS','HOLD')) AS open_work_orders`)
+  ]);
+  res.set("Cache-Control","no-store");
+  res.json({status:"REGISTRY_AVAILABLE",activation:"OPERATOR_APPROVAL_REQUIRED",units:units.rows,roles:roles.rows,
+    staffAssignments:staff.rows,workOrderCounts:orders.rows,summary:summary.rows[0],
+    safeguards:{staffIdentitiesInvented:false,legacyEmployeeLabelsRewritten:false,publicationGateBypassed:false}});
+}));
+
+app.get("/api/control/ministry/work-orders", asyncRoute(async (req,res) => {
+  const limit=Math.min(100,Math.max(1,Number.parseInt(req.query.limit,10)||50));
+  const r=await pool.query(`SELECT w.id,w.title,w.description,w.unit_key,u.name AS unit_name,w.role_key,r.title AS role_title,
+    w.assigned_employee_id,e.display_name AS assignee,w.priority,w.due_at,w.status,w.created_by,w.created_at,w.updated_at
+    FROM ministry_work_orders w JOIN ministry_units u ON u.unit_key=w.unit_key
+    JOIN ministry_role_queues r ON r.role_key=w.role_key
+    LEFT JOIN employees e ON e.id=w.assigned_employee_id
+    ORDER BY CASE w.priority WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'NORMAL' THEN 2 ELSE 3 END,
+      w.due_at NULLS LAST,w.created_at DESC LIMIT $1`,[limit]);
+  res.set("Cache-Control","no-store");
+  res.json({items:r.rows});
+}));
+
+app.post("/api/control/ministry/staff-role-assignments", asyncRoute(async (req,res) => {
+  const employeeId=Number(req.body?.employeeId);
+  const roleKey=clean(req.body?.roleKey,80).toLowerCase();
+  const assignmentType=String(req.body?.assignmentType||"PRIMARY").toUpperCase();
+  if(!Number.isSafeInteger(employeeId)||employeeId<1||!roleKey||!["PRIMARY","ACTING","SUPPORT"].includes(assignmentType))
+    return res.status(400).json({error:"Provide an active employee ID, registered role key and valid assignment type."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const employee=await client.query("SELECT id,active FROM employees WHERE id=$1 FOR UPDATE",[employeeId]);
+    if(!employee.rowCount||!employee.rows[0].active){await client.query("ROLLBACK");return res.status(404).json({error:"Active employee account not found."});}
+    const role=await client.query("SELECT role_key,lifecycle FROM ministry_role_queues WHERE role_key=$1",[roleKey]);
+    if(!role.rowCount||!["REGISTERED","AVAILABLE","ACTIVE"].includes(role.rows[0].lifecycle)){await client.query("ROLLBACK");return res.status(400).json({error:"Role queue is not available for assignment."});}
+    const created=await client.query(`INSERT INTO ministry_staff_role_assignments(employee_id,role_key,assignment_type,created_by)
+      VALUES($1,$2,$3,$4) RETURNING id,employee_id,role_key,assignment_type,status,valid_from`,
+      [employeeId,roleKey,assignmentType,req.session.actor||"admin"]);
+    await auditWithClient(client,"MINISTRY_STAFF_ROLE_ASSIGNED","ministry_role_assignment",String(created.rows[0].id),
+      JSON.stringify({employeeId,roleKey,assignmentType}),req.session.actor||"admin");
+    await client.query("COMMIT");
+    res.status(201).json({item:created.rows[0],message:"Role assignment registered. This does not grant application or administrator permissions."});
+  } catch(error) {
+    await client.query("ROLLBACK");
+    if(error.code==="23505") return res.status(409).json({error:"This employee already has an active assignment to that role."});
+    throw error;
+  } finally { client.release(); }
+}));
+
+app.post("/api/control/ministry/work-orders", asyncRoute(async (req,res) => {
+  const title=clean(req.body?.title,200),description=clean(req.body?.description,5000);
+  const unitKey=clean(req.body?.unitKey,80).toLowerCase(),roleKey=clean(req.body?.roleKey,80).toLowerCase();
+  const priority=String(req.body?.priority||"NORMAL").toUpperCase();
+  const dueRaw=req.body?.dueAt;
+  const dueAt=dueRaw?new Date(dueRaw):null;
+  const employeeId=req.body?.employeeId==null||req.body?.employeeId===""?null:Number(req.body.employeeId);
+  if(title.length<3||!unitKey||!roleKey||!["LOW","NORMAL","HIGH","CRITICAL"].includes(priority)||
+    (dueRaw&&(!dueAt||Number.isNaN(dueAt.getTime())))||
+    (employeeId!==null&&(!Number.isSafeInteger(employeeId)||employeeId<1)))
+    return res.status(400).json({error:"Provide a title, registered unit and role queue, valid priority, optional ISO due date and optional employee ID."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const [unit,role]=await Promise.all([
+      client.query("SELECT unit_key,lifecycle FROM ministry_units WHERE unit_key=$1",[unitKey]),
+      client.query("SELECT role_key,lifecycle FROM ministry_role_queues WHERE role_key=$1",[roleKey])
+    ]);
+    if(!unit.rowCount||!["REGISTERED","AVAILABLE","ACTIVE"].includes(unit.rows[0].lifecycle)||
+      !role.rowCount||!["REGISTERED","AVAILABLE","ACTIVE"].includes(role.rows[0].lifecycle)){
+      await client.query("ROLLBACK");return res.status(400).json({error:"Unit or role queue is not registered and available."});
+    }
+    if(employeeId!==null){
+      const eligible=await client.query(`SELECT 1 FROM employees e JOIN ministry_staff_role_assignments a ON a.employee_id=e.id
+        WHERE e.id=$1 AND e.active=TRUE AND a.role_key=$2 AND a.status='ACTIVE'
+        AND a.valid_from<=NOW() AND (a.valid_until IS NULL OR a.valid_until>NOW())`,[employeeId,roleKey]);
+      if(!eligible.rowCount){await client.query("ROLLBACK");return res.status(400).json({error:"The selected employee has no active registered assignment to this role queue."});}
+    }
+    const status=employeeId===null?"QUEUED":"ASSIGNED";
+    const created=await client.query(`INSERT INTO ministry_work_orders(title,description,unit_key,role_key,assigned_employee_id,priority,due_at,status,created_by)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)
+      RETURNING id,title,unit_key,role_key,assigned_employee_id,priority,due_at,status,created_at`,
+      [title,description,unitKey,roleKey,employeeId,priority,dueAt,status,req.session.actor||"admin"]);
+    await client.query(`INSERT INTO ministry_work_order_events(work_order_id,event_type,actor,details)
+      VALUES($1,$2,$3,$4::jsonb)`,[created.rows[0].id,employeeId===null?"CREATED":"ASSIGNED",req.session.actor||"admin",
+      JSON.stringify({unitKey,roleKey,employeeId,priority})]);
+    await auditWithClient(client,"MINISTRY_WORK_ORDER_CREATED","ministry_work_order",String(created.rows[0].id),
+      JSON.stringify({unitKey,roleKey,employeeId,priority}),req.session.actor||"admin");
+    await client.query("COMMIT");
+    res.status(201).json({item:created.rows[0],message:employeeId===null?"Queued for a registered role. No staff identity was fabricated.":"Assigned to an explicitly registered employee-role match."});
+  } catch(error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+}));
+
+app.post("/api/control/ministry/work-orders/:id/status", asyncRoute(async (req,res) => {
+  const id=Number(req.params.id),nextStatus=String(req.body?.status||"").toUpperCase();
+  const transitions={
+    QUEUED:["ASSIGNED","HOLD","CANCELLED"],ASSIGNED:["IN_PROGRESS","HOLD","CANCELLED"],
+    IN_PROGRESS:["SUBMITTED","HOLD"],SUBMITTED:["VERIFIED","REJECTED","HOLD"],
+    REJECTED:["IN_PROGRESS","HOLD","CANCELLED"],HOLD:["QUEUED","ASSIGNED","CANCELLED"],
+    VERIFIED:[],CANCELLED:[]
+  };
+  if(!Number.isSafeInteger(id)||id<1||!Object.hasOwn(transitions,nextStatus))
+    return res.status(400).json({error:"Provide a valid work-order ID and supported next status."});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const current=await client.query("SELECT id,status FROM ministry_work_orders WHERE id=$1 FOR UPDATE",[id]);
+    if(!current.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Work order not found."});}
+    if(!transitions[current.rows[0].status].includes(nextStatus)){await client.query("ROLLBACK");return res.status(409).json({error:"Work-order status transition is not permitted.",currentStatus:current.rows[0].status,nextStatus});}
+    await client.query("UPDATE ministry_work_orders SET status=$2,updated_at=NOW() WHERE id=$1",[id,nextStatus]);
+    await client.query("INSERT INTO ministry_work_order_events(work_order_id,event_type,actor,details) VALUES($1,'STATUS_CHANGED',$2,$3::jsonb)",
+      [id,req.session.actor||"admin",JSON.stringify({from:current.rows[0].status,to:nextStatus})]);
+    await auditWithClient(client,"MINISTRY_WORK_ORDER_STATUS_CHANGED","ministry_work_order",String(id),
+      JSON.stringify({from:current.rows[0].status,to:nextStatus}),req.session.actor||"admin");
+    await client.query("COMMIT");
+    res.json({id,status:nextStatus});
+  } catch(error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+}));
+
+// JARVISER source registry, capture, evidence review and claim provenance desk.
+
 // JARVISER source registry, capture, evidence review and claim provenance desk.
 
 app.get("/api/control/jarviser/evidence/search", asyncRoute(async (req,res) => {
