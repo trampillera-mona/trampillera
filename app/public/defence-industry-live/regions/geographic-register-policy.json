@@ -153,12 +153,12 @@
     "m49Disclaimer": "M49 region assignments are for statistical convenience and do not imply political or other affiliation."
   },
   "warning": "Seed list is illustrative and requires source-by-source review. It is not a complete world gazetteer or a legal opinion.",
-  "snapshotDate": "2026-12-09",
+  "snapshotDate": "2026-12-08",
   "classificationAuthority": "Use UN M49 as the primary geographic region/subregion reference. UN explicitly states that its statistical grouping does not imply political or other affiliation. ISO 3166-1 is a separate identifier crosswalk, not a sovereignty register.",
   "importPipeline": {
     "importer": "scripts/import-dil-m49.mjs",
     "source": "UNSD M49 official HTML overview table",
-    "command": "node scripts/import-dil-m49.mjs <downloaded-m49-html> [output-json]",
+    "command": "node scripts/import-dil-m49.mjs https://unstats.un.org/unsd/methodology/m49/overview/ [output-json]",
     "output": "app/public/defence-industry-live/regions/m49-country-area-register.json",
     "initialReviewState": "PENDING_EDITORIAL_REVIEW",
     "safeguards": [
