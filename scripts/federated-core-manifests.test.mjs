@@ -67,4 +67,7 @@ test("Control Plane exposes the registry only after administrator middleware", a
   assert.match(desk,/data-page="Federated Core Registry"/);
   assert.match(desk,/function renderFederatedCoreRegistry\(\)/);
   assert.match(desk,/request\(\x27\/federated-cores\x27\)/);
+  assert.match(desk,/FMCIA target topology/);
+  assert.match(desk,/LOGICAL LAYERS AND INTENDED BOUNDARIES|Logical layers and intended boundaries/);
+  assert.match(desk,/PROVIDER\/MODEL POOL IS A SEPARATE LOWER-LEVEL ADAPTER|Provider\/model pool is a separate lower-level adapter/);
 });
