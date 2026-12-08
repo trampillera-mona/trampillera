@@ -1,0 +1,31 @@
+name: Newsroom automatic refresh
+
+on:
+  schedule:
+    - cron: "0,30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trampillera-newsroom-auto-refresh
+  cancel-in-progress: false
+
+jobs:
+  wake-and-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake TRAMPILLERA and confirm health
+        env:
+          HEALTH_URL: https://trampillera.onrender.com/api/health
+        run: |
+          set -eu
+          curl --fail --silent --show-error \
+            --location \
+            --retry 8 \
+            --retry-all-errors \
+            --retry-delay 10 \
+            --max-time 120 \
+            "$HEALTH_URL"
