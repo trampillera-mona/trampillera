@@ -15,9 +15,30 @@ body.light{color-scheme:light;--bg:#e7ecef;--bg2:#d8e0e4;--panel:rgba(255,255,25
 @media(max-width:640px){.wrap{width:calc(100% - 22px)}.topline .wrap{font-size:8px}.mast{align-items:flex-start}.brandline{font-size:8px;max-width:180px;line-height:1.5}.mast-actions{width:100%;justify-content:space-between}.language-box{width:100%;justify-content:space-between}.lang-select{flex:1;min-width:0}.nav{gap:2px}.nav a{padding:9px 8px;font-size:8px}.hero{padding-top:20px}.hero-main{min-height:260px;padding:20px}.hero h1{font-size:clamp(34px,11vw,52px)}.section{padding:17px 0}.sectionhead{align-items:flex-start;flex-direction:column}.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-grid{grid-template-columns:1fr}.news-item{grid-template-columns:1fr;gap:10px;padding:10px}.news-image{width:100%;height:180px}.news-item h3{font-size:13px}.news-item p{font-size:10px}.verification{grid-template-columns:1fr}.map-frame{height:220px}.footerline{flex-direction:column}.panel{padding:13px}}
 @media(max-width:360px){.news-image{height:150px}.region-grid,.topic-grid{grid-template-columns:1fr}}
 .status-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 2px;padding:12px 13px;border:1px solid var(--line);border-radius:5px;background:#ffffff05}.status-legend strong{font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}.status-key,.story-status{display:inline-flex;align-items:center;gap:7px;font:8px ui-monospace,monospace;letter-spacing:.06em}.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}.status-dot.red{background:#e36b72;box-shadow:0 0 10px #e36b7266}.status-dot.amber{background:#e5b66d;box-shadow:0 0 10px #e5b66d55}.status-dot.green{background:#71c795;box-shadow:0 0 10px #71c79555}.story-status{padding:4px 7px;border:1px solid var(--line);border-radius:3px;margin:0 0 7px}.story-status.unverified{color:#ff9299;border-color:#a9434c}.story-status.partial{color:var(--amber);border-color:#8b693b}.story-status.verified{color:#9ad9b2;border-color:#47765b}.news-image{display:block;width:100%;height:150px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:linear-gradient(135deg,#26343b,#101519)}.news-image.empty{display:grid;place-items:center;color:var(--steel);font:8px ui-monospace,monospace;text-align:center;padding:8px}@media(max-width:640px){.status-legend{gap:9px}.status-legend strong{width:100%}}
+
+/* DIL PRODUCT STANDARD — provenance and visible watermark layer */
+.dil-global-watermark{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;place-items:center;overflow:hidden;opacity:.045;mix-blend-mode:screen}
+.dil-global-watermark span{display:block;transform:rotate(-24deg);white-space:nowrap;color:var(--muted,#9ba8af);font:800 clamp(24px,4.2vw,58px)/1 ui-monospace,monospace;letter-spacing:.15em;text-align:center}
+.dil-media-watermark{position:absolute!important;right:8px!important;bottom:8px!important;z-index:8!important;display:inline-block!important;padding:4px 6px!important;border:1px solid #ffffff55!important;border-radius:2px!important;background:#0b1119d9!important;color:#f4f7f8!important;font:700 7px/1.2 ui-monospace,monospace!important;letter-spacing:.1em!important;pointer-events:none!important;white-space:nowrap!important}
+.dil-protection-status{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid var(--line);background:var(--panel2,rgba(30,39,45,.82));color:var(--muted);font:9px/1.6 ui-monospace,monospace;letter-spacing:.07em}
+.dil-protection-status b{color:var(--cyan,#6fc8d8)}
+.dil-governance{margin:26px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-left:3px solid var(--amber,#e5b66d);border-radius:6px;background:linear-gradient(120deg,#e5b66d12,transparent 52%),var(--panel,rgba(45,55,62,.66))}
+.dil-governance h2{margin:6px 0 8px;font-size:clamp(22px,3vw,32px)}
+.dil-governance-intro{max-width:900px;color:var(--muted)}
+.dil-governance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}
+.dil-governance-card{min-width:0;padding:13px;border:1px solid var(--line);background:var(--panel2,rgba(30,39,45,.82));border-radius:4px}
+.dil-governance-card b{display:block;color:var(--cyan,#6fc8d8);font:10px/1.4 ui-monospace,monospace;letter-spacing:.08em}
+.dil-governance-card p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.dil-governance-card a{display:inline-block;margin-top:10px;color:var(--cyan,#6fc8d8);font:9px ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px}
+.dil-governance-boundary{margin-top:13px;padding:11px 13px;border-left:2px solid var(--amber,#e5b66d);background:#00000018;color:var(--muted);font-size:10px;line-height:1.65}
+@media(max-width:900px){.dil-governance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dil-governance-grid{grid-template-columns:1fr}.dil-global-watermark{opacity:.035}.dil-global-watermark span{font-size:24px}}
+@media print{.dil-global-watermark{opacity:.07;mix-blend-mode:multiply}.dil-media-watermark{background:#fff!important;color:#111!important;border-color:#777!important}}
+
 </style>
 </head>
 <body>
+<div class="dil-global-watermark" aria-hidden="true"><span>DEFENCE INDUSTRY LIVE · DIL · SOURCE-LINKED · HUMAN-LED</span></div>
 <div class="topline"><div class="wrap"><span>TRAMPILLERA MEDIA / DEFENCE INDUSTRY LIVE / REGIONAL DESK</span><span><span data-i18n="localBase">SOUTHERN SERBIA · VRANJE</span> · <span id="localClock">--:--:--</span> LOCAL / <span id="utcClock">--:--:--</span> UTC</span></div></div>
 <header class="wrap mast" id="top">
  <a class="brand" href="/"><div class="mark"><b>DIL</b></div><div><div class="brandname">BALKANS NEWS</div><div class="brandline">REGIONAL INTELLIGENCE · INDUSTRY · ECONOMY</div></div></a>
@@ -196,6 +217,44 @@ document.querySelectorAll(".region-card").forEach(card=>card.addEventListener("c
 document.querySelectorAll(".topic").forEach(card=>card.addEventListener("click",()=>{$("topicFilter").value=selectedTopic===card.dataset.topic?"":card.dataset.topic;selectedTopic=$("topicFilter").value;document.querySelectorAll(".topic").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.topic===selectedTopic)));$("latest").scrollIntoView({behavior:"smooth"});renderNews()}));
 const clock=()=>{const now=new Date();$("localClock").textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);$("utcClock").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now)};clock();setInterval(clock,1000);
 try{const saved=localStorage.getItem("balkans-news-language");if(saved&&translations[saved])currentLang=saved}catch{}setLanguage(currentLang);loadNews();
+</script>
+
+<script>
+/* DIL provenance watermark: visible attribution layer, not a DRM or cryptographic signature. */
+(()=> {
+ const stampImages=()=>{
+  document.querySelectorAll("img:not([data-dil-watermark])").forEach(img=>{
+   img.dataset.dilWatermark="active";img.draggable=false;
+   const host=img.parentElement;if(!host||host===document.body)return;
+   if(getComputedStyle(host).position==="static")host.style.position="relative";
+   if(!host.querySelector(":scope > .dil-media-watermark")){
+    const stamp=document.createElement("span");stamp.className="dil-media-watermark";
+    stamp.textContent="DIL · SOURCE ATTRIBUTED";stamp.setAttribute("aria-hidden","true");host.append(stamp);
+   }
+  });
+ };
+ const stampCards=()=>{
+  document.querySelectorAll(".news-item,.dil-approved-story,.dil-monitor-story").forEach(card=>{
+   const target=card.querySelector(".news-meta")?.parentElement||card.querySelector(".dil-approved-copy")||card.querySelector(".dil-monitor-meta");
+   if(!target||target.querySelector(":scope > .dil-card-standard"))return;
+   const label=document.createElement("small");label.className="dil-card-standard";
+   label.textContent="DIL PRODUCT STANDARD · SOURCE · CLAIMS · ANALYSIS · HUMAN REVIEW";target.append(label);
+  });
+ };
+ const stampDossier=()=>{
+  const head=document.querySelector(".head");
+  if(head&&!head.querySelector(".dil-dossier-standard")){
+   const label=document.createElement("div");label.className="dil-dossier-standard";
+   label.textContent="DIL EDITORIAL DOSSIER · SOURCE PROVENANCE · CLAIM-LEVEL REVIEW · HUMAN PUBLICATION AUTHORITY";
+   head.append(label);
+  }
+ };
+ const run=()=>{stampImages();stampCards();stampDossier()};
+ run();
+ if("MutationObserver" in window){const observer=new MutationObserver(run);observer.observe(document.documentElement,{childList:true,subtree:true});}
+ const status=document.getElementById("dilProtectionStatus");
+ if(status)status.textContent="VISIBLE WATERMARK ACTIVE · SOURCE PROVENANCE REQUIRED · HUMAN APPROVAL GATE · C2PA SIGNING NOT CONNECTED";
+})();
 </script>
 </body>
 </html>
