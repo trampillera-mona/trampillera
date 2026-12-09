@@ -44,3 +44,6 @@
  .aq-cinema-workflow{gap:7px}
  .aq-cinema-step{font-size:7px}
 }
+
+.aq-player-live[data-engine-state="ready"] i{background:#66b78e;box-shadow:0 0 9px #66b78e77}
+.aq-player-live[data-engine-state="error"] i{background:#c87562;box-shadow:0 0 8px #c8756266}
