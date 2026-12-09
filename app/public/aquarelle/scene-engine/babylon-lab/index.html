@@ -45,13 +45,36 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
  let engine,scene,camera,active=[],wire=false,paused=false;
  const root="https://assets.babylonjs.com/meshes/";
  function clearActive(){for(const m of active){try{m.dispose()}catch(e){}}active=[]}
- function frameMeshes(meshes){
+ function frameMeshes(meshes,transformNodes=[]){
   const valid=meshes.filter(m=>m.getTotalVertices&&m.getTotalVertices()>0);
-  if(!valid.length)return;
-  let min=new BABYLON.Vector3(Infinity,Infinity,Infinity),max=new BABYLON.Vector3(-Infinity,-Infinity,-Infinity);
-  for(const m of valid){m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=BABYLON.Vector3.Minimize(min,b.minimumWorld);max=BABYLON.Vector3.Maximize(max,b.maximumWorld)}
-  const center=min.add(max).scale(.5),size=max.subtract(min),radius=Math.max(size.x,size.y,size.z,1);
-  camera.setTarget(center);camera.radius=radius*1.65;camera.lowerRadiusLimit=radius*.15;camera.upperRadiusLimit=radius*12;
+  if(!valid.length)return {scale:1};
+  const imported=new Set([...meshes,...transformNodes]);
+  const roots=[...imported].filter(n=>!n.parent||!imported.has(n.parent));
+  const bounds=()=>{
+   let min=new BABYLON.Vector3(Infinity,Infinity,Infinity),max=new BABYLON.Vector3(-Infinity,-Infinity,-Infinity);
+   for(const m of valid){m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=BABYLON.Vector3.Minimize(min,b.minimumWorld);max=BABYLON.Vector3.Maximize(max,b.maximumWorld)}
+   return {min,max,size:max.subtract(min)};
+  };
+  let box=bounds(),largest=Math.max(box.size.x,box.size.y,box.size.z);
+  if(!Number.isFinite(largest)||largest<1e-7)return {scale:1};
+  // Normalize imported model size to the stage, preserving its original proportions.
+  const factor=6.2/largest;
+  for(const rootNode of roots){
+   if(rootNode.scaling)rootNode.scaling.scaleInPlace(factor);
+  }
+  box=bounds();
+  const center=box.min.add(box.max).scale(.5),size=box.size;
+  const diagonal=size.length(),sphereRadius=Math.max(diagonal*.5,.1);
+  const aspect=Math.max(engine.getRenderWidth()/Math.max(engine.getRenderHeight(),1),.01);
+  const verticalFov=camera.fov||.8;
+  const horizontalFov=2*Math.atan(Math.tan(verticalFov/2)*aspect);
+  const limitingFov=Math.max(.1,Math.min(verticalFov,horizontalFov));
+  const distance=(sphereRadius/Math.sin(limitingFov/2))*1.18;
+  camera.setTarget(center);
+  camera.radius=distance;
+  camera.lowerRadiusLimit=Math.max(.05,distance*.08);
+  camera.upperRadiusLimit=Math.max(100,distance*12);
+  return {scale:factor};
  }
  async function loadModel(file){
   say("Loading "+file+" from Babylon asset library…");
@@ -62,10 +85,10 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
    active=[...result.meshes,...result.transformNodes];
    for(const m of previous){if(!active.includes(m)){try{m.dispose()}catch(e){}}}
    for(const m of result.meshes){if(m.material&&m.material.wireframe!==undefined)m.material.wireframe=wire}
-   frameMeshes(result.meshes);
+   const framing=frameMeshes(result.meshes,result.transformNodes||[]);
    const anim=result.animationGroups||[];
    anim.forEach(a=>a.start(true));
-   say("Loaded: "+file+" · "+result.meshes.length+" meshes · "+anim.length+" animation groups","good");
+   say("Loaded: "+file+" · "+result.meshes.length+" meshes · scale ×"+framing.scale.toFixed(3)+" · auto-centered and framed","good");
    document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
   }catch(err){say("Asset load failed: "+(err&&err.message?err.message:String(err))+" · Check connection to assets.babylonjs.com","bad");
    document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
