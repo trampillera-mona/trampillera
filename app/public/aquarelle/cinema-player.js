@@ -222,6 +222,7 @@
       setStatus("Real provider job " + job.status.toLowerCase() + providerStatus + ". Waiting for the next provider status check; no estimated percentage is shown.", "working");
       pollTimer = setTimeout(() => poll(id), 5000);
     } catch (error) {
+      if (activeJobId !== id) return;
       setStatus("Could not verify job status: " + error.message + ". The job may still be running; use Check status to retry.", "error");
       $("aqCinemaCheck").hidden = false;
     }
