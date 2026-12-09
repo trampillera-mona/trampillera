@@ -40,6 +40,26 @@ main{max-width:980px;margin:auto;padding:0 24px 70px}.head{padding:25px 0 22px;b
 @media(max-width:560px){.dil-governance-grid{grid-template-columns:1fr}.dil-global-watermark{opacity:.035}.dil-global-watermark span{font-size:24px}}
 @media print{.dil-global-watermark{opacity:.07;mix-blend-mode:multiply}.dil-media-watermark{background:#fff!important;color:#111!important;border-color:#777!important}}
 
+
+/* Universal DIL research dossier — applied to every newsroom record */
+.universal-dossier{margin-top:30px;border-top:2px solid var(--cyan);padding-top:22px}
+.ud-intro{padding:16px;border:1px solid var(--line);background:var(--surface2);margin:12px 0 18px}
+.ud-state{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--amber);color:var(--amber);font:9px var(--mono);letter-spacing:.08em}
+.ud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ud-card{padding:15px;border:1px solid var(--line);background:var(--surface2);min-width:0}
+.ud-card h3{font:600 16px var(--serif);margin:0 0 8px}
+.ud-card p,.ud-card li{font:14px/1.65 var(--serif);color:var(--text)}
+.ud-card ul{padding-left:18px;margin:8px 0}
+.ud-label{font:9px var(--mono);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.ud-pending{display:block;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);color:var(--amber);font:8px/1.5 var(--mono);letter-spacing:.06em}
+.ud-claims{display:grid;gap:8px;margin-top:10px}
+.ud-claim{padding:10px;border-left:2px solid var(--amber);background:var(--surface2);font:13px/1.6 var(--serif)}
+.ud-claim small{display:block;margin-top:5px;color:var(--amber);font:8px var(--mono);letter-spacing:.08em}
+.ud-source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font:10px var(--mono);overflow-wrap:anywhere}
+.ud-source a{color:var(--cyan);white-space:nowrap}
+.ud-wide{grid-column:1/-1}
+@media(max-width:700px){.ud-grid{grid-template-columns:1fr}.ud-wide{grid-column:auto}.ud-source{align-items:flex-start;flex-direction:column}}
+@media print{.universal-dossier{break-before:page}.ud-state,.ud-pending{color:#444;border-color:#777}}
 </style></head>
 <body>
 <div class="dil-global-watermark" aria-hidden="true"><span>DEFENCE INDUSTRY LIVE · DIL · SOURCE-LINKED · HUMAN-LED</span></div><div class="topline"></div>
@@ -66,6 +86,27 @@ main{max-width:980px;margin:auto;padding:0 24px 70px}.head{padding:25px 0 22px;b
 </div></section>
 <section class="panel"><h2>SOURCES & CROSS-CHECK</h2><p class="intro">The source register separates the originating publication from discovery links and possible primary records. Search results are leads, not evidence by themselves.</p><div class="source-list" id="sources"></div></section>
 <section class="panel"><h2>VERIFICATION WORKSHEET</h2><p class="intro">A transparent checklist for the editor and AI research assistant. These checks are not marked complete merely because a link exists.</p><div class="check-grid"><div class="check"><b>01 / ORIGINAL PUBLICATION</b><span>Inspect the publisher's complete article, corrections and publication context.</span></div><div class="check"><b>02 / PRIMARY RECORDS</b><span>Find official documents, filings, contracts, statements or datasets relevant to each claim.</span></div><div class="check"><b>03 / INDEPENDENT COVERAGE</b><span>Compare genuinely independent reporting; identify syndicated or copied material.</span></div><div class="check"><b>04 / CLAIM COMPARISON</b><span>Record what agrees, conflicts, remains uncorroborated or cannot be established.</span></div><div class="check"><b>05 / PROVENANCE</b><span>Record publisher, author, timestamp, source URL and available media attribution.</span></div><div class="check"><b>06 / EDITORIAL DECISION</b><span>Human editor determines whether to publish, hold, correct or reject.</span></div></div><div class="notice"><strong>INFORMATION IS NOT VERIFICATION.</strong> UNVERIFIED does not mean false. Multiple outlets repeating one originating report do not automatically constitute independent corroboration. Ownership, funding, lobbying and institutional relationships require their own dated, attributable evidence.</div></section>
+
+<section id="universalDossier" class="universal-dossier">
+ <div class="eyeline">DIL PRODUCT STANDARD · UNIVERSAL RESEARCH DOSSIER</div>
+ <h2 style="font:500 30px/1.1 var(--serif);margin:8px 0">Research, evidence and independent assessment</h2>
+ <div class="ud-intro"><span class="ud-state" id="udStatus">RESEARCH RECORD CREATED · VALIDATION PENDING</span><p style="margin:10px 0 0">Every newsroom item receives this same dossier structure. Publisher material is kept separate from independently established facts and DIL analysis. A section marked pending is an explicit research gap, not an implied conclusion.</p></div>
+ <nav class="research-nav"><a href="#ud-brief">BRIEF</a><a href="#ud-claims">CLAIMS</a><a href="#ud-timeline">TIMELINE</a><a href="#ud-technical">TECHNICAL</a><a href="#ud-economics">ECONOMICS</a><a href="#ud-strategy">STRATEGY</a><a href="#ud-benchmark">COMPARISON</a><a href="#ud-risks">RISKS</a><a href="#ud-conclusion">DIL ASSESSMENT</a><a href="#ud-sources">SOURCES</a></nav>
+ <div class="ud-grid">
+  <section class="ud-card ud-wide" id="ud-brief"><div class="ud-label">01 / Editorial brief · supplied record</div><h3 id="udTitle">Article record</h3><p id="udSummary">No publisher excerpt was supplied.</p><p id="udMeta"></p><span class="ud-pending">SOURCE DESCRIPTION ONLY · NOT AN INDEPENDENT FACT CHECK</span></section>
+  <section class="ud-card" id="ud-claims"><div class="ud-label">02 / Claim register</div><h3>Statements requiring verification</h3><div id="udClaims" class="ud-claims"></div><span class="ud-pending">EXTRACTED FROM THE PROVIDED EXCERPT · EACH CLAIM REQUIRES ITS OWN EVIDENCE</span></section>
+  <section class="ud-card" id="ud-timeline"><div class="ud-label">03 / Chronology</div><h3>Dates and sequence</h3><ul id="udTimeline"><li>Only the publisher date supplied with this record is currently available.</li></ul><span class="ud-pending">NO EVENT SEQUENCE INFERRED FROM A SINGLE PUBLICATION DATE</span></section>
+  <section class="ud-card" id="ud-technical"><div class="ud-label">04 / Technical & industrial assessment</div><h3>Capability, maturity and delivery</h3><ul><li>Technology or product maturity and evidence of operational use</li><li>Production capacity, facilities, workforce and quality assurance</li><li>Supply-chain origin, critical dependencies and lifecycle support</li><li>Intellectual property, software, standards and interoperability</li></ul><span class="ud-pending">ITEM-SPECIFIC TECHNICAL FINDINGS · PENDING PRIMARY EVIDENCE</span></section>
+  <section class="ud-card" id="ud-economics"><div class="ud-label">05 / Economic & market assessment</div><h3>Commercial substance</h3><ul><li>Contract value, funding source, payment structure and time horizon</li><li>Market demand, competition, exports and customer concentration</li><li>Employment, local value added and measurable productivity effects</li><li>Cost overruns, opportunity cost and long-term maintenance burden</li></ul><span class="ud-pending">NO FINANCIAL ESTIMATES WITHOUT TRACEABLE DATA</span></section>
+  <section class="ud-card" id="ud-strategy"><div class="ud-label">06 / Strategic & regulatory context</div><h3>Institutions, policy and dependencies</h3><ul><li>Relevant national and regional policy framework</li><li>Export controls, sanctions, licensing and procurement rules</li><li>Documented ownership, funding and institutional relationships</li><li>Cross-border dependencies and resilience implications</li></ul><span class="ud-pending">RELATIONSHIPS MUST BE DOCUMENTED · NO INFERENCE FROM ASSOCIATION</span></section>
+  <section class="ud-card" id="ud-benchmark"><div class="ud-label">07 / Comparative examination</div><h3>Comparable programmes and alternatives</h3><p>Comparable cases will be selected only where scope, timeframe, market, technology class and available metrics are sufficiently similar. Differences in scale and contractual scope must be disclosed.</p><span class="ud-pending">COMPARATOR NOT SELECTED · COMPARABILITY CHECK REQUIRED</span></section>
+  <section class="ud-card" id="ud-risks"><div class="ud-label">08 / Risks, counter-evidence & unknowns</div><h3>What could change the assessment?</h3><ul><li>Contradictory or corrected source material</li><li>Missing primary documents or inaccessible contract terms</li><li>Unverified quantities, performance claims or implementation milestones</li><li>Conflicts of interest, image rights and attribution gaps</li><li>Alternative explanations and evidence against the initial narrative</li></ul><span class="ud-pending">OPEN QUESTIONS · TO BE RESOLVED BEFORE AN EXPERT VERDICT</span></section>
+  <section class="ud-card ud-wide" id="ud-conclusion"><div class="ud-label">09 / DIL independent assessment</div><h3>Provisional editorial position</h3><p id="udConclusion">The available publisher record establishes that a report was published. It does not, by itself, establish the truth of the report's substantive claims. No item-specific expert conclusion is issued until the relevant primary records and independent corroboration have been reviewed.</p><span class="ud-pending">NO AUTOMATIC APPROVAL · NO SIMULATED EXPERT CONCLUSION · HUMAN EDITOR DECIDES</span></section>
+  <section class="ud-card" id="ud-visual"><div class="ud-label">10 / Visual evidence & rights</div><h3>Image and media provenance</h3><p id="udVisual">No visual evidence has been independently reviewed. An image supplied by a publisher is not automatically proof of the reported event.</p><span class="ud-pending">IMAGE ORIGIN · CAPTION · LICENSE · EVENT RELEVANCE MUST BE CHECKED</span></section>
+  <section class="ud-card" id="ud-sources"><div class="ud-label">11 / Source register</div><h3>Traceable source trail</h3><div id="udSources"></div><span class="ud-pending">DISCOVERY LINKS ARE LEADS · NOT CORROBORATION</span></section>
+  <section class="ud-card ud-wide"><div class="ud-label">12 / Editorial release gate</div><h3>Publication conditions</h3><ul><li>Original source inspected and publication date confirmed</li><li>Material claims mapped to primary evidence or clearly attributed</li><li>Independent sources checked for genuine independence</li><li>Conflicts, corrections, unknowns and limitations disclosed</li><li>Image rights and factual relevance recorded</li><li>Human editor records approval, hold, correction or rejection</li></ul><span class="ud-pending">HUMAN PUBLICATION AUTHORITY · FINAL WORD BELONGS TO THE EDITOR</span></section>
+ </div>
+</section>
 </article></main><footer>DEFENCE INDUSTRY LIVE · INDEPENDENT EDITORIAL PLATFORM · THE FINAL WORD BELONGS TO THE EDITOR</footer>
 <script>
 (()=>{const q=new URLSearchParams(location.search),get=k=>(q.get(k)||"").trim(),safe=v=>{try{const u=new URL(v);return u.protocol==="https:"?u.href:""}catch(e){return""}},caseId=get("case"),title=get("title")||"Article record unavailable",summary=get("summary")||"No publisher description or excerpt was supplied.",source=get("source")||"Publisher not identified",sourceUrl=safe(get("sourceUrl")),feedUrl=safe(get("feedUrl")),image=safe(get("image")),imageCredit=get("imageCredit"),imageSourceUrl=safe(get("imageSourceUrl")),imageLicense=get("imageLicense"),imageOrigin=get("imageOrigin"),imageAlt=get("imageAlt")||get("title"),region=get("region"),language=get("language"),localNote=get("localNote"),category=get("category")||"NEWSROOM",status=get("status")||"UNVERIFIED · EXTERNAL SOURCE MATERIAL",dateRaw=get("date"),$=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
@@ -73,6 +114,45 @@ if(caseId==="serbia-france-2026"){const dossier=$("researchDossier");dossier.hid
 let dateLabel="Not supplied";if(dateRaw){const d=new Date(dateRaw);dateLabel=Number.isNaN(d.getTime())?dateRaw:d.toLocaleString(undefined,{dateStyle:"long",timeStyle:"short"})}set("date",dateLabel);set("byline",[source,dateLabel,category,region,language?("LANGUAGE "+language.toUpperCase()):""].filter(Boolean).join(" · "));
 const media=$("heroMedia");if(caseId==="serbia-france-2026"){const img=document.createElement("img");img.src="https://www.muzejvazduhoplovstva.mod.gov.rs/multimedia/image/2023/sajt%20MV%202023/postavka%20nivo%202/%D0%A3%D1%82%D0%B2%D0%B0%20213-3.JPG";img.alt="Historical Utva 213-3 aircraft in the Aeronautical Museum collection";img.loading="lazy";media.append(img);const caption=document.createElement("div");caption.className="intro";caption.textContent="Historical Utva 213-3 museum photograph · contextual historical image, not a Eurosatory signing photograph or evidence of current Rafale production · museum permits reproduction with source attribution";media.append(caption)}else if(image){const img=document.createElement("img");img.src=image;img.alt=imageAlt||title;img.loading="lazy";img.referrerPolicy="no-referrer";media.append(img);const caption=document.createElement("div");caption.className="intro";caption.textContent=[imageCredit||"Publisher image",imageOrigin==="GENERATED_EDITORIAL_ILLUSTRATION"?"Generated editorial illustration · not a documentary photograph":imageOrigin==="NETWORK_REFERENCE"?"Network reference · not evidence of the reported event":"",imageLicense||"Image rights status not supplied"].filter(Boolean).join(" · ");media.append(caption)}else{const p=document.createElement("div");p.className="placeholder";p.textContent="NO SOURCE IMAGE OR VIDEO WAS SUPPLIED";media.append(p)}
 const text=$("articleText");const clean=document.createElement("p");clean.textContent=caseId==="serbia-france-2026"?"This dossier separates the official announcement from DIL\u2019s own research, technical assessment and strategic conclusions. The analysis is provisional and limited to public records; it does not claim access to the contracts, factory audit data or controlled engineering documentation.":summary;text.append(clean);if(localNote){$("bodyHeading").textContent="Editorial summary · regional desk";$("deskNote").textContent=localNote;$("deskNoteWrap").hidden=false}else{$("bodyHeading").textContent="Available publisher description"}
+
+// Universal dossier applies to every source card unless a dedicated researched case exists.
+const universal=$("universalDossier");
+if(universal){
+ if(caseId==="serbia-france-2026"){universal.hidden=true;}
+ else{
+  universal.hidden=false;
+  const uTitle=$("udTitle"),uSummary=$("udSummary"),uMeta=$("udMeta"),uClaims=$("udClaims"),uTimeline=$("udTimeline"),uSources=$("udSources");
+  uTitle.textContent=title;
+  uSummary.textContent=summary;
+  uMeta.textContent=[source,dateLabel,category,status].filter(Boolean).join(" · ");
+  const statements=summary.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'])/).map(x=>x.trim()).filter(x=>x.length>35).slice(0,8);
+  uClaims.replaceChildren();
+  (statements.length?statements:["No substantive publisher excerpt was supplied with this record."]).forEach(statement=>{
+   const claim=document.createElement("div");claim.className="ud-claim";claim.textContent=statement;
+   const state=document.createElement("small");state.textContent="NOT INDEPENDENTLY VERIFIED · SOURCE ATTRIBUTION ONLY";claim.append(state);uClaims.append(claim);
+  });
+  uTimeline.replaceChildren();
+  const dateItem=document.createElement("li");dateItem.textContent=dateRaw?"Publisher-supplied publication date: "+dateLabel+". This is not necessarily the date of the reported event.":"No publication date supplied; chronology cannot yet be established.";uTimeline.append(dateItem);
+  const addSource=(label,url,kind)=>{
+   if(!url)return;const row=document.createElement("div");row.className="ud-source";
+   const name=document.createElement("span");name.textContent=label+" · "+kind;
+   const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ↗";
+   row.append(name,link);uSources.append(row);
+  };
+  addSource("ORIGINAL PUBLISHER",sourceUrl,"PRIMARY ITEM");
+  addSource("ORIGINATING FEED",feedUrl,"INGESTION SOURCE");
+  addSource("IMAGE SOURCE / CREDIT",imageSourceUrl,"MEDIA PROVENANCE");
+  const searchTerm=encodeURIComponent(title);
+  addSource("INDEPENDENT COVERAGE SEARCH","https://news.google.com/search?q="+searchTerm,"DISCOVERY LEAD");
+  addSource("PRIMARY DOCUMENT SEARCH","https://www.google.com/search?q="+searchTerm+"+official+document","DISCOVERY LEAD");
+  addSource("ALTERNATIVE COVERAGE SEARCH","https://www.bing.com/news/search?q="+searchTerm,"DISCOVERY LEAD");
+  const visual=$("udVisual");
+  if(image){visual.textContent="A publisher or feed image is attached to this article record. Its event relevance, original author, reuse permission and caption still require separate review."}
+  else{visual.textContent="No image was supplied with this item. Do not substitute unrelated stock or contextual imagery as documentary evidence."}
+  const state=$("udStatus");
+  state.textContent="DOSSIER CREATED · ITEM-SPECIFIC RESEARCH PENDING";
+ }
+}
 const query=encodeURIComponent(title),sourceRows=[];
 if(sourceUrl)sourceRows.push(["ORIGINAL PUBLICATION",sourceUrl,"OPEN ORIGINAL ↗"]);
 if(feedUrl)sourceRows.push(["ORIGINATING RSS / ATOM FEED",feedUrl,"OPEN FEED ↗"]);if(imageSourceUrl)sourceRows.push(["IMAGE CREDIT / MEDIA ORIGIN",imageSourceUrl,"OPEN IMAGE SOURCE ↗"]);
