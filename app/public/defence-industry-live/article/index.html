@@ -98,8 +98,25 @@ $("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title
    }
   });
  };
- stampImages();
- if("MutationObserver" in window){const observer=new MutationObserver(stampImages);observer.observe(document.documentElement,{childList:true,subtree:true});}
+ const stampCards=()=>{
+  document.querySelectorAll(".news-item,.dil-approved-story,.dil-monitor-story").forEach(card=>{
+   const target=card.querySelector(".news-meta")?.parentElement||card.querySelector(".dil-approved-copy")||card.querySelector(".dil-monitor-meta");
+   if(!target||target.querySelector(":scope > .dil-card-standard"))return;
+   const label=document.createElement("small");label.className="dil-card-standard";
+   label.textContent="DIL PRODUCT STANDARD · SOURCE · CLAIMS · ANALYSIS · HUMAN REVIEW";target.append(label);
+  });
+ };
+ const stampDossier=()=>{
+  const head=document.querySelector(".head");
+  if(head&&!head.querySelector(".dil-dossier-standard")){
+   const label=document.createElement("div");label.className="dil-dossier-standard";
+   label.textContent="DIL EDITORIAL DOSSIER · SOURCE PROVENANCE · CLAIM-LEVEL REVIEW · HUMAN PUBLICATION AUTHORITY";
+   head.append(label);
+  }
+ };
+ const run=()=>{stampImages();stampCards();stampDossier()};
+ run();
+ if("MutationObserver" in window){const observer=new MutationObserver(run);observer.observe(document.documentElement,{childList:true,subtree:true});}
  const status=document.getElementById("dilProtectionStatus");
  if(status)status.textContent="VISIBLE WATERMARK ACTIVE · SOURCE PROVENANCE REQUIRED · HUMAN APPROVAL GATE · C2PA SIGNING NOT CONNECTED";
 })();
