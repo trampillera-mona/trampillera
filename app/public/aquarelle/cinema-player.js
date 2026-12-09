@@ -8,6 +8,7 @@
   let activeJobId = null;
   let pollTimer = null;
   let outputUrl = null;
+  let outputBlob = null;
   let currentJob = null;
 
   const token = () => $("generationAccessToken")?.value || sessionStorage.getItem(TOKEN_KEY) || "";
@@ -23,9 +24,14 @@
   }
   function setEngine(message, state = "") {
     const el = $("aqCinemaEngineState");
-    if (!el) return;
-    el.textContent = message;
-    el.className = "aq-cinema-engine" + (state ? " is-" + state : "");
+    if (el) el.textContent = message;
+    const header = el?.closest(".aq-player-live");
+    if (header) header.dataset.engineState = state || "idle";
+    const mirror = $("aqCinemaEngineStateMirror");
+    if (mirror) {
+      mirror.textContent = message;
+      mirror.className = "aq-cinema-engine" + (state ? " is-" + state : "");
+    }
   }
   function setWorkflow(step) {
     const order = ["idea","generation","preview","final"];
@@ -60,6 +66,7 @@
     if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
     if (outputUrl) URL.revokeObjectURL(outputUrl);
     outputUrl = null;
+    outputBlob = null;
     $("aqCinemaPlayer")?.classList.remove("has-output");
     const download = $("aqCinemaDownload");
     if (download) download.hidden = true;
@@ -110,6 +117,7 @@
     if (!blob.size) throw new Error("The provider returned an empty file.");
     if (!/^video\//i.test(blob.type)) throw new Error("The returned file is not a recognized video (" + (blob.type || "unknown type") + ").");
     clearOutput();
+    outputBlob = blob;
     outputUrl = URL.createObjectURL(blob);
     const video = $("aqCinemaVideo");
     video.src = outputUrl;
@@ -126,6 +134,8 @@
       };
     }
     $("aqCinemaFormat").textContent = blob.type.includes("webm") ? "WEBM · PREVIEW" : "MP4 · PREVIEW";
+    $("aqCinemaImport").hidden = false;
+    $("aqCinemaGenerate").disabled = !(availability?.video?.available);
     setWorkflow("preview");
     setStatus("Verified output received from the provider and loaded into LOUIS Cinema Player. Review the clip before any further production step.", "idle");
   }
@@ -196,6 +206,16 @@
     $("aqCinemaCheck")?.addEventListener("click", () => {
       if (activeJobId) { $("aqCinemaCheck").hidden = true; poll(activeJobId); }
     });
+    $("aqCinemaImport")?.addEventListener("click", async () => {
+      try {
+        if (!outputBlob) throw new Error("No verified output is loaded.");
+        if (!window.AquarelleMediaVault?.importBlob) throw new Error("Media Vault is not ready. Refresh the page and try again.");
+        await window.AquarelleMediaVault.ready();
+        const ext = outputBlob.type.includes("webm") ? "webm" : "mp4";
+        await window.AquarelleMediaVault.importBlob(outputBlob, "LOUIS Cinema " + new Date().toISOString().replace(/[:.]/g,"-") + "." + ext);
+        setStatus("Video saved to the active project's local Media Vault. It is stored in this browser, not uploaded to the cloud.", "idle");
+      } catch (error) { setStatus("Could not save to Media Vault: " + error.message, "error"); }
+    });
     $("aqCinemaClear")?.addEventListener("click", () => {
       clearTimeout(pollTimer); pollTimer = null; activeJobId = null; currentJob = null;
       clearOutput(); setWorkflow("idea");
@@ -208,6 +228,7 @@
       clearTimeout(pollTimer);
       if (outputUrl) URL.revokeObjectURL(outputUrl);
     });
+    setWorkflow("idea");
     refreshAvailability();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
