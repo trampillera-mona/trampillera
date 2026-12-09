@@ -16,7 +16,7 @@
 .aq-cinema-engine:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#c49b60;vertical-align:1px}
 .aq-cinema-engine.is-ready:before{background:#3e9b78;box-shadow:0 0 8px #3e9b7855}
 .aq-cinema-engine.is-error:before{background:#bd6c59}
-.aq-cinema-prompt{display:block;width:100%;min-height:82px;resize:vertical;padding:12px 13px;border:1px solid #d9d0e5;border-radius:12px;background:#fff;color:#292338;font:12px/1.55 inherit;outline:none}
+.aq-cinema-prompt{display:block;width:100%;min-height:82px;resize:vertical;padding:12px 13px;border:1px solid #d9d0e5;border-radius:12px;background:#fff;color:#292338;font:inherit;font-size:12px;line-height:1.55;outline:none}
 .aq-cinema-prompt:focus{border-color:#8a70bd;box-shadow:0 0 0 3px #8a70bd1b}
 .aq-cinema-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .aq-cinema-fields label{display:grid;gap:5px;font-size:9px;font-weight:750;letter-spacing:.08em;color:#766d82}
