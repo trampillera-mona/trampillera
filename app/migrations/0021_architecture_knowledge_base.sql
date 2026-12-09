@@ -144,7 +144,21 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 BEGIN
-  RAISE EXCEPTION 'Architecture KB versions are immutable; create a new version instead.';
+  IF TG_OP = 'DELETE' THEN
+    RAISE EXCEPTION 'Architecture KB versions are retained; create a new version instead.';
+  END IF;
+
+  IF OLD.review_state = 'APPROVED' THEN
+    RAISE EXCEPTION 'Approved Architecture KB versions are immutable; create a new version instead.';
+  END IF;
+
+  IF NEW.id <> OLD.id
+     OR NEW.record_id <> OLD.record_id
+     OR NEW.version_number <> OLD.version_number THEN
+    RAISE EXCEPTION 'Architecture KB version identity is immutable.';
+  END IF;
+
+  RETURN NEW;
 END;
 $$;
 
