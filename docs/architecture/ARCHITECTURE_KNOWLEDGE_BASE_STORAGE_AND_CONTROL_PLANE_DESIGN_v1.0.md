@@ -11,7 +11,7 @@
 
 Use a **hybrid, PostgreSQL-canonical design**:
 
-- PostgreSQL stores private Architecture Knowledge Base records, immutable record versions, typed relationships and access/audit events.
+- The existing TRAMPILLERA PostgreSQL database stores private Architecture Knowledge Base records, immutable record versions, typed relationships and access/audit events.
 - Git stores application code, migrations, tests and non-sensitive architecture specifications. Git is not the canonical store for confidential KB content unless repository visibility, collaborators, backups and retention are explicitly verified and approved.
 - Existing `jarviser_sources`, `jarviser_documents` and claims remain the evidence/provenance subsystem. Architecture records may reference evidence document IDs, but the two record models remain separate.
 - JARVISER receives only the records explicitly retrieved for an administrator's current request. It does not get unrestricted database, filesystem or repository access.
@@ -20,6 +20,21 @@ Use a **hybrid, PostgreSQL-canonical design**:
 This choice keeps confidential material out of the public static directory and avoids making private knowledge dependent on GitHub repository visibility. It also uses the PostgreSQL and versioned-migration foundations already present in the application.
 
 **No database migration, API, page or code change is included in this document.**
+
+
+
+## 1A. Confirmed deployment boundary — inside TRAMPILLERA
+
+**Human-approved architectural direction (2026-12-09): Architecture Knowledge Base is an internal capability of the existing TRAMPILLERA service. It is not a separately deployed product or external service.**
+
+- The KB UI, server-side query service, protected page route, APIs and JARVISER retrieval adapter are components of the existing TRAMPILLERA application.
+- The canonical database is the existing PostgreSQL database attached to the TRAMPILLERA service, subject to a pre-implementation check of its live identity, schema, capacity, backup and access configuration. Do not provision a new database.
+- Do not create a new Render service, worker, host, domain, external vector database or third-party storage service for Phase 1.
+- The existing service's deployment and release lifecycle remains authoritative. A KB feature release is part of a reviewed TRAMPILLERA application release, not an independent deployment.
+- Git remains the source-control and review mechanism for application code, additive migrations, tests and non-sensitive specifications. It is not a runtime dependency for fetching private record bodies.
+- The database table prefix and application module namespace should be explicitly namespaced for the KB (for example, `architecture_kb_*`) to avoid collisions with existing JARVISER evidence tables.
+
+This approval confirms the **inside-the-existing-service** boundary. It does not authorize schema changes, production writes, a migration run, merge or deployment. Those remain gated by review and explicit release approval.
 
 ## 2. Logical architecture
 
@@ -67,7 +82,7 @@ The route path is illustrative and must be checked against existing route naming
 
 ## 3. Proposed data model
 
-Use a new, dedicated namespace of tables. Exact SQL types, index definitions and migration sequence must be validated against the live schema and the complete migration directory before implementation.
+Use a new, dedicated namespace of tables inside the existing TRAMPILLERA PostgreSQL database; do not provision a separate database. Exact SQL types, index definitions and migration sequence must be validated against the live schema and the complete migration directory before implementation.
 
 ### 3.1 `architecture_kb_records` — stable identity and current metadata
 
@@ -295,7 +310,7 @@ The repository uses immutable, checksummed SQL migrations through `app/migration
 
 Proposed implementation order after approval:
 
-1. Verify current deployed commit and repository visibility.
+1. Verify current deployed commit and the identity/configuration of the existing TRAMPILLERA PostgreSQL instance.
 2. Verify full migration sequence and live `schema_migrations` state in a controlled test environment.
 3. Create one additive migration for the new Architecture KB tables and indexes; no changes to existing JARVISER evidence tables.
 4. Add a dedicated server-side service module with read-only query functions and parameterized SQL.
