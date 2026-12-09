@@ -544,6 +544,13 @@ body[data-theme="dark"] .aq-player-caption{background:#211b2beF;border-color:#4d
    <button type="button" id="aqCinemaDownload" hidden>Download video</button>
    <button type="button" id="aqCinemaImport" hidden>Save to Media Vault</button>
   </div>
+  <div class="aq-cinema-library">
+   <label class="aq-cinema-console-title" for="aqCinemaLibrarySelect">ACTIVE PROJECT MEDIA</label>
+   <div class="aq-cinema-console-actions">
+    <select id="aqCinemaLibrarySelect" aria-label="Select a video from the active project"><option value="">Loading project media…</option></select>
+    <button type="button" id="aqCinemaLoadLocal" disabled>Load project clip</button>
+   </div>
+  </div>
   <div class="aq-cinema-status" id="aqCinemaStatus" data-state="idle" role="status" aria-live="polite">Checking whether a real video engine is configured. No generation will run automatically.</div>
   <div class="aq-cinema-workflow" aria-label="Production workflow">
    <div class="aq-cinema-step is-active" data-aq-step="idea">01 <span>IDEA</span></div>
