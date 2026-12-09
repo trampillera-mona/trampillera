@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111519">
 <title>DEFENCE INDUSTRY LIVE — Independent Global Industry Media</title>
 <meta name="description" content="DEFENCE INDUSTRY LIVE — independent international media covering defence industry, technology, production, markets and global developments. Human editorial authority.">
@@ -416,7 +416,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 </style>
 </head>
 <body>
-<div class="dil-global-watermark" aria-hidden="true"><span>DEFENCE INDUSTRY LIVE · DIL · SOURCE-LINKED · HUMAN-LED</span></div>
+<div class="dil-global-watermark" aria-hidden="true"><span>TRAMPILLERA MEDIA · JARVISER CORE · DEFENCE INDUSTRY LIVE</span></div>
 
 <div class="intro-splash transforming" id="introSplash" role="dialog" aria-label="DEFENCE INDUSTRY LIVE opening ident">
  <div class="intro-sweep"></div>
@@ -1087,7 +1087,7 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
    if(getComputedStyle(host).position==="static")host.style.position="relative";
    if(!host.querySelector(":scope > .dil-media-watermark")){
     const stamp=document.createElement("span");stamp.className="dil-media-watermark";
-    stamp.textContent="DIL · SOURCE ATTRIBUTED";stamp.setAttribute("aria-hidden","true");host.append(stamp);
+    stamp.textContent="TRAMPILLERA × JARVISER";stamp.setAttribute("aria-hidden","true");host.append(stamp);
    }
   });
  };
@@ -1096,14 +1096,14 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
    const target=card.querySelector(".news-meta")?.parentElement||card.querySelector(".dil-approved-copy")||card.querySelector(".dil-monitor-meta");
    if(!target||target.querySelector(":scope > .dil-card-standard"))return;
    const label=document.createElement("small");label.className="dil-card-standard";
-   label.textContent="DIL PRODUCT STANDARD · SOURCE · CLAIMS · ANALYSIS · HUMAN REVIEW";target.append(label);
+   label.textContent="TRAMPILLERA MEDIA · JARVISER WORKFLOW · SOURCE · CLAIMS · HUMAN REVIEW";target.append(label);
   });
  };
  const stampDossier=()=>{
   const head=document.querySelector(".head");
   if(head&&!head.querySelector(".dil-dossier-standard")){
    const label=document.createElement("div");label.className="dil-dossier-standard";
-   label.textContent="DIL EDITORIAL DOSSIER · SOURCE PROVENANCE · CLAIM-LEVEL REVIEW · HUMAN PUBLICATION AUTHORITY";
+   label.textContent="TRAMPILLERA MEDIA · JARVISER CORE · SOURCE PROVENANCE · CLAIM REVIEW · HUMAN EDITOR";
    head.append(label);
   }
  };
@@ -1111,7 +1111,34 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  run();
  if("MutationObserver" in window){const observer=new MutationObserver(run);observer.observe(document.documentElement,{childList:true,subtree:true});}
  const status=document.getElementById("dilProtectionStatus");
- if(status)status.textContent="VISIBLE WATERMARK ACTIVE · SOURCE PROVENANCE REQUIRED · HUMAN APPROVAL GATE · C2PA SIGNING NOT CONNECTED";
+ if(status)status.textContent="TRAMPILLERA + JARVISER WATERMARK ACTIVE · SOURCE TRACE REQUIRED · HUMAN APPROVAL GATE · SERVER ACCESS CONTROL / C2PA NOT CONNECTED";
+})();
+</script>
+<script>
+/* DIL security hygiene: client-side hardening only; server-side access control and signed media are separate capabilities. */
+(()=> {
+ const hardenLinks=()=>{
+  document.querySelectorAll('a[href]').forEach(link=>{
+   const raw=link.getAttribute('href')||'';
+   if(/^\\s*javascript:/i.test(raw)){link.removeAttribute('href');return;}
+   if(link.target==='_blank'){
+    const rel=new Set((link.getAttribute('rel')||'').split(/\\s+/).filter(Boolean));
+    rel.add('noopener');rel.add('noreferrer');link.setAttribute('rel',[...rel].join(' '));
+   }
+  });
+ };
+ const hardenMedia=()=>{
+  document.querySelectorAll('img').forEach(img=>{
+   img.draggable=false;
+   if(!img.hasAttribute('decoding'))img.decoding='async';
+   if(!img.hasAttribute('referrerpolicy'))img.referrerPolicy='no-referrer';
+  });
+ };
+ const run=()=>{hardenLinks();hardenMedia()};
+ run();
+ if('MutationObserver' in window)new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href','target']});
+ // Best-effort frame escape. This is not a substitute for the server's X-Frame-Options / CSP frame-ancestors header.
+ try{if(window.top!==window.self)window.top.location=window.location.href}catch(e){}
 })();
 </script>
 </body></html>
