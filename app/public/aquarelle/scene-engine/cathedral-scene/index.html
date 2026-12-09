@@ -39,11 +39,41 @@
   <button id="btnReset">RESET VIEW</button>
   <span id="fps">-- FPS</span>
 </div>
+<script>
+(() => {
+  const showFailure = (message) => {
+    const panel = document.getElementById('loading');
+    if (!panel || panel.dataset.failed === 'true') return;
+    panel.dataset.failed = 'true';
+    panel.style.opacity = '1';
+    panel.style.pointerEvents = 'auto';
+    panel.innerHTML = '<div style="max-width:560px;padding:28px;text-align:center;color:#e6e8ee;font:14px/1.6 system-ui"><strong style="display:block;color:#e8b04b;font-size:18px;margin-bottom:12px">LOUIS · SCENE INITIALIZATION FAILED</strong><span></span><p style="color:#9aa3b5;margin-top:16px">The page loaded, but the 3D engine did not finish starting. Check the connection to the 3D module CDN and WebGL support.</p><button onclick="location.reload()" style="margin-top:12px;padding:10px 18px;border:1px solid #e8b04b;border-radius:24px;background:transparent;color:#e8b04b">RETRY</button></div>';
+    panel.querySelector('span').textContent = message;
+  };
+  window.addEventListener('error', (event) => {
+    const target = event.target;
+    if (target && target !== window && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+      showFailure('A required module or resource could not be loaded.');
+    } else if (event.message) {
+      showFailure(event.message);
+    }
+  }, true);
+  window.addEventListener('unhandledrejection', (event) => {
+    showFailure(event.reason?.message || 'A module initialization promise was rejected.');
+  });
+  window.setTimeout(() => {
+    const panel = document.getElementById('loading');
+    if (panel && !panel.classList.contains('hidden')) {
+      showFailure('Initialization timed out after 20 seconds.');
+    }
+  }, 20000);
+})();
+</script>
 <script type="importmap">
 {
   "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   }
 }
 </script>
