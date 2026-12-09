@@ -1,0 +1,59 @@
+name: AQUARELLE Cinema Player Verification
+
+on:
+  push:
+    branches:
+      - feat/aquarelle-cinema-player-workbench
+    paths:
+      - "app/public/aquarelle/index.html"
+      - "app/public/aquarelle/cinema-player.js"
+      - "app/public/aquarelle/cinema-player.css"
+      - "app/jarviser-architect-service/aquarelle-generation-router.js"
+      - ".github/workflows/aquarelle-cinema-player.yml"
+  pull_request:
+    branches:
+      - feat/aquarelle-render-repository-test-mode
+    paths:
+      - "app/public/aquarelle/index.html"
+      - "app/public/aquarelle/cinema-player.js"
+      - "app/public/aquarelle/cinema-player.css"
+      - "app/jarviser-architect-service/aquarelle-generation-router.js"
+      - ".github/workflows/aquarelle-cinema-player.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cinema-player-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Cinema Player and existing media modules
+        run: |
+          node --check app/public/aquarelle/cinema-player.js
+          node --check app/public/aquarelle/generation-studio.js
+          node --check app/public/aquarelle/media-vault.js
+          node --check app/jarviser-architect-service/aquarelle-generation-router.js
+      - name: Verify player wiring and explicit approval guard
+        run: |
+          grep -q 'id="aqCinemaPlayer"' app/public/aquarelle/index.html
+          grep -q 'id="aqCinemaVideo"' app/public/aquarelle/index.html
+          grep -q 'id="aqCinemaGenerate"' app/public/aquarelle/index.html
+          grep -q 'id="aqCinemaApproval"' app/public/aquarelle/index.html
+          grep -q 'cinema-player.js' app/public/aquarelle/index.html
+          grep -q 'cinema-player.css' app/public/aquarelle/index.html
+          grep -q 'approveExternalProcessing:true' app/public/aquarelle/cinema-player.js
+          grep -q 'AquarelleMediaVault.importBlob' app/public/aquarelle/cinema-player.js
+          grep -q 'jobs/:id/download' app/jarviser-architect-service/aquarelle-generation-router.js
+      - name: Run existing AQUARELLE repository tests
+        run: node --test app/tests/aquarelle-repository.test.js
+      - name: Read-only live generation status smoke test
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 8 --max-time 35 \
+            https://atelje-gea-jarviser.onrender.com/api/aquarelle/generation/status \
+            -o /tmp/aquarelle-generation-status.json
+          node -e "const s=require('/tmp/aquarelle-generation-status.json'); if (!s || s.provider !== 'Replicate' || !s.video || typeof s.video.available !== 'boolean') process.exit(1); console.log(JSON.stringify({provider:s.provider,providerConfigured:s.providerConfigured,accessGateConfigured:s.accessGateConfigured,video:s.video,execution:s.execution,queue:s.queue},null,2))"
