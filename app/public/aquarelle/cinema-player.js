@@ -9,7 +9,6 @@
   let pollTimer = null;
   let outputUrl = null;
   let outputBlob = null;
-  let currentJob = null;
 
   const token = () => $("generationAccessToken")?.value || sessionStorage.getItem(TOKEN_KEY) || "";
   const headers = (json = false) => ({
@@ -206,7 +205,6 @@
     if (activeJobId !== id) return;
     try {
       const job = await readJob(id);
-      currentJob = job;
       const providerStatus = job.providerStatus ? " · provider: " + job.providerStatus : "";
       if (job.status === "COMPLETED") {
         clearTimeout(pollTimer); pollTimer = null;
@@ -253,7 +251,6 @@
       if (!response.ok) throw new Error(data.error || "Generation request failed: HTTP " + response.status);
       if (!data.job?.id) throw new Error("The service did not return a job identifier.");
       activeJobId = data.job.id;
-      currentJob = data.job;
       clearOutput();
       setStatus("Job accepted by the provider. Waiting for verified execution status…", "working");
       poll(activeJobId);
