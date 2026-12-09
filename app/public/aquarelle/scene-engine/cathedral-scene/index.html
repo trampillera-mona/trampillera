@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarelle Studio — Louis · Cathedral Scene</title>
+<style>
+  :root{
+    --bg:#0a0c12; --text:#e6e8ee; --muted:#9aa3b5;
+    --accent:#e8b04b; --border:#2a2f3e; --mono:Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;overflow:hidden}
+  #canvas-container{position:fixed;inset:0;z-index:0}
+  canvas{display:block}
+  .hud{position:fixed;top:20px;left:20px;z-index:10;background:rgba(15,17,23,.75);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:12px;padding:16px 20px;pointer-events:none}
+  .hud h1{margin:0 0 4px;font-size:1.1rem}
+  .hud h1 span{color:var(--muted);font-weight:400}
+  .hud p{margin:0;font-size:.75rem;color:var(--accent);font-family:var(--mono)}
+  .controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:10px;align-items:center;background:rgba(15,17,23,.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:999px;padding:10px 20px}
+  .controls button{background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:999px;font-size:.8rem;cursor:pointer;font-family:var(--mono)}
+  .controls button:hover,.controls button.active{border-color:var(--accent);color:var(--accent)}
+  .controls span{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:100;background:var(--bg);transition:opacity .6s}
+  #loading.hidden{opacity:0;pointer-events:none}
+  .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="loading"><div class="spinner"></div></div>
+<div id="canvas-container"></div>
+<div class="hud">
+  <p>PROCEDURAL CATHEDRAL</p>
+  <h1>Aquarelle Studio <span>— Louis</span></h1>
+</div>
+<div class="controls">
+  <button id="btnPlay" class="active">PAUSE</button>
+  <button id="btnReset">RESET VIEW</button>
+  <span id="fps">-- FPS</span>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x1a2233, 0.015);
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth/window.innerHeight, 0.1, 200);
+camera.position.set(0, 4, 14);
+camera.lookAt(0, 1, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.target.set(0, 1, 0);
+controls.maxPolarAngle = Math.PI / 2.05;
+controls.minDistance = 5;
+controls.maxDistance = 30;
+
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envMap = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envMap;
+const sky = new Sky();
+sky.scale.setScalar(450000);
+scene.add(sky);
+const skyUniforms = sky.material.uniforms;
+skyUniforms['turbidity'].value = 10;
+skyUniforms['rayleigh'].value = 2;
+skyUniforms['mieCoefficient'].value = 0.005;
+skyUniforms['mieDirectionalG'].value = 0.7;
+const sunPosition = new THREE.Vector3();
+const phi = THREE.MathUtils.degToRad(85);
+const theta = THREE.MathUtils.degToRad(180);
+sunPosition.setFromSphericalCoords(1, phi, theta);
+skyUniforms['sunPosition'].value.copy(sunPosition);
+const cloudGeometry = new THREE.BufferGeometry();
+const cloudCount = 400;
+const cloudPositions = new Float32Array(cloudCount * 3);
+for (let i = 0; i < cloudCount * 3; i += 3) {
+    const r = 50 + Math.random() * 150;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI * 0.3;
+    cloudPositions[i] = Math.cos(theta) * Math.sin(phi) * r;
+    cloudPositions[i+1] = Math.sin(phi) * r + 20;
+    cloudPositions[i+2] = Math.cos(phi) * r;
+}
+cloudGeometry.setAttribute('position', new THREE.BufferAttribute(cloudPositions, 3));
+const cloudMaterial = new THREE.PointsMaterial({
+    color: 0xffffff, size: 8, transparent: true, opacity: 0.15,
+    map: createCloudTexture(), depthWrite: false, blending: THREE.AdditiveBlending
+});
+const clouds = new THREE.Points(cloudGeometry, cloudMaterial);
+scene.add(clouds);
+function createCloudTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(canvas);
+}
+
+function createMarbleTexture() {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#dcd3c6';
+  ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 50; i++) {
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(160, 140, 120, ${Math.random() * 0.3})`;
+    ctx.lineWidth = 1 + Math.random() * 3;
+    ctx.moveTo(Math.random() * size, Math.random() * size);
+    let x = Math.random() * size;
+    let y = Math.random() * size;
+    ctx.moveTo(x, y);
+    for (let j = 0; j < 10; j++) {
+      x += (Math.random() - 0.5) * 100;
+      y += (Math.random() - 0.5) * 100;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function createStoneTexture() {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#8a9ba8';
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = '#5a6b78';
+  ctx.lineWidth = 2;
+  for (let y = 0; y < size; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size, y);
+    ctx.stroke();
+    const offset = (y / 40) % 2 === 0 ? 0 : 40;
+    for (let x = offset; x < size; x += 80) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + 40);
+      ctx.stroke();
+    }
+  }
+  for (let i = 0; i < 100; i++) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.1})`;
+    ctx.beginPath();
+    ctx.arc(Math.random() * size, Math.random() * size, Math.random() * 20, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function createWindowTexture(isLit) {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = isLit ? '#ffeb99' : '#1a252f';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#2c3e50';
+  ctx.beginPath();
+  ctx.rect(0, 0, size, size);
+  ctx.arc(size/2, size/3, size/2, 0, Math.PI, true);
+  ctx.fill();
+  ctx.fillStyle = isLit ? '#fff5cc' : '#2c3e50';
+  ctx.beginPath();
+  ctx.rect(size*0.15, size*0.15, size*0.7, size*0.7);
+  ctx.arc(size/2, size/3, size*0.35, 0, Math.PI, true);
+  ctx.fill();
+  ctx.strokeStyle = '#3e2723';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(size/2, 0); ctx.lineTo(size/2, size);
+  ctx.moveTo(0, size/2); ctx.lineTo(size, size/2);
+  ctx.stroke();
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const marbleTex = createMarbleTexture();
+const stoneTex = createStoneTexture();
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 0.9, roughness: 0.2, envMapIntensity: 1.5 });
+const darkGoldMat = new THREE.MeshStandardMaterial({ color: 0xa67c3b, metalness: 0.8, roughness: 0.3, envMapIntensity: 1.2 });
+const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTex, color: 0xffffff, roughness: 0.4, metalness: 0.1 });
+const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xffffff, roughness: 0.8, metalness: 0.0 });
+const windowLitMat = new THREE.MeshBasicMaterial({ map: createWindowTexture(true), transparent: true });
+const windowDarkMat = new THREE.MeshBasicMaterial({ map: createWindowTexture(false), transparent: true });
+
+const floorGeo = new THREE.CircleGeometry(60, 64);
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x8a6d3b, metalness: 1.0, roughness: 0.08, envMapIntensity: 2.0 });
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -1.2;
+floor.receiveShadow = true;
+scene.add(floor);
+for (let i = 1; i <= 3; i++) {
+  const radius = i * 3.5;
+  const ringGeo = new THREE.RingGeometry(radius, radius + 0.1, 128);
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0xffc04d, metalness: 1.0, roughness: 0.1, side: THREE.DoubleSide });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = -1.19;
+  scene.add(ring);
+}
+function createPedestal(x, z) {
+  const group = new THREE.Group();
+  const step1 = new THREE.Mesh(new THREE.BoxGeometry(6, 0.4, 6), marbleMat);
+  step1.position.y = 0.2;
+  step1.receiveShadow = true;
+  group.add(step1);
+  const step2 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.4, 4.5), marbleMat);
+  step2.position.y = 0.6;
+  step2.receiveShadow = true;
+  group.add(step2);
+  const step3 = new THREE.Mesh(new THREE.BoxGeometry(3, 0.4, 3), marbleMat);
+  step3.position.y = 1.0;
+  step3.receiveShadow = true;
+  group.add(step3);
+  const trimMat = goldMat;
+  for (let i = 0; i < 3; i++) {
+    const size = 6 - i * 1.5;
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(size + 0.1, 0.1, size + 0.1), trimMat);
+    trim.position.y = 0.2 + i * 0.4 + 0.05;
+    group.add(trim);
+  }
+  group.position.set(x, -1.2, z);
+  scene.add(group);
+  return group;
+}
+createPedestal(-6, -2);
+const armillaryGroup = new THREE.Group();
+armillaryGroup.position.set(-6, 1, -2);
+const armBase = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2, 0.5, 16), darkGoldMat);
+armillaryGroup.add(armBase);
+const armStand = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.4, 3, 8), goldMat);
+armStand.position.y = 1.5;
+armillaryGroup.add(armStand);
+const globeGroup = new THREE.Group();
+globeGroup.position.y = 3.5;
+globeGroup.rotation.x = Math.PI / 4;
+globeGroup.rotation.z = Math.PI / 6;
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.05, 8, 64), goldMat);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.05, 8, 64), goldMat);
+ring2.rotation.y = Math.PI / 2;
+const ring3 = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.05, 8, 64), goldMat);
+ring3.rotation.x = Math.PI / 2;
+globeGroup.add(ring1, ring2, ring3);
+function createEarthTexture() {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const oceanGrad = ctx.createLinearGradient(0, 0, 0, size);
+  oceanGrad.addColorStop(0, '#1a4b7a');
+  oceanGrad.addColorStop(0.5, '#0d2b4a');
+  oceanGrad.addColorStop(1, '#1a4b7a');
+  ctx.fillStyle = oceanGrad;
+  ctx.fillRect(0, 0, size, size);
+  const drawContinent = (cx, cy, radius, color) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i <= 30; i++) {
+      const angle = (i / 30) * Math.PI * 2;
+      const r = radius * (0.5 + Math.sin(angle * 3) * 0.3 + Math.cos(angle * 7) * 0.15);
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r * 1.3;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.fill();
+  };
+  drawContinent(550, 300, 130, '#2e7d32');
+  drawContinent(580, 400, 100, '#388e3c');
+  drawContinent(480, 250, 80, '#4caf50');
+  drawContinent(200, 300, 140, '#2e7d32');
+  drawContinent(220, 450, 110, '#388e3c');
+  drawContinent(180, 200, 90, '#4caf50');
+  drawContinent(750, 250, 190, '#388e3c');
+  drawContinent(800, 350, 130, '#2e7d32');
+  drawContinent(850, 700, 90, '#d4a373');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, size, 70);
+  ctx.fillRect(0, size - 90, size, 90);
+  ctx.globalAlpha = 0.15;
+  ctx.fillStyle = '#ffffff';
+  for (let i = 0; i < 60; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    const r = 30 + Math.random() * 80;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1.0;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+const earthMat = new THREE.MeshStandardMaterial({ map: createEarthTexture(), roughness: 0.4, metalness: 0.1, envMapIntensity: 0.8 });
+const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1.0, 64, 48), earthMat);
+globeGroup.add(earthMesh);
+armillaryGroup.add(globeGroup);
+scene.add(armillaryGroup);
+
+function createFlutedColumn(x, z) {
+  const group = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 1.0, 8), marbleMat);
+  base.position.y = 0.5; group.add(base);
+  const shaftGroup = new THREE.Group();
+  const shaftRadius = 1.0;
+  const shaftHeight = 12;
+  const flutes = 16;
+  for (let i = 0; i < flutes; i++) {
+    const angle = (i / flutes) * Math.PI * 2;
+    const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, shaftHeight, 8), marbleMat);
+    flute.position.set(Math.cos(angle) * (shaftRadius - 0.1), 0, Math.sin(angle) * (shaftRadius - 0.1));
+    flute.rotation.y = angle;
+    shaftGroup.add(flute);
+  }
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(shaftRadius - 0.2, shaftRadius - 0.15, shaftHeight, 32), marbleMat);
+  shaftGroup.add(core);
+  shaftGroup.position.y = 1 + shaftHeight / 2;
+  group.add(shaftGroup);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.2, 1.0, 8), darkGoldMat);
+  cap.position.y = 1 + shaftHeight + 0.5; group.add(cap);
+  const windowMat = windowDarkMat;
+  for (let i = 0; i < 3; i++) {
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.5), windowMat);
+    win.position.set(0, 3 + i * 3, shaftRadius + 0.05);
+    win.rotation.y = 0;
+    group.add(win);
+  }
+  group.position.set(x, -1.2, z);
+  group.traverse(child => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
+  scene.add(group);
+}
+const pillarPositions = [[-12, -6], [-8, -10], [8, -10], [12, -6], [-12, 6], [-8, 10], [8, 10], [12, 6]];
+pillarPositions.forEach(([x, z]) => createFlutedColumn(x, z));
+for (let i = 0; i < pillarPositions.length; i++) {
+  const p1 = pillarPositions[i];
+  const p2 = pillarPositions[(i + 1) % pillarPositions.length];
+  const midX = (p1[0] + p2[0]) / 2;
+  const midZ = (p1[1] + p2[1]) / 2;
+  const dist = Math.sqrt(Math.pow(p2[0] - p1[0], 2) + Math.pow(p2[1] - p1[1], 2));
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(dist / 2, 0.25, 16, 32, Math.PI), marbleMat);
+  arch.position.set(midX, 10, midZ);
+  arch.rotation.y = -Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+  arch.rotation.z = Math.PI;
+  scene.add(arch);
+  const archTrim = new THREE.Mesh(new THREE.TorusGeometry(dist / 2 + 0.2, 0.08, 8, 32, Math.PI), goldMat);
+  archTrim.position.set(midX, 10, midZ);
+  archTrim.rotation.y = -Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+  archTrim.rotation.z = Math.PI;
+  scene.add(archTrim);
+}
+
+function createCastle() {
+  const group = new THREE.Group();
+  const castleStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x9aa5b1, roughness: 0.7 });
+  const castleRoofMat = new THREE.MeshStandardMaterial({ color: 0x1a252f, roughness: 0.9 });
+  const castleGoldMat = new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 0.8, roughness: 0.3 });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(3, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), castleRoofMat);
+  dome.position.set(0, 15, -50);
+  group.add(dome);
+  const domeBase = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 2, 16), castleStoneMat);
+  domeBase.position.set(0, 14, -50);
+  group.add(domeBase);
+  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0, 0.5, 5, 8), castleGoldMat);
+  spire.position.set(0, 18.5, -50);
+  group.add(spire);
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const radius = 10 + Math.random() * 5;
+    const tx = Math.cos(angle) * radius;
+    const tz = Math.sin(angle) * radius - 50;
+    const h = 10 + Math.random() * 12;
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2, h, 8), castleStoneMat);
+    tower.position.set(tx, h / 2 + 8, tz);
+    group.add(tower);
+    for (let j = 0; j < 8; j++) {
+      const ang = (j / 8) * Math.PI * 2;
+      const merlon = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1, 0.5), castleStoneMat);
+      merlon.position.set(tx + Math.cos(ang) * 1.8, h + 8.5, tz + Math.sin(ang) * 1.8);
+      group.add(merlon);
+    }
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.8, 4, 8), castleRoofMat);
+    roof.position.set(tx, h + 10, tz);
+    group.add(roof);
+    for (let k = 0; k < 2; k++) {
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.2), windowLitMat);
+      win.position.set(tx, 5 + k * 4, tz + 2.01);
+      group.add(win);
+    }
+  }
+  for (let i = 0; i < 4; i++) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(20, 8, 1), castleStoneMat);
+    wall.position.set(0, 12, -50 + (i % 2 === 0 ? 8 : -8));
+    if (i > 1) wall.rotation.y = Math.PI / 2;
+    group.add(wall);
+  }
+  group.position.set(0, -10, 0);
+  scene.add(group);
+}
+createCastle();
+for (let i = 0; i < 30; i++) {
+  const x = (Math.random() - 0.5) * 100;
+  const z = -70 - Math.random() * 30;
+  const h = 5 + Math.random() * 15;
+  const w = 2 + Math.random() * 4;
+  const building = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), stoneMat);
+  building.position.set(x, h / 2 - 2, z);
+  scene.add(building);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.8, h * 0.3, 4), new THREE.MeshStandardMaterial({ color: 0x1a252f }));
+  roof.position.set(x, h - 2 + h * 0.15, z);
+  roof.rotation.y = Math.PI / 4;
+  scene.add(roof);
+  if (Math.random() > 0.5) {
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.8), windowLitMat);
+    win.position.set(x, h / 2, z + w / 2 + 0.01);
+    scene.add(win);
+  }
+}
+
+function createSplatterTexture(seed) {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f2f0eb';
+  ctx.fillRect(0, 0, size, size);
+  const palette = ['#d91f14', '#f2a61a', '#14b3a6', '#c7148c', '#0d26bf', '#1a6ad9', '#e86a1a', '#7a1fa8'];
+  let s = seed;
+  const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for (let i = 0; i < 120; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const r = 30 + rand() * 120;
+    ctx.beginPath();
+    ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+    ctx.globalAlpha = 0.95;
+    const points = 20;
+    for (let p = 0; p <= points; p++) {
+      const a = (p / points) * Math.PI * 2;
+      const rr = r * (0.5 + rand() * 0.7);
+      const px = x + Math.cos(a) * rr;
+      const py = y + Math.sin(a) * rr;
+      if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+    for (let d = 0; d < 8; d++) {
+      const dx = x + (rand() - 0.5) * r * 3;
+      const dy = y + (rand() - 0.5) * r * 3;
+      const dr = 3 + rand() * 15;
+      ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1.0;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1.2, 1.2);
+  tex.anisotropy = 8;
+  return tex;
+}
+function createSplatterMaterial(seed) {
+  const map = createSplatterTexture(seed);
+  return new THREE.MeshPhysicalMaterial({
+    map: map, metalness: 0.05, roughness: 0.1,
+    clearcoat: 1.0, clearcoatRoughness: 0.05,
+    envMapIntensity: 1.2, color: 0xffffff, side: THREE.DoubleSide
+  });
+}
+const objectsGroup = new THREE.Group();
+scene.add(objectsGroup);
+const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.5, 64, 48), createSplatterMaterial(42));
+sphere.position.set(0, 0.5, 0);
+sphere.castShadow = sphere.receiveShadow = true;
+objectsGroup.add(sphere);
+const cone = new THREE.Mesh(new THREE.ConeGeometry(1.2, 3.0, 48), createSplatterMaterial(7));
+cone.position.set(-3.5, 0.5, 1.5);
+cone.castShadow = cone.receiveShadow = true;
+objectsGroup.add(cone);
+const torus = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.6, 32, 64), createSplatterMaterial(99));
+torus.position.set(3.8, 1.0, 1.0);
+torus.castShadow = torus.receiveShadow = true;
+objectsGroup.add(torus);
+const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), createSplatterMaterial(13));
+cube.position.set(1.8, -0.2, -2.5);
+cube.rotation.y = Math.PI / 6;
+cube.castShadow = cube.receiveShadow = true;
+objectsGroup.add(cube);
+const goldSphereMat = new THREE.MeshStandardMaterial({ color: 0xffc04d, metalness: 1.0, roughness: 0.08 });
+const goldPositions = [[-5, -0.9, -1], [5.5, -0.9, 0.5], [-2, -0.9, -3], [4, -0.9, -3], [-6, -0.9, 2], [2, -0.9, 4], [-4, -0.9, 3]];
+goldPositions.forEach(([x, y, z]) => {
+  const g = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 16), goldSphereMat);
+  g.position.set(x, y, z);
+  g.castShadow = false;
+  scene.add(g);
+});
+
+const sunLight = new THREE.DirectionalLight(0xffddaa, 4.0);
+sunLight.position.set(-15, 10, 10);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.near = 1;
+sunLight.shadow.camera.far = 60;
+sunLight.shadow.camera.left = -25;
+sunLight.shadow.camera.right = 25;
+sunLight.shadow.camera.top = 25;
+sunLight.shadow.camera.bottom = -25;
+sunLight.shadow.bias = -0.0005;
+scene.add(sunLight);
+const fill = new THREE.DirectionalLight(0x88bbff, 1.5);
+fill.position.set(10, 5, -10);
+scene.add(fill);
+const rim = new THREE.SpotLight(0xffffff, 50, 40, Math.PI / 4, 0.5, 1.5);
+rim.position.set(0, 15, -15);
+rim.target.position.set(0, 0, 0);
+scene.add(rim, rim.target);
+const ambient = new THREE.AmbientLight(0xffffff, 0.3);
+scene.add(ambient);
+
+let playing = true;
+let lastTime = performance.now();
+let frames = 0;
+let fpsTimer = 0;
+const fpsEl = document.getElementById('fps');
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  lastTime = now;
+  if (playing) {
+    sphere.rotation.y += dt * 0.5;
+    sphere.rotation.x += dt * 0.15;
+    cone.rotation.y += dt * 0.4;
+    torus.rotation.y += dt * 0.6;
+    torus.rotation.x += dt * 0.2;
+    cube.rotation.y += dt * 0.3;
+    cube.rotation.x += dt * 0.1;
+    globeGroup.rotation.y += dt * 0.2;
+    earthMesh.rotation.y += dt * 0.5;
+    clouds.rotation.y += dt * 0.01;
+  }
+  const t = now * 0.001;
+  sphere.position.y = 0.5 + Math.sin(t) * 0.05;
+  torus.position.y = 1.0 + Math.sin(t * 1.2) * 0.08;
+  cube.position.y = -0.2 + Math.sin(t * 0.8) * 0.05;
+  controls.update();
+  renderer.render(scene, camera);
+  frames++;
+  fpsTimer += dt;
+  if (fpsTimer >= 0.5) {
+    fpsEl.textContent = Math.round(frames / fpsTimer) + ' FPS';
+    frames = 0;
+    fpsTimer = 0;
+  }
+}
+document.getElementById('btnPlay').addEventListener('click', (e) => {
+  playing = !playing;
+  e.target.textContent = playing ? 'PAUSE' : 'PLAY';
+  e.target.classList.toggle('active', playing);
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  camera.position.set(0, 4, 14);
+  controls.target.set(0, 1, 0);
+  controls.update();
+});
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+requestAnimationFrame((now) => {
+  document.getElementById('loading').classList.add('hidden');
+  animate(now);
+});
+</script>
+</body>
+</html>
