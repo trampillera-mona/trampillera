@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AQUARELLE · Babylon Engine Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#111a25;--line:#26394b;--cyan:#75d9e8;--muted:#91a4b6;--amber:#e8b66c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#e8edf2;font:14px system-ui,sans-serif}
+#renderCanvas{width:100%;height:100%;display:block;touch-action:none;outline:none}
+.hud{position:absolute;z-index:2;top:14px;left:14px;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:#0b121de8;border:1px solid var(--line);border-radius:12px;padding:14px;backdrop-filter:blur(12px)}
+h1{font-size:15px;letter-spacing:.12em;margin:0 0 5px;color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-bottom:13px}
+.group{border-top:1px solid var(--line);padding-top:11px;margin-top:11px}.label{font-size:10px;letter-spacing:.14em;color:var(--amber);margin-bottom:8px}
+button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7px;padding:8px 10px;margin:3px 3px 3px 0;cursor:pointer;font:inherit}button:active{transform:translateY(1px)}button:hover{border-color:var(--cyan)}
+#status{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}.good{color:#8dd9b3}.bad{color:#ff9a8f}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#090d14;color:var(--cyan);z-index:3}#loading.off{display:none}
+@media(max-width:600px){.hud{top:8px;left:8px;padding:10px;width:220px;max-height:65vh}.sub{font-size:11px}button{font-size:12px;padding:7px}}
+</style>
+</head>
+<body>
+<canvas id="renderCanvas" aria-label="Babylon 3D scene"></canvas>
+<div id="loading">INITIALIZING BABYLON ENGINE…</div>
+<aside class="hud">
+<h1>AQUARELLE · BABYLON LAB</h1>
+<div class="sub">Independent engine test · procedural scene + external GLB assets</div>
+<div class="group"><div class="label">MODEL LIBRARY · CC0 ASSETS</div>
+<button data-model="alien.glb">Alien · 15 MB</button>
+<button data-model="Georgia-Tech-Dragon/dragon.glb">Dragon · 20 MB</button>
+<button data-model="Marble/marbleTower/marbleTower.gltf">Marble Tower · 2.6 MB</button>
+<button data-model="solar_system.glb">Solar System · 3.9 MB</button>
+<button data-model="vintageDeskFan/vintageFan_animated.gltf">Animated Fan · 3.4 MB</button>
+<button data-model="shaderBall.glb">Shader Ball · 3.9 MB</button>
+</div>
+<div class="group"><div class="label">SCENE TOOLS</div>
+<button id="reset">Reset camera</button><button id="wire">Wireframe</button><button id="pause">Pause animation</button>
+</div>
+<div class="group"><div class="label">RUNTIME STATUS</div><div id="status">Waiting for engine…</div></div>
+</aside>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+<script>
+(() => {
+ const canvas=document.getElementById("renderCanvas"),status=document.getElementById("status"),loading=document.getElementById("loading");
+ const say=(s,cls="")=>{status.className=cls;status.textContent=s};
+ let engine,scene,camera,active=[],wire=false,paused=false;
+ const root="https://assets.babylonjs.com/meshes/";
+ function clearActive(){for(const m of active){try{m.dispose()}catch(e){}}active=[]}
+ function frameMeshes(meshes){
+  const valid=meshes.filter(m=>m.getTotalVertices&&m.getTotalVertices()>0);
+  if(!valid.length)return;
+  let min=new BABYLON.Vector3(Infinity,Infinity,Infinity),max=new BABYLON.Vector3(-Infinity,-Infinity,-Infinity);
+  for(const m of valid){m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=BABYLON.Vector3.Minimize(min,b.minimumWorld);max=BABYLON.Vector3.Maximize(max,b.maximumWorld)}
+  const center=min.add(max).scale(.5),size=max.subtract(min),radius=Math.max(size.x,size.y,size.z,1);
+  camera.setTarget(center);camera.radius=radius*1.65;camera.lowerRadiusLimit=radius*.15;camera.upperRadiusLimit=radius*12;
+ }
+ async function loadModel(file){
+  say("Loading "+file+" from Babylon asset library…");
+  document.querySelectorAll("[data-model]").forEach(b=>b.disabled=true);
+  try{
+   const result=await BABYLON.SceneLoader.ImportMeshAsync("",root,file,scene);
+   const previous=active;
+   active=[...result.meshes,...result.transformNodes];
+   for(const m of previous){if(!active.includes(m)){try{m.dispose()}catch(e){}}}
+   for(const m of result.meshes){if(m.material&&m.material.wireframe!==undefined)m.material.wireframe=wire}
+   frameMeshes(result.meshes);
+   const anim=result.animationGroups||[];
+   anim.forEach(a=>a.start(true));
+   say("Loaded: "+file+" · "+result.meshes.length+" meshes · "+anim.length+" animation groups","good");
+   document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
+  }catch(err){say("Asset load failed: "+(err&&err.message?err.message:String(err))+" · Check connection to assets.babylonjs.com","bad");
+   document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
+   console.error("AQUARELLE Babylon asset import failed", {file, error:err, stack:err&&err.stack});}
+ }
+ function makeScene(){
+  scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.025,.04,.065,1);
+  camera=new BABYLON.ArcRotateCamera("director-camera",-Math.PI/2,Math.PI/2.35,15,BABYLON.Vector3.Zero(),scene);
+  camera.attachControl(canvas,true);camera.wheelPrecision=45;camera.panningSensibility=70;
+  const hemi=new BABYLON.HemisphericLight("soft-sky",new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.8;
+  const key=new BABYLON.DirectionalLight("cinema-key",new BABYLON.Vector3(-.5,-1,.4),scene);key.position=new BABYLON.Vector3(8,12,-8);key.intensity=1.15;
+  const ground=BABYLON.MeshBuilder.CreateGround("stage",{width:30,height:30},scene);
+  const gm=new BABYLON.PBRMetallicRoughnessMaterial("stage-material",scene);gm.baseColor=new BABYLON.Color3(.045,.075,.105);gm.metallic=.55;gm.roughness=.48;ground.material=gm;
+  const ring=BABYLON.MeshBuilder.CreateTorus("stage-ring",{diameter:8,thickness:.035,tessellation:96},scene);ring.position.y=.03;
+  const rm=new BABYLON.StandardMaterial("ring-gold",scene);rm.diffuseColor=new BABYLON.Color3(.78,.48,.16);rm.emissiveColor=new BABYLON.Color3(.13,.055,.01);ring.material=rm;
+  const sphere=BABYLON.MeshBuilder.CreateSphere("procedural-orb",{diameter:2,segments:48},scene);sphere.position.set(0,1.6,0);
+  const sm=new BABYLON.PBRMetallicRoughnessMaterial("painted-orb",scene);sm.baseColor=new BABYLON.Color3(.05,.55,.72);sm.metallic=.25;sm.roughness=.28;sphere.material=sm;
+  const box=BABYLON.MeshBuilder.CreateBox("procedural-cube",{size:1.3},scene);box.position.set(-3,.8,0);
+  const bm=new BABYLON.PBRMetallicRoughnessMaterial("amber-enamel",scene);bm.baseColor=new BABYLON.Color3(.9,.35,.12);bm.metallic=.5;bm.roughness=.22;box.material=bm;
+  const torus=BABYLON.MeshBuilder.CreateTorusKnot("procedural-knot",{radius:.7,tube:.18,radialSegments:128,tubularSegments:24},scene);torus.position.set(3,1.2,0);
+  const tm=new BABYLON.PBRMetallicRoughnessMaterial("violet-glaze",scene);tm.baseColor=new BABYLON.Color3(.4,.22,.8);tm.metallic=.3;tm.roughness=.3;torus.material=tm;
+  active=[sphere,box,torus];
+  scene.onBeforeRenderObservable.add(()=>{if(!paused){sphere.rotation.y+=.006;box.rotation.y+=.009;torus.rotation.y-=.004}});
+  return scene;
+ }
+ try{
+  if(!window.BABYLON)throw new Error("Babylon.js CDN did not load");
+  engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true,antialias:true});
+  makeScene();engine.runRenderLoop(()=>{if(scene)scene.render()});
+  window.addEventListener("resize",()=>engine.resize());
+  document.querySelectorAll("[data-model]").forEach(b=>b.addEventListener("click",()=>loadModel(b.dataset.model)));
+  document.getElementById("reset").onclick=()=>{camera.setPosition(new BABYLON.Vector3(0,9,-15));camera.setTarget(BABYLON.Vector3.Zero())};
+  document.getElementById("wire").onclick=()=>{wire=!wire;for(const m of scene.meshes){if(m.material&&"wireframe"in m.material)m.material.wireframe=wire}};
+  document.getElementById("pause").onclick=()=>{paused=!paused;document.getElementById("pause").textContent=paused?"Resume animation":"Pause animation"};
+  say("Engine ready · WebGL "+engine.webGLVersion+" · "+engine.getCaps().maxTextureSize+" px max texture","good");
+  loading.classList.add("off");
+  loadModel("Georgia-Tech-Dragon/dragon.glb");
+ }catch(err){say("Initialization failed: "+(err&&err.message?err.message:String(err)),"bad");loading.textContent="BABYLON INITIALIZATION FAILED — SEE RUNTIME STATUS";console.error(err)}
+})();
+</script>
+</body>
+</html>
