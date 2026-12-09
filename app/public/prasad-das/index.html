@@ -70,4 +70,4 @@ document.getElementById('theme').addEventListener('click',e=>{document.body.clas
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let visible=0;document.querySelectorAll('.book-card').forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.cat===btn.dataset.filter;card.style.display=show?'flex':'none';if(show)visible++});document.getElementById('empty').style.display=visible?'none':'block'}));
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-</body></html>
+<script src="i18n.js"></script>\n</body></html>
