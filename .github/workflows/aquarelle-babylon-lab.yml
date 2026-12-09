@@ -1,0 +1,37 @@
+name: AQUARELLE Babylon Engine Lab
+on:
+  pull_request:
+    paths:
+      - "app/public/aquarelle/scene-engine/babylon-lab/**"
+      - "docs/aquarelle/BABYLON_ENGINE_LAB.md"
+      - ".github/workflows/aquarelle-babylon-lab.yml"
+  push:
+    branches: ["feat/aquarelle-babylon-engine-lab"]
+    paths:
+      - "app/public/aquarelle/scene-engine/babylon-lab/**"
+      - "docs/aquarelle/BABYLON_ENGINE_LAB.md"
+      - ".github/workflows/aquarelle-babylon-lab.yml"
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate Babylon lab HTML and inline script
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("app/public/aquarelle/scene-engine/babylon-lab/index.html")
+          html = p.read_text(encoding="utf-8")
+          assert '<canvas id="renderCanvas"' in html
+          assert 'https://cdn.babylonjs.com/babylon.js' in html
+          assert 'https://assets.babylonjs.com/meshes/' in html
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          assert scripts, "No inline application script found"
+          Path("/tmp/babylon-lab.js").write_text(scripts[-1], encoding="utf-8")
+          print("HTML structure and required controls: OK")
+          PY
+          node --check /tmp/babylon-lab.js
