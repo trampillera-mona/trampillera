@@ -25,10 +25,10 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
 <div class="sub">Independent engine test · procedural scene + external GLB assets</div>
 <div class="group"><div class="label">MODEL LIBRARY · CC0 ASSETS</div>
 <button data-model="alien.glb">Alien · 15 MB</button>
-<button data-model="dragon.glb">Dragon · 20 MB</button>
-<button data-model="marbleTower.gltf">Marble Tower · 2.6 MB</button>
+<button data-model="Georgia-Tech-Dragon/dragon.glb">Dragon · 20 MB</button>
+<button data-model="Marble/marbleTower/marbleTower.gltf">Marble Tower · 2.6 MB</button>
 <button data-model="solar_system.glb">Solar System · 3.9 MB</button>
-<button data-model="vintageFan_animated.gltf">Animated Fan · 3.4 MB</button>
+<button data-model="vintageDeskFan/vintageFan_animated.gltf">Animated Fan · 3.4 MB</button>
 <button data-model="shaderBall.glb">Shader Ball · 3.9 MB</button>
 </div>
 <div class="group"><div class="label">SCENE TOOLS</div>
@@ -55,6 +55,7 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
  }
  async function loadModel(file){
   say("Loading "+file+" from Babylon asset library…");
+  document.querySelectorAll("[data-model]").forEach(b=>b.disabled=true);
   try{
    const result=await BABYLON.SceneLoader.ImportMeshAsync("",root,file,scene);
    const previous=active;
@@ -65,7 +66,10 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
    const anim=result.animationGroups||[];
    anim.forEach(a=>a.start(true));
    say("Loaded: "+file+" · "+result.meshes.length+" meshes · "+anim.length+" animation groups","good");
-  }catch(err){say("Asset load failed: "+(err&&err.message?err.message:String(err))+" · procedural scene remains available","bad");console.error(err)}
+   document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
+  }catch(err){say("Asset load failed: "+(err&&err.message?err.message:String(err))+" · Check connection to assets.babylonjs.com","bad");
+   document.querySelectorAll("[data-model]").forEach(b=>b.disabled=false);
+   console.error("AQUARELLE Babylon asset import failed", {file, error:err, stack:err&&err.stack});}
  }
  function makeScene(){
   scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.025,.04,.065,1);
@@ -98,7 +102,7 @@ button{background:#152535;border:1px solid #35516a;color:#e8edf2;border-radius:7
   document.getElementById("pause").onclick=()=>{paused=!paused;document.getElementById("pause").textContent=paused?"Resume animation":"Pause animation"};
   say("Engine ready · WebGL "+engine.webGLVersion+" · "+engine.getCaps().maxTextureSize+" px max texture","good");
   loading.classList.add("off");
-  loadModel("dragon.glb");
+  loadModel("Georgia-Tech-Dragon/dragon.glb");
  }catch(err){say("Initialization failed: "+(err&&err.message?err.message:String(err)),"bad");loading.textContent="BABYLON INITIALIZATION FAILED — SEE RUNTIME STATUS";console.error(err)}
 })();
 </script>
