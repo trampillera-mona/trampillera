@@ -396,12 +396,12 @@ No stage authorizes automatic merge or deployment.
 ## 11. Unresolved decisions requiring human review
 
 1. Confirmed: use the existing PostgreSQL database attached to TRAMPILLERA; do not create a separate database.
-2. Confirm the initial classification policy: administrator-only access to all KB records, with classification retained for future scoped access.
+2. Confirmed: all KB records are administrator-only in Phase 1; retain classification metadata for future scoped access.
 3. Confirm whether any confidential source files should be stored as full text in PostgreSQL or only referenced by secure source IDs/locations.
 4. Confirm retention, backup and recovery policy for confidential KB records, including a verified post-2026-12-22 database continuity plan.
 5. Confirm whether initial seed records should be manually inserted through a reviewed one-time migration or a controlled administrator import after the read-only UI is verified.
 
-Until these decisions are approved, no schema or runtime implementation should begin.
+The approved store boundary and administrator-only Phase 1 access are settled. Remaining content/retention/seed decisions and the database continuity gate must be resolved before the migration is deployed or runtime implementation is released.
 
 ## 12. Current status
 
