@@ -70,6 +70,8 @@
     $("aqCinemaPlayer")?.classList.remove("has-output");
     const download = $("aqCinemaDownload");
     if (download) download.hidden = true;
+    const importButton = $("aqCinemaImport");
+    if (importButton) importButton.hidden = true;
     const fill = $("aqCinemaTrackFill");
     if (fill) fill.style.width = "0%";
     if ($("aqCinemaTime")) $("aqCinemaTime").textContent = "00:00 / NO CLIP";
@@ -103,6 +105,67 @@
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Job status request failed: HTTP " + response.status);
     return data.job;
+  }
+  async function refreshLibrary() {
+    const select = $("aqCinemaLibrarySelect");
+    if (!select || !window.AquarelleMediaVault?.list) return;
+    try {
+      await window.AquarelleMediaVault.ready();
+      const projectId = window.AquarelleMediaVault.activeProjectId?.() || "unassigned";
+      const assets = await window.AquarelleMediaVault.list();
+      const clips = assets.filter(asset => asset.kind === "video" && asset.projectId === projectId);
+      const previous = select.value;
+      select.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = clips.length ? "Choose a video from this project…" : "No video clips in the active project";
+      select.append(placeholder);
+      clips.forEach(asset => {
+        const option = document.createElement("option");
+        option.value = asset.id;
+        option.textContent = asset.name;
+        select.append(option);
+      });
+      if (clips.some(asset => asset.id === previous)) select.value = previous;
+      $("aqCinemaLoadLocal").disabled = clips.length === 0;
+    } catch (error) {
+      select.replaceChildren();
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "Media Vault unavailable";
+      select.append(option);
+      $("aqCinemaLoadLocal").disabled = true;
+    }
+  }
+  async function loadLocalClip() {
+    const id = $("aqCinemaLibrarySelect")?.value;
+    if (!id) { setStatus("Choose a video from the active project's Media Vault.", "error"); return; }
+    try {
+      await window.AquarelleMediaVault.ready();
+      const asset = await window.AquarelleMediaVault.get(id);
+      if (!asset || asset.kind !== "video" || !(asset.blob instanceof Blob)) throw new Error("The selected video is no longer available in this browser.");
+      clearOutput();
+      outputBlob = asset.blob;
+      outputUrl = URL.createObjectURL(asset.blob);
+      const video = $("aqCinemaVideo");
+      video.src = outputUrl;
+      video.load();
+      $("aqCinemaPlayer")?.classList.add("has-output");
+      const download = $("aqCinemaDownload");
+      if (download) {
+        download.hidden = false;
+        download.onclick = () => {
+          const a = document.createElement("a");
+          a.href = outputUrl;
+          a.download = asset.name || "aquarelle-local-video";
+          a.click();
+        };
+      }
+      $("aqCinemaImport").hidden = true;
+      $("aqCinemaFormat").textContent = "LOCAL · PROJECT MEDIA";
+      setWorkflow("preview");
+      setStatus("Loaded " + asset.name + " from the active project's browser-local Media Vault. No upload was performed.", "idle");
+    } catch (error) { setStatus("Could not load the selected project clip: " + error.message, "error"); }
   }
   async function showCompleted(job) {
     setStatus("Provider completed the job. Retrieving the actual video file…", "working");
@@ -202,6 +265,7 @@
   function init() {
     if (!$("aqCinemaPlayer") || !$("aqCinemaVideo")) return;
     $("aqCinemaGenerate")?.addEventListener("click", generate);
+    $("aqCinemaLoadLocal")?.addEventListener("click", loadLocalClip);
     $("aqCinemaRefresh")?.addEventListener("click", refreshAvailability);
     $("aqCinemaCheck")?.addEventListener("click", () => {
       if (activeJobId) { $("aqCinemaCheck").hidden = true; poll(activeJobId); }
@@ -230,6 +294,9 @@
     });
     setWorkflow("idea");
     refreshAvailability();
+    refreshLibrary();
+    window.addEventListener("aquarelle-media-updated", refreshLibrary);
+    window.addEventListener("aquarelle-project-changed", refreshLibrary);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
