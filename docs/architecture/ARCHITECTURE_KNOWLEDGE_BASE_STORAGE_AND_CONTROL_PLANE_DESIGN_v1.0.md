@@ -19,7 +19,7 @@ Use a **hybrid, PostgreSQL-canonical design**:
 
 This choice keeps confidential material out of the public static directory and avoids making private knowledge dependent on GitHub repository visibility. It also uses the PostgreSQL and versioned-migration foundations already present in the application.
 
-**No database migration, API, page or code change is included in this document.**
+**No database migration, API, page or runtime code has been deployed or executed. A draft SQL migration is now included separately in PR #269 for review only.**
 
 
 
@@ -311,17 +311,48 @@ The repository uses immutable, checksummed SQL migrations through `app/migration
 Proposed implementation order after approval:
 
 1. Verify current deployed commit and the identity/configuration of the existing TRAMPILLERA PostgreSQL instance.
-2. Verify full migration sequence and live `schema_migrations` state in a controlled test environment.
-3. Create one additive migration for the new Architecture KB tables and indexes; no changes to existing JARVISER evidence tables.
+2. Verified live state on 2026-12-09: 20 applied migrations, 0001–0020 with no gaps. Verify the exact target release's full migration directory and checksums again before deployment.
+3. Drafted additive migration `app/migrations/0021_architecture_knowledge_base.sql` on this PR branch. It creates only namespaced KB tables, indexes and integrity triggers; it does not alter existing JARVISER evidence tables. SQL has not been executed against Render.
 4. Add a dedicated server-side service module with read-only query functions and parameterized SQL.
 5. Add a protected page route before public static middleware and place the page source outside `app/public/`.
 6. Add only the Phase 1 GET APIs behind administrator middleware.
 7. Add the Control Plane navigation link only after the protected route exists.
 8. Add automated tests for auth, scope isolation, query bounds, version integrity, relationship integrity, no-store headers and audit behavior.
 9. Verify JARVISER public/private context separation.
-10. Deploy only to an explicitly approved isolated verification target; production release remains a separate approval.
+10. Deploy only to an explicitly approved isolated verification target; production release remains a separate approval. Because migrations run at app startup, do not deploy this branch until the DB expiry/continuity and backup gates are resolved.
 
 Do not make a migration run automatically against production as part of an unreviewed merge.
+
+
+## 9A. Verified existing TRAMPILLERA database and service inventory (2026-12-09)
+
+Read-only inspection was performed through Render. No SQL write was issued.
+
+| Item | Observed result |
+|---|---|
+| Existing Render service | `trampillera`, web service, Frankfurt, Docker, root directory `app/`, configured branch `main` |
+| Deployment behavior | Auto-deploy is off; manual deployment remains a release action |
+| Service environment keys | `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and other application keys are present; secret values were not retrieved |
+| Database resource | `trampillera-db`, database `trampillera`, user `trampillera_user`, PostgreSQL 18, Frankfurt |
+| Live SQL identity | `current_database() = trampillera`; PostgreSQL 18.7; database size approximately 33 MB |
+| Schema selection | No `DB_SCHEMA` service key was listed; application code defaults `DB_SCHEMA` to `public` |
+| Migration state | Exactly 20 migrations applied, sequences 0001–0020 with no gaps; latest is `0020_defense_news_global_feed` |
+| Existing KB namespace | No `architecture_kb_*` tables currently exist |
+| Existing schemas | Application tables exist in `public`; a separate `trampillera_preview` schema also exists |
+| Current DB plan/lifecycle | Free plan; Render reports expiry at `2026-12-22T14:29:09Z`; status was `available` at inspection |
+| External allowlist | Database reports `0.0.0.0/0`; this applies to external access. Do not assume it is required for the app's internal connection |
+| Application DB role | `trampillera_user` is not a superuser, but has `CREATEDB` and `CREATEROLE`; existing public tables grant broad application DML privileges |
+
+Important limits of this inspection:
+- Render exposes the service's environment variable names, not the secret `DATABASE_URL` value. The live SQL identity was queried directly from the Render database resource, but the exact service-to-database URL binding was not independently revealed.
+- No backup restore was performed and no backup retention guarantee was established. Confirm the available snapshot/export and recovery route in the Render Dashboard before any production migration.
+- The current DB expiry is a continuity blocker. Resolve the database's post-2026-12-22 lifecycle and verify a restorable backup before any release that could apply migration 0021.
+- The broad external allowlist should be reviewed separately. Do not change it until the service's actual internal connection path and any legitimate external clients are confirmed.
+- The current application DB role is privileged. Phase 1's read-only behavior must be enforced by server-side route/service code and tested. A separate least-privilege DB role is a possible later hardening task, not part of this migration.
+
+### Migration runner behavior
+
+The inspected `app/migrations.js` loads all numbered SQL files, takes a PostgreSQL advisory lock, checks checksums, and applies each pending migration in a transaction. The server calls `runMigrations(pool)` during startup. Therefore, **a deployment containing a new migration will attempt to apply it at application startup**. The migration must not be deployed until the database continuity and backup gates are satisfied.
 
 ## 10. Test plan and release gates
 
@@ -364,10 +395,10 @@ No stage authorizes automatic merge or deployment.
 
 ## 11. Unresolved decisions requiring human review
 
-1. Confirm PostgreSQL is the approved canonical store for confidential KB content.
+1. Confirmed: use the existing PostgreSQL database attached to TRAMPILLERA; do not create a separate database.
 2. Confirm the initial classification policy: administrator-only access to all KB records, with classification retained for future scoped access.
 3. Confirm whether any confidential source files should be stored as full text in PostgreSQL or only referenced by secure source IDs/locations.
-4. Confirm retention, backup and recovery policy for confidential KB records.
+4. Confirm retention, backup and recovery policy for confidential KB records, including a verified post-2026-12-22 database continuity plan.
 5. Confirm whether initial seed records should be manually inserted through a reviewed one-time migration or a controlled administrator import after the read-only UI is verified.
 
 Until these decisions are approved, no schema or runtime implementation should begin.
@@ -378,7 +409,7 @@ Until these decisions are approved, no schema or runtime implementation should b
 - Protected UI and route design: **PROPOSED**.
 - API contract: **PROPOSED**.
 - PostgreSQL schema: **NOT CREATED**.
-- Migration: **NOT CREATED**.
+- Migration: **DRAFTED in PR branch as 0021; NOT EXECUTED**.
 - Page, API and JARVISER adapter: **NOT IMPLEMENTED**.
 - Tests and live access verification: **NOT RUN**.
 - Render deployment: **NOT PERFORMED**.
