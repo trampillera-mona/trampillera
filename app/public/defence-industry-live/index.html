@@ -812,7 +812,7 @@ function renderFeed(id,items,stale=false){
   const articleUrl=buildArticleUrl({title:item.title||"Untitled source item",summary:publisherExcerpt(item,12000),source,sourceUrl:item.link,feedUrl,date:item.pubDate||item.isoDate||item.date||item.published||item.created||"",image:imageUrl==="#"?"":imageUrl,category,status:"UNVERIFIED · EXTERNAL SOURCE MATERIAL",imageCredit:item.image_credit||source,imageSourceUrl:item.image_source_url||item.link||"",imageLicense:item.image_license||"",imageOrigin:item.image_origin||""});const link=document.createElement("a");link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title||"Untitled source item";
   const summary=document.createElement("p");summary.className="dil-feed-summary";summary.textContent=publisherExcerpt(item,260);
   const dateValue=item.pubDate||item.isoDate||item.date||item.published||item.created||"",date=dateValue?new Date(dateValue):null,meta=document.createElement("small");meta.textContent=(date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · BELGRADE":"DATE NOT PROVIDED")+" · "+source+(stale?" · CACHED COPY":"");
-  const dossier=document.createElement("a");dossier.className="dil-dossier-trigger";dossier.href=articleUrl;dossier.target="_blank";dossier.rel="noopener noreferrer";dossier.textContent="OPEN DIL ARTICLE PAGE ↗";
+  const dossier=document.createElement("a");dossier.className="dil-dossier-trigger";dossier.href=articleUrl;dossier.target="_blank";dossier.rel="noopener noreferrer";dossier.textContent="OPEN FULL RESEARCH DOSSIER ↗";
   row.append(link,summary,meta,dossier);host.append(row);
  });
 }
@@ -856,7 +856,7 @@ function renderLiveLead(items){
  const title=document.createElement("h3");title.textContent=item.title||"Untitled publisher report";
  const summary=document.createElement("p");summary.textContent=publisherExcerpt(item,500)||"Publisher feed supplied no excerpt. Open the original report for its full context.";
  const source=document.createElement("p");source.textContent=(item.__publisher||"PUBLISHER SOURCE")+" · "+new Date(item.pubDate||item.isoDate||item.date||item.published||item.created).toLocaleString("en-GB",{timeZone:"Europe/Belgrade",dateStyle:"medium",timeStyle:"short"})+" · EUROPE/BELGRADE";
- const articleUrl=buildArticleUrl({title:item.title||"Publisher report",summary:plainText(item.content||item.description||""),source:item.__publisher||"PUBLISHER SOURCE",sourceUrl:item.link,feedUrl:item.__feedUrl||"",date:item.pubDate||item.isoDate||item.date||item.published||item.created||"",image:publisherImage(item)==="#"?"":publisherImage(item),category:"LATEST INCOMING REPORT",status:"UNVERIFIED · EXTERNAL SOURCE MATERIAL",imageCredit:item.image_credit||item.__publisher||"PUBLISHER IMAGE",imageSourceUrl:item.image_source_url||item.link||"",imageLicense:item.image_license||"",imageOrigin:item.image_origin||""});const link=document.createElement("a");link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN DIL ARTICLE PAGE ↗";
+ const articleUrl=buildArticleUrl({title:item.title||"Publisher report",summary:plainText(item.content||item.description||""),source:item.__publisher||"PUBLISHER SOURCE",sourceUrl:item.link,feedUrl:item.__feedUrl||"",date:item.pubDate||item.isoDate||item.date||item.published||item.created||"",image:publisherImage(item)==="#"?"":publisherImage(item),category:"LATEST INCOMING REPORT",status:"UNVERIFIED · EXTERNAL SOURCE MATERIAL",imageCredit:item.image_credit||item.__publisher||"PUBLISHER IMAGE",imageSourceUrl:item.image_source_url||item.link||"",imageLicense:item.image_license||"",imageOrigin:item.image_origin||""});const link=document.createElement("a");link.href=articleUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN FULL RESEARCH DOSSIER ↗";
  const imageUrl=publisherImage(item);if(imageUrl!=="#"){const image=document.createElement("img");image.src=imageUrl;image.alt=item.title||"Publisher-supplied image";image.loading="lazy";image.referrerPolicy="no-referrer";image.style.cssText="display:block;width:min(100%,760px);max-height:320px;object-fit:cover;border-radius:5px;margin:12px 0";host.append(image)}
  host.append(title,summary,source,link);
 }
@@ -899,7 +899,7 @@ function renderSharedNews(host,items,emptyMessage){
   const dateLabel=document.createElement("span");dateLabel.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{timeZone:"Europe/Belgrade"}):"DATE NOT PROVIDED";
   const sourceName=document.createElement("span");sourceName.textContent=item.source_name||"APPROVED SOURCE";
   meta.append(dateLabel,sourceName);
-  const open=document.createElement("a");open.className="news-open-link";open.href=articleUrl;open.target="_blank";open.rel="noopener noreferrer";open.textContent="OPEN DIL ARTICLE PAGE ↗";
+  const open=document.createElement("a");open.className="news-open-link";open.href=articleUrl;open.target="_blank";open.rel="noopener noreferrer";open.textContent="OPEN FULL RESEARCH DOSSIER ↗";
   const tags=document.createElement("div");tags.className="dil-approved-tags";
   [item.category,...(Array.isArray(item.region_tags)?item.region_tags:[])].filter(Boolean).forEach(tag=>{const chip=document.createElement("span");chip.textContent=String(tag).replace(/-/g," ").toUpperCase();tags.append(chip)});
   copy.append(title,summary,meta,tags,open);row.append(copy);host.append(row);
@@ -922,7 +922,7 @@ function renderMonitoringNews(host,items,emptyMessage){
   const source=document.createElement("span");source.textContent="SOURCE · "+(item.source_name||"CENTRAL NEWSROOM");
   const rights=document.createElement("span");rights.textContent="SOURCE RIGHTS · "+String(item.source_rights_status||"NOT RETURNED").replace(/_/g," ");
   meta.append(dateLabel,category,source,rights);
-  const open=document.createElement("a");open.className="dil-monitor-source";open.href=articleUrl;open.target="_blank";open.rel="noopener noreferrer";open.textContent="OPEN DIL ARTICLE PAGE ↗";meta.append(open);
+  const open=document.createElement("a");open.className="dil-monitor-source";open.href=articleUrl;open.target="_blank";open.rel="noopener noreferrer";open.textContent="OPEN FULL RESEARCH DOSSIER ↗";meta.append(open);
   row.append(state,title,summary,meta);host.append(row);
  });
 }
