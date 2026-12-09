@@ -360,7 +360,7 @@ body[data-theme="light"] .studio-footer a{color:#6e6685}
 body[data-theme="light"] .studio-footer a:hover{color:#8064d8}
 @media(max-width:900px){body[data-theme="light"] .sidebar{background:#f0eef8;box-shadow:12px 0 35px #33265b18}}
 </style>
-</head>
+<link rel="stylesheet" href="/aquarelle/cinema-player.css"></head>
 <body>
 <style>
 /* AQUARELLE public-facing cinematic landing */
@@ -521,13 +521,38 @@ body[data-theme="dark"] .aq-player-caption{background:#211b2beF;border-color:#4d
 <div class="aq-hero-actions"><a href="#" class="aq-button primary" data-open-studio="director">Open creative studio <span>→</span></a><a href="#aq-product" class="aq-button">Explore the platform</a></div>
 <div class="aq-hero-note">The human is the author and director. AI is the creative partner and production tool.</div></div>
 <div class="aq-hero-visual aq-player-wrap">
- <div class="aq-cinema-player" aria-label="AQUARELLE cinematic visual preview">
-  <div class="aq-player-top"><span class="aq-player-brand"><i>✧</i> LOUIS / CINEMA PREVIEW</span><span class="aq-player-live"><i></i> VISUAL DEVELOPMENT</span></div>
+ <div class="aq-cinema-player" id="aqCinemaPlayer" aria-label="AQUARELLE LOUIS Cinema Player">
+  <div class="aq-player-top"><span class="aq-player-brand"><i>✧</i> LOUIS / CINEMA PLAYER</span><span class="aq-player-live"><i></i> <span id="aqCinemaEngineState">CHECKING ENGINE</span></span></div>
   <div class="aq-player-image">
-<img src="https://images.pexels.com/photos/32933309/pexels-photo-32933309.png?cs=srgb&dl=pexels-xperimental-32933309.jpg&fm=jpg" alt="Warmly illuminated vintage electronics storefront with several classic televisions in the display window; photograph by Vincent Tan via Pexels" loading="eager" referrerpolicy="no-referrer"><div class="aq-player-vignette"></div><div class="aq-player-title"><small>VISUAL REFERENCE · VINTAGE MEDIA WINDOW</small><b>A window into<br>moving images.</b><span>PHOTOGRAPHIC REFERENCE · PEXELS</span></div><div class="aq-player-mark" aria-hidden="true">✧</div></div>
-  <div class="aq-player-controls"><span class="aq-player-time">00:00 <i>/</i> CONCEPT FRAME</span><div class="aq-player-track"><i></i></div><span class="aq-player-format">4K · WIDE</span></div>
+<img src="https://images.pexels.com/photos/32933309/pexels-photo-32933309.png?cs=srgb&dl=pexels-xperimental-32933309.jpg&fm=jpg" alt="Warmly illuminated vintage electronics storefront with several classic televisions in the display window; photograph by Vincent Tan via Pexels" loading="eager" referrerpolicy="no-referrer"><video id="aqCinemaVideo" playsinline controls preload="metadata" aria-label="Generated video preview"></video><div class="aq-player-vignette"></div><div class="aq-player-title"><small>LOUIS · CINEMATIC WORKSPACE</small><b>A window into<br>moving images.</b><span>IDEA → GENERATION → PREVIEW</span></div><div class="aq-player-mark" aria-hidden="true">✧</div></div>
+  <div class="aq-player-controls"><span class="aq-player-time" id="aqCinemaTime">00:00 <i>/</i> NO CLIP</span><div class="aq-player-track" id="aqCinemaTrack"><i id="aqCinemaTrackFill"></i></div><span class="aq-player-format" id="aqCinemaFormat">16:9 · PLAYER</span></div>
  </div>
- <div class="aq-player-caption"><span>THE CREATIVE ENGINE</span><b>From vision to frame.</b><small>Story · Frame · Character · Scene · Edit · Release</small></div>
+ <div class="aq-cinema-console" aria-label="Cinema Player generation console">
+  <div class="aq-cinema-console-head"><span class="aq-cinema-console-title">LOUIS · SCENE CONSOLE</span><span class="aq-cinema-engine" id="aqCinemaEngineStateMirror">ENGINE STATUS IS BEING CHECKED</span></div>
+  <label class="aq-cinema-console-title" for="aqCinemaPrompt">SCENE / MOTION PROMPT</label>
+  <textarea class="aq-cinema-prompt" id="aqCinemaPrompt" placeholder="Describe the scene, subject, movement, camera motion, environment, light and cinematic mood…"></textarea>
+  <div class="aq-cinema-fields">
+   <label>FRAME FORMAT<select id="aqCinemaAspect"><option value="16:9">Cinematic · 16:9</option><option value="9:16">Vertical · 9:16</option><option value="1:1">Square · 1:1</option></select></label>
+   <label>CLIP LENGTH<select id="aqCinemaDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+  </div>
+  <label class="aq-cinema-approval"><input id="aqCinemaApproval" type="checkbox"> I approve sending this prompt to the configured external video provider. Provider charges may apply under its own pricing.</label>
+  <div class="aq-cinema-console-actions">
+   <button class="primary" type="button" id="aqCinemaGenerate" disabled>Generate scene</button>
+   <button type="button" id="aqCinemaCheck" hidden>Check status</button>
+   <button type="button" id="aqCinemaRefresh">Refresh engine</button>
+   <button type="button" id="aqCinemaClear">Clear player</button>
+   <button type="button" id="aqCinemaDownload" hidden>Download video</button>
+  </div>
+  <div class="aq-cinema-status" id="aqCinemaStatus" data-state="idle" role="status" aria-live="polite">Checking whether a real video engine is configured. No generation will run automatically.</div>
+  <div class="aq-cinema-workflow" aria-label="Production workflow">
+   <div class="aq-cinema-step is-active" data-aq-step="idea">01 <span>IDEA</span></div>
+   <div class="aq-cinema-step" data-aq-step="generation">02 <span>GENERATION</span></div>
+   <div class="aq-cinema-step" data-aq-step="preview">03 <span>PREVIEW</span></div>
+   <div class="aq-cinema-step is-locked" data-aq-step="final">04 <span>FINAL RENDER · NOT CONNECTED</span></div>
+  </div>
+  <p class="aq-cinema-footnote">This console submits a single real video job through the existing AQUARELLE generation service. Final rendering, multi-scene assembly and distributed Windows/Linux execution are not represented as available until their workers are connected and verified.</p>
+ </div>
+ <div class="aq-player-caption"><span>THE CREATIVE ENGINE</span><b>From vision to frame.</b><small>Direction · Generation · Preview · Review</small></div>
 </div>
 </div></section>
 <section class="aq-proof"><div class="aq-wrap aq-proof-inner"><div class="aq-proof-label">One environment for the complete creative cycle</div><div class="aq-proof-items"><span><i>✧</i> LOUIS · Direction</span><span><i>◈</i> JARVISER · Orchestration</span><span><i>◎</i> OLAMAQ · Runtime</span><span><i>▣</i> TRAMPILLERA · Ecosystem</span></div></div></section>
@@ -1132,6 +1157,7 @@ window.addEventListener('pagehide',()=>{if(activeAudioUrl){URL.revokeObjectURL(a
 <script src="/aquarelle/character-performance-lipsync.js" defer></script>
 <script src="/aquarelle/production-desk.js" defer></script>
 <script src="/aquarelle/video-studio.js" defer></script>
+<script src="/aquarelle/cinema-player.js" defer></script>
 <script src="/aquarelle/workspace-manager.js" defer></script>
 
 <script>
