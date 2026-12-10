@@ -29,6 +29,7 @@ import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
 import { loadProposedCoreManifests } from "./federated-core-registry.js";
 import { createUtcUaTimeService } from "./utcua-time-service.js";
+import { createTimeEventAuthority } from "./time-event-authority.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -57,6 +58,7 @@ const pool = new pg.Pool({
 pool.on("error", (err) => {
   console.error(JSON.stringify({ level: "error", event: "postgres_idle_client_error", message: err.message }));
 });
+const timeAuthority = createTimeEventAuthority({ pool, utcUaTime, instanceId: process.env.RENDER_INSTANCE_ID || `trampillera-${process.pid}` });
 
 app.disable("x-powered-by");
 // Render and production ingress sit behind one trusted reverse-proxy hop.
@@ -622,6 +624,26 @@ function newsReadCors(req,res,next) {
 }
 // UTC(UA) reference-time status and public DIL editorial calendar.
 app.options("/api/time/v1/status", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/time/v1/authority", asyncRoute(async (_req,res) => {
+  const status = await timeAuthority.getStatus();
+  res.set("Cache-Control","no-store");
+  res.json({
+    authority: status.authority, status: status.status, timeAuthority: status.timeAuthority,
+    timers: status.timers.map(({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at}) =>
+      ({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at})),
+    heartbeats: status.heartbeats.map(({app_key,status,last_seen_at}) => ({app_key,status,last_seen_at})),
+    events: status.events
+  });
+}));
+app.get("/api/control/time-authority/events", requireAdmin, asyncRoute(async (req,res) => {
+  const items = await timeAuthority.getEvents(req.query.limit);
+  res.set("Cache-Control","no-store");
+  res.json({items,count:items.length,retention:"append-only"});
+}));
+app.get("/api/control/time-authority/status", requireAdmin, asyncRoute(async (_req,res) => {
+  res.set("Cache-Control","no-store");
+  res.json(await timeAuthority.getStatus());
+}));
 app.get("/api/time/v1/status", newsReadCors, (_req,res) => {
   res.set("Cache-Control","no-store");
   res.json(utcUaTime.getStatus());
@@ -1997,8 +2019,7 @@ app.post("/api/control/organization/units", asyncRoute(async (req,res) => {
     await client.query("COMMIT");
     res.status(201).json({item:r.rows[0]});
   } catch(err) {
-    await client.query("ROLLBACK");
-    if(err.code==="23505") return res.status(409).json({error:"An organizational unit with this key already exists."});
+    await client.query("ROLLBACK");    if(err.code==="23505") return res.status(409).json({error:"An organizational unit with this key already exists."});
     if(err.code==="23514") return res.status(409).json({error:"The requested hierarchy is not valid."});
     throw err;
   } finally { client.release(); }
@@ -2182,6 +2203,8 @@ app.use((err,_req,res,_next)=>{
 });
 
 await initializeDatabase();
+await timeAuthority.initialize();
+timeAuthority.start();
 utcUaTime.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
 
@@ -2228,6 +2251,7 @@ if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
   utcUaTime.stop();
+  timeAuthority.stop();
   luximmoIngestion.stop();
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
   if(webCodePathFeedChild) webCodePathFeedChild.kill("SIGTERM");
