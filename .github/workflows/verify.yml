@@ -66,6 +66,10 @@ jobs:
             fi
             sleep 2
           done
+          echo "CI checkpoint: UTC(UA) time status API"
+          curl --fail --silent http://127.0.0.1:3000/api/time/v1/status | jq -e '.authority == "UTC(UA)" and (.status == "SYNCHRONIZED" or .status == "DEGRADED") and (.epochMs | type == "number")'
+          echo "CI checkpoint: DIL public calendar API"
+          curl --fail --silent http://127.0.0.1:3000/api/dil/public/calendar | jq -e '.timeAuthority == "UTC(UA)" and (.items | type == "array")'
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
           echo "CI checkpoint: migration count"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '22'
