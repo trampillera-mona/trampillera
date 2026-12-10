@@ -387,6 +387,16 @@ if(universal&&research){
  research.timeline.forEach(([when,event])=>{const li=document.createElement("li");const strong=document.createElement("b");strong.textContent=when+" — ";li.append(strong,document.createTextNode(event));timeline.append(li)});
  const fillList=(sectionId,items)=>{const section=$(sectionId);if(!section)return;const list=section.querySelector("ul");if(list){list.replaceChildren();items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.append(li)})}};
  fillList("ud-technical",research.technical);fillList("ud-economics",research.economics);fillList("ud-strategy",research.strategy);fillList("ud-risks",research.risks);
+ const sectionNotes={
+ "ud-technical":"PUBLIC-RECORD DESK ASSESSMENT · TECHNICAL PRIMARY EVIDENCE LINKED IN SOURCE REGISTER",
+ "ud-economics":"NO UNSOURCED FINANCIAL ESTIMATES · PROJECT OR CASE FIGURES REQUIRE PRIMARY RECORDS",
+ "ud-strategy":"INSTITUTIONAL AND REGULATORY CONTEXT · ATTRIBUTION RETAINED",
+ "ud-benchmark":"COMPARISON LIMITS DISCLOSED · LIKE-FOR-LIKE DATA REQUIRED",
+ "ud-risks":"OPEN QUESTIONS AND COUNTER-EVIDENCE RETAINED · NO AUTOMATIC VERDICT",
+ "ud-visual":"CONTEXTUAL PHOTOGRAPHY ONLY WHERE RIGHTS AND CAPTIONS ARE RECORDED"
+ };
+ Object.entries(sectionNotes).forEach(([id,note])=>{const section=$(id);const pending=section&&section.querySelector(".ud-pending");if(pending)pending.textContent=note});
+
  const comparator=$("ud-benchmark");if(comparator){const p=comparator.querySelector("p");if(p)p.textContent=research.benchmark.join(" ")};
  setText("udConclusion",research.conclusion);
  setText("udVisual",research.visualNote);
