@@ -56,3 +56,16 @@ test("disagreeing METAS sources are reported as degraded", async () => {
   assert.equal(result.status, "DEGRADED");
   assert.match(result.reason, /disagree/);
 });
+
+test("default control cycle collects five samples from each METAS host", async () => {
+  let calls = 0;
+  const service = createUtcChControlService({
+    sampleIntervalMs: 0,
+    query: async () => { calls += 1; return sample(4); }
+  });
+  const result = await service.refresh();
+  assert.equal(calls, 15);
+  assert.equal(result.sampleCount, 15);
+  assert.equal(result.acceptedSamples, 15);
+  assert.equal(result.status, "SYNCHRONIZED");
+});
