@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
-import {calculateNtpSample,createUtcUaTimeService,filterNtpSamples,parseNtpResponse,queryNtpServer} from "../app/utcua-time-service.js";
+import {calculateNtpSample,createUtcUaTimeService,DEFAULT_UTC_CH_CONTROL_SERVERS,filterNtpSamples,parseNtpResponse,queryNtpServer} from "../app/utcua-time-service.js";
 const sample=(offsetMs,delayMs=8,stratum=1)=>({offsetMs,delayMs,roundTripMs:delayMs+2,stratum});
 function writeTimestamp(buffer,offset,unixMs){const value=unixMs+2208988800*1000;buffer.writeUInt32BE(Math.floor(value/1000)>>>0,offset);buffer.writeUInt32BE(Math.floor(((value%1000)/1000)*2**32)>>>0,offset+4);}
 test("four-timestamp NTP calculation computes offset and network delay",()=>{const r=calculateNtpSample({t1:1000,t2:1010,t3:1012,t4:1020,roundTripMs:20});assert.equal(r.offsetMs,1);assert.equal(r.delayMs,18);assert.equal(r.serverProcessingMs,2);});
@@ -36,3 +36,5 @@ test("conflicting low-delay sources force host-time fallback",async()=>{
   assert.equal(r.offsetMs,null);
   assert.match(r.reason,/sources disagree/);
 });
+
+test("UTC(CH) METAS control registry is separate from UTC(UA) authority servers",()=>{assert.deepEqual(DEFAULT_UTC_CH_CONTROL_SERVERS,["ntp11.metas.ch","ntp12.metas.ch","ntp13.metas.ch"]);});
