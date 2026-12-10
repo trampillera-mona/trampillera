@@ -29,6 +29,7 @@ import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
 import { loadProposedCoreManifests } from "./federated-core-registry.js";
 import { createUtcUaTimeService } from "./utcua-time-service.js";
+import { createTimeEventAuthority } from "./time-event-authority.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -57,6 +58,7 @@ const pool = new pg.Pool({
 pool.on("error", (err) => {
   console.error(JSON.stringify({ level: "error", event: "postgres_idle_client_error", message: err.message }));
 });
+const timeAuthority = createTimeEventAuthority({ pool, utcUaTime, instanceId: process.env.RENDER_INSTANCE_ID || `trampillera-${process.pid}` });
 
 app.disable("x-powered-by");
 // Render and production ingress sit behind one trusted reverse-proxy hop.
@@ -622,6 +624,27 @@ function newsReadCors(req,res,next) {
 }
 // UTC(UA) reference-time status and public DIL editorial calendar.
 app.options("/api/time/v1/status", newsReadCors, (_req,res) => res.sendStatus(204));
+app.options("/api/time/v1/authority", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/time/v1/authority", newsReadCors, asyncRoute(async (_req,res) => {
+  const status = await timeAuthority.getStatus();
+  res.set("Cache-Control","no-store");
+  res.json({
+    authority: status.authority, status: status.status, timeAuthority: status.timeAuthority,
+    timers: status.timers.map(({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at}) =>
+      ({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at})),
+    heartbeats: status.heartbeats.map(({app_key,status,last_seen_at}) => ({app_key,status,last_seen_at})),
+    events: status.events
+  });
+}));
+app.get("/api/control/time-authority/events", requireAdmin, asyncRoute(async (req,res) => {
+  const items = await timeAuthority.getEvents(req.query.limit);
+  res.set("Cache-Control","no-store");
+  res.json({items,count:items.length,retention:"append-only"});
+}));
+app.get("/api/control/time-authority/status", requireAdmin, asyncRoute(async (_req,res) => {
+  res.set("Cache-Control","no-store");
+  res.json(await timeAuthority.getStatus());
+}));
 app.get("/api/time/v1/status", newsReadCors, (_req,res) => {
   res.set("Cache-Control","no-store");
   res.json(utcUaTime.getStatus());
@@ -2182,6 +2205,8 @@ app.use((err,_req,res,_next)=>{
 });
 
 await initializeDatabase();
+await timeAuthority.initialize();
+timeAuthority.start();
 utcUaTime.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
 
@@ -2189,6 +2214,7 @@ const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMP
 let newsroomFeedChild=null;
 function launchNewsroomFeedSync() {
   if(!NEWSROOM_INGEST_TOKEN || process.env.NEWSROOM_AUTO_SYNC==="false" || newsroomFeedChild) return;
+  timeAuthority.markTimer("newsroom.feed.sync","STARTED").catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
   newsroomFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-newsroom-feeds.mjs")],{
     env:{...process.env,NEWSROOM_API_BASE:`http://127.0.0.1:${PORT}`},
     stdio:"inherit"
@@ -2196,6 +2222,7 @@ function launchNewsroomFeedSync() {
   newsroomFeedChild.on("error",error=>console.error(JSON.stringify({event:"newsroom_feed_worker_error",message:error.message})));
   newsroomFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"newsroom_feed_worker_exit",code,signal}));
+    timeAuthority.markTimer("newsroom.feed.sync","COMPLETED",{message:"Newsroom feed worker exited",code,signal,error:code===0&&!signal?"":`worker_exit_${code ?? signal}`}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     newsroomFeedChild=null;
   });
 }
@@ -2210,6 +2237,7 @@ if(NEWSROOM_INGEST_TOKEN) {
 let webCodePathFeedChild=null;
 function launchWebCodePathFeedSync() {
   if(process.env.WEBCODEPATH_AUTO_SYNC==="false" || webCodePathFeedChild) return;
+  timeAuthority.markTimer("webcodepath.feed.sync","STARTED").catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
   webCodePathFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-webcodepath-feeds.mjs")],{
     env:{...process.env},
     stdio:"inherit"
@@ -2217,6 +2245,7 @@ function launchWebCodePathFeedSync() {
   webCodePathFeedChild.on("error",error=>console.error(JSON.stringify({event:"webcodepath_feed_worker_error",message:error.message})));
   webCodePathFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"webcodepath_feed_worker_exit",code,signal}));
+    timeAuthority.markTimer("webcodepath.feed.sync","COMPLETED",{message:"WebCodePath feed worker exited",code,signal,error:code===0&&!signal?"":`worker_exit_${code ?? signal}`}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     webCodePathFeedChild=null;
   });
 }
@@ -2228,6 +2257,7 @@ if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
   utcUaTime.stop();
+  timeAuthority.stop();
   luximmoIngestion.stop();
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
   if(webCodePathFeedChild) webCodePathFeedChild.kill("SIGTERM");
