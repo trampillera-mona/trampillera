@@ -1998,7 +1998,8 @@ app.get("/api/control/organization", asyncRoute(async (_req,res) => {
     summary:{units:units.rowCount,positions:positions.rowCount,employees:employees.rowCount,
       assigned:employees.rows.filter(x=>x.assignment_id!==null).length,
       unmapped:employees.rows.filter(x=>x.assignment_id===null).length}});
-}));app.post("/api/control/organization/units", asyncRoute(async (req,res) => {
+}));
+app.post("/api/control/organization/units", asyncRoute(async (req,res) => {
   const key=clean(req.body?.key,80).toLowerCase(),name=clean(req.body?.name,160);
   const type=clean(req.body?.type,32).toUpperCase();
   const parentId=req.body?.parentId===""||req.body?.parentId==null?null:Number(req.body.parentId);
@@ -2019,7 +2020,8 @@ app.get("/api/control/organization", asyncRoute(async (_req,res) => {
     await client.query("COMMIT");
     res.status(201).json({item:r.rows[0]});
   } catch(err) {
-    await client.query("ROLLBACK");    if(err.code==="23505") return res.status(409).json({error:"An organizational unit with this key already exists."});
+    await client.query("ROLLBACK");
+    if(err.code==="23505") return res.status(409).json({error:"An organizational unit with this key already exists."});
     if(err.code==="23514") return res.status(409).json({error:"The requested hierarchy is not valid."});
     throw err;
   } finally { client.release(); }
