@@ -841,7 +841,6 @@ let dilUtcUaSynced=false;
  if(!window.__dilCalendarRefreshTimer)window.__dilCalendarRefreshTimer=setInterval(()=>{if(!document.hidden)refreshDILCalendar()},5*60*1000);
  if(!window.__dilCalendarVisibilityBound){document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDILCalendar()});window.__dilCalendarVisibilityBound=true;}
 })();
-})();
 /* Record privacy-minimised audience visits and read the DIL-only audience totals. */
 (async()=>{
  const audienceState=document.getElementById("audienceSync");
