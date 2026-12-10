@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../app/public/defence-industry-live/index.html", import.meta.url), "utf8");
 const balkans = readFileSync(new URL("../app/public/defence-industry-live/balkans/index.html", import.meta.url), "utf8");
+const dossier = readFileSync(new URL("../app/public/defence-industry-live/article/index.html", import.meta.url), "utf8");
 
 test("DIL consumes the shared Classic Portal public newsroom API", () => {
   assert.match(html, /https:\/\/trampillera\.com\/api\/v1\/news/);
@@ -49,11 +50,21 @@ test("existing six publisher RSS monitoring panels remain intact and separate", 
   assert.match(html, /refreshMonitoringNews/);
 });
 
-test("dedicated Balkans News page provides multilingual interface and explicitly labelled regional monitoring feed", () => {
+test("dedicated Balkans desk restores the editorial stream, image cards and independent research dossiers", () => {
   assert.match(balkans, /BALKANS NEWS/);
-  assert.ok(balkans.includes("https://trampillera.com/api/v1/news/monitor?region=balkans&limit=50"));
-  assert.match(balkans, /LIVE SOURCE MONITOR/);
-  assert.match(balkans, /SOURCE RIGHTS PENDING REVIEW/);
+  assert.ok(balkans.includes("https://trampillera.com/api/v1/news?limit=100"));
+  assert.doesNotMatch(balkans, /api\/v1\/news\/monitor\?region=balkans/);
+  assert.match(balkans, /EDITORIAL SOURCE WATCH/);
+  assert.match(balkans, /OPEN FULL RESEARCH DOSSIER/);
+  assert.match(balkans, /window\.open\(dossierUrl/);
+  assert.match(balkans, /return "\/article\/\?"/);
+  assert.match(dossier, /max-height:520px/);
+  assert.match(dossier, /id="heroMedia"/);
+  assert.match(dossier, /Universal research dossier/);
+  assert.match(balkans, /image_url:/);
+  assert.match(balkans, /image_credit:/);
+  assert.match(balkans, /image_license:/);
+  assert.match(balkans, /image_source_url:/);
   assert.match(balkans, /source_rights_status/);
   assert.match(balkans, /credentials:"omit"/);
   assert.match(balkans, /id="countryFilter"/);
