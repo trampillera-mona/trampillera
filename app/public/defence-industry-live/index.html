@@ -40,6 +40,17 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .module h3{margin:12px 0 6px;font-size:15px}
 .module p{color:var(--muted);font-size:11px;margin:0}
 .module .state{display:inline-block;margin-top:13px;border:1px solid var(--line);padding:4px 7px;font:9px ui-monospace,monospace;color:var(--muted)}
+.authority-panel{margin-top:14px;padding:18px}
+.authority-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.authority-head strong{font:11px ui-monospace,monospace;letter-spacing:.12em}
+.authority-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.authority-metric{border:1px solid var(--line);background:#00000012;border-radius:5px;padding:12px;min-width:0}
+.authority-metric b{display:block;font:20px ui-monospace,monospace;color:var(--silver);overflow-wrap:anywhere}
+.authority-metric small{display:block;margin-top:5px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.authority-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font:9px ui-monospace,monospace;margin-top:12px}
+.authority-state{border:1px solid var(--line);padding:5px 8px;border-radius:3px;font:9px ui-monospace,monospace;letter-spacing:.1em}
+.authority-state.ok{color:#83c7a1;border-color:#83c7a155}.authority-state.warn{color:#e5b66b;border-color:#e5b66b66}
+@media(max-width:680px){.authority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.authority-panel{padding:13px}.authority-metric{padding:10px}.authority-metric b{font-size:17px}}
 .story[data-category]{transition:opacity .2s}
 .filter-reset{border:1px solid var(--line);background:transparent;padding:7px 10px;border-radius:4px;font:10px ui-monospace,monospace}
 .programme{cursor:pointer;border-radius:4px;padding-inline:8px;margin-inline:-8px}
@@ -505,7 +516,17 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  <article class="glass module"><div class="module-no">01 / PUBLIC BROADCAST</div><h3>Viewer & audience environment</h3><p>Live player, programme schedule, current stories, interviews, gallery, events and public archive.</p><span class="state">PUBLIC-FACING INTERFACE</span></article>
  <article class="glass module"><div class="module-no">02 / EDITORIAL WORKSPACE</div><h3>Research & publishing desk</h3><p>Source intake, parsing, topic classification, claim review, editorial notes, approvals and publication history.</p><span class="state">HUMAN REVIEW REQUIRED</span></article>
  <article class="glass module"><div class="module-no">03 / BROADCAST CONTROL</div><h3>Programming & transmission</h3><p>Playlist, rundown, studio windows, stream status, archive replay and broadcast operations.</p><span class="state">STREAM NOT CONNECTED</span></article>
-</div></section>
+</div>
+<article class="glass authority-panel" aria-live="polite" aria-label="TRAMPILLERA Time and Event Authority status">
+ <div class="authority-head"><strong>TRAMPILLERA TIME & EVENT AUTHORITY</strong><span class="authority-state warn" id="dilAuthorityState">CONNECTING TO CORE…</span></div>
+ <div class="authority-grid">
+  <div class="authority-metric"><b id="dilAuthorityClock">—</b><small>REFERENCE CLOCK / UTC(UA)</small></div>
+  <div class="authority-metric"><b id="dilAuthorityOffset">—</b><small>OFFSET / UNCERTAINTY</small></div>
+  <div class="authority-metric"><b id="dilAuthorityTimers">—</b><small>REGISTERED TIMERS</small></div>
+  <div class="authority-metric"><b id="dilAuthorityEvents">—</b><small>JOURNAL EVENTS</small></div>
+ </div>
+ <div class="authority-foot"><span id="dilAuthorityHeartbeat">APPLICATION HEARTBEAT: WAITING</span><span id="dilAuthorityUpdated">LAST CHECK: —</span></div>
+</article></section>
 <section class="section" id="departments"><div class="sectionhead"><div><div class="kicker">PRODUCTION ORGANISATION</div><h2>Six principal studio departments</h2></div><p>Editorial and technical responsibilities remain distinct</p></div>
 <div class="deptgrid">
  <div class="glass dept"><b>LIVE STUDIO</b><small>Presenters, flagship programmes, interviews and live connections</small></div>
@@ -773,6 +794,28 @@ let dilUtcUaSynced=false;
  const timeOpts={hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"};
  const tick=()=>{const d=now(),local=fmt(d,timeOpts),utc=fmt(d,{...timeOpts,timeZone:"UTC"}),date=fmt(d,{day:"2-digit",month:"short",year:"numeric"});["topClock","mastLocalClock","footerLocalClock"].forEach(id=>{if($id(id))$id(id).textContent=local});["topUtc","mastUtcClock","footerUtcClock"].forEach(id=>{if($id(id))$id(id).textContent=utc});["topDate","footerDate"].forEach(id=>{if($id(id))$id(id).textContent=date})};tick();setInterval(tick,1000);
  const syncUtcUa=async()=>{try{const r=await fetch(DIL_TIME_API_BASE+"/api/time/v1/status",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const s=await r.json();dilUtcUaSynced=s.status==="SYNCHRONIZED";dilUtcUaOffsetMs=dilUtcUaSynced?(Number(s.epochMs)-Date.now()):0;const label=$id("timeAuthorityStatus");if(label)label.textContent=dilUtcUaSynced?"UTC(UA) SYNC · ±"+(s.uncertaintyMs??"?")+" ms":"UTC(UA) NOT CONFIRMED · HOST FALLBACK";tick()}catch(e){dilUtcUaSynced=false;dilUtcUaOffsetMs=0;const label=$id("timeAuthorityStatus");if(label)label.textContent="UTC(UA) UNAVAILABLE · HOST FALLBACK";tick()}};syncUtcUa();setInterval(syncUtcUa,60000);
+ const refreshTimeAuthority=async()=>{
+  const state=$id("dilAuthorityState");
+  try{
+   const response=await fetch(DIL_TIME_API_BASE+"/api/time/v1/authority",{cache:"no-store"});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const data=await response.json(),clock=data.timeAuthority||{},timers=Array.isArray(data.timers)?data.timers:[],heartbeats=Array.isArray(data.heartbeats)?data.heartbeats:[];
+   const active=timers.filter(timer=>timer.status==="ACTIVE").length;
+   const healthy=data.status==="OPERATIONAL"&&heartbeats.length>0&&heartbeats.every(item=>item.status==="ONLINE");
+   if(state){state.textContent=healthy?"CORE OPERATIONAL":"CORE DEGRADED";state.className="authority-state "+(healthy?"ok":"warn")}
+   if($id("dilAuthorityClock"))$id("dilAuthorityClock").textContent=clock.status==="SYNCHRONIZED"?"SYNCHRONIZED":"NOT CONFIRMED";
+   if($id("dilAuthorityOffset"))$id("dilAuthorityOffset").textContent=(Number.isFinite(Number(clock.offsetMs))?Number(clock.offsetMs).toFixed(2)+" ms":"—")+" / "+(Number.isFinite(Number(clock.uncertaintyMs))?Number(clock.uncertaintyMs).toFixed(0)+" ms":"—");
+   if($id("dilAuthorityTimers"))$id("dilAuthorityTimers").textContent=active+" / "+timers.length;
+   if($id("dilAuthorityEvents"))$id("dilAuthorityEvents").textContent=String(data.events?.total??"—");
+   if($id("dilAuthorityHeartbeat"))$id("dilAuthorityHeartbeat").textContent="HEARTBEAT: "+(heartbeats.map(item=>item.app_key+":"+item.status).join(" · ")||"NO HEARTBEAT");
+   if($id("dilAuthorityUpdated"))$id("dilAuthorityUpdated").textContent="LAST CHECK: "+new Date().toLocaleTimeString();
+  }catch(error){
+   if(state){state.textContent="CORE UNAVAILABLE";state.className="authority-state warn"}
+   if($id("dilAuthorityHeartbeat"))$id("dilAuthorityHeartbeat").textContent="HEARTBEAT: NOT CONFIRMED";
+   if($id("dilAuthorityUpdated"))$id("dilAuthorityUpdated").textContent="LAST CHECK FAILED · "+new Date().toLocaleTimeString();
+  }
+ };
+ refreshTimeAuthority();setInterval(refreshTimeAuthority,60000);
  const slots=[...document.querySelectorAll(".programme")].map(row=>({time:row.querySelector("time")?.textContent||"",title:row.querySelector("b")?.textContent||"Programme"}));
  let remoteEvents=[];
  let month=new Date(now().getFullYear(),now().getMonth(),1),selected=now();
