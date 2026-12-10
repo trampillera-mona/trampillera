@@ -2,6 +2,15 @@ import dgram from "node:dgram";
 import { performance } from "node:perf_hooks";
 
 export const DEFAULT_UTC_UA_SERVERS = ["ntp.metrology.kharkov.ua", "ntp1.metrology.kharkov.ua"];
+
+// Independent Swiss national-time control (UTC(CH), METAS).
+// These hosts are a separate reference group and are NOT added to the UTC(UA)
+// authority quorum. A dedicated control probe must evaluate them independently.
+export const DEFAULT_UTC_CH_CONTROL_SERVERS = [
+  "ntp11.metas.ch",
+  "ntp12.metas.ch",
+  "ntp13.metas.ch"
+];
 const NTP_UNIX_DELTA_SECONDS = 2208988800;
 const MIN_ACCEPTED_SAMPLES = 3;
 const MAX_NETWORK_DELAY_MS = 500;
