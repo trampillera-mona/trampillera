@@ -1177,7 +1177,7 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  try{cache=JSON.parse(localStorage.getItem("dil-i18n-cache-v1")||"{}")||{}}catch{cache={}}
  const cacheKey=(lang,value)=>lang+"|"+value;
  const saveCache=()=>{try{const keys=Object.keys(cache);if(keys.length>700)keys.slice(0,keys.length-600).forEach(k=>delete cache[k]);localStorage.setItem("dil-i18n-cache-v1",JSON.stringify(cache))}catch{}};
- const ignored=node=>{const p=node.parentElement;if(!p)return true;if(p.closest("script,style,noscript,code,pre,svg,option,[data-no-translate],.brandname,.brandline"))return true;return false};
+ const ignored=node=>{const p=node.parentElement;if(!p)return true;if(p.closest("script,style,noscript,code,pre,svg,option,[data-no-translate],.brandname,.brandline,.feed-items,.featured-case,.news-item,.dil-approved-story,.dil-monitor-story"))return true;return false};
  const collect=()=>{
   const entries=[];
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
