@@ -1997,8 +1997,7 @@ app.get("/api/control/organization", asyncRoute(async (_req,res) => {
     summary:{units:units.rowCount,positions:positions.rowCount,employees:employees.rowCount,
       assigned:employees.rows.filter(x=>x.assignment_id!==null).length,
       unmapped:employees.rows.filter(x=>x.assignment_id===null).length}});
-}));
-app.post("/api/control/organization/units", asyncRoute(async (req,res) => {
+}));app.post("/api/control/organization/units", asyncRoute(async (req,res) => {
   const key=clean(req.body?.key,80).toLowerCase(),name=clean(req.body?.name,160);
   const type=clean(req.body?.type,32).toUpperCase();
   const parentId=req.body?.parentId===""||req.body?.parentId==null?null:Number(req.body.parentId);
@@ -2212,6 +2211,7 @@ const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMP
 let newsroomFeedChild=null;
 function launchNewsroomFeedSync() {
   if(!NEWSROOM_INGEST_TOKEN || process.env.NEWSROOM_AUTO_SYNC==="false" || newsroomFeedChild) return;
+  timeAuthority.markTimer("newsroom.feed.sync","STARTED").catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
   newsroomFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-newsroom-feeds.mjs")],{
     env:{...process.env,NEWSROOM_API_BASE:`http://127.0.0.1:${PORT}`},
     stdio:"inherit"
@@ -2219,6 +2219,7 @@ function launchNewsroomFeedSync() {
   newsroomFeedChild.on("error",error=>console.error(JSON.stringify({event:"newsroom_feed_worker_error",message:error.message})));
   newsroomFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"newsroom_feed_worker_exit",code,signal}));
+    timeAuthority.markTimer("newsroom.feed.sync","COMPLETED",{message:"Newsroom feed worker exited",code,signal}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     newsroomFeedChild=null;
   });
 }
@@ -2233,6 +2234,7 @@ if(NEWSROOM_INGEST_TOKEN) {
 let webCodePathFeedChild=null;
 function launchWebCodePathFeedSync() {
   if(process.env.WEBCODEPATH_AUTO_SYNC==="false" || webCodePathFeedChild) return;
+  timeAuthority.markTimer("webcodepath.feed.sync","STARTED").catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
   webCodePathFeedChild=spawn(process.execPath,[path.join(__dirname,"scripts/collect-webcodepath-feeds.mjs")],{
     env:{...process.env},
     stdio:"inherit"
@@ -2240,6 +2242,7 @@ function launchWebCodePathFeedSync() {
   webCodePathFeedChild.on("error",error=>console.error(JSON.stringify({event:"webcodepath_feed_worker_error",message:error.message})));
   webCodePathFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"webcodepath_feed_worker_exit",code,signal}));
+    timeAuthority.markTimer("webcodepath.feed.sync","COMPLETED",{message:"WebCodePath feed worker exited",code,signal}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     webCodePathFeedChild=null;
   });
 }
