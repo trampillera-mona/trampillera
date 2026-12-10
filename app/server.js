@@ -624,7 +624,8 @@ function newsReadCors(req,res,next) {
 }
 // UTC(UA) reference-time status and public DIL editorial calendar.
 app.options("/api/time/v1/status", newsReadCors, (_req,res) => res.sendStatus(204));
-app.get("/api/time/v1/authority", asyncRoute(async (_req,res) => {
+app.options("/api/time/v1/authority", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/time/v1/authority", newsReadCors, asyncRoute(async (_req,res) => {
   const status = await timeAuthority.getStatus();
   res.set("Cache-Control","no-store");
   res.json({
@@ -2219,7 +2220,7 @@ function launchNewsroomFeedSync() {
   newsroomFeedChild.on("error",error=>console.error(JSON.stringify({event:"newsroom_feed_worker_error",message:error.message})));
   newsroomFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"newsroom_feed_worker_exit",code,signal}));
-    timeAuthority.markTimer("newsroom.feed.sync","COMPLETED",{message:"Newsroom feed worker exited",code,signal}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
+    timeAuthority.markTimer("newsroom.feed.sync","COMPLETED",{message:"Newsroom feed worker exited",code,signal,error:code===0&&!signal?"":`worker_exit_${code ?? signal}`}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     newsroomFeedChild=null;
   });
 }
@@ -2242,7 +2243,7 @@ function launchWebCodePathFeedSync() {
   webCodePathFeedChild.on("error",error=>console.error(JSON.stringify({event:"webcodepath_feed_worker_error",message:error.message})));
   webCodePathFeedChild.on("exit",(code,signal)=>{
     console.log(JSON.stringify({event:"webcodepath_feed_worker_exit",code,signal}));
-    timeAuthority.markTimer("webcodepath.feed.sync","COMPLETED",{message:"WebCodePath feed worker exited",code,signal}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
+    timeAuthority.markTimer("webcodepath.feed.sync","COMPLETED",{message:"WebCodePath feed worker exited",code,signal,error:code===0&&!signal?"":`worker_exit_${code ?? signal}`}).catch(error=>console.error("[TIME_AUTHORITY_TIMER_ERROR]",error.message));
     webCodePathFeedChild=null;
   });
 }
