@@ -10,8 +10,8 @@ function createPool() {
       calls.push({ sql, values });
       if (sql.includes("RETURNING id,occurred_at")) return { rows: [{ id: 7, occurred_at: "2026-12-10T00:00:00.000Z" }] };
       if (sql.includes("COUNT(*)::int")) return { rows: [{ total: 7, latest_event_at: "2026-12-10T00:00:00.000Z" }] };
-      if (sql.includes("SELECT timer_key")) return { rows: [{ timer_key: "utcua.ntp.refresh", status: "ACTIVE" }] };
-      if (sql.includes("SELECT app_key")) return { rows: [{ app_key: "trampillera", status: "ONLINE" }] };
+      if (sql.includes("SELECT timer_key")) return { rows: [{ timer_key: "utcua.ntp.refresh", status: "ACTIVE", last_result: {} }] };
+      if (sql.includes("SELECT app_key")) return { rows: [{ app_key: "trampillera", status: "ONLINE", last_seen_at: new Date().toISOString() }] };
       return { rows: [] };
     }
   };
@@ -60,5 +60,27 @@ test("degraded reference clock is surfaced as degraded authority, not hidden", a
   const authority = createTimeEventAuthority({
     pool: createPool(), utcUaTime: { getStatus: () => ({ status: "DEGRADED" }) }
   });
+  assert.equal((await authority.getStatus()).status, "DEGRADED");
+});
+
+test("stale heartbeat prevents a false operational status", async () => {
+  const pool = createPool();
+  const originalQuery = pool.query.bind(pool);
+  pool.query = async (sql, values) => {
+    if (sql.includes("SELECT app_key")) return { rows: [{ app_key: "trampillera", status: "ONLINE", last_seen_at: "2020-01-01T00:00:00.000Z" }] };
+    return originalQuery(sql, values);
+  };
+  const authority = createTimeEventAuthority({ pool, utcUaTime: { getStatus: () => ({ status: "SYNCHRONIZED" }) } });
+  assert.equal((await authority.getStatus()).status, "DEGRADED");
+});
+
+test("timer failure prevents a false operational status", async () => {
+  const pool = createPool();
+  const originalQuery = pool.query.bind(pool);
+  pool.query = async (sql, values) => {
+    if (sql.includes("SELECT timer_key")) return { rows: [{ timer_key: "webcodepath.feed.sync", status: "ACTIVE", last_result: { error: "worker_exit_1" } }] };
+    return originalQuery(sql, values);
+  };
+  const authority = createTimeEventAuthority({ pool, utcUaTime: { getStatus: () => ({ status: "SYNCHRONIZED" }) } });
   assert.equal((await authority.getStatus()).status, "DEGRADED");
 });
