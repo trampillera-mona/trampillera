@@ -628,8 +628,8 @@ app.get("/api/time/v1/status", newsReadCors, (_req,res) => {
 });
 app.options("/api/dil/public/calendar", newsReadCors, (_req,res) => res.sendStatus(204));
 app.get("/api/dil/public/calendar", newsReadCors, asyncRoute(async (req,res) => {
-  const from = typeof req.query.from === "string" && !Number.isNaN(Date.parse(req.query.from)) ? new Date(req.query.from).toISOString() : new Date(Date.now()-86400000).toISOString();
-  const to = typeof req.query.to === "string" && !Number.isNaN(Date.parse(req.query.to)) ? new Date(req.query.to).toISOString() : new Date(Date.now()+120*86400000).toISOString();
+  const from = typeof req.query.from === "string" && !Number.isNaN(Date.parse(req.query.from)) ? new Date(req.query.from).toISOString() : new Date(utcUaTime.now().getTime()-86400000).toISOString();
+  const to = typeof req.query.to === "string" && !Number.isNaN(Date.parse(req.query.to)) ? new Date(req.query.to).toISOString() : new Date(utcUaTime.now().getTime()+120*86400000).toISOString();
   const limit = Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||100));
   const result = await pool.query(
     "SELECT id,title,description,event_type,status,starts_at,ends_at,timezone,location,source_url FROM dil_calendar_events WHERE status='PUBLISHED' AND starts_at >= $1::timestamptz AND starts_at < $2::timestamptz ORDER BY starts_at ASC LIMIT $3",
