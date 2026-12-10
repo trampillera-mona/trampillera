@@ -1,5 +1,6 @@
 const TIMER_DEFINITIONS = [
   { key: "utcua.ntp.refresh", ownerApp: "trampillera", intervalMs: 300000, enabled: true },
+  { key: "utcch.ntp.refresh", ownerApp: "trampillera", intervalMs: 300000, enabled: true },
   { key: "newsroom.feed.sync", ownerApp: "newsroom", intervalMs: 1800000, enabled: Boolean(process.env.NEWSROOM_INGEST_TOKEN) && process.env.NEWSROOM_AUTO_SYNC !== "false" },
   { key: "webcodepath.feed.sync", ownerApp: "webcodepath", intervalMs: 21600000, enabled: process.env.WEBCODEPATH_AUTO_SYNC !== "false" },
   { key: "time.authority.heartbeat", ownerApp: "trampillera", intervalMs: 60000, enabled: true }
