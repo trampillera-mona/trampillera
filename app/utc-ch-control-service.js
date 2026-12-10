@@ -29,8 +29,8 @@ export function createUtcChControlService(options = {}) {
     process.env.UTC_CH_NTP_SERVERS || DEFAULT_UTC_CH_CONTROL_SERVERS.join(",")
   ).split(",").map(host => host.trim()).filter(Boolean);
   const query = options.query ?? queryNtpServer;
-  const samplesPerServer = Math.max(MIN_SAMPLES_PER_SERVER, options.samplesPerServer ?? 3);
-  const sampleIntervalMs = Math.max(0, options.sampleIntervalMs ?? 150);
+  const samplesPerServer = Math.max(MIN_SAMPLES_PER_SERVER, options.samplesPerServer ?? Number(process.env.UTC_CH_SAMPLES_PER_SERVER || 5));
+  const sampleIntervalMs = Math.max(0, options.sampleIntervalMs ?? Number(process.env.UTC_CH_SAMPLE_INTERVAL_MS || 120));
   const refreshMs = options.refreshMs ?? Number(process.env.UTC_CH_REFRESH_MS || 300000);
   const onTimer = options.onTimer ?? (() => {});
   let timer = null;
