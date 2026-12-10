@@ -28,6 +28,7 @@ import { createLuximmoIngestionService } from "./luximmo-ingestion-service.js";
 import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
 import { loadProposedCoreManifests } from "./federated-core-registry.js";
+import { createUtcUaTimeService } from "./utcua-time-service.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -44,6 +45,7 @@ if (!DATABASE_URL) throw new Error("DATABASE_URL is required.");
 if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 14) throw new Error("Set ADMIN_PASSWORD to a unique password of at least 14 characters.");
 if (!SESSION_SECRET || SESSION_SECRET.length < 32) throw new Error("Set SESSION_SECRET to a random value of at least 32 characters.");
 
+const utcUaTime = createUtcUaTimeService();
 const pool = new pg.Pool({
   connectionString: DATABASE_URL,
   options: buildDatabaseSearchPath(DB_SCHEMA) ? `-c search_path=${buildDatabaseSearchPath(DB_SCHEMA)}` : undefined,
@@ -618,6 +620,53 @@ function newsReadCors(req,res,next) {
   }
   next();
 }
+// UTC(UA) reference-time status and public DIL editorial calendar.
+app.options("/api/time/v1/status", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/time/v1/status", newsReadCors, (_req,res) => {
+  res.set("Cache-Control","no-store");
+  res.json(utcUaTime.getStatus());
+});
+app.options("/api/dil/public/calendar", newsReadCors, (_req,res) => res.sendStatus(204));
+app.get("/api/dil/public/calendar", newsReadCors, asyncRoute(async (req,res) => {
+  const from = typeof req.query.from === "string" && !Number.isNaN(Date.parse(req.query.from)) ? new Date(req.query.from).toISOString() : new Date(utcUaTime.now().getTime()-86400000).toISOString();
+  const to = typeof req.query.to === "string" && !Number.isNaN(Date.parse(req.query.to)) ? new Date(req.query.to).toISOString() : new Date(utcUaTime.now().getTime()+120*86400000).toISOString();
+  const limit = Math.min(200,Math.max(1,Number.parseInt(req.query.limit,10)||100));
+  const result = await pool.query(
+    "SELECT id,title,description,event_type,status,starts_at,ends_at,timezone,location,source_url FROM dil_calendar_events WHERE status='PUBLISHED' AND starts_at >= $1::timestamptz AND starts_at < $2::timestamptz ORDER BY starts_at ASC LIMIT $3",
+    [from,to,limit]
+  );
+  res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
+  res.json({items:result.rows,count:result.rowCount,timeAuthority:"UTC(UA)",calendarTimeBasis:"UTC"});
+}));
+app.get("/api/control/dil/calendar", requireAdmin, asyncRoute(async (_req,res) => {
+  const result=await pool.query("SELECT * FROM dil_calendar_events ORDER BY starts_at DESC LIMIT 500");
+  res.json({items:result.rows});
+}));
+app.post("/api/control/dil/calendar", requireAdmin, asyncRoute(async (req,res) => {
+  const title=clean(req.body?.title,180),description=clean(req.body?.description,5000);
+  const eventType=clean(req.body?.eventType,30).toUpperCase()||"EDITORIAL";
+  const startsAt=new Date(req.body?.startsAt),endsAt=req.body?.endsAt?new Date(req.body.endsAt):null;
+  const timezone=clean(req.body?.timezone,80)||"UTC",location=clean(req.body?.location,180),sourceUrl=clean(req.body?.sourceUrl,2048);
+  const status=clean(req.body?.status,20).toUpperCase()||"DRAFT";
+  if(title.length<2||Number.isNaN(startsAt.getTime())||(endsAt&&Number.isNaN(endsAt.getTime()))||(endsAt&&endsAt<startsAt)||
+     !["EDITORIAL","INDUSTRY","MONITORING","REMINDER"].includes(eventType)||!["DRAFT","PUBLISHED"].includes(status))
+    return res.status(400).json({error:"Calendar event fields are invalid."});
+  if(sourceUrl){let parsed;try{parsed=new URL(sourceUrl)}catch{}if(!parsed||!["http:","https:"].includes(parsed.protocol)||parsed.username||parsed.password)return res.status(400).json({error:"Source URL must be a valid HTTP(S) URL without embedded credentials."});}
+  const result=await pool.query(
+    "INSERT INTO dil_calendar_events(title,description,event_type,status,starts_at,ends_at,timezone,location,source_url,created_by,updated_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,'admin','admin') RETURNING *",
+    [title,description,eventType,status,startsAt.toISOString(),endsAt?.toISOString()||null,timezone,location,sourceUrl]
+  );
+  await audit("DIL_CALENDAR_EVENT_CREATED","dil_calendar_event",String(result.rows[0].id),"status="+status+"; starts_at="+startsAt.toISOString());
+  res.status(201).json({item:result.rows[0]});
+}));
+app.patch("/api/control/dil/calendar/:id", requireAdmin, asyncRoute(async (req,res) => {
+  const id=Number(req.params.id),status=clean(req.body?.status,20).toUpperCase();
+  if(!Number.isSafeInteger(id)||id<1||!["DRAFT","PUBLISHED","CANCELLED"].includes(status))return res.status(400).json({error:"A valid event ID and status are required."});
+  const result=await pool.query("UPDATE dil_calendar_events SET status=$2,updated_by='admin',updated_at=NOW() WHERE id=$1 RETURNING *",[id,status]);
+  if(!result.rowCount)return res.sendStatus(404);
+  await audit("DIL_CALENDAR_EVENT_STATUS_CHANGED","dil_calendar_event",String(id),"status="+status);
+  res.json({item:result.rows[0]});
+}));
 app.options("/api/v1/news", newsReadCors, (_req,res) => res.sendStatus(204));
 app.options("/api/v1/news/sources", newsReadCors, (_req,res) => res.sendStatus(204));
 app.get("/api/v1/news", newsReadCors, asyncRoute(async (req,res) => {
@@ -2133,6 +2182,7 @@ app.use((err,_req,res,_next)=>{
 });
 
 await initializeDatabase();
+utcUaTime.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
 
 // Best-effort feed refresh while the Render web process is awake; no paid cron service required.
@@ -2177,6 +2227,7 @@ if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
 }
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
+  utcUaTime.stop();
   luximmoIngestion.stop();
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
   if(webCodePathFeedChild) webCodePathFeedChild.kill("SIGTERM");
