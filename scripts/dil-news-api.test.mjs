@@ -49,9 +49,12 @@ test("existing six publisher RSS monitoring panels remain intact and separate", 
   assert.match(html, /refreshMonitoringNews/);
 });
 
-test("dedicated Balkans News page provides multilingual interface and shared approved newsroom feed", () => {
+test("dedicated Balkans News page provides multilingual interface and explicitly labelled regional monitoring feed", () => {
   assert.match(balkans, /BALKANS NEWS/);
-  assert.ok(balkans.includes("https://trampillera.com/api/v1/news?limit=100"));
+  assert.ok(balkans.includes("https://trampillera.com/api/v1/news/monitor?region=balkans&limit=50"));
+  assert.match(balkans, /LIVE SOURCE MONITOR/);
+  assert.match(balkans, /SOURCE RIGHTS PENDING REVIEW/);
+  assert.match(balkans, /source_rights_status/);
   assert.match(balkans, /credentials:"omit"/);
   assert.match(balkans, /id="countryFilter"/);
   assert.match(balkans, /id="languageFilter"/);
