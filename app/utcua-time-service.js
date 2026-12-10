@@ -105,10 +105,33 @@ export function createUtcUaTimeService(options = {}) {
   function now() { return new Date(getStatus().epochMs); }
 
   let timer = null;
+  function logSyncStatus(status) {
+    console.info("[UTC_UA_SYNC]", JSON.stringify({
+      status: status.status,
+      timeSource: status.timeSource,
+      offsetMs: status.offsetMs,
+      uncertaintyMs: status.uncertaintyMs,
+      checkedAt: status.checkedAt,
+      servers: status.servers.map(server => ({
+        host: server.host,
+        status: server.status,
+        stratum: server.stratum ?? null,
+        roundTripMs: server.roundTripMs ?? null,
+        error: server.error ?? null
+      }))
+    }));
+  }
+
   function start() {
     if (timer) return;
-    refresh().catch(() => {});
-    timer = setInterval(() => refresh().catch(() => {}), refreshMs);
+    refresh().then(logSyncStatus).catch(error => {
+      console.error("[UTC_UA_SYNC_ERROR]", String(error?.message || error));
+    });
+    timer = setInterval(() => {
+      refresh().then(logSyncStatus).catch(error => {
+        console.error("[UTC_UA_SYNC_ERROR]", String(error?.message || error));
+      });
+    }, refreshMs);
     timer.unref?.();
   }
   function stop() { if (timer) clearInterval(timer); timer = null; }
