@@ -1,0 +1,7 @@
+FROM node:22-alpine
+ENV NODE_ENV=production UTC_UA_SAMPLES_PER_SERVER=7 UTC_UA_SAMPLE_INTERVAL_MS=150 UTC_UA_REFRESH_MS=300000
+WORKDIR /app
+COPY app/utcua-time-service.js ./utcua-time-service.js
+COPY app/scripts/utcua-ntp-probe.mjs ./scripts/utcua-ntp-probe.mjs
+USER node
+CMD ["node","scripts/utcua-ntp-probe.mjs"]
