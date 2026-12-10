@@ -1201,9 +1201,6 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
   });
   return entries;
  };
- const restore=()=>{
-  document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT).forEachNode?.(()=>{});
- };
  const restoreAll=()=>{
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
   while((node=walker.nextNode()))if(originalText.has(node))node.nodeValue=originalText.get(node);
@@ -1273,8 +1270,10 @@ $("resetFilter")?.addEventListener("click",()=>filterStories(null));
  select.addEventListener("change",()=>applyLanguage(select.value));
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false")}});
  document.addEventListener("click",event=>{if(!panel.hidden&&!panel.contains(event.target)&&!button.contains(event.target)){panel.hidden=true;button.setAttribute("aria-expanded","false")}});
- const observer=new MutationObserver(()=>{
+ const observer=new MutationObserver(mutations=>{
   if(active==="en")return;
+  const relevant=mutations.some(m=>{const target=m.target.nodeType===1?m.target:m.target.parentElement;return !target?.closest("#dilLanguagePanel")});
+  if(!relevant)return;
   clearTimeout(observerTimer);
   observerTimer=setTimeout(()=>applyLanguage(active),180);
  });
