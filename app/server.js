@@ -29,6 +29,7 @@ import { createLuximmoPlatformRouter } from "./luximmo-platform/service.js";
 import { retrieveLuximmoKnowledge } from "./luximmo-platform/knowledge.js";
 import { loadProposedCoreManifests } from "./federated-core-registry.js";
 import { createUtcUaTimeService } from "./utcua-time-service.js";
+import { createUtcChControlService } from "./utc-ch-control-service.js";
 import { createTimeEventAuthority } from "./time-event-authority.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -59,6 +60,12 @@ pool.on("error", (err) => {
   console.error(JSON.stringify({ level: "error", event: "postgres_idle_client_error", message: err.message }));
 });
 const timeAuthority = createTimeEventAuthority({ pool, utcUaTime, instanceId: process.env.RENDER_INSTANCE_ID || `trampillera-${process.pid}` });
+const utcChControl = createUtcChControlService({
+  onTimer: (phase, result = {}) => timeAuthority.markTimer("utcch.ntp.refresh", phase, {
+    ...result,
+    error: result.error || (result.status === "DEGRADED" ? result.reason : "")
+  })
+});
 
 app.disable("x-powered-by");
 // Render and production ingress sit behind one trusted reverse-proxy hop.
@@ -624,12 +631,14 @@ function newsReadCors(req,res,next) {
 }
 // UTC(UA) reference-time status and public DIL editorial calendar.
 app.options("/api/time/v1/status", newsReadCors, (_req,res) => res.sendStatus(204));
+app.options("/api/time/v1/utc-ch/status", newsReadCors, (_req,res) => res.sendStatus(204));
 app.options("/api/time/v1/authority", newsReadCors, (_req,res) => res.sendStatus(204));
 app.get("/api/time/v1/authority", newsReadCors, asyncRoute(async (_req,res) => {
   const status = await timeAuthority.getStatus();
   res.set("Cache-Control","no-store");
   res.json({
     authority: status.authority, status: status.status, timeAuthority: status.timeAuthority,
+    utcChControl: utcChControl.getStatus(),
     timers: status.timers.map(({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at}) =>
       ({timer_key,owner_app,interval_ms,status,last_started_at,last_completed_at})),
     heartbeats: status.heartbeats.map(({app_key,status,last_seen_at}) => ({app_key,status,last_seen_at})),
@@ -645,6 +654,10 @@ app.get("/api/control/time-authority/status", requireAdmin, asyncRoute(async (_r
   res.set("Cache-Control","no-store");
   res.json(await timeAuthority.getStatus());
 }));
+app.get("/api/time/v1/utc-ch/status", newsReadCors, (_req,res) => {
+  res.set("Cache-Control","no-store");
+  res.json(utcChControl.getStatus());
+});
 app.get("/api/time/v1/status", newsReadCors, (_req,res) => {
   res.set("Cache-Control","no-store");
   res.json(utcUaTime.getStatus());
@@ -2401,6 +2414,7 @@ await initializeDatabase();
 await timeAuthority.initialize();
 timeAuthority.start();
 utcUaTime.start();
+utcChControl.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
 
 // Best-effort feed refresh while the Render web process is awake; no paid cron service required.
@@ -2450,6 +2464,7 @@ if(process.env.WEBCODEPATH_AUTO_SYNC!=="false") {
 async function shutdown(signal){
   console.log(`${signal}: shutting down`);
   utcUaTime.stop();
+  utcChControl.stop();
   timeAuthority.stop();
   luximmoIngestion.stop();
   if(newsroomFeedChild) newsroomFeedChild.kill("SIGTERM");
