@@ -68,7 +68,7 @@ jobs:
           done
           echo "CI: verify PostgreSQL migrations and normalized organization schema"
           echo "CI checkpoint: migration count"
-          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '21'
+          docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM schema_migrations"' | tr -d '\r' | grep -qx '22'
           echo "CI checkpoint: seeded video count"
           docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT COUNT(*) FROM webcodepath_video_catalog WHERE active=TRUE"' | tr -d '\r' | grep -qx '11'
           echo "CI checkpoint: WEBCodePath video API"
