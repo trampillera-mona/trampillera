@@ -737,7 +737,7 @@ app.get("/api/v1/news/monitor", newsReadCors, asyncRoute(async (req,res) => {
     ? await pool.query(`
       SELECT i.id,i.title,LEFT(COALESCE(i.summary,''),320) AS summary,
         i.original_url,i.published_at,i.created_at,i.updated_at,
-        i.image_url,i.image_alt,i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.local_relevance,
+        i.image_url,i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.local_relevance,
         i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
         s.name AS source_name,s.publisher_url AS source_url,s.source_key,
         s.rights_status AS source_rights_status,s.attribution_required
@@ -752,7 +752,7 @@ app.get("/api/v1/news/monitor", newsReadCors, asyncRoute(async (req,res) => {
     `,[limit,offset])
     : await pool.query(`
       SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.created_at,i.updated_at,
-        i.image_url,i.image_alt,i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.local_relevance,
+        i.image_url,i.image_origin,i.image_credit,i.image_license,i.image_source_url,i.image_status,i.local_relevance,
         i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
         s.name AS source_name,s.publisher_url AS source_url,s.source_key,
         s.rights_status AS source_rights_status,s.attribution_required
