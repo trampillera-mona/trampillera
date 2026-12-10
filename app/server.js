@@ -732,30 +732,48 @@ app.options("/api/v1/news/monitor", newsReadCors, (_req,res) => res.sendStatus(2
 app.get("/api/v1/news/monitor", newsReadCors, asyncRoute(async (req,res) => {
   const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit,10) || 30));
   const offset = Math.max(0, Number.parseInt(req.query.offset,10) || 0);
-  const result = await pool.query(`
-    SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.created_at,i.updated_at,
-      i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
-      s.name AS source_name,s.publisher_url AS source_url,s.source_key,
-      s.rights_status AS source_rights_status,s.attribution_required
-    FROM news_items i
-    JOIN news_sources s ON s.id=i.source_id
-    WHERE i.verification_status='UNVERIFIED'
-      AND i.publication_status='DRAFT'
-      AND s.monitor_enabled=TRUE
-      AND (
-        s.source_key IN ('defense-news-global','rtcg-arsenal')
-        OR i.title ~* '\\m(military|armed forces|air force|aircraft|aerospace|navy|naval|submarine|frigate|warship|missile|air defense|air defence|drone|uncrewed|UAV|munitions|arms[- ]industry|arms deal|procurement|shipbuilding|NATO|KFOR|peacekeeping|fighter jet|helicopter|tank|artillery|weapons|military industry|defen[cs]e industry|military production|military contract|military aid|military equipment|military exercise|defen[cs]e cooperation|defen[cs]e minister|ministry of defen[cs]e|defen[cs]e spending|defen[cs]e entrepreneurs?|radar systems?)\\M'
-      )
-    ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
-    LIMIT $1 OFFSET $2
-  `,[limit,offset]);
+  const balkansMonitor = req.query.region === "balkans";
+  const result = balkansMonitor
+    ? await pool.query(`
+      SELECT i.id,i.title,LEFT(COALESCE(i.summary,''),320) AS summary,
+        i.original_url,i.published_at,i.created_at,i.updated_at,
+        i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
+        s.name AS source_name,s.publisher_url AS source_url,s.source_key,
+        s.rights_status AS source_rights_status,s.attribution_required
+      FROM news_items i
+      JOIN news_sources s ON s.id=i.source_id
+      WHERE i.verification_status='UNVERIFIED'
+        AND i.publication_status='DRAFT'
+        AND s.monitor_enabled=TRUE
+        AND i.region_tags && ARRAY['southern-serbia','kosovo-metohija','serbia','western-balkans','regional','croatia','montenegro','bosnia-and-herzegovina','north-macedonia','slovenia','bulgaria','greece','romania','albania']::text[]
+      ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
+      LIMIT $1 OFFSET $2
+    `,[limit,offset])
+    : await pool.query(`
+      SELECT i.id,i.title,i.summary,i.original_url,i.published_at,i.created_at,i.updated_at,
+        i.category,i.region_tags,i.country_code,i.region_name,i.language_code,
+        s.name AS source_name,s.publisher_url AS source_url,s.source_key,
+        s.rights_status AS source_rights_status,s.attribution_required
+      FROM news_items i
+      JOIN news_sources s ON s.id=i.source_id
+      WHERE i.verification_status='UNVERIFIED'
+        AND i.publication_status='DRAFT'
+        AND s.monitor_enabled=TRUE
+        AND (
+          s.source_key IN ('defense-news-global','rtcg-arsenal')
+          OR i.title ~* '\\m(military|armed forces|air force|aircraft|aerospace|navy|naval|submarine|frigate|warship|missile|air defense|air defence|drone|uncrewed|UAV|munitions|arms[- ]industry|arms deal|procurement|shipbuilding|NATO|KFOR|peacekeeping|fighter jet|helicopter|tank|artillery|weapons|military industry|defen[cs]e industry|military production|military contract|military aid|military equipment|military exercise|defen[cs]e cooperation|defen[cs]e minister|ministry of defen[cs]e|defen[cs]e spending|defen[cs]e entrepreneurs?|radar systems?)\\M'
+        )
+      ORDER BY i.published_at DESC NULLS LAST,i.created_at DESC
+      LIMIT $1 OFFSET $2
+    `,[limit,offset]);
   res.set("Cache-Control","public, max-age=30, stale-while-revalidate=60");
   res.json({
     items:result.rows.map(item=>({...item,verification_status:"UNVERIFIED",publication_status:"DRAFT"})),
     count:result.rowCount,limit,offset,
     feedMode:"MONITORING_ONLY",
     publicationAllowed:false,
-    editorialGate:"HUMAN_REVIEW_REQUIRED"
+    editorialGate:"HUMAN_REVIEW_REQUIRED",
+    sourceRightsGate:"PENDING_REVIEW"
   });
 }));
 
