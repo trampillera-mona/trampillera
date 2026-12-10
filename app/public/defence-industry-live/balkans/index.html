@@ -272,7 +272,48 @@ function buildArticleDossierUrl(item,statusLabel){const params=new URLSearchPara
 function renderNews(){const host=$("newsList");host.replaceChildren();const items=filteredItems();$("streamCount").textContent=items.length+" "+text("items");if(!items.length){const p=document.createElement("div");p.className="empty";p.textContent=text("noResults");host.append(p);return}items.forEach(item=>{const card=document.createElement("article");card.className="news-item";const visual=document.createElement("div");visual.className="news-visual";const imageUrl=safeImageUrl(item.image_url);const status=String(item.verification_status||item.editorial_status||"UNVERIFIED").toUpperCase();const statusClass=status==="VERIFIED"||status==="VERIFIED_AND_PUBLISHED"?"verified":status==="PARTIALLY_VERIFIED"||status==="CLAIM_ATTRIBUTED"||status==="DEVELOPING"?"partial":"unverified";const statusLabel=statusClass==="verified"?text("statusVerified"):statusClass==="partial"?text("statusPartial"):text("statusUnverified");const dossierUrl=buildArticleDossierUrl(item,statusLabel);if(imageUrl!=="#"){const img=document.createElement("img");img.className="news-image";img.loading="lazy";img.referrerPolicy="no-referrer";img.decoding="async";img.src=imageUrl;img.alt=item.image_alt||item.title||"Editorial image";img.onerror=()=>{img.replaceWith(Object.assign(document.createElement("div"),{className:"news-image empty",textContent:text("noImage")}))};visual.append(img);const imageCaption=document.createElement("small");imageCaption.className="image-provenance";imageCaption.textContent=item.image_credit||"IMAGE CREDIT NOT SUPPLIED";if(item.image_license)imageCaption.textContent+=" · "+item.image_license;if(item.image_source_url){const creditLink=document.createElement("a");creditLink.href=safeUrl(item.image_source_url);creditLink.target="_blank";creditLink.rel="noopener noreferrer";creditLink.textContent=" "+text("imageNotes");if(creditLink.href!=="#")imageCaption.append(creditLink)}visual.append(imageCaption)}else{const blank=document.createElement("div");blank.className="news-image empty";blank.textContent=text("noImage");visual.append(blank)}const body=document.createElement("div"),meta=document.createElement("div");meta.className="news-meta";meta.textContent=[item.region_name||item.country_code||"WESTERN BALKANS",item.language_code||"LANGUAGE NOT TAGGED",item.source_name||text("sourceUnknown"),item.source_rights_status==="PENDING_REVIEW"?"SOURCE RIGHTS PENDING REVIEW":(item.source_rights_status||""),item.published_at?new Date(item.published_at).toLocaleDateString():"",item.category||"REGIONAL"].filter(Boolean).join(" · ");const statusBadge=document.createElement("div");statusBadge.className="story-status "+statusClass;const statusDot=document.createElement("i");statusDot.className="status-dot "+(statusClass==="verified"?"green":statusClass==="partial"?"amber":"red");statusBadge.append(statusDot,document.createTextNode(statusLabel));const title=document.createElement("h3");title.textContent=item.title||"Untitled editorial item";const summary=document.createElement("p");summary.textContent=item.summary||text("noSummary");const localNote=item.local_relevance?document.createElement("p"):null;if(localNote){localNote.className="local-impact-note";localNote.textContent=item.local_relevance}const actions=document.createElement("div");actions.className="news-actions";const source=document.createElement("a");source.href=safeUrl(item.original_url);source.target="_blank";source.rel="noopener noreferrer";source.textContent=text("readSource");if(source.href==="#")source.removeAttribute("href");const dossier=document.createElement("a");dossier.className="dossier-open-link";dossier.href=dossierUrl;dossier.target="_blank";dossier.rel="noopener noreferrer";dossier.textContent="OPEN FULL RESEARCH DOSSIER ↗";actions.append(dossier,source);body.append(meta,statusBadge,title,summary);if(localNote)body.append(localNote);body.append(actions);card.append(visual,body);card.tabIndex=0;card.setAttribute("aria-label",text("dossierAria")+" "+(item.title||"regional news item"));card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;window.open(dossierUrl,"_blank","noopener,noreferrer")});card.addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&event.target===card){event.preventDefault();window.open(dossierUrl,"_blank","noopener,noreferrer")}});host.append(card)})}
 function sameEditorialStory(live,starter){const liveUrl=safeUrl(live.original_url),starterUrl=safeUrl(starter.original_url);return (liveUrl!=="#"&&liveUrl===starterUrl)||normalize(live.title)===normalize(starter.title)}
 function applyEditorialImage(live,starter){return {...live,image_url:starter.image_url,image_alt:starter.image_alt,image_origin:starter.image_origin,image_credit:starter.image_credit,image_license:starter.image_license,image_source_url:starter.image_source_url,local_relevance:starter.local_relevance||live.local_relevance}}
-async function loadNews(){const badge=$("apiStatus");badge.className="badge warn";badge.textContent=text("refreshing");$("newsList").innerHTML='<div class="empty">'+text("loading")+'</div>';try{const response=await fetch(API_URL,{method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const payload=await response.json();const liveItems=Array.isArray(payload.items)?payload.items:[];const matchedStarters=new Set();const enrichedLive=liveItems.map(live=>{const starter=fallbackItems.find(item=>sameEditorialStory(live,item));if(!starter)return live;matchedStarters.add(starter.id);return applyEditorialImage(live,starter)});const unmatchedStarters=fallbackItems.filter(item=>!matchedStarters.has(item.id)&&!liveItems.some(live=>sameEditorialStory(live,item)));allItems=[...enrichedLive,...unmatchedStarters];$("newsCount").textContent=String(allItems.length).padStart(2,"0");if(liveItems.length){badge.className="badge good";badge.textContent="SOURCE MONITOR · HUMAN REVIEW REQUIRED · "+new Date().toLocaleTimeString()}else{badge.className="badge warn";badge.textContent="EDITORIAL SOURCE WATCH · STARTER DOSSIERS"}renderNews()}catch(error){allItems=fallbackItems;$("newsCount").textContent=String(allItems.length).padStart(2,"0");badge.className="badge warn";badge.textContent="API OFFLINE · SOURCE WATCH ONLY";renderNews()}}
+async function loadNews(){
+ const badge=$("apiStatus");badge.className="badge warn";badge.textContent=text("refreshing");
+ $("newsList").innerHTML='<div class="empty">'+text("loading")+'</div>';
+ try{
+  const options={method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"};
+  const [publishedResponse,monitorResponse]=await Promise.all([
+   fetch(API_URL,options),
+   fetch("https://trampillera.onrender.com/api/v1/news/monitor?region=balkans&limit=50",options)
+  ]);
+  if(!publishedResponse.ok&&!monitorResponse.ok)throw new Error("Both newsroom feeds unavailable");
+  const publishedPayload=publishedResponse.ok?await publishedResponse.json():{items:[]};
+  const monitorPayload=monitorResponse.ok?await monitorResponse.json():{items:[]};
+  const publishedItems=Array.isArray(publishedPayload.items)?publishedPayload.items:[];
+  const monitorItems=Array.isArray(monitorPayload.items)?monitorPayload.items:[];
+  const seen=new Set();
+  const merged=[...publishedItems,...monitorItems].filter(item=>{
+   const key=String(item.id||item.original_url||item.title||"");
+   if(!key||seen.has(key))return false;seen.add(key);return true;
+  }).map(item=>{
+   const eligibleImage=Boolean(item.image_url&&["REFERENCE_LICENSED","GENERATED"].includes(String(item.image_status||"").toUpperCase()));
+   return {...item,image_url:eligibleImage?item.image_url:""};
+  });
+  const matchedStarters=new Set();
+  const enriched=merged.map(item=>{
+   const starter=fallbackItems.find(candidate=>sameEditorialStory(item,candidate));
+   if(!starter)return item;
+   matchedStarters.add(starter.id);
+   return applyEditorialImage(item,starter);
+  });
+  const unmatchedStarters=fallbackItems.filter(item=>!matchedStarters.has(item.id)&&!merged.some(live=>sameEditorialStory(live,item)));
+  allItems=[...enriched,...unmatchedStarters];
+  $("newsCount").textContent=String(allItems.length).padStart(2,"0");
+  badge.className=publishedItems.length?"badge good":"badge warn";
+  badge.textContent="LIVE REGIONAL MONITOR · "+monitorItems.length+" DRAFTS · "+publishedItems.length+" PUBLISHED · HUMAN REVIEW";
+  renderNews();
+ }catch(error){
+  allItems=fallbackItems;
+  $("newsCount").textContent=String(allItems.length).padStart(2,"0");
+  badge.className="badge warn";badge.textContent="API OFFLINE · EDITORIAL STARTER DOSSIERS";
+  renderNews();
+ }
+}
 $("languageSelect").addEventListener("change",event=>setLanguage(event.target.value));
 $("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light");$("themeToggle").textContent=document.body.classList.contains("light")?text("nightMode"):text("dayNight")});
 $("refreshNews").addEventListener("click",loadNews);
