@@ -190,7 +190,74 @@ const translations={
 };
 let currentLang="en",allItems=[],selectedRegion="",selectedTopic="",selectedCountry="",selectedSourceLanguage="";
 const text=(key)=>translations[currentLang]?.[key]??translations.en[key]??key;
-function setLanguage(lang){currentLang=translations[lang]?lang:"en";document.documentElement.lang=currentLang;document.documentElement.dir="ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[currentLang]?.[key]!==undefined)el.innerHTML=translations[currentLang][key]});$("searchNews").placeholder=text("searchPlaceholder");$("languageSelect").value=currentLang;try{localStorage.setItem("balkans-news-language",currentLang)}catch{}renderNews()}
+function setLanguage(lang){currentLang=translations[lang]?lang:"en";document.documentElement.lang=currentLang;document.documentElement.dir="ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[currentLang]?.[key]!==undefined)el.innerHTML=translations[currentLang][key]});$("searchNews").placeholder=text("searchPlaceholder");$("languageSelect").value=currentLang;try{localStorage.setItem("balkans-news-language",currentLang)}catch{}renderNews();translateUnmappedUi(currentLang)}
+
+/* Translate interface labels not covered by editorial dictionaries, including filter options. */
+const fallbackOriginals=new WeakMap(),fallbackAttrOriginals=new WeakMap();
+let fallbackGeneration=0;
+let fallbackCache={};
+try{fallbackCache=JSON.parse(localStorage.getItem("balkans-ui-translation-cache")||"{}")||{}}catch{fallbackCache={}}
+const fallbackCodes={"sr-Cyrl":"sr","sr-Latn":"sr-Latn",sq:"sq",bs:"bs",hr:"hr",cnr:"sr-Latn",mk:"mk",sl:"sl"};
+async function fallbackTranslateRequest(value,lang){
+ const target=fallbackCodes[lang]||lang;
+ const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(value);
+ const response=await fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"force-cache"});
+ if(!response.ok)throw new Error("UI translation HTTP "+response.status);
+ const data=await response.json();
+ if(!Array.isArray(data)||!Array.isArray(data[0]))throw new Error("Unexpected UI translation response");
+ return data[0].map(part=>part&&part[0]||"").join("");
+}
+async function translateUnmappedUi(lang){
+ const token=++fallbackGeneration;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const entries=[];let node;
+ while((node=walker.nextNode())){
+  const parent=node.parentElement;
+  if(!parent||parent.closest("script,style,noscript,code,pre,svg,[data-i18n],.news-item,.image-provenance,.news-meta,.local-impact-note,#languageSelect"))continue;
+  if(!fallbackOriginals.has(node))fallbackOriginals.set(node,node.nodeValue||"");
+  const source=fallbackOriginals.get(node)||"";
+  if(source.trim()&&/[A-Za-zÀ-ž\u0400-\u04FF]/.test(source))entries.push({kind:"text",node,source,trimmed:source.trim()});
+ }
+ document.querySelectorAll("select:not(#languageSelect) option").forEach(option=>{
+  if(!fallbackOriginals.has(option))fallbackOriginals.set(option,option.textContent||"");
+  const source=fallbackOriginals.get(option)||"";
+  if(source.trim()&&/[A-Za-zÀ-ž\u0400-\u04FF]/.test(source))entries.push({kind:"option",node:option,source,trimmed:source.trim()});
+ });
+ document.querySelectorAll("input[placeholder],textarea[placeholder],[aria-label],[title]").forEach(el=>{
+  if(el.closest("[data-i18n],#languageSelect"))return;
+  let store=fallbackAttrOriginals.get(el);if(!store){store={};fallbackAttrOriginals.set(el,store)}
+  ["placeholder","aria-label","title"].forEach(attr=>{if(!el.hasAttribute(attr))return;if(!(attr in store))store[attr]=el.getAttribute(attr)||"";const source=store[attr];if(source.trim()&&/[A-Za-zÀ-ž\u0400-\u04FF]/.test(source))entries.push({kind:"attr",node:el,attr,source,trimmed:source.trim()})});
+ });
+ if(lang==="en"){
+  entries.forEach(entry=>{if(entry.kind==="text")entry.node.nodeValue=entry.source;else if(entry.kind==="option")entry.node.textContent=entry.source;else entry.node.setAttribute(entry.attr,entry.source)});
+  document.querySelectorAll("*").forEach(el=>{const store=fallbackAttrOriginals.get(el);if(store)Object.entries(store).forEach(([attr,value])=>el.setAttribute(attr,value))});
+  return;
+ }
+ const keyFor=value=>lang+"|"+value;
+ const pending=[];
+ entries.forEach(entry=>{const cached=fallbackCache[keyFor(entry.trimmed)];if(cached){if(entry.kind==="text")entry.node.nodeValue=entry.source.replace(entry.trimmed,cached);else if(entry.kind==="option")entry.node.textContent=cached;else entry.node.setAttribute(entry.attr,cached)}else pending.push(entry)});
+ const chunks=[];let chunk=[],length=0;
+ pending.forEach(entry=>{if(chunk.length>=14||length+entry.trimmed.length>1800){if(chunk.length)chunks.push(chunk);chunk=[];length=0}chunk.push(entry);length+=entry.trimmed.length});
+ if(chunk.length)chunks.push(chunk);
+ let cursor=0,failed=0;
+ const marker=i=>"ZXQBALK"+String(i).padStart(4,"0")+"QXZ";
+ const translateChunk=async group=>{
+  const query=group.map((entry,i)=>marker(i)+" "+entry.trimmed).join("\n");
+  try{
+   const response=await fallbackTranslateRequest(query,lang),positions=group.map((_,i)=>response.indexOf(marker(i)));
+   if(positions.some(pos=>pos<0))throw new Error("Translation markers missing");
+   return group.map((_,i)=>response.slice(positions[i]+marker(i).length,i+1<group.length?positions[i+1]:response.length).trim());
+  }catch{
+   const values=[];for(const entry of group){try{values.push(await fallbackTranslateRequest(entry.trimmed,lang))}catch{values.push(null)}}return values;
+  }
+ };
+ const worker=async()=>{while(cursor<chunks.length){const group=chunks[cursor++],values=await translateChunk(group);if(token!==fallbackGeneration)return;group.forEach((entry,i)=>{const value=values[i];if(!value){failed++;return}fallbackCache[keyFor(entry.trimmed)]=value;if(entry.kind==="text"){const lead=(entry.source.match(/^\s*/)||[""])[0],trail=(entry.source.match(/\s*$/)||[""])[0];entry.node.nodeValue=lead+value+trail}else if(entry.kind==="option")entry.node.textContent=value;else entry.node.setAttribute(entry.attr,value)})}};
+ await Promise.all([worker(),worker(),worker()]);
+ if(token!==fallbackGeneration)return;
+ try{const keys=Object.keys(fallbackCache);if(keys.length>600)keys.slice(0,keys.length-500).forEach(k=>delete fallbackCache[k]);localStorage.setItem("balkans-ui-translation-cache",JSON.stringify(fallbackCache))}catch{}
+ if(failed)console.warn("Some unlabelled Balkan interface items remain in their source language.");
+}
+
 function normalize(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 const regionAliases={"southern-serbia":["southern-serbia","south-serbia","pčinja","pcinja","vranje","nis","leskovac"],"kosovo-metohija":["kosovo-metohija","kosovo","metohija"],"serbia":["serbia","srbij"],"western-balkans":["western-balkans","west-balkans","balkans","regional"],"bosnia-herzegovina":["bosnia-herzegovina","bosnia-and-herzegovina","bosnia","herzegovina"],"montenegro":["montenegro","crna-gora"],"albania":["albania","shqiperia"],"north-macedonia":["north-macedonia","macedonia"],"croatia":["croatia","hrvatska"],"slovenia":["slovenia","slovenija"],"bulgaria":["bulgaria","balgaria"],"romania":["romania"],"greece":["greece","hellas"],"turkey":["turkey","turkiye","european-turkey"]};
 const topicAliases={defence:["defence","defense","military","security-industry","arms"],energy:["energy","power","electricity","gas","renewable"],industry:["industry","manufacturing","production","factory"],infrastructure:["infrastructure","transport","rail","road","port","logistics"],politics:["politics","diplomacy","government","parliament"],security:["security","stability","border","peacekeeping"],technology:["technology","innovation","robotics","artificial-intelligence","digital"],economy:["economy","markets","trade","investment","finance"],society:["society","people","education","demography"],science:["science","research","university"]};
