@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../app/public/defence-industry-live/index.html", import.meta.url), "utf8");
 const balkans = readFileSync(new URL("../app/public/defence-industry-live/balkans/index.html", import.meta.url), "utf8");
+const dossier = readFileSync(new URL("../app/public/defence-industry-live/article/index.html", import.meta.url), "utf8");
 
 test("DIL consumes the shared Classic Portal public newsroom API", () => {
   assert.match(html, /https:\/\/trampillera\.com\/api\/v1\/news/);
@@ -56,8 +57,10 @@ test("dedicated Balkans desk restores the editorial stream, image cards and inde
   assert.match(balkans, /EDITORIAL SOURCE WATCH/);
   assert.match(balkans, /OPEN FULL RESEARCH DOSSIER/);
   assert.match(balkans, /window\.open\(dossierUrl/);
-  assert.match(balkans, /return "\/article\?"/);
-  assert.match(balkans, /max-height:520px/);
+  assert.match(balkans, /return "\/article\/\?"/);
+  assert.match(dossier, /max-height:520px/);
+  assert.match(dossier, /id="heroMedia"/);
+  assert.match(dossier, /Universal research dossier/);
   assert.match(balkans, /image_url:/);
   assert.match(balkans, /image_credit:/);
   assert.match(balkans, /image_license:/);
