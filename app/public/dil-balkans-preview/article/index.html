@@ -57,6 +57,17 @@ main{max-width:980px;margin:auto;padding:0 24px 70px}.head{padding:25px 0 22px;b
 .ud-claim small{display:block;margin-top:5px;color:var(--amber);font:8px var(--mono);letter-spacing:.08em}
 .ud-source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font:10px var(--mono);overflow-wrap:anywhere}
 .ud-source a{color:var(--cyan);white-space:nowrap}
+.ud-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.ud-gallery figure{margin:0;min-width:0;border:1px solid var(--line);background:var(--surface2)}
+.ud-gallery img{display:block;width:100%;height:clamp(190px,28vw,340px);object-fit:cover;background:#101519}
+.ud-gallery figcaption{padding:10px;color:var(--muted);font:10px/1.55 var(--sans)}
+.ud-gallery figcaption a{display:block;margin-top:5px;font:9px var(--mono)}
+.ud-photo-note{padding:10px 12px;border-left:2px solid var(--amber);background:var(--surface2);color:var(--muted);font:10px/1.6 var(--sans)}
+.ud-metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.ud-metric{padding:13px;border:1px solid var(--line);background:var(--surface2)}
+.ud-metric b{display:block;color:var(--cyan);font:19px var(--mono)}
+.ud-metric span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+@media(max-width:700px){.ud-gallery,.ud-metric-row{grid-template-columns:1fr}.ud-gallery img{height:220px}}
 .ud-wide{grid-column:1/-1}
 @media(max-width:700px){.ud-grid{grid-template-columns:1fr}.ud-wide{grid-column:auto}.ud-source{align-items:flex-start;flex-direction:column}}
 @media print{.universal-dossier{break-before:page}.ud-state,.ud-pending{color:#444;border-color:#777}}
@@ -115,44 +126,294 @@ let dateLabel="Not supplied";if(dateRaw){const d=new Date(dateRaw);dateLabel=Num
 const media=$("heroMedia");if(caseId==="serbia-france-2026"){const img=document.createElement("img");img.src="https://www.muzejvazduhoplovstva.mod.gov.rs/multimedia/image/2023/sajt%20MV%202023/postavka%20nivo%202/%D0%A3%D1%82%D0%B2%D0%B0%20213-3.JPG";img.alt="Historical Utva 213-3 aircraft in the Aeronautical Museum collection";img.loading="lazy";media.append(img);const caption=document.createElement("div");caption.className="intro";caption.textContent="Historical Utva 213-3 museum photograph · contextual historical image, not a Eurosatory signing photograph or evidence of current Rafale production · museum permits reproduction with source attribution";media.append(caption)}else if(image){const img=document.createElement("img");img.src=image;img.alt=imageAlt||title;img.loading="lazy";img.referrerPolicy="no-referrer";media.append(img);const caption=document.createElement("div");caption.className="intro";caption.textContent=[imageCredit||"Publisher image",imageOrigin==="GENERATED_EDITORIAL_ILLUSTRATION"?"Generated editorial illustration · not a documentary photograph":imageOrigin==="NETWORK_REFERENCE"?"Network reference · not evidence of the reported event":"",imageLicense||"Image rights status not supplied"].filter(Boolean).join(" · ");media.append(caption)}else{const p=document.createElement("div");p.className="placeholder";p.textContent="NO SOURCE IMAGE OR VIDEO WAS SUPPLIED";media.append(p)}
 const text=$("articleText");const clean=document.createElement("p");clean.textContent=caseId==="serbia-france-2026"?"This dossier separates the official announcement from DIL\u2019s own research, technical assessment and strategic conclusions. The analysis is provisional and limited to public records; it does not claim access to the contracts, factory audit data or controlled engineering documentation.":summary;text.append(clean);if(localNote){$("bodyHeading").textContent="Editorial summary · regional desk";$("deskNote").textContent=localNote;$("deskNoteWrap").hidden=false}else{$("bodyHeading").textContent="Available publisher description"}
 
-// Universal dossier applies to every source card unless a dedicated researched case exists.
-const universal=$("universalDossier");
-if(universal){
- if(caseId==="serbia-france-2026"){universal.hidden=true;}
- else{
-  universal.hidden=false;
-  const uTitle=$("udTitle"),uSummary=$("udSummary"),uMeta=$("udMeta"),uClaims=$("udClaims"),uTimeline=$("udTimeline"),uSources=$("udSources");
-  uTitle.textContent=title;
-  uSummary.textContent=summary;
-  uMeta.textContent=[source,dateLabel,category,status].filter(Boolean).join(" · ");
-  const statements=summary.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'])/).map(x=>x.trim()).filter(x=>x.length>35).slice(0,8);
-  uClaims.replaceChildren();
-  (statements.length?statements:["No substantive publisher excerpt was supplied with this record."]).forEach(statement=>{
-   const claim=document.createElement("div");claim.className="ud-claim";claim.textContent=statement;
-   const state=document.createElement("small");state.textContent="NOT INDEPENDENTLY VERIFIED · SOURCE ATTRIBUTION ONLY";claim.append(state);uClaims.append(claim);
-  });
-  uTimeline.replaceChildren();
-  const dateItem=document.createElement("li");dateItem.textContent=dateRaw?"Publisher-supplied publication date: "+dateLabel+". This is not necessarily the date of the reported event.":"No publication date supplied; chronology cannot yet be established.";uTimeline.append(dateItem);
-  const addSource=(label,url,kind)=>{
-   if(!url)return;const row=document.createElement("div");row.className="ud-source";
-   const name=document.createElement("span");name.textContent=label+" · "+kind;
-   const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ↗";
-   row.append(name,link);uSources.append(row);
-  };
-  addSource("ORIGINAL PUBLISHER",sourceUrl,"PRIMARY ITEM");
-  addSource("ORIGINATING FEED",feedUrl,"INGESTION SOURCE");
-  addSource("IMAGE SOURCE / CREDIT",imageSourceUrl,"MEDIA PROVENANCE");
-  const searchTerm=encodeURIComponent(title);
-  addSource("INDEPENDENT COVERAGE SEARCH","https://news.google.com/search?q="+searchTerm,"DISCOVERY LEAD");
-  addSource("PRIMARY DOCUMENT SEARCH","https://www.google.com/search?q="+searchTerm+"+official+document","DISCOVERY LEAD");
-  addSource("ALTERNATIVE COVERAGE SEARCH","https://www.bing.com/news/search?q="+searchTerm,"DISCOVERY LEAD");
-  const visual=$("udVisual");
-  if(image){visual.textContent="A publisher or feed image is attached to this article record. Its event relevance, original author, reuse permission and caption still require separate review."}
-  else{visual.textContent="No image was supplied with this item. Do not substitute unrelated stock or contextual imagery as documentary evidence."}
-  const state=$("udStatus");
-  state.textContent="DOSSIER CREATED · ITEM-SPECIFIC RESEARCH PENDING";
- }
+// Each starter item has an independent research record. Editorial status remains distinct
+// from source discovery; the dossier never promotes a claim to VERIFIED automatically.
+const researchCases={
+"staro-gracko-2026":{
+ title:"Staro Gracko detention: what is known, what remains contested",
+ kicker:"KOSOVO & METOHIJA · DETENTION · LEGAL PROCESS",
+ status:"DETENTION REPORTED BY MULTIPLE OUTLETS · LEGAL BASIS AND CASE FILE NOT YET REVIEWED",
+ brief:"On 1 December 2026, Serbian authorities and regional media reported the detention of a retired police officer identified as Cvetko T. in Staro Gracko, near Lipljan. The Serbian Government Office for Kosovo and Metohija described the arrest as politically motivated. Kosovo Online reported that the reason was not initially known and that competent authorities had not commented at the time of its report. Later reporting indicates the detention was connected to a suspected war-crimes investigation. These are distinct claims and must not be collapsed into a single account.",
+ claims:[
+ ["Detention took place in Staro Gracko on 1 December 2026.","ATTRIBUTED · MULTIPLE CONTEMPORANEOUS REPORTS"],
+ ["The Serbian Government Office said the person was a retired police officer and would receive legal assistance.","OFFICIAL STATEMENT · SERBIAN SIDE"],
+ ["Early Kosovo Online reporting said the reason for apprehension was not yet known and that authorities had not commented at that time.","TIME-SPECIFIC REPORT · NOT A FINAL CASE EXPLANATION"],
+ ["Later reporting described two arrests in the municipality of Lipljan in connection with suspected war crimes; whether both reports refer to the same procedural file must be confirmed from court records.","FOLLOW-UP LEAD · CASE IDENTITY NEEDS PRIMARY CONFIRMATION"]
+ ],
+ timeline:[
+ ["1 Dec 2026 · morning","Kosovo Online reported the apprehension of Cvetko T. in Staro Gracko; its initial report said the reason was not known at publication time."],
+ ["1 Dec 2026 · 11:09–12:20","Beta/N1 and other outlets relayed the statement of Serbia’s Office for Kosovo and Metohija."],
+ ["1 Dec 2026 · later","A separate report described two arrests in Lipljan municipality on suspicion of war crimes. The relationship between the reports requires confirmation."],
+ ["OPEN","Obtain the detention order, prosecutor’s statement, court hearing record, charges and defence response."]
+ ],
+ technical:["This is a criminal-justice and due-process file, not an industrial or technical story.","Key records: arrest basis, prosecutor jurisdiction, alleged offence, detention decision, access to counsel, procedural deadlines and any appeal.","Do not infer guilt from detention, prior employment or political statements."],
+ economics:["No verified economic value or industrial impact is established by the available record.","Local impact should be assessed through documented effects on family, community safety, legal costs and public services; avoid speculative quantification."],
+ strategy:["The case sits within the contested institutional and political environment of Kosovo and Serbia.","Attribute political characterisations to the institution that made them. Do not adopt either side’s constitutional terminology as neutral fact.","Seek comment from Kosovo Police, the competent prosecutor, court, defence counsel and relevant international monitoring bodies."],
+ benchmark:["Compare only with other detention cases where the alleged offence, jurisdiction, procedural stage and available court documents are genuinely comparable.","A comparison of political statements alone is not a legal comparison."],
+ risks:["The initial report’s lack of a stated reason may reflect publication timing, not absence of a legal basis.","The Serbian government statement uses advocacy language; it is evidence of the government’s position, not proof of political motivation.","The later war-crimes report may refer to a second person or a related but distinct operation.","Identity is partially withheld; protect privacy and avoid amplifying unverified personal details."],
+ conclusion:"The detention itself is supported by contemporaneous reporting from more than one outlet. The Serbian government’s account and the early local reporting differ in framing and completeness. A later report introduces a possible war-crimes investigation, but the precise procedural relationship is not yet established here. DIL therefore records the detention as reported, keeps motive and legal basis open, and withholds any conclusion about guilt or political motivation pending primary court and prosecutor records.",
+ visualNote:"The lead photograph is a licensed municipal-area context image from Lipjan, not a photograph of the person, detention, police operation or crime scene. It must not be captioned as event evidence.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lipjan%2C_Kosovo.JPG?width=1800",alt:"Lipjan municipal-area context photograph",caption:"Lipjan area · geographic context only; not Staro Gracko detention evidence.",credit:"Memi Sahitolli / Wikimedia Commons · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Lipjan,_Kosovo.JPG"}],
+ sources:[
+ ["Serbian Government · Office for Kosovo and Metohija","https://www.srbija.gov.rs/vest/en/291477/arrest-in-staro-gracko-continuation-of-pressure-on-serbs-in-kosovo-and-metohija.php","OFFICIAL STATEMENT · SERBIAN SIDE"],
+ ["Kosovo Online · initial report","https://www.kosovo-online.com/en/news/chronicle/kosovo-police-apprehended-serb-ct-staro-gracko-1-12-2026","LOCAL REPORT · EARLY ACCOUNT"],
+ ["N1 / Beta · Serbian-language report","https://n1info.rs/vesti/kancelarija-na-kosovu-uhapsen-penzionisani-policajac-iz-mesta-staro-gracko-kod-lipljana","AGENCY REPORT · ATTRIBUTED STATEMENT"],
+ ["Euronews Serbia · follow-up","https://www.euronews.rs/srbija/aktuelno/254479/uhapsen-srbin-u-starom-grackom-kod-lipljana/vest","REGIONAL MEDIA · FOLLOW-UP"],
+ ["Ugao · later Lipljan arrests report","https://ugao.co.rs/politika/hapsenja-u-lipljanu-zbog-sumnje-na-ratne-zlocine","FOLLOW-UP LEAD · VERIFY CASE LINK"]
+ ]
+},
+"ebrd-transition-2026":{
+ title:"Western Balkans transition: uneven reform, industry and energy delivery",
+ kicker:"REGIONAL ECONOMY · INDUSTRY · ENERGY TRANSITION",
+ status:"PRIMARY REPORT REVIEWED · COUNTRY FINDINGS ATTRIBUTED TO EBRD",
+ brief:"The EBRD Transition Report 2026–27 country assessments describe sharply different conditions across South-Eastern Europe. For Bosnia and Herzegovina, the EBRD reports a third consecutive year of industrial-production decline and says that by October 2026 no Reform Agenda steps had been completed or funds disbursed. It also records adoption of the Federation’s Southern Gas Interconnection Law in April 2026, while noting EU concerns about direct agreement with the investor and compliance with Energy Community and competition rules. These are country-specific findings, not a single regional score.",
+ claims:[
+ ["Bosnia and Herzegovina’s industrial production declined for a third consecutive year, according to the EBRD.","REPORT FINDING · EBRD"],
+ ["The EBRD says no Reform Agenda steps had been completed and no funds disbursed by October 2026.","REPORT FINDING · TIME-BOUND"],
+ ["The Federation Parliament adopted the Southern Gas Interconnection Law in April 2026.","LEGISLATIVE MILESTONE · IMPLEMENTATION NOT PROVEN"],
+ ["The report identifies EU concerns about the direct agreement and compliance with Energy Community obligations and competition rules.","ATTRIBUTED REGULATORY CONCERN · EBRD"]
+ ],
+ timeline:[
+ ["2025","EBRD reports that Bosnia and Herzegovina’s growth slowed to 2.1%."],
+ ["April 2026","Federation Parliament adopted the Southern Gas Interconnection Law."],
+ ["First half 2026","EBRD says growth accelerated slightly; services and consumption remained important drivers."],
+ ["October 2026","EBRD reports no completed Reform Agenda steps and no disbursements for Bosnia and Herzegovina."],
+ ["2027 priorities","EBRD highlights public-investment management, energy-market reform, labour skills and implementation capacity."]
+ ],
+ technical:["Energy transition must be assessed through permitting, financing close, construction, grid connection, balancing capacity and operating output.","A law, auction or memorandum is an institutional milestone; it does not demonstrate a completed pipeline, power plant or grid connection.","Industrial production trends require a defined statistical series, base year, sector coverage and seasonal adjustment."],
+ economics:["The report’s industrial decline finding should be checked against the national statistical agency’s monthly and annual industrial-production series.","Track energy import dependence, industrial electricity prices, capital expenditure, employment, exports and productivity separately.","Do not treat an announced reform facility allocation as paid expenditure or a completed project."],
+ strategy:["The EBRD frames the 2027 agenda around measurable implementation, fiscal governance, energy-market integration and investment quality.","The Southern Gas Interconnection raises questions about diversification, competition, contractual transparency and compliance with Energy Community rules.","Compare national and entity-level responsibilities carefully; Bosnia and Herzegovina’s institutional structure matters."],
+ benchmark:["Compare Bosnia and Herzegovina with Serbia, Montenegro, Albania, Kosovo and North Macedonia using the same reference year and indicator definition.","Do not compare one country’s annual industrial output with another’s half-year GDP or project pipeline."],
+ risks:["Report findings may be revised as statistical series are updated.","A legal milestone may be followed by delay, procurement dispute or financing change.","The report is an institutional analytical source; it should be complemented by national statistical data, regulator records and project-level documents."],
+ conclusion:"The EBRD source supports a useful regional monitoring baseline, but its findings must remain country-specific. For Bosnia and Herzegovina, the gap between formal reform adoption and actual implementation is particularly important. DIL’s central test is delivery: verified industrial output, disbursed funds, transparent procurement, grid-connected capacity and measurable productivity—not policy announcements alone.",
+ visualNote:"The lead photograph is a licensed image of Čibuk 1 wind farm in Serbia. It illustrates regional renewable-energy infrastructure and is not evidence of an EBRD-financed project or the report’s Bosnia and Herzegovina findings.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Wind_farm_%C4%8Cibuk_1_(2018)_1.jpg?width=1800",alt:"Čibuk 1 wind farm in Serbia",caption:"Čibuk 1, Dolovo, Serbia · regional renewable-energy context; not an EBRD project photo.",credit:"Ivan25 / Wikimedia Commons · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Wind_farm_%C4%8Cibuk_1_(2018)_1.jpg"},{url:"https://commons.wikimedia.org/wiki/Special:FilePath/%C5%BDe%C5%BEeljev_most_-_panoramio.jpg?width=1800",alt:"Žeželj railway bridge in Serbia",caption:"Žeželj Bridge · transport-infrastructure context; not one of the projects named in the EBRD report.",credit:"Mister No / Wikimedia Commons · CC BY 3.0",source:"https://commons.wikimedia.org/wiki/File:%C5%BDe%C5%BEeljev_most_-_panoramio.jpg"}],
+ sources:[
+ ["EBRD · South-eastern Europe country assessments 2026–27","https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports/transition-report-2026-27/country-assessments/see.html","PRIMARY REPORT"],
+ ["EBRD · country assessments index","https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports/transition-report-2026-27/country-assessments.html","REPORT STRUCTURE"],
+ ["Energy Community · official site","https://www.energy-community.org/","REGULATORY CONTEXT · PRIMARY"],
+ ["Bosnia and Herzegovina Agency for Statistics","https://bhas.gov.ba/","NATIONAL STATISTICS · CROSS-CHECK"]
+ ]
+},
+"eu-growth-plan-2026":{
+ title:"€337.2 million Growth Plan release: where EU funds go and what remains to be delivered",
+ kicker:"EU FINANCE · REFORM MILESTONES · WESTERN BALKANS",
+ status:"EU COMMISSION DECISION AND PAYMENT ANNOUNCEMENT REVIEWED · PROJECT DELIVERY NOT IMPLIED",
+ brief:"On 4 December 2026, the European Commission announced releases of €185.7 million for Albania, €80.8 million for Montenegro and €70.7 million for North Macedonia, totalling €337.2 million. The Commission says the release followed its assessment of the fourth payment request and reforms implemented through June 2026. It distinguishes money transferred to national budgets from funds made available for investment projects. This is a disbursement decision, not proof that infrastructure has been procured, built or placed into operation.",
+ claims:[
+ ["Albania: €185.7 million; Montenegro: €80.8 million; North Macedonia: €70.7 million.","COMMISSION ANNOUNCEMENT · AMOUNTS"],
+ ["The three amounts total €337.2 million; the headline rounds this to almost €338 million.","ARITHMETIC CHECK · ROUNDED HEADLINE"],
+ ["The release relates to the fourth half-yearly reporting period, covering reforms implemented until the end of June 2026.","COMMISSION TIMELINE · PERIOD DEFINED"],
+ ["Part of each country’s payment goes to the state budget and the remainder is made available for investment projects.","FUNDING ALLOCATION · NOT PROJECT COMPLETION"]
+ ],
+ timeline:[
+ ["25 May 2024","The Reform and Growth Facility regulation entered into force."],
+ ["2024 onward","Beneficiaries prepare Reform Agendas; the Commission assesses milestones before disbursement."],
+ ["Until 30 June 2026","Reform period covered by the fourth half-yearly payment request."],
+ ["4 Dec 2026","Commission approves the fourth release for Albania, Montenegro and North Macedonia."],
+ ["Next step","Track project identification, WBIF approval, procurement, contract award, construction and operational handover."]
+ ],
+ technical:["The Facility is a financing mechanism tied to reform milestones, not a single construction programme.","At least 50% of the total grants and loans is intended to support investments through WBIF, according to the Commission’s Facility description.","Each project needs a separate implementation record: beneficiary, technical scope, procurement, contractor, schedule, safeguards and output."],
+ economics:["The Commission’s announcement separates amounts transferred to national budgets from investment-project funds; these categories must not be combined when measuring capital expenditure.","The total €337.2 million is a payment release across three countries, not the value of completed assets or new contracts.","Track disbursement dates, treasury receipt, project allocations, co-financing, loan/grant mix and actual expenditure."],
+ strategy:["The Growth Plan is designed to link reforms, regional economic integration and access to the EU Single Market.","The payment decision is conditional on the Commission’s assessment; the Commission is the source for the assessment it made, while national audit and procurement bodies are needed to test implementation.","Country-specific reform agendas and annexes must be reviewed separately."],
+ benchmark:["Compare country releases only after normalising for population, GDP, reform milestones, grant/loan mix and investment share.","Do not rank countries by headline payment alone; timing and eligibility differ."],
+ risks:["A payment release may precede project-level procurement and construction by a substantial period.","Budget support is not automatically earmarked for one named infrastructure project.","The Commission’s reform assessment is not a substitute for an independent audit of the results on the ground."],
+ conclusion:"The €337.2 million release is supported by a Commission announcement and a formal implementing decision. It demonstrates a funding milestone conditional on reform assessment. It does not establish that the money has already translated into completed infrastructure or measurable public outcomes. DIL will follow the money from Commission decision to treasury receipt, project allocation, procurement, contract award, construction and verified operation.",
+ visualNote:"The image shows the Berlaymont, headquarters of the European Commission. It is an institutional context photograph, not a photograph of the December 2026 payment decision or a Western Balkans project.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Berlaymont_building_2022.jpg?width=1800",alt:"Berlaymont building in Brussels, headquarters of the European Commission",caption:"Berlaymont, Brussels · European Commission institutional context; not a payment-event photograph.",credit:"Euro Pictures / Wikimedia Commons · CC BY 2.0",source:"https://commons.wikimedia.org/wiki/File:Berlaymont_building_2022.jpg"}],
+ sources:[
+ ["European Commission · 4 December 2026 payment announcement","https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en","PRIMARY ANNOUNCEMENT"],
+ ["European Commission · Implementing Decision of 4 December 2026","https://enlargement.ec.europa.eu/commission-implementing-decision-4122026-approving-fourth-release-funds-albania-montenegro-and-north_en","FORMAL DECISION + ANNEXES"],
+ ["European Commission · Reform and Growth Facility","https://enlargement.ec.europa.eu/funding-technical-assistance/reform-and-growth-facility-western-balkans_en","FACILITY RULES"],
+ ["WBIF · project pipeline","https://wbif.eu/","PROJECT-LEVEL FOLLOW-UP"]
+ ]
+},
+"wbif-projects-2026":{
+ title:"Seven Western Balkans projects and €220 million: follow the pipeline, not the headline",
+ kicker:"INFRASTRUCTURE · INVESTMENT PIPELINE · WBIF",
+ status:"WBIF ALLOCATION ANNOUNCEMENT REVIEWED · PROJECT EXECUTION REQUIRES INDIVIDUAL TRACKING",
+ brief:"The Western Balkans Investment Framework announced on 3 November 2026 that the European Commission had allocated more than €220 million to seven infrastructure projects across the region in the second half of 2026. The stated areas include transport, clean energy, digital connectivity, human capital and the environment. The announcement identifies funding support and a project pipeline; it does not mean that seven projects are complete or that all funds have been disbursed.",
+ claims:[
+ ["More than €220 million was allocated to seven projects in the second half of 2026.","WBIF ANNOUNCEMENT · ALLOCATION"],
+ ["Projects cover transport, clean energy, digital connectivity, human capital and environment.","WBIF ANNOUNCEMENT · SECTOR SCOPE"],
+ ["The announcement references several EU funding sources, including IPA III and the Reform and Growth Facility.","FUNDING CHANNELS · PROJECT-SPECIFIC MIX MUST BE CHECKED"],
+ ["The allocation does not establish procurement award, construction start or operational completion.","DIL STATUS DISTINCTION"]
+ ],
+ timeline:[
+ ["3 Nov 2026","WBIF publishes the announcement of more than €220 million allocated to seven projects."],
+ ["Project preparation","Beneficiaries and implementing agencies develop technical documentation and financing structure."],
+ ["Procurement","Tender publication, evaluation, award and contract signature must be recorded individually."],
+ ["Construction","Physical progress, contractor performance, delays and change orders require project evidence."],
+ ["Handover","Operational acceptance, service levels and actual user benefits must be independently tracked."]
+ ],
+ technical:["Every project needs a unique project ID, country, sector, beneficiary, implementing agency, location and technical scope.","For transport: route, capacity, interoperability, safety, construction milestones and operating readiness.","For energy: installed capacity, grid connection, storage, balancing, environmental permits and actual generation.","For digital and human capital: coverage, users, service quality and outcome indicators."],
+ economics:["Separate grant amount, loan amount, national co-financing and private capital.","Record original budget, revised budget, contract value, paid invoices and final audited cost.","Track cost per kilometre, megawatt, connection or beneficiary only when scope and denominator are comparable."],
+ strategy:["WBIF coordinates investment support with EU enlargement and regional connectivity objectives.","Funding channels can differ by country and project; do not assume a uniform financing mix.","Assess cross-border value, climate safeguards, procurement transparency and long-term maintenance funding."],
+ benchmark:["Compare projects within the same sector and maturity stage: preparation with preparation, construction with construction, operating with operating.","Do not compare a grant approval with a completed asset or an awarded contract."],
+ risks:["Allocation may be conditional or subject to further project readiness and approvals.","Procurement challenges, land acquisition, environmental permits and co-financing can delay delivery.","A regional headline may conceal large differences in project size, location and maturity."],
+ conclusion:"WBIF’s announcement is a credible regional funding signal. The operational question is project-by-project: which beneficiary receives which instrument, what procurement has started, who won the contract, how much has been paid, what has physically been built and whether the service is working. DIL will treat the seven projects as a monitoring portfolio, not as seven completed infrastructure achievements.",
+ visualNote:"The lead photograph is a licensed Serbian railway bridge used to illustrate transport connectivity. It is not identified as one of the seven projects in the WBIF announcement.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/%C5%BDe%C5%BEeljev_most_-_panoramio.jpg?width=1800",alt:"Žeželj railway bridge in Serbia",caption:"Žeželj Bridge, Serbia · transport-connectivity context only; not one of the seven WBIF projects.",credit:"Mister No / Wikimedia Commons · CC BY 3.0",source:"https://commons.wikimedia.org/wiki/File:%C5%BDe%C5%BEeljev_most_-_panoramio.jpg"},{url:"https://commons.wikimedia.org/wiki/Special:FilePath/Berlaymont_building_2022.jpg?width=1800",alt:"European Commission headquarters in Brussels",caption:"European Commission headquarters · institutional funding context, not a project site.",credit:"Euro Pictures / Wikimedia Commons · CC BY 2.0",source:"https://commons.wikimedia.org/wiki/File:Berlaymont_building_2022.jpg"}],
+ sources:[
+ ["Western Balkans Investment Framework · 3 November 2026","https://wbif.eu/news-details/eu-allocates-another-220-million-to-new-western-balkans-projects","PRIMARY ANNOUNCEMENT"],
+ ["WBIF · official project database","https://wbif.eu/","PROJECT REGISTER"],
+ ["European Commission · Reform and Growth Facility","https://enlargement.ec.europa.eu/funding-technical-assistance/reform-and-growth-facility-western-balkans_en","FUNDING RULES"],
+ ["European Commission · IPA III","https://enlargement.ec.europa.eu/funding-and-technical-assistance/overview-instrument-pre-accession-assistance_en","FUNDING CONTEXT"]
+ ]
+},
+"world-bank-outlook-2026":{
+ title:"Western Balkans growth outlook: 3.1% forecast, uneven recovery and trade costs",
+ kicker:"MACROECONOMICS · FORECAST TRACKER · WB6",
+ status:"WORLD BANK AUTUMN 2026 REPORT REVIEWED · FORECAST, NOT ACTUAL OUTCOME",
+ brief:"The World Bank’s Autumn 2026 Western Balkans Regular Economic Report projects regional growth of 3.1% in 2026, up from 2.6% in 2025, and 3.4% in 2027 and 2028 in its regional summary. The report focuses on reducing trade costs and improving trade-related regulation. These figures are forecasts for six economies, not confirmed results; the full report also shows country-level differences and risks.",
+ claims:[
+ ["Regional growth is projected at 3.1% in 2026, compared with 2.6% in 2025.","WORLD BANK FORECAST · WB6"],
+ ["Growth is projected at 3.4% in 2027 and 2028 in the regional summary.","WORLD BANK FORECAST · NOT ACTUAL"],
+ ["Trade in goods and services reached 107% of regional GDP in 2025, according to the report’s press release.","WORLD BANK REPORT STATISTIC · REGIONAL AGGREGATE"],
+ ["Lower trade costs and better trade-related regulation are the report’s policy focus.","REPORT ANALYSIS · POLICY RECOMMENDATION"]
+ ],
+ timeline:[
+ ["2025","World Bank baseline: regional growth estimated at 2.6%."],
+ ["27 Oct 2026","World Bank publishes the Autumn 2026 Western Balkans Regular Economic Report."],
+ ["2026","Regional growth forecast: 3.1%."],
+ ["2027–2028","Regional growth forecast: 3.4% per year in the report summary."],
+ ["Next revisions","Compare the forecast with national statistical releases and subsequent World Bank forecast rounds."]
+ ],
+ technical:["Keep regional and country-level forecasts separate; WB6 comprises Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia.","Record forecast vintage, publication date, indicator definition, calendar year and whether figures are estimates or forecasts.","Track trade facilitation through border time, customs procedures, logistics reliability, non-tariff measures and digital documentation."],
+ economics:["Forecast growth is not a measure of household welfare, wage growth or industrial productivity by itself.","Compare consumption, investment, exports, remittances, inflation, labour productivity and public debt.","Trade-to-GDP ratios describe openness and integration, not the balance of trade or domestic value added."],
+ strategy:["The report argues that trade-related regulation and lower costs can improve export competitiveness and job creation.","Implementation depends on customs interoperability, standards, transport links, predictable regulation and cross-border coordination.","Forecast assumptions are exposed to external demand, energy prices, geopolitical shocks and domestic reform delays."],
+ benchmark:["Compare the World Bank forecast with IMF WEO, national central-bank forecasts and statistical-office actuals using the same release date and definitions.","Track forecast error over time; do not cherry-pick one institution’s more optimistic scenario."],
+ risks:["The forecast may change after energy, trade or political shocks.","Regional aggregates can hide weaker country outcomes.","Nominal GDP, real GDP and per-capita indicators must not be mixed."],
+ conclusion:"The World Bank report provides a useful regional baseline and a clear policy lens: trade costs and regulation. Its 3.1% and 3.4% figures remain forecasts. DIL will preserve each forecast vintage, compare it with national actuals as they are released and measure whether lower trade friction is visible in border times, exports, investment and job quality.",
+ visualNote:"The image is a licensed aerial photograph of Belgrade used as a city-context visual. It is not a World Bank photograph and does not represent the entire six-economy Western Balkans region.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/63oGrad.jpg?width=1600",alt:"Aerial view of Belgrade at dusk",caption:"Belgrade skyline · urban/economic context photograph; not a regional statistical map.",credit:"Albatalad / Wikimedia Commons · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:63oGrad.jpg"}],
+ sources:[
+ ["World Bank · Autumn 2026 Western Balkans Regular Economic Report","https://www.worldbank.org/en/region/eca/publication/western-balkans-regular-economic-report","PRIMARY REPORT"],
+ ["World Bank · 27 October 2026 press release","https://www.worldbank.org/en/news/press-release/2026/10/27/western-balkans-growth-set-to-accelerate-with-lower-trade-costs-key-to-more-jobs","REPORT SUMMARY"],
+ ["World Bank · full report PDF","https://documents1.worldbank.org/curated/en/099102326122532491/pdf/P518844-51cececb-b9f1-414b-8081-289e315e0328.pdf","PRIMARY DATA + METHODOLOGY"],
+ ["Eurostat · regional statistics","https://ec.europa.eu/eurostat","COMPARATIVE DATA · CROSS-CHECK"]
+ ]
+},
+"oecd-scoreboard-2026":{
+ title:"OECD convergence scoreboard 2026: measuring the six Western Balkan economies",
+ kicker:"OECD · STRUCTURAL INDICATORS · COUNTRY COMPARISON",
+ status:"OECD REPORT REVIEWED · COMPARATIVE INDICATORS REQUIRE METHODOLOGY CONTEXT",
+ brief:"The OECD’s Economic Convergence Scoreboard for the Western Balkans 2026, published on 30 September 2026, compares six economies against the EU across 43 indicators grouped into six policy clusters: infrastructure and connectivity, skills, business environment, digital transformation, greening and macro-financial stability. The OECD reports that regional GDP per capita in purchasing-power terms rose from USD 10,710 in 2003 to USD 23,660 in 2025, reaching 42.9% of the EU average in 2025. This is a composite diagnostic framework, not a league table of individual countries or companies.",
+ claims:[
+ ["The 2026 edition contains 43 indicators across six policy clusters.","OECD REPORT METADATA"],
+ ["Regional GDP per capita in PPP terms increased from USD 10,710 in 2003 to USD 23,660 in 2025.","OECD REPORTED AGGREGATE · PPP"],
+ ["The regional average reached 42.9% of the EU average in 2025, up from 27.4% in 2003.","OECD COMPARATIVE INDICATOR"],
+ ["The scoreboard is designed to identify structural gaps and policy priorities, not to rank individual firms or projects.","SCOPE LIMIT · OECD METHODOLOGY"]
+ ],
+ timeline:[
+ ["2003","OECD baseline for the reported regional PPP GDP-per-capita comparison: USD 10,710; 27.4% of EU average."],
+ ["2023","Scoreboard introduced as a pilot."],
+ ["2025","Regional PPP GDP per capita reported at USD 23,660; 42.9% of EU average."],
+ ["30 Sep 2026","OECD publishes the 2026 Economic Convergence Scoreboard."],
+ ["2026 edition","Methodology refined and data coverage expanded to 43 indicators and six clusters."]
+ ],
+ technical:["Use the exact indicator definition, source, reference year, unit and coverage before comparing countries.","Infrastructure indicators can measure access, quality, investment or reliability; these are not interchangeable.","Skills, digital transformation and greening indicators often use different reference years and survey methods."],
+ economics:["PPP-adjusted GDP per capita is not household disposable income and does not describe income distribution.","A regional mean can conceal large differences between countries and within each country.","Track productivity, employment quality, investment, export complexity and business formation alongside GDP convergence."],
+ strategy:["The OECD framework can become a monitoring taxonomy for DIL’s country desks.","Each country profile should link indicators to primary national datasets and policy implementation records.","Use the scoreboard to identify questions, not to substitute for local research or causal analysis."],
+ benchmark:["Compare six economies only with consistent indicator definitions and the OECD’s own methodology.","EU average is a reference group, not a directly comparable country.","Avoid mixing PPP values with nominal exchange-rate values or current-price GDP."],
+ risks:["Composite comparisons can conceal methodology changes between editions.","Missing data and different reference years may affect apparent progress.","A change in a score does not automatically prove a policy caused the change."],
+ conclusion:"The OECD scoreboard is a strong framework for structured regional comparison. Its most useful contribution is the six-cluster indicator architecture and a quantified long-term convergence baseline. DIL should turn it into a transparent country-by-country tracker, retaining source, vintage, methodology and missing-data flags for every indicator rather than reducing the report to a single regional ranking.",
+ visualNote:"The photograph shows Belgrade at dusk and is used only as a visual marker for the regional urban/economic desk. It is not a representation of all six economies or an OECD chart.",
+ photos:[{url:"https://commons.wikimedia.org/wiki/Special:FilePath/63oGrad.jpg?width=1600",alt:"Belgrade aerial skyline",caption:"Belgrade · contextual regional city photograph; indicator values are presented separately from this image.",credit:"Albatalad / Wikimedia Commons · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:63oGrad.jpg"},{url:"https://commons.wikimedia.org/wiki/Special:FilePath/%C5%BDe%C5%BEeljev_most_-_panoramio.jpg?width=1600",alt:"Railway bridge in Serbia",caption:"Railway connectivity context · not an OECD scoreboard illustration or a measured project result.",credit:"Mister No / Wikimedia Commons · CC BY 3.0",source:"https://commons.wikimedia.org/wiki/File:%C5%BDe%C5%BEeljev_most_-_panoramio.jpg"}],
+ sources:[
+ ["OECD · Economic Convergence Scoreboard for the Western Balkans 2026","https://www.oecd.org/en/publications/2026/09/economic-convergence-scoreboard-for-the-western-balkans-2026_d46211aa.html","PRIMARY REPORT · 30 SEP 2026"],
+ ["OECD · DOI / publication record","https://doi.org/10.1787/0d625fbe-en","BIBLIOGRAPHIC RECORD"],
+ ["OECD · Western Balkans Competitiveness","https://www.oecd.org/en/topics/sub-issues/competitiveness-in-the-western-balkans.html","POLICY CONTEXT"],
+ ["Eurostat · EU comparison data","https://ec.europa.eu/eurostat","COMPARATIVE DATA · CROSS-CHECK"]
+ ]
+},
+"subotica-indictment-2026":{
+ title:"Subotica indictment: seven accused in alleged cross-border trafficking case",
+ kicker:"SERBIA · JUSTICE · CROSS-BORDER INVESTIGATION",
+ status:"INDICTMENT REPORTED BY PROSECUTION VIA NEWS AGENCIES · PRESUMPTION OF INNOCENCE APPLIES",
+ brief:"Reuters and Associated Press report that Serbian prosecutors have indicted seven people over alleged transport of explosives and FPV drones from Russia through Serbia toward EU countries between December 2025 and October 2026. Both reports attribute the allegations to the Higher Public Prosecutor’s Office in Subotica. The indictment is a prosecutorial allegation, not a judicial finding of guilt. The full indictment, evidence, defence responses and court decisions are not reproduced in the available public summaries.",
+ claims:[
+ ["Seven people have been indicted, according to Reuters and AP reporting based on the prosecutor’s statement.","AGENCY REPORTING · PROSECUTOR ATTRIBUTION"],
+ ["The alleged activity is described as spanning December 2025 to October 2026 and involving Russia, Serbia and EU destinations.","PROSECUTOR ALLEGATION · AS REPORTED"],
+ ["The investigation reportedly began in June 2026 and involved military police and an army intelligence agency.","AGENCY REPORTING · OFFICIAL ATTRIBUTION"],
+ ["No conclusion about guilt, intended use or the full evidentiary record can be drawn from the indictment announcement.","LEGAL STATUS · PRESUMPTION OF INNOCENCE"]
+ ],
+ timeline:[
+ ["Dec 2025","Beginning of the alleged period described in the indictment reporting."],
+ ["April 2026","A separate discovery near the TurkStream pipeline is referenced in later coverage; its relationship to the indictment requires primary-record confirmation."],
+ ["June 2026","Investigation reportedly began, according to prosecutor information cited by AP."],
+ ["Oct 2026","End of the alleged activity period described by the agencies."],
+ ["7–8 Dec 2026","AP and Reuters report that prosecutors indicted seven people."],
+ ["OPEN","Obtain indictment text, court docket, detention decisions, defence submissions and subsequent hearings."]
+ ],
+ technical:["The public reports refer to alleged trafficking of explosive materials and FPV drones; the dossier does not reproduce weapon specifications or operational details.","The legal questions concern statutory offences, chain of custody, jurisdiction, intent, admissibility and evidence connecting each defendant to each allegation.","Separate the alleged objects, routes and dates from the prosecution’s legal characterisation."],
+ economics:["No reliable financial value, quantity or commercial network size is established in the public summaries used here.","Do not estimate market value or infer a wider supply network without court exhibits or financial records.","Track only public procedural milestones and official case disclosures."],
+ strategy:["The case has cross-border implications and involves Serbian criminal procedure and international cooperation.","The prosecutor’s office is the primary source for charges; independent agencies provide secondary reporting, not independent access to the full evidence.","Any geopolitical framing must be attributed and kept separate from the evidence in the criminal case."],
+ benchmark:["Compare with other trafficking indictments only after matching legal offences, evidence disclosed, procedural stage and jurisdiction.","Do not treat an indictment as equivalent to conviction or a final judicial finding."],
+ risks:["The indictment may be amended, narrowed or dismissed as proceedings continue.","Agency reports may share the same prosecutorial source; two outlets do not necessarily provide two independent evidentiary bases.","The April pipeline-related discovery may be a separate matter; do not merge cases without docket-level evidence.","Protect the presumption of innocence and avoid publishing unverified identities or allegations as established facts."],
+ conclusion:"The existence of an indictment is reported by two major news agencies, with the allegations attributed to the Subotica prosecutor. The substantive allegations remain allegations until tested in court. DIL’s status is therefore ‘indictment reported; proceedings and evidence pending’, not ‘trafficking proven’. The next verification step is the public prosecutor’s original statement and court docket, followed by defence responses and judicial decisions.",
+ visualNote:"No documentary photograph of the indictment, evidence or alleged transport has been cleared for use in this dossier. The page deliberately avoids unrelated police or weapons imagery. A source image may be added only after its origin, rights and relevance are confirmed.",
+ photos:[],
+ sources:[
+ ["Reuters · 8 December 2026","https://www.reuters.com/world/serbia-indicts-seven-smuggling-russian-explosives-drones-eu-2026-12-08/","INDEPENDENT NEWS AGENCY"],
+ ["Associated Press · 7 December 2026","https://apnews.com/article/851432c258669eabb6429a2535e3c8e0","INDEPENDENT NEWS AGENCY"],
+ ["Higher Public Prosecutor’s Office in Subotica","https://www.vjt.rs/","PRIMARY AUTHORITY · VERIFY CASE NOTICE / DOCKET"],
+ ["Serbian judiciary portal","https://www.sud.rs/","COURT RECORD DISCOVERY"],
+ ["BIRN · regional investigative reporting","https://birn.eu.com/","FOLLOW-UP / INDEPENDENT INVESTIGATION"]
+ ]
 }
+};
+const universal=$("universalDossier");
+const research=researchCases[caseId];
+if(universal&&research){
+ universal.hidden=false;
+ const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value};
+ setText("kicker",research.kicker+" · RESEARCH DOSSIER");
+ setText("title",research.title);
+ setText("deck",research.brief.slice(0,420));
+ setText("publisher","DIL Research Desk · public records attributed");
+ setText("recordStatus",research.status);
+ setText("crumbCategory",research.kicker);
+ document.title=research.title+" · DIL Research Dossier";
+ setText("udTitle",research.title);
+ setText("udSummary",research.brief);
+ setText("udMeta",[source,dateLabel,category,research.status].filter(Boolean).join(" · "));
+ setText("udStatus",research.status);
+ const claims=$("udClaims");claims.replaceChildren();
+ research.claims.forEach(([claim,state])=>{const row=document.createElement("div");row.className="ud-claim";row.textContent=claim;const label=document.createElement("small");label.textContent=state;row.append(label);claims.append(row)});
+ const timeline=$("udTimeline");timeline.replaceChildren();
+ research.timeline.forEach(([when,event])=>{const li=document.createElement("li");const strong=document.createElement("b");strong.textContent=when+" — ";li.append(strong,document.createTextNode(event));timeline.append(li)});
+ const fillList=(sectionId,items)=>{const section=$(sectionId);if(!section)return;const list=section.querySelector("ul");if(list){list.replaceChildren();items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.append(li)})}};
+ fillList("ud-technical",research.technical);fillList("ud-economics",research.economics);fillList("ud-strategy",research.strategy);fillList("ud-risks",research.risks);
+ const comparator=$("ud-benchmark");if(comparator){const p=comparator.querySelector("p");if(p)p.textContent=research.benchmark.join(" ")};
+ setText("udConclusion",research.conclusion);
+ setText("udVisual",research.visualNote);
+ const visualSection=$("ud-visual");
+ if(visualSection){
+  const old=visualSection.querySelector(".ud-gallery");if(old)old.remove();
+  const gallery=document.createElement("div");gallery.className="ud-gallery";
+  research.photos.forEach(photo=>{
+   const figure=document.createElement("figure"),img=document.createElement("img"),caption=document.createElement("figcaption"),sourceLink=document.createElement("a");
+   img.src=photo.url;img.alt=photo.alt;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+   caption.append(document.createTextNode(photo.caption+" "));
+   const credit=document.createElement("div");credit.textContent=photo.credit;caption.append(credit);
+   sourceLink.href=photo.source;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="IMAGE SOURCE / LICENCE ↗";caption.append(sourceLink);
+   figure.append(img,caption);gallery.append(figure);
+  });
+  if(research.photos.length)visualSection.append(gallery);
+ }
+ const sourceHost=$("udSources");sourceHost.replaceChildren();
+ const addCaseSource=(label,url,kind)=>{const row=document.createElement("div");row.className="ud-source";const name=document.createElement("span"),link=document.createElement("a");name.textContent=label+" · "+kind;link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN ↗";row.append(name,link);sourceHost.append(row)};
+ research.sources.forEach(row=>addCaseSource(row[0],row[1],row[2]));
+ if(sourceUrl&&!research.sources.some(row=>row[1]===sourceUrl))addCaseSource("ORIGINAL CARD SOURCE",sourceUrl,"CARD ORIGIN");
+ if(feedUrl)addCaseSource("ORIGINATING FEED",feedUrl,"INGESTION TRACE");
+ setText("bodyHeading","DIL research brief · source attribution");
+ clean.textContent=research.brief;
+ if(localNote){$("deskNote").textContent=localNote;$("deskNoteWrap").hidden=false}
+ const gate=universal.querySelector(".ud-grid > .ud-card:last-child .ud-pending");
+ if(gate)gate.textContent="HUMAN PUBLICATION AUTHORITY · EVIDENCE AND EDITORIAL SIGN-OFF REQUIRED";
+}
+
 const query=encodeURIComponent(title),sourceRows=[];
 if(sourceUrl)sourceRows.push(["ORIGINAL PUBLICATION",sourceUrl,"OPEN ORIGINAL ↗"]);
 if(feedUrl)sourceRows.push(["ORIGINATING RSS / ATOM FEED",feedUrl,"OPEN FEED ↗"]);if(imageSourceUrl)sourceRows.push(["IMAGE CREDIT / MEDIA ORIGIN",imageSourceUrl,"OPEN IMAGE SOURCE ↗"]);
