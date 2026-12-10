@@ -365,6 +365,8 @@ const researchCases={
 };
 const universal=$("universalDossier");
 const research=researchCases[caseId];
+if(universal&&caseId==="serbia-france-2026")universal.hidden=true;
+if(research&&!image&&research.photos.length){media.replaceChildren();const hero=document.createElement("img");hero.src=research.photos[0].url;hero.alt=research.photos[0].alt;hero.loading="eager";hero.decoding="async";hero.referrerPolicy="no-referrer";media.append(hero);const heroCaption=document.createElement("div");heroCaption.className="intro";heroCaption.textContent=research.photos[0].caption+" "+research.photos[0].credit;media.append(heroCaption)}
 if(universal&&research){
  universal.hidden=false;
  const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value};
