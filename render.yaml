@@ -1,0 +1,17 @@
+services:
+  - type: cron
+    name: utcua-ntp-precision-lab
+    runtime: docker
+    region: frankfurt
+    plan: 0.5c-512mb
+    schedule: "*/5 * * * *"
+    dockerContext: .
+    dockerfilePath: app/Dockerfile.utcua-probe
+    dockerCommand: node scripts/utcua-ntp-probe.mjs --once
+    envVars:
+      - key: UTC_UA_SAMPLES_PER_SERVER
+        value: "7"
+      - key: UTC_UA_SAMPLE_INTERVAL_MS
+        value: "150"
+      - key: UTC_UA_REFRESH_MS
+        value: "300000"
