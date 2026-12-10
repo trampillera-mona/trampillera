@@ -4,6 +4,9 @@ import { performance } from "node:perf_hooks";
 export const DEFAULT_UTC_UA_SERVERS = ["ntp.metrology.kharkov.ua", "ntp1.metrology.kharkov.ua"];
 const NTP_UNIX_DELTA_SECONDS = 2208988800;
 const MIN_ACCEPTED_SAMPLES = 3;
+const MAX_NETWORK_DELAY_MS = 500;
+const MAX_CROSS_SERVER_SPREAD_MS = 100;
+const MAX_UNCERTAINTY_MS = 250;
 
 function readTimestamp(buffer, offset) {
   const seconds = buffer.readUInt32BE(offset);
@@ -107,14 +110,21 @@ export function createUtcUaTimeService(options={}) {
       catch(error){errors.push(String(error?.message||error).slice(0,240));}
       if(i<samplesPerServer-1&&sampleIntervalMs)await new Promise(r=>setTimeout(r,sampleIntervalMs));
     }
-    const filtered=filterNtpSamples(samples),accepted=filtered.accepted;
+    const filtered=filterNtpSamples(samples);
+    const measuredDelay=median(filtered.accepted.map(s=>s.delayMs));
+    const excessiveDelay=measuredDelay!==null&&measuredDelay>MAX_NETWORK_DELAY_MS;
+    const accepted=excessiveDelay?[]:filtered.accepted;
+    const sampleCount=samples.length+errors.length;
     const strata=accepted.map(s=>s.stratum).filter(Number.isFinite);
     return {host,status:accepted.length>=MIN_ACCEPTED_SAMPLES?"OK":"DEGRADED",
+      reason:excessiveDelay?(`Median network delay ${Math.round(measuredDelay)}ms exceeds ${MAX_NETWORK_DELAY_MS}ms`):null,
       stratum:strata.length?Math.round(median(strata)):null,
-      sampleCount:samples.length+errors.length,acceptedSamples:accepted.length,
-      rejectedSamples:filtered.rejected+errors.length,offsetMs:filtered.medianOffsetMs,
-      delayMs:median(accepted.map(s=>s.delayMs)),roundTripMs:median(accepted.map(s=>s.roundTripMs)),
-      jitterMs:filtered.jitterMs,errors:errors.slice(0,3)};
+      sampleCount,acceptedSamples:accepted.length,
+      rejectedSamples:excessiveDelay?sampleCount:filtered.rejected+errors.length,
+      offsetMs:accepted.length?median(accepted.map(s=>s.offsetMs)):null,
+      delayMs:excessiveDelay?measuredDelay:median(accepted.map(s=>s.delayMs)),
+      roundTripMs:median(accepted.map(s=>s.roundTripMs)),
+      jitterMs:accepted.length?filtered.jitterMs:null,errors:errors.slice(0,3)};
   }
 
   async function refresh() {
@@ -127,15 +137,27 @@ export function createUtcUaTimeService(options={}) {
       const accepted=good.reduce((n,s)=>n+s.acceptedSamples,0);
       const rejected=results.reduce((n,s)=>n+s.rejectedSamples,0);
       const sampleCount=results.reduce((n,s)=>n+s.sampleCount,0);
-      if(good.length&&accepted>=MIN_ACCEPTED_SAMPLES){
+      const uncertaintyMs=Math.ceil((delay||0)/2+jitter+crossSpread);
+      const sourcesAgree=good.length<2||crossSpread<=MAX_CROSS_SERVER_SPREAD_MS;
+      const preciseEnough=uncertaintyMs<=MAX_UNCERTAINTY_MS;
+      if(good.length&&accepted>=MIN_ACCEPTED_SAMPLES&&sourcesAgree&&preciseEnough){
         state={status:"SYNCHRONIZED",authority:"UTC(UA)",service:"Ukrainian Service of Unified Time and Reference Frequencies",
           servers:results,offsetMs:Math.round(center*1000)/1000,delayMs:delay===null?null:Math.round(delay*1000)/1000,
           jitterMs:Math.round(Math.max(jitter,crossSpread)*1000)/1000,
-          uncertaintyMs:Math.ceil((delay||0)/2+jitter+crossSpread),
-          sampleCount,acceptedSamples:accepted,rejectedSamples:rejected,checkedAt,lastSuccessfulSyncAt:checkedAt,reason:null};
+          uncertaintyMs,sampleCount,acceptedSamples:accepted,rejectedSamples:rejected,
+          checkedAt,lastSuccessfulSyncAt:checkedAt,reason:null};
       }else{
-        state={...state,status:"DEGRADED",servers:results,sampleCount,acceptedSamples:accepted,rejectedSamples:rejected,checkedAt,
-          reason:"Fewer than three valid NTP samples were accepted; host system time remains the fallback."};
+        const reason=!good.length
+          ?"No UTC(UA) server passed the sample and network-delay checks."
+          :!sourcesAgree
+            ?`UTC(UA) sources disagree by ${Math.round(crossSpread)}ms; host system time remains the fallback.`
+            :!preciseEnough
+              ?`Estimated uncertainty ${uncertaintyMs}ms exceeds the ${MAX_UNCERTAINTY_MS}ms acceptance limit; host system time remains the fallback.`
+              :"Fewer than three valid NTP samples were accepted; host system time remains the fallback.";
+        state={status:"DEGRADED",authority:"UTC(UA)",service:"Ukrainian Service of Unified Time and Reference Frequencies",
+          servers:results,offsetMs:null,delayMs:delay,jitterMs:jitter,uncertaintyMs,
+          sampleCount,acceptedSamples:accepted,rejectedSamples:rejected,checkedAt,
+          lastSuccessfulSyncAt:state.lastSuccessfulSyncAt,reason};
       }
       return getStatus();
     })().finally(()=>{refreshPromise=null;});
