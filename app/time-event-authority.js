@@ -92,9 +92,18 @@ export function createTimeEventAuthority({ pool, utcUaTime, instanceId = `pid-${
       pool.query("SELECT COUNT(*)::int AS total,MAX(occurred_at) AS latest_event_at FROM time_authority_events")
     ]);
     const time = utcUaTime.getStatus();
+    const now = Date.now();
+    const heartbeatHealthy = heartbeats.rows.length > 0 && heartbeats.rows.every(row =>
+      row.status === "ONLINE" && Number.isFinite(new Date(row.last_seen_at).getTime()) &&
+      now - new Date(row.last_seen_at).getTime() <= 120000
+    );
+    const timerHealthy = timers.rows.filter(row => row.status === "ACTIVE").every(row =>
+      !row.last_result || !row.last_result.error
+    );
+    const operational = time.status === "SYNCHRONIZED" && heartbeatHealthy && timerHealthy;
     return {
       authority: "TRAMPILLERA TIME & EVENT AUTHORITY",
-      status: time.status === "SYNCHRONIZED" ? "OPERATIONAL" : "DEGRADED",
+      status: operational ? "OPERATIONAL" : "DEGRADED",
       timeAuthority: time,
       timers: timers.rows,
       heartbeats: heartbeats.rows,
