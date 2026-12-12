@@ -78,7 +78,7 @@ body.light{color-scheme:light;--bg:#e7ecef;--bg2:#d8e0e4;--panel:rgba(255,255,25
   <select id="regionFilter" aria-label="Filter by region"><option value="" data-i18n="allRegions">All regions</option><option value="southern-serbia">Southern Serbia</option><option value="kosovo-metohija">Kosovo & Metohija</option><option value="serbia">Serbia</option><option value="western-balkans">Western Balkans</option><option value="bosnia-herzegovina">Bosnia & Herzegovina</option><option value="montenegro">Montenegro</option><option value="albania">Albania</option><option value="north-macedonia">North Macedonia</option><option value="croatia">Croatia</option><option value="slovenia">Slovenia</option><option value="bulgaria">Bulgaria</option><option value="romania">Romania</option><option value="greece">Greece</option><option value="turkey">European Turkey</option></select>
   <select id="countryFilter" aria-label="Filter by country"><option value="">ALL COUNTRIES</option><option value="RS">SERBIA</option><option value="XK">KOSOVO & METOHIJA</option><option value="BA">BOSNIA & HERZEGOVINA</option><option value="ME">MONTENEGRO</option><option value="HR">CROATIA</option><option value="AL">ALBANIA</option><option value="MK">NORTH MACEDONIA</option><option value="SI">SLOVENIA</option><option value="BG">BULGARIA</option><option value="RO">ROMANIA</option><option value="WB">WESTERN BALKANS</option><option value="GR">GREECE</option><option value="TR">EUROPEAN TURKEY</option></select>
   <select id="languageFilter" aria-label="Filter by original language"><option value="">ALL ORIGINAL LANGUAGES</option><option value="sr-Cyrl">SERBIAN · CYRILLIC</option><option value="sr-Latn">SERBIAN · LATIN</option><option value="sq">ALBANIAN</option><option value="bs">BOSNIAN</option><option value="hr">CROATIAN</option><option value="cnr">MONTENEGRIN</option><option value="mk">MACEDONIAN</option><option value="sl">SLOVENIAN</option><option value="bg">BULGARIAN</option><option value="ro">ROMANIAN</option><option value="el">GREEK</option><option value="tr">TURKISH</option><option value="en">ENGLISH</option></select>
-  <select id="topicFilter" aria-label="Filter by topic"><option value="" data-i18n="allTopics">All topics</option><option value="defence">Defence industry</option><option value="energy">Energy</option><option value="industry">Industry & manufacturing</option><option value="infrastructure">Infrastructure & transport</option><option value="politics">Politics & diplomacy</option><option value="security">Security & stability</option><option value="technology">Technology & innovation</option><option value="economy">Economy & markets</option><option value="society">Society & people</option><option value="science">Science & research</option></select>
+  <select id="topicFilter" aria-label="Filter by topic"><option value="" data-i18n="allTopics">All topics</option><option value="defence">Defence industry</option><option value="energy">Energy</option><option value="industry">Industry & manufacturing</option><option value="industrial-safety">Industrial safety & incidents</option><option value="infrastructure">Infrastructure & transport</option><option value="politics">Politics & diplomacy</option><option value="security">Security & stability</option><option value="technology">Technology & innovation</option><option value="economy">Economy & markets</option><option value="society">Society & people</option><option value="science">Science & research</option></select>
   <button class="tool" id="refreshNews" type="button" data-i18n="refresh">REFRESH</button>
  </div>
  <p class="kicker" style="margin:10px 0 14px">LOCAL IMPACT FIRST · COUNTRY-SPECIFIC CONTEXT · ORIGINAL LANGUAGE PRESERVED · NO AUTOMATIC TRANSLATION</p>
@@ -260,10 +260,17 @@ async function translateUnmappedUi(lang){
 
 function normalize(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 const regionAliases={"southern-serbia":["southern-serbia","south-serbia","pčinja","pcinja","vranje","nis","leskovac"],"kosovo-metohija":["kosovo-metohija","kosovo","metohija"],"serbia":["serbia","srbij"],"western-balkans":["western-balkans","west-balkans","balkans","regional"],"bosnia-herzegovina":["bosnia-herzegovina","bosnia-and-herzegovina","bosnia","herzegovina"],"montenegro":["montenegro","crna-gora"],"albania":["albania","shqiperia"],"north-macedonia":["north-macedonia","macedonia"],"croatia":["croatia","hrvatska"],"slovenia":["slovenia","slovenija"],"bulgaria":["bulgaria","balgaria"],"romania":["romania"],"greece":["greece","hellas"],"turkey":["turkey","turkiye","european-turkey"]};
-const topicAliases={defence:["defence","defense","military","security-industry","arms"],energy:["energy","power","electricity","gas","renewable"],industry:["industry","manufacturing","production","factory"],infrastructure:["infrastructure","transport","rail","road","port","logistics"],politics:["politics","diplomacy","government","parliament"],security:["security","stability","border","peacekeeping"],technology:["technology","innovation","robotics","artificial-intelligence","digital"],economy:["economy","markets","trade","investment","finance"],society:["society","people","education","demography"],science:["science","research","university"]};
+const topicAliases={defence:["defence","defense","military","security-industry","arms"],energy:["energy","power","electricity","gas","renewable"],industry:["industry","manufacturing","production","factory"],infrastructure:["infrastructure","transport","rail","road","port","logistics"],politics:["politics","diplomacy","government","parliament"],security:["security","stability","border","peacekeeping"],technology:["technology","innovation","robotics","artificial-intelligence","digital"],economy:["economy","markets","trade","investment","finance"],society:["society","people","education","demography"],science:["science","research","university"],"industrial-safety":["industrial-safety","industrial-accident","emergency","incident"]};
 function valuesOf(value){if(Array.isArray(value))return value.map(String);if(typeof value==="string")return value.split(/[,;|]/).map(x=>x.trim()).filter(Boolean);return []}
 function itemRegions(item){return valuesOf(item.region_tags).map(normalize).concat([normalize(item.category),normalize(item.region_name),normalize(item.country_code)]).filter(Boolean)}
-function itemTopics(item){return [normalize(item.category),...valuesOf(item.tags).map(normalize)].filter(Boolean)}
+function itemTopics(item){
+ const base=[normalize(item.category),...valuesOf(item.tags).map(normalize)].filter(Boolean);
+ const textValue=normalize([item.title,item.summary,item.source_name].join(" "));
+ if(/explosion|blast|industrial accident|factory fire|plant fire|chemical incident|industrial incident|evacuat|workplace accident/.test(textValue))base.push("industrial-safety");
+ if(/defen[cs]e|military|armed forces|munitions|explosives|defence industry|defense industry/.test(textValue))base.push("defence");
+ if(/industry|industrial|factory|plant|manufactur|production|chemical works/.test(textValue))base.push("industry");
+ return [...new Set(base)];
+}
 function matchesAlias(values,aliases){return aliases.some(alias=>values.some(value=>value===normalize(alias)||value.includes(normalize(alias))))}
 function filteredItems(){const q=normalize($("searchNews").value);return allItems.filter(item=>{const regions=itemRegions(item),topics=itemTopics(item),hay=normalize([item.title,item.summary,item.source_name,item.category,...valuesOf(item.region_tags)].join(" "));const regionOk=!selectedRegion||matchesAlias(regions,regionAliases[selectedRegion]||[selectedRegion]);const topicOk=!selectedTopic||matchesAlias(topics,topicAliases[selectedTopic]||[selectedTopic]);const countryOk=!selectedCountry||String(item.country_code||"")===selectedCountry;const languageOk=!selectedSourceLanguage||String(item.language_code||"")===selectedSourceLanguage;return regionOk&&topicOk&&countryOk&&languageOk&&(!q||hay.includes(q))})}
 function safeUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"#"}catch{return "#"}}
@@ -277,15 +284,26 @@ async function loadNews(){
  // Keep curated starter dossiers visible while live feeds refresh.
  try{
   const options={method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"};
-  const [publishedResponse,monitorResponse]=await Promise.all([
+  const [publishedResponse,monitorItems]=await Promise.all([
    fetch(API_URL,options),
-   fetch("https://trampillera.onrender.com/api/v1/news/monitor?region=balkans&limit=50",options)
+   (async()=>{
+    const collected=[];
+    try{
+     for(let offset=0;offset<1000;offset+=50){
+      const response=await fetch("https://trampillera.onrender.com/api/v1/news/monitor?region=balkans&limit=50&offset="+offset,options);
+      if(!response.ok)break;
+      const payload=await response.json();
+      const page=Array.isArray(payload.items)?payload.items:[];
+      collected.push(...page);
+      if(page.length<50)break;
+     }
+    }catch(error){console.warn("Regional monitoring feed pagination interrupted",error)}
+    return collected;
+   })()
   ]);
-  if(!publishedResponse.ok&&!monitorResponse.ok)throw new Error("Both newsroom feeds unavailable");
-  const publishedPayload=publishedResponse.ok?await publishedResponse.json():{items:[]};
-  const monitorPayload=monitorResponse.ok?await monitorResponse.json():{items:[]};
+  if(!publishedResponse.ok)throw new Error("Published newsroom feed unavailable");
+  const publishedPayload=await publishedResponse.json();
   const publishedItems=Array.isArray(publishedPayload.items)?publishedPayload.items:[];
-  const monitorItems=Array.isArray(monitorPayload.items)?monitorPayload.items:[];
   const seen=new Set();
   const merged=[...publishedItems,...monitorItems].filter(item=>{
    const key=String(item.id||item.original_url||item.title||"");
