@@ -1,0 +1,140 @@
+{
+  "apiVersion": "trampillera.io/ministry-os/v1",
+  "kind": "MinistryOperatingProfile",
+  "metadata": {
+    "name": "TRAMPILLERA MINISTRY OS",
+    "version": "1.0.0",
+    "status": "PROPOSED_FOR_OPERATOR_REVIEW",
+    "auditedAt": "2026-12-12",
+    "owner": "TRAMPILLERA Platform Governance"
+  },
+  "authority": {
+    "operatorRole": "PLATFORM_OWNER",
+    "humanFinalAuthority": true,
+    "ministerCoreKey": "jarviser.coordination",
+    "ministerRole": "MINISTER_AND_CHIEF_ORCHESTRATOR",
+    "ministerMaySelfEscalatePrivileges": false,
+    "ministerMayApproveOwnConsequentialActions": false
+  },
+  "operatingMode": "SIMULATION_ONLY",
+  "orchestrator": {
+    "coreKey": "jarviser.coordination",
+    "logicalPlanes": [
+      "GOVERNANCE",
+      "ORCHESTRATION"
+    ],
+    "governanceResponsibilities": [
+      "mandate_check",
+      "capability_policy_evaluation",
+      "delegation_scope_check",
+      "approval_gate_enforcement",
+      "ministerial_decision_journaling"
+    ],
+    "orchestrationResponsibilities": [
+      "intent_decomposition",
+      "department_routing",
+      "task_prioritization",
+      "dependency_tracking",
+      "handoff_acknowledgement",
+      "deadline_and_lease_monitoring",
+      "result_collection",
+      "independent_review_routing"
+    ]
+  },
+  "execution": {
+    "dispatchMode": "ON_DEMAND",
+    "workerEnabled": false,
+    "externalSideEffects": false,
+    "maxConcurrentJobs": 2,
+    "maxAttempts": 2,
+    "maxRuntimeSeconds": 300,
+    "retryOnlyIdempotentTasks": true,
+    "allowedCapabilities": [
+      "read_project_context",
+      "analyze_text",
+      "draft_text",
+      "validate_structure"
+    ],
+    "unavailableProviderBehavior": "REPORT_UNAVAILABLE_NO_FABRICATED_RESULT",
+    "completionRequiresEvidence": true,
+    "completionRequiresIndependentReview": true
+  },
+  "queue": {
+    "preferredBackend": "EXISTING_POSTGRESQL",
+    "candidateTaskTable": "jarviser_tasks",
+    "candidateEventTable": "jarviser_events",
+    "durableQueueImplementation": "NOT_ENABLED",
+    "leaseFieldsAvailable": [
+      "available_at",
+      "lease_owner",
+      "lease_expires_at",
+      "attempt_count",
+      "max_attempts"
+    ],
+    "redisRequiredAtLaunch": false,
+    "pilotInMemoryQueueIsProductionEligible": false
+  },
+  "registry": {
+    "organizationalUnitsTable": "ministry_units",
+    "roleQueuesTable": "ministry_role_queues",
+    "staffAssignmentsTable": "ministry_staff_role_assignments",
+    "workOrdersTable": "ministry_work_orders",
+    "workOrderEventsTable": "ministry_work_order_events",
+    "agentRegistryTable": "jarviser_agents",
+    "federatedCoreRegistryTable": "federated_core_registry",
+    "runtimeInstancesTable": "federated_core_instances",
+    "runtimeHeartbeatsTable": "federated_core_runtime_heartbeats",
+    "registerOnlyVerifiedIdentities": true,
+    "neverInventStaffOrAgentIdentities": true,
+    "staticManifestsMayNotActivateCores": true
+  },
+  "audit": {
+    "applicationOwnsItsOperationalJournal": true,
+    "ministerOwnsSeparateDecisionJournal": true,
+    "sourceJournalsAreNeverSilentlyRewritten": true,
+    "crossApplicationCorrelationRequired": true,
+    "canonicalTimestamp": "UTC",
+    "retainOriginTimezone": true,
+    "minimumEvidenceFields": [
+      "event_id",
+      "application_id",
+      "event_time_utc",
+      "recorded_at_utc",
+      "actor_id",
+      "actor_type",
+      "action",
+      "entity_ref",
+      "outcome",
+      "correlation_id",
+      "evidence_refs"
+    ],
+    "unverifiedIsNotFalse": true,
+    "missingEvidenceIsNotSuccess": true
+  },
+  "approvalGates": {
+    "productionDeployment": "HUMAN_APPROVAL_REQUIRED",
+    "publication": "HUMAN_APPROVAL_REQUIRED",
+    "externalMessages": "HUMAN_APPROVAL_REQUIRED",
+    "financialTransactions": "HUMAN_APPROVAL_REQUIRED",
+    "credentialOrPermissionChanges": "HUMAN_APPROVAL_REQUIRED",
+    "dataDeletion": "HUMAN_APPROVAL_REQUIRED",
+    "organizationalSanctions": "HUMAN_APPROVAL_REQUIRED",
+    "coreActivationOrRetirement": "HUMAN_APPROVAL_REQUIRED"
+  },
+  "costPolicy": {
+    "preferExistingInfrastructure": true,
+    "preferOnDemandExecution": true,
+    "noAlwaysOnAgentFleetAtLaunch": true,
+    "noNewPaidProviderWithoutOperatorApproval": true,
+    "noNewRedisUntilMeasuredNeed": true,
+    "scaleOnlyAfterMeasuredQueueBacklogOrLatency": true
+  },
+  "rollout": {
+    "phase1": "PROFILE_AND_GOVERNANCE_REVIEW",
+    "phase2": "READ_ONLY_REGISTRY_AND_HEALTH_ADAPTERS",
+    "phase3": "POSTGRESQL_DURABLE_TASK_QUEUE",
+    "phase4": "ONE_CONTROLLED_WORKER_IN_SIMULATION",
+    "phase5": "INDEPENDENT_AUDIT_AND_RECOVERY_TESTS",
+    "phase6": "LIMITED_LIVE_CAPABILITIES_AFTER_SEPARATE_APPROVAL"
+  }
+}
