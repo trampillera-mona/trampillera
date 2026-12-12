@@ -1070,6 +1070,10 @@
         <span id="u-utc" class="ur-muted">UTC —</span><span class="ur-muted">·</span>
         <span id="system-status" class="ur-live"><span data-i18n="connecting">trampillera.com UNIFIED OS</span></span><span class="ur-muted">SOLAR <b id="solar-phase-label" style="color:#f6c66c">DAYLIGHT</b></span>
         <span class="ur-muted">VISITORS <b id="visitor-counter-value" style="color:#e2e8f0">—</b></span>
+        <div class="tp-era-clocks" role="group" aria-label="TRAMPILLERA synchronized time displays">
+          <div class="tp-era-clock tp-real-clock"><span class="tp-clock-label">REAL TIME</span><strong id="tp-real-clock">--:--:--</strong><span id="tp-real-date">—</span></div>
+          <div class="tp-era-clock tp-corporate-clock"><span class="tp-clock-label">CORPORATE TIME</span><strong id="tp-corporate-clock">--:--:--</strong><span id="tp-corporate-date">—</span></div>
+        </div>
       </div>
       <div class="ur-telemetry-right">
         <label for="global-lang" class="sr-only">Language</label>
@@ -5924,6 +5928,50 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
   img.addEventListener('error',()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='1';img.src=fallback});
   if(img.complete&&img.naturalWidth===0&&!img.dataset.fallbackApplied){img.dataset.fallbackApplied='1';img.src=fallback}
  });
+})();
+</script>
+
+<style id="tp-era-clock-styles">
+.tp-era-clocks{display:inline-flex;align-items:stretch;gap:6px;margin-left:8px}
+.tp-era-clock{display:grid;grid-template-columns:auto;gap:1px;min-width:118px;padding:4px 8px;border:1px solid rgba(0,200,215,.28);border-radius:4px;background:rgba(4,12,20,.72);font:9px/1.25 'JetBrains Mono',monospace;letter-spacing:.035em;white-space:nowrap}
+.tp-era-clock .tp-clock-label{font-size:8px;letter-spacing:.13em;color:#8fa9b9}
+.tp-era-clock strong{font-size:14px;line-height:1.25;color:#e9f8ff;font-variant-numeric:tabular-nums}
+.tp-era-clock>span:last-child{font-size:8px;color:#9aafbd}
+.tp-corporate-clock{border-color:rgba(154,124,255,.4)}
+.tp-corporate-clock strong{color:#c9baff}
+@media(max-width:760px){.tp-era-clocks{width:100%;margin:5px 0 0;gap:5px}.tp-era-clock{flex:1;min-width:0}.tp-era-clock strong{font-size:13px}.ur-telemetry-left{align-items:stretch}}
+@media(max-width:390px){.tp-era-clock{padding:4px 6px}.tp-era-clock .tp-clock-label{font-size:7px}.tp-era-clock>span:last-child{font-size:7px}}
+</style>
+<script id="tp-era-clock-runtime">
+(()=>{
+ const startEpoch=Date.parse('2026-12-11T23:00:00.000Z'); // 12 Dec 2026, 00:00:00 Europe/Belgrade
+ const zone='Europe/Belgrade', realTime=document.getElementById('tp-real-clock'),realDate=document.getElementById('tp-real-date');
+ const corpTime=document.getElementById('tp-corporate-clock'),corpDate=document.getElementById('tp-corporate-date');
+ if(!realTime||!realDate||!corpTime||!corpDate)return;
+ let anchorEpoch=Date.now(),anchorMono=performance.now(),syncState='HOST FALLBACK';
+ const fmtTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const corporateBase=new Date(0);corporateBase.setUTCFullYear(1,0,1);corporateBase.setUTCHours(0,0,0,0);
+ const pad=n=>String(n).padStart(2,'0');
+ function render(){
+  const epoch=anchorEpoch+(performance.now()-anchorMono),real=new Date(epoch);
+  realTime.textContent=fmtTime.format(real);realDate.textContent=fmtDate.format(real)+' · CET/CEST';
+  const elapsed=Math.max(0,epoch-startEpoch),corporate=new Date(corporateBase.getTime()+elapsed);
+  corpTime.textContent=fmtTime.format(corporate);
+  corpDate.textContent=fmtDate.formatToParts(corporate).find(p=>p.type==='weekday')?.value+' · '+pad(corporate.getUTCDate())+'.'+pad(corporate.getUTCMonth()+1)+'.'+String(corporate.getUTCFullYear()).padStart(4,'0');
+  realTime.title='Synchronized reference: '+syncState;corpTime.title='Corporate era began 12.12.2026 00:00:00 Europe/Belgrade';
+ }
+ async function sync(){
+  try{
+   const response=await fetch('/api/time/v1/authority',{cache:'no-store',credentials:'same-origin'});
+   if(!response.ok)throw new Error('Time authority HTTP '+response.status);
+   const data=await response.json(),epoch=Number(data?.timeAuthority?.epochMs);
+   if(!Number.isFinite(epoch))throw new Error('Time authority epoch unavailable');
+   anchorEpoch=epoch;anchorMono=performance.now();syncState=data.timeAuthority.status==='SYNCHRONIZED'?'UTC(UA) NTP':'HOST SYSTEM FALLBACK';
+  }catch(error){syncState='LOCAL CLOCK FALLBACK';}
+  render();
+ }
+ render();sync();setInterval(render,250);setInterval(sync,60000);
 })();
 </script>
 
