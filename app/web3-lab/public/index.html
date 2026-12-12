@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d14"><title>TRAMPILLERA · WEB3 LAB</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#101a27;--panel2:#142232;--line:#23394b;--text:#e7f0f6;--muted:#8ea4b5;--cyan:#58d8e8;--amber:#f0b86a;--green:#70d7a0;--violet:#b4a0ff;--red:#f08a8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#17344a 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,sans-serif}button{font:inherit;cursor:pointer}.shell{max-width:1440px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font:700 13px ui-monospace,monospace;letter-spacing:.15em;color:var(--cyan)}.sub{color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.14em;margin-top:5px}.status{display:flex;align-items:center;gap:8px;color:var(--amber);font:10px ui-monospace,monospace;border:1px solid #725633;padding:8px 11px;border-radius:4px}.dot{width:7px;height:7px;background:var(--amber);border-radius:50%}.hero{padding:30px 0 24px;display:flex;justify-content:space-between;gap:22px;align-items:end}.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.18em}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.06;margin:10px 0}.hero p{color:var(--muted);max-width:700px;margin:0}.pill{font:10px ui-monospace,monospace;border:1px solid var(--line);padding:7px 10px;color:var(--muted);white-space:nowrap}.nav{display:flex;gap:6px;overflow:auto;padding:8px 0 16px;border-bottom:1px solid var(--line)}.nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:4px;font:10px ui-monospace,monospace;letter-spacing:.06em}.nav button.active,.nav button:hover{border-color:#326274;color:var(--cyan);background:#102431}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric,.panel{background:linear-gradient(145deg,rgba(18,31,45,.96),rgba(12,21,32,.96));border:1px solid var(--line);border-radius:7px}.metric{padding:15px}.metric small,.kicker{display:block;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.metric strong{display:block;font-size:24px;margin:7px 0 2px}.metric em{font-style:normal;color:var(--green);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:14px}.panel{padding:18px;margin-bottom:14px}.panel h2{font-size:15px;margin:0 0 5px}.desc{color:var(--muted);font-size:12px;margin:0 0 15px}.rows{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px;border:1px solid #1e3344;border-radius:5px;background:#0d1722}.item b{font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{font:9px ui-monospace,monospace;color:var(--cyan);border:1px solid #285466;border-radius:3px;padding:5px 7px;white-space:nowrap}.tag.amber{color:var(--amber);border-color:#725633}.tag.green{color:var(--green);border-color:#315f4b}.tag.violet{color:var(--violet);border-color:#55477c}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{padding:13px;border:1px solid #1e3344;border-radius:5px;background:#0d1722}.tile b{display:block;font-size:12px;margin:6px 0}.tile p{font-size:11px;color:var(--muted);margin:0}.action{border:1px solid #326274;background:#102431;color:var(--cyan);padding:9px 12px;border-radius:4px;font:10px ui-monospace,monospace}.action:hover{background:#16394a}.action:disabled{opacity:.4;cursor:not-allowed}.notice{padding:12px;border-left:2px solid var(--amber);background:#211b12;color:#d9c19b;font-size:11px;margin-top:12px}.hidden{display:none!important}.bar{height:6px;background:#1a2c3b;border-radius:8px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--cyan);width:72%}.foot{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font:10px ui-monospace,monospace;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{display:block}.pill{display:inline-block;margin-top:14px}.grid3{grid-template-columns:1fr}}@media(max-width:440px){.shell{padding:16px}.top{align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:11px}.metric strong{font-size:20px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div><div class="brand">TRAMPILLERA / FEDERATED ENGINE ECOSYSTEM</div><div class="sub">EXPERIMENTAL TECHNOLOGY MODULE · WEB3 LAB 0.1</div></div><div class="status"><span class="dot"></span> ISOLATED SANDBOX · SIMULATION ONLY</div></header>
+<section class="hero"><div><div class="eyebrow">DIGITAL OWNERSHIP / TRUST / VERIFIABLE SYSTEMS</div><h1>WEB3 <span style="color:var(--cyan)">LAB</span></h1><p>A controlled workspace to examine blockchain infrastructure, digital identity, tokenized assets and decentralized governance — without connecting wallets or moving funds.</p></div><div class="pill">NO MAINNET CONNECTION</div></section>
+<nav class="nav" aria-label="Module sections">
+<button class="active" data-tab="overview">OVERVIEW</button><button data-tab="networks">NETWORKS</button><button data-tab="identity">IDENTITY</button><button data-tab="assets">TOKENIZED ASSETS</button><button data-tab="contracts">SMART CONTRACTS</button><button data-tab="governance">DAO / GOVERNANCE</button><button data-tab="security">SECURITY & EVIDENCE</button>
+</nav>
+<section id="overview" class="tab">
+<div class="metrics">
+<div class="metric"><small>NETWORKS IN CATALOG</small><strong>04</strong><em>Reference profiles</em></div>
+<div class="metric"><small>CONNECTORS</small><strong>00</strong><em style="color:var(--amber)">None connected</em></div>
+<div class="metric"><small>LIVE TRANSACTIONS</small><strong>00</strong><em>Sandbox is read-only</em></div>
+<div class="metric"><small>RISK GATE</small><strong>ON</strong><em>Human approval required</em></div>
+</div>
+<div class="layout"><div>
+<article class="panel"><h2>Architecture map</h2><p class="desc">Web3 is an optional capability layer — not the foundation of TRAMPILLERA.</p><div class="grid3">
+<div class="tile"><span class="tag">IDENTITY</span><b>Who is acting?</b><p>Credentials, claims, reputation and access rights.</p></div>
+<div class="tile"><span class="tag">OWNERSHIP</span><b>What is owned?</b><p>Asset records, provenance, licenses and memberships.</p></div>
+<div class="tile"><span class="tag">EXECUTION</span><b>What happened?</b><p>Contract rules, signed actions and audit evidence.</p></div>
+</div></article>
+<article class="panel"><h2>Integration boundaries</h2><p class="desc">Proposed responsibilities across the existing ecosystem.</p><div class="rows">
+<div class="item"><div><b>JARVISER</b><small>Orchestration, permissions, approval gates</small></div><span class="tag green">GOVERNANCE</span></div>
+<div class="item"><div><b>RIMA</b><small>Research, protocol analysis, risk intelligence</small></div><span class="tag violet">INTELLIGENCE</span></div>
+<div class="item"><div><b>OLAMAQ</b><small>Compute and isolated execution environment</small></div><span class="tag">EXECUTION LAYER</span></div>
+<div class="item"><div><b>TRAMPILLERA MEDIA / BADA LAND</b><small>Content provenance, membership and community credentials</small></div><span class="tag amber">APPLICATIONS</span></div>
+</div></article>
+</div><aside>
+<article class="panel"><h2>Sandbox controls</h2><p class="desc">All actions below are local demonstrations.</p><div class="rows">
+<div class="item"><div><b>Wallet connection</b><small>Not available in this preview</small></div><span class="tag amber">DISABLED</span></div>
+<div class="item"><div><b>Network writes</b><small>No signing or broadcasting</small></div><span class="tag amber">BLOCKED</span></div>
+<div class="item"><div><b>External APIs</b><small>No provider credentials configured</small></div><span class="tag">OFFLINE</span></div>
+</div><div class="notice">Illustrative figures and protocol descriptions only. Nothing here proves ownership, legal title, identity or a live network state.</div></article>
+<article class="panel"><h2>Readiness checklist</h2><div class="rows">
+<div class="item"><b>Threat model</b><span class="tag green">DRAFTED</span></div><div class="item"><b>Protocol selection</b><span class="tag amber">NOT STARTED</span></div><div class="item"><b>Legal review</b><span class="tag amber">REQUIRED</span></div><div class="item"><b>Human approval policy</b><span class="tag green">REQUIRED</span></div>
+</div></article></aside></div></section>
+<section id="networks" class="tab hidden"><article class="panel"><h2>Network catalogue</h2><p class="desc">Reference overview. No RPC endpoints are configured and no live chain status is being claimed.</p><div class="rows">
+<div class="item"><div><b>Ethereum</b><small>General-purpose smart contracts · broad ecosystem</small></div><span class="tag">REFERENCE</span></div>
+<div class="item"><div><b>Polygon</b><small>EVM-compatible scaling ecosystem</small></div><span class="tag">REFERENCE</span></div>
+<div class="item"><div><b>Solana</b><small>High-throughput smart-contract platform</small></div><span class="tag">REFERENCE</span></div>
+<div class="item"><div><b>Hyperledger Fabric</b><small>Permissioned ledger framework for consortium use</small></div><span class="tag">REFERENCE</span></div>
+</div></article></section>
+<section id="identity" class="tab hidden"><article class="panel"><h2>Decentralized identity & credentials</h2><p class="desc">A possible identity architecture based on verifiable credentials. It does not replace KYC, legal identity checks or account security.</p><div class="grid3"><div class="tile"><span class="tag">DID</span><b>Decentralized identifier</b><p>An identifier controlled through cryptographic keys or a supported method.</p></div><div class="tile"><span class="tag">VC</span><b>Verifiable credential</b><p>A signed claim issued by a trusted issuer and checked by a verifier.</p></div><div class="tile"><span class="tag">ZK</span><b>Zero-knowledge proof</b><p>Prove selected facts without disclosing all underlying information.</p></div></div><div class="notice">Identity design must minimize personal data and support revocation, recovery and lawful dispute handling.</div></article></section>
+<section id="assets" class="tab hidden"><article class="panel"><h2>Tokenized asset design desk</h2><p class="desc">Explore where a token may represent a record or contractual right. Tokenization alone does not create legal ownership.</p><div class="rows">
+<div class="item"><div><b>Real estate record</b><small>Document provenance, title references, verified parties</small></div><span class="tag violet">LUXIMMO</span></div>
+<div class="item"><div><b>Film distribution license</b><small>Territory, term, rights holder and permitted use</small></div><span class="tag violet">NAZA CINEMA</span></div>
+<div class="item"><div><b>Membership credential</b><small>Tier, privileges, expiry and revocation</small></div><span class="tag violet">BADA LAND</span></div>
+<div class="item"><div><b>Media provenance</b><small>Creator attribution, timestamps and content hashes</small></div><span class="tag violet">MEDIA</span></div>
+</div><div class="notice">Before any asset token pilot: establish the legal wrapper, issuer authority, custody model, redemption rights and jurisdiction.</div></article></section>
+<section id="contracts" class="tab hidden"><article class="panel"><h2>Smart-contract lifecycle</h2><p class="desc">A safe workflow from specification to monitoring.</p><div class="rows">
+<div class="item"><div><b>01 · Specification</b><small>Define parties, states, conditions and failure paths</small></div><span class="tag green">DESIGN</span></div>
+<div class="item"><div><b>02 · Independent review</b><small>Threat modelling, tests and external audit</small></div><span class="tag">VERIFY</span></div>
+<div class="item"><div><b>03 · Test environment</b><small>Testnet or local chain, never production funds</small></div><span class="tag">TEST</span></div>
+<div class="item"><div><b>04 · Human authorization</b><small>Named approver, evidence and rollback/incident plan</small></div><span class="tag amber">GATE</span></div>
+<div class="item"><div><b>05 · Deployment & monitoring</b><small>Only after legal, security and operational sign-off</small></div><span class="tag amber">NOT ENABLED</span></div>
+</div></article></section>
+<section id="governance" class="tab hidden"><article class="panel"><h2>DAO governance model</h2><p class="desc">Demonstration of a proposal workflow. No voting power or real governance is active.</p><div class="item"><div><b>Proposal WEB3-001</b><small>Evaluate verifiable membership credentials for BADA LAND</small></div><span class="tag amber">DRAFT / NOT A VOTE</span></div><div style="margin-top:15px"><div class="kicker">Illustrative proposal progress</div><div class="bar"><span></span></div><p class="desc" style="margin-top:8px">72% is a visual placeholder, not a vote result or community measurement.</p><button class="action" disabled>CAST VOTE · DISABLED IN SANDBOX</button></div></article></section>
+<section id="security" class="tab hidden"><article class="panel"><h2>Security & evidence register</h2><p class="desc">Baseline controls required before any production integration.</p><div class="rows">
+<div class="item"><div><b>Key custody & recovery</b><small>Hardware-backed keys, recovery and rotation policy</small></div><span class="tag amber">OPEN</span></div>
+<div class="item"><div><b>Contract audit</b><small>Independent review, reproducible build and test coverage</small></div><span class="tag amber">OPEN</span></div>
+<div class="item"><div><b>Privacy & compliance</b><small>Data minimization, jurisdiction and retention assessment</small></div><span class="tag amber">OPEN</span></div>
+<div class="item"><div><b>Evidence integrity</b><small>Source, timestamp, signer, verification method and status</small></div><span class="tag green">POLICY BASELINE</span></div>
+<div class="item"><div><b>Incident response</b><small>Pause authority, disclosure and recovery procedures</small></div><span class="tag amber">OPEN</span></div>
+</div></article></section>
+<footer class="foot"><span>TRAMPILLERA · WEB3 LAB · EXPERIMENTAL MODULE</span><span>NO SIMULATED SUCCESS · ONLY VERIFIED RESULTS</span><span id="health">CONTAINER CHECK: PENDING</span></footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.tab').forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.tab));}));
+fetch('/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{document.getElementById('health').textContent=d.status==='ok'?'CONTAINER CHECK: OK':'CONTAINER CHECK: UNKNOWN'}).catch(()=>{document.getElementById('health').textContent='CONTAINER CHECK: UNAVAILABLE'});
+</script></body></html>
