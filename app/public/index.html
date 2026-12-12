@@ -5950,7 +5950,7 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
  if(!realTime||!realDate||!corpTime||!corpDate)return;
  let anchorEpoch=Date.now(),anchorMono=performance.now(),syncState='HOST FALLBACK';
  const fmtTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
- const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});\n const fmtCorporateWeekday=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'});
  const corporateBase=new Date(0);corporateBase.setUTCFullYear(1,0,1);corporateBase.setUTCHours(0,0,0,0);
  const pad=n=>String(n).padStart(2,'0');
  function render(){
