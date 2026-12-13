@@ -1,0 +1,37 @@
+name: AQUARELLE ChangJi Adapter Contract
+
+on:
+  push:
+    branches:
+      - test/aquarelle-cinema-stack-2026-12-13
+    paths:
+      - "app/jarviser-architect-service/aquarelle-changji-adapter.js"
+      - "app/tests/aquarelle-changji-adapter.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-changji-adapter-test.yml"
+  pull_request:
+    branches:
+      - test/aquarelle-cinema-stack-2026-12-13
+    paths:
+      - "app/jarviser-architect-service/aquarelle-changji-adapter.js"
+      - "app/tests/aquarelle-changji-adapter.test.js"
+      - "app/package.json"
+      - ".github/workflows/aquarelle-changji-adapter-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  adapter-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check
+        working-directory: app
+        run: node --check jarviser-architect-service/aquarelle-changji-adapter.js
+      - name: Run isolated contract tests
+        working-directory: app
+        run: npm run test:aquarelle-changji-adapter
