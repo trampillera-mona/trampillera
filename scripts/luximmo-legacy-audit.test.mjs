@@ -12,7 +12,7 @@ test("legacy page retains its existing core sections and controls", () => {
     "featured-properties", "properties-grid", "spatial-explorer",
     "map-canvas-container", "market-analytics", "ingestion-engine",
     "professional-workspace", "theme-toggle-btn", "utility-currency-select"
-  ]) assert.match(html, new RegExp('id=["\\']' + id + '["\\']'), `Missing legacy element: ${id}`);
+  ]) assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), `Missing legacy element: ${id}`);
 });
 
 test("legacy loads its existing 12-language core before the additive extension", () => {
