@@ -1,5 +1,3 @@
-import { setTimeout as delay } from "node:timers/promises";
-
 const DEFAULT_TIMEOUT_MS = 15_000;
 const SAFE_LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 
@@ -41,8 +39,8 @@ export function createChangJiAdapter({
     policy: "No automatic dispatch; no retries for POST requests; approval required per production action."
   });
 
-  async function request(path, { method = "GET", body, allowUnconfigured = false } = {}) {
-    if (!base || (!bearer && !allowUnconfigured)) {
+  async function request(path, { method = "GET", body } = {}) {
+    if (!configured) {
       return { ok: false, status: 503, error: "ChangJi adapter is not configured." };
     }
     const headers = { Accept: "application/json" };
@@ -72,12 +70,13 @@ export function createChangJiAdapter({
   return Object.freeze({
     state,
     async health() {
-      return request("/api/health", { allowUnconfigured: true });
+      return request("/api/health");
     },
     async doctor() { return request("/api/doctor"); },
     async nodes() { return request("/api/nodes"); },
     async projects() { return request("/api/projects"); },
     async createProject({ path, title, orientation, quality, approved = false } = {}) {
+      if (!dispatchEnabled) return { ok: false, status: 423, error: "ChangJi write operations are disabled by configuration." };
       if (approved !== true) return { ok: false, status: 403, error: "Explicit approval is required before creating a ChangJi project." };
       const payload = { path: requiredString(path, "Project path") };
       if (typeof title === "string" && title.trim()) payload.title = title.trim();
@@ -85,8 +84,7 @@ export function createChangJiAdapter({
       if (typeof quality === "string" && quality.trim()) payload.quality = quality.trim();
       return request("/api/new", { method: "POST", body: payload });
     },
-    async previewRun({ project, episodeId, approved = false } = {}) {
-      if (approved !== true) return { ok: false, status: 403, error: "Explicit approval is required before querying a production render preview." };
+    async previewRun({ project, episodeId } = {}) {
       const query = new URLSearchParams({
         path: requiredString(project, "Project path"),
         episode_id: requiredString(episodeId, "Episode ID")
