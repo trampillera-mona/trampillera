@@ -19,15 +19,17 @@ test("remote HTTP endpoints are rejected", () => {
   assert.throws(() => createChangJiAdapter({ baseUrl: "https://user:pass@example.com", token: "secret" }), /credentials/);
 });
 
-test("health can be queried without a token but mutating APIs cannot", async () => {
+test("health and project APIs require the configured bearer token", async () => {
   const seen = [];
   const adapter = createChangJiAdapter({
     baseUrl: "http://127.0.0.1:8080",
+    token: "test-secret-token",
     fetchImpl: async (url, options) => { seen.push({ url, options }); return response(200, { ok: true }); }
   });
   assert.equal((await adapter.health()).ok, true);
-  assert.equal((await adapter.projects()).status, 503);
-  assert.equal(seen.length, 1);
+  assert.equal((await adapter.projects()).ok, true);
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0].options.headers.Authorization, "Bearer test-secret-token");
 });
 
 test("read-only mode blocks run even with approval", async () => {
