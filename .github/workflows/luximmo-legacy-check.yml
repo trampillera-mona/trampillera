@@ -1,0 +1,25 @@
+name: LUXIMMO Legacy preservation and asset extension checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/public/luximmo-legacy/**"
+      - "scripts/luximmo-legacy-audit.test.mjs"
+      - ".github/workflows/luximmo-legacy-check.yml"
+  push:
+    branches: ["luximmo/legacy-benelux-assets-v1"]
+  workflow_dispatch:
+
+jobs:
+  legacy-preservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check additive extension syntax
+        run: node --check app/public/luximmo-legacy/luximmo-assets-extension.js
+      - name: Audit legacy preservation and 12-language coverage
+        run: node --test scripts/luximmo-legacy-audit.test.mjs
