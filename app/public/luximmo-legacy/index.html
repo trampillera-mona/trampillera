@@ -1,0 +1,2131 @@
+!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXIMMO OS — Property Intelligence by TRAMPILLERA MEDIA</title>
+  <meta name="description" content="LUXIMMO by TRAMPILLERA MEDIA — intelligent real estate discovery, property intelligence and professional workspace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-base: #0b0d10;
+      --bg-surface: #111419;
+      --bg-elevated: #171b22;
+      --bg-glass: rgba(17, 20, 25, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f4f6f9;
+      --text-secondary: #98a2b3;
+      --text-muted: #667085;
+      --accent: #e5c17b;
+      --accent-hover: #f0d08e;
+      --accent-contrast: #0b0d10;
+      --accent-soft: rgba(229, 193, 123, 0.14);
+      --accent-glow: rgba(229, 193, 123, 0.32);
+      --radius-card: 16px;
+      --radius-btn: 10px;
+      --density-pad: 1.25rem;
+    }
+
+    html.light-theme {
+      --bg-base: #f5f5f2;
+      --bg-surface: #ffffff;
+      --bg-elevated: #ecece6;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-primary: #10141c;
+      --text-secondary: #475467;
+      --text-muted: #667085;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .nexus-surface { background-color: var(--bg-surface); }
+    .nexus-elevated { background-color: var(--bg-elevated); }
+    .nexus-glass {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nexus-border { border-color: var(--border-subtle); }
+    .nexus-border-strong { border-color: var(--border-strong); }
+    .nexus-text-secondary { color: var(--text-secondary); }
+    .nexus-text-muted { color: var(--text-muted); }
+
+    .nexus-accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .nexus-accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+    .nexus-accent-text { color: var(--accent); }
+    .nexus-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-glow);
+    }
+    .nexus-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .nexus-card:hover {
+      border-color: var(--accent-glow);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+    }
+    .nexus-btn {
+      border-radius: var(--radius-btn);
+      transition: all 0.2s ease;
+    }
+    .nexus-pad { padding: var(--density-pad); }
+
+    /* Header scroll compression */
+    #main-header {
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #main-header.compressed {
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Pulse animation for reactive updates */
+    @keyframes nexusPulse {
+      0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      70% { box-shadow: 0 0 0 10px rgba(229, 193, 123, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 193, 123, 0); }
+    }
+    .pulse-once {
+      animation: nexusPulse 0.8s ease-out;
+    }
+
+    /* Map pin pulsing */
+    @keyframes pinBeacon {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.65); opacity: 0; }
+    }
+    .pin-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pinBeacon 2.4s infinite ease-out;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300/30 selection:text-amber-200">
+
+  <!-- TOP UTILITY & REACTIVE STATUS BAR -->
+  <div id="utility-strip" class="nexus-surface border-b nexus-border text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase nexus-accent-text whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          ULTIMATE ADAPTIVE NEXUS · REACTIVE OS
+        </span>
+        <span class="hidden md:inline nexus-text-muted">|</span>
+        <span id="geo-promo-banner" class="hidden md:inline truncate nexus-text-secondary text-[11px]">
+          Geo-Rule Active: <strong class="text-white dark:text-white light:text-slate-900" id="geo-detected-label">Europe / Balkans</strong> — Localized pricing & private advisory enabled
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Geo / Region Quick Selector -->
+        <select id="utility-region-select" aria-label="Select Region" class="bg-transparent border nexus-border rounded px-2 py-0.5 text-[11px] nexus-text-secondary focus:outline-none cursor-pointer">
+          <option value="ALL" class="bg-[#111419] text-white">Global (All Regions)</option>
+          <option value="Europe" class="bg-[#111419] text-white">Europe & Balkans</option>
+          <option value="Middle East" class="bg-[#111419] text-white">Middle East (UAE)</option>
+          <option value="Americas" class="bg-[#111419] text-white">North America</option>
+          <option value="Asia Pacific" class="bg-[#111419] text-white">Asia Pacific</option>
+        </select>
+
+        <!-- Currency Switcher -->
+        <select id="utility-currency-select" aria-label="Select Currency" class="bg-transparent border nexus-border rounded px-2 py-0.5 text-[11px] font-mono nexus-accent-text focus:outline-none cursor-pointer">
+          <option value="EUR" class="bg-[#111419] text-white">EUR €</option>
+          <option value="USD" class="bg-[#111419] text-white">USD $</option>
+          <option value="AED" class="bg-[#111419] text-white">AED د.إ</option>
+          <option value="CHF" class="bg-[#111419] text-white">CHF</option>
+        </select>
+
+        <!-- Day / Night Toggle -->
+        <button id="theme-toggle-btn" type="button" class="px-2 py-0.5 rounded border nexus-border text-[11px] nexus-text-secondary hover:nexus-accent-text transition flex items-center gap-1" title="Switch Day/Night Adaptive Mode">
+          <span id="theme-icon">☀</span>
+          <span class="hidden sm:inline" id="theme-label">Day</span>
+        </button>
+
+        <!-- Event Bus Inspector Toggle -->
+        <button id="toggle-bus-btn" type="button" class="px-2 py-0.5 rounded nexus-accent-soft border text-[11px] font-mono flex items-center gap-1.5" title="Open Live Reactive Event Bus">
+          <span>BUS</span>
+          <span id="bus-event-count" class="px-1 rounded bg-black/30 text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-ZONE INTELLIGENT STICKY HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 nexus-glass border-b nexus-border py-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Logo Zone -->
+      <a href="#top" id="brand-logo" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 nexus-accent-bg rounded-xl flex items-center justify-center font-display font-extrabold text-lg tracking-tight shadow-lg transition-transform group-hover:scale-105">
+          N
+        </div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold tracking-wider text-base sm:text-lg flex items-center gap-1.5">
+            NEXUS
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded nexus-accent-soft border">OS v4</span>
+          </div>
+          <div id="logo-subtitle" class="text-[10px] tracking-[0.2em] uppercase nexus-text-muted mt-0.5">ULTIMATE ADAPTIVE</div>
+        </div>
+      </a>
+
+      <!-- Primary Navigation Zone (with Mega-Menu trigger) -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <button type="button" data-nav-intent="ALL" class="nav-pill px-3.5 py-2 rounded-lg text-sm font-medium nexus-accent-text bg-white/5 transition">Discover</button>
+        <div class="relative group" id="mega-menu-wrapper">
+          <button type="button" id="mega-menu-trigger" class="px-3.5 py-2 rounded-lg text-sm font-medium nexus-text-secondary hover:text-white flex items-center gap-1.5 transition">
+            Properties
+            <svg class="w-3.5 h-3.5 opacity-70 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <!-- Local sample portfolio spotlight; no external inventory feed is connected -->
+          <div id="mega-menu-panel" class="hidden group-hover:block absolute left-0 top-full pt-2 w-[620px] z-50">
+            <div class="nexus-surface border nexus-border-strong rounded-2xl p-5 shadow-2xl grid grid-cols-12 gap-5">
+              <div class="col-span-5 border-r nexus-border pr-4 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text mb-2">INTENT PATHWAYS</div>
+                  <ul class="space-y-1.5 text-sm">
+                    <li><button type="button" data-nav-intent="BUY" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between"><span>Buy Luxury Residence</span><span class="nexus-accent-text">→</span></button></li>
+                    <li><button type="button" data-nav-intent="RENT" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between"><span>Signature Rentals</span><span class="nexus-accent-text">→</span></button></li>
+                    <li><button type="button" data-nav-intent="SELL" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between"><span>Sell / List Property</span><span class="nexus-accent-text">→</span></button></li>
+                    <li><button type="button" data-nav-intent="INVEST" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between"><span>High-Yield Assets</span><span class="nexus-accent-text">→</span></button></li>
+                    <li><button type="button" data-nav-intent="DEVELOP" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between"><span>New Developments</span><span class="nexus-accent-text">→</span></button></li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t nexus-border text-[11px] nexus-text-muted">
+                  Local sample preview · No external listing feed is connected
+                </div>
+              </div>
+              <div class="col-span-7">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-[10px] font-mono uppercase tracking-widest nexus-text-muted">SAMPLE SPOTLIGHT · LOCAL FILTER</span>
+                  <span id="mega-menu-region-tag" class="text-[10px] font-mono nexus-accent-text">ALL REGIONS</span>
+                </div>
+                <div id="mega-menu-live-items" class="space-y-2.5">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#spatial-explorer" class="px-3.5 py-2 rounded-lg text-sm font-medium nexus-text-secondary hover:text-white transition">Spatial Map</a>
+        <a href="#market-analytics" class="px-3.5 py-2 rounded-lg text-sm font-medium nexus-text-secondary hover:text-white transition">Analytics</a>
+        <a href="#ingestion-engine" class="px-3.5 py-2 rounded-lg text-sm font-medium nexus-text-secondary hover:text-white transition">Content Parser</a>
+        <a href="#professional-workspace" class="px-3.5 py-2 rounded-lg text-sm font-medium nexus-text-secondary hover:text-white transition">Workspace</a>
+        <a href="/luximmo-legacy/global-assets/" class="px-3.5 py-2 rounded-lg text-sm font-semibold nexus-accent-text hover:text-white transition">Global Assets ↗</a>
+      </nav>
+
+      <!-- Utility & Contextual Action Zone -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Command Palette Trigger -->
+        <button id="cmd-palette-btn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl nexus-elevated border nexus-border hover:border-amber-400/40 text-xs nexus-text-secondary transition" title="Open Command Navigation (Ctrl+K)">
+          <svg class="w-3.5 h-3.5 nexus-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="hidden sm:inline">Command</span>
+          <kbd class="hidden md:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/30 nexus-text-muted">⌘K</kbd>
+        </button>
+
+        <!-- Saved Shortlist Button -->
+        <button id="shortlist-drawer-btn" type="button" class="relative p-2 rounded-xl nexus-elevated border nexus-border hover:border-amber-400/40 transition" title="Saved Shortlist">
+          <svg class="w-4 h-4 nexus-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span id="shortlist-badge" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full nexus-accent-bg text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Admin Control Center Trigger -->
+        <button id="admin-studio-btn" type="button" class="px-3 py-2 rounded-xl nexus-elevated border nexus-border hover:border-amber-400/40 text-xs font-medium flex items-center gap-1.5 transition" title="Open Internal Admin & Design Token Studio">
+          <svg class="w-3.5 h-3.5 nexus-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span class="hidden sm:inline">Admin OS</span>
+        </button>
+
+        <!-- CONTEXTUAL ACTION ZONE CTA (Dynamically updates on state change) -->
+        <button id="contextual-header-cta" type="button" class="nexus-btn nexus-accent-bg px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+          <span id="contextual-cta-label">Explore Portfolio</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="top">
+    <!-- HERO SECTION (Matching Luxury Twilight Villa Architectural Aesthetic) -->
+    <section class="relative overflow-hidden">
+      <div class="relative h-[540px] sm:h-[600px] w-full">
+        <img
+          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85"
+          onerror="this.src='https://placehold.co/1920x900/111419/e5c17b?text=NEXUS+LUXURY+ARCHITECTURE'"
+          alt="Contemporary twilight luxury architectural residence with infinity pool"
+          class="w-full h-full object-cover object-center"
+        />
+        <!-- Deep Obsidian Cinematic Gradient Vignette -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-[#0b0d10]/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0d10]/85 via-[#0b0d10]/35 to-transparent"></div>
+
+        <!-- Hero Content Overlay -->
+        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-16">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full nexus-glass border nexus-border text-[11px] font-mono uppercase tracking-widest nexus-accent-text mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              DUAL-LAYER REACTIVE ARCHITECTURE · LUXIMMO EDITION
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+              Find your place.<br />
+              <span class="italic font-normal nexus-accent-text">Everything reacts.</span>
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+              A connected real-estate workspace combining property discovery, spatial exploration, illustrative investment calculations, controlled listing ingestion and professional tools.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#featured-properties" class="nexus-btn nexus-accent-bg px-5 py-3 text-sm font-bold inline-flex items-center gap-2 shadow-xl">
+                Explore Residences <span>↗</span>
+              </a>
+              <a href="/luximmo-legacy/spatial.html" class="nexus-btn nexus-glass border nexus-border-strong text-white hover:border-amber-300/50 px-5 py-3 text-sm font-medium inline-flex items-center gap-2">
+                Open Spatial Intelligence ↗
+              </a>
+              <a href="/luximmo-legacy/discover.html" class="nexus-btn nexus-glass border nexus-border text-slate-200 hover:text-white px-4 py-3 text-sm font-medium inline-flex items-center gap-2">
+                Explore Properties ↗
+              </a>
+              <a href="/luximmo-legacy/global-assets/" class="nexus-btn nexus-glass border border-amber-300/50 text-amber-200 hover:bg-amber-300 hover:text-slate-950 px-4 py-3 text-sm font-semibold inline-flex items-center gap-2 shadow-lg">
+                Global Luxury Assets <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OVERLAPPING GLASSMORPHIC MULTI-FIELD FILTER BAR (Inspired by Mockup) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24 relative z-20">
+        <div class="nexus-glass border nexus-border-strong rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider nexus-accent-text">REACTIVE QUERY ENGINE</span>
+              <span class="text-xs nexus-text-muted hidden sm:inline">· Instant cross-block filtering</span>
+            </div>
+            <!-- Intent Pills -->
+            <div class="flex items-center gap-1.5 bg-black/25 p-1 rounded-xl border nexus-border" id="intent-pills">
+              <button type="button" data-intent="ALL" class="intent-btn px-3 py-1 rounded-lg text-xs font-semibold nexus-accent-bg">All</button>
+              <button type="button" data-intent="BUY" class="intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white">Buy</button>
+              <button type="button" data-intent="RENT" class="intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white">Rent</button>
+              <button type="button" data-intent="SELL" class="intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white">Sell</button>
+              <button type="button" data-intent="INVEST" class="intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white">Invest</button>
+              <button type="button" data-intent="DEVELOP" class="intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white">Develop</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <!-- Location Input -->
+            <div class="lg:col-span-3">
+              <label for="filter-location" class="block text-[10px] font-mono uppercase tracking-wider nexus-text-muted mb-1.5">Location or Destination</label>
+              <div class="relative">
+                <input id="filter-location" type="text" placeholder="Belgrade, Dubai, Vienna, Zurich, Miami..." class="w-full nexus-elevated border nexus-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400 transition" />
+                <button id="clear-location-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs nexus-text-muted hover:text-white">✕</button>
+              </div>
+            </div>
+
+            <!-- Property Type -->
+            <div class="lg:col-span-3">
+              <label for="filter-type" class="block text-[10px] font-mono uppercase tracking-wider nexus-text-muted mb-1.5">Property Type</label>
+              <select id="filter-type" class="w-full nexus-elevated border nexus-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400 transition cursor-pointer">
+                <option value="ALL">All Architectural Types</option>
+                <option value="Modern Villa">Modern Villa</option>
+                <option value="Penthouse">Luxury Penthouse</option>
+                <option value="Mansion">Architectural Mansion</option>
+                <option value="New Development">New Development</option>
+              </select>
+            </div>
+
+            <!-- Max Price -->
+            <div class="lg:col-span-2">
+              <label for="filter-price" class="block text-[10px] font-mono uppercase tracking-wider nexus-text-muted mb-1.5">Max Price (<span id="filter-currency-hint">EUR</span>)</label>
+              <select id="filter-price" class="w-full nexus-elevated border nexus-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400 transition cursor-pointer">
+                <option value="999999999">Any Budget</option>
+                <option value="500000">Up to 500,000</option>
+                <option value="1500000">Up to 1,500,000</option>
+                <option value="3500000">Up to 3,500,000</option>
+                <option value="8000000">Up to 8,000,000</option>
+              </select>
+            </div>
+
+            <!-- Min Area -->
+            <div class="lg:col-span-2">
+              <label for="filter-min-area" class="block text-[10px] font-mono uppercase tracking-wider nexus-text-muted mb-1.5">Min Area (m²)</label>
+              <input id="filter-min-area" type="number" min="0" step="10" placeholder="Any" class="w-full nexus-elevated border nexus-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400 transition" />
+            </div>
+
+            <!-- Search Action -->
+            <div class="lg:col-span-2 flex gap-2">
+              <button id="apply-search-btn" type="button" class="w-full nexus-btn nexus-accent-bg py-2.5 px-4 text-sm font-bold shadow-lg flex items-center justify-center gap-1.5">
+                <span>Search</span>
+                <span id="matching-count-pill" class="px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-mono">8</span>
+              </button>
+              <button id="reset-filters-btn" type="button" class="nexus-btn nexus-elevated border nexus-border px-3 py-2.5 text-xs nexus-text-secondary hover:text-white" title="Reset All Filters">
+                ↺
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Strip -->
+          <div id="active-filter-chips" class="mt-3 pt-3 border-t nexus-border flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2" id="chips-container">
+              <span class="nexus-text-muted font-mono text-[11px]">ACTIVE STATE:</span>
+              <span class="px-2.5 py-0.5 rounded-full nexus-elevated border nexus-border text-[11px]">All Regions</span>
+              <span class="px-2.5 py-0.5 rounded-full nexus-elevated border nexus-border text-[11px]">All Types</span>
+            </div>
+            <div class="font-mono text-[11px] nexus-text-muted">
+              Deep-Link Hash: <span id="deep-link-preview" class="nexus-accent-text">#region=ALL&intent=ALL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES & POPULAR LISTINGS GRID -->
+    <section id="featured-properties" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text mb-1">ILLUSTRATIVE SAMPLE PORTFOLIO · NOT LIVE INVENTORY</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Featured Properties</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="grid-status-label" class="text-xs nexus-text-secondary">Showing 8 residences</span>
+          <select id="sort-properties-select" aria-label="Sort Properties" class="nexus-elevated border nexus-border rounded-xl px-3 py-1.5 text-xs nexus-text-secondary focus:outline-none">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="yield-desc">Est. Yield: Highest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Property Cards Grid -->
+      <div id="properties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- SPATIAL MAP EXPLORER & BI-DIRECTIONAL ANALYTICS SPLIT SECTION -->
+    <section id="spatial-explorer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT 7 COLS: LUXIMMO SPATIAL INTELLIGENCE — INTERACTIVE REGIONAL ASSET MAP -->
+        <div class="lg:col-span-7 nexus-card nexus-pad flex flex-col">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text">01 / SPATIAL INTELLIGENCE</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-300 text-[10px] font-mono border border-slate-500/30">
+                  DEMO SESSION
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 text-[10px] font-mono border border-amber-500/20">
+                  ILLUSTRATIVE SAMPLE DATA · NO LIVE VIEWER TELEMETRY
+                </span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">Interactive Regional Asset Map</h3>
+              <p class="text-[11px] nexus-text-secondary mt-0.5 max-w-md">This embedded overview uses illustrative sample assets, not live inventory. Open the connected MapLibre workspace for geographic exploration and source-aware records.</p>
+              <a href="/luximmo-legacy/spatial.html" class="inline-flex mt-2 text-[11px] font-semibold nexus-accent-text hover:underline">Open full Spatial Intelligence map ↗</a>
+            </div>
+            <!-- Region Filter Pills — Mandatory regional navigation -->
+            <div class="flex flex-wrap gap-1.5" id="map-region-pills">
+              <button type="button" data-map-region="ALL" class="map-region-btn px-2.5 py-1 rounded-lg text-xs font-semibold nexus-accent-bg">All</button>
+              <button type="button" data-map-region="Europe" class="map-region-btn px-2.5 py-1 rounded-lg text-xs nexus-surface border nexus-border nexus-text-secondary hover:text-white">Europe</button>
+              <button type="button" data-map-region="Middle East" class="map-region-btn px-2.5 py-1 rounded-lg text-xs nexus-surface border nexus-border nexus-text-secondary hover:text-white">Middle East</button>
+              <button type="button" data-map-region="Americas" class="map-region-btn px-2.5 py-1 rounded-lg text-xs nexus-surface border nexus-border nexus-text-secondary hover:text-white">Americas</button>
+              <button type="button" data-map-region="Asia Pacific" class="map-region-btn px-2.5 py-1 rounded-lg text-xs nexus-surface border nexus-border nexus-text-secondary hover:text-white">Asia Pacific</button>
+            </div>
+          </div>
+
+          <!-- Layer & Tool Controls -->
+          <div class="flex flex-wrap items-center gap-2 mb-3 text-[10px] font-mono">
+            <span class="nexus-text-muted uppercase tracking-wider mr-1">Layers</span>
+            <button type="button" data-map-layer="pins" class="map-layer-btn px-2 py-1 rounded border nexus-border nexus-accent-soft font-semibold">Pins</button>
+            <button type="button" data-map-layer="density" class="map-layer-btn px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white">Density</button>
+            <button type="button" data-map-layer="yield" class="map-layer-btn px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white">Yield</button>
+            <button type="button" data-map-layer="price" class="map-layer-btn px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white">Price/m²</button>
+            <span class="w-px h-4 bg-white/10 mx-1"></span>
+            <button type="button" id="map-fullscreen-btn" class="px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white" title="Fullscreen">Fullscreen</button>
+            <button type="button" id="map-reset-view-btn" class="px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white" title="Reset view">Reset View</button>
+          </div>
+
+          <!-- Interactive SVG Vector World/Regional Map Canvas -->
+          <div id="map-canvas-container" class="relative rounded-xl overflow-hidden border nexus-border bg-[#090b0e] h-[360px] sm:h-[400px] select-none">
+            <svg id="nexus-spatial-svg" viewBox="0 0 800 400" class="w-full h-full transition-all duration-700 ease-out">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="densityGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="400" fill="url(#mapGrid)" />
+
+              <!-- Stylized Continents Silhouette -->
+              <g id="map-continents" fill="#161b24" stroke="rgba(255,255,255,0.09)" stroke-width="1.2">
+                <path data-region="Americas" d="M 85,75 L 185,65 L 235,115 L 210,175 L 165,200 L 130,175 L 95,125 Z" />
+                <path data-region="Americas" d="M 215,225 L 265,240 L 285,305 L 245,365 L 220,340 L 205,275 Z" />
+                <path data-region="Europe" d="M 365,65 L 455,58 L 480,105 L 445,138 L 385,135 L 360,105 Z" />
+                <path d="M 375,155 L 455,155 L 485,225 L 445,315 L 405,305 L 370,220 Z" />
+                <path data-region="Middle East" d="M 465,135 L 525,135 L 540,180 L 490,192 L 468,168 Z" />
+                <path data-region="Asia Pacific" d="M 495,65 L 675,62 L 710,135 L 655,205 L 560,195 L 530,130 Z" />
+                <path data-region="Asia Pacific" d="M 635,255 L 715,255 L 725,315 L 650,322 Z" />
+              </g>
+
+              <!-- Geo-Fence Connection Arcs -->
+              <g id="map-arcs" stroke="rgba(229, 193, 123, 0.22)" stroke-width="1" stroke-dasharray="4 4" fill="none">
+                <path d="M 425,105 Q 465,120 505,162" />
+                <path d="M 425,105 Q 300,80 185,142" />
+                <path d="M 505,162 Q 590,165 655,172" />
+              </g>
+
+              <!-- Density / Heat layer (rendered by JS) -->
+              <g id="map-density-layer"></g>
+              <!-- Dynamic Pins Layer -->
+              <g id="map-pins-layer"></g>
+            </svg>
+
+            <!-- Floating Asset Intelligence Panel -->
+            <div id="map-floating-card" class="absolute top-3 right-3 w-60 sm:w-72 nexus-glass border nexus-border-strong rounded-xl p-3 shadow-2xl transition-all z-10">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Map Bottom Status Ribbon -->
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[10px] nexus-glass border nexus-border rounded-lg px-3 py-1.5 font-mono">
+              <span class="nexus-text-secondary">Illustrative sample record · Click to update this local page preview</span>
+              <div class="flex items-center gap-3">
+                <span id="map-active-region-readout" class="nexus-accent-text">REGION: ALL</span>
+                <span id="map-asset-count-readout" class="text-cyan-400">0 assets</span>
+                <span id="map-layer-readout" class="nexus-text-muted">LAYER: PINS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLS: SAMPLE PORTFOLIO CALCULATIONS -->
+        <div id="market-analytics" class="lg:col-span-5 nexus-card nexus-pad flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-mono uppercase tracking-widest nexus-accent-text">02 / BI-DIRECTIONAL ANALYTICS</span>
+              <span class="text-[10px] font-mono nexus-text-muted">SAMPLE DATA · CLICK BAR TO FILTER</span>
+            </div>
+            <h3 class="text-xl font-bold">Valuation & Yield Matrix</h3>
+            <p class="text-xs nexus-text-secondary mt-1">Interactive calculations over the sample portfolio only. These figures are not sourced market statistics, comparable-sale evidence, or verified valuations.</p>
+          </div>
+
+          <!-- KPI Summary Strip -->
+          <div class="grid grid-cols-3 gap-2.5 my-4">
+            <div class="nexus-surface border nexus-border rounded-xl p-3">
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Sample Avg. Asking Price</div>
+              <div id="kpi-avg-price" class="text-sm sm:text-base font-extrabold mt-0.5 nexus-accent-text">€1.85M</div>
+            </div>
+            <div class="nexus-surface border nexus-border rounded-xl p-3">
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Modeled Gross Yield</div>
+              <div id="kpi-avg-yield" class="text-sm sm:text-base font-extrabold mt-0.5 text-emerald-400">6.4%</div>
+            </div>
+            <div class="nexus-surface border nexus-border rounded-xl p-3">
+              <div class="text-[10px] font-mono uppercase nexus-text-muted">Sample Assets</div>
+              <div id="kpi-asset-count" class="text-sm sm:text-base font-extrabold mt-0.5">8</div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Bar Chart -->
+          <div class="nexus-surface border nexus-border rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="font-semibold">Portfolio Value by Category</span>
+              <button id="chart-clear-filter-btn" type="button" class="text-[11px] nexus-accent-text hover:underline hidden">Clear Bar Filter ✕</button>
+            </div>
+            <div id="interactive-chart-container" class="space-y-3">
+              <!-- Dynamic interactive bars rendered by JS -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t nexus-border flex items-center justify-between text-xs">
+            <span class="nexus-text-muted">Threshold Alert: Yield &gt; 6.0% highlighted</span>
+            <button type="button" id="export-analytics-btn" class="nexus-accent-text hover:underline font-medium">Export CSV Snapshot ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT PARSER & DYNAMIC INGESTION ENGINE + MARKET UPDATES -->
+    <section id="ingestion-engine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div class="nexus-card nexus-pad">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md nexus-accent-soft border text-[10px] font-mono uppercase tracking-wider mb-2">
+              CONTROLLED LISTING INGESTION · ADMIN REVIEW
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Dynamic Listing Ingestion</h3>
+            <p class="text-xs sm:text-sm nexus-text-secondary mt-1.5 leading-relaxed">
+              Submit an authorised JSON / JSON-LD / Schema.org feed export to the protected ingestion desk. The current parser validates and normalizes bounded input for human review. It does not crawl portals, fetch arbitrary URLs, publish listings, or update this illustrative sample portfolio.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="nexus-surface border nexus-border rounded-xl px-4 py-3 text-xs sm:text-sm nexus-text-secondary flex-1">
+              <strong class="block nexus-accent-text mb-1">Protected processing desk</strong>
+              Admin authorization required · 200 KB bounded JSON payload · UNVERIFIED output
+            </div>
+            <a href="/luximmo-legacy/ingestion.html" class="nexus-btn nexus-accent-bg px-5 py-3 text-xs sm:text-sm font-bold whitespace-nowrap shadow-lg flex items-center justify-center gap-2">
+              Open Ingestion Desk ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JARVISER REALTOR · PROFESSIONAL WORKSPACE -->
+    <section id="professional-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div class="nexus-card nexus-pad">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md nexus-accent-soft border text-[10px] font-mono uppercase tracking-wider mb-2">
+              JARVISER REALTOR · AGENCY WORKSPACE · TRAMPILLERA MEDIA
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Professional Workspace & Deal Intelligence</h3>
+            <p class="text-xs sm:text-sm nexus-text-secondary mt-1.5 max-w-2xl leading-relaxed">
+              Source-aware verification, modeled yield scenarios, and multi-partner agency workflows synced with your active filter and shortlist state.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="workspace-tabs">
+            <button type="button" data-ws-tab="realtor" class="ws-tab-btn nexus-btn nexus-accent-bg px-3.5 py-2 text-xs font-bold">JARVISER Realtor</button>
+            <button type="button" data-ws-tab="agency" class="ws-tab-btn nexus-btn nexus-surface border nexus-border px-3.5 py-2 text-xs font-semibold nexus-text-secondary hover:text-white">Agency Desk</button>
+            <button type="button" data-ws-tab="trust" class="ws-tab-btn nexus-btn nexus-surface border nexus-border px-3.5 py-2 text-xs font-semibold nexus-text-secondary hover:text-white">Trust & Provenance</button>
+            <button type="button" data-ws-tab="standards" class="ws-tab-btn nexus-btn nexus-surface border nexus-border px-3.5 py-2 text-xs font-semibold nexus-text-secondary hover:text-white">Standards & Platforms</button>
+            <a href="/luximmo-legacy/agent-response-desk.html" class="nexus-btn nexus-surface border nexus-border px-3.5 py-2 text-xs font-semibold nexus-accent-text hover:text-white">Agent Response Desk ↗</a>
+          </div>
+        </div>
+        <div id="workspace-panel-body" class="nexus-surface border nexus-border rounded-xl p-5 min-h-[180px]">
+          <!-- Populated by renderWorkspace() -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONNECTED PRODUCT CAPABILITY DIRECTORY -->
+  <section id="luximmo-capability-directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="nexus-card nexus-pad">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text mb-2">LUXIMMO BY TRAMPILLERA MEDIA · PRODUCT MAP</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">One connected real estate environment</h2>
+          <p class="text-xs sm:text-sm nexus-text-secondary mt-2 max-w-2xl">Open the existing product workspaces below. Each capability is labelled by its current operational boundary; planned integrations are not presented as active services.</p>
+        </div>
+        <span class="text-[10px] font-mono nexus-text-muted border nexus-border rounded-lg px-3 py-2">PUBLIC · PROFESSIONAL · ADMIN</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <a data-luximmo-module="discover" href="/luximmo-legacy/discover.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">01 · CUSTOMER</div><strong class="block text-sm">Property Discovery</strong><p class="text-xs nexus-text-secondary mt-1">Search criteria, location and transaction intent. Live inventory is not connected.</p></a>
+        <a data-luximmo-module="spatial" href="/luximmo-legacy/spatial.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">02 · GEOSPATIAL</div><strong class="block text-sm">Spatial Intelligence</strong><p class="text-xs nexus-text-secondary mt-1">MapLibre map, regional navigation, geocoding and source-aware geographic records.</p></a>
+        <a data-luximmo-module="market" href="/luximmo-legacy/workspace.html?view=investment" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">03 · ANALYTICS</div><strong class="block text-sm">Market & Investment Desk</strong><p class="text-xs nexus-text-secondary mt-1">Local calculations and scenario modelling; no verified live market feed is connected.</p></a>
+        <a data-luximmo-module="property-media" href="/luximmo-legacy/property.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">04 · PROPERTY MEDIA</div><strong class="block text-sm">Property Presentation</strong><p class="text-xs nexus-text-secondary mt-1">Gallery and floor-plan presentation foundation. Video and 3D-tour providers are not connected.</p></a>
+        <a data-luximmo-module="services" href="/luximmo-legacy/services.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">05 · TOOLS</div><strong class="block text-sm">Deal Planning & Calculators</strong><p class="text-xs nexus-text-secondary mt-1">Mortgage and rental-yield scenarios with explicit illustrative assumptions.</p></a>
+        <a data-luximmo-module="account" href="/luximmo-legacy/account.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">06 · CUSTOMER SPACE</div><strong class="block text-sm">My LUXIMMO</strong><p class="text-xs nexus-text-secondary mt-1">Device-local saved searches and shortlist preview; no cloud account sync.</p></a>
+        <a data-luximmo-module="agency" href="/luximmo-legacy/workspace.html?view=agency" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">07 · PROFESSIONAL</div><strong class="block text-sm">Agency Workspace</strong><p class="text-xs nexus-text-secondary mt-1">Professional record and workflow tools; not a shared multi-user CRM.</p></a>
+        <a data-luximmo-module="jarviser" href="/luximmo-legacy/workspace.html?view=jarviser" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">08 · AI ASSISTANCE</div><strong class="block text-sm">JARVISER Realtor</strong><p class="text-xs nexus-text-secondary mt-1">Domain pack and assistant interface; connected model/runtime availability is reported separately.</p></a>
+        <a data-luximmo-module="ingestion" href="/luximmo-legacy/ingestion.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">09 · RESTRICTED ADMIN</div><strong class="block text-sm">Listing Ingestion Desk</strong><p class="text-xs nexus-text-secondary mt-1">Protected JSON ingestion, bounded worker processing and human review. No auto-publication.</p></a>
+      </div>
+        <a data-luximmo-module="agent-response-desk" href="/luximmo-legacy/agent-response-desk.html" class="nexus-elevated border nexus-border rounded-xl p-4 hover:border-amber-300/50 transition"><div class="text-[10px] font-mono nexus-accent-text mb-2">10 · DUE DILIGENCE</div><strong class="block text-sm">Agent Response Desk</strong><p class="text-xs nexus-text-secondary mt-1">Property dossiers, agent replies, evidence references and human-reviewed HOME + OFFICE checks. Browser-local storage in v1.</p></a>
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Media & 3D</strong><p class="text-[11px] nexus-text-secondary mt-1">Image gallery and schematic floor-plan presentation exist. Video, 360° and interactive 3D require authorized provider integrations.</p></div>
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Market Evidence</strong><p class="text-[11px] nexus-text-secondary mt-1">Current charts are sample calculations. Source-backed asking-price and transaction datasets are not yet connected.</p></div>
+        <div class="nexus-surface border nexus-border rounded-lg p-3"><strong class="text-xs block">Trust & Review</strong><p class="text-[11px] nexus-text-secondary mt-1">Imported records remain UNVERIFIED and media rights UNCONFIRMED until reviewed and approved.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTELLIGENT ADAPTIVE FOOTER SYSTEM -->
+  <footer class="nexus-surface border-t nexus-border">
+    <!-- Dynamic Journey Contextual Banner -->
+    <div id="footer-journey-banner" class="border-b nexus-border bg-black/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span id="footer-journey-tag" class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text">JOURNEY STAGE: DISCOVERY</span>
+          <h4 id="footer-journey-title" class="text-base sm:text-lg font-bold mt-0.5">Looking for a bespoke architectural acquisition?</h4>
+        </div>
+        <button id="footer-journey-cta" type="button" class="nexus-btn nexus-accent-bg px-5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap">
+          Schedule Private Advisory ↗
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Brand Column -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 nexus-accent-bg rounded-lg flex items-center justify-center font-display font-extrabold">N</div>
+          <span class="font-display font-extrabold tracking-wider text-base">NEXUS · LUXIMMO</span>
+        </div>
+        <p class="text-xs nexus-text-secondary leading-relaxed">
+          Ultimate Adaptive Nexus Theme — a self-contained reactive operating environment engineered for international real estate and spatial intelligence.
+        </p>
+        <div class="mt-4 text-[11px] font-mono nexus-text-muted">
+          Sample Records: <span id="footer-inventory-count" class="nexus-accent-text font-semibold">8</span> Illustrative · Unverified
+        </div>
+      </div>
+
+      <!-- Adaptive Links Column -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider nexus-text-muted mb-3">Adaptive Pathways</h5>
+        <ul class="space-y-2 text-xs nexus-text-secondary">
+          <li><a href="#featured-properties" class="hover:nexus-accent-text transition">Featured Residences</a></li>
+          <li><a href="#spatial-explorer" class="hover:nexus-accent-text transition">Spatial Map & Geo-Fences</a></li>
+          <li><a href="#market-analytics" class="hover:nexus-accent-text transition">Valuation & Yield Matrix</a></li>
+          <li><a href="#ingestion-engine" class="hover:nexus-accent-text transition">Multi-Source Content Parser</a></li>
+        </ul>
+      </div>
+
+      <!-- Regional filter context; office contacts are not configured -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider nexus-text-muted mb-3">Regional Filter Context</h5>
+        <div id="footer-regional-office" class="nexus-elevated border nexus-border rounded-xl p-3.5 text-xs space-y-1.5">
+          <div class="font-bold nexus-accent-text" id="office-name">Global Region Selection</div>
+          <div class="nexus-text-secondary" id="office-address">Regional context only · No verified office address configured</div>
+          <div class="font-mono text-[11px] nexus-text-muted" id="office-phone">Phone directory not connected</div>
+          <div class="font-mono text-[11px] nexus-text-muted" id="office-email">Contact endpoint not configured</div>
+        </div>
+      </div>
+
+      <!-- Local Interface State -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider nexus-text-muted mb-3">Local Interface State</h5>
+        <div class="space-y-2 text-xs nexus-text-secondary">
+          <div class="flex justify-between"><span>Local Event Bus:</span><span class="text-emerald-400 font-mono">ACTIVE</span></div>
+          <div class="flex justify-between"><span>Active Currency:</span><span id="footer-currency-readout" class="font-mono nexus-accent-text">EUR (€)</span></div>
+          <div class="flex justify-between"><span>Shortlisted Items:</span><span id="footer-shortlist-readout" class="font-mono">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t nexus-border py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] nexus-text-muted">
+        <span>© 2026 LUXIMMO · TRAMPILLERA MEDIA</span>
+        <span>PROPERTY DISCOVERY · INTELLIGENCE · PROFESSIONAL WORKSPACE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAYS, MODALS & DRAWERS (COMMAND PALETTE, ADMIN STUDIO, EVENT BUS) -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. COMMAND PALETTE MODAL (⌘K) -->
+  <div id="command-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="nexus-surface border nexus-border-strong rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+      <div class="p-3.5 border-b nexus-border flex items-center gap-3">
+        <svg class="w-4 h-4 nexus-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="command-input" type="text" placeholder="Search residences, regions, analytics, or admin actions..." class="w-full bg-transparent text-sm focus:outline-none" />
+        <button id="close-command-btn" type="button" class="text-xs font-mono px-2 py-1 rounded nexus-elevated nexus-text-muted hover:text-white">ESC</button>
+      </div>
+      <div id="command-results" class="max-h-80 overflow-y-auto p-2 space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PROPERTY QUICK-VIEW & BOOKING MODAL -->
+  <div id="property-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nexus-surface border nexus-border-strong rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+      <div id="property-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN CONTROL CENTER & DESIGN TOKEN STUDIO DRAWER -->
+  <div id="admin-drawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex justify-end">
+    <div class="nexus-surface border-l nexus-border-strong w-full max-w-md h-full flex flex-col justify-between overflow-y-auto p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b nexus-border">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text">CONTROL LAYER · ADMIN OS</span>
+            <h3 class="text-lg font-extrabold">Global Design Token Studio</h3>
+          </div>
+          <button id="close-admin-btn" type="button" class="p-2 rounded-lg nexus-elevated hover:text-white">✕</button>
+        </div>
+
+        <!-- Live Accent Color Token Switcher -->
+        <div class="mt-5">
+          <label class="block text-xs font-mono uppercase nexus-text-muted mb-2">Primary Brand Accent Token</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-token-accent="#e5c17b" data-token-hover="#f0d08e" data-token-soft="rgba(229,193,123,0.14)" data-token-glow="rgba(229,193,123,0.35)" class="token-accent-btn p-2.5 rounded-xl border nexus-border nexus-elevated flex items-center gap-2 text-xs font-medium">
+              <span class="w-4 h-4 rounded-full bg-[#e5c17b]"></span> Champagne Gold
+            </button>
+            <button type="button" data-token-accent="#34d399" data-token-hover="#6ee7b7" data-token-soft="rgba(52,211,153,0.14)" data-token-glow="rgba(52,211,153,0.35)" class="token-accent-btn p-2.5 rounded-xl border nexus-border nexus-elevated flex items-center gap-2 text-xs font-medium">
+              <span class="w-4 h-4 rounded-full bg-[#34d399]"></span> Sovereign Emerald
+            </button>
+            <button type="button" data-token-accent="#60a5fa" data-token-hover="#93c5fd" data-token-soft="rgba(96,165,250,0.14)" data-token-glow="rgba(96,165,250,0.35)" class="token-accent-btn p-2.5 rounded-xl border nexus-border nexus-elevated flex items-center gap-2 text-xs font-medium">
+              <span class="w-4 h-4 rounded-full bg-[#60a5fa]"></span> Cobalt Azure
+            </button>
+            <button type="button" data-token-accent="#f472b6" data-token-hover="#f9a8d4" data-token-soft="rgba(244,114,182,0.14)" data-token-glow="rgba(244,114,182,0.35)" class="token-accent-btn p-2.5 rounded-xl border nexus-border nexus-elevated flex items-center gap-2 text-xs font-medium">
+              <span class="w-4 h-4 rounded-full bg-[#f472b6]"></span> Rose Copper
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Geometry Token -->
+        <div class="mt-5">
+          <label class="block text-xs font-mono uppercase nexus-text-muted mb-2">Card Corner Radius Token</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-token-radius="4px" class="token-radius-btn py-2 rounded-lg border nexus-border nexus-elevated text-xs">Sharp (4px)</button>
+            <button type="button" data-token-radius="16px" class="token-radius-btn py-2 rounded-lg border nexus-border nexus-elevated text-xs">Modern (16px)</button>
+            <button type="button" data-token-radius="26px" class="token-radius-btn py-2 rounded-lg border nexus-border nexus-elevated text-xs">Fluid (26px)</button>
+          </div>
+        </div>
+
+        <!-- Automation Rule Toggle -->
+        <div class="mt-5 p-4 rounded-xl nexus-elevated border nexus-border">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold">Geo-Fence VIP Offer Rule</div>
+              <div class="text-[11px] nexus-text-muted mt-0.5">Auto-inject private viewing incentive banner</div>
+            </div>
+            <input id="auto-rule-vip" type="checkbox" checked class="w-4 h-4 accent-amber-400 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Saved Shortlist Preview inside Drawer -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono uppercase nexus-text-muted">User Shortlist State</span>
+            <span id="drawer-shortlist-count" class="text-xs font-mono nexus-accent-text">0 saved</span>
+          </div>
+          <div id="drawer-shortlist-items" class="space-y-2 text-xs nexus-text-secondary">
+            <p class="nexus-text-muted italic">No properties shortlisted yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t nexus-border mt-6 flex items-center justify-between text-xs">
+        <span class="nexus-text-muted font-mono">Instant Token Propagation</span>
+        <button id="reset-tokens-btn" type="button" class="nexus-accent-text hover:underline">Reset Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. FLOATING BOTTOM REACTIVE EVENT BUS INSPECTOR DRAWER -->
+  <div id="event-bus-drawer" class="hidden fixed bottom-4 right-4 z-50 w-[92vw] sm:w-[440px] nexus-surface border nexus-border-strong rounded-2xl shadow-2xl overflow-hidden">
+    <div class="px-4 py-2.5 border-b nexus-border flex items-center justify-between bg-black/30">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono text-xs font-semibold">NEXUS REACTIVE EVENT BUS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="clear-bus-log-btn" type="button" class="text-[10px] font-mono nexus-text-muted hover:text-white">CLEAR</button>
+        <button id="close-bus-btn" type="button" class="text-xs nexus-text-muted hover:text-white">✕</button>
+      </div>
+    </div>
+    <div id="event-bus-log" class="p-3 h-52 overflow-y-auto font-mono text-[11px] space-y-1.5 bg-[#080a0d]">
+      <!-- Live emitted events appear here -->
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="nexus-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 nexus-glass border nexus-border-strong px-4 py-2.5 rounded-full shadow-2xl text-xs font-medium flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full nexus-accent-bg"></span>
+    <span id="nexus-toast-msg">Event synchronized</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DUAL-LAYER REACTIVE EVENT BUS & STATE ENGINE              -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. CURRENCY RATES & FORMATTING
+      const CURRENCIES = {
+        EUR: { symbol: '€', rate: 1, code: 'EUR' },
+        USD: { symbol: '$', rate: 1.09, code: 'USD' },
+        AED: { symbol: 'AED ', rate: 4.0, code: 'AED' },
+        CHF: { symbol: 'CHF ', rate: 0.96, code: 'CHF' }
+      };
+
+      const REGIONAL_OFFICES = {
+        ALL: { name: 'Global Region Selection', address: 'Regional context only · no verified office address configured', phone: 'Phone directory not connected', email: 'Contact endpoint not configured' },
+        Europe: { name: 'Europe & Balkans Region', address: 'Regional filter context · no verified office address configured', phone: 'Phone directory not connected', email: 'Contact endpoint not configured' },
+        'Middle East': { name: 'Middle East Region', address: 'Regional filter context · no verified office address configured', phone: 'Phone directory not connected', email: 'Contact endpoint not configured' },
+        Americas: { name: 'Americas Region', address: 'Regional filter context · no verified office address configured', phone: 'Phone directory not connected', email: 'Contact endpoint not configured' },
+        'Asia Pacific': { name: 'Asia Pacific Region', address: 'Regional filter context · no verified office address configured', phone: 'Phone directory not connected', email: 'Contact endpoint not configured' }
+      };
+
+      // 2. INITIAL PROPERTY DATASET (Matching luxury architectural imagery)
+      const INITIAL_PROPERTIES = [
+        {
+          id: 'nx-101',
+          title: 'Villa Horizon Glass Pavilion',
+          location: 'Belgrade, Serbia',
+          region: 'Europe',
+          type: 'Modern Villa',
+          intent: 'BUY',
+          priceEur: 1450000,
+          beds: 5,
+          baths: 6,
+          sqm: 540,
+          yieldPct: 6.8,
+          coords: { x: 432, y: 112 },
+          image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=85',
+          tag: 'Featured'
+        },
+        {
+          id: 'nx-102',
+          title: 'Palm Jumeirah Sky Penthouse',
+          location: 'Dubai, UAE',
+          region: 'Middle East',
+          type: 'Penthouse',
+          intent: 'INVEST',
+          priceEur: 3850000,
+          beds: 4,
+          baths: 5,
+          sqm: 620,
+          yieldPct: 7.9,
+          coords: { x: 512, y: 165 },
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
+          tag: 'High Yield'
+        },
+        {
+          id: 'nx-103',
+          title: 'Döbling Courtyard Mansion',
+          location: 'Vienna, Austria',
+          region: 'Europe',
+          type: 'Mansion',
+          intent: 'BUY',
+          priceEur: 2690000,
+          beds: 6,
+          baths: 6,
+          sqm: 710,
+          yieldPct: 5.4,
+          coords: { x: 418, y: 98 },
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
+          tag: 'Sample · Unverified'
+        },
+        {
+          id: 'nx-104',
+          title: 'Star Island Waterfront Estate',
+          location: 'Miami, USA',
+          region: 'Americas',
+          type: 'Mansion',
+          intent: 'BUY',
+          priceEur: 6200000,
+          beds: 7,
+          baths: 8,
+          sqm: 940,
+          yieldPct: 6.1,
+          coords: { x: 192, y: 158 },
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85',
+          tag: 'Waterfront'
+        },
+        {
+          id: 'nx-105',
+          title: 'Sentosa Cove Cantilever Villa',
+          location: 'Singapore',
+          region: 'Asia Pacific',
+          type: 'Modern Villa',
+          intent: 'INVEST',
+          priceEur: 4950000,
+          beds: 5,
+          baths: 6,
+          sqm: 680,
+          yieldPct: 6.5,
+          coords: { x: 642, y: 196 },
+          image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85',
+          tag: 'New'
+        },
+        {
+          id: 'nx-106',
+          title: 'Lake Zurich Monolith Residence',
+          location: 'Zurich, Switzerland',
+          region: 'Europe',
+          type: 'New Development',
+          intent: 'BUY',
+          priceEur: 3150000,
+          beds: 4,
+          baths: 4,
+          sqm: 430,
+          yieldPct: 4.9,
+          coords: { x: 398, y: 104 },
+          image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+          tag: 'Architectural'
+        },
+        {
+          id: 'nx-107',
+          title: 'Downtown Opera Sky Loft',
+          location: 'Dubai, UAE',
+          region: 'Middle East',
+          type: 'Penthouse',
+          intent: 'RENT',
+          priceEur: 480000,
+          beds: 3,
+          baths: 4,
+          sqm: 310,
+          yieldPct: 8.2,
+          coords: { x: 504, y: 158 },
+          image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85',
+          tag: 'Lease / Buy'
+        },
+        {
+          id: 'nx-108',
+          title: 'Adriatic Cliffside Infinity Villa',
+          location: 'Kotor Bay, Montenegro',
+          region: 'Europe',
+          type: 'Modern Villa',
+          intent: 'INVEST',
+          priceEur: 1290000,
+          beds: 4,
+          baths: 5,
+          sqm: 410,
+          yieldPct: 7.4,
+          coords: { x: 426, y: 120 },
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=85',
+          tag: 'Prime Yield'
+        }
+      ];
+
+      // 3. CENTRAL REACTIVE EVENT BUS
+      class NexusEventBus {
+        constructor() {
+          this.listeners = {};
+          this.history = [];
+        }
+        on(eventType, handler) {
+          if (!this.listeners[eventType]) this.listeners[eventType] = [];
+          this.listeners[eventType].push(handler);
+        }
+        emit(eventType, payload = {}) {
+          const entry = {
+            id: this.history.length + 1,
+            time: new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+            type: eventType,
+            payload
+          };
+          this.history.unshift(entry);
+          if (this.history.length > 40) this.history.pop();
+
+          if (this.listeners[eventType]) {
+            this.listeners[eventType].forEach((fn) => fn(payload, entry));
+          }
+          if (this.listeners['*']) {
+            this.listeners['*'].forEach((fn) => fn(entry));
+          }
+        }
+      }
+
+      const bus = new NexusEventBus();
+
+      // 4. CONTROL LAYER: PERSISTENT STATE MACHINE
+      const state = {
+        properties: [...INITIAL_PROPERTIES],
+        region: 'ALL',
+        intent: 'ALL',
+        type: 'ALL',
+        maxPriceEur: 999999999,
+        minAreaSqm: 0,
+        locationQuery: '',
+        sortBy: 'featured',
+        currency: 'EUR',
+        selectedPropertyId: 'nx-101',
+        shortlist: [],
+        theme: 'dark',
+        workspaceTab: 'realtor',
+        mapLayer: 'pins',
+        parsedFeedsRun: new Set()
+      };
+
+      // Helper: Format Price according to active Currency
+      function formatPrice(eurAmount) {
+        const cur = CURRENCIES[state.currency] || CURRENCIES.EUR;
+        const converted = Math.round(eurAmount * cur.rate);
+        return cur.symbol + converted.toLocaleString('en-US');
+      }
+
+      function formatCompactPrice(eurAmount) {
+        const cur = CURRENCIES[state.currency] || CURRENCIES.EUR;
+        const val = eurAmount * cur.rate;
+        if (val >= 1000000) return cur.symbol + (val / 1000000).toFixed(2) + 'M';
+        if (val >= 1000) return cur.symbol + Math.round(val / 1000) + 'K';
+        return cur.symbol + Math.round(val);
+      }
+
+      // Compute Filtered Properties
+      function getFilteredProperties() {
+        let list = state.properties.filter((p) => {
+          if (state.region !== 'ALL' && p.region !== state.region) return false;
+          if (state.intent !== 'ALL' && p.intent !== state.intent) return false;
+          if (state.type !== 'ALL' && p.type !== state.type) return false;
+          if (p.priceEur > state.maxPriceEur) return false;
+          if (state.minAreaSqm > 0 && p.sqm < state.minAreaSqm) return false;
+          if (state.locationQuery.trim() !== '') {
+            const q = state.locationQuery.toLowerCase();
+            const match = p.location.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) || p.region.toLowerCase().includes(q);
+            if (!match) return false;
+          }
+          return true;
+        });
+
+        if (state.sortBy === 'price-asc') list.sort((a, b) => a.priceEur - b.priceEur);
+        if (state.sortBy === 'price-desc') list.sort((a, b) => b.priceEur - a.priceEur);
+        if (state.sortBy === 'yield-desc') list.sort((a, b) => b.yieldPct - a.yieldPct);
+        return list;
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('nexus-toast');
+        document.getElementById('nexus-toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      // ===================================================================
+      // RENDERERS (VISUAL LAYER SUBSCRIBING TO STATE)
+      // ===================================================================
+
+      function renderAll() {
+        const filtered = getFilteredProperties();
+        renderPropertiesGrid(filtered);
+        renderSpatialMap(filtered);
+        renderAnalyticsChart(filtered);
+        renderMegaMenuSpotlight(filtered);
+        renderHeaderAndFilters(filtered);
+        renderWorkspace(filtered);
+        renderFooter();
+        renderShortlistDrawer();
+      }
+
+      // A. Render Property Cards Grid
+      function renderPropertiesGrid(list) {
+        const grid = document.getElementById('properties-grid');
+        document.getElementById('grid-status-label').textContent = `Showing ${list.length} of ${state.properties.length} residences`;
+        document.getElementById('matching-count-pill').textContent = list.length;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full nexus-card p-10 text-center">
+              <div class="text-lg font-bold mb-1">No residences match this exact filter matrix</div>
+              <p class="text-xs nexus-text-secondary mb-4">Try expanding your budget ceiling or clearing the regional geo-fence.</p>
+              <button type="button" onclick="window.__nexusResetFilters()" class="nexus-btn nexus-accent-bg px-4 py-2 text-xs font-bold">Reset All Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map((p) => {
+          const isSaved = state.shortlist.includes(p.id);
+          const isSelected = state.selectedPropertyId === p.id;
+          return `
+            <article class="nexus-card overflow-hidden flex flex-col justify-between group ${isSelected ? 'ring-1 ring-amber-400/70' : ''}">
+              <div>
+                <div class="relative h-48 overflow-hidden bg-black/40">
+                  <img src="${p.image}" onerror="this.src='https://placehold.co/600x400/171b22/e5c17b?text=NEXUS+RESIDENCE'" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer" onclick="window.__nexusInspectProperty('${p.id}')" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg nexus-glass border nexus-border text-[10px] font-mono uppercase tracking-wider text-white">
+                    ${p.tag}
+                  </span>
+                  <button type="button" onclick="window.__nexusToggleSave('${p.id}')" aria-label="Save property" class="absolute top-3 right-3 w-8 h-8 rounded-full nexus-glass border nexus-border flex items-center justify-center transition hover:scale-110 ${isSaved ? 'nexus-accent-bg' : 'text-white'}">
+                    ${isSaved ? '♥' : '♡'}
+                  </button>
+                  <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200">
+                    <span class="font-mono">${p.region}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">${p.yieldPct}% Yield</span>
+                  </div>
+                </div>
+
+                <div class="p-4">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div class="text-lg font-extrabold tracking-tight nexus-accent-text">${formatPrice(p.priceEur)}</div>
+                    <span class="text-[10px] font-mono uppercase nexus-text-muted">${p.intent}</span>
+                  </div>
+                  <h3 class="font-bold text-sm mt-1 truncate cursor-pointer hover:nexus-accent-text transition" onclick="window.__nexusInspectProperty('${p.id}')">${p.title}</h3>
+                  <p class="text-xs nexus-text-secondary mt-0.5 flex items-center gap-1">
+                    <span class="nexus-accent-text">◎</span> ${p.location}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4">
+                <div class="pt-3 border-t nexus-border flex items-center justify-between text-[11px] nexus-text-muted font-mono">
+                  <span>${p.beds} Beds</span>
+                  <span>•</span>
+                  <span>${p.baths} Baths</span>
+                  <span>•</span>
+                  <span>${p.sqm} m²</span>
+                </div>
+                <div class="mt-3 flex items-center gap-2">
+                  <button type="button" onclick="window.__nexusInspectProperty('${p.id}')" class="flex-1 nexus-btn nexus-surface border nexus-border hover:border-amber-400/50 py-2 text-xs font-semibold transition">
+                    Inspect Asset
+                  </button>
+                  <button type="button" onclick="window.__nexusFocusPin('${p.id}')" class="nexus-btn nexus-surface border nexus-border hover:border-amber-400/50 px-2.5 py-2 text-xs nexus-accent-text" title="Locate on Spatial Map">
+                    ⌖
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // B. Render Interactive Spatial Vector Map & Floating Asset Intelligence Panel
+      // Regional viewBox focus targets (SVG coordinates)
+      const REGION_FOCUS = {
+        ALL: { viewBox: '0 0 800 400', label: 'GLOBAL OVERVIEW' },
+        Europe: { viewBox: '320 30 220 160', label: 'EUROPE' },
+        'Middle East': { viewBox: '440 100 160 140', label: 'MIDDLE EAST' },
+        Americas: { viewBox: '40 40 280 340', label: 'AMERICAS' },
+        'Asia Pacific': { viewBox: '480 40 280 300', label: 'ASIA PACIFIC' }
+      };
+
+      // Category → pin color mapping
+      const TYPE_PIN_COLOR = {
+        'Modern Villa': '#e5c17b',
+        'Luxury Penthouse': '#a78bfa',
+        'Architectural Mansion': '#34d399',
+        'New Development': '#22d3ee'
+      };
+
+      function renderSpatialMap(filteredList) {
+        const pinsLayer = document.getElementById('map-pins-layer');
+        const densityLayer = document.getElementById('map-density-layer');
+        const svg = document.getElementById('nexus-spatial-svg');
+        const visibleIds = new Set(filteredList.map((p) => p.id));
+        const activeLayer = state.mapLayer || 'pins';
+
+        // Regional focus (smooth viewBox transition)
+        const focus = REGION_FOCUS[state.region] || REGION_FOCUS.ALL;
+        if (svg && svg.getAttribute('viewBox') !== focus.viewBox) {
+          svg.setAttribute('viewBox', focus.viewBox);
+        }
+
+        // Density / heat circles (simple aggregation under pins)
+        if (densityLayer) {
+          if (activeLayer === 'density' || activeLayer === 'yield' || activeLayer === 'price') {
+            densityLayer.innerHTML = filteredList.map((p) => {
+              const intensity = activeLayer === 'yield'
+                ? Math.min(1, (p.yieldPct || 0) / 10)
+                : activeLayer === 'price'
+                  ? Math.min(1, (p.priceEur / p.sqm) / 15000)
+                  : 0.55;
+              const r = 22 + intensity * 28;
+              return `<circle cx="${p.coords.x}" cy="${p.coords.y}" r="${r}" fill="url(#densityGlow)" opacity="${0.25 + intensity * 0.45}" />`;
+            }).join('');
+          } else {
+            densityLayer.innerHTML = '';
+          }
+        }
+
+        // Pins
+        pinsLayer.innerHTML = state.properties.map((p) => {
+          const active = visibleIds.has(p.id);
+          const isSelected = state.selectedPropertyId === p.id;
+          const opacity = active ? '1' : '0.18';
+          const baseColor = TYPE_PIN_COLOR[p.type] || '#ffffff';
+          const fill = isSelected ? 'var(--accent)' : baseColor;
+          const r = isSelected ? 8 : 5.5;
+
+          // Yield / price visual encoding when those layers are active
+          let extra = '';
+          if (active && (activeLayer === 'yield' || activeLayer === 'price')) {
+            const label = activeLayer === 'yield'
+              ? `${(p.yieldPct || 0).toFixed(1)}%`
+              : formatCompactPrice(p.priceEur / p.sqm);
+            extra = `<text x="${p.coords.x}" y="${p.coords.y - 14}" text-anchor="middle" fill="#e5e7eb" font-size="9" font-family="JetBrains Mono, monospace">${label}</text>`;
+          }
+
+          return `
+            <g class="cursor-pointer" style="opacity:${opacity}" onclick="window.__nexusSelectPin('${p.id}')" role="button" aria-label="Select ${p.title}">
+              ${isSelected ? `<circle cx="${p.coords.x}" cy="${p.coords.y}" r="20" fill="url(#pinGlow)" class="pin-ring" />` : ''}
+              <circle cx="${p.coords.x}" cy="${p.coords.y}" r="${r + 4}" fill="rgba(0,0,0,0.55)" />
+              <circle cx="${p.coords.x}" cy="${p.coords.y}" r="${r}" fill="${fill}" stroke="#0b0d10" stroke-width="1.5" />
+              ${extra}
+            </g>
+          `;
+        }).join('');
+
+        // Asset Intelligence Panel (floating card)
+        const selected = state.properties.find((p) => p.id === state.selectedPropertyId) || filteredList[0] || state.properties[0];
+        const card = document.getElementById('map-floating-card');
+        if (selected && card) {
+          const pricePerSqm = selected.sqm ? Math.round(selected.priceEur / selected.sqm) : 0;
+          const verification = selected.tag || 'DEMO';
+          card.innerHTML = `
+            <div class="relative h-24 rounded-lg overflow-hidden mb-2">
+              <img src="${selected.image}" alt="${selected.title}" class="w-full h-full object-cover" loading="lazy" />
+              <div class="absolute top-1.5 left-1.5 flex gap-1">
+                <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono text-amber-300">${selected.region}</span>
+                <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono text-cyan-300">DEMO</span>
+              </div>
+            </div>
+            <div class="text-[10px] font-mono nexus-text-muted mb-0.5">${selected.id} · ${selected.type}</div>
+            <div class="text-xs font-bold truncate leading-tight">${selected.title}</div>
+            <div class="text-xs font-extrabold nexus-accent-text mt-0.5">${formatPrice(selected.priceEur)}</div>
+            <div class="text-[11px] nexus-text-secondary mt-0.5">${selected.location} · ${selected.sqm} m² · ${formatCompactPrice(pricePerSqm)}/m²</div>
+            <div class="flex items-center gap-2 mt-1.5 text-[10px] font-mono">
+              <span class="text-emerald-400">Est. yield ${selected.yieldPct}%</span>
+              <span class="nexus-text-muted">·</span>
+              <span class="nexus-text-muted">${verification}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+              <button type="button" onclick="window.__nexusInspectProperty('${selected.id}')" class="nexus-btn nexus-accent-bg py-1.5 text-[11px] font-bold">
+                Open Dossier ↗
+              </button>
+              <button type="button" onclick="window.__nexusToggleShortlist('${selected.id}')" class="nexus-btn nexus-surface border nexus-border py-1.5 text-[11px] font-semibold nexus-text-secondary hover:text-white">
+                Shortlist
+              </button>
+            </div>
+          `;
+        }
+
+        // Status ribbon
+        const regionEl = document.getElementById('map-active-region-readout');
+        const countEl = document.getElementById('map-asset-count-readout');
+        const layerEl = document.getElementById('map-layer-readout');
+        if (regionEl) regionEl.textContent = `REGION: ${state.region.toUpperCase()}`;
+        if (countEl) countEl.textContent = `${filteredList.length} assets`;
+        if (layerEl) layerEl.textContent = `LAYER: ${(activeLayer || 'pins').toUpperCase()}`;
+
+        // Region pill styling
+        document.querySelectorAll('.map-region-btn').forEach((btn) => {
+          const r = btn.getAttribute('data-map-region');
+          if (r === state.region) {
+            btn.className = 'map-region-btn px-2.5 py-1 rounded-lg text-xs font-semibold nexus-accent-bg';
+          } else {
+            btn.className = 'map-region-btn px-2.5 py-1 rounded-lg text-xs nexus-surface border nexus-border nexus-text-secondary hover:text-white';
+          }
+        });
+
+        // Layer button styling
+        document.querySelectorAll('.map-layer-btn').forEach((btn) => {
+          const layer = btn.getAttribute('data-map-layer');
+          if (layer === activeLayer) {
+            btn.className = 'map-layer-btn px-2 py-1 rounded border nexus-border nexus-accent-soft font-semibold';
+          } else {
+            btn.className = 'map-layer-btn px-2 py-1 rounded border nexus-border nexus-text-secondary hover:text-white';
+          }
+        });
+      }
+
+      // C. Render Bi-Directional Analytics Chart
+      function renderAnalyticsChart(filteredList) {
+        const categories = ['Modern Villa', 'Penthouse', 'Mansion', 'New Development'];
+        const container = document.getElementById('interactive-chart-container');
+
+        // Calculate KPI metrics from filtered properties
+        const count = filteredList.length;
+        const avgPrice = count ? filteredList.reduce((acc, p) => acc + p.priceEur, 0) / count : 0;
+        const avgYield = count ? (filteredList.reduce((acc, p) => acc + p.yieldPct, 0) / count).toFixed(1) : '0.0';
+
+        document.getElementById('kpi-avg-price').textContent = formatCompactPrice(avgPrice);
+        document.getElementById('kpi-avg-yield').textContent = `${avgYield}%`;
+        document.getElementById('kpi-asset-count').textContent = count;
+
+        // Calculate totals per category across region-filtered properties
+        const baseList = state.region === 'ALL' ? state.properties : state.properties.filter((p) => p.region === state.region);
+        const maxVal = Math.max(1, ...categories.map((cat) => baseList.filter((p) => p.type === cat).reduce((s, p) => s + p.priceEur, 0)));
+
+        container.innerHTML = categories.map((cat) => {
+          const items = baseList.filter((p) => p.type === cat);
+          const totalEur = items.reduce((s, p) => s + p.priceEur, 0);
+          const pct = Math.round((totalEur / maxVal) * 100);
+          const isActiveBar = state.type === cat;
+
+          return `
+            <button type="button" onclick="window.__nexusToggleChartType('${cat}')" class="w-full text-left group p-2 rounded-lg transition ${isActiveBar ? 'nexus-accent-soft border' : 'hover:bg-white/5'}">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium ${isActiveBar ? 'nexus-accent-text font-bold' : ''}">${cat} <span class="nexus-text-muted font-mono text-[10px]">(${items.length})</span></span>
+                <span class="font-mono text-[11px] nexus-text-secondary">${formatCompactPrice(totalEur)}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-black/40 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${Math.max(pct, items.length ? 8 : 0)}%; background-color: var(--accent);"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const clearBtn = document.getElementById('chart-clear-filter-btn');
+        if (state.type !== 'ALL') clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      // D. Render Mega-Menu Live Spotlight
+      function renderMegaMenuSpotlight(filteredList) {
+        const container = document.getElementById('mega-menu-live-items');
+        document.getElementById('mega-menu-region-tag').textContent = state.region.toUpperCase();
+        const spotlight = (filteredList.length ? filteredList : state.properties).slice(0, 2);
+
+        container.innerHTML = spotlight.map((p) => `
+          <div onclick="window.__nexusInspectProperty('${p.id}')" class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 cursor-pointer border border-transparent hover:nexus-border transition">
+            <img src="${p.image}" alt="${p.title}" class="w-14 h-12 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">${p.title}</div>
+              <div class="text-[11px] nexus-text-secondary truncate">${p.location}</div>
+              <div class="text-xs font-extrabold nexus-accent-text">${formatPrice(p.priceEur)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // E. Update Header Contextual CTA, Filter Chips & Deep-Link Preview
+      function renderHeaderAndFilters(filteredList) {
+        const ctaLabel = document.getElementById('contextual-cta-label');
+        if (state.region !== 'ALL') {
+          ctaLabel.textContent = `Explore ${state.region} Properties`;
+        } else if (state.shortlist.length > 0) {
+          ctaLabel.textContent = `Review Shortlist (${state.shortlist.length})`;
+        } else {
+          ctaLabel.textContent = 'Explore Portfolio';
+        }
+
+        // Update shortlist badge
+        const badge = document.getElementById('shortlist-badge');
+        badge.textContent = state.shortlist.length;
+
+        // Sync inputs
+        document.getElementById('utility-region-select').value = state.region;
+        document.getElementById('utility-currency-select').value = state.currency;
+        document.getElementById('filter-type').value = state.type;
+        document.getElementById('filter-currency-hint').textContent = state.currency;
+        document.getElementById('geo-detected-label').textContent = state.region === 'ALL' ? 'Global Multi-Region' : state.region;
+
+        // Intent buttons
+        document.querySelectorAll('.intent-btn').forEach((btn) => {
+          const val = btn.getAttribute('data-intent');
+          if (val === state.intent) {
+            btn.className = 'intent-btn px-3 py-1 rounded-lg text-xs font-semibold nexus-accent-bg';
+          } else {
+            btn.className = 'intent-btn px-3 py-1 rounded-lg text-xs font-medium nexus-text-secondary hover:text-white';
+          }
+        });
+
+        // Chips & Deep link
+        const chips = [];
+        chips.push(`<span class="px-2.5 py-0.5 rounded-full nexus-elevated border nexus-border text-[11px]">Region: <strong>${state.region}</strong></span>`);
+        if (state.intent !== 'ALL') chips.push(`<span class="px-2.5 py-0.5 rounded-full nexus-accent-soft border text-[11px]">Intent: <strong>${state.intent}</strong></span>`);
+        if (state.type !== 'ALL') chips.push(`<span class="px-2.5 py-0.5 rounded-full nexus-accent-soft border text-[11px]">Type: <strong>${state.type}</strong></span>`);
+        if (state.minAreaSqm > 0) chips.push(`<span class="px-2.5 py-0.5 rounded-full nexus-accent-soft border text-[11px]">Min Area: <strong>${state.minAreaSqm} m²</strong></span>`);
+        if (state.locationQuery) chips.push(`<span class="px-2.5 py-0.5 rounded-full nexus-accent-soft border text-[11px]">Query: "${state.locationQuery}"</span>`);
+
+        document.getElementById('chips-container').innerHTML = `<span class="nexus-text-muted font-mono text-[11px]">ACTIVE STATE:</span>` + chips.join('');
+        document.getElementById('deep-link-preview').textContent = `#region=${encodeURIComponent(state.region)}&intent=${state.intent}&area=${state.minAreaSqm}&cur=${state.currency}`;
+      }
+
+      // E2. Render Professional Workspace / JARVISER Realtor Panel
+      function renderWorkspace(filteredList) {
+        const body = document.getElementById('workspace-panel-body');
+        if (!body) return;
+        const activeProp = state.properties.find((p) => p.id === state.selectedPropertyId) || filteredList[0] || state.properties[0];
+        const grossAnnualRentEur = activeProp ? (activeProp.priceEur * activeProp.yieldPct) / 100 : 0;
+
+        document.querySelectorAll('.ws-tab-btn').forEach((btn) => {
+          const tab = btn.getAttribute('data-ws-tab');
+          if (tab === state.workspaceTab) {
+            btn.className = 'ws-tab-btn nexus-btn nexus-accent-bg px-3.5 py-2 text-xs font-bold';
+          } else {
+            btn.className = 'ws-tab-btn nexus-btn nexus-surface border nexus-border px-3.5 py-2 text-xs font-semibold nexus-text-secondary hover:text-white';
+          }
+        });
+
+        if (state.workspaceTab === 'realtor') {
+          body.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-8">
+                <div class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text mb-1">JARVISER REALTOR · ILLUSTRATIVE SAMPLE BRIEFING</div>
+                <h4 class="text-lg font-bold">${activeProp ? activeProp.title : 'No asset selected'} <span class="text-sm font-normal nexus-text-secondary">(${activeProp ? activeProp.location : ''})</span></h4>
+                <p class="text-xs nexus-text-secondary mt-2 leading-relaxed">
+                  Modeled annual gross rental return at ${activeProp ? activeProp.yieldPct : 0}% yield is
+                  <strong class="nexus-accent-text">${formatPrice(grossAnnualRentEur)}</strong>/yr
+                  (~${formatPrice(grossAnnualRentEur / 12)}/mo). Qualified local advisors review title registry, zoning, and transaction milestones before closing.
+                </p>
+                <div class="mt-4 grid grid-cols-3 gap-3">
+                  <div class="nexus-elevated border nexus-border rounded-xl p-3 text-center">
+                    <div class="text-[10px] font-mono nexus-text-muted">PRICE / M²</div>
+                    <div class="text-sm font-extrabold mt-0.5 nexus-accent-text">${activeProp ? formatCompactPrice(activeProp.priceEur / activeProp.sqm) : '—'}</div>
+                  </div>
+                  <div class="nexus-elevated border nexus-border rounded-xl p-3 text-center">
+                    <div class="text-[10px] font-mono nexus-text-muted">EST. ANNUAL RENT</div>
+                    <div class="text-sm font-extrabold mt-0.5 text-emerald-400">${formatCompactPrice(grossAnnualRentEur)}</div>
+                  </div>
+                  <div class="nexus-elevated border nexus-border rounded-xl p-3 text-center">
+                    <div class="text-[10px] font-mono nexus-text-muted">SHORTLISTED</div>
+                    <div class="text-sm font-extrabold mt-0.5">${state.shortlist.length} Assets</div>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-4 flex flex-col justify-between">
+                <div class="text-xs nexus-text-secondary mb-3">
+                  <div class="font-semibold text-white mb-1">Quick Advisory Dispatch</div>
+                  Send current filtered selection (${filteredList.length} properties) and currency view (${state.currency}) to a regional broker.
+                </div>
+                <button type="button" onclick="showToast('Broker briefing generated for ${filteredList.length} assets · ${state.currency} view'); bus.emit('BROKER_BRIEFING_REQUESTED', { count: ${filteredList.length} });" class="nexus-btn nexus-accent-bg w-full py-2.5 text-xs font-bold">
+                  Generate Broker Briefing ↗
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (state.workspaceTab === 'agency') {
+          body.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1">01 / PORTFOLIO & MANDATES</div>
+                <div class="font-bold text-sm mb-1">Multi-Region Agency Sync</div>
+                <p class="nexus-text-secondary leading-relaxed">Coordinate listings across Europe, Middle East, Americas, and Asia Pacific with unified currency normalization.</p>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1">02 / DEAL PIPELINE</div>
+                <div class="font-bold text-sm mb-1">Client Shortlist & Viewings</div>
+                <p class="nexus-text-secondary leading-relaxed">Currently tracking <strong class="text-white">${state.shortlist.length}</strong> client-shortlisted properties in the active session state.</p>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1">03 / AUTOMATION RULES</div>
+                <div class="font-bold text-sm mb-1">Geo & Yield Triggers</div>
+                <p class="nexus-text-secondary leading-relaxed">Automatically surface high-yield assets (&gt;6.5%) and regional advisory desks when geo-fences change.</p>
+              </div>
+            </div>
+          `;
+        } else if (state.workspaceTab === 'standards') {
+          body.innerHTML = `
+            <div class="space-y-5 text-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-widest nexus-accent-text mb-1">TOKENIZATION STANDARDS · INSTITUTIONAL RAILS</div>
+                  <h4 class="text-base font-bold">Security Token Standards & Regulated Platforms</h4>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md nexus-accent-soft border text-[10px] font-mono">LUXIMMO INTELLIGENCE LAYER</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                  <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1.5">ERC-3643 (T-REX)</div>
+                  <div class="font-bold text-sm mb-1.5">Permissioned Security Token Standard</div>
+                  <p class="nexus-text-secondary leading-relaxed mb-3">
+                    The leading Ethereum standard for regulated security tokens. Embeds on-chain identity, transfer restrictions, and compliance rules so only verified investors can hold or transfer tokens. Widely used for real-estate, funds, and private equity issuances.
+                  </p>
+                  <ul class="space-y-1 nexus-text-secondary">
+                    <li>• On-chain KYC / identity registry</li>
+                    <li>• Forced transfers & freeze capabilities</li>
+                    <li>• Multi-chain EVM support</li>
+                  </ul>
+                </div>
+
+                <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                  <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1.5">SECURITIZE</div>
+                  <div class="font-bold text-sm mb-1.5">Institutional Tokenization Platform</div>
+                  <p class="nexus-text-secondary leading-relaxed mb-3">
+                    One of the most regulated and widely adopted RWA platforms. Operates as a registered broker-dealer, transfer agent, and Alternative Trading System (ATS). Powers tokenized funds and real-estate-linked vehicles for major asset managers.
+                  </p>
+                  <ul class="space-y-1 nexus-text-secondary">
+                    <li>• SEC-registered infrastructure</li>
+                    <li>• Secondary market via regulated ATS</li>
+                    <li>• Used by BlackRock, Apollo, KKR & others</li>
+                  </ul>
+                </div>
+
+                <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                  <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1.5">XRPL NATIVE ISSUANCE</div>
+                  <div class="font-bold text-sm mb-1.5">XRP Ledger Real-Estate Rails</div>
+                  <p class="nexus-text-secondary leading-relaxed mb-3">
+                    Protocol-level issued currencies with authorized trust lines, freeze, and clawback. Selected by Dubai Land Department for title-deed tokenization (PRYPCO Mint / Ctrl Alt) with registry synchronization and Ripple Custody.
+                  </p>
+                  <ul class="space-y-1 nexus-text-secondary">
+                    <li>• 3–5s deterministic settlement</li>
+                    <li>• Native compliance controls</li>
+                    <li>• Government-synced Dubai pilot</li>
+                  </ul>
+                </div>
+
+                <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                  <div class="text-[10px] font-mono uppercase nexus-accent-text mb-1.5">OTHER KEY STANDARDS</div>
+                  <div class="font-bold text-sm mb-1.5">Complementary Token Frameworks</div>
+                  <p class="nexus-text-secondary leading-relaxed mb-3">
+                    Additional standards and platforms used across the tokenized real-estate stack for different jurisdictions and asset structures.
+                  </p>
+                  <ul class="space-y-1 nexus-text-secondary">
+                    <li>• <strong class="text-white">ERC-1400</strong> — earlier security token framework</li>
+                    <li>• <strong class="text-white">ERC-7518</strong> — dynamic compliance (DyCIST)</li>
+                    <li>• Tokeny, Brickken, DigiShares, RedSwan</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="nexus-surface border nexus-border rounded-xl p-4">
+                <div class="text-[10px] font-mono uppercase tracking-widest nexus-text-muted mb-2">LUXIMMO POSITIONING</div>
+                <p class="nexus-text-secondary leading-relaxed">
+                  LUXIMMO does not issue tokens or operate a secondary market. The platform is designed as a discovery, intelligence, and professional workspace layer that can surface provenance metadata, yield models, and compliance context for assets that may later be tokenized under standards such as ERC-3643 or XRPL native issuance, or distributed via platforms such as Securitize.
+                </p>
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="font-bold text-sm mb-1.5 nexus-accent-text">Source-Aware Provenance</div>
+                <p class="nexus-text-secondary leading-relaxed">Distinguishes normalized feed items, supplied specs, and modeled yield estimates—never conflating estimates with verified deeds.</p>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="font-bold text-sm mb-1.5 nexus-accent-text">Human Professional Review</div>
+                <p class="nexus-text-secondary leading-relaxed">Qualified local brokers, legal counsel, and surveyors remain responsible for consequential real-estate decisions.</p>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-4">
+                <div class="font-bold text-sm mb-1.5 nexus-accent-text">Clear Lifecycle Labels</div>
+                <p class="nexus-text-secondary leading-relaxed">Every listing carries explicit intent, yield, and ingestion origin tags across grid, map, and modal views.</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // F. Update Adaptive Footer
+      function renderFooter() {
+        const office = REGIONAL_OFFICES[state.region] || REGIONAL_OFFICES.ALL;
+        document.getElementById('office-name').textContent = office.name;
+        document.getElementById('office-address').textContent = office.address;
+        document.getElementById('office-phone').textContent = office.phone;
+        document.getElementById('office-email').textContent = office.email;
+
+        document.getElementById('footer-inventory-count').textContent = state.properties.length;
+        document.getElementById('footer-currency-readout').textContent = `${state.currency} (${CURRENCIES[state.currency].symbol.trim()})`;
+        document.getElementById('footer-shortlist-readout').textContent = state.shortlist.length;
+
+        const journeyTag = document.getElementById('footer-journey-tag');
+        const journeyTitle = document.getElementById('footer-journey-title');
+        const journeyCta = document.getElementById('footer-journey-cta');
+
+        if (state.shortlist.length > 0) {
+          journeyTag.textContent = `JOURNEY STAGE: SHORTLIST ACTIVE (${state.shortlist.length} SAVED)`;
+          journeyTitle.textContent = 'Your local shortlist is ready to include in a property enquiry.';
+          journeyCta.textContent = 'Prepare Property Enquiry ↗';
+        } else if (state.region !== 'ALL') {
+          journeyTag.textContent = `JOURNEY STAGE: REGIONAL EXPLORATION (${state.region.toUpperCase()})`;
+          journeyTitle.textContent = `Review properties in ${state.region} and prepare an enquiry with the LUXIMMO team.`;
+          journeyCta.textContent = 'Prepare Property Enquiry ↗';
+        } else {
+          journeyTag.textContent = 'JOURNEY STAGE: DISCOVERY';
+          journeyTitle.textContent = 'Looking for a bespoke architectural acquisition?';
+          journeyCta.textContent = 'Explore Professional Services ↗';
+        }
+      }
+
+      // G. Update Shortlist in Admin Drawer
+      function renderShortlistDrawer() {
+        const countEl = document.getElementById('drawer-shortlist-count');
+        const listEl = document.getElementById('drawer-shortlist-items');
+        countEl.textContent = `${state.shortlist.length} saved`;
+
+        if (state.shortlist.length === 0) {
+          listEl.innerHTML = `<p class="nexus-text-muted italic">No properties shortlisted yet. Click ♡ on any residence.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.shortlist.map((id) => {
+          const p = state.properties.find((item) => item.id === id);
+          if (!p) return '';
+          return `
+            <div class="flex items-center justify-between p-2 rounded-lg nexus-elevated border nexus-border">
+              <div class="truncate pr-2">
+                <div class="font-bold text-white truncate">${p.title}</div>
+                <div class="nexus-accent-text font-mono text-[11px]">${formatPrice(p.priceEur)}</div>
+              </div>
+              <button type="button" onclick="window.__nexusToggleSave('${p.id}')" class="text-xs text-rose-400 hover:underline shrink-0">Remove</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // H. Event Bus Live Log Renderer
+      bus.on('*', (entry) => {
+        const logContainer = document.getElementById('event-bus-log');
+        const countBadge = document.getElementById('bus-event-count');
+        countBadge.textContent = bus.history.length;
+
+        const row = document.createElement('div');
+        row.className = 'p-1.5 rounded bg-white/[0.03] border border-white/[0.05] text-slate-300';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="nexus-accent-text font-bold">${entry.type}</span>
+            <span class="nexus-text-muted">${entry.time}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 truncate mt-0.5">${JSON.stringify(entry.payload)}</div>
+        `;
+        logContainer.prepend(row);
+      });
+
+      // ===================================================================
+      // GLOBAL INTERACTION HANDLERS (EMITTING TO REACTIVE BUS)
+      // ===================================================================
+
+      window.__nexusSelectPin = function (id) {
+        const prop = state.properties.find((p) => p.id === id);
+        if (!prop) return;
+        state.selectedPropertyId = id;
+        bus.emit('MAP_MARKER_SELECTED', { id: prop.id, title: prop.title, region: prop.region });
+        renderAll();
+      };
+
+      window.__nexusFocusPin = function (id) {
+        window.__nexusSelectPin(id);
+        document.getElementById('spatial-explorer').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      window.__nexusToggleSave = function (id) {
+        const idx = state.shortlist.indexOf(id);
+        if (idx === -1) {
+          state.shortlist.push(id);
+          showToast('Added residence to Shortlist');
+          bus.emit('SHORTLIST_ADDED', { id, totalSaved: state.shortlist.length });
+        } else {
+          state.shortlist.splice(idx, 1);
+          showToast('Removed from Shortlist');
+          bus.emit('SHORTLIST_REMOVED', { id, totalSaved: state.shortlist.length });
+        }
+        const badge = document.getElementById('shortlist-badge');
+        if (badge) {
+          badge.classList.remove('pulse-once');
+          void badge.offsetWidth;
+          badge.classList.add('pulse-once');
+        }
+        renderAll();
+      };
+      // Alias used by Spatial Intelligence panel
+      window.__nexusToggleShortlist = window.__nexusToggleSave;
+
+      window.__nexusToggleChartType = function (category) {
+        state.type = state.type === category ? 'ALL' : category;
+        bus.emit('ANALYTICS_BAR_CLICKED', { activeType: state.type });
+        renderAll();
+      };
+
+      window.__nexusInspectProperty = function (id) {
+        const p = state.properties.find((item) => item.id === id);
+        if (!p) return;
+        state.selectedPropertyId = id;
+        bus.emit('PROPERTY_INSPECTED', { id: p.id, title: p.title });
+
+        const modal = document.getElementById('property-modal');
+        const content = document.getElementById('property-modal-content');
+        const vipRuleActive = document.getElementById('auto-rule-vip').checked;
+
+        content.innerHTML = `
+          <div class="relative h-64 sm:h-72">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111419] via-transparent to-black/30"></div>
+            <button type="button" onclick="document.getElementById('property-modal').classList.add('hidden')" class="absolute top-4 right-4 w-9 h-9 rounded-full nexus-glass border nexus-border text-white flex items-center justify-center hover:scale-105">✕</button>
+            <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded nexus-accent-bg text-[10px] font-mono font-bold uppercase">${p.region} · ${p.type}</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1">${p.title}</h3>
+              </div>
+              <div class="text-2xl font-extrabold nexus-accent-text">${formatPrice(p.priceEur)}</div>
+            </div>
+          </div>
+          <div class="p-6">
+            ${vipRuleActive ? `
+              <div class="mb-4 p-3 rounded-xl nexus-accent-soft border text-xs flex items-center justify-between">
+                <span><strong>Automation Rule Active:</strong> Complimentary private architectural tour & legal due-diligence pack unlocked.</span>
+                <span class="font-mono text-[10px]">VIP-GEO</span>
+              </div>
+            ` : ''}
+            <div class="grid grid-cols-4 gap-3 text-center mb-5">
+              <div class="nexus-elevated border nexus-border rounded-xl p-2.5">
+                <div class="text-[10px] font-mono nexus-text-muted">BEDROOMS</div>
+                <div class="text-base font-bold mt-0.5">${p.beds}</div>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-2.5">
+                <div class="text-[10px] font-mono nexus-text-muted">BATHROOMS</div>
+                <div class="text-base font-bold mt-0.5">${p.baths}</div>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-2.5">
+                <div class="text-[10px] font-mono nexus-text-muted">LIVING AREA</div>
+                <div class="text-base font-bold mt-0.5">${p.sqm} m²</div>
+              </div>
+              <div class="nexus-elevated border nexus-border rounded-xl p-2.5">
+                <div class="text-[10px] font-mono nexus-text-muted">EST. YIELD</div>
+                <div class="text-base font-bold mt-0.5 text-emerald-400">${p.yieldPct}%</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm nexus-text-secondary leading-relaxed mb-5">
+              Illustrative sample record for ${p.location}. Property characteristics, condition, measurements, availability and title provenance have not been independently verified. Confirm all details with an authorized source before relying on them.
+            </p>
+            <div class="flex flex-wrap items-center justify-end gap-3">
+              <button type="button" onclick="window.__nexusToggleSave('${p.id}'); window.__nexusInspectProperty('${p.id}')" class="nexus-btn nexus-elevated border nexus-border px-4 py-2.5 text-xs font-semibold">
+                ${state.shortlist.includes(p.id) ? '♥ Saved in Shortlist' : '♡ Save to Shortlist'}
+              </button>
+              <a href="/luximmo-legacy/workspace.html?view=contact&property=${encodeURIComponent(p.id)}" class="nexus-btn nexus-accent-bg px-5 py-2.5 text-xs font-bold inline-flex items-center">
+                Prepare Enquiry ↗
+              </a>
+            </div>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        renderAll();
+      };
+
+      window.__nexusResetFilters = function () {
+        state.region = 'ALL';
+        state.intent = 'ALL';
+        state.type = 'ALL';
+        state.maxPriceEur = 999999999;
+        state.minAreaSqm = 0;
+        state.locationQuery = '';
+        document.getElementById('filter-location').value = '';
+        document.getElementById('filter-price').value = '999999999';
+        const minAreaEl = document.getElementById('filter-min-area');
+        if (minAreaEl) minAreaEl.value = '';
+        bus.emit('FILTERS_RESET', {});
+        renderAll();
+      };
+
+      // ===================================================================
+      // WIRE UP UI CONTROLS & EVENT LISTENERS
+      // ===================================================================
+
+      // Scroll Header Compression
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('main-header');
+        if (window.scrollY > 40) header.classList.add('compressed');
+        else header.classList.remove('compressed');
+      }, { passive: true });
+
+      // Region Selectors (Utility + Map Pills)
+      document.getElementById('utility-region-select').addEventListener('change', (e) => {
+        state.region = e.target.value;
+        bus.emit('REGION_SELECTED', { region: state.region, source: 'utility-bar' });
+        renderAll();
+      });
+
+      document.querySelectorAll('.map-region-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.region = btn.getAttribute('data-map-region');
+          bus.emit('REGION_SELECTED', { region: state.region, source: 'spatial-map' });
+          renderAll();
+        });
+      });
+
+      // Spatial Intelligence — Layer controls
+      document.querySelectorAll('.map-layer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mapLayer = btn.getAttribute('data-map-layer') || 'pins';
+          bus.emit('MAP_LAYER_CHANGED', { layer: state.mapLayer });
+          renderAll();
+        });
+      });
+
+      // Fullscreen map
+      const mapFsBtn = document.getElementById('map-fullscreen-btn');
+      if (mapFsBtn) {
+        mapFsBtn.addEventListener('click', () => {
+          const container = document.getElementById('map-canvas-container');
+          if (!container) return;
+          if (!document.fullscreenElement) {
+            container.requestFullscreen?.().catch(() => showToast('Fullscreen not available in this context'));
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      // Reset map view to global
+      const mapResetBtn = document.getElementById('map-reset-view-btn');
+      if (mapResetBtn) {
+        mapResetBtn.addEventListener('click', () => {
+          state.region = 'ALL';
+          state.mapLayer = 'pins';
+          bus.emit('MAP_VIEW_RESET', {});
+          renderAll();
+          showToast('Map view reset to global overview');
+        });
+      }
+
+      // Currency Switcher
+      document.getElementById('utility-currency-select').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        bus.emit('CURRENCY_CHANGED', { currency: state.currency });
+        showToast(`Currency switched to ${state.currency}`);
+        renderAll();
+      });
+
+      // Day / Night Mode Toggle
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const html = document.documentElement;
+        const isLight = html.classList.toggle('light-theme');
+        state.theme = isLight ? 'light' : 'dark';
+        document.getElementById('theme-icon').textContent = isLight ? '☾' : '☀';
+        document.getElementById('theme-label').textContent = isLight ? 'Night' : 'Day';
+        bus.emit('THEME_MODE_CHANGED', { mode: state.theme });
+      });
+
+      // Intent Pills & Mega-Menu Intent Links
+      document.querySelectorAll('.intent-btn, [data-nav-intent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.intent = btn.getAttribute('data-intent') || btn.getAttribute('data-nav-intent');
+          bus.emit('INTENT_UPDATED', { intent: state.intent });
+          renderAll();
+        });
+      });
+
+      // Search Inputs
+      const locInput = document.getElementById('filter-location');
+      const clearLocBtn = document.getElementById('clear-location-btn');
+      locInput.addEventListener('input', (e) => {
+        state.locationQuery = e.target.value;
+        clearLocBtn.classList.toggle('hidden', !state.locationQuery);
+        bus.emit('FILTER_QUERY_UPDATED', { query: state.locationQuery });
+        renderAll();
+      });
+      clearLocBtn.addEventListener('click', () => {
+        locInput.value = '';
+        state.locationQuery = '';
+        clearLocBtn.classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('filter-type').addEventListener('change', (e) => {
+        state.type = e.target.value;
+        bus.emit('FILTER_TYPE_UPDATED', { type: state.type });
+        renderAll();
+      });
+
+      document.getElementById('filter-price').addEventListener('change', (e) => {
+        state.maxPriceEur = Number(e.target.value);
+        bus.emit('FILTER_BUDGET_UPDATED', { maxPriceEur: state.maxPriceEur });
+        renderAll();
+      });
+
+      const minAreaInput = document.getElementById('filter-min-area');
+      if (minAreaInput) {
+        minAreaInput.addEventListener('input', (e) => {
+          state.minAreaSqm = Math.max(0, Number(e.target.value) || 0);
+          bus.emit('FILTER_MIN_AREA_UPDATED', { minAreaSqm: state.minAreaSqm });
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('.ws-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.workspaceTab = btn.getAttribute('data-ws-tab');
+          bus.emit('WORKSPACE_TAB_CHANGED', { tab: state.workspaceTab });
+          renderAll();
+        });
+      });
+
+      document.getElementById('sort-properties-select').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        bus.emit('SORT_UPDATED', { sortBy: state.sortBy });
+        renderAll();
+      });
+
+      document.getElementById('apply-search-btn').addEventListener('click', () => {
+        document.getElementById('featured-properties').scrollIntoView({ behavior: 'smooth' });
+        bus.emit('SEARCH_EXECUTED', { results: getFilteredProperties().length });
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', window.__nexusResetFilters);
+      document.getElementById('chart-clear-filter-btn').addEventListener('click', () => {
+        state.type = 'ALL';
+        renderAll();
+      });
+
+      // Export the visible sample records with explicit provenance labels.
+      document.getElementById('export-analytics-btn').addEventListener('click', () => {
+        const rows = getFilteredProperties();
+        const columns = [
+          ['id', 'ID'], ['title', 'Property'], ['location', 'Location'],
+          ['region', 'Region'], ['type', 'Property Type'], ['priceEur', 'Asking Price EUR'],
+          ['sqm', 'Area m2'], ['yieldPct', 'Modeled Gross Yield %']
+        ];
+        const csvCell = (value) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+        const csv = [
+          [...columns.map((column) => column[1]), 'Data Status'].map(csvCell).join(','),
+          ...rows.map((property) => [
+            ...columns.map((column) => property[column[0]]),
+            'ILLUSTRATIVE_SAMPLE_NOT_VERIFIED'
+          ].map(csvCell).join(','))
+        ].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'luximmo-sample-portfolio.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+        bus.emit('ANALYTICS_EXPORTED', { count: rows.length, currency: state.currency, dataStatus: 'ILLUSTRATIVE_SAMPLE' });
+        showToast('Sample portfolio CSV exported with explicit data-status labels');
+      });
+
+      // Contextual Header CTA & Footer CTA
+      document.getElementById('contextual-header-cta').addEventListener('click', () => {
+        if (state.shortlist.length > 0) {
+          document.getElementById('admin-drawer').classList.remove('hidden');
+        } else {
+          document.getElementById('featured-properties').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('footer-journey-cta').addEventListener('click', () => {
+        window.location.href = '/luximmo-legacy/workspace.html?view=contact';
+      });
+
+      // Admin Studio Drawer & Design Tokens
+      const adminDrawer = document.getElementById('admin-drawer');
+      document.getElementById('admin-studio-btn').addEventListener('click', () => adminDrawer.classList.remove('hidden'));
+      document.getElementById('shortlist-drawer-btn').addEventListener('click', () => adminDrawer.classList.remove('hidden'));
+      document.getElementById('close-admin-btn').addEventListener('click', () => adminDrawer.classList.add('hidden'));
+
+      document.querySelectorAll('.token-accent-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const root = document.documentElement.style;
+          const accent = btn.getAttribute('data-token-accent');
+          root.setProperty('--accent', accent);
+          root.setProperty('--accent-hover', btn.getAttribute('data-token-hover'));
+          root.setProperty('--accent-soft', btn.getAttribute('data-token-soft'));
+          root.setProperty('--accent-glow', btn.getAttribute('data-token-glow'));
+          bus.emit('DESIGN_TOKEN_UPDATED', { token: 'accent', value: accent });
+          showToast('Global accent token propagated across all components');
+        });
+      });
+
+      document.querySelectorAll('.token-radius-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rad = btn.getAttribute('data-token-radius');
+          document.documentElement.style.setProperty('--radius-card', rad);
+          bus.emit('DESIGN_TOKEN_UPDATED', { token: 'radius-card', value: rad });
+          showToast(`Card geometry updated to ${rad}`);
+        });
+      });
+
+      document.getElementById('reset-tokens-btn').addEventListener('click', () => {
+        const root = document.documentElement.style;
+        root.setProperty('--accent', '#e5c17b');
+        root.setProperty('--accent-hover', '#f0d08e');
+        root.setProperty('--accent-soft', 'rgba(229, 193, 123, 0.14)');
+        root.setProperty('--accent-glow', 'rgba(229, 193, 123, 0.32)');
+        root.setProperty('--radius-card', '16px');
+        bus.emit('DESIGN_TOKENS_RESET', {});
+        showToast('Design tokens restored to Champagne Obsidian defaults');
+      });
+
+      // Event Bus Drawer Controls
+      const busDrawer = document.getElementById('event-bus-drawer');
+      document.getElementById('toggle-bus-btn').addEventListener('click', () => busDrawer.classList.toggle('hidden'));
+      document.getElementById('close-bus-btn').addEventListener('click', () => busDrawer.classList.add('hidden'));
+      document.getElementById('clear-bus-log-btn').addEventListener('click', () => {
+        bus.history = [];
+        document.getElementById('event-bus-log').innerHTML = '';
+        document.getElementById('bus-event-count').textContent = '0';
+      });
+
+      // Command Palette (⌘K / Ctrl+K)
+      const cmdModal = document.getElementById('command-modal');
+      const cmdInput = document.getElementById('command-input');
+      const cmdResults = document.getElementById('command-results');
+
+      function renderCommandResults(query = '') {
+        const q = query.toLowerCase().trim();
+        const actions = [
+          { label: 'Filter Region: Europe & Balkans', cat: 'REGION', run: () => { state.region = 'Europe'; renderAll(); } },
+          { label: 'Filter Region: Middle East (Dubai)', cat: 'REGION', run: () => { state.region = 'Middle East'; renderAll(); } },
+          { label: 'Filter Region: Americas', cat: 'REGION', run: () => { state.region = 'Americas'; renderAll(); } },
+          { label: 'Open Admin & Design Token Studio', cat: 'ADMIN', run: () => adminDrawer.classList.remove('hidden') },
+          { label: 'Toggle Live Reactive Event Bus Log', cat: 'SYSTEM', run: () => busDrawer.classList.remove('hidden') },
+          ...state.properties.map((p) => ({
+            label: `${p.title} — ${p.location} (${formatPrice(p.priceEur)})`,
+            cat: 'RESIDENCE',
+            run: () => window.__nexusInspectProperty(p.id)
+          }))
+        ].filter((item) => !q || item.label.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q));
+
+        cmdResults.innerHTML = actions.slice(0, 8).map((act, idx) => `
+          <button type="button" data-cmd-idx="${idx}" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs transition">
+            <span>${act.label}</span>
+            <span class="font-mono text-[10px] nexus-accent-text">${act.cat}</span>
+          </button>
+        `).join('');
+
+        cmdResults.querySelectorAll('.cmd-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.getAttribute('data-cmd-idx'));
+            cmdModal.classList.add('hidden');
+            actions[idx].run();
+          });
+        });
+      }
+
+      document.getElementById('cmd-palette-btn').addEventListener('click', () => {
+        cmdModal.classList.remove('hidden');
+        cmdInput.value = '';
+        renderCommandResults('');
+        cmdInput.focus();
+      });
+      document.getElementById('close-command-btn').addEventListener('click', () => cmdModal.classList.add('hidden'));
+      cmdInput.addEventListener('input', (e) => renderCommandResults(e.target.value));
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cmdModal.classList.remove('hidden');
+          cmdInput.value = '';
+          renderCommandResults('');
+          cmdInput.focus();
+        }
+        if (e.key === 'Escape') {
+          cmdModal.classList.add('hidden');
+          document.getElementById('property-modal').classList.add('hidden');
+          adminDrawer.classList.add('hidden');
+        }
+      });
+
+      // Boot System
+      bus.emit('NEXUS_OS_BOOTED', { version: '4.0', initialAssets: state.properties.length });
+      renderAll();
+    })();
+  </script>
+  <script src="/luximmo-legacy/luximmo-realtor.js" defer></script>
+<script src="/luximmo-legacy/luximmo-i18n.js" defer></script>
+</body>
+</html>
