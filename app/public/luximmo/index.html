@@ -216,7 +216,26 @@ management:{title:"Property operations",head:"Care for the whole asset.",desc:"B
 spatial:{title:"Spatial experiences",head:"Understand the space.",desc:"A future-ready spatial layer for floor plans, panoramas, 360-degree tours and HOPPER-powered 3D experiences when connected and verified.",items:[["Floor plans","Organised plans and room-level information."],["360° experiences","Immersive media with clear capture context."],["HOPPER spatial layer","Building, floor and unit relationships."],["Digital twins","Spatial models labelled by evidence and version."]]}
 };
 const language=document.getElementById("language");
-language.addEventListener("change",()=>{const c=language.value;document.documentElement.lang=({EN:"en",RU:"ru",DE:"de",FR:"fr",ES:"es",IT:"it",PT:"pt",NL:"nl",PL:"pl",SR:"sr",ZH:"zh-CN",AR:"ar"}[c]||"en");document.documentElement.dir=c==="AR"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(copy[c]&&copy[c][k])el.innerHTML=copy[c][k];else if(copy.EN[k])el.innerHTML=copy.EN[k]});});
+const localeTags={EN:"en",RU:"ru",DE:"de",FR:"fr",ES:"es",IT:"it",PT:"pt",NL:"nl",PL:"pl",SR:"sr",ZH:"zh-CN",AR:"ar"};
+function applyLanguage(code){
+  const selected=copy[code]?code:"EN";
+  language.value=selected;
+  document.documentElement.lang=localeTags[selected]||"en";
+  document.documentElement.dir=selected==="AR"?"rtl":"ltr";
+  document.documentElement.dataset.locale=selected;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const key=el.dataset.i;
+    if(copy[selected]&&Object.prototype.hasOwnProperty.call(copy[selected],key))el.innerHTML=copy[selected][key];
+    else if(copy.EN[key])el.innerHTML=copy.EN[key];
+  });
+  try{localStorage.setItem("luximmo-language",selected);}catch{}
+  window.dispatchEvent(new CustomEvent("luximmo:language-change",{detail:{code:selected,locale:localeTags[selected]}}));
+}
+const savedLanguage=(()=>{try{return localStorage.getItem("luximmo-language");}catch{return null;}})();
+const browserLanguage=(navigator.language||"en").toLowerCase().split("-")[0];
+const browserCode=Object.keys(localeTags).find(code=>localeTags[code].toLowerCase().split("-")[0]===browserLanguage);
+language.addEventListener("change",()=>applyLanguage(language.value));
+applyLanguage(copy[savedLanguage]?savedLanguage:(browserCode||"EN"));
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));const key=btn.dataset.tab,t=tabs[key];document.getElementById("panelTitle").textContent=t.title;document.getElementById("panelHeadline").textContent=t.head;document.getElementById("panelDescription").textContent=t.desc;document.querySelector(".panel-top small").textContent="ACTIVE WORKSPACE / "+String(Object.keys(tabs).indexOf(key)+1).padStart(2,"0");document.getElementById("moduleGrid").innerHTML=t.items.map(([a,b])=>'<div class="module"><b>'+a+'</b><span>'+b+'</span><span class="mini">PLANNED WORKSPACE</span></div>').join("");}));
 const toast=document.getElementById("toast");function notify(s){toast.textContent=s;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),3600)}
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const dest=document.getElementById("destination").value.trim();notify(dest?"Search connection is being prepared. No live inventory is connected yet.":"Enter a country, city or region to continue.");});
