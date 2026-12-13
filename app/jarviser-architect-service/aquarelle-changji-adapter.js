@@ -34,7 +34,7 @@ export function createChangJiAdapter({
     engine: "ChangJi",
     configured,
     dispatchEnabled: configured && dispatchEnabled,
-    status: !configured ? "NOT_CONFIGURED" : dispatchEnabled ? "READY_FOR_APPROVED_JOBS" : "READ_ONLY",
+    status: !configured ? "NOT_CONFIGURED" : dispatchEnabled ? "READY_FOR_APPROVED_JOBS" : "CONNECTED_DISPATCH_DISABLED",
     baseUrl: base || null,
     policy: "No automatic dispatch; no retries for POST requests; approval required per production action."
   });
