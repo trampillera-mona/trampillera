@@ -23,7 +23,7 @@ const I={
 "Rent":["Louer","Mieten","Huren","Lounen","Арендовать","Орендувати","Изнајми","Alquilar","Affitta","Arrendar","استئجار"],
 "Sell":["Vendre","Verkaufen","Verkopen","Verkafen","Продать","Продати","Продај","Vender","Vendi","Vender","بيع"],
 "Invest":["Investir","Investieren","Investeren","Investéieren","Инвестировать","Інвестувати","Инвестирај","Invertir","Investi","Investir","استثمر"],
-"Develop":["Développer","Entwickeln","Ontwikkelen","Entw ל","Развивать","Розвивати","Развијај","Desarrollar","Sviluppa","Desenvolver","تطوير"],
+"Develop":["Développer","Entwickeln","Ontwikkelen","Entwéckelen","Развивать","Розвивати","Развијај","Desarrollar","Sviluppa","Desenvolver","تطوير"],
 "All types":["Tous types","Alle Typen","Alle types","All Zorten","Все типы","Усі типи","Све врсте","Todos los tipos","Tutti i tipi","Todos os tipos","كل الأنواع"],
 "Residential":["Résidentiel","Wohnen","Residentieel","Wunnimmobilien","Жилая","Житлова","Стамбено","Residencial","Residenziale","Residencial","سكني"],
 "Commercial":["Commercial","Gewerbe","Commercieel","Kommerziell","Коммерческая","Комерційна","Пословно","Comercial","Commerciale","Comercial","تجاري"],
@@ -76,7 +76,7 @@ function boot(){
  const observer=new MutationObserver(records=>{records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.ELEMENT_NODE)apply(n);}));mount();});
  observer.observe(document.body,{subtree:true,childList:true});
  window.LUXIMMO_I18N={version:"1.0.0",locales:LOCALES.map(x=>({code:x[0],name:x[1]})),get locale(){return locale;},setLocale,
- audit(){const leaves=[...document.querySelectorAll("body *")].filter(e=>e.children.length===0&&norm(e.textContent));const missing=locale==="en"?[]:leaves.filter(e=>!I[norm(e.textContent)]);return {locale,visibleTextNodes:leaves.length,translatedKeys:Object.keys(I).length,unmappedTextNodes:missing.length,unmappedSamples:missing.slice(0,30).map(e=>norm(e.textContent))};}};
+ audit(){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const visible=[];while(walker.nextNode()){const n=walker.currentNode;if(!n.nodeValue.trim()||n.parentElement?.closest("script,style,noscript,textarea"))continue;visible.push(n);}const missing=visible.filter(n=>!I[norm(original.get(n)||n.nodeValue)]);return {locale,visibleTextNodes:visible.length,translatedKeys:Object.keys(I).length,mappedTextNodes:visible.length-missing.length,unmappedTextNodes:missing.length,unmappedSamples:missing.slice(0,30).map(n=>norm(original.get(n)||n.nodeValue))};}};
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
