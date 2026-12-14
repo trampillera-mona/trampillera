@@ -941,6 +941,9 @@
       const INITIAL_PROPERTIES = [
         {
           id: 'nx-101',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Villa Horizon Glass Pavilion',
           location: 'Belgrade, Serbia',
           region: 'Europe',
@@ -957,6 +960,9 @@
         },
         {
           id: 'nx-102',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Palm Jumeirah Sky Penthouse',
           location: 'Dubai, UAE',
           region: 'Middle East',
@@ -973,6 +979,9 @@
         },
         {
           id: 'nx-103',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Döbling Courtyard Mansion',
           location: 'Vienna, Austria',
           region: 'Europe',
@@ -989,6 +998,9 @@
         },
         {
           id: 'nx-104',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Star Island Waterfront Estate',
           location: 'Miami, USA',
           region: 'Americas',
@@ -1005,6 +1017,9 @@
         },
         {
           id: 'nx-105',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Sentosa Cove Cantilever Villa',
           location: 'Singapore',
           region: 'Asia Pacific',
@@ -1021,6 +1036,9 @@
         },
         {
           id: 'nx-106',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Lake Zurich Monolith Residence',
           location: 'Zurich, Switzerland',
           region: 'Europe',
@@ -1037,6 +1055,9 @@
         },
         {
           id: 'nx-107',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Downtown Opera Sky Loft',
           location: 'Dubai, UAE',
           region: 'Middle East',
@@ -1053,6 +1074,9 @@
         },
         {
           id: 'nx-108',
+          recordStatus: 'ILLUSTRATIVE',
+          verificationStatus: 'UNVERIFIED',
+          mediaRightsStatus: 'UNCONFIRMED',
           title: 'Adriatic Cliffside Infinity Villa',
           location: 'Kotor Bay, Montenegro',
           region: 'Europe',
@@ -1229,6 +1253,9 @@
                   <p class="text-xs nexus-text-secondary mt-0.5 flex items-center gap-1">
                     <span class="nexus-accent-text">◎</span> ${p.location}
                   </p>
+                  <span class="inline-flex mt-2 px-2 py-1 rounded border border-amber-400/25 bg-amber-400/10 text-[9px] font-mono tracking-wider text-amber-200" title="Demonstration record. Property facts and media rights have not been independently verified.">
+                    ${p.recordStatus} · ${p.verificationStatus}
+                  </span>
                 </div>
               </div>
 
