@@ -179,7 +179,7 @@
     tabs.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeTab=Number(btn.dataset.tab);renderTab();}));
     panel.querySelector("#lux-r-sub").textContent=t().subtitle;
     panel.querySelector("#lux-r-ready").textContent=t().ready;
-    panel.querySelector("#lux-r-model").textContent=serviceStatus==="active"?(locale==="ru"?"МАРШРУТ МОДЕЛИ АКТИВЕН":"MODEL ROUTE ACTIVE"):serviceStatus==="unavailable"?(locale==="ru"?"МОДЕЛЬ НЕДОСТУПНА":"MODEL ROUTE UNAVAILABLE"):t().model;
+    panel.querySelector("#lux-r-model").textContent=serviceStatus==="active"?(locale==="ru"?"ОТВЕТ МОДЕЛИ ПОЛУЧЕН":"MODEL RESPONSE RECEIVED"):serviceStatus==="unavailable"?(locale==="ru"?"МОДЕЛЬ НЕДОСТУПНА":"MODEL ROUTE UNAVAILABLE"):t().model;
     panel.querySelector("#lux-r-intro").textContent=t().intro;
     panel.querySelector("#lux-r-foot").textContent=t().footer;
     if(activeTab===0) drawChat();
