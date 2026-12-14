@@ -20,6 +20,44 @@ html.light{color-scheme:light;--bg:#f1f1e9;--panel:#fff;--panel2:#e8ebe2;--line:
 
 .video-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.video-card{min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(155deg,#17231c,#101713)}.video-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}.video-state{font:9px 'IBM Plex Mono';color:#a8c8ad;letter-spacing:.08em}.video-state.locked{color:#d9bc7f}.video-frame,.video-placeholder{position:relative;aspect-ratio:16/9;background:#070b09;overflow:hidden}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 25%,#415446,#17251d 58%,#0b100e)}.video-placeholder.heritage{background:radial-gradient(ellipse at 50% 25%,#66533c,#2c241c 58%,#0b100e)}.video-placeholder.residential{background:radial-gradient(ellipse at 50% 25%,#3b5660,#1b2b31 58%,#0b100e)}.video-placeholder.homes{background:radial-gradient(ellipse at 50% 25%,#59634a,#283022 58%,#0b100e)}.video-placeholder.investment{background:radial-gradient(ellipse at 50% 25%,#5b4b65,#292235 58%,#0b100e)}.play-mark{width:42px;height:42px;border:1px solid #d5b77a88;border-radius:50%;display:grid;place-items:center;color:var(--gold);padding-left:3px}.video-card-copy{padding:14px}.video-card-copy h3{font-size:15px}.video-card-copy p{font-size:10px;line-height:1.6;color:var(--muted);margin:7px 0 0}.video-card-live{border-color:#d5b77a66}
 @media(max-width:620px){.video-gallery{grid-template-columns:1fr}}
+
+/* LUXIMMO MELAKA interface layer v2 */
+body{padding-bottom:92px}
+html.light .video-card,html.light .video-card-live{background:#fff;color:#17221b}
+html.light .video-card p,html.light .video-card-copy p{color:#536457}
+html.light .video-card-head{border-color:rgba(24,42,30,.14)}
+html.light .notice,html.light .zoneitem{background:#fff;color:#26382d}
+html.light .footer{color:#536457}
+html.light .dock{background:rgba(247,249,243,.96);color:#17221b;border-color:rgba(24,42,30,.18)}
+html.light .dock button,html.light .dock select{color:#17221b;background:#fff;border-color:rgba(24,42,30,.2)}
+html.light .dock .dock-label{color:#536457}
+.lux-dock{position:fixed;z-index:45;left:12px;right:12px;bottom:10px;display:grid;grid-template-columns:minmax(150px,1.2fr) auto auto auto auto minmax(145px,1fr);align-items:center;gap:8px;padding:9px 11px;border:1px solid #d5b77a55;border-radius:17px;background:rgba(10,16,13,.96);backdrop-filter:blur(16px);box-shadow:0 12px 40px #0008;color:#edf2e9}
+.dock-map{display:flex;align-items:center;gap:9px;min-width:0}
+.dock-map iframe{width:92px;height:58px;border:0;border-radius:9px;filter:saturate(.7)}
+.dock-label{display:block;color:#9aa99d;font:9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase}
+.dock-map strong{display:block;font:600 11px Manrope;margin-top:4px}
+.lux-dock button,.lux-dock select{min-height:36px;border:1px solid #ffffff28;border-radius:10px;padding:8px 11px;background:#ffffff0b;color:#edf2e9;font-size:11px}
+.lux-dock button:hover{border-color:#d5b77a}
+.dock-radio{color:#f0d9a5!important}
+.dock-langs{display:flex;align-items:center;gap:6px}
+.dock-modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:#000d}
+.dock-modal.open{display:grid}
+.dock-dialog{width:min(980px,100%);max-height:92vh;overflow:auto;border:1px solid #d5b77a66;border-radius:18px;background:#111a16;color:#edf2e9;padding:18px;box-shadow:0 25px 80px #000b}
+.dock-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dock-dialog-head h2{font:700 20px Manrope}
+.dock-dialog button{border:1px solid #ffffff33;border-radius:9px;background:#ffffff0b;color:inherit;padding:8px 12px}
+.full-map{width:100%;height:min(70vh,680px);border:0;border-radius:12px;background:#18221c}
+.radio-panel{display:grid;gap:12px;max-width:650px}
+.radio-status{padding:12px;border:1px solid #d5b77a55;border-radius:11px;color:#d5b77a;font:10px 'IBM Plex Mono'}
+.radio-panel input{width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff33;background:#ffffff0b;color:inherit}
+.radio-panel audio{width:100%}
+.radio-note{color:#9aa99d;font-size:11px;line-height:1.6}
+html.light .dock-dialog{background:#fff;color:#17221b}
+html.light .dock-dialog button,html.light .radio-panel input{background:#f5f7f2;color:#17221b;border-color:rgba(24,42,30,.2)}
+html.light .radio-note{color:#536457}
+@media(max-width:900px){.lux-dock{grid-template-columns:1fr auto auto auto auto}.dock-map iframe{display:none}.dock-map{gap:0}.dock-map strong{display:none}}
+@media(max-width:620px){body{padding-bottom:82px}.lux-dock{left:6px;right:6px;bottom:6px;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;padding:7px}.lux-dock button,.lux-dock select{min-height:34px;padding:7px 5px;font-size:10px}.dock-map{display:none}.dock-langs{grid-column:span 1}.dock-dialog{padding:13px}.full-map{height:72vh}}
+
 </style>
 </head>
 <body>
@@ -77,6 +115,18 @@ html.light{color-scheme:light;--bg:#f1f1e9;--panel:#fff;--panel2:#e8ebe2;--line:
 <section id="media" class="panel" style="margin:0 0 18px"><div class="panel-pad"><div class="mono gold">PROPERTY MEDIA DESK</div><h2>Real photographs and video</h2><p>Media leads located in public search results are recorded for verification, but not copied or hotlinked from listing portals.</p><div class="metric"><strong>Video lead · Seri Serindit Residence, Melaka</strong><p>Public YouTube property walkthrough published 11 Sep 2026 by My Property Buddy Malaysia. The video describes a furnished condominium of approximately 1,000 sq ft. Creator, listing authority, current availability and reuse rights have not been independently verified.</p><span class="status">TEST EMBED ACTIVE · SOURCE / MANDATE UNVERIFIED</span></div><div class="metric" style="margin-top:10px"><strong>Photographs · project and unit galleries</strong><p>Exact unit images surfaced for Noa Residence, Parkland Residence, Kenanga Residence and other projects. They remain portal/booking-platform media unless a licence or written owner/agent permission is established. Existing Wikimedia city-context images remain labelled as context only.</p><span class="status">PROPERTY MEDIA NOT YET LICENSED</span></div><p class="muted">Once permission is documented, media will be copied into TRAMPILLERA-owned assets with creator, licence, property ID, capture date and expiry/withdrawal record. No third-party portal hotlinks or promotional outbound links.</p></div></section>
 <div class="sources"><div class="source"><strong>Listing portals</strong><p>Mudah Malaysia and PropertyGuru are recorded as discovery provenance only. No direct outbound navigation or embedded listing pages.</p><span class="mono gold">ACCESS LOCKED</span></div><div class="source"><strong>Market statistics</strong><p>NAPIC/JPPH and List.my are retained as analytical source references. Figures remain attributed and date-stamped.</p><span class="mono gold">REFERENCE ONLY</span></div><div class="source"><strong>Agency verification</strong><p>Registered agency, negotiator, mandate and media rights are not yet confirmed for the sample leads.</p><span class="mono gold">PARTNER CONTACT REQUIRED</span></div></div></div></section></main>
 <footer class="footer"><div class="wrap footergrid"><div><b class="gold">LUXIMMO · TRAMPILLERA</b><br>Global Property Intelligence & Distribution<br>City Catalog / MY-MLK-001</div><div>Independent research prototype · Snapshot 14 Dec 2026<br>Not an estate agency, valuation, legal opinion or live availability service.</div><div><a href="/luximmo-legacy/">← Return to LUXIMMO LEGACY</a><br><a href="#top">Back to top ↑</a></div></div></footer>
+
+<div class="lux-dock dock" role="navigation" aria-label="LUXIMMO quick navigation">
+  <div class="dock-map"><iframe title="Melaka mini map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=102.225%2C2.178%2C102.268%2C2.214&layer=mapnik&marker=2.196%2C102.246"></iframe><div><span class="dock-label">MELAKA / CITY MAP</span><strong>2.196° N · 102.246° E</strong></div></div>
+  <button type="button" id="dockMapBtn" data-i18n="map">⌖ Map</button>
+  <button type="button" id="dockRadioBtn" class="dock-radio" data-i18n="radio">♫ Radio</button>
+  <button type="button" id="dockThemeBtn" data-i18n="theme">☼ Day / Night</button>
+  <div class="dock-langs"><span class="dock-label">LANG</span><select id="dockLang" aria-label="Interface language"><option value="en">EN</option><option value="ru">RU</option><option value="sr">SR</option></select></div>
+  <button type="button" id="dockMenuBtn" data-i18n="menu">☰ Menu</button>
+</div>
+<div class="dock-modal" id="mapModal" role="dialog" aria-modal="true" aria-label="Melaka full screen map"><div class="dock-dialog"><div class="dock-dialog-head"><h2>Melaka · Interactive city map</h2><button type="button" data-close="mapModal">Close ✕</button></div><iframe class="full-map" title="Melaka OpenStreetMap full screen" src="https://www.openstreetmap.org/export/embed.html?bbox=102.195%2C2.155%2C102.295%2C2.235&layer=mapnik&marker=2.196%2C102.246" allowfullscreen loading="lazy"></iframe><p class="radio-note">OpenStreetMap map data and tiles are provided externally. The marker is the city reference point, not a verified property location. Property pins are not yet available.</p></div></div>
+<div class="dock-modal" id="radioModal" role="dialog" aria-modal="true" aria-label="Melaka Radio player"><div class="dock-dialog"><div class="dock-dialog-head"><h2>MELAKA RADIO</h2><button type="button" data-close="radioModal">Close ✕</button></div><div class="radio-panel"><div class="radio-status" id="radioStatus">SOURCE NOT CONNECTED · NO LIVE BROADCAST CLAIMED</div><p class="radio-note">LUXIMMO audio module. Add a direct stream URL supplied by a broadcaster or an authorized station. A webpage URL is not necessarily an audio stream. Playback starts only after you provide a valid stream address.</p><label for="radioUrl" class="dock-label">AUTHORIZED AUDIO STREAM URL</label><input id="radioUrl" type="url" placeholder="https://…/stream.mp3" autocomplete="off"><audio id="radioAudio" controls preload="none"></audio><div><button type="button" id="radioConnect">Connect stream</button> <button type="button" id="radioStop">Stop</button></div><p class="radio-note">No stream has been configured in this pilot. No third-party station is embedded without permission.</p></div></div></div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><div class="modalhead"><div><div class="mono gold">LUXIMMO PROPERTY DOSSIER / INTERNAL VIEW</div><h2 id="modalTitle" style="font-size:24px;margin-top:7px"></h2></div><button id="closeModal">Close ✕</button></div><div id="modalPhoto"></div><div class="modalgrid" id="modalGrid"></div><div id="modalAnalysis"></div><p id="modalNote"></p><div id="modalRisks"></div><div class="locked-source">SOURCE ACCESS RESTRICTED · THIRD-PARTY PORTAL LINKS ARE DISABLED UNTIL FORMAL PARTNER CONTACT AND DISTRIBUTION TERMS ARE IN PLACE.<br>RECORD STATUS: DISCOVERED · NOT AGENT-CONFIRMED · NOT LEGALLY VERIFIED.</div></div></div><div class="toast" id="toast"></div>
 <script>
 const sourceA='RESTRICTED_SOURCE: Mudah Malaysia apartment search';
@@ -160,6 +210,23 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setT
 document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;render()}));['q','zone','maxPrice','bedrooms','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('reset').addEventListener('click',()=>{$('q').value='';$('zone').value='ALL';$('maxPrice').value='999999999';$('bedrooms').value='0';$('sort').value='recent';category='ALL';render()});$('closeModal').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});$('themeBtn').addEventListener('click',()=>document.documentElement.classList.toggle('light'));
 $('export').addEventListener('click',()=>{let rows=filtered(),head=['record_id','property','category','zone','asking_price_myr','bedrooms','bathrooms','area_sqft','area_sqm','price_per_sqft_myr','source_url','source_status','captured_date'];let esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let csv=[head.map(esc).join(','),...rows.map(p=>[p.id,p.title,p.type,p.zone,p.price,p.beds,p.baths,p.sqft,(p.sqft*.092903).toFixed(1),Math.round(p.price/p.sqft),p.source,'DISCOVERED_NOT_VERIFIED',p.date].map(esc).join(','))].join('\r\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='luximmo-melaka-listing-leads.csv';a.click();URL.revokeObjectURL(u);toast('CSV exported with provenance and review status')});
 render();
+
+/* LUXIMMO MELAKA interface controls */
+const uiText={en:{map:'⌖ Map',radio:'♫ Radio',theme:'☼ Day / Night',menu:'☰ Menu',catalog:'Catalogue',market:'Market',geography:'Geography',method:'Data Standard'},ru:{map:'⌖ Карта',radio:'♫ Радио',theme:'☼ День / Ночь',menu:'☰ Меню',catalog:'Каталог',market:'Рынок',geography:'География',method:'Стандарты'},sr:{map:'⌖ Mapa',radio:'♫ Radio',theme:'☼ Dan / Noć',menu:'☰ Meni',catalog:'Katalog',market:'Tržište',geography:'Geografija',method:'Standard'}};
+function openDockModal(id){document.getElementById(id).classList.add('open')}
+function closeDockModal(id){document.getElementById(id).classList.remove('open')}
+document.getElementById('dockMapBtn').addEventListener('click',()=>openDockModal('mapModal'));
+document.getElementById('dockRadioBtn').addEventListener('click',()=>openDockModal('radioModal'));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDockModal(b.dataset.close)));
+document.querySelectorAll('.dock-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.getElementById('dockThemeBtn').addEventListener('click',()=>{document.documentElement.classList.toggle('light');document.getElementById('themeBtn').textContent=document.documentElement.classList.contains('light')?'☀ DAY':'◐ NIGHT'});
+document.getElementById('dockMenuBtn').addEventListener('click',()=>{const links=[['catalog','#catalog'],['market','#market'],['geography','#geography'],['method','#method'],['media','#media']];const choice=prompt('Navigate: 1 Catalogue · 2 Market · 3 Geography · 4 Data Standard · 5 Media');const item=links[Number(choice)-1];if(item)location.hash=item[1]});
+document.getElementById('dockLang').addEventListener('change',e=>{const lang=e.target.value;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(uiText[lang][key])el.textContent=uiText[lang][key]});const navKeys=['catalog','market','geography','method'];document.querySelectorAll('.navlinks a').forEach((a,i)=>{if(navKeys[i])a.textContent=uiText[lang][navKeys[i]]});document.getElementById('radioStatus').textContent=lang==='ru'?'ИСТОЧНИК НЕ ПОДКЛЮЧЁН · ЭФИР НЕ ЗАЯВЛЕН':lang==='sr'?'IZVOR NIJE POVEZAN · NEMA TVRDNJE O EMITOVANJU':'SOURCE NOT CONNECTED · NO LIVE BROADCAST CLAIMED'});
+const radioAudio=document.getElementById('radioAudio');
+document.getElementById('radioConnect').addEventListener('click',()=>{const url=document.getElementById('radioUrl').value.trim();const status=document.getElementById('radioStatus');try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error('protocol');radioAudio.src=parsed.href;radioAudio.play().then(()=>status.textContent='CONNECTED · PLAYING').catch(()=>status.textContent='SOURCE SET · PRESS PLAY OR CHECK STREAM URL')}catch(e){status.textContent='INVALID STREAM URL · USE A DIRECT HTTPS/HTTP AUDIO STREAM'}});
+document.getElementById('radioStop').addEventListener('click',()=>{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();document.getElementById('radioStatus').textContent='STOPPED · SOURCE DISCONNECTED'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dock-modal.open').forEach(m=>m.classList.remove('open'))});
+
 </script>
 </body>
 </html>
