@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "registryId": "OCEANUS-LEADER-DEMO-REGISTRY",
   "vessel": {
     "assetId": "VESSEL-OCEANUS-LEADER-DEMO",
@@ -17,7 +17,22 @@
       "origin": null,
       "transformToParent": null,
       "status": "local-arbitrary",
-      "sourceRef": null
+      "sourceRef": null,
+      "handedness": "right-handed-assumed",
+      "axisDirections": {
+        "x": "longitudinal-forward-assumed",
+        "y": "transverse-port-assumed",
+        "z": "vertical-up-assumed"
+      },
+      "originStatus": "not-surveyed",
+      "transformStatus": "not-validated",
+      "transformValidation": {
+        "state": "not-validated",
+        "checkedAt": null,
+        "checkedBy": null,
+        "method": null,
+        "sourceRef": null
+      }
     }
   ],
   "assets": [
@@ -37,7 +52,12 @@
       "name": "Port-side demonstration section",
       "parentAssetId": "HULL-001",
       "coordinateFrameId": "FRAME-DEMO-LOCAL",
-      "location": { "station": null, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
+      "location": {
+        "station": null,
+        "side": "port",
+        "deck": null,
+        "zone": "DEMO-ZONE"
+      },
       "sourceRefs": [],
       "identityStatus": "demonstration"
     },
@@ -47,7 +67,12 @@
       "name": "Frame 042 (illustrative label)",
       "parentAssetId": "SECTION-PORT-DEMO",
       "coordinateFrameId": "FRAME-DEMO-LOCAL",
-      "location": { "station": 42, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
+      "location": {
+        "station": 42,
+        "side": "port",
+        "deck": null,
+        "zone": "DEMO-ZONE"
+      },
       "sourceRefs": [],
       "identityStatus": "demonstration"
     },
@@ -57,8 +82,15 @@
       "name": "Port shell plate at illustrative Frame 042",
       "parentAssetId": "FRAME-042-DEMO",
       "coordinateFrameId": "FRAME-DEMO-LOCAL",
-      "location": { "station": 42, "side": "port", "deck": null, "zone": "DEMO-ZONE" },
-      "sourceRefs": ["DEF-842-A"],
+      "location": {
+        "station": 42,
+        "side": "port",
+        "deck": null,
+        "zone": "DEMO-ZONE"
+      },
+      "sourceRefs": [
+        "DEF-842-A"
+      ],
       "identityStatus": "demonstration"
     },
     {
@@ -67,7 +99,12 @@
       "name": "Main deck (placeholder)",
       "parentAssetId": "VESSEL-OCEANUS-LEADER-DEMO",
       "coordinateFrameId": "FRAME-DEMO-LOCAL",
-      "location": { "station": null, "side": "not-applicable", "deck": "MAIN", "zone": null },
+      "location": {
+        "station": null,
+        "side": "not-applicable",
+        "deck": "MAIN",
+        "zone": null
+      },
       "sourceRefs": [],
       "identityStatus": "demonstration"
     },
@@ -77,7 +114,12 @@
       "name": "Transverse bulkhead (placeholder)",
       "parentAssetId": "HULL-001",
       "coordinateFrameId": "FRAME-DEMO-LOCAL",
-      "location": { "station": 41, "side": "not-applicable", "deck": null, "zone": null },
+      "location": {
+        "station": 41,
+        "side": "not-applicable",
+        "deck": null,
+        "zone": null
+      },
       "sourceRefs": [],
       "identityStatus": "demonstration"
     },
@@ -97,6 +139,27 @@
     "createdBy": "SDT5D product prototype",
     "createdAt": "2026-12-07T09:20:00Z",
     "sourceRefs": [],
-    "notes": "Illustrative registry fixture only. Vessel identity, frame numbering, coordinates, dimensions and asset relationships are not externally verified. The station value 42 is an illustrative label, not a surveyed coordinate."
+    "notes": "Illustrative registry fixture only. Vessel identity, frame numbering, coordinates, dimensions and asset relationships are not externally verified. The station value 42 is an illustrative label, not a surveyed coordinate. Coordinate reference policy v0.2 is a data-governance contract only; no frame registration or transform validation has been performed."
+  },
+  "coordinateReferencePolicy": {
+    "policyId": "SDT5D-CRS-POLICY-DEMO",
+    "registrationRequiredForEngineeringUse": true,
+    "permittedFrameKinds": [
+      "vessel-local",
+      "projected",
+      "geographic",
+      "model-local"
+    ],
+    "transformConvention": "4x4 homogeneous matrix; row-major storage; translation units follow the child frame units",
+    "validationStates": [
+      "not-validated",
+      "structurally-checked",
+      "externally-verified"
+    ],
+    "rules": [
+      "A frame marked local-arbitrary or unknown must not be treated as surveyed vessel coordinates.",
+      "A transform is not usable until its source, target, units, axis convention and validation state are recorded.",
+      "Coordinate registration requires an identified source and an explicit review record; this demo contains neither."
+    ]
   }
 }
