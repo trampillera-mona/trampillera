@@ -139,7 +139,7 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   res.json({items:r.rows,attribution:"© OpenStreetMap contributors"});
  }));
  router.post("/sync/eurostat-hpi",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
-  const geo=clean(req.body?.geo||"RS",2).toUpperCase();
+  const geo=clean(req.body?.geo||"LU",2).toUpperCase();
   const source=await pool.query("SELECT id FROM luximmo_source_registry WHERE source_key='eurostat-prc-hpi-q'");
   if(!source.rowCount)return res.status(503).json({error:"EUROSTAT_SOURCE_NOT_REGISTERED"});
   const sourceId=source.rows[0].id;const run=await pool.query("INSERT INTO luximmo_sync_runs(source_id,run_type,status) VALUES($1,'EUROSTAT_HPI','RUNNING') RETURNING id",[sourceId]);
