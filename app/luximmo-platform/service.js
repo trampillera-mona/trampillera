@@ -135,8 +135,8 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
  router.get("/spatial/context",asyncRoute(async(req,res)=>{
   const south=Number(req.query.south),west=Number(req.query.west),north=Number(req.query.north),east=Number(req.query.east);
   if(![south,west,north,east].every(Number.isFinite)||south>=north||west>=east||north-south>3||east-west>3)return res.status(400).json({error:"A valid bounding box of at most 3 degrees is required."});
-  const r=await pool.query("SELECT f.feature_type,f.name,f.latitude,f.longitude,f.properties,f.retrieved_at FROM luximmo_spatial_features f JOIN luximmo_source_registry s ON s.id=f.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' AND s.status='CONNECTED' AND f.latitude BETWEEN $1 AND $3 AND f.longitude BETWEEN $2 AND $4 ORDER BY f.name LIMIT 2000",[south,west,north,east]);
-  res.json({items:r.rows,attribution:"© OpenStreetMap contributors"});
+  const r=await pool.query("SELECT f.feature_type,f.name,f.latitude,f.longitude,f.properties,f.retrieved_at,s.source_key,s.display_name AS source_name,s.metadata->>'license' AS source_license FROM luximmo_spatial_features f JOIN luximmo_source_registry s ON s.id=f.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' AND s.status='CONNECTED' AND f.latitude BETWEEN $1 AND $3 AND f.longitude BETWEEN $2 AND $4 ORDER BY f.name LIMIT 2000",[south,west,north,east]);
+  res.json({items:r.rows,attribution:"Per-feature source attribution and licence are included in each item's properties and source metadata."});
  }));
  router.post("/sync/eurostat-hpi",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
   const geo=clean(req.body?.geo||"LU",2).toUpperCase();
