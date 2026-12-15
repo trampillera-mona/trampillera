@@ -33,6 +33,26 @@ body[data-theme="day"] .sidecard{background:rgba(245,250,255,.48)!important}
 body[data-theme="day"] .searchbox,body[data-theme="day"] .mode,body[data-theme="day"] .toogle-filter-bar,body[data-theme="day"] .toogle-filter-panel,body[data-theme="day"] .result{background:rgba(245,250,255,.52)!important}
 body[data-theme="day"] .hero h1,body[data-theme="day"] .hero p,body[data-theme="day"] .ecosystem,body[data-theme="day"] .status,body[data-theme="day"] .result p,body[data-theme="day"] .compass p,body[data-theme="day"] .compass li{ text-shadow:0 1px 1px rgba(255,255,255,.75) }
 
+
+/* TOOGLE BACKGROUND ROOT FIX v1.4 — remove stacked opaque overlays. */
+.toogle-brand-backdrop{z-index:0!important;opacity:1!important}
+.toogle-brand-backdrop img{opacity:1!important;filter:saturate(1.28) contrast(1.08) brightness(1.28)!important}
+.toogle-brand-backdrop:after{display:none!important;background:transparent!important}
+body,html{background:transparent!important}
+.wrap{background:transparent!important}
+.maincol{background:rgba(5,16,31,.10)!important;backdrop-filter:none!important}
+.sidecard{background:rgba(5,16,31,.20)!important;backdrop-filter:none!important}
+.searchbox{background:rgba(5,16,31,.32)!important}
+.mode,.toogle-filter-bar,.toogle-filter-panel,.result{background:rgba(5,16,31,.20)!important;backdrop-filter:none!important}
+body[data-theme="day"] .toogle-brand-backdrop img{opacity:1!important;filter:saturate(1.22) contrast(1.06) brightness(1.30)!important}
+body[data-theme="day"] .toogle-brand-backdrop:after{display:none!important;background:transparent!important}
+@media(max-width:700px){
+ .toogle-brand-backdrop img{object-position:20% center!important;filter:saturate(1.30) contrast(1.10) brightness(1.34)!important}
+ .maincol{background:rgba(5,16,31,.06)!important}
+ .sidecard{background:rgba(5,16,31,.16)!important}
+ .searchbox{background:rgba(5,16,31,.28)!important}
+ .mode,.toogle-filter-bar,.toogle-filter-panel,.result{background:rgba(5,16,31,.16)!important}
+}
 /* TOOGLE MOBILE LANDSCAPE FIX v1.3 — frame the dinosaur on portrait screens. */
 @media(max-width:700px){
   .toogle-brand-backdrop img{object-position:25% center!important;filter:saturate(1.24) contrast(1.08) brightness(1.38)!important}
