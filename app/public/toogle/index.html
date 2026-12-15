@@ -682,11 +682,27 @@ body{background:transparent!important}
       chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
     }
 
+    const homeTranslations = {"ES":["Buscar. Descubrir. Explorar.","Buscar en la web, el conocimiento y mucho más…","Buscar TOOGLE","Voy a tener suerte ↗","Búsqueda inteligente","Últimas noticias y eventos","Investigación y descubrimiento","Empresas y mercados","Mapas y geografía","Fuentes verificadas","Información fiable","Resultados rápidos","Multilingüe","Análisis avanzado","Con pruebas","Iniciar sesión","Acerca de","Privacidad","Términos","Ayuda"],"FR":["Rechercher. Découvrir. Explorer.","Rechercher sur le Web, dans les connaissances et plus encore…","Rechercher TOOGLE","J’ai de la chance ↗","Recherche intelligente","Dernières nouvelles et événements","Recherche et découverte","Entreprises et marchés","Cartes et géographie","Sources vérifiées","Informations fiables","Résultats rapides","Multilingue","Analyses avancées","Avec preuves","Connexion","À propos","Confidentialité","Conditions","Aide"],"DE":["Suchen. Entdecken. Erkunden.","Das Web, Wissen und mehr durchsuchen…","TOOGLE durchsuchen","Auf gut Glück ↗","Intelligente Suche","Aktuelle Nachrichten und Ereignisse","Forschung und Entdeckung","Unternehmen und Märkte","Karten und Geografie","Verifizierte Quellen","Vertrauenswürdige Informationen","Schnelle Ergebnisse","Mehrsprachig","Erweiterte Analysen","Mit Belegen","Anmelden","Über uns","Datenschutz","Bedingungen","Hilfe"],"IT":["Cerca. Scopri. Esplora.","Cerca sul web, nella conoscenza e altro…","Cerca TOOGLE","Mi sento fortunato ↗","Ricerca intelligente","Ultime notizie ed eventi","Ricerca e scoperta","Aziende e mercati","Mappe e geografia","Fonti verificate","Informazioni affidabili","Risultati rapidi","Multilingue","Analisi avanzate","Con prove","Accedi","Informazioni","Privacy","Termini","Aiuto"],"PT":["Pesquisar. Descobrir. Explorar.","Pesquise na web, no conhecimento e muito mais…","Pesquisar TOOGLE","Estou com sorte ↗","Pesquisa inteligente","Últimas notícias e eventos","Pesquisa e descoberta","Empresas e mercados","Mapas e geografia","Fontes verificadas","Informações confiáveis","Resultados rápidos","Multilíngue","Análise avançada","Com evidências","Entrar","Sobre","Privacidade","Termos","Ajuda"],"PL":["Szukaj. Odkrywaj. Eksploruj.","Szukaj w sieci, zasobach wiedzy i nie tylko…","Szukaj w TOOGLE","Szczęśliwy traf ↗","Inteligentne wyszukiwanie","Najnowsze wiadomości i wydarzenia","Badania i odkrycia","Firmy i rynki","Mapy i geografia","Zweryfikowane źródła","Zaufane informacje","Szybkie wyniki","Wielojęzyczność","Zaawansowana analityka","Z dowodami","Zaloguj się","O nas","Prywatność","Warunki","Pomoc"],"NL":["Zoeken. Ontdekken. Verkennen.","Zoek op het web, in kennis en meer…","Zoek TOOGLE","Ik waag een gok ↗","Intelligent zoeken","Laatste nieuws en gebeurtenissen","Onderzoek en ontdekking","Bedrijven en markten","Kaarten en geografie","Geverifieerde bronnen","Betrouwbare informatie","Snelle resultaten","Meertalig","Geavanceerde analyse","Met bewijs","Inloggen","Over","Privacy","Voorwaarden","Help"],"RU":["Искать. Открывать. Исследовать.","Поиск в интернете, знаниях и других источниках…","Искать в TOOGLE","Мне повезёт ↗","Интеллектуальный поиск","Последние новости и события","Исследования и открытия","Компании и рынки","Карты и география","Проверенные источники","Достоверная информация","Быстрые результаты","Многоязычность","Расширенная аналитика","С подтверждениями","Войти","О проекте","Конфиденциальность","Условия","Помощь"],"ZH":["搜索。发现。探索。","搜索网络、知识及更多内容…","搜索 TOOGLE","手气不错 ↗","智能搜索","最新新闻与事件","研究与发现","企业与市场","地图与地理","已核验来源","可信信息","快速结果","多语言","高级分析","附有证据","登录","关于","隐私","条款","帮助"],"JA":["検索。発見。探求。","ウェブ、知識などを検索…","TOOGLEを検索","I'm Feeling Lucky ↗","インテリジェント検索","最新ニュースと出来事","研究と発見","企業と市場","地図と地理","検証済み情報源","信頼できる情報","高速な検索結果","多言語対応","高度な分析","根拠付き","ログイン","概要","プライバシー","利用規約","ヘルプ"],"AR":["ابحث. اكتشف. استكشف.","ابحث في الويب والمعرفة والمزيد…","ابحث في TOOGLE","أنا محظوظ ↗","بحث ذكي","آخر الأخبار والأحداث","البحث والاكتشاف","الشركات والأسواق","الخرائط والجغرافيا","مصادر موثقة","معلومات موثوقة","نتائج سريعة","متعدد اللغات","تحليلات متقدمة","مدعوم بالأدلة","تسجيل الدخول","حول","الخصوصية","الشروط","المساعدة"]};
     function setLanguage(code) {
+      const values = homeTranslations[code] || null;
       document.getElementById('currentLangCode').textContent = code;
+      document.documentElement.lang = ({EN:'en',ES:'es',FR:'fr',DE:'de',IT:'it',PT:'pt',PL:'pl',NL:'nl',RU:'ru',ZH:'zh',JA:'ja',AR:'ar'})[code] || 'en';
+      document.body.dir = code === 'AR' ? 'rtl' : 'ltr';
+      if (values) {
+        const put=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value;};
+        put('#heroTagline',values[0]);
+        const search=document.getElementById('searchInput');if(search){search.placeholder=values[1];search.setAttribute('aria-label',values[1]);}
+        const actions=document.querySelectorAll('.toogle-home-actions button');if(actions[0])actions[0].textContent=values[2];if(actions[1])actions[1].textContent=values[3];
+        const subtitles=document.querySelectorAll('[data-card] .text-xs');[4,5,6,7,8].forEach((v,i)=>{if(subtitles[i])subtitles[i].textContent=values[v];});
+        const trust=document.querySelectorAll('main .font-bold');[9,11,12,13].forEach((v,i)=>{if(trust[i])trust[i].textContent=values[v];});
+        const trustSmall=document.querySelectorAll('main .text-xs.text-cyan-200\\/70');[10,12,14].forEach((v,i)=>{if(trustSmall[i])trustSmall[i].textContent=values[v];});
+        const sign=document.getElementById('signInLabel');if(sign)sign.textContent=values[15];
+        const foot=document.querySelectorAll('body > footer a');[16,17,18,19].forEach((v,i)=>{if(foot[i])foot[i].textContent=values[v];});
+      }
       document.getElementById('langMenu').classList.add('hidden');
       document.getElementById('langChevron').style.transform = '';
       document.getElementById('langButton').setAttribute('aria-expanded', 'false');
+      try{localStorage.setItem('toogle-language',code);}catch(e){}
     }
 
     document.addEventListener('click', () => {
@@ -849,6 +865,7 @@ body{background:transparent!important}
 
     // ─── Init ────────────────────────────────────────────────────────────────
     populateLangMenu();
+    try { const savedLanguage=localStorage.getItem('toogle-language'); if(savedLanguage && savedLanguage!=='EN') setLanguage(savedLanguage); } catch(e) {}
     // Start the landing panorama on the first (AI) region of the same source image.
     const landingImage = document.getElementById('landscapeBackdropImg');
     if (landingImage) {
