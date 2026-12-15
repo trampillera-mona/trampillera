@@ -1,0 +1,51 @@
+name: LUXIMMO Luxembourg GeoBase Download
+on:
+  push:
+    branches:
+      - ops/luximmo-geobase-download
+    paths:
+      - .github/workflows/luximmo-geobase-download.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  download-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download official ACT datasets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p luxembourg-city-geobase
+          cd luxembourg-city-geobase
+          curl --fail --location --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 1800 \
+            'https://download.data.public.lu/resources/bd-l-geobase/20261001-010240/administrativeunits-20261001.gdb.zip' \
+            -o administrativeunits-20261001.gdb.zip
+          curl --fail --location --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 1800 \
+            'https://download.data.public.lu/resources/bd-l-geobase/20261001-010519/buildings-20261001.gdb.zip' \
+            -o buildings-20261001.gdb.zip
+          curl --fail --location --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 1800 \
+            'https://download.data.public.lu/resources/bd-l-geobase/20261001-010551/cadastralparcels-20261001.gdb.zip' \
+            -o cadastralparcels-20261001.gdb.zip
+          printf '%s  %s\n' \
+            '095e99632cae9dc0e002418dc9a062b3' 'administrativeunits-20261001.gdb.zip' \
+            '7ec451d2e34509e37555c735fdecf3eb' 'buildings-20261001.gdb.zip' \
+            '787cc4a9a2b40657ce09e654249d88f9' 'cadastralparcels-20261001.gdb.zip' > expected-md5.txt
+          md5sum --check expected-md5.txt
+          for f in *.zip; do unzip -t "$f"; done
+          cat > DOWNLOAD-VERIFIED.txt <<'EOF'
+          Official ACT BD-L-GeoBase resources, release 2026-10-01.
+          License: CC0. Source CRS: EPSG:2169.
+          All archives passed the published MD5 checks and ZIP integrity tests.
+          No database import was performed by this workflow.
+          EOF
+      - name: Upload verified source archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxembourg-city-bd-l-geobase-2026-10-01
+          path: luxembourg-city-geobase/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
