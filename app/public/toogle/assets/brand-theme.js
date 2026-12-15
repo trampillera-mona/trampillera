@@ -66,15 +66,14 @@ body[data-theme="day"] .toogle-brand-backdrop:after{display:none!important;backg
   .toogle-brand-backdrop img{filter:saturate(1.20) contrast(1.08) brightness(1.24)!important}
   .toogle-brand-backdrop:after{background:rgba(2,8,18,.025)!important}
 }
-/* TOOGLE PANORAMA ENGINE v1.0 — one shared landscape, section-specific focal zones. */
-body[data-mode="web"]{--toogle-pan-x:34%;--toogle-pan-x-mobile:31%}
-body[data-mode="news"]{--toogle-pan-x:48%;--toogle-pan-x-mobile:47%}
-body[data-mode="science"]{--toogle-pan-x:58%;--toogle-pan-x-mobile:57%}
-body[data-mode="business"]{--toogle-pan-x:84%;--toogle-pan-x-mobile:84%}
-body[data-mode="maps"]{--toogle-pan-x:69%;--toogle-pan-x-mobile:69%}
-/* PANORAMA FOCUS FIX v1.1 — make section variables win over legacy object-position rules. */
-.toogle-brand-backdrop img{object-position:var(--toogle-pan-x,50%) 44%!important}
-@media(max-width:700px){.toogle-brand-backdrop img{object-position:var(--toogle-pan-x-mobile,var(--toogle-pan-x,50%)) center!important}}
+/* TOOGLE PANORAMA ENGINE v1.2 — HOME is full-frame; modules explore separate zones. */
+body[data-mode="web"]{--toogle-pan-x:12%;--toogle-pan-x-mobile:12%;--toogle-pan-shift:8%}
+body[data-mode="news"]{--toogle-pan-x:32%;--toogle-pan-x-mobile:32%;--toogle-pan-shift:4%}
+body[data-mode="science"]{--toogle-pan-x:52%;--toogle-pan-x-mobile:52%;--toogle-pan-shift:0%}
+body[data-mode="business"]{--toogle-pan-x:92%;--toogle-pan-x-mobile:92%;--toogle-pan-shift:-8%}
+body[data-mode="maps"]{--toogle-pan-x:72%;--toogle-pan-x-mobile:72%;--toogle-pan-shift:-4%}
+.toogle-brand-backdrop img{object-position:center 44%!important;transform:translate3d(var(--toogle-pan-shift,0%),0,0) scale(1.18);transform-origin:center center;transition:transform 1.15s cubic-bezier(.22,.61,.36,1);will-change:transform}
+@media(max-width:700px){.toogle-brand-backdrop img{transform:none!important;object-position:var(--toogle-pan-x-mobile,var(--toogle-pan-x,50%)) center!important;transition:object-position 1.15s cubic-bezier(.22,.61,.36,1)}}
 @media(prefers-reduced-motion:reduce){
  .toogle-brand-backdrop img{transition:none!important}
 }

@@ -185,13 +185,13 @@
       box-shadow: 0 0 40px rgba(0, 217, 255, 0.18);
     }
   
-/* TOOGLE LANDING BACKGROUND ROOT FIX v1.4 */
-.ecosystem-backdrop-layer{z-index:0!important;background:transparent!important}
-.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:center 42%;transform:translate3d(11.25%,0,0) scale(1.35);transform-origin:center center;will-change:transform}
+/* TOOGLE PANORAMA — HOME shows the complete source frame. */
+.ecosystem-backdrop-layer{z-index:0!important;background:#061021!important}
+.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.16) contrast(1.06) brightness(1.08)!important;object-fit:contain!important;object-position:center center!important;transform:translate3d(0,0,0) scale(1);transition:transform 1500ms cubic-bezier(.22,.61,.36,1);transform-origin:center center;will-change:transform}
 .ecosystem-backdrop-vignette{display:none!important;background:transparent!important}
 body{background:transparent!important}
 @media(max-width:700px){
- .ecosystem-backdrop-image{object-position:center center;transform:translate3d(9.52%,0,0) scale(1.55);filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
+ .ecosystem-backdrop-image{object-fit:contain!important;object-position:center center!important;transform:translate3d(0,0,0) scale(1);filter:saturate(1.18) contrast(1.06) brightness(1.10)!important}
 }
 
 </style>
@@ -699,16 +699,16 @@ body{background:transparent!important}
       activeModule = id;
       const q = document.getElementById('searchInput').value.trim();
       const route = ({ai:'search',news:'news',science:'science',business:'business',maps:'maps'})[id] || 'search';
-      const focus = ({ai:34,news:48,science:58,business:84,maps:69})[id] ?? 50;
+      const focus = ({ai:12,news:32,science:52,business:92,maps:72})[id] ?? 50;
       const image = document.getElementById('landscapeBackdropImg');
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobile = window.innerWidth <= 700;
-      const mobileFocus = ({ai:31,news:47,science:57,business:84,maps:69})[id] ?? focus;
+      const mobileFocus = ({ai:12,news:32,science:52,business:92,maps:72})[id] ?? focus;
       const cameraFocus = mobile ? mobileFocus : focus;
-      // The source panorama is close to the viewport aspect ratio, so object-position alone cannot pan it.
-      // Overscan the image and translate the camera frame horizontally instead.
-      const pan = (59 - cameraFocus) * (mobile ? 0.34 : 0.45);
-      const zoom = mobile ? 1.55 : 1.35;
+      // Start from the complete panorama, then make a restrained camera move toward the selected zone.
+      const zoom = mobile ? 1.24 : 1.18;
+      const maxPan = (zoom - 1) * 50;
+      const pan = ((50 - cameraFocus) / 50) * maxPan;
       if (image) {
         image.style.transition = reduced ? 'none' : 'transform 1500ms cubic-bezier(.22,.61,.36,1)';
         image.style.transform = 'translate3d(' + pan + '%,0,0) scale(' + zoom + ')';
@@ -851,10 +851,7 @@ body{background:transparent!important}
     // Start the landing panorama on the first (AI) region of the same source image.
     const landingImage = document.getElementById('landscapeBackdropImg');
     if (landingImage) {
-      const landingMobile = window.innerWidth <= 700;
-      landingImage.style.transform = landingMobile
-        ? 'translate3d(9.52%,0,0) scale(1.55)'
-        : 'translate3d(11.25%,0,0) scale(1.35)';
+      landingImage.style.transform = 'none';
     }
     const initialQuery = new URLSearchParams(window.location.search).get('q');
     if (initialQuery) {
