@@ -40,7 +40,9 @@
       e.preventDefault(); e.stopPropagation();
       opened = !opened;
       if (opened) {
-        place(); menu.style.display = 'block';
+        menu.classList.remove('hidden');
+        menu.style.display = 'block';
+        place();
         button.setAttribute('aria-expanded','true');
         const chevron = document.getElementById('langChevron');
         if (chevron) chevron.style.transform = 'rotate(180deg)';
