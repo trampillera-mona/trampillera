@@ -72,6 +72,9 @@ body[data-mode="news"]{--toogle-pan-x:48%;--toogle-pan-x-mobile:47%}
 body[data-mode="science"]{--toogle-pan-x:58%;--toogle-pan-x-mobile:57%}
 body[data-mode="business"]{--toogle-pan-x:84%;--toogle-pan-x-mobile:84%}
 body[data-mode="maps"]{--toogle-pan-x:69%;--toogle-pan-x-mobile:69%}
+/* PANORAMA FOCUS FIX v1.1 — make section variables win over legacy object-position rules. */
+.toogle-brand-backdrop img{object-position:var(--toogle-pan-x,50%) 44%!important}
+@media(max-width:700px){.toogle-brand-backdrop img{object-position:var(--toogle-pan-x-mobile,var(--toogle-pan-x,50%)) center!important}}
 @media(prefers-reduced-motion:reduce){
  .toogle-brand-backdrop img{transition:none!important}
 }
