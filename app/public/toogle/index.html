@@ -378,6 +378,10 @@
           <button type="button" onclick="clearSearchAndFilter()" class="ml-1 underline text-cyan-300 hover:text-white cursor-pointer">Reset</button>
         </div>
       </form>
+        <div class="toogle-home-actions flex flex-wrap justify-center gap-3 mt-3" aria-label="Search actions">
+          <button type="submit" form="searchForm" class="px-6 py-2.5 rounded-full bg-white/95 hover:bg-white text-slate-900 text-sm font-semibold shadow-lg transition">Search TOOGLE</button>
+          <button type="button" onclick="handleLuckySearch()" class="px-6 py-2.5 rounded-full bg-[#0a1c35]/85 hover:bg-[#12345a] border border-cyan-300/55 text-cyan-100 text-sm font-semibold shadow-lg backdrop-blur-sm transition">I’m Feeling Lucky ↗</button>
+        </div>
     </section>
 
     <!-- MODULE CARDS -->
@@ -763,7 +767,7 @@
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
 
-    function handleSearchSubmit(e) {
+    function handleLuckySearch() {\n      const q = document.getElementById('searchInput').value.trim();\n      if (!q) { document.getElementById('searchInput').focus(); showStatus('Enter a search query first.'); return; }\n      window.open('https://www.google.com/search?btnI=1&q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');\n    }\n\n    function handleSearchSubmit(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
