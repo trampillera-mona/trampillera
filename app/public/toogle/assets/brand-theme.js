@@ -77,11 +77,11 @@ body[data-mode="maps"]{--toogle-pan-x:72%;--toogle-pan-x-mobile:72%;--toogle-pan
 @media(prefers-reduced-motion:reduce){
  .toogle-brand-backdrop img{transition:none!important}
 }
-`
+
 /* HOME THEME SUPPORT — homepage uses its own header and Tailwind surfaces. */
 body[data-theme="day"]{color:#17324b!important;background:#eaf3f8!important}
 body[data-theme="day"]>header{color:#17324b!important}
-body[data-theme="day"]>header a,body[data-theme="day"]>header button{color:#17324b!important}
+body[data-theme="day"]>header a,body[data-theme="day"]>header nav button{color:#17324b!important}
 body[data-theme="day"] .module-card{background:rgba(238,247,252,.82)!important;color:#17324b!important}
 body[data-theme="day"] .module-card .text-white{color:#17324b!important}
 body[data-theme="day"] .module-card [class*="text-cyan-100"],body[data-theme="day"] .module-card [class*="text-amber-100"],body[data-theme="day"] .module-card [class*="text-emerald-100"],body[data-theme="day"] .module-card [class*="text-orange-100"],body[data-theme="day"] .module-card [class*="text-purple-100"]{color:#36566d!important}
