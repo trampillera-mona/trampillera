@@ -187,11 +187,11 @@
   
 /* TOOGLE LANDING BACKGROUND ROOT FIX v1.4 */
 .ecosystem-backdrop-layer{z-index:0!important;background:transparent!important}
-.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:var(--toogle-pan-position, center 42%)}
+.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:center 42%;transform:translate3d(0,0,0) scale(1.22);transform-origin:center center;will-change:transform}
 .ecosystem-backdrop-vignette{display:none!important;background:transparent!important}
 body{background:transparent!important}
 @media(max-width:700px){
- .ecosystem-backdrop-image{object-position:var(--toogle-pan-position-mobile, 20% center);filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
+ .ecosystem-backdrop-image{object-position:center center;transform:translate3d(0,0,0) scale(1.45);filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
 }
 
 </style>
@@ -702,9 +702,16 @@ body{background:transparent!important}
       const focus = ({ai:34,news:48,science:58,business:84,maps:69})[id] ?? 50;
       const image = document.getElementById('landscapeBackdropImg');
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mobile = window.innerWidth <= 700;
+      const mobileFocus = ({ai:31,news:47,science:57,business:84,maps:69})[id] ?? focus;
+      const cameraFocus = mobile ? mobileFocus : focus;
+      // The source panorama is close to the viewport aspect ratio, so object-position alone cannot pan it.
+      // Overscan the image and translate the camera frame horizontally instead.
+      const pan = (59 - cameraFocus) * (mobile ? 0.5 : 0.4);
+      const zoom = mobile ? 1.45 : 1.22;
       if (image) {
-        image.style.transition = reduced ? 'none' : 'object-position 950ms cubic-bezier(.22,.61,.36,1)';
-        image.style.objectPosition = (window.innerWidth <= 700 ? ({ai:31,news:47,science:57,business:84,maps:69})[id] : focus) + '% 42%';
+        image.style.transition = reduced ? 'none' : 'transform 1100ms cubic-bezier(.22,.61,.36,1)';
+        image.style.transform = 'translate3d(' + pan + '%,0,0) scale(' + zoom + ')';
       }
       const destination = '/toogle/' + route + '/' + (q ? '?q=' + encodeURIComponent(q) : '');
       window.setTimeout(() => { window.location.href = destination; }, image && !reduced ? 1000 : 0);
