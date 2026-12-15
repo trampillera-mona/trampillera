@@ -1,6 +1,6 @@
 const API_ROOT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/";
 const DATASET = "prc_hpi_q";
-const ALLOWED_GEO = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","EL","ES","FI","FR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK","TR","UK","RS","CH"]);
+const ALLOWED_GEO = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","EL","ES","FI","FR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK","TR","UK","CH"]);
 function dimensionCodes(dimension) {
   const index = dimension?.category?.index;
   if (Array.isArray(index)) return index;
