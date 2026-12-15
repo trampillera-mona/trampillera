@@ -33,3 +33,20 @@ The existing `app/public/toogle/` implementation is retained unchanged as source
 6. Build NYONYA MEMORY document/PDF generation with explicit consent controls.
 7. Add commercial directory and partner enquiry workflow.
 8. Connect LUXIMMO Melaka through a clearly separated property module and authorised local operators.
+
+## Reuse map across the existing TRAMPILLERA ecosystem
+
+| Existing component | NYONYA role | Integration status |
+|---|---|---|
+| TOOGLE WEB / NEWS / SCIENCE / BUSINESS / MAPS | Embedded regional discovery adapters | Prototype adapters embedded; old public paths redirected; original source retained |
+| JARVISER CORE and public AI route | Visitor/business Q&A and request routing | Same-origin API call wired; provider availability remains runtime-dependent |
+| RIMA | Research, source comparison and dossier workflows | Candidate internal service; not represented as live from this page |
+| OLAMAQ / local model runtime | Optional local inference and compute | Conditional; no claim of an active local model endpoint |
+| DIL newsroom API | Verified/published editorial distribution | Read-only endpoint wired; Malaysian coverage depends on approved source configuration and published records |
+| LUXIMMO MELAKA | Property discovery and market intelligence | Existing workspace linked from NYONYA; operator/licensing boundaries remain |
+| AQUARELLE Studio / WebCodePath | Future video production, programme archive and TV workflows | Reuse candidates; separate integration and media-rights review required |
+| Media Vault / object storage | Rights-aware image, audio, video and PDF assets | Platform capability candidate; NYONYA-specific storage lifecycle not yet wired |
+| TRAMPILLERA Ministry / audit registry | Operational oversight, change log and approval tracking | Governance integration candidate; public page is read-only and does not expose control surfaces |
+| Time Authority / event timers | Publication timestamps, editorial schedules and audit chronology | Reuse candidate; NYONYA editorial calendar not yet connected |
+
+The page intentionally exposes only public-facing NYONYA functions. Internal technology brands remain implementation components unless there is a specific reason to disclose them to a local operator or partner.
