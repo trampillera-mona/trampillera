@@ -2395,6 +2395,9 @@ app.get(["/","/index.html"],(req,res,next)=>{
   res.sendFile(path.join(PUBLIC_DIR,"luximmo","index.html"),err=>{if(err)next(err);});
 });
 
+// Keep the former TOOGLE standalone surface private to the NYONYA regional discovery experience.
+app.get(/^\/toogle(?:\/.*)?$/,(_req,res)=>res.redirect(302,"/nyonya/#intelligence"));
+
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
