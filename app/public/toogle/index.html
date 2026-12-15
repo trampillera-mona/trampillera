@@ -184,7 +184,17 @@
       padding: 1.75rem;
       box-shadow: 0 0 40px rgba(0, 217, 255, 0.18);
     }
-  </style>
+  
+/* TOOGLE LANDING BACKGROUND ROOT FIX v1.4 */
+.ecosystem-backdrop-layer{z-index:0!important;background:transparent!important}
+.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:center 42%!important}
+.ecosystem-backdrop-vignette{display:none!important;background:transparent!important}
+body{background:transparent!important}
+@media(max-width:700px){
+ .ecosystem-backdrop-image{object-position:20% center!important;filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
+}
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#050a14] text-white selection:bg-cyan-400/30 selection:text-cyan-100">
 
