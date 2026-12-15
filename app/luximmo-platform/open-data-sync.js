@@ -120,8 +120,11 @@ function getAddressName(properties, featureKey) {
 }
 
 function stableAddressKey(feature, properties, coordinates) {
-  const candidates = [feature?.id, properties?.id, properties?.ID, properties?.id_address, properties?.id_caclr_address, properties?.id_caclr_building]
+  const candidates = [feature?.id, properties?.id, properties?.ID, properties?.id_address, properties?.id_caclr_address, properties?.id_caclr_address]
     .filter((value) => value !== undefined && value !== null && String(value).trim() !== "");
+  const streetId = properties?.id_caclr_street;
+  const houseNumber = properties?.postnumber;
+  if (streetId && houseNumber) return "address:" + String(streetId) + ":" + String(houseNumber).slice(0, 80);
   if (candidates.length) return "address:" + String(candidates[0]).slice(0, 180);
   return "address:sha256:" + createHash("sha256").update(JSON.stringify([coordinates, properties])).digest("hex");
 }
