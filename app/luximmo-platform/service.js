@@ -1,10 +1,12 @@
 import { createLuximmoPermissionMiddleware } from "./access-control.js";
 import { fetchEurostatHousePriceIndex } from "./adapters/eurostat.js";
 import { fetchOsmContext } from "./adapters/osm.js";
+import { startLuximmoOpenDataSync } from "./open-data-sync.js";
 const asyncRoute=(fn)=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const clean=(v,max=120)=>typeof v==="string"?v.trim().slice(0,max):"";
 export function createLuximmoPlatformRouter(express,pool,requireAdmin){
  const router=express.Router();
+ startLuximmoOpenDataSync(pool);
  const requirePermission=createLuximmoPermissionMiddleware(pool,requireAdmin);
  router.get("/status",asyncRoute(async(_req,res)=>{
   const results=await Promise.all([
