@@ -40,7 +40,7 @@ WITH src AS (
 )
 INSERT INTO luximmo_market_observations
  (source_id,indicator_key,geography_code,geography_name,period,value,unit,price_basis,methodology,observation_flags,dimensions)
-SELECT src.id,data.indicator_key,data.geo_code,data.geo_name,data.period,data.value,data.unit,'INDEX',data.methodology,data.flags,
+SELECT src.id,data.indicator_key,data.geo_code,data.geo_name,data.period,data.value,data.unit,CASE WHEN data.indicator_key='RGZ_APARTMENT_TURNOVER_VALUE' THEN 'TRANSACTION' WHEN data.indicator_key='RGZ_APARTMENT_SALES_COUNT' THEN 'NOT_APPLICABLE' ELSE 'INDEX' END,data.methodology,data.flags,
        data.dimensions || jsonb_build_object('source_report','RGZ Q3 2026 Apartment Price Index','source_url','https://www.rgz.gov.rs/content/docs/000/000/007/%D0%A0%D0%93%D0%97%20-%20%D0%98%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%20%D1%86%D0%B5%D0%BD%D0%B0%20%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%20T3%202026.pdf','rights_review','PENDING')
 FROM src CROSS JOIN data
 ON CONFLICT (source_id,indicator_key,geography_code,period,dimensions) DO UPDATE SET
