@@ -682,6 +682,10 @@
     // ─── Modules ─────────────────────────────────────────────────────────────
     function selectModule(id) {
       activeModule = id;
+      const q = document.getElementById('searchInput').value.trim();
+      const route = ({ai:'search',news:'news',science:'science',business:'business',maps:'maps'})[id] || 'search';
+      window.location.href = '/toogle/' + route + '/' + (q ? '?q=' + encodeURIComponent(q) : '');
+      return;
       document.querySelectorAll('.module-card').forEach(c => c.classList.remove('is-active'));
       const card = document.querySelector(`[data-card="${id}"]`);
       if (card) card.classList.add('is-active');
@@ -763,8 +767,8 @@
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
-      renderFederatedResults(q);
-      showStatus('Search providers ready for “' + q + '”. Select a source below.');
+      const route = ({ai:'search',news:'news',science:'science',business:'business',maps:'maps'})[activeModule] || 'search';
+      window.location.href = '/toogle/' + route + '/?q=' + encodeURIComponent(q);
     }
 
     function clearSearchAndFilter() {
