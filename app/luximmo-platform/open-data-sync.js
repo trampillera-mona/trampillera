@@ -1,8 +1,10 @@
 import { Readable } from "node:stream";
 import { createHash } from "node:crypto";
-import { parser } from "stream-json";
-import { pick } from "stream-json/filters/Pick.js";
-import { streamArray } from "stream-json/streamers/StreamArray.js";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { parser } = require("stream-json");
+const { pick } = require("stream-json/filters/Pick.js");
+const { streamArray } = require("stream-json/streamers/StreamArray.js");
 import { fetchEurostatHousePriceIndex } from "./adapters/eurostat.js";
 import { fetchOsmContext } from "./adapters/osm.js";
 
