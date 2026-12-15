@@ -74,4 +74,5 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px;text-align:
 <script>
 (()=>{const input=document.getElementById('catalogSearch'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const hit=!q||(card.innerText+' '+(card.dataset.search||'')).toLowerCase().includes(q);card.hidden=!hit;if(hit)n++});count.textContent=n+' matching directions'});})();
 </script>
+<script src="/toogle/assets/brand-theme.js?v=20261215-16" defer></script>
 </body></html>
