@@ -187,11 +187,11 @@
   
 /* TOOGLE LANDING BACKGROUND ROOT FIX v1.4 */
 .ecosystem-backdrop-layer{z-index:0!important;background:transparent!important}
-.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:center 42%;transform:translate3d(0,0,0) scale(1.22);transform-origin:center center;will-change:transform}
+.ecosystem-backdrop-image{opacity:1!important;filter:saturate(1.26) contrast(1.08) brightness(1.24)!important;object-fit:cover!important;object-position:center 42%;transform:translate3d(11.25%,0,0) scale(1.35);transform-origin:center center;will-change:transform}
 .ecosystem-backdrop-vignette{display:none!important;background:transparent!important}
 body{background:transparent!important}
 @media(max-width:700px){
- .ecosystem-backdrop-image{object-position:center center;transform:translate3d(0,0,0) scale(1.45);filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
+ .ecosystem-backdrop-image{object-position:center center;transform:translate3d(9.52%,0,0) scale(1.55);filter:saturate(1.30) contrast(1.10) brightness(1.32)!important}
 }
 
 </style>
@@ -707,14 +707,14 @@ body{background:transparent!important}
       const cameraFocus = mobile ? mobileFocus : focus;
       // The source panorama is close to the viewport aspect ratio, so object-position alone cannot pan it.
       // Overscan the image and translate the camera frame horizontally instead.
-      const pan = (59 - cameraFocus) * (mobile ? 0.5 : 0.4);
-      const zoom = mobile ? 1.45 : 1.22;
+      const pan = (59 - cameraFocus) * (mobile ? 0.34 : 0.45);
+      const zoom = mobile ? 1.55 : 1.35;
       if (image) {
-        image.style.transition = reduced ? 'none' : 'transform 1100ms cubic-bezier(.22,.61,.36,1)';
+        image.style.transition = reduced ? 'none' : 'transform 1500ms cubic-bezier(.22,.61,.36,1)';
         image.style.transform = 'translate3d(' + pan + '%,0,0) scale(' + zoom + ')';
       }
       const destination = '/toogle/' + route + '/' + (q ? '?q=' + encodeURIComponent(q) : '');
-      window.setTimeout(() => { window.location.href = destination; }, image && !reduced ? 1000 : 0);
+      window.setTimeout(() => { window.location.href = destination; }, image && !reduced ? 1700 : 0);
       return;
       document.querySelectorAll('.module-card').forEach(c => c.classList.remove('is-active'));
       const card = document.querySelector(`[data-card="${id}"]`);
@@ -848,6 +848,14 @@ body{background:transparent!important}
 
     // ─── Init ────────────────────────────────────────────────────────────────
     populateLangMenu();
+    // Start the landing panorama on the first (AI) region of the same source image.
+    const landingImage = document.getElementById('landscapeBackdropImg');
+    if (landingImage) {
+      const landingMobile = window.innerWidth <= 700;
+      landingImage.style.transform = landingMobile
+        ? 'translate3d(9.52%,0,0) scale(1.55)'
+        : 'translate3d(11.25%,0,0) scale(1.35)';
+    }
     const initialQuery = new URLSearchParams(window.location.search).get('q');
     if (initialQuery) {
       document.getElementById('searchInput').value = initialQuery;
