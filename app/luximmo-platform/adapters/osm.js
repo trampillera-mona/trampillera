@@ -1,6 +1,7 @@
 const OVERPASS_ENDPOINTS = [
  process.env.LUXIMMO_OVERPASS_ENDPOINT,
  "https://overpass.private.coffee/api/interpreter",
+ "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
  "https://overpass-api.de/api/interpreter"
 ].filter(Boolean);
 const MAX_AREA_DEGREES=3;
@@ -25,7 +26,7 @@ export async function fetchOsmContext({bbox,fetchImpl=fetch,timeoutMs=20000}={})
     if([408,429,500,502,503,504].includes(response.status))continue;
     throw error;
    }
-   const payload=await response.json();if(!Array.isArray(payload.elements))throw new Error("OVERPASS_RESPONSE_INVALID");
+   const responseText=await response.text();let payload;try{payload=JSON.parse(responseText)}catch{throw new Error("OVERPASS_NON_JSON_RESPONSE:"+responseText.slice(0,220).replace(/\s+/g," "))}if(!Array.isArray(payload.elements))throw new Error("OVERPASS_RESPONSE_INVALID");
    const features=payload.elements.slice(0,5000).map((item)=>({id:String(item.id),type:item.type,name:String(item.tags?.name||item.tags?.["name:en"]||item.tags?.amenity||item.tags?.railway||"Unnamed feature").slice(0,180),latitude:Number(item.lat??item.center?.lat),longitude:Number(item.lon??item.center?.lon),tags:item.tags||{}})).filter((item)=>Number.isFinite(item.latitude)&&Number.isFinite(item.longitude));
    return {source:"OpenStreetMap / Overpass",endpoint,attribution:"© OpenStreetMap contributors",retrievedAt:new Date().toISOString(),bbox:[south,west,north,east],features};
   }catch(error){
