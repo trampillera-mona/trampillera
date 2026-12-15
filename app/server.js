@@ -2398,6 +2398,13 @@ app.get(["/","/index.html"],(req,res,next)=>{
 // Keep the former TOOGLE standalone surface private to the NYONYA regional discovery experience.
 app.get(/^\/toogle(?:\/.*)?$/,(_req,res)=>res.redirect(302,"/nyonya/#intelligence"));
 
+// Serve NYONYA explicitly before the static fallback so the regional portal has a stable entry route.
+app.get(["/nyonya","/nyonya/","/nyonya/index.html"],(_req,res,next)=>{
+  res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.set("X-Robots-Tag","index, follow");
+  res.sendFile(path.join(PUBLIC_DIR,"nyonya","index.html"),err=>{if(err)next(err);});
+});
+
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
 app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
