@@ -4,7 +4,7 @@ import { fetchOsmContext } from "./adapters/osm.js";
 const SYNC_INTERVAL_MS = 12 * 60 * 60 * 1000;
 const INITIAL_DELAY_MS = 60 * 1000;
 const LOCK_KEY = 781204261;
-const GEO_CODES = ["RS", "LU"];
+const GEO_CODES = ["LU"];
 const OSM_AREAS = [
   { key: "vranje-serbia", bbox: [42.50, 21.75, 42.60, 21.95] },
   { key: "luxembourg-city", bbox: [49.58, 6.05, 49.68, 6.25] }
