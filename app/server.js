@@ -2395,8 +2395,7 @@ app.get(["/","/index.html"],(req,res,next)=>{
   res.sendFile(path.join(PUBLIC_DIR,"luximmo","index.html"),err=>{if(err)next(err);});
 });
 
-// Keep the former TOOGLE standalone surface private to the NYONYA regional discovery experience.
-app.get(/^\/toogle(?:\/.*)?$/,(_req,res)=>res.redirect(302,"/nyonya/#intelligence"));
+// TOOGLE remains an independent public search surface under /toogle/.
 
 // Serve NYONYA explicitly before the static fallback so the regional portal has a stable entry route.
 app.get(["/nyonya","/nyonya/","/nyonya/index.html"],(_req,res,next)=>{
