@@ -4,6 +4,25 @@ import { fetchOsmContext } from "./adapters/osm.js";
 import { startLuximmoOpenDataSync } from "./open-data-sync.js";
 const asyncRoute=(fn)=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const clean=(v,max=120)=>typeof v==="string"?v.trim().slice(0,max):"";
+const normalizeSpatialFeature=(row)=>{
+ const p=row.properties&&typeof row.properties==="object"?row.properties:{};
+ const rawType=clean(p.amenity||p.healthcare||row.feature_type,80).toLowerCase();
+ const categoryMap={school:"EDUCATION_SCHOOL",kindergarten:"EDUCATION_EARLY_YEARS",college:"EDUCATION_HIGHER",university:"EDUCATION_HIGHER",clinic:"HEALTH_CLINIC",hospital:"HEALTH_HOSPITAL",doctors:"HEALTH_PRACTICE",pharmacy:"HEALTH_PHARMACY",dentist:"HEALTH_DENTAL",police:"PUBLIC_SAFETY_POLICE",fire_station:"PUBLIC_SAFETY_FIRE",post_office:"PUBLIC_SERVICE_POST",library:"CULTURE_LIBRARY",community_centre:"CIVIC_COMMUNITY"};
+ const category=categoryMap[rawType]||("OTHER_"+rawType.toUpperCase().replace(/[^A-Z0-9]+/g,"_").slice(0,48));
+ const rawName=clean(p.name||row.name,300);
+ const genericNames=new Set(["school","kindergarten","clinic","hospital","pharmacy","doctors","university","college"]);
+ const identityStatus=!rawName||genericNames.has(rawName.toLowerCase())?"GENERIC_OR_MISSING":"NAMED";
+ const street=clean(p["addr:street"],180),house=clean(p["addr:housenumber"],40),city=clean(p["addr:city"],120);
+ const address=[street,house].filter(Boolean).join(" ")+(city?", "+city:"");
+ const website=clean(p.website||p["contact:website"],500),phone=clean(p.phone||p["contact:phone"],100),email=clean(p.email||p["contact:email"],180);
+ const missing=[];
+ if(identityStatus!=="NAMED")missing.push("NAME");
+ if(!street)missing.push("STREET_ADDRESS");
+ if(!website)missing.push("WEBSITE");
+ if(!phone)missing.push("PHONE");
+ const present=[identityStatus==="NAMED",Boolean(street),Boolean(website),Boolean(phone),Boolean(email)].filter(Boolean).length;
+ return {...row,normalized:{category,categoryLabel:category.replace(/_/g," ").toLowerCase(),displayName:identityStatus==="NAMED"?rawName:null,identityStatus,address:address||null,city:city||null,website:website||null,phone:phone||null,email:email||null,operator:clean(p.operator,200)||null,qualityScore:Math.round(present/5*100),qualityBasis:"Completeness indicator only; not a verification or positional-accuracy score.",qualityFlags:missing,coordinates:{latitude:row.latitude,longitude:row.longitude,precision:"SOURCE_REPORTED"}},sourceEvidence:{key:row.source_key,name:row.source_name,license:row.source_license,attribution:clean(p.attribution,300)||"© OpenStreetMap contributors",retrievedAt:row.retrieved_at}};
+};
 export function createLuximmoPlatformRouter(express,pool,requireAdmin){
  const router=express.Router();
  startLuximmoOpenDataSync(pool);
@@ -145,7 +164,10 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   if(![south,west,north,east].every(Number.isFinite)||south>=north||west>=east||north-south>3||east-west>3)
    return res.status(400).json({error:"A valid bounding box is required. Supply south, west, north and east; each span must be at most 3 degrees.",example:"?south=42.50&west=21.80&north=42.60&east=22.00"});
   const r=await pool.query("SELECT f.feature_type,f.name,f.latitude,f.longitude,f.properties,f.retrieved_at,s.source_key,s.display_name AS source_name,s.metadata->>'license' AS source_license FROM luximmo_spatial_features f JOIN luximmo_source_registry s ON s.id=f.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' AND s.status='CONNECTED' AND f.latitude BETWEEN $1 AND $3 AND f.longitude BETWEEN $2 AND $4 ORDER BY f.name LIMIT 2000",[south,west,north,east]);
-  res.json({items:r.rows,bbox:{south,west,north,east},bboxMode:hasBounds?"REQUESTED":"DEFAULT_VRANJE",count:r.rowCount,attribution:"Per-feature source attribution and licence are included in each item's properties and source metadata."});
+  const items=r.rows.map(normalizeSpatialFeature);
+  const categoryCounts={};const identityCounts={NAMED:0,GENERIC_OR_MISSING:0};
+  for(const item of items){categoryCounts[item.normalized.category]=(categoryCounts[item.normalized.category]||0)+1;identityCounts[item.normalized.identityStatus]++}
+  res.json({items,bbox:{south,west,north,east},bboxMode:hasBounds?"REQUESTED":"DEFAULT_VRANJE",count:r.rowCount,summary:{categoryCounts,identityCounts,averageCompletenessScore:items.length?Math.round(items.reduce((sum,item)=>sum+item.normalized.qualityScore,0)/items.length):0,qualityScoreMeaning:"Metadata completeness only; it does not establish source truth, current operating status or coordinate accuracy."},attribution:"Per-feature source attribution and licence are included in each item's properties and source metadata."});
  }));
  router.post("/sync/eurostat-hpi",requirePermission("sync.run"),asyncRoute(async(req,res)=>{
   const geo=clean(req.body?.geo||"LU",2).toUpperCase();
