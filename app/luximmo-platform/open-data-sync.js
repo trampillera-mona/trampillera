@@ -1,4 +1,5 @@
 import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
@@ -142,6 +143,7 @@ async function writeAddressBatch(client, sourceId, batch) {
 }
 
 async function syncGeoBaseAddresses(client, source) {
+  await client.query("UPDATE luximmo_sync_runs SET status='FAILED',error_code='WORKER_RESTARTED',error_message='Previous address import was interrupted by a process restart.',finished_at=NOW() WHERE source_id=$1 AND run_type='GEOBASE_ADDRESSES' AND status='RUNNING'", [source.id]);
   const runId = await beginRun(client, source.id, "GEOBASE_ADDRESSES");
   let seen = 0;
   let written = 0;
@@ -150,10 +152,12 @@ async function syncGeoBaseAddresses(client, source) {
     await client.query("UPDATE luximmo_source_registry SET status='CONFIGURED',last_attempt_at=NOW(),last_error='',updated_at=NOW() WHERE id=$1", [source.id]);
     const response = await fetch(ADDRESS_GEOJSON_URL, {
       headers: { accept: "application/geo+json, application/json", "user-agent": "TRAMPILLERA.REALTY/0.1 (https://trampillera.com)" },
-      signal: AbortSignal.timeout(180000)
+      signal: AbortSignal.timeout(600000)
     });
     if (!response.ok || !response.body) throw new Error("GEOBASE_ADDRESSES_HTTP_" + response.status);
-    const features = Readable.fromWeb(response.body).pipe(parser()).pipe(pick({ filter: "features" })).pipe(streamArray());
+    const features = streamArray();
+    const parseTask = pipeline(Readable.fromWeb(response.body), parser(), pick({ filter: "features" }), features);
+    try {
     for await (const entry of features) {
       const feature = entry.value || {};
       const properties = feature.properties && typeof feature.properties === "object" ? feature.properties : {};
@@ -177,6 +181,11 @@ async function syncGeoBaseAddresses(client, source) {
       }
     }
     if (batch.length) written += await writeAddressBatch(client, source.id, batch);
+    await parseTask;
+    } catch (error) {
+      await parseTask.catch(() => {});
+      throw error;
+    }
     if (!seen) throw new Error("GEOBASE_ADDRESSES_EMPTY_FEATURE_COLLECTION");
     await client.query(
       "DELETE FROM luximmo_spatial_features WHERE source_id=$1 AND feature_type='address' AND COALESCE(properties->>'dataset_version','')<>$2",
