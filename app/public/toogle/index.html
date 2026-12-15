@@ -705,16 +705,66 @@
     }
 
     // ─── Search ──────────────────────────────────────────────────────────────
+    function renderFederatedResults(query) {
+      let panel = document.getElementById('federatedResults');
+      if (!panel) {
+        panel = document.createElement('section');
+        panel.id = 'federatedResults';
+        panel.className = 'mt-6 w-full max-w-[900px] rounded-2xl border border-cyan-400/30 bg-[#07152e]/95 p-5 text-left shadow-2xl';
+        document.getElementById('searchForm').insertAdjacentElement('afterend', panel);
+      }
+      panel.replaceChildren();
+      const heading = document.createElement('h2');
+      heading.className = 'text-lg sm:text-xl font-bold text-cyan-100';
+      heading.textContent = 'TOOGLE · Federated Search';
+      panel.appendChild(heading);
+      const summary = document.createElement('p');
+      summary.className = 'mt-1 text-sm text-white/70';
+      summary.textContent = 'Choose a connected public search provider for: “' + query + '”. TOOGLE keeps this page open while results open in a new tab.';
+      panel.appendChild(summary);
+
+      const q = encodeURIComponent(query);
+      const providers = [
+        {name:'Google Search',url:'https://www.google.com/search?q='+q,desc:'General web search'},
+        {name:'Bing',url:'https://www.bing.com/search?q='+q,desc:'Microsoft web search'},
+        {name:'Brave Search',url:'https://search.brave.com/search?q='+q,desc:'Independent web search'},
+        {name:'DuckDuckGo',url:'https://duckduckgo.com/?q='+q,desc:'Privacy-oriented web search'},
+        {name:'Google News',url:'https://news.google.com/search?q='+q,desc:'News and current events'},
+        {name:'Google Scholar',url:'https://scholar.google.com/scholar?q='+q,desc:'Academic and scientific literature'},
+        {name:'Google Maps',url:'https://www.google.com/maps/search/'+q,desc:'Places and geographic discovery'}
+      ];
+      const grid = document.createElement('div');
+      grid.className = 'mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3';
+      providers.forEach(provider => {
+        const a = document.createElement('a');
+        a.href = provider.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'rounded-xl border border-white/15 bg-white/5 p-4 hover:border-cyan-300/70 hover:bg-cyan-400/10 transition';
+        const name = document.createElement('div');
+        name.className = 'font-bold text-white';
+        name.textContent = provider.name + ' ↗';
+        const desc = document.createElement('div');
+        desc.className = 'mt-1 text-xs text-cyan-100/65';
+        desc.textContent = provider.desc;
+        a.append(name, desc);
+        grid.appendChild(a);
+      });
+      panel.appendChild(grid);
+
+      const status = document.createElement('p');
+      status.className = 'mt-4 border-t border-white/10 pt-3 text-xs text-amber-200/90';
+      status.textContent = 'TOOGLE AI ↔ JARVISER and private TRAMPILLERA search connectors are not yet configured. This version hands queries to live external providers; it does not claim to aggregate or verify their results.';
+      panel.appendChild(status);
+      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+
     function handleSearchSubmit(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
-      const moduleHint = activeModule ? ` [${activeModule.toUpperCase()}]` : '';
-      showStatus(`Searching for “${q}”${moduleHint}…`);
-      // Demo: just show the status. In production, route to your search backend.
-      setTimeout(() => {
-        showStatus(`Results ready for “${q}”${moduleHint} (demo)`);
-      }, 900);
+      renderFederatedResults(q);
+      showStatus('Search providers ready for “' + q + '”. Select a source below.');
     }
 
     function clearSearchAndFilter() {
@@ -764,6 +814,12 @@
 
     // ─── Init ────────────────────────────────────────────────────────────────
     populateLangMenu();
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery) {
+      document.getElementById('searchInput').value = initialQuery;
+      renderFederatedResults(initialQuery);
+      showStatus('Query received from TRAMPILLERA gateway.');
+    }
   </script>
 </body>
 </html>
