@@ -2,7 +2,7 @@ import { fetchEurostatHousePriceIndex } from "./adapters/eurostat.js";
 import { fetchOsmContext } from "./adapters/osm.js";
 
 const SYNC_INTERVAL_MS = 12 * 60 * 60 * 1000;
-const INITIAL_DELAY_MS = 15 * 1000;
+const INITIAL_DELAY_MS = 60 * 1000;
 const LOCK_KEY = 781204261;
 const GEO_CODES = ["RS", "LU"];
 const OSM_AREAS = [
