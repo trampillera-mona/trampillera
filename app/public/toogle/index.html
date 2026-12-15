@@ -810,7 +810,12 @@ body{background:transparent!important}
       panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
 
-    function handleLuckySearch() {\n      const q = document.getElementById('searchInput').value.trim();\n      if (!q) { document.getElementById('searchInput').focus(); showStatus('Enter a search query first.'); return; }\n      window.open('https://www.google.com/search?btnI=1&q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');\n    }\n\n    function handleSearchSubmit(e) {
+    function handleLuckySearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) { document.getElementById('searchInput').focus(); showStatus('Enter a search query first.'); return; }
+      window.open('https://www.google.com/search?btnI=1&q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+    }
+\n    function handleSearchSubmit(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
