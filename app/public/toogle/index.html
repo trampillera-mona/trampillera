@@ -699,7 +699,15 @@ body{background:transparent!important}
       activeModule = id;
       const q = document.getElementById('searchInput').value.trim();
       const route = ({ai:'search',news:'news',science:'science',business:'business',maps:'maps'})[id] || 'search';
-      window.location.href = '/toogle/' + route + '/' + (q ? '?q=' + encodeURIComponent(q) : '');
+      const focus = ({ai:34,news:48,science:58,business:84,maps:69})[id] ?? 50;
+      const image = document.getElementById('landscapeBackdropImg');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (image) {
+        image.style.transition = reduced ? 'none' : 'object-position 950ms cubic-bezier(.22,.61,.36,1)';
+        image.style.objectPosition = (window.innerWidth <= 700 ? ({ai:31,news:47,science:57,business:84,maps:69})[id] : focus) + '% 42%';
+      }
+      const destination = '/toogle/' + route + '/' + (q ? '?q=' + encodeURIComponent(q) : '');
+      window.setTimeout(() => { window.location.href = destination; }, image && !reduced ? 1000 : 0);
       return;
       document.querySelectorAll('.module-card').forEach(c => c.classList.remove('is-active'));
       const card = document.querySelector(`[data-card="${id}"]`);
