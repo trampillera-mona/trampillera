@@ -7,7 +7,7 @@ NYONYA.NEWS is the single public regional project identity for Melaka, Malaysia.
 - Public regional landing page: `/nyonya/`
 - Embedded discovery workspace: all sources, news, research, business, places/maps and JARVISER AI modes.
 - Search adapters reuse the same public datasets already used by the TOOGLE prototype: Wikipedia, OpenAlex, GDELT and Wikidata.
-- Newsroom adapter reads `GET /api/v1/news?country=MY`; the API returns only VERIFIED + PUBLISHED items with approved source rights. Empty results are reported as unavailable/none matched, never as proof that no news exists.
+- Newsroom adapter reads the existing `GET /api/v1/news` feed and filters returned records for `country_code=MY` client-side, because Malaysia is not currently in the API's supported country filter list. The API returns only VERIFIED + PUBLISHED items with approved source rights. Empty results are reported as unavailable/none matched, never as proof that no news exists.
 - AI requests use the existing same-origin `POST /api/ai/chat` JARVISER route. The page does not claim Ollama is active or that every request is model-backed.
 - District shortcuts cover Melaka Tengah, Alor Gajah and Jasin.
 - Radio, TV, Press, Memory Studio, Discover, Culture, Business, Stay, Food, Events and LUXIMMO are presented as project directions, not as live services unless independently connected and verified.
