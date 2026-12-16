@@ -32,6 +32,7 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 ## AI, local compute and language
 
 - [OLAMAQ SMART STATION — Ternary / Binary Computing Architecture Foundation v0.1](OLAMAQ_SMART_STATION_TERNARY_BINARY_COMPUTING_v0.1.md)
+- [OLAMAQ SMART STATION — Existing Virtual Station Audit v0.1](OLAMAQ_VIRTUAL_STATION_AUDIT_v0.1.md)
 
 - [JARVISER AI Provider Adapter Contract v0.1](JARVISER_AI_PROVIDER_ADAPTER_v0.1.md)
 - [JARVISER Core Intelligence, Parsing & Evidence Pipeline v0.1](JARVISER_CORE_INTELLIGENCE_PIPELINE_v0.1.md)
