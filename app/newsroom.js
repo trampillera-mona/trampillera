@@ -2,21 +2,26 @@ export const NEWS_CATEGORIES = Object.freeze([
   "aerospace-space", "maritime-shipbuilding", "defence-technology",
   "electronics-robotics", "industrial-production", "defence-markets-economics",
   "energy-infrastructure", "research-innovation", "supply-chains",
-  "international-events", "strategy-analysis"
+  "international-events", "strategy-analysis",
+  "local-news", "tourism-travel", "business-economy", "culture-heritage",
+  "food-lifestyle", "events-entertainment", "education-science",
+  "environment-weather", "transport-infrastructure", "community"
 ]);
 
 export const NEWS_REGIONS = Object.freeze([
   "southern-serbia", "kosovo-metohija", "western-balkans", "serbia", "regional",
   "bosnia-and-herzegovina", "montenegro", "croatia", "albania", "north-macedonia",
-  "slovenia", "bulgaria", "romania", "greece", "turkey"
+  "slovenia", "bulgaria", "romania", "greece", "turkey",
+  "malaysia", "melaka", "singapore", "indonesia", "brunei", "thailand",
+  "vietnam", "philippines", "cambodia", "laos", "myanmar", "nusantara", "southeast-asia"
 ]);
 
-export const NEWS_COUNTRIES = Object.freeze(["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","WB","INT"]);
-export const NEWS_LANGUAGES = Object.freeze(["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","el","tr","en","und","mul"]);
+export const NEWS_COUNTRIES = Object.freeze(["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM","WB","SEA","INT"]);
+export const NEWS_LANGUAGES = Object.freeze(["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","el","tr","ms","id","zh","ta","th","vi","tl","km","lo","my","en","und","mul"]);
 
 export function normalizeLocalAudience(countryCode) {
-  if (["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR"].includes(countryCode)) return "LOCAL_IMPACT";
-  if (countryCode === "WB") return "REGIONAL_CONTEXT";
+  if (["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM"].includes(countryCode)) return "LOCAL_IMPACT";
+  if (["WB","SEA"].includes(countryCode)) return "REGIONAL_CONTEXT";
   return "INTERNATIONAL_CONTEXT";
 }
 
@@ -34,7 +39,11 @@ export function inferNewsCountry(value, fallbackCountry = "INT") {
     ["BG",/bulgaria|sofia|plovdiv|varna/],
     ["RO",/romania|bucharest|cluj|timisoara|iasi/],
     ["GR",/greece|athens|thessaloniki|patras|larissa/],
-    ["TR",/turkey|turkiye|istanbul|edirne|kirklareli/]
+    ["TR",/turkey|turkiye|istanbul|edirne|kirklareli/],
+    ["MY",/malaysia|melaka|malacca|kuala lumpur|johor|penang|sabah|sarawak|langkawi/],
+    ["SG",/singapore/], ["ID",/indonesia|jakarta|bali|nusantara/], ["BN",/brunei/],
+    ["TH",/thailand|bangkok|phuket/], ["VN",/vietnam|hanoi|ho chi minh/],
+    ["PH",/philippines|manila/], ["KH",/cambodia|phnom penh/], ["LA",/laos|vientiane/], ["MM",/myanmar|yangon/]
   ];
   const matches=rules.filter(([,pattern])=>pattern.test(text));
   return matches.length===1?matches[0][0]:fallbackCountry;
