@@ -69,11 +69,36 @@ body[dir=rtl] .dropmenu{right:auto;left:0}
 @media(max-width:850px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.window-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{display:none}.portal-hub-head{display:block}}
 @media(max-width:560px){.wrap{width:calc(100% - 22px)}.navright{gap:5px}.lang-select{max-width:100px;padding:8px 7px}.navdrop>button{padding:8px}.portal-hub{padding:13px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.module-card{min-height:108px;padding:10px}.window-backdrop{padding:0}.portal-window{height:100dvh;width:100%;border-radius:0}.window-body{padding:13px}.window-grid,.weather-now{grid-template-columns:1fr 1fr}.map-frame{height:55vh}.footer-map iframe{height:180px}}
 
+
+html[data-theme="light"]{color-scheme:light;--bg:#f3f5ef;--panel:#fff;--panel2:#e9eee7;--line:#cbd5c9;--text:#17231b;--muted:#58675c;--gold:#9a6b20;--gold2:#775014;--teal:#286b58;--red:#a34e36;--shadow:0 18px 48px #20302018}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 78% -8%,#dce8d8 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#e7eee5 0,transparent 40%),var(--bg);color:var(--text)}
+html[data-theme="light"] .header,html[data-theme="light"] .topline{background:#f8faf6ed;border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .lead{color:#435348}
+html[data-theme="light"] .searchpanel{background:linear-gradient(145deg,#fff,#edf3ed)}
+html[data-theme="light"] .panel,html[data-theme="light"] .card,html[data-theme="light"] .module-card,html[data-theme="light"] .portal-window,html[data-theme="light"] .window-card,html[data-theme="light"] .dropmenu{background:var(--panel);color:var(--text);border-color:var(--line)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .pill,html[data-theme="light"] .ghost{background:#fff;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .stat{background:#ffffffb8}
+html[data-theme="light"] .hero:after{color:#17231b08}
+html[data-theme="light"] .footer-map{background:#e9eee7}
+.flag-pair{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:#ffffff08}
+.flag-pair svg{display:block;width:25px;height:17px;border-radius:2px;box-shadow:0 1px 4px #0004}
+.theme-toggle{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:#ffffff08;color:var(--text);font-size:12px;min-width:40px}
+@media(max-width:900px){.flag-pair{display:none}.theme-toggle{padding:7px 9px}}
+@media(max-width:600px){.navright{gap:5px}.theme-toggle{min-width:36px}.lang-select{max-width:112px}}
+
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="#participate">PARTICIPATION OPEN</a></span></div></div>
-<header class="header"><div class="wrap nav"><a class="brand" href="#top"><span class="mark">N</span><span><strong>NYONYA.NEWS</strong><small>THE VOICE OF MELAKA</small></span></a><nav class="navlinks"><a href="#intelligence">DISCOVER</a><a href="#news">NEWS</a><a href="#media">MEDIA</a><a href="#business">BUSINESS</a><a href="#culture">CULTURE</a><a href="#participate">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><a class="btn" href="#participate">Project brief</a></div></div></header>
+<header class="header"><div class="wrap nav"><a class="brand" href="#top"><span class="mark">N</span><span><strong>NYONYA.NEWS</strong><small>THE VOICE OF MELAKA</small></span></a><nav class="navlinks"><a href="#intelligence">DISCOVER</a><a href="#news">NEWS</a><a href="#media">MEDIA</a><a href="#business">BUSINESS</a><a href="#culture">CULTURE</a><a href="#participate">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
+<svg viewBox="0 0 28 18" role="img" aria-label="Flag of Malaysia" xmlns="http://www.w3.org/2000/svg">
+<rect width="28" height="18" fill="#fff"/><g fill="#c8102e"><rect y="0" width="28" height="1.2857142857142858"/><rect y="5.142857142857143" width="28" height="1.2857142857142858"/><rect y="10.285714285714286" width="28" height="1.2857142857142858"/><rect y="15.428571428571429" width="28" height="1.2857142857142858"/><rect y="20.571428571428573" width="28" height="1.2857142857142858"/><rect y="25.714285714285715" width="28" height="1.2857142857142858"/><rect y="30.857142857142858" width="28" height="1.2857142857142858"/></g>
+<rect width="13" height="9.5" fill="#010066"/><circle cx="5.1" cy="4.7" r="3.1" fill="#ffcc00"/><circle cx="6.2" cy="4.1" r="2.5" fill="#010066"/><path d="M9 1.4l.75 2.1 2.2.05-1.75 1.35.62 2.1L9 5.75 7.2 7l.6-2.1-1.7-1.35 2.15-.05z" fill="#ffcc00"/>
+</svg>
+<svg viewBox="0 0 28 18" role="img" aria-label="Flag of Melaka" xmlns="http://www.w3.org/2000/svg">
+<rect width="28" height="18" fill="#fff"/><rect width="28" height="9" fill="#c8102e"/><rect width="14" height="9" fill="#010066"/><circle cx="5.1" cy="4.5" r="2.8" fill="#ffcc00"/><circle cx="6.1" cy="4" r="2.2" fill="#010066"/><path d="M9 1.2l.7 2 2.1.05-1.7 1.3.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.3 2.1-.05z" fill="#ffcc00"/>
+</svg></span><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️</button><a class="btn" href="#participate">Project brief</a></div></div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><div class="eyebrow mono">REGIONAL MEDIA · TOURISM · DIGITAL COMMERCE</div><h1>Discover the <em>people, places,</em> stories and opportunities of Melaka.</h1><p class="lead">An independent regional media and digital commerce platform concept connecting local communities, visitors, entrepreneurs, publishers and international audiences through one information environment.</p><div class="hero-bottom"><p class="hero-note">Developed by TRAMPILLERA.COM. Proposed as an independently operable local business project. This presentation describes a concept and development opportunity, not an already operating media company.</p><div class="stats"><div class="stat"><b>3</b><span>REGIONAL DISTRICTS</span></div><div class="stat"><b>12+</b><span>PROPOSED SERVICE LINES</span></div><div class="stat"><b>1</b><span>CONNECTED KNOWLEDGE SPACE</span></div></div></div></div></section>
 
@@ -277,6 +302,19 @@ function nyApplyLanguage(code){
  const labels={events:"events",ratings:"ratings"};document.querySelectorAll(".portal-shortcuts button").forEach(b=>{const k=labels[b.dataset.module];if(k)b.textContent=d[k].toUpperCase()});
  try{localStorage.setItem("nyonya-language",code)}catch(e){}nyFetchServerTranslations(code);
 }
+
+function nySetTheme(theme){
+ const next=theme==="light"?"light":"dark";
+ document.documentElement.dataset.theme=next;
+ const btn=document.getElementById("themeToggle");
+ if(btn){btn.textContent=next==="dark"?"☀️":"🌙";btn.setAttribute("aria-label",next==="dark"?"Switch to light mode":"Switch to dark mode");btn.title=next==="dark"?"Switch to light mode":"Switch to dark mode"}
+ try{localStorage.setItem("nyonya-theme",next)}catch(e){}
+}
+const nyThemeButton=document.getElementById("themeToggle");
+let nySavedTheme="dark";try{nySavedTheme=localStorage.getItem("nyonya-theme")||"dark"}catch(e){}
+nySetTheme(nySavedTheme);
+if(nyThemeButton)nyThemeButton.addEventListener("click",()=>nySetTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
 const langSelect=$("nyLanguage");
 if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")||"en"}catch(e){}if(nyLang[saved])langSelect.value=saved;nyApplyLanguage(langSelect.value);langSelect.addEventListener("change",()=>nyApplyLanguage(langSelect.value));
  fetch("/api/localization").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{
