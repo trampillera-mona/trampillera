@@ -708,6 +708,12 @@ if(kind==='org-position'){payload={key:val('org-position-key'),title:val('org-po
 if(kind==='org-assignment'){payload={employeeId:val('org-employee'),unitId:val('org-assignment-unit'),positionId:val('org-assignment-position'),type:val('org-assignment-type'),validFrom:val('org-valid-from'),validUntil:val('org-valid-until')};if(!payload.employeeId||!payload.unitId||!payload.validFrom)throw new Error('Select an employee, unit and effective start date.');if(!confirm('Record this reviewed organizational assignment? Legacy department and job-title text will remain unchanged.'))return;await request('/organization/assignments',{method:'POST',body:JSON.stringify(payload)});}
 toast('Registry record created.');await refresh();}
 async function action(action){
+
+if(action.indexOf('locale-toggle:')===0){var code=action.slice(14),loc=(state.localization?.locales||[]).find(function(x){return x.code===code});if(!loc)return;try{await request('/localization/locales/'+encodeURIComponent(code),{method:'PATCH',body:JSON.stringify({enabled:!loc.enabled})});toast('Locale availability updated.');await refresh()}catch(e){toast('Locale update failed: '+e.message)}return}
+if(action.indexOf('locale-default:')===0){var code=action.slice(15);try{await request('/localization/locales/'+encodeURIComponent(code),{method:'PATCH',body:JSON.stringify({isDefault:true})});toast('Default language updated.');await refresh()}catch(e){toast('Default language update failed: '+e.message)}return}
+if(action.indexOf('locale-status:')===0){var code=action.slice(14),sel=$('locale-status-'+code);if(!sel)return;try{await request('/localization/locales/'+encodeURIComponent(code),{method:'PATCH',body:JSON.stringify({translationStatus:sel.value})});toast('Translation readiness saved.');await refresh()}catch(e){toast('Status update failed: '+e.message)}return}
+if(action==='save-translation'){var payload={appKey:$('loc-app')?.value,localeCode:$('loc-locale')?.value,key:$('loc-key')?.value,value:$('loc-value')?.value,status:$('loc-status')?.value};try{await request('/localization/translations',{method:'POST',body:JSON.stringify(payload)});toast('Translation record saved.');await refresh()}catch(e){toast('Translation save failed: '+e.message)}return}
+
 if(action==='refresh'){await refresh();return}
 if(action==='close-form'){var slot=$('form-slot');if(slot)slot.innerHTML='';return}
 if(action.indexOf('show:')===0){showForm(action.slice(5));return}
