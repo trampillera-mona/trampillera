@@ -15,7 +15,7 @@ OLAMAQ SMART STATION is a proposed modular local-AI device and software platform
 
 **Design principle:** select the most appropriate compute path for each workload rather than forcing every task through one model or accelerator.
 
-The initial objective is to evolve the existing smart-speaker-style 3D concept into a testable local-AI station. The existing 3D source project is to be recovered and audited before its geometry, interaction model, or assets are changed. Its availability in this repository has not yet been verified.
+The initial objective is to evolve the existing smart-speaker-style 3D concept into a testable local-AI station. The original Three.js virtual station has now been located in the current repository at `app/jarviser-pilot/station/index.html`, with a JARVISER Pilot Console and server-side Ollama API bridge. Its source has been audited; live visual QA and a successful local-model connection remain unverified. See [OLAMAQ Virtual Station Audit v0.1](OLAMAQ_VIRTUAL_STATION_AUDIT_v0.1.md).
 
 ## 2. Terminology and technical boundary
 
@@ -115,11 +115,12 @@ The station must remain useful as a local device even when external services are
 
 ## 7. Development roadmap
 
-### Phase 0 — Recover and audit the existing 3D prototype
-- Locate the original Yandex Station-style 3D project/archive.
-- Preserve a clean copy and record its provenance, runtime requirements and license/asset constraints.
-- Verify the model, modular compartment and interaction mechanics before modifying them.
-- Do not claim that a historical archive is present in this repository until its files are located.
+### Phase 0 — Recover and audit the existing 3D prototype · SOURCE FOUND
+- Preserve `app/jarviser-pilot/station/index.html` as the existing baseline; do not recreate or replace it.
+- Preserve its provenance and related Pilot Console/server integration.
+- The current source includes one virtual OLLAMA LOCAL CORE cartridge and an animated hardware bay.
+- The 80 × 120 × 160 mm bay and approximately 47 × 82.5 × 117 mm cartridge envelopes are virtual scene dimensions only; physical fit remains UNKNOWN.
+- Complete live browser QA and verify the Ollama endpoint before changing the design.
 
 ### Phase 1 — Binary local-AI baseline
 - Run a supported local inference runtime on available hardware.
@@ -182,16 +183,16 @@ No generic performance or energy-saving percentage is promised. A ternary config
 |---|---|
 | Product direction and hybrid binary/ternary concept | CONCEPT |
 | Architecture foundation document | DOCUMENTED |
-| Existing 3D model source located in this repository | NOT VERIFIED |
+| Existing 3D model source located in this repository | VERIFIED IN MAIN |
 | Local binary inference on target station hardware | NOT VERIFIED |
 | Ternary model inference on target station hardware | NOT VERIFIED |
 | Hybrid task scheduler | NOT IMPLEMENTED |
 | Dedicated ternary silicon | NOT IMPLEMENTED |
-| JARVISER hardware/API integration | NOT IMPLEMENTED |
+| JARVISER Pilot Console and Ollama API bridge | IMPLEMENTED IN SOURCE; LIVE CONNECTION NOT VERIFIED |
 | Energy-efficiency improvement | NOT MEASURED |
 
 **No simulated success. Only verified results.** This document establishes a research and engineering direction; it does not claim a working device, a custom chip, or a completed AI runtime.
 
 ## 11. Immediate next action
 
-Recover and inspect the original 3D project/archive, then establish a binary local-inference baseline on available hardware. Only after those two checks should the team select the first ternary model and define a measurable hybrid-computing experiment.
+Visually verify the existing deployed 3D station and its Pilot Console integration, then establish a binary local-inference baseline on available hardware. Only after those checks should the team select the first ternary model and define a measurable hybrid-computing experiment.
