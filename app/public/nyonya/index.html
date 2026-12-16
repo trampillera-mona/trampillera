@@ -498,18 +498,18 @@ if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")|
   const f=file.files&&file.files[0];if(!f)return;
   importedName=f.name;fileLabel.textContent='Reading '+f.name+'…';
   if(!supportedText.test(f.name)){importedText='';fileLabel.textContent='Selected '+f.name+' — this browser import currently reads TXT, MD, CSV, JSON and LOG only. PDF/DOCX/XLSX parsing is not connected yet.';return}
-  if(f.size>150000){importedText='';fileLabel.textContent='File exceeds 150 KB text import limit.';return}
-  try{importedText=await f.text();fileLabel.textContent='Imported locally: '+f.name+' ('+f.size.toLocaleString()+' bytes). Text will be sent only when you press Send.'}
+  if(f.size>120000){importedText='';fileLabel.textContent='File exceeds 120 KB local text import limit.';return}
+  try{const raw=await f.text();importedText=raw.slice(0,1250);fileLabel.textContent='Imported locally: '+f.name+' ('+f.size.toLocaleString()+' bytes). '+(raw.length>1250?'Only the first 1,250 characters will be sent to the assistant.':'Text will be sent only when you press Send.');}
   catch(e){importedText='';fileLabel.textContent='Could not read this file: '+e.message}
  });
  async function submit(){
   const q=input.value.trim();if(!q&&!importedText)return;
-  const prompt=(q||'Please analyse the attached text.')+(importedText?'\n\n[USER-IMPORTED FILE: '+importedName+']\n'+importedText:'');
+  const prompt='You are TOOGLE DINO, a regional intelligence assistant focused on Melaka, Malaysia and Southeast Asia. Be precise, distinguish verified facts from inference, identify sources when available, state uncertainty openly, and never invent businesses, ratings, events or live services. You are an interface to JARVISER CORE; do not claim independent regional databases or live verification unless the connected system supplies them.\n\nUSER REQUEST: '+(q||'Please analyse the attached text.')+(importedText?'\n\n[USER-IMPORTED FILE: '+importedName+']\n'+importedText:'');
   add('user',(q||'Please analyse the attached file.')+(importedName?'\n📎 '+importedName:''));
   history.push({role:'user',content:prompt});input.value='';send.disabled=true;add('system','Sending request to JARVISER CORE…');
   const status=chat.lastElementChild;
   try{
-   const res=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,domain:'NYONYA_PUBLIC',assistant:'TOOGLE_DINO',region:'Melaka, Malaysia; Southeast Asia'})});
+   const res=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,domain:'NYONYA_PUBLIC',messages:history.slice(-12),assistant:'TOOGLE_DINO',region:'Melaka, Malaysia; Southeast Asia'})});
    const data=await res.json();if(!res.ok)throw Error(data.error||('HTTP '+res.status));
    const answer=String(data.reply||data.answer||'The connected AI service returned no readable reply.');
    status.remove();add('assistant',answer+(data.route?'\n\nRoute: '+data.route:'')+(data.source?'\nSource: '+data.source:''));
