@@ -893,7 +893,82 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
   res.json({sourceKey,inserted,updated,skipped,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
 }));
 
+
+app.get("/api/localization", asyncRoute(async (req,res) => {
+  const appKey=clean(req.query.app,80).toUpperCase();
+  const locale=clean(req.query.locale,16);
+  const [locales,translations]=await Promise.all([
+    pool.query("SELECT code,name,native_name,direction,is_default FROM platform_locales WHERE enabled=TRUE ORDER BY sort_order,code"),
+    appKey&&locale
+      ? pool.query("SELECT translation_key,translation_value FROM platform_translations WHERE app_key=$1 AND locale_code=$2 AND translation_status='PUBLISHED' ORDER BY translation_key",[appKey,locale])
+      : Promise.resolve({rows:[]})
+  ]);
+  res.set("Cache-Control","public, max-age=60, stale-while-revalidate=300");
+  res.json({locales:locales.rows,app:appKey||null,locale:locale||null,translations:Object.fromEntries(translations.rows.map(x=>[x.translation_key,x.translation_value]))});
+}));
+
 app.use("/api/control", requireAuth, requireAdmin);
+
+
+app.get("/api/control/localization", asyncRoute(async (_req,res) => {
+  const [locales,translations]=await Promise.all([
+    pool.query("SELECT l.code,l.name,l.native_name,l.direction,l.enabled,l.is_default,l.sort_order,l.translation_status, COUNT(t.translation_key)::int AS translation_count, COUNT(t.translation_key) FILTER (WHERE t.translation_status='PUBLISHED')::int AS published_count, COUNT(t.translation_key) FILTER (WHERE t.translation_status='HUMAN_REVIEWED')::int AS reviewed_count FROM platform_locales l LEFT JOIN platform_translations t ON t.locale_code=l.code GROUP BY l.code ORDER BY l.sort_order,l.code"),
+    pool.query("SELECT app_key,locale_code,translation_key,translation_value,translation_status,updated_by,updated_at FROM platform_translations ORDER BY updated_at DESC LIMIT 500")
+  ]);
+  res.set("Cache-Control","no-store");
+  res.json({locales:locales.rows,translations:translations.rows,translationLimit:500});
+}));
+app.patch("/api/control/localization/locales/:code", asyncRoute(async (req,res) => {
+  const code=clean(req.params.code,16);
+  const enabled=req.body?.enabled;
+  const isDefault=req.body?.isDefault;
+  const translationStatus=clean(req.body?.translationStatus,24).toUpperCase();
+  if((enabled!==undefined&&typeof enabled!=="boolean")||(isDefault!==undefined&&typeof isDefault!=="boolean")||
+     (translationStatus&& !["NOT_TRANSLATED","IN_PROGRESS","REVIEW_REQUIRED","PUBLISHED"].includes(translationStatus))||
+     (enabled===undefined&&isDefault===undefined&&!translationStatus))
+    return res.status(400).json({error:"Provide enabled, isDefault or a valid translationStatus."});
+  const client=await pool.connect();let open=false;
+  try{
+    await client.query("BEGIN");open=true;
+    const current=await client.query("SELECT code,enabled,is_default FROM platform_locales WHERE code=$1 FOR UPDATE",[code]);
+    if(!current.rowCount){await client.query("ROLLBACK");open=false;return res.status(404).json({error:"Locale not found."})}
+    if((enabled===false||isDefault===false)&&current.rows[0].is_default)
+      {await client.query("ROLLBACK");open=false;return res.status(409).json({error:"Choose another default locale before disabling or unsetting the current default."})}
+    if(isDefault===true) await client.query("UPDATE platform_locales SET is_default=FALSE,updated_at=NOW() WHERE is_default=TRUE");
+    const nextEnabled=isDefault===true?true:enabled;
+    const updated=await client.query(
+      "UPDATE platform_locales SET enabled=COALESCE($2,enabled),is_default=COALESCE($3,is_default),translation_status=COALESCE(NULLIF($4,''),translation_status),updated_at=NOW() WHERE code=$1 RETURNING code,name,native_name,direction,enabled,is_default,sort_order,translation_status",
+      [code,nextEnabled??null,isDefault??null,translationStatus]
+    );
+    await auditWithClient(client,"LOCALIZATION_LOCALE_UPDATED","platform_locale",code,
+      "enabled="+updated.rows[0].enabled+"; default="+updated.rows[0].is_default+"; translation_status="+updated.rows[0].translation_status);
+    await client.query("COMMIT");open=false;res.json({item:updated.rows[0]});
+  }catch(err){if(open)await client.query("ROLLBACK");throw err}
+  finally{client.release()}
+}));
+app.post("/api/control/localization/translations", asyncRoute(async (req,res) => {
+  const appKey=clean(req.body?.appKey,80).toUpperCase();
+  const localeCode=clean(req.body?.localeCode,16);
+  const key=clean(req.body?.key,180);
+  const value=String(req.body?.value??"").trim();
+  const status=clean(req.body?.status,24).toUpperCase()||"DRAFT";
+  if(!/^[A-Z0-9][A-Z0-9_.-]{1,79}$/.test(appKey)||!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{1,179}$/.test(key)||
+     value.length<1||value.length>5000||!["DRAFT","MACHINE_TRANSLATED","HUMAN_REVIEWED","PUBLISHED"].includes(status))
+    return res.status(400).json({error:"Translation fields are invalid or outside allowed limits."});
+  const client=await pool.connect();let open=false;
+  try{
+    await client.query("BEGIN");open=true;
+    const locale=await client.query("SELECT code FROM platform_locales WHERE code=$1",[localeCode]);
+    if(!locale.rowCount){await client.query("ROLLBACK");open=false;return res.status(400).json({error:"Unknown locale code."})}
+    const result=await client.query(
+      "INSERT INTO platform_translations(app_key,locale_code,translation_key,translation_value,translation_status,updated_by) VALUES($1,$2,$3,$4,$5,'admin') ON CONFLICT(app_key,locale_code,translation_key) DO UPDATE SET translation_value=EXCLUDED.translation_value,translation_status=EXCLUDED.translation_status,updated_by='admin',updated_at=NOW() RETURNING app_key,locale_code,translation_key,translation_value,translation_status,updated_by,updated_at",
+      [appKey,localeCode,key,value,status]
+    );
+    await auditWithClient(client,"LOCALIZATION_TRANSLATION_UPSERTED","platform_translation",appKey+":"+localeCode+":"+key,"status="+status);
+    await client.query("COMMIT");open=false;res.status(200).json({item:result.rows[0]});
+  }catch(err){if(open)await client.query("ROLLBACK");throw err}
+  finally{client.release()}
+}));
 
 // JARVISER Ministry Registry and role-based work allocation.
 // This registry is separate from legacy staff labels and never creates staff identities.
