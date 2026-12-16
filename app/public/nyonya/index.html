@@ -256,16 +256,36 @@ const nyLang={
  nl:{discover:"Ontdekken",news:"Nieuws",business:"Zakelijk",culture:"Cultuur",participate:"Deelnemen",hub:"Diensten ontdekken",weather:"Weer",map:"Regiokaart",beaches:"Stranden & kust",restaurants:"Restaurants & cafés",stay:"Hotels & verblijf",clubs:"Clubs & nachtleven",travel:"Reisbureaus",market:"Lokale markt",shops:"Winkels & diensten",radio:"Radio",tv:"TV & video",invest:"Zakelijk & investeren",events:"Evenementenkalender",ratings:"Beoordelingen"},
  ru:{discover:"Обзор",news:"Новости",business:"Бизнес",culture:"Культура",participate:"Участие",hub:"Каталог сервисов",weather:"Погода",map:"Карта региона",beaches:"Пляжи и побережье",restaurants:"Рестораны и кафе",stay:"Отели и размещение",clubs:"Клубы и ночная жизнь",travel:"Туристические агентства",market:"Местная барахолка",shops:"Магазины и услуги",radio:"Радио",tv:"ТВ и видео",invest:"Бизнес и инвестиции",events:"Календарь событий",ratings:"Рейтинги и отзывы"}
 };
+
+function nyFetchServerTranslations(code){
+ fetch("/api/localization?app=NYONYA&locale="+encodeURIComponent(code)).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{
+  const t=data.translations||{};
+  const nav={intelligence:"nav.discover",news:"nav.news",business:"nav.business",culture:"nav.culture",participate:"nav.participate"};
+  document.querySelectorAll(".navlinks a").forEach(a=>{const k=nav[a.getAttribute("href").slice(1)];if(k&&t[k])a.textContent=t[k].toUpperCase()});
+  const mods={weather:"module.weather",map:"module.map",beaches:"module.beaches",restaurants:"module.restaurants",stay:"module.stay",clubs:"module.clubs",travel:"module.travel",classifieds:"module.market",shops:"module.shops",radio:"module.radio",tv:"module.tv",business:"module.invest"};
+  document.querySelectorAll(".module-card").forEach(card=>{const k=mods[card.dataset.module],b=card.querySelector("b");if(k&&t[k]&&b)b.textContent=t[k].toUpperCase()});
+  const shortcuts={events:"shortcut.events",ratings:"shortcut.ratings"};
+  document.querySelectorAll(".portal-shortcuts button").forEach(b=>{const k=shortcuts[b.dataset.module];if(k&&t[k])b.textContent=t[k].toUpperCase()});
+ }).catch(()=>{});
+}
+
 function nyApplyLanguage(code){
  const d=nyLang[code]||nyLang.en;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";
  const map={intelligence:d.discover,news:d.news,business:d.business,culture:d.culture,participate:d.participate};
  document.querySelectorAll(".navlinks a").forEach(a=>{const k=a.getAttribute("href").slice(1);if(map[k])a.textContent=map[k].toUpperCase()});
  document.querySelectorAll(".module-card").forEach(card=>{const key=card.dataset.module;const b=card.querySelector("b");const s=card.querySelector("small");const keys={weather:"weather",map:"map",beaches:"beaches",restaurants:"restaurants",stay:"stay",clubs:"clubs",travel:"travel",classifieds:"market",shops:"shops",radio:"radio",tv:"tv",business:"invest"};if(b&&keys[key])b.textContent=d[keys[key]].toUpperCase()});
  const labels={events:"events",ratings:"ratings"};document.querySelectorAll(".portal-shortcuts button").forEach(b=>{const k=labels[b.dataset.module];if(k)b.textContent=d[k].toUpperCase()});
- try{localStorage.setItem("nyonya-language",code)}catch(e){}
+ try{localStorage.setItem("nyonya-language",code)}catch(e){}nyFetchServerTranslations(code);
 }
 const langSelect=$("nyLanguage");
-if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")||"en"}catch(e){}if(nyLang[saved])langSelect.value=saved;nyApplyLanguage(langSelect.value);langSelect.addEventListener("change",()=>nyApplyLanguage(langSelect.value))}
+if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")||"en"}catch(e){}if(nyLang[saved])langSelect.value=saved;nyApplyLanguage(langSelect.value);langSelect.addEventListener("change",()=>nyApplyLanguage(langSelect.value));
+ fetch("/api/localization").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{
+  const available=data.locales||[];if(!available.length)return;const current=langSelect.value;langSelect.replaceChildren();
+  available.forEach(l=>{const o=document.createElement("option");o.value=l.code;o.textContent=l.native_name+" · "+l.code;langSelect.append(o)});
+  const fallback=(available.find(l=>l.is_default)||available[0]).code;
+  langSelect.value=available.some(l=>l.code===current)?current:fallback;nyApplyLanguage(langSelect.value);
+ }).catch(()=>{});
+}
 
 })();
 </script>
