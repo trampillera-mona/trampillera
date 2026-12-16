@@ -51,7 +51,7 @@ test("Balkan local editions use local-impact framing without collapsing language
 test("newsroom collector endpoints reject monitored sources until enabled and rights-approved", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
   assert.match(server, /FROM news_sources WHERE monitor_enabled=TRUE AND enabled=TRUE AND rights_status='APPROVED'/);
-  assert.match(server, /FROM news_sources WHERE source_key=\\$1 AND monitor_enabled=TRUE AND enabled=TRUE AND rights_status='APPROVED'/);
+  assert.match(server, /FROM\s+news_sources\s+WHERE\s+source_key=\$1\s+AND\s+monitor_enabled=TRUE\s+AND\s+enabled=TRUE\s+AND\s+rights_status='APPROVED'/);
 });
 
 test("feed intake handles all unique-index conflicts without fragile index inference", async () => {
