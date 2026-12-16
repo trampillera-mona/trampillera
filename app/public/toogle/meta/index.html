@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOOGLE META — Intelligent Knowledge Search</title>
+<meta name="description" content="TOOGLE META routes questions to relevant knowledge modules and clearly identifies available and planned capabilities.">
+<style>
+:root{color-scheme:dark;--bg:#06101f;--panel:rgba(10,25,47,.92);--line:rgba(103,232,249,.25);--cyan:#67e8f9;--muted:#a8b8ca;--gold:#facc75}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#12304d 0,#06101f 55%);color:#f7fbff;font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}a{color:var(--cyan)}header,main,footer{width:min(1080px,calc(100% - 32px));margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}header a{text-decoration:none;font-weight:800;letter-spacing:.12em}.nav{display:flex;gap:16px;font-size:13px}.nav a{color:#d8e8f5}main{padding:54px 0 70px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;font-weight:800}.logo{font-size:clamp(42px,8vw,76px);font-weight:900;letter-spacing:-.07em;margin:8px 0}.sub{color:var(--muted);max-width:680px;margin:0 auto 28px}.search{display:flex;gap:10px;max-width:800px;margin:0 auto;background:#f7fbff;padding:8px;border-radius:18px;box-shadow:0 18px 60px #0008}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0b1728;font:inherit;padding:12px}.search button{border:0;border-radius:12px;background:#087e9c;color:white;font-weight:800;padding:0 22px;cursor:pointer}.hint{font-size:12px;color:#a8b8ca;margin:12px 0 28px}.panel{max-width:900px;margin:26px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:none}.panel.show{display:block}.panel h2{margin:0 0 6px;font-size:18px}.muted{color:var(--muted);font-size:13px}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}.module{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b1b31}.module strong{display:block}.status{font-size:10px;letter-spacing:.12em;font-weight:900;margin:7px 0;color:var(--gold)}.status.live{color:#6ee7b7}.module p{font-size:12px;color:var(--muted);margin:6px 0 12px}.module a,.module button{font:inherit;font-size:12px;font-weight:800}.module a{display:inline-block}.module button{border:1px solid #64748b;background:transparent;color:#a8b8ca;padding:7px 10px;border-radius:8px}.disclaimer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;color:var(--muted);font-size:12px}.empty{color:var(--muted);font-size:14px}footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:12px}@media(max-width:600px){.nav{gap:9px}.search{flex-direction:column;background:transparent;padding:0;box-shadow:none}.search input{background:#f7fbff;border-radius:12px;padding:15px}.search button{padding:14px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><a href="/toogle/">TRAMPILLERA <span style="color:var(--cyan)">/ TOOGLE</span></a><nav class="nav"><a href="/toogle/catalog/">MASTER CATALOG</a><a href="/toogle/dino/">DINO ACADEMY</a></nav></header>
+<main>
+<div class="eyebrow">UNIFIED KNOWLEDGE ENTRY POINT</div><div class="logo">TOOGLE <span style="color:var(--cyan)">META</span></div>
+<p class="sub">Ask a question in natural language. TOOGLE META identifies relevant knowledge modules and shows what is available today — and what remains planned.</p>
+<form class="search" id="metaForm"><input id="metaQuery" autocomplete="off" placeholder="Example: Where could a solar station be built in Serbia?" aria-label="Ask TOOGLE META"><button type="submit">ROUTE QUERY ↗</button></form>
+<div class="hint">Deterministic prototype router · English-first · No claim of live access to planned modules</div>
+<section class="panel" id="resultPanel" aria-live="polite"><h2 id="resultTitle">Suggested knowledge route</h2><p class="muted" id="resultSummary"></p><div class="modules" id="moduleResults"></div><div class="disclaimer">Routing suggestions are not research findings. Only modules marked AVAILABLE can be opened. Planned modules are shown as architectural destinations, not active connectors. Source verification is independent of module availability.</div></section>
+</main>
+<footer>TOOGLE META · JARVISER CORE ROUTING BASELINE · TRAMPILLERA · <a href="/toogle/">Return to TOOGLE</a></footer>
+<script>
+(()=>{'use strict';
+const form=document.getElementById('metaForm'),input=document.getElementById('metaQuery'),panel=document.getElementById('resultPanel'),list=document.getElementById('moduleResults');
+let registry=null;
+const rules=[
+{ids:['23'],terms:['solar','energy','electricity','power station','renewable','battery','grid','энерг','солнеч']},
+{ids:['04'],terms:['where','location','map','site','land','geography','serbia','melaka','malaysia','мест','серби','малак']},
+{ids:['12'],terms:['permit','permission','law','license','regulation','government','zoning','разреш','закон','лиценз']},
+{ids:['11'],terms:['data','statistics','capacity','forecast','dataset','статист','данн']},
+{ids:['02'],terms:['latest','today','news','recent','новост','сегодня']},
+{ids:['03'],terms:['research','study','paper','scientific','science','research','исследован','науч']},
+{ids:['01'],terms:['web','website','internet','search','find','найти','поиск']},
+{ids:['18'],terms:['company','business','supplier','manufacturer','компан','поставщик','бизнес']}
+];
+function route(q){const s=q.toLowerCase();let ids=[];for(const rule of rules)if(rule.terms.some(t=>s.includes(t)))ids.push(...rule.ids);if(!ids.length)ids=['01','03'];return [...new Set(ids)].slice(0,5)}
+function safe(el,tag,text){const n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+async function init(){try{const r=await fetch('/toogle/data/registry.json',{cache:'no-store'});if(!r.ok)throw Error('Registry HTTP '+r.status);registry=await r.json();if(!Array.isArray(registry.modules)||registry.modules.length!==100)throw Error('Registry validation failed');}catch(e){registry=null;}}
+form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;await init();list.replaceChildren();document.getElementById('resultTitle').textContent='Suggested knowledge route';document.getElementById('resultSummary').textContent='Query: “'+q+'” · '+(registry?'100-module registry loaded':'Registry unavailable; routing cannot be confirmed');panel.classList.add('show');if(!registry){safe(list,'p','The module registry could not be loaded. Please try again later.');return;}const ids=route(q);const selected=ids.map(id=>registry.modules.find(m=>m.id===id)).filter(Boolean);selected.forEach(m=>{const card=document.createElement('article');card.className='module';safe(card,'strong',m.name);const status=safe(card,'div',m.status==='AVAILABLE'?'AVAILABLE ROUTE':'PLANNED · NOT CONNECTED');status.className='status '+(m.status==='AVAILABLE'?'live':'');safe(card,'p',m.notes||'Module description is maintained in the master registry.');if(m.status==='AVAILABLE'&&m.route){const a=document.createElement('a');a.href=m.route+'?q='+encodeURIComponent(q);a.textContent='Open module ↗';card.append(a)}else{const b=document.createElement('button');b.type='button';b.disabled=true;b.textContent='Connector not connected';card.append(b)}list.append(card)});if(!selected.length)safe(list,'p','No matching module found in the current registry.');});
+const params=new URLSearchParams(location.search);if(params.has('q')){input.value=params.get('q');form.requestSubmit()}
+})();
+</script>
+</body></html>
