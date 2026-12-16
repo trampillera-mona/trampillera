@@ -126,18 +126,18 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 
 /* Immersive NYONYA opening: full-bleed regional photo slider with readable editorial overlay */
 .hero.hero-immersive{isolation:isolate;min-height:clamp(560px,68vw,730px);padding:clamp(38px,5vw,66px) 0 26px;display:flex;align-items:center;background:#09140f}
-.hero-immersive .hero-slides{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-immersive .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 48%;background-color:#24382d;filter:brightness(1.16) saturate(1.06);opacity:0;transform:scale(1.035);transition:opacity 1.1s ease,transform 7s ease;will-change:opacity}
-.hero-immersive .hero-slide.is-active{opacity:1;transform:scale(1)}
-.hero-immersive:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,13,9,.48) 0%,rgba(4,13,9,.30) 42%,rgba(4,13,9,.08) 100%),linear-gradient(0deg,rgba(4,13,9,.28) 0%,transparent 48%,rgba(4,13,9,.04) 100%)}
-.hero-immersive:after{display:none}
+.hero-immersive .hero-slides{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#09140f}
+.hero-immersive .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 48%;background-color:#24382d;filter:none;opacity:0;transform:none;transition:opacity .65s ease;will-change:opacity}
+.hero-immersive .hero-slide.is-active{opacity:1}
+.hero-immersive:before{content:none!important;display:none!important}
+.hero-immersive:after{content:none!important;display:none!important}
 .hero-immersive>.wrap{position:relative;z-index:2;width:min(1200px,calc(100% - 36px))}
-.hero-immersive .eyebrow{color:#f1d39d;text-shadow:0 2px 12px #000}
-.hero-immersive h1{max-width:900px;font-size:clamp(46px,7.3vw,94px);line-height:.99;margin:24px 0;letter-spacing:-.067em;text-shadow:0 3px 25px #0009}
-.hero-immersive h1 em{color:#f0d09a}
-.hero-immersive .lead{max-width:700px;color:#f1f2e9;font-size:clamp(15px,1.45vw,18px);line-height:1.75;text-shadow:0 2px 12px #000}
-.hero-immersive .hero-note{color:#e0e5d9;text-shadow:0 1px 8px #000}
-.hero-immersive .stat{background:rgba(5,16,11,.56);backdrop-filter:blur(9px);border-color:#ffffff55}
+.hero-immersive .eyebrow{color:#fff;text-shadow:0 1px 3px #000}
+.hero-immersive h1{max-width:900px;font-size:clamp(46px,7.3vw,94px);line-height:.99;margin:24px 0;letter-spacing:-.067em;text-shadow:0 2px 5px #000}
+.hero-immersive h1 em{color:#ffe0a6}
+.hero-immersive .lead{max-width:700px;color:#fff;font-size:clamp(15px,1.45vw,18px);line-height:1.75;text-shadow:0 1px 4px #000}
+.hero-immersive .hero-note{color:#fff;text-shadow:0 1px 4px #000}
+.hero-immersive .stat{background:rgba(5,16,11,.88);backdrop-filter:none;border-color:#ffffff99}
 .hero-immersive .stat b{color:#f4d8a5}
 .hero-slider-controls{display:flex;align-items:center;gap:9px;margin-top:30px}
 .hero-dot{width:9px;height:9px;border-radius:50%;padding:0;border:1px solid #fff;background:#ffffff55;transition:all .2s}
@@ -237,8 +237,8 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 <main id="top">
 <section class="hero hero-immersive">
  <div class="hero-slides" aria-label="Melaka photo slideshow">
-  <div class="hero-slide is-active" role="img" aria-label="Historic Melaka riverfront and heritage shophouses" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/b/b1/River_of_Melaka.jpg')"></div>
-  <div class="hero-slide" role="img" aria-label="Historic Dutch Square in Melaka" style="background-image:url('https://cdn-cms.pgimgs.com/static/2021/04/Celebrating-Melaka-mainimage.jpg')"></div>
+  <div class="hero-slide is-active" role="img" aria-label="Historic Melaka riverfront and heritage shophouses" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Melaka_River_4.jpg?width=2560')"></div>
+  <div class="hero-slide" role="img" aria-label="Historic Dutch Square in Melaka" style="background-image:url('https://www.malaysia.travel/mt-flmngr/files/Malacca%27s%20Religious%20Heritage/melaka-religious-heritage-sites-3.jpg')"></div>
   <div class="hero-slide" role="img" aria-label="Fishing village and coastal life in Melaka" style="background-image:url('https://melaka-tourism.com/images/speasyimagegallery/albums/1/images/fishing-village_thumb.jpg')"></div>
   <div class="hero-slide" role="img" aria-label="Pengkalan Balak beach on the Melaka coast" style="background-image:url('https://ak-d.tripcdn.com/images/1i63k22349dr5ss5sF960.jpg?proc=source%2Ftrip')"></div>
  </div>
