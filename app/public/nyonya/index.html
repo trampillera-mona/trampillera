@@ -569,7 +569,7 @@ const nyNewsDesks=[
  {key:'MALAYSIA',title:'MALAYSIA',subtitle:'NATIONAL · ECONOMY · SOCIETY',match:x=>String(x.country_code||'').toUpperCase()==='MY'&&!String(x.region_name||'').toLowerCase().includes('melaka'),image:'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80'},
  {key:'SEA',title:'SOUTHEAST ASIA',subtitle:'NUSANTARA · ASEAN · REGION',match:x=>['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'].includes(String(x.country_code||'').toUpperCase()),image:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80'}
 ];
-function nySafeImage(value,fallback){return typeof value==='string'&&/^https?:\\/\\//i.test(value.trim())?value.trim():fallback}
+function nySafeImage(value,fallback){return typeof value==='string'&&/^https?:\/\//i.test(value.trim())?value.trim():fallback}
 function nyDate(value){if(!value)return 'DATE NOT SUPPLIED';const d=new Date(value);return Number.isNaN(d.getTime())?'DATE NOT SUPPLIED':new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(d).toUpperCase()}
 function nyNewsCard(item,desk,index){
  const a=document.createElement('article');a.className='news-story-card'+(item?'':' news-placeholder');
@@ -579,7 +579,7 @@ function nyNewsCard(item,desk,index){
  const title=document.createElement('h3');title.textContent=item?(item.title||'Untitled newsroom item'):'Awaiting approved story';
  const summary=document.createElement('p');summary.textContent=item?(item.summary||'No editorial summary supplied.'):'This space is reserved for a sourced regional report. No unverified headline is being presented as news.';
  body.append(meta,title,summary);
- if(item&&item.original_url&&/^https?:\\/\\//i.test(item.original_url)){const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='READ ORIGINAL REPORT ↗';body.append(link)}
+ if(item&&item.original_url&&/^https?:\/\//i.test(item.original_url)){const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='READ ORIGINAL REPORT ↗';body.append(link)}
  else if(item){const source=document.createElement('span');source.className='news-column-note';source.textContent='Source link not supplied';body.append(source)}
  a.append(img,body);return a;
 }
