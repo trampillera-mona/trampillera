@@ -130,7 +130,10 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 .ny-kicker{display:flex;align-items:center;gap:9px;color:var(--gold);font:10px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}
 .ny-kicker:before{content:"";width:24px;height:1px;background:var(--gold)}
 .ny-ed-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.9fr);gap:14px}
-.ny-lead-story{position:relative;min-height:380px;overflow:hidden;border:1px solid #9e8b624d;border-radius:20px;background:radial-gradient(ellipse at 75% 15%,#9c7850aa,transparent 35%),linear-gradient(145deg,#3d5541 0%,#1b3027 42%,#0c1712 100%);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;justify-content:end}
+.ny-lead-story{position:relative;isolation:isolate;min-height:380px;overflow:hidden;border:1px solid #9e8b624d;border-radius:20px;background:#102019;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;justify-content:end}
+.ny-lead-story .ny-lead-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;opacity:.9}
+.ny-lead-story:after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;right:auto;top:auto;background:linear-gradient(90deg,rgba(5,15,10,.88) 0%,rgba(5,15,10,.62) 48%,rgba(5,15,10,.16) 100%),linear-gradient(0deg,rgba(5,15,10,.48),transparent 58%);box-shadow:none;z-index:-1}
+.ny-lead-story .ny-lead-credit{position:absolute;right:14px;top:12px;color:#fff9;font:8px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 4px #000}
 .ny-lead-story:before{content:"MELAKA";position:absolute;right:-12px;top:15px;font-size:clamp(80px,14vw,180px);font-weight:950;letter-spacing:-.1em;color:#ffffff0b;line-height:1}
 .ny-lead-story:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #e1c28b55;border-radius:50%;right:8%;top:18%;box-shadow:0 0 0 18px #e1c28b0c,0 0 0 42px #e1c28b08}
 .ny-lead-story>*{position:relative;z-index:1}
@@ -293,6 +296,8 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
   <div class="ny-section-line"><div><div class="ny-kicker">THE REGIONAL FRONT PAGE</div><h2 style="margin-top:8px">The Melaka edition</h2></div><span>EDITORIAL DESK · 01</span></div>
   <div class="ny-ed-grid">
     <a class="ny-lead-story" href="/nyonya/news/">
+      <img class="ny-lead-image" src="https://upload.wikimedia.org/wikipedia/commons/b/b1/River_of_Melaka.jpg" alt="Historic Melaka riverside shophouses and waterfront" loading="lazy" decoding="async">
+      <span class="ny-lead-credit">MELAKA RIVER · WIKIMEDIA COMMONS</span>
       <div class="ny-kicker">FEATURED REGION · MELAKA, MALAYSIA</div>
       <h2>A living crossroads of cultures, commerce and the sea.</h2>
       <p>Explore the stories, places, communities and ideas shaping one of Southeast Asia’s most distinctive historic regions. NYONYA brings regional discovery into one editorial environment.</p>
