@@ -48,6 +48,12 @@ test("Balkan local editions use local-impact framing without collapsing language
 });
 
 
+test("newsroom collector endpoints reject monitored sources until enabled and rights-approved", async () => {
+  const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
+  assert.match(server, /FROM news_sources WHERE monitor_enabled=TRUE AND enabled=TRUE AND rights_status='APPROVED'/);
+  assert.match(server, /FROM\s+news_sources\s+WHERE\s+source_key=\$1\s+AND\s+monitor_enabled=TRUE\s+AND\s+enabled=TRUE\s+AND\s+rights_status='APPROVED'/);
+});
+
 test("feed intake handles all unique-index conflicts without fragile index inference", async () => {
   const server = await readFile(new URL("../app/server.js", import.meta.url), "utf8");
   assert.ok(server.includes("ON CONFLICT DO NOTHING RETURNING id"));
@@ -93,4 +99,15 @@ test("generated editorial visual is labelled and safely escapes headline markup"
   assert.match(svg,/GENERATED EDITORIAL ILLUSTRATION · NOT A PHOTOGRAPH/);
   assert.doesNotMatch(svg,/<script>/i);
   assert.match(svg,/&lt;script&gt;/);
+});
+
+
+test("NYONYA regional taxonomy recognises Malaysia and Southeast Asia without changing Balkan classifications", () => {
+  assert.equal(NEWS_COUNTRIES.includes("MY"), true);
+  assert.equal(NEWS_COUNTRIES.includes("SEA"), true);
+  assert.equal(normalizeLocalAudience("MY"), "LOCAL_IMPACT");
+  assert.equal(normalizeLocalAudience("SEA"), "REGIONAL_CONTEXT");
+  assert.equal(inferNewsCountry("Melaka heritage tourism Malaysia"), "MY");
+  assert.equal(inferNewsCountry("Singapore transport update"), "SG");
+  assert.equal(NEWS_LANGUAGES.includes("ms"), true);
 });

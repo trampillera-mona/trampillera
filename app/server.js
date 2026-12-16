@@ -816,7 +816,7 @@ function requireNewsroomIngestToken(req,res,next) {
 }
 app.get("/api/internal/newsroom/sources", requireNewsroomIngestToken, asyncRoute(async (_req,res) => {
   const r=await pool.query(`SELECT source_key,name,publisher_url,feed_url,country_code,region_name,language_code
-    FROM news_sources WHERE monitor_enabled=TRUE ORDER BY country_code,name`);
+    FROM news_sources WHERE monitor_enabled=TRUE AND enabled=TRUE AND rights_status='APPROVED' ORDER BY country_code,name`);
   res.json({items:r.rows});
 }));
 app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute(async (req,res) => {
@@ -824,7 +824,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
   const items=Array.isArray(req.body?.items)?req.body.items.slice(0,30):[];
   if(!sourceKey || !items.length) return res.status(400).json({error:"A registered source and feed items are required."});
   const source=await pool.query(`SELECT id,source_key,country_code,region_name,language_code
-    FROM news_sources WHERE source_key=$1 AND monitor_enabled=TRUE`,[sourceKey]);
+    FROM news_sources WHERE source_key=$1 AND monitor_enabled=TRUE AND enabled=TRUE AND rights_status='APPROVED'`,[sourceKey]);
   if(!source.rowCount) return res.status(404).json({error:"Monitored source not found."});
   const src=source.rows[0];
   let inserted=0,updated=0,skipped=0;

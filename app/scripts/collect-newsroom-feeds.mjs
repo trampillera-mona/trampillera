@@ -20,11 +20,25 @@ function tag(xml, name) {
 }
 function classifyCategory(value) {
   const t=String(value||"").toLowerCase();
+  const localRules=[
+    ["tourism-travel",/touris|visitor|hotel|resort|beach|heritage site|museum|cruise|ferry|airport|travel advisory/],
+    ["business-economy",/business|economy|investment|company|market|trade|small business|jobs|employment|startup/],
+    ["culture-heritage",/culture|heritage|peranakan|baba nyonya|songket|batik|museum|festival|traditional art/],
+    ["food-lifestyle",/food|restaurant|cuisine|hawker|street food|recipe|lifestyle/],
+    ["events-entertainment",/event|concert|exhibition|performance|sports|entertainment|celebration/],
+    ["education-science",/education|school|university|research|science|student|scholarship/],
+    ["environment-weather",/environment|weather|flood|storm|coast|pollution|conservation|climate/],
+    ["transport-infrastructure",/traffic|transport|road|rail|port|infrastructure|bus|ferry|construction/],
+    ["community",/community|residents|municipal|council|public service|neighbourhood|neighborhood/],
+    ["local-news",/police|fire|court|health|hospital|government|council|local news/]
+  ];
+  const local=localRules.find(([,pattern])=>pattern.test(t));
+  if(local)return local[0];
   const rules=[["aerospace-space",/space|satellite|aerospace|aircraft|aviation/],["maritime-shipbuilding",/naval|maritime|shipyard|shipbuilding|port|adriatic|black sea/],["defence-technology",/defen[cs]e|military|arms|weapon|drone|radar|missile|nato/],["electronics-robotics",/robot|electronics|semiconductor|automation|artificial intelligence|cyber/],["industrial-production",/factory|manufactur|production|industrial|steel|automotive/],["defence-markets-economics",/defence budget|military spending|arms export|defence market/],["energy-infrastructure",/energy|electricity|power plant|gas|oil|pipeline|renewable|railway|highway|infrastructure/],["research-innovation",/research|university|science|innovation|laboratory/],["supply-chains",/supply chain|logistics|freight|export|import|trade corridor/]];
   return rules.find(([,pattern])=>pattern.test(t))?.[0]||"international-events";
 }
-function regionTag(country) { return ({RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",GR:"greece",TR:"turkey",WB:"western-balkans",INT:"international"})[country]||"western-balkans"; }
-function regionName(country) { return ({RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",GR:"Greece",TR:"European Turkey",WB:"Western Balkans",INT:"International"})[country]||"Western Balkans"; }
+function regionTag(country) { return ({MY:"melaka",SG:"singapore",ID:"indonesia",BN:"brunei",TH:"thailand",VN:"vietnam",PH:"philippines",KH:"cambodia",LA:"laos",MM:"myanmar",SEA:"southeast-asia",RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",GR:"greece",TR:"turkey",WB:"western-balkans",INT:"international"})[country]||"western-balkans"; }
+function regionName(country) { return ({MY:"Malaysia",SG:"Singapore",ID:"Indonesia",BN:"Brunei",TH:"Thailand",VN:"Vietnam",PH:"Philippines",KH:"Cambodia",LA:"Laos",MM:"Myanmar",SEA:"Southeast Asia",RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",GR:"Greece",TR:"European Turkey",WB:"Western Balkans",INT:"International"})[country]||"Unclassified region"; }
 function parseFeed(xml, fallbackCountry="WB") {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
