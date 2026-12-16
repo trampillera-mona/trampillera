@@ -41,7 +41,7 @@ style.textContent=`
 `;
 document.head.append(style);
 const dock=document.createElement('section');dock.id='toogleCategoryDock';dock.setAttribute('aria-label','TOOGLE search categories');
-dock.innerHTML='<div class="dock-head"><span class="dock-title">TOOGLE MASTER CATALOG</span><span class="dock-count" id="toogleDockCount">loading…</span></div><div class="dock-list" id="toogleDockList"></div><div class="dock-note">AVAILABLE = existing search route · PLANNED = roadmap only</div>';
+dock.innerHTML='<div class="dock-head"><span class="dock-title">TOOGLE MASTER CATALOG</span><span class="dock-count" id="toogleDockCount">loading…</span></div><div class="dock-list" id="toogleDockList"></div><div class="dock-note">30 quick shortcuts · open the full catalog for all 100 modules</div>';
 const footer=document.querySelector('body > footer');if(footer)footer.before(dock);else document.body.append(dock);
 const win=document.createElement('section');win.className='toogle-category-window';win.id='toogleCategoryWindow';win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-labelledby','toogleWindowTitle');
 win.innerHTML='<div class="scene-image" aria-hidden="true"><img alt=""></div><div class="window-top"><span class="window-brand">TRAMPILLERA × TOOGLE · MASTER CATALOG</span><button class="window-close" type="button" aria-label="Close category window">CLOSE ✕</button></div><article class="window-card"><div class="window-kicker" id="toogleWindowKicker">SEARCH VERTICAL</div><h2 id="toogleWindowTitle">TOOGLE</h2><p class="window-description" id="toogleWindowDescription"></p><span class="window-place" id="toogleWindowPlace"></span><div class="window-tags" id="toogleWindowTags"></div><span class="window-status" id="toogleWindowStatus"></span><div class="window-actions" id="toogleWindowActions"></div></article><div class="window-foot">PANORAMIC EXPLORATION · SELECT ANOTHER CATEGORY FROM HOME</div>';
@@ -81,7 +81,7 @@ async function init(){
   const parsed=new DOMParser().parseFromString(markup,'text/html');
   const cards=[...parsed.querySelectorAll('.card')];
   if(!cards.length)throw new Error('No catalog entries found');
-  cards.forEach((card,index)=>{
+  cards.slice(0,30).forEach((card,index)=>{
    const heading=card.querySelector('h3')?.textContent.trim()||'TOOGLE CATEGORY';
    const title=heading.replace(/^\d+\s*[·.-]\s*/,'').trim();
    const shortName=title.replace(/^TOOGLE\s+/i,'').trim();
@@ -95,7 +95,7 @@ async function init(){
    button.setAttribute('aria-label','Open '+title+' panoramic category window');
    button.addEventListener('click',()=>openCategory(item,index));list.append(button);
   });
-  dock.querySelector('#toogleDockCount').textContent=cards.length+' categories';
+  dock.querySelector('#toogleDockCount').textContent=cards.length+' modules · 30 quick shortcuts';
  }catch(error){
   dock.querySelector('#toogleDockCount').textContent='catalog unavailable';
   const link=node('a','dock-chip','open master catalog');link.href=catalogUrl;list.append(link);
