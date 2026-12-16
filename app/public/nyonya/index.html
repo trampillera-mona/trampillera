@@ -107,7 +107,79 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 #news .feed{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.classic-grid{grid-template-columns:1fr}.classic-sections{grid-template-columns:repeat(2,1fr)}#news .feed{grid-template-columns:1fr}}
 </style>
-</head>
+<style>
+/* NYONYA Classic Editorial Desk — 2026.12 */
+.ny-classic{padding:30px 0 12px}
+.ny-kicker{display:flex;align-items:center;gap:9px;color:var(--gold);font:10px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}
+.ny-kicker:before{content:"";width:24px;height:1px;background:var(--gold)}
+.ny-ed-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.9fr);gap:14px}
+.ny-lead-story{position:relative;min-height:380px;overflow:hidden;border:1px solid #9e8b624d;border-radius:20px;background:radial-gradient(ellipse at 75% 15%,#9c7850aa,transparent 35%),linear-gradient(145deg,#3d5541 0%,#1b3027 42%,#0c1712 100%);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;justify-content:end}
+.ny-lead-story:before{content:"MELAKA";position:absolute;right:-12px;top:15px;font-size:clamp(80px,14vw,180px);font-weight:950;letter-spacing:-.1em;color:#ffffff0b;line-height:1}
+.ny-lead-story:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #e1c28b55;border-radius:50%;right:8%;top:18%;box-shadow:0 0 0 18px #e1c28b0c,0 0 0 42px #e1c28b08}
+.ny-lead-story>*{position:relative;z-index:1}
+.ny-lead-story h2{font-size:clamp(29px,4.3vw,53px);max-width:680px;letter-spacing:-.055em;margin:14px 0}
+.ny-lead-story p{max-width:610px;color:#d3ddcf;font-size:12px;line-height:1.8}
+.ny-story-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ny-story-meta span{border:1px solid #ffffff38;background:#07110d55;border-radius:99px;padding:6px 9px;color:#e8e3d2;font:9px ui-monospace,monospace}
+.ny-side-stories{display:grid;gap:10px}
+.ny-side-story{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(140deg,#1a2a20,#101913);display:flex;flex-direction:column;justify-content:space-between;min-height:116px}
+.ny-side-story h3{font-size:17px;margin:8px 0}
+.ny-side-story p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.ny-side-story a,.ny-link{color:var(--gold);font-size:10px}
+.ny-section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.ny-section-line h2{font-size:21px;letter-spacing:-.04em}
+.ny-section-line span{color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.ny-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#ffffff05;margin:16px 0}
+.ny-ticker b{flex:0 0 auto;color:#10180f;background:var(--gold);border-radius:5px;padding:5px 8px;font:9px ui-monospace,monospace}
+.ny-ticker span{color:#cbd5c9;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ny-media-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:11px}
+.ny-media-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#101a14}
+.ny-media-art{height:135px;display:flex;align-items:end;padding:15px;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 22%,#e2c18a77,transparent 22%),linear-gradient(135deg,#526b52,#172d23 65%,#0b130f)}
+.ny-media-art:after{content:attr(data-mark);position:absolute;right:9px;top:-16px;font-size:90px;font-weight:950;color:#ffffff13;letter-spacing:-.1em}
+.ny-media-art span{position:relative;z-index:1;color:#fff2d7;font:10px ui-monospace,monospace;letter-spacing:.14em}
+.ny-media-copy{padding:14px}
+.ny-media-copy h3{font-size:15px;margin-bottom:7px}
+.ny-media-copy p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.ny-media-copy a{display:inline-block;margin-top:10px;color:var(--gold);font-size:10px}
+.ny-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ny-column{border:1px solid var(--line);border-radius:15px;padding:16px;background:#ffffff05}
+.ny-column h3{font-size:15px;margin:8px 0}
+.ny-column p{color:var(--muted);font-size:10px;line-height:1.7}
+.ny-column a{color:var(--gold);font-size:10px}
+.ny-article-list{display:grid;gap:9px}
+.ny-article{display:grid;grid-template-columns:58px 1fr;gap:11px;align-items:center;border-bottom:1px solid #ffffff14;padding:9px 0}
+.ny-article:last-child{border:0}
+.ny-article-num{width:58px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--gold);font:11px ui-monospace,monospace;background:#ffffff05}
+.ny-article b{display:block;font-size:11px}
+.ny-article small{color:var(--muted);font-size:9px}
+.ny-dino-launch{position:fixed;z-index:140;right:20px;bottom:20px;border:1px solid #e2c18b;border-radius:999px;background:linear-gradient(135deg,#dfc18a,#b99660);color:#152017;box-shadow:0 12px 40px #0008;padding:13px 18px;font-weight:900;font-size:11px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.ny-dino-launch .ny-dino-dot{width:9px;height:9px;border-radius:50%;background:#1d6841;box-shadow:0 0 0 4px #1d684122}
+.ny-dino-backdrop{display:none;position:fixed;inset:0;z-index:150;background:#020805b8;backdrop-filter:blur(7px);padding:18px;align-items:flex-end;justify-content:flex-end}
+.ny-dino-backdrop.open{display:flex}
+.ny-dino-window{width:min(480px,100%);height:min(720px,92vh);border:1px solid #b89a6577;border-radius:20px;background:#0d1711;box-shadow:0 28px 100px #000b;display:flex;flex-direction:column;overflow:hidden}
+.ny-dino-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#1d3024,#101b14)}
+.ny-dino-brand{display:flex;align-items:center;gap:10px}
+.ny-dino-avatar{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#dfc18a;color:#182119;font-size:21px}
+.ny-dino-brand b{display:block;letter-spacing:.1em;font-size:12px}
+.ny-dino-brand small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.ny-dino-head button{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:9px;padding:7px 10px}
+.ny-dino-tools{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #ffffff13}
+.ny-dino-tools button,.ny-dino-tools label{border:1px solid var(--line);border-radius:99px;background:#ffffff07;color:#dbe4d8;padding:7px 10px;font-size:9px;cursor:pointer}
+.ny-dino-tools input{display:none}
+.ny-dino-chat{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.ny-dino-msg{max-width:90%;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#18251c;color:#e4ebe0;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.ny-dino-msg.user{align-self:flex-end;background:#283c2d;border-color:#7e9b78}
+.ny-dino-msg.system{align-self:center;max-width:100%;background:#dfc18a12;border-color:#dfc18a44;color:#d8c9a8;font-size:9px}
+.ny-dino-compose{padding:12px;border-top:1px solid var(--line);background:#0a120d}
+.ny-dino-compose textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#101b14;color:var(--text);padding:11px;outline:none;font-size:12px}
+.ny-dino-compose-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.ny-dino-compose-row small{color:var(--muted);font-size:9px}
+.ny-dino-compose-row button{border:0;border-radius:10px;padding:10px 16px;background:var(--gold);color:#152017;font-weight:900;font-size:10px}
+.ny-dino-compose-row button:disabled{opacity:.5}
+.ny-dino-file{color:var(--teal);font-size:9px;margin-top:6px}
+@media(max-width:800px){.ny-ed-grid{grid-template-columns:1fr}.ny-lead-story{min-height:320px}.ny-media-grid{grid-template-columns:1fr 1fr}.ny-media-card:first-child{grid-column:1/-1}.ny-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ny-classic{padding-top:18px}.ny-media-grid,.ny-columns{grid-template-columns:1fr}.ny-media-card:first-child{grid-column:auto}.ny-dino-launch{right:12px;bottom:12px;padding:12px 14px}.ny-dino-backdrop{padding:0}.ny-dino-window{width:100%;height:94vh;border-radius:18px 18px 0 0}.ny-side-open{bottom:70px!important}}
+</style></head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="/nyonya/"><span class="mark">N</span><span><strong>NYONYA.NEWS</strong><small>THE VOICE OF MELAKA</small></span></a><nav class="navlinks"><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/news/">NEWS</a><a href="/nyonya/radio/">MEDIA</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/events/">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
@@ -184,6 +256,56 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 <div class="stage"><b>STAGE 04</b><strong>Commerce & expansion</strong><p>Memory Studio, business network, tourism partners and regional replication study.</p></div>
 </div></div></section>
 <section class="section" id="participate"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow mono">PROJECT PARTICIPATION</div><h2>Local entrepreneurship. International technology.</h2><p>Open for consideration by Malaysian entrepreneurs, independent media operators, publishers, tourism businesses, creative professionals and private investors.</p></div></div><div class="searchpanel"><h2 style="font-size:21px">NYONYA.NEWS — Melaka, Malaysia</h2><p class="lead" style="font-size:12px;margin:10px 0 18px">Possible cooperation: independent local implementation, technical development, project partnership, licensing of selected components or long-term technical support. Scope, ownership, intellectual property, costs and responsibilities require separate written agreements.</p><div class="featuregrid"><div class="feature"><b>PROJECT DEVELOPER</b><span>TRAMPILLERA.COM</span></div><div class="feature"><b>PROJECT STATUS</b><span>CONCEPT / BUSINESS PROPOSAL</span></div><div class="feature"><b>GEOGRAPHICAL FOCUS</b><span>Melaka, Malaysia</span></div><div class="feature"><b>PARTICIPATION</b><span>Open for local discussion</span></div></div><p style="margin:18px 0 0"><a class="btn" href="mailto:projects@trampillera.com?subject=NYONYA.NEWS%20Project%20Enquiry">PROJECT ENQUIRY ↗</a></p></div></div></section>
+
+<section class="ny-classic"><div class="wrap">
+  <div class="ny-section-line"><div><div class="ny-kicker">THE REGIONAL FRONT PAGE</div><h2 style="margin-top:8px">The Melaka edition</h2></div><span>EDITORIAL DESK · 01</span></div>
+  <div class="ny-ed-grid">
+    <a class="ny-lead-story" href="/nyonya/news/">
+      <div class="ny-kicker">FEATURED REGION · MELAKA, MALAYSIA</div>
+      <h2>A living crossroads of cultures, commerce and the sea.</h2>
+      <p>Explore the stories, places, communities and ideas shaping one of Southeast Asia’s most distinctive historic regions. NYONYA brings regional discovery into one editorial environment.</p>
+      <div class="ny-story-meta"><span>REGIONAL REPORTING</span><span>HERITAGE & CULTURE</span><span>DISCOVER MELAKA ↗</span></div>
+    </a>
+    <div class="ny-side-stories">
+      <article class="ny-side-story"><div class="ny-kicker">LOCAL INTELLIGENCE</div><h3>Understand the region beyond the headlines.</h3><p>Context, explainers, public information and regional knowledge.</p><a href="/nyonya/discover/">OPEN DISCOVER DESK ↗</a></article>
+      <article class="ny-side-story"><div class="ny-kicker">BUSINESS & OPPORTUNITY</div><h3>Connect local enterprise with a wider world.</h3><p>Company discovery, investment context and market intelligence.</p><a href="/nyonya/business/">OPEN BUSINESS DESK ↗</a></article>
+      <article class="ny-side-story"><div class="ny-kicker">TOOGLE DINO</div><h3>Your regional intelligence companion.</h3><p>Ask questions about Melaka and Southeast Asia by text or voice.</p><a href="/nyonya/assistant/">OPEN DINO PAGE ↗</a></article>
+    </div>
+  </div>
+  <div class="ny-ticker"><b>NYONYA SIGNAL</b><span>Regional information · Source transparency · Local knowledge · Culture · Tourism · Business</span></div>
+</div></section>
+<section class="ny-classic"><div class="wrap">
+  <div class="ny-section-line"><div><div class="ny-kicker">WATCH · LISTEN · EXPLORE</div><h2 style="margin-top:8px">The media rooms</h2></div><span>NYONYA MEDIA</span></div>
+  <div class="ny-media-grid">
+    <article class="ny-media-card"><div class="ny-media-art" data-mark="TV"><span>NYONYA TV · VIDEO DESK</span></div><div class="ny-media-copy"><h3>Regional stories in motion</h3><p>Video reports, interviews, documentaries and local programmes. A broadcast connection is required before live playback can be enabled.</p><a href="/nyonya/tv/">OPEN TV & VIDEO ↗</a></div></article>
+    <article class="ny-media-card"><div class="ny-media-art" data-mark="FM" style="background:radial-gradient(circle at 70% 20%,#8bc8b388,transparent 24%),linear-gradient(135deg,#345e5a,#122b2b 70%,#0b1414)"><span>NYONYA RADIO · AUDIO DESK</span></div><div class="ny-media-copy"><h3>Voices of the region</h3><p>Radio, podcasts, interviews and community audio. No unlicensed or fictional stream is presented as live.</p><a href="/nyonya/radio/">OPEN RADIO ↗</a></div></article>
+    <article class="ny-media-card"><div class="ny-media-art" data-mark="G" style="background:radial-gradient(circle at 72% 25%,#c48b9c88,transparent 24%),linear-gradient(135deg,#654b55,#2a2531 70%,#11121a)"><span>NYONYA GALLERY · VISUAL STORIES</span></div><div class="ny-media-copy"><h3>People, places and moments</h3><p>Photo essays, visual archives, architecture, food, nature and everyday life.</p><a href="/nyonya/gallery/">OPEN GALLERY ↗</a></div></article>
+  </div>
+</div></section>
+<section class="ny-classic"><div class="wrap">
+  <div class="ny-section-line"><div><div class="ny-kicker">EDITORIAL DESKS</div><h2 style="margin-top:8px">Stories with more than one perspective</h2></div><span>NEWS · ANALYSIS · MAGAZINE</span></div>
+  <div class="ny-columns">
+    <article class="ny-column"><div class="ny-kicker">01 · CURRENT AFFAIRS</div><h3>Newsroom & regional affairs</h3><p>News, public policy, city and district developments, regional relations and explainers. Published items should carry source, date and editorial status.</p><div class="ny-article-list"><div class="ny-article"><span class="ny-article-num">NEWS</span><div><b>Regional news desk</b><small>Verified publication feed</small></div></div><div class="ny-article"><span class="ny-article-num">DATA</span><div><b>Facts & public information</b><small>Sources and provenance</small></div></div></div><a href="/nyonya/news/">VISIT NEWSROOM ↗</a></article>
+    <article class="ny-column"><div class="ny-kicker">02 · PEOPLE & PLACE</div><h3>Culture, heritage & society</h3><p>Living heritage, architecture, language, food, education, communities, arts and the stories of people who make Melaka distinctive.</p><div class="ny-article-list"><div class="ny-article"><span class="ny-article-num">ART</span><div><b>Arts & creative life</b><small>Profiles and visual essays</small></div></div><div class="ny-article"><span class="ny-article-num">HIST</span><div><b>History & heritage</b><small>Research-led storytelling</small></div></div></div><a href="/nyonya/culture/">VISIT CULTURE DESK ↗</a></article>
+    <article class="ny-column"><div class="ny-kicker">03 · KNOWLEDGE & FUTURE</div><h3>Science, technology & ideas</h3><p>Research, education, innovation, environment, infrastructure and technology — with a clear distinction between evidence, analysis and proposals.</p><div class="ny-article-list"><div class="ny-article"><span class="ny-article-num">SCI</span><div><b>Science & research</b><small>Research and institutions</small></div></div><div class="ny-article"><span class="ny-article-num">TECH</span><div><b>Technology & innovation</b><small>Regional capability</small></div></div></div><a href="/nyonya/science/">VISIT KNOWLEDGE DESK ↗</a></article>
+  </div>
+</div></section>
+<section class="ny-classic"><div class="wrap">
+  <div class="ny-section-line"><div><div class="ny-kicker">DISCOVER THE REGION</div><h2 style="margin-top:8px">A regional guide, not a static directory</h2></div><span>LOCAL · TRAVEL · LIFESTYLE</span></div>
+  <div class="ny-columns">
+    <article class="ny-column"><div class="ny-kicker">EXPLORE</div><h3>Coast, nature & destinations</h3><p>Beaches, islands, parks, neighbourhoods, routes and local points of interest.</p><a href="/nyonya/beaches/">BEACHES & COAST ↗</a></article>
+    <article class="ny-column"><div class="ny-kicker">TASTE</div><h3>Food, markets & hospitality</h3><p>Restaurants, cafés, local cuisine, hotels, guesthouses and visitor services.</p><a href="/nyonya/travel/">TRAVEL & HOSPITALITY ↗</a></article>
+    <article class="ny-column"><div class="ny-kicker">CONNECT</div><h3>People, events & community</h3><p>Events, local initiatives, community participation and regional organisations.</p><a href="/nyonya/events/">EVENTS & COMMUNITY ↗</a></article>
+  </div>
+</div></section>
+<section class="ny-classic"><div class="wrap">
+  <div class="ny-section-line"><div><div class="ny-kicker">EDITORIAL STANDARD</div><h2 style="margin-top:8px">Trust is part of the interface</h2></div><span>NYONYA · SOURCE POLICY</span></div>
+  <div class="ny-columns">
+    <article class="ny-column"><div class="ny-kicker">SOURCE FIRST</div><h3>Where did this come from?</h3><p>Published reporting should identify the original source, publication date and any relevant source limitations.</p></article>
+    <article class="ny-column"><div class="ny-kicker">NO FALSE CERTAINTY</div><h3>Unverified is not false</h3><p>Unknown, incomplete, disputed and verified information must remain distinguishable. No fabricated reviews, businesses or live broadcasts.</p></article>
+    <article class="ny-column"><div class="ny-kicker">HUMAN REVIEW</div><h3>AI assists; editors decide</h3><p>AI-generated summaries and translations require provenance labels and human review before being represented as editorially approved.</p></article>
+  </div>
+</div></section>
 </main>
 <footer class="footer"><div class="wrap">
 <div class="footer-map"><div class="footer-map-head"><div><b style="font-size:11px;color:var(--gold2)">EXPLORE MELAKA</b><div class="muted" style="font-size:9px">OpenStreetMap · map preview</div></div><button type="button" data-module="map">OPEN FULLSCREEN MAP ↗</button></div><iframe title="Map of Melaka" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=102.16%2C2.12%2C102.34%2C2.27&layer=mapnik&marker=2.1896%2C102.2501"></iframe></div>
@@ -348,4 +470,72 @@ if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")|
 </script>
 <div id="nySidePanel" style="position:fixed;z-index:120;inset:0 auto 0 0;width:min(330px,88vw);padding:22px;background:#101b14;border-right:1px solid var(--line);box-shadow:0 20px 70px #000b;transform:translateX(-105%);transition:transform .2s;overflow:auto"><button id="nySideClose" class="pill" style="float:right">CLOSE ×</button><div class="eyebrow mono" style="margin:28px 0 14px">NYONYA REGIONAL DESKS</div><a class="drawer-link" href="/nyonya/news/">NEWSROOM</a><a class="drawer-link" href="/nyonya/discover/">DISCOVER</a><a class="drawer-link" href="/nyonya/assistant/">TOOGLE DINO AI</a><a class="drawer-link" href="/nyonya/weather/">WEATHER</a><a class="drawer-link" href="/nyonya/map/">REGIONAL MAP</a><a class="drawer-link" href="/nyonya/business/">BUSINESS</a><a class="drawer-link" href="/nyonya/travel/">TRAVEL</a><a class="drawer-link" href="/nyonya/culture/">CULTURE</a><a class="drawer-link" href="/nyonya/market/">LOCAL MARKET</a></div><button id="nySideOpen" class="pill" style="position:fixed;z-index:119;left:14px;bottom:16px;background:#17271e;border-color:#dfc18a;color:#f3dfb8">☰ DESKS</button><style>.drawer-link{display:block;padding:12px;border-bottom:1px solid var(--line);font-size:11px;color:var(--text)}.drawer-link:hover{color:var(--gold)}</style><script>
 (()=>{const panel=document.getElementById('nySidePanel');const close=()=>panel.style.transform='translateX(-105%)';document.getElementById('nySideOpen').addEventListener('click',()=>panel.style.transform='translateX(0)');document.getElementById('nySideClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{const m=e.target.closest('[data-module]');if(m){e.preventDefault();e.stopImmediatePropagation();const aliases={classifieds:'market',community:'community'};location.href='/nyonya/'+(aliases[m.dataset.module]||m.dataset.module)+'/' }const r=e.target.closest('[data-region]');if(r){e.preventDefault();e.stopImmediatePropagation();location.href='/nyonya/discover/?q='+encodeURIComponent(r.dataset.region)}} ,true);})();
-</script></body></html>
+</script>
+<button class="ny-dino-launch" id="nyDinoLaunch" type="button"><span class="ny-dino-dot"></span> ASK TOOGLE DINO <span>✦</span></button>
+<div class="ny-dino-backdrop" id="nyDinoBackdrop" role="dialog" aria-modal="true" aria-label="TOOGLE DINO regional AI assistant">
+ <section class="ny-dino-window">
+  <header class="ny-dino-head"><div class="ny-dino-brand"><div class="ny-dino-avatar">D</div><div><b>TOOGLE DINO</b><small>REGIONAL INTELLIGENCE · MELAKA & SOUTHEAST ASIA</small></div></div><button type="button" id="nyDinoClose" aria-label="Close assistant">✕</button></header>
+  <div class="ny-dino-tools"><button type="button" id="nyDinoMic">🎙 Voice</button><label>＋ Import file<input type="file" id="nyDinoFile" accept=".txt,.md,.csv,.json,.log,text/plain,text/markdown,text/csv,application/json"></label><button type="button" id="nyDinoExport">⇩ Export chat</button><button type="button" id="nyDinoStopVoice">Stop speech</button><label style="display:flex;align-items:center;gap:5px"> <input type="checkbox" id="nyDinoVoiceOut" style="display:inline;width:auto"> Speak replies</label></div>
+  <div class="ny-dino-chat" id="nyDinoChat" aria-live="polite"></div>
+  <div class="ny-dino-compose"><textarea id="nyDinoInput" placeholder="Ask TOOGLE DINO about Melaka, Malaysia or Southeast Asia…"></textarea><div class="ny-dino-file" id="nyDinoFileLabel">No file selected · TXT / MD / CSV / JSON / LOG · 150 KB max</div><div class="ny-dino-compose-row"><small>AI assists. Human judgement remains essential.</small><button id="nyDinoSend" type="button">SEND ↗</button></div></div>
+ </section>
+</div>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const launch=$('nyDinoLaunch'), backdrop=$('nyDinoBackdrop'), close=$('nyDinoClose'), chat=$('nyDinoChat'), input=$('nyDinoInput'), send=$('nyDinoSend'), mic=$('nyDinoMic'), file=$('nyDinoFile'), fileLabel=$('nyDinoFileLabel'), exportBtn=$('nyDinoExport'), voiceOut=$('nyDinoVoiceOut');
+ if(!launch||!backdrop)return;
+ const history=[{role:'assistant',content:"Hello! I’m TOOGLE DINO, the regional intelligence assistant for Melaka and Southeast Asia. Ask me about the region, upload a text-based document, or use voice input. I will distinguish sourced information from unverified claims."}];
+ let importedText='', importedName='', recognition=null, speaking=false;
+ const add=(role,text)=>{const el=document.createElement('div');el.className='ny-dino-msg '+role;el.textContent=text;chat.append(el);chat.scrollTop=chat.scrollHeight};
+ const open=()=>{backdrop.classList.add('open');document.body.style.overflow='hidden';input.focus()};
+ const shut=()=>{backdrop.classList.remove('open');document.body.style.overflow='';if(window.speechSynthesis)window.speechSynthesis.cancel();speaking=false};
+ launch.addEventListener('click',open);close.addEventListener('click',shut);backdrop.addEventListener('click',e=>{if(e.target===backdrop)shut()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))shut()});
+ const supportedText=/\.(txt|md|csv|json|log)$/i;
+ file.addEventListener('change',async()=>{
+  const f=file.files&&file.files[0];if(!f)return;
+  importedName=f.name;fileLabel.textContent='Reading '+f.name+'…';
+  if(!supportedText.test(f.name)){importedText='';fileLabel.textContent='Selected '+f.name+' — this browser import currently reads TXT, MD, CSV, JSON and LOG only. PDF/DOCX/XLSX parsing is not connected yet.';return}
+  if(f.size>150000){importedText='';fileLabel.textContent='File exceeds 150 KB text import limit.';return}
+  try{importedText=await f.text();fileLabel.textContent='Imported locally: '+f.name+' ('+f.size.toLocaleString()+' bytes). Text will be sent only when you press Send.'}
+  catch(e){importedText='';fileLabel.textContent='Could not read this file: '+e.message}
+ });
+ async function submit(){
+  const q=input.value.trim();if(!q&&!importedText)return;
+  const prompt=(q||'Please analyse the attached text.')+(importedText?'\n\n[USER-IMPORTED FILE: '+importedName+']\n'+importedText:'');
+  add('user',(q||'Please analyse the attached file.')+(importedName?'\n📎 '+importedName:''));
+  history.push({role:'user',content:prompt});input.value='';send.disabled=true;add('system','Sending request to JARVISER CORE…');
+  const status=chat.lastElementChild;
+  try{
+   const res=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,domain:'NYONYA_PUBLIC',assistant:'TOOGLE_DINO',region:'Melaka, Malaysia; Southeast Asia'})});
+   const data=await res.json();if(!res.ok)throw Error(data.error||('HTTP '+res.status));
+   const answer=String(data.reply||data.answer||'The connected AI service returned no readable reply.');
+   status.remove();add('assistant',answer+(data.route?'\n\nRoute: '+data.route:'')+(data.source?'\nSource: '+data.source:''));
+   history.push({role:'assistant',content:answer});
+   if(voiceOut.checked&&'speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(answer);u.lang=document.documentElement.lang||'en';window.speechSynthesis.speak(u)}
+  }catch(err){status.textContent='The AI service did not return a verified answer: '+err.message+'\nThe request was not represented as successful.'}
+  finally{send.disabled=false;importedText='';importedName='';file.value='';fileLabel.textContent='No file selected'}
+ }
+ send.addEventListener('click',submit);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+ exportBtn.addEventListener('click',()=>{
+  const payload=JSON.stringify({assistant:'TOOGLE DINO',region:'Melaka, Malaysia; Southeast Asia',exported_at:new Date().toISOString(),conversation:history},null,2);
+  const blob=new Blob([payload],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='toogle-dino-conversation.json';a.click();URL.revokeObjectURL(url);
+ });
+ mic.addEventListener('click',()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){add('system','Voice input is not supported by this browser. Try a supported Chromium-based browser or use text input.');return}
+  if(recognition){recognition.stop();recognition=null;mic.textContent='🎙 Voice';return}
+  recognition=new SR();recognition.lang=document.documentElement.lang||'en';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onresult=e=>{input.value=(input.value+' '+e.results[0][0].transcript).trim();input.focus()};
+  recognition.onerror=e=>add('system','Voice recognition error: '+e.error);
+  recognition.onend=()=>{recognition=null;mic.textContent='🎙 Voice'};
+  mic.textContent='■ Stop';recognition.start();
+ });
+ $('nyDinoStopVoice').addEventListener('click',()=>{if(window.speechSynthesis)window.speechSynthesis.cancel()});
+ add('assistant',history[0].content);
+})();
+</script>
+</body></html>
