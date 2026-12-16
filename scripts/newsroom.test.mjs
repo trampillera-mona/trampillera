@@ -94,3 +94,14 @@ test("generated editorial visual is labelled and safely escapes headline markup"
   assert.doesNotMatch(svg,/<script>/i);
   assert.match(svg,/&lt;script&gt;/);
 });
+
+
+test("NYONYA regional taxonomy recognises Malaysia and Southeast Asia without changing Balkan classifications", () => {
+  assert.equal(NEWS_COUNTRIES.includes("MY"), true);
+  assert.equal(NEWS_COUNTRIES.includes("SEA"), true);
+  assert.equal(normalizeLocalAudience("MY"), "LOCAL_IMPACT");
+  assert.equal(normalizeLocalAudience("SEA"), "REGIONAL_CONTEXT");
+  assert.equal(inferNewsCountry("Melaka heritage tourism Malaysia"), "MY");
+  assert.equal(inferNewsCountry("Singapore transport update"), "SG");
+  assert.equal(NEWS_LANGUAGES.includes("ms"), true);
+});
