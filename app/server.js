@@ -2478,6 +2478,11 @@ app.get(["/nyonya","/nyonya/","/nyonya/index.html"],(_req,res,next)=>{
   res.set("X-Robots-Tag","index, follow");
   res.sendFile(path.join(PUBLIC_DIR,"nyonya","index.html"),err=>{if(err)next(err);});
 });
+app.get(/^\/nyonya\/(news|discover|weather|map|beaches|restaurants|stay|clubs|travel|market|shops|business|events|radio|tv|culture|community|assistant)\/?$/, (req,res,next)=>{
+  res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.set("X-Robots-Tag","index, follow");
+  res.sendFile(path.join(PUBLIC_DIR,"nyonya","section.html"),err=>{if(err)next(err);});
+});
 
 app.use(express.static(path.join(__dirname,"public"),{index:"index.html",etag:true,maxAge:NODE_ENV==="production"?"1h":0,setHeaders:(res,filePath)=>{if(filePath.endsWith(".html"))res.setHeader("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");}}));
 app.get("/control",(_req,res)=>res.redirect(301,"/control/"));
