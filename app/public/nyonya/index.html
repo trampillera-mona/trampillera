@@ -333,7 +333,32 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 .ny-dino-file{color:var(--teal);font-size:9px;margin-top:6px}
 @media(max-width:800px){.ny-ed-grid{grid-template-columns:1fr}.ny-lead-story{min-height:320px}.ny-media-grid{grid-template-columns:1fr 1fr}.ny-media-card:first-child{grid-column:1/-1}.ny-columns{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ny-classic{padding-top:18px}.ny-media-grid,.ny-columns{grid-template-columns:1fr}.ny-media-card:first-child{grid-column:auto}.ny-dino-launch{right:12px;bottom:12px;padding:12px 14px}.ny-dino-backdrop{padding:0}.ny-dino-window{width:100%;height:94vh;border-radius:18px 18px 0 0}.ny-side-open{bottom:70px!important}}
-</style></head>
+</style><style>
+/* NYONYA editorial desk v2 — three regional columns, three visible story windows each */
+#news .feed{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible!important;scroll-snap-type:none!important;padding:0!important}
+#news .news-region-column{min-width:0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#17271e,#0d1711);padding:12px;display:flex;flex-direction:column;gap:10px}
+#news .news-region-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 10px;border-bottom:1px solid #dfc18a55}
+#news .news-region-title{font-size:13px;letter-spacing:.08em;color:var(--gold2);font-weight:900}
+#news .news-region-count{font:9px ui-monospace,monospace;color:var(--teal);white-space:nowrap}
+#news .news-region-controls{display:flex;align-items:center;gap:5px}
+#news .news-region-controls button{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:#ffffff08;color:var(--gold2);font-size:13px}
+#news .news-region-controls button:disabled{opacity:.3;cursor:default}
+#news .news-story-card{min-width:0;overflow:hidden;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff06;display:flex;flex-direction:column}
+#news .news-story-image{display:block;width:100%;height:116px;object-fit:cover;background:linear-gradient(135deg,#365345,#15251d)}
+#news .news-story-body{padding:10px;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:6px}
+#news .news-story-meta{font:8px/1.5 ui-monospace,monospace;letter-spacing:.05em;color:var(--teal);text-transform:uppercase}
+#news .news-story-card h3{font-size:12px;line-height:1.35;margin:0;color:var(--text)}
+#news .news-story-card p{font-size:10px;line-height:1.55;color:var(--muted);margin:0;flex:1}
+#news .news-story-card a{font-size:9px;color:var(--gold);margin-top:3px}
+#news .news-placeholder{border-style:dashed;background:#ffffff03}
+#news .news-placeholder .news-story-image{filter:saturate(.7);opacity:.78}
+#news .news-placeholder h3{color:var(--gold2)}
+#news .news-column-note{font-size:9px;line-height:1.55;color:var(--muted);padding:3px 2px 0}
+#news .news-updated{margin-bottom:12px}
+@media(max-width:900px){#news .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#news .feed{grid-template-columns:1fr}#news .news-region-column{padding:11px}#news .news-story-image{height:150px}}
+</style>
+</head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
 <header class="header"><svg class="ny-header-art" viewBox="0 0 1440 156" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -538,28 +563,57 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mo
 $('askAI').addEventListener('click',async()=>{const message=$('aiQuestion').value.trim();if(!message)return;$('aiAnswer').textContent='Routing request through JARVISER CORE…';$('askAI').disabled=true;try{const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,domain:'NYONYA_PUBLIC'})});const d=await r.json();if(!r.ok)throw Error(d.error||'JARVISER unavailable');$('aiAnswer').textContent=(d.reply||'No response supplied.')+'\n\nRoute: '+(d.route||'not supplied')+' · Source: '+(d.source||d.provider||'not supplied')}catch(e){$('aiAnswer').textContent='JARVISER did not return a verified response: '+e.message}finally{$('askAI').disabled=false}});
 document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.region+' Melaka';$('query').value=q;mode='maps';document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));run(q);$('intelligence').scrollIntoView({behavior:'smooth'})}));
 let nyNewsItems=[];
+const nyNewsPage={MELAKA:0,MALAYSIA:0,SEA:0};
+const nyNewsDesks=[
+ {key:'MELAKA',title:'MELAKA',subtitle:'CITY · DISTRICTS · COAST',match:x=>String(x.country_code||'').toUpperCase()==='MY'&&String(x.region_name||'').toLowerCase().includes('melaka'),image:'https://upload.wikimedia.org/wikipedia/commons/b/b1/River_of_Melaka.jpg'},
+ {key:'MALAYSIA',title:'MALAYSIA',subtitle:'NATIONAL · ECONOMY · SOCIETY',match:x=>String(x.country_code||'').toUpperCase()==='MY'&&!String(x.region_name||'').toLowerCase().includes('melaka'),image:'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80'},
+ {key:'SEA',title:'SOUTHEAST ASIA',subtitle:'NUSANTARA · ASEAN · REGION',match:x=>['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'].includes(String(x.country_code||'').toUpperCase()),image:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80'}
+];
+function nySafeImage(value,fallback){return typeof value==='string'&&/^https?:\\/\\//i.test(value.trim())?value.trim():fallback}
+function nyDate(value){if(!value)return 'DATE NOT SUPPLIED';const d=new Date(value);return Number.isNaN(d.getTime())?'DATE NOT SUPPLIED':new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(d).toUpperCase()}
+function nyNewsCard(item,desk,index){
+ const a=document.createElement('article');a.className='news-story-card'+(item?'':' news-placeholder');
+ const img=document.createElement('img');img.className='news-story-image';img.loading='lazy';img.alt=item?(item.title||'Regional news photograph'):(desk.title+' editorial desk image');img.src=nySafeImage(item&&item.image_url,desk.image);img.onerror=()=>{img.onerror=null;img.src=desk.image};
+ const body=document.createElement('div');body.className='news-story-body';
+ const meta=document.createElement('div');meta.className='news-story-meta';meta.textContent=item?((item.source_name||'APPROVED SOURCE')+' · '+nyDate(item.published_at)):'EDITORIAL SLOT '+String(index+1).padStart(2,'0')+' · AWAITING APPROVAL';
+ const title=document.createElement('h3');title.textContent=item?(item.title||'Untitled newsroom item'):'Awaiting approved story';
+ const summary=document.createElement('p');summary.textContent=item?(item.summary||'No editorial summary supplied.'):'This space is reserved for a sourced regional report. No unverified headline is being presented as news.';
+ body.append(meta,title,summary);
+ if(item&&item.original_url&&/^https?:\\/\\//i.test(item.original_url)){const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='READ ORIGINAL REPORT ↗';body.append(link)}
+ else if(item){const source=document.createElement('span');source.className='news-column-note';source.textContent='Source link not supplied';body.append(source)}
+ a.append(img,body);return a;
+}
 function renderNews(){
  const region=$('newsRegion').value,category=$('newsCategory').value,query=$('newsQuery').value.trim().toLowerCase();
  const seaCodes=['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'];
- const items=nyNewsItems.filter(x=>{
+ const filtered=nyNewsItems.filter(x=>{
   const country=String(x.country_code||'').toUpperCase(),place=String(x.region_name||'').toLowerCase();
   const cat=String(x.category_slug||x.category||'').toLowerCase().replace(/_/g,'-');
   const text=[x.title,x.summary,x.source_name,x.region_name].join(' ').toLowerCase();
-  return (region==='all'||(region==='melaka'&&place.includes('melaka'))||(region==='MY'&&country==='MY')||(region==='SEA'&&seaCodes.includes(country)))&&
-   (category==='all'||cat===category)&&(!query||text.includes(query));
+  return (region==='all'||(region==='melaka'&&place.includes('melaka'))||(region==='MY'&&country==='MY')||(region==='SEA'&&seaCodes.includes(country)))&&(category==='all'||cat===category)&&(!query||text.includes(query));
  });
- $('newsFeed').replaceChildren();
- if(!items.length){const e=document.createElement('div');e.className='empty';e.style.minWidth='100%';e.textContent=nyNewsItems.length?'No approved stories match these filters.':'No approved Malaysian stories are currently available in the connected newsroom. This is not evidence that no news exists.';$('newsFeed').append(e);return}
- items.slice(0,18).forEach(x=>{
-  const a=document.createElement('article');a.className='story';
-  const small=document.createElement('small');small.textContent=(x.source_name||'APPROVED SOURCE')+' · '+(x.published_at||'DATE NOT SUPPLIED');
-  const h=document.createElement('h3');h.textContent=x.title||'Untitled newsroom item';
-  const p=document.createElement('p');p.textContent=x.summary||'No summary supplied.';
-  const meta=document.createElement('small');meta.textContent=[x.region_name||x.country_code||'REGION NOT SUPPLIED',x.category||x.category_slug||'CATEGORY NOT SUPPLIED',x.verification_status||'PUBLISHED'].filter(Boolean).join(' · ');
-  const link=document.createElement('a');link.href=x.original_url||'#';link.target='_blank';link.rel='noopener noreferrer';link.textContent='OPEN ORIGINAL SOURCE ↗';
-  a.append(small,h,p,meta,link);$('newsFeed').append(a);
+ const root=$('newsFeed');root.replaceChildren();
+ nyNewsDesks.forEach(desk=>{
+  const col=document.createElement('section');col.className='news-region-column';col.setAttribute('aria-label',desk.title+' news');
+  const items=filtered.filter(desk.match);
+  const head=document.createElement('div');head.className='news-region-head';
+  const titles=document.createElement('div');const title=document.createElement('div');title.className='news-region-title';title.textContent=desk.title;const sub=document.createElement('div');sub.className='news-column-note';sub.textContent=desk.subtitle;titles.append(title,sub);
+  const controls=document.createElement('div');controls.className='news-region-controls';
+  const count=document.createElement('span');count.className='news-region-count';count.textContent=items.length?items.length+' STORIES':'0 STORIES';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous '+desk.title+' stories');prev.dataset.newsPage=desk.key;prev.dataset.direction='-1';prev.disabled=items.length<=3;
+  const next=document.createElement('button');next.type='button';next.textContent='›';next.setAttribute('aria-label','Next '+desk.title+' stories');next.dataset.newsPage=desk.key;next.dataset.direction='1';next.disabled=items.length<=3;
+  controls.append(count,prev,next);head.append(titles,controls);col.append(head);
+  const totalPages=Math.max(1,Math.ceil(items.length/3));nyNewsPage[desk.key]=((nyNewsPage[desk.key]%totalPages)+totalPages)%totalPages;
+  const pageItems=items.slice(nyNewsPage[desk.key]*3,nyNewsPage[desk.key]*3+3);
+  for(let i=0;i<3;i++)col.append(nyNewsCard(pageItems[i]||null,desk,i));
+  const note=document.createElement('div');note.className='news-column-note';note.textContent=items.length?'EDITORIALLY APPROVED · '+(nyNewsPage[desk.key]+1)+' / '+totalPages:'No approved items in this regional desk yet. This is not evidence that no news exists.';col.append(note);
+  root.append(col);
  });
 }
+$('newsFeed').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-news-page]');if(!button)return;
+ const key=button.dataset.newsPage;nyNewsPage[key]=Math.max(0,(nyNewsPage[key]||0)+Number(button.dataset.direction||0));renderNews();
+});
 async function loadNews(){
  $('newsState').textContent='CHECKING APPROVED FEED';
  $('newsUpdated').textContent='UPDATING FROM CONNECTED NEWSROOM…';
@@ -567,7 +621,7 @@ async function loadNews(){
   const r=await fetch('/api/v1/news?limit=100',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();nyNewsItems=(d.items||[]).filter(x=>x.country_code==='MY'||['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'].includes(String(x.country_code||'').toUpperCase()));
   $('newsState').textContent=nyNewsItems.length+' REGIONAL APPROVED ITEMS';
-  const ticker=document.getElementById('nyTickerText');if(ticker){const headlines=nyNewsItems.slice(0,8).map(x=>String(x.title||'').trim()).filter(Boolean);ticker.textContent=headlines.length?'LATEST APPROVED STORIES · '+headlines.join('   ◆   ')+'   ◆   SOURCE LINKS & EDITORIAL STATUS':'Regional information · Source transparency · Local knowledge · Culture · Tourism · Business';}
+  const ticker=document.getElementById('nyTickerText');if(ticker){const headlines=nyNewsItems.slice(0,8).map(x=>String(x.title||'').trim()).filter(Boolean);ticker.textContent=headlines.length?'LATEST APPROVED STORIES · '+headlines.join('   ◆   ')+'   ◆   SOURCE LINKS & EDITORIAL STATUS':'MELAKA · MALAYSIA · SOUTHEAST ASIA  ◆  REGIONAL EDITORIAL DESK  ◆  VERIFIED STORIES ONLY  ◆  SOURCE TRANSPARENCY';}
   $('newsUpdated').textContent='LAST CHECK · '+new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())+' MYT · APPROVED FEED ONLY';
   renderNews();
  }catch(e){
