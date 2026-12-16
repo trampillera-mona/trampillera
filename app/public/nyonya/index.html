@@ -147,6 +147,39 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 @media(max-width:560px){.hero.hero-immersive{min-height:710px;padding:38px 0 22px}.hero-immersive>.wrap{width:calc(100% - 24px)}.hero-immersive h1{font-size:clamp(43px,12vw,62px);margin:18px 0}.hero-immersive .lead{font-size:14px;line-height:1.65}.hero-immersive .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hero-immersive .stat{padding:10px 8px}.hero-immersive .stat b{font-size:18px}.hero-immersive .stat span{font-size:8px}.hero-slider-controls{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.hero-immersive .hero-slide{transition:none;transform:none}}
 
+
+/* NYONYA editorial identity header — live local clock, weather and restrained Peranakan detailing */
+.header{background:linear-gradient(180deg,#0d1912f5,#0b1510f2);border-bottom:1px solid #a98e5a55}
+.header:before{content:"";display:block;height:5px;opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 8px,#c8b17c 8px 9px,transparent 9px 17px),repeating-linear-gradient(45deg,transparent 0 12px,#aeb6ae 12px 13px,transparent 13px 24px);border-bottom:1px solid #c8b17c44}
+.ny-brand{gap:10px;flex-shrink:0}
+.ny-brand-copy strong{font-family:Georgia,serif;font-size:20px;letter-spacing:.17em;color:#ead9b0}
+.ny-brand-dot{color:#aeb9b1}
+.ny-brand-copy small{letter-spacing:.19em}
+.ny-brand .flag-pair{margin-left:5px;border-color:#bda67555;background:#d7c89b08;padding:4px 6px}
+.ny-brand .flag-pair svg{width:23px;height:15px}
+.ny-header-live{min-height:68px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:20px;padding-top:9px;padding-bottom:10px;border-top:1px solid #c7b47c20;position:relative}
+.ny-header-live:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#c7b47c66,#c4cbc455,transparent)}
+.ny-clock{display:grid;grid-template-columns:auto auto;column-gap:12px;align-items:baseline;width:max-content}
+.ny-live-kicker{grid-column:1/-1;color:#bca77b;font:9px ui-monospace,monospace;letter-spacing:.16em}
+.ny-live-kicker i{display:inline-block;width:5px;height:5px;margin-left:5px;border-radius:50%;background:#8bc8a4;box-shadow:0 0 8px #8bc8a4}
+.ny-clock strong{font:10px ui-monospace,monospace;color:#c7d0c5;letter-spacing:.08em}
+.ny-clock b{font:600 18px ui-monospace,monospace;color:#f0dfb8;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ny-clock small{grid-column:1/-1;color:#8e9b90;font:8px ui-monospace,monospace;letter-spacing:.13em}
+.ny-weather{display:flex;align-items:center;gap:9px;min-width:210px;padding:6px 12px;border:1px solid #bca77b44;border-radius:12px;background:linear-gradient(120deg,#ffffff09,#d7c89b08)}
+.ny-weather-symbol{font-size:23px;color:#e3c98f;width:27px;text-align:center}
+.ny-weather-copy{display:grid;line-height:1.15}
+.ny-weather-copy strong{font:600 18px ui-monospace,monospace;color:#f0dfb8}
+.ny-weather-copy small{font:8px ui-monospace,monospace;color:#b5c1b4;letter-spacing:.1em;margin-top:4px}
+.ny-weather-meta{font-size:9px;color:#9eaa9f;border-left:1px solid #bca77b44;padding-left:9px;max-width:100px;line-height:1.5}
+.ny-ornament-label{font:8px ui-monospace,monospace;letter-spacing:.17em;color:#aeb6ae;white-space:nowrap}
+.ny-ornament-label span{color:#d6bd83;padding:0 4px}
+@media(max-width:1050px){.ny-ornament-label{display:none}.ny-header-live{grid-template-columns:1fr auto}.nav{gap:10px}.ny-brand-copy strong{font-size:18px}}
+@media(max-width:760px){.ny-header-live{min-height:58px;gap:8px;padding-top:7px;padding-bottom:7px}.ny-weather{min-width:0;padding:5px 8px;gap:5px}.ny-weather-meta{display:none}.ny-weather-symbol{font-size:19px;width:21px}.ny-weather-copy strong{font-size:16px}.ny-weather-copy small{font-size:7px}.ny-clock{column-gap:7px}.ny-clock b{font-size:15px}.ny-clock strong{font-size:8px}.ny-brand .flag-pair{margin-left:1px}.ny-brand .flag-pair svg{width:19px;height:13px}.ny-brand-copy strong{font-size:16px;letter-spacing:.11em}.ny-brand-copy small{font-size:8px;letter-spacing:.13em}}
+@media(max-width:480px){.ny-header-live{grid-template-columns:1fr auto}.ny-clock{grid-template-columns:1fr;row-gap:1px}.ny-clock strong{font-size:8px}.ny-clock b{font-size:14px}.ny-clock small{font-size:7px}.ny-weather{max-width:112px}.ny-weather-copy small{letter-spacing:.03em}.ny-brand{gap:6px}.ny-brand .mark{width:34px;height:34px}.ny-brand-copy strong{font-size:14px}.ny-brand-copy small{font-size:7px}.ny-brand .flag-pair{gap:3px;padding:3px}.ny-brand .flag-pair svg{width:16px;height:11px}}
+html[data-theme="light"] .header{background:linear-gradient(180deg,#fbfcf8f7,#f3f6f0f7)}
+html[data-theme="light"] .ny-brand-copy strong,html[data-theme="light"] .ny-clock b,html[data-theme="light"] .ny-weather-copy strong{color:#75521b}
+html[data-theme="light"] .ny-clock strong,html[data-theme="light"] .ny-weather-copy small,html[data-theme="light"] .ny-weather-meta{color:#58675c}
+
 </style>
 <style>
 /* NYONYA Classic Editorial Desk — 2026.12 */
@@ -226,14 +259,14 @@ body.nyonya-home #portal-hub,body.nyonya-home #intelligence,body.nyonya-home #me
 </style></head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
-<header class="header"><div class="wrap nav"><a class="brand" href="/nyonya/"><span class="mark">N</span><span><strong>NYONYA.NEWS</strong><small>THE VOICE OF MELAKA</small></span></a><nav class="navlinks"><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/news/">NEWS</a><a href="/nyonya/radio/">MEDIA</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/events/">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
+<header class="header"><div class="wrap nav"><a class="brand ny-brand" href="/nyonya/"><span class="mark">N</span><span class="ny-brand-copy"><strong>NYONYA<span class="ny-brand-dot">.</span>NEWS</strong><small>THE VOICE OF MELAKA</small></span><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
 <svg viewBox="0 0 28 18" role="img" aria-label="Flag of Malaysia" xmlns="http://www.w3.org/2000/svg">
 <rect width="28" height="18" fill="#fff"/><g fill="#c8102e"><rect y="0.000000" width="28" height="1.285714"/><rect y="2.571429" width="28" height="1.285714"/><rect y="5.142857" width="28" height="1.285714"/><rect y="7.714286" width="28" height="1.285714"/><rect y="10.285714" width="28" height="1.285714"/><rect y="12.857143" width="28" height="1.285714"/><rect y="15.428571" width="28" height="1.285714"/></g>
 <rect width="13" height="9.5" fill="#010066"/><circle cx="5.1" cy="4.7" r="3.1" fill="#ffcc00"/><circle cx="6.2" cy="4.1" r="2.5" fill="#010066"/><path d="M9 1.4l.75 2.1 2.2.05-1.75 1.35.62 2.1L9 5.75 7.2 7l.6-2.1-1.7-1.35 2.15-.05z" fill="#ffcc00"/>
 </svg>
 <svg viewBox="0 0 28 18" role="img" aria-label="Flag of Melaka" xmlns="http://www.w3.org/2000/svg">
 <rect width="28" height="18" fill="#fff"/><rect width="28" height="9" fill="#c8102e"/><rect width="14" height="9" fill="#010066"/><circle cx="5.1" cy="4.5" r="2.8" fill="#ffcc00"/><circle cx="6.1" cy="4" r="2.2" fill="#010066"/><path d="M9 1.2l.7 2 2.1.05-1.7 1.3.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.3 2.1-.05z" fill="#ffcc00"/>
-</svg></span><a class="pill" href="/nyonya/assistant/">TOOGLE DINO</a><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️</button><a class="btn" href="/nyonya/events/">Project brief</a></div></div></header>
+</svg></span></a><nav class="navlinks"><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/news/">NEWS</a><a href="/nyonya/radio/">MEDIA</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/events/">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><a class="pill" href="/nyonya/assistant/">TOOGLE DINO</a><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️</button><a class="btn" href="/nyonya/events/">Project brief</a></div><div class="ny-header-live wrap"><div class="ny-clock" aria-label="Melaka local date and time"><span class="ny-live-kicker">MELAKA LOCAL TIME <i></i></span><strong id="nyLocalDate">—</strong><b id="nyLocalClock">--:--:--</b><small>MYT · UTC+8</small></div><div class="ny-weather" id="nyHeaderWeather" aria-live="polite"><span class="ny-weather-symbol" id="nyWeatherIcon">☀</span><span class="ny-weather-copy"><strong id="nyWeatherTemp">—°</strong><small id="nyWeatherText">WEATHER · MELAKA</small></span><span class="ny-weather-meta" id="nyWeatherMeta">Loading current conditions…</span></div><div class="ny-ornament-label">MELAKA <span>✧</span> MALAYSIA <span>✧</span> NUSANTARA</div></div></div></header>
 <main id="top">
 <section class="hero hero-immersive">
  <div class="hero-slides" aria-label="Melaka photo slideshow">
@@ -636,6 +669,39 @@ if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")|
  hero.addEventListener('focusout',start);
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  start();
+})();
+</script>
+
+
+<script>
+(()=> {
+ const zone='Asia/Kuala_Lumpur';
+ const dateEl=document.getElementById('nyLocalDate');
+ const timeEl=document.getElementById('nyLocalClock');
+ const tick=()=>{
+  const now=new Date();
+  if(dateEl)dateEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now).toUpperCase();
+  if(timeEl)timeEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+ };
+ tick();setInterval(tick,1000);
+ const temp=document.getElementById('nyWeatherTemp'),desc=document.getElementById('nyWeatherText'),icon=document.getElementById('nyWeatherIcon'),meta=document.getElementById('nyWeatherMeta');
+ const conditions={0:['Clear sky','☀'],1:['Mainly clear','🌤'],2:['Partly cloudy','⛅'],3:['Overcast','☁'],45:['Fog','🌫'],48:['Depositing rime fog','🌫'],51:['Light drizzle','🌦'],53:['Drizzle','🌦'],55:['Dense drizzle','🌧'],61:['Light rain','🌦'],63:['Rain','🌧'],65:['Heavy rain','🌧'],80:['Rain showers','🌦'],81:['Rain showers','🌧'],82:['Heavy showers','⛈'],95:['Thunderstorm','⛈'],96:['Thunderstorm · hail','⛈'],99:['Thunderstorm · hail','⛈']};
+ const loadWeather=async()=>{
+  try{
+   const url='https://api.open-meteo.com/v1/forecast?latitude=2.1896&longitude=102.2501&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FKuala_Lumpur';
+   const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Weather HTTP '+r.status);
+   const d=await r.json(),c=d.current;if(!c)throw Error('Current conditions unavailable');
+   const pair=conditions[c.weather_code]||['Current conditions','◌'];
+   if(temp)temp.textContent=Math.round(c.temperature_2m)+'°';
+   if(desc)desc.textContent=pair[0].toUpperCase();
+   if(icon)icon.textContent=pair[1];
+   if(meta)meta.textContent='Feels '+Math.round(c.apparent_temperature)+'° · Humidity '+c.relative_humidity_2m+'%';
+   const box=document.getElementById('nyHeaderWeather');if(box)box.title='Updated '+c.time+' MYT · Wind '+Math.round(c.wind_speed_10m)+' km/h';
+  }catch(e){
+   if(temp)temp.textContent='—°';if(desc)desc.textContent='WEATHER OFFLINE';if(icon)icon.textContent='◌';if(meta)meta.textContent='Live update unavailable';
+  }
+ };
+ loadWeather();setInterval(loadWeather,600000);
 })();
 </script>
 
