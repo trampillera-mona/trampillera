@@ -932,8 +932,8 @@ app.patch("/api/control/localization/locales/:code", asyncRoute(async (req,res) 
     await client.query("BEGIN");open=true;
     const current=await client.query("SELECT code,enabled,is_default FROM platform_locales WHERE code=$1 FOR UPDATE",[code]);
     if(!current.rowCount){await client.query("ROLLBACK");open=false;return res.status(404).json({error:"Locale not found."})}
-    if(enabled===false&&current.rows[0].is_default&&isDefault!==true)
-      {await client.query("ROLLBACK");open=false;return res.status(409).json({error:"Choose another default locale before disabling the current default."})}
+    if((enabled===false||isDefault===false)&&current.rows[0].is_default)
+      {await client.query("ROLLBACK");open=false;return res.status(409).json({error:"Choose another default locale before disabling or unsetting the current default."})}
     if(isDefault===true) await client.query("UPDATE platform_locales SET is_default=FALSE,updated_at=NOW() WHERE is_default=TRUE");
     const nextEnabled=isDefault===true?true:enabled;
     const updated=await client.query(
@@ -955,14 +955,19 @@ app.post("/api/control/localization/translations", asyncRoute(async (req,res) =>
   if(!/^[A-Z0-9][A-Z0-9_.-]{1,79}$/.test(appKey)||!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{1,179}$/.test(key)||
      value.length<1||value.length>5000||!["DRAFT","MACHINE_TRANSLATED","HUMAN_REVIEWED","PUBLISHED"].includes(status))
     return res.status(400).json({error:"Translation fields are invalid or outside allowed limits."});
-  const locale=await pool.query("SELECT code FROM platform_locales WHERE code=$1",[localeCode]);
-  if(!locale.rowCount)return res.status(400).json({error:"Unknown locale code."});
-  const result=await pool.query(
-    "INSERT INTO platform_translations(app_key,locale_code,translation_key,translation_value,translation_status,updated_by) VALUES($1,$2,$3,$4,$5,'admin') ON CONFLICT(app_key,locale_code,translation_key) DO UPDATE SET translation_value=EXCLUDED.translation_value,translation_status=EXCLUDED.translation_status,updated_by='admin',updated_at=NOW() RETURNING app_key,locale_code,translation_key,translation_value,translation_status,updated_by,updated_at",
-    [appKey,localeCode,key,value,status]
-  );
-  await audit("LOCALIZATION_TRANSLATION_UPSERTED","platform_translation",appKey+":"+localeCode+":"+key,"status="+status);
-  res.status(200).json({item:result.rows[0]});
+  const client=await pool.connect();let open=false;
+  try{
+    await client.query("BEGIN");open=true;
+    const locale=await client.query("SELECT code FROM platform_locales WHERE code=$1",[localeCode]);
+    if(!locale.rowCount){await client.query("ROLLBACK");open=false;return res.status(400).json({error:"Unknown locale code."})}
+    const result=await client.query(
+      "INSERT INTO platform_translations(app_key,locale_code,translation_key,translation_value,translation_status,updated_by) VALUES($1,$2,$3,$4,$5,'admin') ON CONFLICT(app_key,locale_code,translation_key) DO UPDATE SET translation_value=EXCLUDED.translation_value,translation_status=EXCLUDED.translation_status,updated_by='admin',updated_at=NOW() RETURNING app_key,locale_code,translation_key,translation_value,translation_status,updated_by,updated_at",
+      [appKey,localeCode,key,value,status]
+    );
+    await auditWithClient(client,"LOCALIZATION_TRANSLATION_UPSERTED","platform_translation",appKey+":"+localeCode+":"+key,"status="+status);
+    await client.query("COMMIT");open=false;res.status(200).json({item:result.rows[0]});
+  }catch(err){if(open)await client.query("ROLLBACK");throw err}
+  finally{client.release()}
 }));
 
 // JARVISER Ministry Registry and role-based work allocation.
