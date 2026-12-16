@@ -253,6 +253,39 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 .ny-live-kicker{display:flex;align-items:center;gap:7px;color:#e7d8b5}
 .ny-live-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:#c9152b;color:#fff;font:800 9px/1 ui-monospace,monospace;letter-spacing:.1em;box-shadow:0 1px 5px #0005,inset 0 1px #ffffff35}
 .ny-live-badge i{display:inline-block;width:6px;height:6px;margin:0!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 2px #ffffff35,0 0 7px #fff!important;flex:0 0 6px}
+
+/* NYONYA editorial desk — aligned to TRAMPILLERA MEDIA CLASSIC / DIL newsroom language */
+:root{--bg:#101519;--panel:#171e23;--line:rgba(198,206,210,.2);--text:#e8edf0;--muted:#9ba8af;--steel:#77838b;--silver:#c6ced2;--cyan:#6fc8d8;--amber:#d6aa62;--red:#a9232e}
+#news{background:linear-gradient(145deg,#0c1013,#171e23 55%,#101519);border-block:1px solid var(--line);padding:30px 0}
+#news .sectionhead{align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+#news .sectionhead h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em}
+#news .sectionhead .eyebrow{color:var(--silver)}
+#news .sectionhead p,#news .news-updated{font:9px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+#news .news-controls{padding:12px 0;border-bottom:1px solid var(--line)}
+#news .news-filters select,#news .news-filters input{border-radius:3px;border-color:var(--line);background:#0c1217;color:var(--silver);font:9px ui-monospace,monospace;letter-spacing:.04em}
+#news .news-actions button{border-radius:3px;border-color:var(--line);background:#ffffff08;color:var(--cyan);font:9px ui-monospace,monospace;letter-spacing:.08em}
+#news .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible;padding:0}
+#news .news-region-column{min-width:0;padding:13px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(145deg,#202a31aa,#11171b)}
+#news .news-region-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:11px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#news .news-region-title{font:11px ui-monospace,monospace;letter-spacing:.14em;color:var(--silver)}
+#news .news-column-note{font:8px/1.55 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
+#news .news-region-count{font:8px ui-monospace,monospace;color:var(--amber);white-space:nowrap}
+#news .news-region-controls button{width:25px;height:25px;border-radius:3px;border-color:var(--line);color:var(--cyan);background:#ffffff08}
+#news .news-story-card{border:1px solid var(--line);border-radius:4px;background:linear-gradient(110deg,#c6ced20a,#a9232e06),#0c1217;margin:0 0 10px}
+#news .news-story-image{height:auto;aspect-ratio:16/9;border:0;border-bottom:1px solid var(--line);filter:saturate(.78)}
+#news .news-story-body{padding:11px;gap:7px}
+#news .news-story-meta{font:8px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--cyan)}
+#news .news-story-card h3{font-size:13px;line-height:1.4;color:var(--silver);font-weight:650}
+#news .news-story-card p{font-size:10px;line-height:1.6;color:var(--muted)}
+#news .news-story-card a{display:inline-flex;margin-top:4px;padding:7px 9px;border:1px solid #6fc8d877;border-radius:3px;color:var(--cyan);font:8px ui-monospace,monospace;letter-spacing:.09em}
+#news .news-placeholder{border-style:dashed;border-left:2px solid var(--steel);background:#0c1217}
+#news .news-placeholder .news-story-image{filter:grayscale(.35);opacity:.65}
+#news .news-placeholder h3{color:var(--silver)}
+#news .news-updated{padding:9px 0}
+#news .statusnote{border-radius:3px;border-color:#d6aa6255;background:#d6aa620b;color:#d6c39f;font:9px/1.65 ui-monospace,monospace}
+@media(max-width:900px){#news .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#news .feed{grid-template-columns:1fr}#news .news-region-column{padding:11px}#news .news-story-image{height:auto}}
+
 </style>
 <style>
 /* NYONYA Classic Editorial Desk — 2026.12 */
