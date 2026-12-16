@@ -239,6 +239,14 @@ html[data-theme="light"] .ny-clock strong,html[data-theme="light"] .ny-weather-c
 }
 html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 
+
+/* Layered Peranakan header engraving: artwork stays behind layout and never participates in sizing. */
+.header{position:sticky;isolation:isolate;overflow:hidden;background-color:#0b1711}
+.header .ny-header-art{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.82}
+.header>.wrap.nav,.header>.ny-header-live,.header>.ny-ornament{position:relative;z-index:1}
+.header .wrap.nav{background:linear-gradient(90deg,#0b1711a8 0%,transparent 25%,transparent 75%,#0b1711a8 100%)}
+@media(max-width:760px){.header .ny-header-art{opacity:.3}.header .ny-header-art g[transform*="1425"]{display:none}.header .wrap.nav{background:transparent}}
+@media(max-width:480px){.header .ny-header-art{opacity:.16}}
 </style>
 <style>
 /* NYONYA Classic Editorial Desk — 2026.12 */
@@ -318,7 +326,28 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 </style></head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
-<header class="header"><div class="wrap nav"><a class="brand ny-brand" href="/nyonya/"><span class="mark">N</span><span class="ny-brand-copy"><strong>NYONYA<span class="ny-brand-dot">.</span>NEWS</strong><small>THE VOICE OF MELAKA</small></span><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
+<header class="header"><svg class="ny-header-art" viewBox="0 0 1440 156" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="nyGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfaa"/><stop offset=".55" stop-color="#c9a65f"/><stop offset="1" stop-color="#8e7548"/></linearGradient><linearGradient id="nySilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1e4d9"/><stop offset="1" stop-color="#87958d"/></linearGradient></defs>
+<g fill="none" stroke="url(#nyGold)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".72">
+<g transform="translate(6 78)">
+<path d="M0 0C18-8 25-27 20-46C42-37 53-19 45 0C66-9 84-7 99 8C75 19 57 18 43 7C53 28 47 47 30 61C20 38 20 22 31 8C12 22-6 18-22 5C-12 1-6 0 0 0Z"/>
+<path d="M30 5C22-9 19-22 20-46M31 8C47-4 61-7 99 8M31 8C23 25 23 40 30 61M31 8C14 16-3 12-22 5"/>
+<path d="M31-7C24-20 8-25-4-19C-1-5 12 3 31-7ZM38-4C51-20 69-21 80-10C71 3 55 6 38-4ZM39 15C55 26 59 43 49 54C34 44 31 30 39 15ZM23 15C8 29-8 28-18 17C-7 4 9 4 23 15Z"/>
+<circle cx="31" cy="5" r="7"/><circle cx="31" cy="5" r="2.2" fill="#d9bb7b"/>
+<path d="M4-48Q-2-58-14-61M79-12Q94-23 106-19M51 54Q57 66 69 70M-18 17Q-31 18-39 10"/>
+</g>
+<g transform="translate(1425 8) scale(-1 1)" opacity=".88">
+<path d="M0 145H220M14 145V82H42V54H55V82H74V145M44 54V29H54V54M47 29V15H51V29M82 145V65H112V45H126V65H149V145M112 45V24H126V45M116 24V8H122V24M157 145V95H179V74H194V95H211V145"/>
+<path d="M4 82L28 59L55 82M73 65L97 40L126 65M149 95L168 78L194 95M17 145V115H35V145M91 145V103H108V145M169 145V118H188V145"/>
+<path d="M43 15H55M112 8H126M188 74H201M28 59V48M97 40V29M168 78V67"/>
+<path d="M14 145V137H220V145M0 151H232"/>
+</g>
+</g>
+<g fill="none" stroke="url(#nySilver)" stroke-width=".85" opacity=".52">
+<path d="M0 11H145M0 18H92M1295 12H1440M1340 19H1440M0 151H210M1230 151H1440"/>
+<path d="M114 11l7 7-7 7-7-7zM1324 12l7 7-7 7-7-7zM138 151l6-6 6 6-6 6zM1300 151l6-6 6 6-6 6z"/>
+</g>
+</svg><div class="wrap nav"><a class="brand ny-brand" href="/nyonya/"><span class="mark">N</span><span class="ny-brand-copy"><strong>NYONYA<span class="ny-brand-dot">.</span>NEWS</strong><small>THE VOICE OF MELAKA</small></span><span class="flag-pair" aria-label="Malaysia and Melaka flags" title="Malaysia · Negeri Melaka">
 <svg viewBox="0 0 28 18" role="img" aria-label="Flag of Malaysia" xmlns="http://www.w3.org/2000/svg">
 <rect width="28" height="18" fill="#fff"/><g fill="#c8102e"><rect y="0.000000" width="28" height="1.285714"/><rect y="2.571429" width="28" height="1.285714"/><rect y="5.142857" width="28" height="1.285714"/><rect y="7.714286" width="28" height="1.285714"/><rect y="10.285714" width="28" height="1.285714"/><rect y="12.857143" width="28" height="1.285714"/><rect y="15.428571" width="28" height="1.285714"/></g>
 <rect width="13" height="9.5" fill="#010066"/><circle cx="5.1" cy="4.7" r="3.1" fill="#ffcc00"/><circle cx="6.2" cy="4.1" r="2.5" fill="#010066"/><path d="M9 1.4l.75 2.1 2.2.05-1.75 1.35.62 2.1L9 5.75 7.2 7l.6-2.1-1.7-1.35 2.15-.05z" fill="#ffcc00"/>
