@@ -180,6 +180,65 @@ html[data-theme="light"] .header{background:linear-gradient(180deg,#fbfcf8f7,#f3
 html[data-theme="light"] .ny-brand-copy strong,html[data-theme="light"] .ny-clock b,html[data-theme="light"] .ny-weather-copy strong{color:#75521b}
 html[data-theme="light"] .ny-clock strong,html[data-theme="light"] .ny-weather-copy small,html[data-theme="light"] .ny-weather-meta{color:#58675c}
 
+
+/* Geometry correction: header navigation and live-info row are independent siblings. */
+.header:before{display:none!important}
+.header .wrap.nav{width:min(1200px,calc(100% - 36px));min-height:70px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:18px;margin-inline:auto}
+.header .navright{flex-shrink:0;align-items:center}
+.header .navlinks{flex-shrink:1;min-width:0}
+.header .ny-brand{flex-shrink:0;gap:9px;min-width:0}
+.header .ny-brand-copy{white-space:nowrap}
+.header .ny-brand .flag-pair{flex-shrink:0;display:flex;gap:5px;margin:0 0 0 3px;padding:3px 5px}
+.header .ny-brand .flag-pair svg{width:22px;height:15px}
+.ny-header-live{box-sizing:border-box;width:min(1200px,calc(100% - 36px));min-height:54px;margin:0 auto;padding:7px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #c7b47c22;position:relative}
+.ny-header-live:before{content:none!important}
+.ny-clock{flex:0 1 auto;min-width:0;display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:1px;align-items:baseline;width:auto}
+.ny-weather{flex:0 0 auto;min-width:0;max-width:310px;box-sizing:border-box;padding:5px 10px}
+.ny-weather-meta{max-width:105px}
+.ny-ornament{height:18px;width:100%;overflow:hidden;line-height:0;opacity:.88;pointer-events:none}
+.ny-ornament svg{display:block;width:100%;height:18px}
+@media(max-width:1050px){
+ .header .wrap.nav{gap:10px}
+ .header .navlinks{gap:11px;font-size:10px}
+ .header .navright{gap:5px}
+ .ny-header-live{min-height:50px}
+ .ny-ornament{height:15px}.ny-ornament svg{height:15px}
+}
+@media(max-width:760px){
+ .header .wrap.nav{width:calc(100% - 24px);min-height:62px;gap:7px;flex-wrap:wrap}
+ .header .navlinks{order:3;width:100%;justify-content:space-between;gap:8px;padding:0 0 8px;font-size:9px}
+ .header .navright{gap:5px}
+ .header .ny-brand-copy strong{font-size:15px;letter-spacing:.1em}
+ .header .ny-brand-copy small{font-size:7px;letter-spacing:.1em}
+ .header .ny-brand .mark{width:34px;height:34px}
+ .header .ny-brand .flag-pair svg{width:18px;height:12px}
+ .ny-header-live{width:calc(100% - 24px);min-height:48px;gap:8px;padding:6px 0}
+ .ny-clock{grid-template-columns:auto auto;column-gap:6px}
+ .ny-clock b{font-size:14px}
+ .ny-clock strong{font-size:8px}
+ .ny-weather{max-width:145px;gap:5px;padding:4px 7px}
+ .ny-weather-meta{display:none}
+ .ny-weather-symbol{width:20px;font-size:18px}
+ .ny-weather-copy strong{font-size:15px}
+ .ny-weather-copy small{font-size:7px}
+}
+@media(max-width:420px){
+ .header .wrap.nav{min-height:58px}
+ .header .navright .btn{display:none}
+ .header .ny-brand{gap:5px}
+ .header .ny-brand-copy strong{font-size:13px}
+ .header .ny-brand .mark{width:30px;height:30px}
+ .header .ny-brand .flag-pair{gap:3px;padding:2px 3px}
+ .header .ny-brand .flag-pair svg{width:15px;height:10px}
+ .ny-clock{grid-template-columns:1fr}
+ .ny-clock strong{font-size:7px}
+ .ny-clock b{font-size:13px}
+ .ny-clock small{font-size:6px}
+ .ny-weather{max-width:112px}
+ .ny-weather-copy small{letter-spacing:0}
+}
+html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
+
 </style>
 <style>
 /* NYONYA Classic Editorial Desk — 2026.12 */
@@ -266,7 +325,7 @@ html[data-theme="light"] .ny-clock strong,html[data-theme="light"] .ny-weather-c
 </svg>
 <svg viewBox="0 0 28 18" role="img" aria-label="Flag of Melaka" xmlns="http://www.w3.org/2000/svg">
 <rect width="28" height="18" fill="#fff"/><rect width="28" height="9" fill="#c8102e"/><rect width="14" height="9" fill="#010066"/><circle cx="5.1" cy="4.5" r="2.8" fill="#ffcc00"/><circle cx="6.1" cy="4" r="2.2" fill="#010066"/><path d="M9 1.2l.7 2 2.1.05-1.7 1.3.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.3 2.1-.05z" fill="#ffcc00"/>
-</svg></span></a><nav class="navlinks"><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/news/">NEWS</a><a href="/nyonya/radio/">MEDIA</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/events/">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><a class="pill" href="/nyonya/assistant/">TOOGLE DINO</a><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️</button><a class="btn" href="/nyonya/events/">Project brief</a></div><div class="ny-header-live wrap"><div class="ny-clock" aria-label="Melaka local date and time"><span class="ny-live-kicker">MELAKA LOCAL TIME <i></i></span><strong id="nyLocalDate">—</strong><b id="nyLocalClock">--:--:--</b><small>MYT · UTC+8</small></div><div class="ny-weather" id="nyHeaderWeather" aria-live="polite"><span class="ny-weather-symbol" id="nyWeatherIcon">☀</span><span class="ny-weather-copy"><strong id="nyWeatherTemp">—°</strong><small id="nyWeatherText">WEATHER · MELAKA</small></span><span class="ny-weather-meta" id="nyWeatherMeta">Loading current conditions…</span></div><div class="ny-ornament-label">MELAKA <span>✧</span> MALAYSIA <span>✧</span> NUSANTARA</div></div></div></header>
+</svg></span></a><nav class="navlinks"><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/news/">NEWS</a><a href="/nyonya/radio/">MEDIA</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/events/">PARTICIPATE</a></nav><div class="navright"><div class="navdrop" id="exploreDrop"><button type="button" aria-expanded="false">Explore ▾</button><div class="dropmenu"><button data-module="weather">Weather</button><button data-module="map">Regional map</button><button data-module="beaches">Beaches & coast</button><button data-module="restaurants">Restaurants</button><button data-module="stay">Hotels & stays</button></div></div><div class="navdrop" id="communityDrop"><button type="button" aria-expanded="false">Community ▾</button><div class="dropmenu"><button data-module="classifieds">Buy · Sell · Give</button><button data-module="shops">Shops & services</button><button data-module="events">Events</button><button data-module="community">Community</button></div></div><a class="pill" href="/nyonya/assistant/">TOOGLE DINO</a><select class="lang-select" id="nyLanguage" aria-label="Select language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option></select><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀️</button><a class="btn" href="/nyonya/events/">Project brief</a></div></div><div class="ny-header-live"><div class="ny-clock" aria-label="Melaka local date and time"><span class="ny-live-kicker">MELAKA LOCAL TIME <i></i></span><strong id="nyLocalDate">—</strong><b id="nyLocalClock">--:--:--</b><small>MYT · UTC+8</small></div><div class="ny-weather" id="nyHeaderWeather" aria-live="polite"><span class="ny-weather-symbol" id="nyWeatherIcon">☀</span><span class="ny-weather-copy"><strong id="nyWeatherTemp">—°</strong><small id="nyWeatherText">WEATHER · MELAKA</small></span><span class="ny-weather-meta" id="nyWeatherMeta">Loading current conditions…</span></div><div class="ny-ornament-label">MELAKA <span>✧</span> MALAYSIA <span>✧</span> NUSANTARA</div></div><div class="ny-ornament" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 15H1200M0 7H1200M0 23H1200" fill="none" stroke="#bca77b" stroke-opacity=".35" stroke-width=".7"/><g fill="none" stroke="#d6bd83" stroke-opacity=".72" stroke-width="1"><path d="M30 15l8-8 8 8-8 8z M38 7c-5-5-10-2-8 2 3 3 6 2 8-2 2 4 5 5 8 2 2-4-3-7-8-2z M38 23c-5 5-10 2-8-2 3-3 6-2 8 2 2-4 5-5 8-2 2 4-3 7-8 2z"/><path d="M1130 15l8-8 8 8-8 8z M1138 7c-5-5-10-2-8 2 3 3 6 2 8-2 2 4 5 5 8 2 2-4-3-7-8-2z M1138 23c-5 5-10 2-8-2 3-3 6-2 8 2 2-4 5-5 8-2 2 4-3 7-8 2z"/></g><g fill="none" stroke="#bfc5c0" stroke-opacity=".65" stroke-width=".8"><path d="M80 15l6-6 6 6-6 6z M108 15l6-6 6 6-6 6z M136 15l6-6 6 6-6 6z M164 15l6-6 6 6-6 6z M192 15l6-6 6 6-6 6z M220 15l6-6 6 6-6 6z M248 15l6-6 6 6-6 6z M276 15l6-6 6 6-6 6z M304 15l6-6 6 6-6 6z M332 15l6-6 6 6-6 6z M360 15l6-6 6 6-6 6z M388 15l6-6 6 6-6 6z M416 15l6-6 6 6-6 6z M444 15l6-6 6 6-6 6z M472 15l6-6 6 6-6 6z M500 15l6-6 6 6-6 6z M528 15l6-6 6 6-6 6z M556 15l6-6 6 6-6 6z M584 15l6-6 6 6-6 6z M612 15l6-6 6 6-6 6z M640 15l6-6 6 6-6 6z M668 15l6-6 6 6-6 6z M696 15l6-6 6 6-6 6z M724 15l6-6 6 6-6 6z M752 15l6-6 6 6-6 6z M780 15l6-6 6 6-6 6z M808 15l6-6 6 6-6 6z M836 15l6-6 6 6-6 6z M864 15l6-6 6 6-6 6z M892 15l6-6 6 6-6 6z M920 15l6-6 6 6-6 6z M948 15l6-6 6 6-6 6z M976 15l6-6 6 6-6 6z M1004 15l6-6 6 6-6 6z M1032 15l6-6 6 6-6 6z M1060 15l6-6 6 6-6 6z"/></g></svg></div></header>
 <main id="top">
 <section class="hero hero-immersive">
  <div class="hero-slides" aria-label="Melaka photo slideshow">
