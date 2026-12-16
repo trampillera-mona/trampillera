@@ -215,7 +215,7 @@ function nyOpen(key){
   const acts=document.createElement("div");acts.className="window-actions";acts.append(nyLink("Send a project enquiry","mailto:projects@trampillera.com?subject=NYONYA%20Participation"));nyBody.append(acts);return nyShowWindow()
  }
  if(m.query){
-  const search=document.createElement("div");search.className="window-search";const input=document.createElement("input");input.value=m.query;input.setAttribute("aria-label","Search regional directory");const btn=document.createElement("button");btn.textContent="SEARCH MAPS";btn.addEventListener("click",()=>window.open("https://www.google.com/maps/search/"+encodeURIComponent(input.value)," _blank","noopener"));search.append(input,btn);nyBody.append(search);
+  const search=document.createElement("div");search.className="window-search";const input=document.createElement("input");input.value=m.query;input.setAttribute("aria-label","Search regional directory");const btn=document.createElement("button");btn.textContent="SEARCH MAPS";btn.addEventListener("click",()=>window.open("https://www.google.com/maps/search/"+encodeURIComponent(input.value),"_blank","noopener"));search.append(input,btn);nyBody.append(search);
   const note=nySafeText("div","window-note","No NYONYA-owned verified business directory is connected yet. Use the map search as an external discovery handoff. Search results, operating status, licences, prices and ratings must be checked with the provider before relying on them.");
   nyBody.append(note);
   const grid=document.createElement("div");grid.className="window-grid";
