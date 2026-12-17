@@ -85,6 +85,15 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
   const pollIntervalMs = (Number.isFinite(requestedPollSeconds) ? Math.max(10, Math.min(300, requestedPollSeconds)) : 30) * 1000;
   const cache = new Map();
   const router = express.Router();
+  router.use((req, res, next) => {
+    if (req.method === "GET" || req.method === "OPTIONS") {
+      res.set("Access-Control-Allow-Origin", "*");
+      res.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+      res.set("Access-Control-Allow-Headers", "Accept");
+      if (req.method === "OPTIONS") return res.sendStatus(204);
+    }
+    next();
+  });
   let timer = null;
   let ltaTimer = null;
   let polling = false;
