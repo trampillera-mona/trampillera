@@ -83,6 +83,19 @@
   <div id="newsState" class="mono">NEWSWIRE READY</div><div id="newsFeed" class="news-grid"><div class="empty-slot">Select a region or refresh to load headlines.</div></div>
  </section>
 
+<section class="panel hide" id="radarView">
+ <div class="panel-head"><div><h2>GLOBAL GEO-RADAR · OPEN DATA</h2><p>Live public-source layers. Positions are provider-reported and are not certified surveillance data.</p></div><button class="btn primary" id="radarRefresh" type="button">REFRESH ALL SOURCES</button></div>
+ <div class="tracking-toolbar"><label><input id="radarQuakes" type="checkbox" checked> EARTHQUAKES</label><label><input id="radarFlights" type="checkbox" checked> AIRCRAFT</label><label><input id="radarIss" type="checkbox" checked> ISS ORBITAL POSITION</label><span class="mono" id="radarUpdated">WAITING FOR DATA</span></div>
+ <div class="map-wrap" style="height:430px"><canvas id="radarCanvas" aria-label="Global open-data geospatial radar" style="width:100%;height:100%;display:block"></canvas></div>
+ <div class="layers" style="margin-top:12px">
+  <article class="layer"><b>USGS · Earthquakes M2.5+</b><strong class="connector-state" id="radarQuakeState">PENDING</strong><p>Global earthquake events from the USGS public GeoJSON feed · rolling 24-hour window.</p></article>
+  <article class="layer"><b>OPENSKY · Aircraft</b><strong class="connector-state" id="radarAirState">PENDING</strong><p>Aircraft state vectors through the existing RAVEN’S EYE server connector; provider limits apply.</p></article>
+  <article class="layer"><b>ISS · Orbital position</b><strong class="connector-state" id="radarIssState">PENDING</strong><p>Public ISS latitude/longitude position service. Not a satellite imagery feed.</p></article>
+  <article class="layer"><b>OPEN-METEO · Melaka</b><strong class="connector-state" id="radarWeatherState">PENDING</strong><p id="radarWeather">Weather observation and forecast API · Melaka reference point.</p></article>
+ </div>
+ <div class="notice">The radar uses a global equirectangular plotting surface, not a detailed basemap. Aircraft, earthquake, ISS and weather layers are separate public data sources. A failed upstream request is shown as UNAVAILABLE, never as zero activity.</div>
+</section>
+
 <section class="panel hide" id="mapView">
  <div class="panel-head"><div><h2>GEOSPATIAL CAMERA ATLAS</h2><p>Map markers appear only when a source has verified latitude and longitude metadata.</p></div><span class="mono" id="mapCount">0 GEOLOCATED CAMERAS</span></div>
  <div class="map-wrap" id="map"></div>
@@ -161,7 +174,7 @@
  "use strict";
  const API="/api/live-camera-aggregator";
  const $=id=>document.getElementById(id);
- const views={wall:"wallView",map:"mapView",globe:"globeView",transport:"transportView",air:"airView",environment:"environmentView"};
+ const views={wall:"wallView",map:"mapView",globe:"globeView",transport:"transportView",air:"airView",environment:"environmentView",radar:"radarView"};
  let cameras=[], map=null, mapMarkers=[], currentView="wall";
  let localCameras=loadLocalRegistry(), slowTimer=null, slowList=[], slowIndex=0, activeHls=null;
  const NEWS_API="/api/raven-eye/news";
@@ -391,4 +404,5 @@
  clock();setInterval(clock,1000);load();setInterval(load,30000);loadBundledRegistry();loadNews();setInterval(loadNews,300000);loadConnectorStatus();renderWall();
 })();
 </script>
+<script src="/raven-eye/radar.js" defer></script>
 </body></html>
