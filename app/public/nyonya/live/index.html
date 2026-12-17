@@ -140,6 +140,25 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 .ny-live-slider input{width:100%;accent-color:var(--gold)}
 .ny-live-slider-ends{display:flex;justify-content:space-between;color:var(--muted);font:8px ui-monospace,monospace}
 
+
+/* 100-position NYONYA wall: five columns on desktop, three on compact screens. */
+#nyLiveResults{
+ display:grid !important;
+ grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+ grid-auto-flow:row !important;
+ max-height:none !important;
+ height:auto !important;
+ overflow:visible !important;
+ align-content:start !important;
+}
+#nyLiveResults>.ny-live-camera,#nyLiveResults>.ny-live-reserved-slot{min-width:0 !important}
+#nyLiveResults .ny-live-player{min-height:0 !important;aspect-ratio:16/9}
+@media(max-width:900px){
+ #nyLiveResults{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:7px !important}
+}
+@media(max-width:600px){
+ #nyLiveResults{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:5px !important;padding:2px !important}
+}
 </style>
 </head>
 <body>
@@ -167,18 +186,18 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
  <div class="wrap">
   <div class="ny-live-heading"><div><div class="eyebrow">NYONYA LIVE · PUBLIC CAMERA INDEX</div><h2>Malaysia, live.</h2><p>An official-source camera wall for Malaysia. Each window uses a municipal, government or venue-operated portal; direct feeds are marked separately only after the operator endpoint and display rights are verified.</p></div></div>
   <div class="ny-live-search-panel">
-   <div class="ny-live-search-title"><div><span class="small">NATIONAL CAMERA MULTIPLEXER</span><h3>Independent source tiles · 30-position camera wall</h3></div><span class="ny-live-scope">MALAYSIA · OFFICIAL SOURCES</span></div>
+   <div class="ny-live-search-title"><div><span class="small">NATIONAL CAMERA MULTIPLEXER</span><h3>Independent source tiles · 100-position camera wall</h3></div><span class="ny-live-scope">MALAYSIA · OFFICIAL SOURCES</span></div>
    <div class="ny-live-controls">
     <label class="ny-live-query"><span>SEARCH CAMERA / LOCATION / OPERATOR</span><input id="nyLiveQuery" type="search" placeholder="Kuala Lumpur, Melaka, highway, venue…" autocomplete="off"></label>
     <label><span>STATE / TERRITORY</span><select id="nyLiveState"><option value="">All Malaysia</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Kuala Lumpur</option><option>Putrajaya</option><option>Labuan</option></select></label>
     <label><span>SOURCE TYPE</span><select id="nyLiveType"><option value="all">All source types</option><option value="public">Official public portals</option><option value="wildlife">Wildlife</option><option value="video">Video links</option><option value="directory">Camera directories</option><option value="nature">Nature & weather</option><option value="maritime">Ports & AIS</option></select></label>
    </div>
    <div class="ny-live-toolbar"><div class="ny-live-toolbar-actions"><button type="button" id="nyLivePause" class="ny-live-tool">Ⅱ PAUSE WALL</button><button type="button" id="nyLiveRefresh" class="ny-live-tool">↻ CHECK STATUS</button></div><label class="ny-live-interval">WALL REFRESH <select id="nyLiveInterval"><option value="15">15 SEC</option><option value="30" selected>30 SEC</option><option value="60">60 SEC</option><option value="120">2 MIN</option></select></label></div>
-   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3 COLUMNS × 10 ROWS · 30 WINDOWS PER VIEW · VERTICAL SCROLL</span></div>
+   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>5 COLUMNS × 20 ROWS · 100 WINDOWS · VERTICAL SCROLL</span></div>
    <div class="ny-live-multiplexer" id="nyLiveResults" aria-live="polite"></div>
    <div class="ny-live-empty" id="nyLiveEmpty" hidden>No approved source matches these filters. Commercial listings appear only after owner authorisation and privacy/security checks.</div>
    <div class="ny-live-slider"><label for="nyLiveSlider">CAMERA WALL <span id="nyLiveSlideLabel">ALL WINDOWS</span></label><input id="nyLiveSlider" type="range" min="0" max="0" step="1" value="0"><div class="ny-live-slider-ends"><span>SCROLL DOWN</span><span>30 SOURCE POSITIONS</span></div></div>
-   <div class="ny-live-bottom"><span>INDEPENDENT SOURCE TILES · 3 COLUMNS × 10 ROWS</span><span>VERTICAL SCROLL ↓</span></div>
+   <div class="ny-live-bottom"><span>INDEPENDENT SOURCE TILES · 5 COLUMNS × 20 ROWS</span><span>VERTICAL SCROLL ↓</span></div>
    <div class="ny-live-footnote">NYONYA CAMERA GATEWAY is installed in portal-only mode. No direct image endpoint has yet passed permission and technical verification, so no camera is labelled LIVE. Cards do not load third-party pages in the grid; the selected official portal opens only inside the NYONYA viewer. Authorised direct image sources can later be added through server configuration.</div>
   </div>
  </div>
@@ -242,22 +261,23 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 (()=>{const root=document.getElementById('malaysia-live');if(!root)return;
 const records=[
 {id:"klccc",type:"public",state:"Kuala Lumpur",city:"Kuala Lumpur",name:"KLCCC · DBKL CCTV",url:"https://klccc.dbkl.gov.my/cctv-images/",lat:3.1390,lon:101.6869,desc:"Official Kuala Lumpur City Hall CCTV image portal. Individual cameras may be live, offline or not broadcasting.",provider:"DBKL / KLCCC"},
+{id:"llm",type:"public",state:"All Malaysia",city:"Malaysia highways",name:"LLM · Highway CCTV",url:"https://www.llm.gov.my/awam/traffic",lat:3.1390,lon:101.6869,desc:"Malaysian Highway Authority traffic and CCTV portal. Maintenance notices have been reported on its public CCTV display.",provider:"Lembaga Lebuhraya Malaysia"},
+{id:"jalanow",type:"directory",state:"All Malaysia",city:"Malaysia highways",name:"Jalanow · Highway Camera Directory",url:"https://www.jalanow.com/malaysia-highways-live-traffic-cameras.htm",lat:3.1390,lon:101.6869,desc:"Third-party highway camera directory. Individual image freshness and upstream operators require separate checks.",provider:"Jalanow",sourceStatus:"DIRECTORY · NOT A FEED"},
+{id:"zoo",type:"wildlife",state:"Selangor",city:"Kuala Lumpur area",name:"Zoo Negara · Wildlife Camera",url:"https://www.zoonegara.my/wildlife-encounter/live-camera",lat:3.2100,lon:101.7580,desc:"Official Zoo Negara wildlife camera page. Stream availability and embedding vary.",provider:"Zoo Negara",sourceStatus:"WILDLIFE PORTAL"},
+{id:"ais",type:"maritime",state:"Melaka",city:"Strait of Malacca",name:"Malacca Strait AIS & Port Watch",url:"https://www.marinetraffic.com/",lat:2.1896,lon:102.2501,desc:"AIS vessel positions and maritime information for the Strait of Malacca. This is a tracking map, not a CCTV camera or video feed.",provider:"MarineTraffic",sourceStatus:"AIS / MAP · NOT A CAMERA"},
+{id:"trampillera-melaka",type:"public",state:"Melaka",city:"Melaka",name:"Malaysia Malacca Regional Webcam Service by TRAMPILLERA MEDIA(живой поток)",url:"https://trampillera.com/",lat:2.1896,lon:102.2501,desc:"TRAMPILLERA MEDIA regional webcam portal for Melaka, Malaysia. Portal entry only; no direct public camera stream has been configured or verified yet.",provider:"TRAMPILLERA MEDIA",sourceStatus:"TRAMPILLERA PORTAL · STREAM PENDING"},
 {id:"putrajaya",type:"public",state:"Putrajaya",city:"Putrajaya",name:"Putrajaya CityView",url:"https://cityview.ppj.gov.my/",lat:2.9264,lon:101.6964,desc:"Official Putrajaya CityView with precinct-based CCTV snapshots and traffic views.",provider:"Perbadanan Putrajaya"},
 {id:"mbmb",type:"public",state:"Melaka",city:"Melaka",name:"MBMB i-Trafik",url:"https://itrafik.mbmb.gov.my/",lat:2.1896,lon:102.2501,desc:"Official Melaka city traffic information service. Public camera access and embed availability must be confirmed by MBMB.",provider:"MBMB"},
-{id:"llm",type:"public",state:"All Malaysia",city:"Malaysia highways",name:"LLM · Highway CCTV",url:"https://www.llm.gov.my/awam/traffic",lat:3.1390,lon:101.6869,desc:"Malaysian Highway Authority traffic and CCTV portal. Maintenance notices have been reported on its public CCTV display.",provider:"Lembaga Lebuhraya Malaysia"},
-{id:"zoo",type:"wildlife",state:"Selangor",city:"Kuala Lumpur area",name:"Zoo Negara · Wildlife Camera",url:"https://www.zoonegara.my/wildlife-encounter/live-camera",lat:3.2100,lon:101.7580,desc:"Official Zoo Negara wildlife camera page. Stream availability and embedding vary.",provider:"Zoo Negara",sourceStatus:"WILDLIFE PORTAL"},
 {id:"kl-skyline",type:"video",state:"Kuala Lumpur",city:"Kuala Lumpur skyline",name:"KL Skyline Live · YouTube",url:"https://www.youtube.com/@KLSkylineLive",lat:3.1390,lon:101.6869,desc:"YouTube channel supplied as a city-view discovery source. A current continuous live broadcast is not independently verified.",provider:"KL Skyline Live",sourceStatus:"VIDEO LINK · NOT LIVE VERIFIED"},
 {id:"zoo-sunbear",type:"video",state:"Selangor",city:"Zoo Negara · Ampang",name:"Malayan Sun Bear · Video example",url:"https://www.youtube.com/watch?v=QmdQTrqiSUQ",embedUrl:"https://www.youtube-nocookie.com/embed/QmdQTrqiSUQ",lat:3.2100,lon:101.7580,desc:"Supplied YouTube video example associated with the sun bear camera topic; not evidence of a continuous live feed.",provider:"Zoo Negara / YouTube",sourceStatus:"VIDEO EXAMPLE · NOT LIVE"},
-{id:"jalanow",type:"directory",state:"All Malaysia",city:"Malaysia highways",name:"Jalanow · Highway Camera Directory",url:"https://www.jalanow.com/malaysia-highways-live-traffic-cameras.htm",lat:3.1390,lon:101.6869,desc:"Third-party highway camera directory. Individual image freshness and upstream operators require separate checks.",provider:"Jalanow",sourceStatus:"DIRECTORY · NOT A FEED"},
 {id:"argos-atlas",type:"directory",state:"All Malaysia",city:"Malaysia",name:"Argos Atlas · Malaysia Cameras",url:"https://argosatlas.com/en/cameras/malaysia/",lat:3.1390,lon:101.6869,desc:"Third-party geographic camera directory. Listings are discovery leads, not verified feeds.",provider:"Argos Atlas",sourceStatus:"DIRECTORY · NOT A FEED"},
 {id:"openwebcamdb",type:"directory",state:"All Malaysia",city:"Malaysia",name:"OpenWebcamDB · Malaysia",url:"https://openwebcamdb.com/countries/malaysia",lat:3.1390,lon:101.6869,desc:"General webcam catalogue; operator, location and availability must be checked per entry.",provider:"OpenWebcamDB",sourceStatus:"DIRECTORY · NOT A FEED"},
 {id:"worldcam",type:"directory",state:"All Malaysia",city:"Malaysia",name:"WorldCam · Malaysia",url:"https://worldcam.eu/webcams/asia/malaysia",lat:3.1390,lon:101.6869,desc:"Regional webcam directory; entries are not treated as active until individually checked.",provider:"WorldCam",sourceStatus:"DIRECTORY · NOT A FEED"},
 {id:"webcamera24",type:"directory",state:"All Malaysia",city:"Malaysia",name:"Webcamera24 · Malaysia",url:"https://webcamera24.com/countries/malaysia/",lat:3.1390,lon:101.6869,desc:"Webcam discovery catalogue with varying operators and refresh behaviour.",provider:"Webcamera24",sourceStatus:"DIRECTORY · NOT A FEED"},
 {id:"windy",type:"nature",state:"All Malaysia",city:"Malaysia · coast & weather",name:"Windy · Weather & Webcams",url:"https://www.windy.com/",lat:3.1390,lon:101.6869,desc:"Weather map and nearby webcam discovery. Not a single Malaysia camera feed.",provider:"Windy",sourceStatus:"WEATHER / CAMERA MAP"},
-{id:"marinetraffic",type:"maritime",state:"All Malaysia",city:"Port Klang · Malaysia ports",name:"MarineTraffic · Vessel Tracking",url:"https://www.marinetraffic.com/",lat:3.0000,lon:101.4000,desc:"AIS vessel positions and maritime information. Not a port CCTV camera.",provider:"MarineTraffic",sourceStatus:"AIS / MAP"},
 {id:"vesselfinder",type:"maritime",state:"All Malaysia",city:"Malaysia ports",name:"VesselFinder · Vessel Tracking",url:"https://www.vesselfinder.com/",lat:3.0000,lon:101.4000,desc:"AIS-based vessel tracking and port discovery. Not a video stream.",provider:"VesselFinder",sourceStatus:"AIS / MAP"},
 {id:"myshiptracking",type:"maritime",state:"All Malaysia",city:"Malaysia ports",name:"MyShipTracking · Vessel Map",url:"https://www.myshiptracking.com/",lat:3.0000,lon:101.4000,desc:"AIS vessel map and maritime data. Not a video stream.",provider:"MyShipTracking",sourceStatus:"AIS / MAP"}
-];
+];;
 const q=document.getElementById('nyLiveQuery'),s=document.getElementById('nyLiveState'),t=document.getElementById('nyLiveType'),list=document.getElementById('nyLiveResults'),empty=document.getElementById('nyLiveEmpty'),count=document.getElementById('nyLiveCount');
 const modal=document.getElementById('nyLiveModal'),modalMedia=document.getElementById('nyLiveModalMedia');
 const gatewayById=new Map(),tiles=new Map();let paused=false,refreshTimer=null,focusedId=null,filtered=records,llmCatalogSummary="LLM GIS catalogue loading…";
@@ -268,8 +288,9 @@ function portalState(r){if(r.catalogueOnly)return {feedStatus:"CATALOGUE ONLY",g
 function updateSlider(){const slider=document.getElementById('nyLiveSlider'),label=document.getElementById('nyLiveSlideLabel');if(slider)slider.disabled=true;if(label)label.textContent='ALL WINDOWS';}
 function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,type=t.value;
 filtered=records.filter(r=>(type==='all'||r.type===type)&&(!state||r.state===state||r.state==='All Malaysia')&&(!query||(r.name+' '+r.city+' '+r.state+' '+r.provider+' '+r.desc).toLowerCase().includes(query)));
+const visibleCount=Math.min(filtered.length,100);
 list.replaceChildren();tiles.clear();
-filtered.forEach(r=>{
+filtered.slice(0,100).forEach(r=>{
  const status=portalState(r),card=document.createElement('article');card.className='ny-live-camera'+(focusedId===r.id?' is-focused':'');
  const player=document.createElement('div');player.className='ny-live-player';
  const top=document.createElement('div');top.className='ny-live-player-top';
@@ -288,8 +309,8 @@ filtered.forEach(r=>{
  const button=document.createElement('button');button.type='button';button.className='ny-live-expand';button.textContent='OPEN PLAYER + MAP ⛶';button.addEventListener('click',e=>{e.stopPropagation();openCamera(r.id);});
  const sourceLink=document.createElement('a');sourceLink.className='ny-live-expand';sourceLink.href=r.url;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='OPEN THIS SOURCE ↗';sourceLink.addEventListener('click',e=>e.stopPropagation());info.append(h,p,meta,button,sourceLink);card.append(player,info);card.addEventListener('click',()=>openCamera(r.id));list.append(card);tiles.set(r.id,{img,status});
 });
-if(!query&&!state&&type==='all'&&filtered.length<30){
- for(let slot=filtered.length+1;slot<=30;slot++){
+if(!query&&!state&&type==='all'&&visibleCount<100){
+ for(let slot=visibleCount+1;slot<=100;slot++){
   const placeholder=document.createElement('article');placeholder.className='ny-live-camera ny-live-reserved-slot';placeholder.setAttribute('aria-label','Reserved camera source slot '+slot);
   const panel=document.createElement('div');panel.className='ny-live-player-placeholder';
   const glyph=document.createElement('span');glyph.className='ny-live-screen-icon';glyph.textContent='＋';
@@ -298,7 +319,7 @@ if(!query&&!state&&type==='all'&&filtered.length<30){
   panel.append(glyph,title,note);placeholder.append(panel);list.append(placeholder);
  }
 }
-count.textContent=filtered.length+' entries shown · '+records.filter(r=>!r.catalogueOnly).length+' official portals · '+records.filter(r=>r.catalogueOnly).length+' LLM GIS records · '+[...gatewayById.values()].filter(x=>x.feedStatus==='PUBLIC IMAGE').length+' authorised image feeds · '+llmCatalogSummary;
+count.textContent=visibleCount+' source tiles shown (100-position wall) · '+filtered.length+' matching records · '+records.filter(r=>!r.catalogueOnly).length+' public source records · '+records.filter(r=>r.catalogueOnly).length+' LLM GIS records · '+[...gatewayById.values()].filter(x=>x.feedStatus==='PUBLIC IMAGE').length+' authorised image feeds · '+llmCatalogSummary;
 empty.hidden=filtered.length>0;list.hidden=filtered.length===0;updateSlider();
 }
 async function loadGateway(){try{const response=await fetch('/api/nyonya/cameras/status',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();gatewayById.clear();(data.portals||[]).forEach(item=>gatewayById.set(item.id,item));render();}catch(error){count.textContent=records.length+' official portals · gateway status unavailable';}}
