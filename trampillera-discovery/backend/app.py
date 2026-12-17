@@ -38,14 +38,33 @@ def probe_http(url):
     req=Request(url,headers={"User-Agent":"TRAMPILLERA-MEDIA-Local-Discovery/1.0"})
     try:
         with urlopen(req,timeout=5) as response:
-            status=getattr(response,"status",200); ctype=response.headers.get("Content-Type","").lower(); body=response.read(8192)
+            status=getattr(response,"status",200); ctype=response.headers.get("Content-Type","").lower()
+            body=response.read(256*1024); final_url=response.geturl()
             if status<200 or status>=300: return "OFFLINE",f"HTTP status {status}"
             if url.lower().split("?")[0].endswith(".m3u8"):
-                if "#EXTM3U" in body.decode("utf-8","replace"): return "LIVE","Valid HLS playlist returned; segment playback still needs browser confirmation."
-                return "TESTING","HTTP responded, but no valid HLS playlist was found."
-            if ctype.startswith("image/") or url.lower().split("?")[0].endswith((".jpg",".jpeg",".png",".webp")): return "PUBLIC IMAGE","Image endpoint returned content; freshness must be reviewed."
+                playlist=body.decode("utf-8","replace")
+                if "#EXTM3U" not in playlist: return "TESTING","HTTP responded, but no valid HLS playlist was found."
+                # For a master playlist, resolve one child media playlist before checking a segment.
+                candidates=[line.strip() for line in playlist.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+                if not candidates: return "TESTING","HLS playlist has no media or variant URI to verify."
+                target=__import__("urllib.parse",fromlist=["urljoin"]).urljoin(final_url,candidates[0])
+                with urlopen(Request(target,headers={"User-Agent":"TRAMPILLERA-MEDIA-Local-Discovery/1.0"}),timeout=5) as child:
+                    child_body=child.read(256*1024); child_url=child.geturl()
+                    if "#EXTM3U" in child_body.decode("utf-8","replace"):
+                        lines=[line.strip() for line in child_body.decode("utf-8","replace").splitlines() if line.strip() and not line.lstrip().startswith("#")]
+                        if not lines: return "TESTING","Variant playlist returned but contains no media segment."
+                        target=__import__("urllib.parse",fromlist=["urljoin"]).urljoin(child_url,lines[0])
+                with urlopen(Request(target,headers={"User-Agent":"TRAMPILLERA-MEDIA-Local-Discovery/1.0"}),timeout=6) as segment:
+                    sample=segment.read(4096)
+                    if segment.status<200 or segment.status>=300 or not sample:
+                        return "TESTING","Playlist returned, but the first media segment did not verify."
+                return "LIVE","HLS playlist and first media segment both returned successfully."
+            if ctype.startswith("image/") or url.lower().split("?")[0].endswith((".jpg",".jpeg",".png",".webp")):
+                if body: return "PUBLIC IMAGE","Image endpoint returned content; freshness must be reviewed."
+                return "TESTING","Image endpoint returned an empty response."
             return "OFFICIAL PORTAL",f"HTTP {status} response; not proof of a camera stream."
-    except (HTTPError,URLError,TimeoutError,OSError,ValueError) as exc: return "OFFLINE",f"Connection failed: {type(exc).__name__}"
+    except (HTTPError,URLError,TimeoutError,OSError,ValueError) as exc:
+        return "OFFLINE",f"Connection failed: {type(exc).__name__}"
 def verify(item):
     parsed=urlparse(item.get("url",""))
     if parsed.scheme in {"http","https"}: status,note=probe_http(item["url"])
