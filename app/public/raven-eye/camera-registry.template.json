@@ -1,0 +1,223 @@
+{
+  "schema": "raven-eye-camera-registry",
+  "version": 1,
+  "description": "Portable global camera registry template. Catalogue entries are discovery portals, not direct camera streams. Only verified camera records belong in cameras[].",
+  "exportedAt": null,
+  "regions": [
+    {
+      "id": "SOUTHEAST_ASIA",
+      "name": "Southeast Asia",
+      "countries": [
+        "Malaysia",
+        "Singapore",
+        "Indonesia",
+        "Philippines",
+        "Thailand",
+        "Vietnam",
+        "Brunei",
+        "Cambodia",
+        "Laos",
+        "Myanmar"
+      ],
+      "discoverySources": [
+        {
+          "id": "sg-lta",
+          "name": "Singapore LTA Traffic Images API",
+          "country": "Singapore",
+          "kind": "api",
+          "status": "CONNECTED_BY_SERVER",
+          "endpoint": "https://api.data.gov.sg/v1/transport/traffic-images",
+          "docs": "https://data.gov.sg/collections/354/datasets/d_6cdb6b405b25aaaacbaf7689bcc6fae0/view"
+        },
+        {
+          "id": "klccc",
+          "name": "Kuala Lumpur Command & Control Centre CCTV",
+          "country": "Malaysia",
+          "kind": "official-viewer",
+          "status": "PORTAL_VERIFIED_DIRECT_FEEDS_NOT_IMPORTED",
+          "url": "https://klccc.dbkl.gov.my/"
+        },
+        {
+          "id": "mbjb-itraffik",
+          "name": "Johor Bahru iTrafik",
+          "country": "Malaysia",
+          "kind": "official-portal",
+          "status": "DISCOVERY_ONLY",
+          "url": "https://itrafik.mbjb.gov.my/"
+        },
+        {
+          "id": "llm-cctv",
+          "name": "Malaysia Highway Authority CCTV",
+          "country": "Malaysia",
+          "kind": "official-viewer",
+          "status": "MAINTENANCE_NOTICE_REPORTED",
+          "url": "https://www.llm.gov.my/awam/cctv1"
+        },
+        {
+          "id": "argos-malaysia",
+          "name": "ARGOS ATLAS Malaysia",
+          "country": "Malaysia",
+          "kind": "discovery-catalog",
+          "status": "CATALOG_ONLY",
+          "url": "https://www.argosatlas.com/en/cameras/malaysia/"
+        },
+        {
+          "id": "godsview-malaysia",
+          "name": "GodsView AI Malaysia",
+          "country": "Malaysia",
+          "kind": "discovery-catalog",
+          "status": "CATALOG_ONLY",
+          "url": "https://godsviewai.com/live-cameras/in/malaysia"
+        }
+      ]
+    },
+    {
+      "id": "ASIA",
+      "name": "Asia",
+      "countries": [
+        "Japan",
+        "South Korea",
+        "China",
+        "Taiwan",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Sri Lanka",
+        "Nepal",
+        "Hong Kong"
+      ],
+      "discoverySources": []
+    },
+    {
+      "id": "NORTH_AMERICA",
+      "name": "North America",
+      "countries": [
+        "United States",
+        "Canada",
+        "Mexico"
+      ],
+      "discoverySources": [
+        {
+          "id": "us-511",
+          "name": "US State 511 traffic camera portals",
+          "kind": "government-portal-directory",
+          "status": "REGIONAL_PORTALS_REQUIRE_STATE_SELECTION",
+          "url": "https://www.511.org/"
+        }
+      ]
+    },
+    {
+      "id": "EUROPE",
+      "name": "Europe",
+      "countries": [
+        "United Kingdom",
+        "Ireland",
+        "France",
+        "Germany",
+        "Netherlands",
+        "Belgium",
+        "Luxembourg",
+        "Spain",
+        "Portugal",
+        "Italy",
+        "Switzerland",
+        "Austria",
+        "Poland",
+        "Nordic countries"
+      ],
+      "discoverySources": []
+    },
+    {
+      "id": "RUSSIA",
+      "name": "Russia",
+      "countries": [
+        "Russia"
+      ],
+      "discoverySources": []
+    },
+    {
+      "id": "AUSTRALIA_OCEANIA",
+      "name": "Australia & Oceania",
+      "countries": [
+        "Australia",
+        "New Zealand"
+      ],
+      "discoverySources": [
+        {
+          "id": "nsw-livetraffic-cameras",
+          "name": "Transport for NSW Live Traffic camera GeoJSON",
+          "kind": "open-data-feed",
+          "status": "DOCUMENTED_ENDPOINT_HTTP_NEEDS_HTTPS_REVIEW",
+          "endpoint": "http://data.livetraffic.com/cameras/traffic-cam.json",
+          "docs": "https://opendata.transport.nsw.gov.au/"
+        }
+      ]
+    },
+    {
+      "id": "AFRICA",
+      "name": "Africa",
+      "countries": [
+        "South Africa",
+        "Nigeria",
+        "Kenya",
+        "Egypt",
+        "Morocco",
+        "Ghana",
+        "Tanzania",
+        "Uganda"
+      ],
+      "discoverySources": []
+    }
+  ],
+  "providers": [
+    {
+      "id": "singapore-lta",
+      "name": "Singapore LTA Traffic Images",
+      "type": "json-api",
+      "endpoint": "https://api.data.gov.sg/v1/transport/traffic-images",
+      "refreshSeconds": 60,
+      "status": "CONNECTED_BY_SERVER",
+      "fields": [
+        "camera_id",
+        "image",
+        "timestamp",
+        "location.latitude",
+        "location.longitude"
+      ]
+    },
+    {
+      "id": "google-news-rss",
+      "name": "Google News RSS regional editions",
+      "type": "rss-aggregator",
+      "endpoint": "/api/raven-eye/news?region=SEA",
+      "regions": [
+        "WORLD",
+        "SEA",
+        "US",
+        "ASIA",
+        "EUROPE",
+        "RUSSIA",
+        "AUSTRALIA",
+        "AFRICA"
+      ],
+      "status": "CONNECTED_BY_SERVER"
+    }
+  ],
+  "cameras": [],
+  "cameraSchema": {
+    "id": "unique-lowercase-id",
+    "name": "Human-readable camera name",
+    "region": "SOUTHEAST_ASIA",
+    "country": "Malaysia",
+    "district": "City or district",
+    "latitude": 0,
+    "longitude": 0,
+    "source": "Camera operator / publisher",
+    "sourceUrl": "https://official-source.example/",
+    "kind": "direct-image",
+    "imageUrl": "https://public-host.example/camera.jpg",
+    "videoUrl": null,
+    "rights": "Confirm reuse and embedding terms before publication",
+    "status": "UNVERIFIED"
+  }
+}
