@@ -33,12 +33,14 @@ import { createUtcChControlService } from "./utc-ch-control-service.js";
 import { createTimeEventAuthority } from "./time-event-authority.js";
 import { createCameraGateway } from "./nyonya-camera-gateway.js";
 import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
+import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
 const app = express();
 const cameraGateway = createCameraGateway({ express });
 const liveCameraAggregator = createLiveCameraAggregator({ express });
+const ravenEyeNewsRouter = createRavenEyeNewsRouter({ express });
 const PORT = Number(process.env.PORT || 3000);
 const NODE_ENV = process.env.NODE_ENV || "development";
 const APP_STARTED_AT = new Date();
@@ -2496,6 +2498,7 @@ app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"publ
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
+app.use("/api/raven-eye/news", ravenEyeNewsRouter);
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
