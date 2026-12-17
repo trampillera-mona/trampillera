@@ -56,11 +56,11 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
     <label><span>STATE / TERRITORY</span><select id="nyLiveState"><option value="">All Malaysia</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Kuala Lumpur</option><option>Putrajaya</option><option>Labuan</option></select></label>
     <label><span>SOURCE TYPE</span><select id="nyLiveType"><option value="all">All source types</option><option value="public">Official public portals</option><option value="wildlife">Official wildlife cameras</option></select></label>
    </div>
-   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official camera portals</span><span>3-COLUMN NATIVE PLAYER WALL</span></div>
+   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3-COLUMN CAMERA DIRECTORY · NYONYA VIEWER</span></div>
    <div class="ny-live-multiplexer" id="nyLiveResults" aria-live="polite"></div>
    <div class="ny-live-empty" id="nyLiveEmpty" hidden>No approved source matches these filters. Commercial listings appear only after owner authorisation and privacy/security checks.</div>
    <div class="ny-live-bottom"><span>OFFICIAL SOURCE WINDOWS · VERTICAL SCROLL</span><span>VERTICAL SCROLL ↓</span></div>
-   <div class="ny-live-footnote">Each card opens the public camera index or provider directory. These indexes report active public image points; NYONYA has not independently verified all 30 refresh timestamps or obtained permission to mirror imagery. Most are still-image feeds, not continuous video. Commercial camera feeds remain unpublished until owner authorisation and privacy/security checks are approved.</div>
+   <div class="ny-live-footnote">NYONYA CAMERA GATEWAY is installed in portal-only mode. No direct image endpoint has yet passed permission and technical verification, so no camera is labelled LIVE. Cards do not load third-party pages in the grid; the selected official portal opens only inside the NYONYA viewer. Authorised direct image sources can later be added through server configuration.</div>
   </div>
  </div>
  <div class="ny-live-modal" id="nyLiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Camera player and location map"><div class="ny-live-modal-head"><div><span class="small">NYONYA LIVE · MULTIPLEXER</span><h3 id="nyLiveModalTitle">Camera source</h3></div><div class="ny-live-modal-actions"><button type="button" id="nyLiveFullscreen">FULL SCREEN ⛶</button><button type="button" id="nyLiveClose" aria-label="Close player">CLOSE ✕</button></div></div><div class="ny-live-modal-grid"><div class="ny-live-modal-player"><div class="ny-live-modal-status" id="nyLiveModalStatus">OFFICIAL EXTERNAL SOURCE · EMBED AVAILABILITY VARIES</div><iframe id="nyLiveFrame" title="Official camera source portal" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="ny-live-frame-fallback">If the authority does not allow its portal to be embedded, <a id="nyLiveExternal" href="#" target="_blank" rel="noopener noreferrer">open the official source in a new tab ↗</a>.</div></div><div class="ny-live-modal-map"><div class="ny-live-map-heading">SERVICE AREA MAP · APPROXIMATE CITY CENTRE</div><iframe id="nyLiveMap" title="Map for selected camera location" loading="lazy"></iframe><a id="nyLiveDirections" class="ny-live-map-route" href="#" target="_blank" rel="noopener noreferrer">DIRECTIONS TO THIS LOCATION ↗</a></div></div></div>
@@ -117,6 +117,8 @@ const records=[
 ];
 const q=document.getElementById('nyLiveQuery'),s=document.getElementById('nyLiveState'),t=document.getElementById('nyLiveType'),list=document.getElementById('nyLiveResults'),empty=document.getElementById('nyLiveEmpty'),count=document.getElementById('nyLiveCount');
 const modal=document.getElementById('nyLiveModal'),frame=document.getElementById('nyLiveFrame'),map=document.getElementById('nyLiveMap');
+const gatewayById=new Map();
+async function loadGateway(){try{const response=await fetch('/api/nyonya/cameras/status',{cache:'no-store'});if(!response.ok)throw new Error('Gateway status unavailable');const data=await response.json();(data.portals||[]).forEach(item=>gatewayById.set(item.id,item));const live=data.activeImages||0;const configured=data.configuredFeeds||0;document.getElementById('nyLiveCount').textContent=records.length+' official source portals · '+live+' authorised image feeds · '+configured+' configured';render();}catch(error){document.getElementById('nyLiveCount').textContent=records.length+' official source portals · gateway status unavailable';}}
 function mapUrl(r){const d=.035;return 'https://www.openstreetmap.org/export/embed.html?bbox='+(r.lon-d)+'%2C'+(r.lat-d)+'%2C'+(r.lon+d)+'%2C'+(r.lat+d)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lon;}
 function routeUrl(r){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r.lat+','+r.lon)+'&travelmode=driving';}
 function openCamera(id){const r=records.find(x=>x.id===id);if(!r)return;
@@ -139,7 +141,11 @@ filtered.forEach(r=>{
  const top=document.createElement('div');top.className='ny-live-player-top';
  const st=document.createElement('span');st.className='ny-live-player-state';st.textContent='OFFICIAL SOURCE';
  const place=document.createElement('span');place.textContent=r.state.toUpperCase();top.append(st,place);
- const preview=document.createElement('iframe');preview.src=r.url;preview.title=r.name+' official portal preview';preview.loading='lazy';preview.referrerPolicy='strict-origin-when-cross-origin';preview.allowFullscreen=true;
+ const preview=document.createElement('div');preview.className='ny-live-player-placeholder';
+ const glyph=document.createElement('span');glyph.className='ny-live-screen-icon';glyph.textContent='◉';
+ const previewTitle=document.createElement('b');previewTitle.textContent=(gatewayById.get(r.id)?.feedStatus||'OFFICIAL PORTAL').replaceAll('_',' ');
+ const previewNote=document.createElement('small');previewNote.textContent=gatewayById.get(r.id)?.lastFrameAt?'Last image: '+new Date(gatewayById.get(r.id).lastFrameAt).toLocaleString():'No authorised direct image feed is configured yet.';
+ preview.append(glyph,previewTitle,previewNote);
  const info=document.createElement('div');info.className='ny-live-camera-info';
  const h=document.createElement('h4');h.textContent=r.name;
  const p=document.createElement('p');p.textContent=r.city+' · '+r.desc;
@@ -156,6 +162,7 @@ document.getElementById('nyLiveFullscreen').addEventListener('click',()=>{if(mod
 modal.addEventListener('click',e=>{if(e.target===modal)closeCamera();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCamera();});
 render();
+loadGateway();
 })();
 </script>
 </body></html>
