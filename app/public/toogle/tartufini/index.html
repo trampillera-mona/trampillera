@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071322">
+<meta name="description" content="Meet TARTUFINI, the TOOGLE knowledge companion — exploring context, connections and useful insights with JARVISER Core.">
+<title>TARTUFINI — TOOGLE Knowledge Companion</title>
+<style>
+:root{color-scheme:dark;--bg:#071322;--panel:#10233b;--panel2:#142d47;--line:#34516c;--cyan:#67e8f9;--gold:#f5c878;--violet:#b9a0ff;--muted:#b7c7d8;--white:#f6fbff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#284a5d 0,#101f34 35%,var(--bg) 72%);color:var(--white);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{font-size:13px;font-weight:900;letter-spacing:.15em;color:#f4fbff}.nav{display:flex;gap:18px;align-items:center;font-size:12px;font-weight:800}
+main{padding:46px 0 72px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:28px 0 46px}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:14px 0}.hero h1 span{color:var(--gold)}.lead{max-width:620px;color:var(--muted);font-size:18px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid #6b839b66;background:#10243b;border-radius:999px;padding:7px 12px;color:#dceaf7;font-size:11px;font-weight:800;letter-spacing:.05em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--cyan);border-radius:12px;padding:12px 17px;font-weight:850;font-size:13px;color:#061521;background:var(--cyan)}.btn.secondary{color:#e8f6ff;background:#10243b;border-color:#55718c}
+.stage{min-height:350px;border:1px solid #58718c88;border-radius:28px;background:radial-gradient(circle at 50% 42%,#25475b,#0c1b2e 70%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px #0006}
+.stage:before,.stage:after{content:"";position:absolute;border:1px solid #67e8f933;border-radius:50%;width:290px;height:290px}.stage:after{width:360px;height:360px}
+.orbit{position:absolute;width:430px;height:160px;border:1px solid #f5c87855;border-radius:50%;transform:rotate(-22deg)}
+.mascot{position:relative;z-index:1;width:190px;height:220px;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 18px 24px #0008)}
+.cap{width:166px;height:104px;border-radius:85px 85px 38px 38px;background:linear-gradient(145deg,#e8b96d,#9c5b32 68%,#704126);border:3px solid #f6d69a;position:relative;box-shadow:inset -12px -10px 0 #623b2d44}
+.cap:before{content:"";position:absolute;left:27px;top:19px;width:38px;height:15px;border-radius:50%;background:#fff5d1aa;transform:rotate(-28deg)}
+.face{width:126px;height:114px;margin-top:-12px;border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,#f0d5a0,#c28b53);border:3px solid #ffe2ae;position:relative}
+.eye{position:absolute;top:42px;width:11px;height:15px;border-radius:50%;background:#1b2631}.eye.left{left:35px}.eye.right{right:35px}
+.smile{position:absolute;left:51px;top:65px;width:24px;height:12px;border-bottom:3px solid #74452f;border-radius:50%}
+.cheek{position:absolute;top:61px;width:17px;height:9px;border-radius:50%;background:#e98d7b88}.cheek.left{left:18px}.cheek.right{right:18px}
+.spark{position:absolute;color:var(--gold);font-size:24px}.spark.one{top:55px;left:14%}.spark.two{right:13%;bottom:65px;color:var(--cyan)}
+.stage-label{position:absolute;bottom:20px;font-size:10px;letter-spacing:.2em;color:#c3d5e5;font-weight:900}
+.section-title{font-size:27px;letter-spacing:-.03em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(150deg,#142b43,#0c1c30);border:1px solid var(--line);border-radius:18px;padding:22px}.card .ico{font-size:25px}.card h3{margin:10px 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.demo{margin-top:42px;border:1px solid #4a6782;border-radius:22px;background:#0d2035;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.demo h2{margin:0 0 8px;font-size:24px}.demo p{margin:0;color:var(--muted);font-size:14px}
+textarea{width:100%;min-height:108px;resize:vertical;border:1px solid #4b6680;border-radius:13px;background:#071626;color:white;padding:13px;font:14px/1.5 inherit}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sample{border:1px solid #45617c;background:#122b43;color:#dff7ff;padding:7px 10px;border-radius:9px;font-size:11px;cursor:pointer}
+.notice{margin-top:12px;padding:11px 13px;border-left:3px solid var(--gold);background:#f5c87812;color:#e8d5b0;font-size:12px}
+.arch{margin-top:42px}.archline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}.node{border:1px solid var(--line);background:#10243a;border-radius:14px;padding:16px;text-align:center}.node strong{display:block;color:var(--cyan);font-size:13px}.node small{color:var(--muted);font-size:11px}.arrow{color:var(--gold);font-size:20px}
+footer{border-top:1px solid #ffffff1c;padding:22px 0 32px;color:#9fb2c6;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px;padding-top:20px}.stage{min-height:300px}.grid{grid-template-columns:1fr}.demo{grid-template-columns:1fr}.archline{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.nav{gap:10px}.nav a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/toogle/">TRAMPILLERA / TOOGLE</a><nav class="nav"><a href="/toogle/">TOOGLE HOME</a><a href="/toogle/dino/">TOOGLE DINO</a><a href="/toogle/catalog/">DIRECTORY</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">MEET THE KNOWLEDGE COMPANION</div><h1>TARTU<span>FINI</span></h1><p class="lead">Small Truffle. Big Intelligence. A curious companion for exploring context, connecting ideas and discovering the useful knowledge hidden inside a world of information.</p>
+<div class="pills"><span class="pill">TOOGLE · KNOWLEDGE COMPANION</span><span class="pill">JARVISER CORE · ORCHESTRATION</span><span class="pill">CONCEPT PROTOTYPE</span></div>
+<p style="color:#d9e8f5;font-size:14px">Where TOOGLE helps you discover information, TARTUFINI is designed to help you make sense of it.</p>
+<div class="actions"><a class="btn" href="/toogle/">EXPLORE TOOGLE</a><a class="btn secondary" href="/toogle/dino/">MEET TOOGLE DINO</a></div></div>
+<div class="stage" role="img" aria-label="Original CSS illustration of the TARTUFINI truffle-inspired character"><div class="orbit"></div><span class="spark one">✦</span><span class="spark two">✧</span><div class="mascot"><div class="cap"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="cheek left"></i><i class="cheek right"></i><i class="smile"></i></div></div><div class="stage-label">CURIOUS BY NATURE · BUILT FOR DISCOVERY</div></div>
+</section>
+<section><h2 class="section-title">A different kind of discovery</h2><p class="sub">TARTUFINI is the interpretation layer envisioned for the TOOGLE knowledge experience.</p>
+<div class="grid">
+<article class="card"><div class="ico">🔎</div><h3>Find the signal</h3><p>Turn broad questions into focused research directions and identify what information is still missing.</p></article>
+<article class="card"><div class="ico">🧩</div><h3>Connect the dots</h3><p>Bring related facts, sources and perspectives together while keeping their origin visible.</p></article>
+<article class="card"><div class="ico">💡</div><h3>Explain the context</h3><p>Make complex topics easier to understand with clear summaries, comparisons and follow-up questions.</p></article>
+</div></section>
+<section class="demo">
+<div><div class="eyebrow">THE TARTUFINI DESK</div><h2>What are we looking for today?</h2><p>Try a sample research prompt. This is an interface preview: it does not send data to an AI service or generate a live answer yet.</p><div class="notice"><strong>Connection status:</strong> JARVISER CORE integration is planned, not connected in this prototype. No simulated AI response is displayed.</div></div>
+<div><label for="prompt" style="display:block;font-size:12px;font-weight:800;margin-bottom:8px">YOUR RESEARCH QUESTION</label><textarea id="prompt" placeholder="Ask TARTUFINI to explore a topic, compare sources or explain an idea…"></textarea><div class="samples"><button class="sample" data-prompt="Explain the key ideas behind regional knowledge platforms.">Knowledge platforms</button><button class="sample" data-prompt="Compare three perspectives on sustainable tourism in Southeast Asia.">Regional research</button><button class="sample" data-prompt="Help me identify what evidence is needed to verify a business claim.">Source verification</button></div><p id="deskStatus" aria-live="polite" style="font-size:11px;color:#b9c9d9;margin:8px 0 0">Prompt composer preview · Not connected</p></div>
+</section>
+<section class="arch"><h2 class="section-title">Inside the TOOGLE ecosystem</h2><p class="sub">A proposed division of responsibilities — not a claim that all integrations are already operational.</p><div class="archline"><div class="node"><strong>TOOGLE</strong><small>Discovery · Search · Sources</small></div><div class="arrow">→</div><div class="node"><strong>TARTUFINI</strong><small>Context · Analysis · Explanation</small></div><div class="arrow">↔</div><div class="node"><strong>JARVISER CORE</strong><small>Orchestration · Governance</small></div></div></section>
+</main>
+<footer class="wrap"><span>TRAMPILLERA · TOOGLE · TARTUFINI</span><span>Independent concept prototype · No affiliation with or endorsement by external search or AI providers is implied.</span></footer>
+<script>
+(()=>{'use strict';const box=document.getElementById('prompt');document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{box.value=b.dataset.prompt;box.focus();document.getElementById('deskStatus').textContent='Sample prompt loaded into the composer · Not submitted';}));})();
+</script>
+</body></html>
