@@ -123,11 +123,11 @@ const records=[
 ];
 const q=document.getElementById('nyLiveQuery'),s=document.getElementById('nyLiveState'),t=document.getElementById('nyLiveType'),list=document.getElementById('nyLiveResults'),empty=document.getElementById('nyLiveEmpty'),count=document.getElementById('nyLiveCount');
 const modal=document.getElementById('nyLiveModal'),modalMedia=document.getElementById('nyLiveModalMedia');
-const gatewayById=new Map(),tiles=new Map();let paused=false,refreshTimer=null,focusedId=null;
-const statusLabel={NOT_VERIFIED:"OFFICIAL PORTAL",MAINTENANCE_NOTICE_REPORTED:"MAINTENANCE NOTICE", "PUBLIC IMAGE":"PUBLIC IMAGE · GATEWAY","SOURCE ERROR":"SOURCE ERROR","CHECK PENDING":"CHECK PENDING"};
+const gatewayById=new Map(),tiles=new Map();let paused=false,refreshTimer=null,focusedId=null,llmCatalogSummary="LLM GIS catalogue loading…";
+const statusLabel={NOT_VERIFIED:"OFFICIAL PORTAL",MAINTENANCE_NOTICE_REPORTED:"MAINTENANCE NOTICE", "PUBLIC IMAGE":"PUBLIC IMAGE · GATEWAY","SOURCE ERROR":"SOURCE ERROR","CHECK PENDING":"CHECK PENDING","CATALOGUE ONLY":"LLM CATALOGUE · NOT LIVE"};
 function mapUrl(r){const d=.035;return 'https://www.openstreetmap.org/export/embed.html?bbox='+(r.lon-d)+'%2C'+(r.lat-d)+'%2C'+(r.lon+d)+'%2C'+(r.lat+d)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lon;}
 function routeUrl(r){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r.lat+','+r.lon)+'&travelmode=driving';}
-function portalState(r){return gatewayById.get(r.id)||{feedStatus:r.id==='llm'?'MAINTENANCE_NOTICE_REPORTED':'NOT_VERIFIED',gatewayEnabled:false};}
+function portalState(r){if(r.catalogueOnly)return {feedStatus:"CATALOGUE ONLY",gatewayEnabled:false};return gatewayById.get(r.id)||{feedStatus:r.id==='llm'?'MAINTENANCE_NOTICE_REPORTED':'NOT_VERIFIED',gatewayEnabled:false};}
 function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,type=t.value;
 const filtered=records.filter(r=>(type==='all'||r.type===type)&&(!state||r.state===state||r.state==='All Malaysia')&&(!query||(r.name+' '+r.city+' '+r.state+' '+r.provider+' '+r.desc).toLowerCase().includes(query)));
 list.replaceChildren();tiles.clear();
@@ -139,8 +139,8 @@ filtered.forEach(r=>{
  const place=document.createElement('span');place.textContent=r.state.toUpperCase();top.append(st,place);
  const placeholder=document.createElement('div');placeholder.className='ny-live-player-placeholder';
  const glyph=document.createElement('span');glyph.className='ny-live-screen-icon';glyph.textContent=status.feedStatus==='PUBLIC IMAGE'?'◉':'⌁';
- const title=document.createElement('b');title.textContent=status.feedStatus==='PUBLIC IMAGE'?'NYONYA CAMERA GATEWAY':'OFFICIAL SOURCE';
- const note=document.createElement('small');note.textContent=status.lastFrameAt?'Last received: '+new Date(status.lastFrameAt).toLocaleString():(status.lastError?'Gateway check: '+status.lastError:'No authorised direct image endpoint configured.');
+ const title=document.createElement('b');title.textContent=status.feedStatus==='PUBLIC IMAGE'?'NYONYA CAMERA GATEWAY':r.catalogueOnly?'LLM GIS DIRECTORY · NOT LIVE':'OFFICIAL SOURCE';
+ const note=document.createElement('small');note.textContent=r.catalogueOnly?'Public GIS catalogue entry · no image stream verified.':status.lastFrameAt?'Last received: '+new Date(status.lastFrameAt).toLocaleString():(status.lastError?'Gateway check: '+status.lastError:'No authorised direct image endpoint configured.');
  placeholder.append(glyph,title,note);player.append(placeholder,top);
  if(status.snapshotPath){const img=document.createElement('img');img.alt=r.name+' authorised public camera image';img.loading='lazy';img.src=status.snapshotPath+'?v='+(status.lastFrameAt||'0');player.insertBefore(img,top);placeholder.hidden=true;}
  const info=document.createElement('div');info.className='ny-live-camera-info';
@@ -150,10 +150,11 @@ filtered.forEach(r=>{
  const button=document.createElement('button');button.type='button';button.className='ny-live-expand';button.textContent='FOCUS IN NYONYA PLAYER';button.addEventListener('click',e=>{e.stopPropagation();openCamera(r.id);});
  info.append(h,p,meta,button);card.append(player,info);card.addEventListener('click',()=>openCamera(r.id));list.append(card);tiles.set(r.id,{img,status});
 });
-count.textContent=filtered.length+' source'+(filtered.length===1?'':'s')+' shown · '+records.length+' official portals · '+[...gatewayById.values()].filter(x=>x.feedStatus==='PUBLIC IMAGE').length+' authorised image feeds';
+count.textContent=filtered.length+' entries shown · '+records.filter(r=>!r.catalogueOnly).length+' official portals · '+records.filter(r=>r.catalogueOnly).length+' LLM GIS records · '+[...gatewayById.values()].filter(x=>x.feedStatus==='PUBLIC IMAGE').length+' authorised image feeds · '+llmCatalogSummary;
 empty.hidden=filtered.length>0;list.hidden=filtered.length===0;
 }
 async function loadGateway(){try{const response=await fetch('/api/nyonya/cameras/status',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();gatewayById.clear();(data.portals||[]).forEach(item=>gatewayById.set(item.id,item));render();}catch(error){count.textContent=records.length+' official portals · gateway status unavailable';}}
+async function loadLlmCatalog(){try{const response=await fetch('/api/nyonya/cameras/llm-catalog',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(data.catalogueStatus!=="PUBLIC_METADATA_ONLY"||!Array.isArray(data.cameras))throw new Error(data.error||'Unexpected LLM catalogue response');const known=new Set(records.map(r=>r.id));data.cameras.forEach(camera=>{const id='llm-gis-'+camera.id;if(known.has(id))return;const extra=[camera.plazaCode?'Plaza '+camera.plazaCode:'',camera.lastModified?'Updated '+camera.lastModified:''].filter(Boolean).join(' · ');records.push({id,type:'public',state:'All Malaysia',city:camera.highway||'Malaysia highway network',name:camera.camera,url:'https://www.llm.gov.my/awam/traffic',lat:camera.latitude??3.1390,lon:camera.longitude??101.6869,desc:'LLM public GIS catalogue entry'+(extra?' · '+extra:'')+'. Direct camera feed not yet verified.',provider:'LLM GIS',catalogueOnly:true});});llmCatalogSummary='LLM GIS: '+data.cameraRecords+' records · '+data.recordsWithCameraReference+' CCTV URL references (not verified feeds)';render();}catch(error){llmCatalogSummary='LLM GIS catalogue unavailable';render();}}
 function refreshVisibleImages(){if(paused)return;for(const [id,tile] of tiles){if(!tile.img||!tile.status.snapshotPath)continue;const status=gatewayById.get(id);if(status?.lastFrameAt)tile.img.src=status.snapshotPath+'?v='+encodeURIComponent(status.lastFrameAt);}}
 function startRefresh(){if(refreshTimer)clearInterval(refreshTimer);const seconds=Math.max(15,Math.min(300,Number(document.getElementById('nyLiveInterval').value)||30));refreshTimer=setInterval(async()=>{if(paused)return;await loadGateway();refreshVisibleImages();},seconds*1000);}
 function openCamera(id){const r=records.find(x=>x.id===id);if(!r)return;focusedId=id;render();
@@ -178,7 +179,7 @@ document.getElementById('nyLiveRefresh').addEventListener('click',async()=>{awai
 document.getElementById('nyLiveInterval').addEventListener('change',startRefresh);
 modal.addEventListener('click',e=>{if(e.target===modal)closeCamera();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCamera();});
-render();loadGateway();startRefresh();
+render();loadGateway();loadLlmCatalog();startRefresh();
 })();
 </script>
 </body></html>
