@@ -10,6 +10,11 @@
 <style>
 :root{color-scheme:dark;--bg:#080e14;--panel:#101923;--panel2:#14212c;--line:#293b49;--text:#edf4f7;--muted:#91a4b1;--cyan:#8dd5e5;--amber:#d9b979;--green:#63ce98;--red:#df7777;--shadow:0 18px 55px #0007}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1d3a46 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1600px,100% - 32px);margin:auto;padding:16px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:9px 0 17px}.brand{display:flex;align-items:center;gap:12px}.sigil{width:42px;height:42px;border:1px solid #8dd5e577;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:23px}.brand strong{display:block;letter-spacing:.17em;font-size:14px}.brand small,.eyebrow,.mono{font:9px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,.field{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);color:var(--text)}.btn:hover{border-color:var(--cyan)}.btn.active{border-color:var(--cyan);color:var(--cyan);background:#18313b}.btn.primary{border-color:#547d88;background:#16313b;color:var(--cyan)}.hero{padding:24px 0 17px;display:flex;justify-content:space-between;align-items:end;gap:18px}.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.05;letter-spacing:-.045em;margin:5px 0}.hero p{max-width:760px;color:var(--muted);font-size:12px;margin:9px 0 0}.hero-status{border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-width:190px;background:#ffffff05}.hero-status b{display:block;color:var(--cyan);font:11px ui-monospace,monospace}.hero-status span{font-size:9px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:10px 0 16px}.metric{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}.metric strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.metric span{font:9px ui-monospace,monospace;letter-spacing:.09em;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}.tab{white-space:nowrap}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px;margin:0 0 14px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.panel-head h2{font-size:13px;letter-spacing:.1em;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:3px 0 0}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls .field{min-width:130px}.controls input{min-width:180px}.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.camera{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1219}.screen{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#1b3440,#070c11 75%);display:grid;place-items:center}.screen img{width:100%;height:100%;object-fit:cover;display:block}.screen .placeholder{text-align:center;color:#7e929f;font:9px ui-monospace,monospace;letter-spacing:.1em;padding:10px}.camera-top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;text-shadow:0 1px 4px #000}.pill{font:8px ui-monospace,monospace;letter-spacing:.08em;border:1px solid #ffffff40;border-radius:99px;background:#05090ddd;padding:4px 7px;color:#d7e3e8}.pill.FRESH{color:var(--green)}.pill.UNCHANGED{color:var(--amber)}.pill.STALE,.pill.OFFLINE{color:var(--red)}.camera-info{padding:10px}.camera-info b{display:block;font-size:11px}.camera-info p{margin:4px 0;color:var(--muted);font:9px ui-monospace,monospace;overflow-wrap:anywhere}.camera-info a{display:inline-block;color:var(--cyan);font-size:9px;margin-top:3px}.empty-slot{border:1px dashed #30424e;border-radius:10px;min-height:155px;display:grid;place-items:center;color:#637987;background:#ffffff02;font:9px ui-monospace,monospace;letter-spacing:.1em;text-align:center;padding:12px}.map-wrap{height:470px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a1219}.map-note{font-size:10px;color:var(--muted);margin:9px 2px 0}.maplibregl-popup-content{background:#101923;color:#edf4f7;border:1px solid #39505f;border-radius:8px}.maplibregl-popup-close-button{color:#edf4f7}.maplibregl-ctrl-group{background:#101923!important}.maplibregl-ctrl button span{filter:invert(1)}.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.layer{border:1px solid var(--line);border-radius:10px;padding:13px;background:#ffffff03}.layer b{display:block;font-size:11px}.layer strong{display:block;margin-top:8px;color:var(--amber);font:9px ui-monospace,monospace;letter-spacing:.1em}.layer p{color:var(--muted);font-size:10px;line-height:1.6;margin:7px 0 0}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.source-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:#ffffff03;min-width:0}.source-card b{display:block;font-size:11px}.source-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0}.source-card .source-state{display:block;font:9px ui-monospace,monospace;letter-spacing:.08em;color:var(--green);margin:8px 0}.source-card a{color:var(--cyan);font-size:10px;text-decoration:none}.source-card a:hover{text-decoration:underline}.source-card small{display:block;color:var(--muted);font-size:9px;margin-top:7px}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#d9b9790b;color:#c8c5b7;font-size:10px;line-height:1.7;margin:12px 0}.foot{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:9px;line-height:1.7}.hide{display:none!important}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.news-item{border:1px solid var(--line);border-radius:9px;padding:11px;background:#ffffff03;min-width:0}.news-item a{color:var(--cyan);text-decoration:none;font-size:11px;font-weight:650}.news-item a:hover{text-decoration:underline}.news-item p{font-size:9px;color:var(--muted);margin:6px 0 0}.news-item small{font:8px ui-monospace,monospace;color:var(--muted)}
+.camera{cursor:pointer}.camera .screen{cursor:zoom-in}.camera-dialog{width:min(1200px,96vw);max-width:none;border:1px solid var(--line);border-radius:13px;background:#071018;color:var(--text);padding:12px;box-shadow:0 24px 100px #000c}.camera-dialog::backdrop{background:#02070dcc;backdrop-filter:blur(5px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.dialog-head b{display:block;font-size:12px;letter-spacing:.08em}.dialog-head small{display:block;color:var(--muted);font:9px ui-monospace,monospace;margin-top:3px}.dialog-media{width:100%;height:min(72vh,780px);display:grid;place-items:center;background:#03080d;border-radius:8px;overflow:hidden}.dialog-media img,.dialog-media video{width:100%;height:100%;object-fit:contain}.dialog-foot{font:9px ui-monospace,monospace;color:var(--muted);padding:9px 2px 0}
+@media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.news-grid{grid-template-columns:1fr}.camera-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:9px}.dialog-media{height:calc(100dvh - 130px)}.dialog-head{align-items:flex-start;flex-wrap:wrap}.controls .field{min-width:100px}}
+
 @media(max-width:850px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.source-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px);padding-top:9px}.top{align-items:flex-start}.top-actions .wide{display:none}.brand strong{font-size:11px}.sigil{width:36px;height:36px}.hero{align-items:flex-start;flex-direction:column;padding-top:18px}.hero-status{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:9px}.metric strong{font-size:19px}.wall{grid-template-columns:1fr}.empty-slot{min-height:135px}.map-wrap{height:360px}.layers{grid-template-columns:1fr 1fr}.panel{padding:10px}.controls{width:100%}.controls input{min-width:100%;flex:1}.controls select{flex:1}.panel-head{align-items:flex-start}}
 </style>
@@ -40,10 +45,9 @@
  <button class="btn tab" data-view="environment" type="button">WEATHER & RADIO</button>
 </nav>
 <section class="panel" id="wallView">
- <div class="panel-head"><div><h2>PUBLIC CAMERA NETWORK</h2><p>30 visible positions · three-column desktop wall · responsive mobile layout</p></div><div class="controls"><input class="field" id="search" type="search" placeholder="Search camera or district" aria-label="Search cameras"><select class="field" id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option>FRESH</option><option>UNCHANGED</option><option>STALE</option><option>OFFLINE</option><option>PENDING</option></select></div></div>
+ <div class="panel-head"><div><h2>PUBLIC CAMERA NETWORK</h2><p>30 visible positions · click any camera for fullscreen · local registry import/export</p></div><div class="controls"><input class="field" id="search" type="search" placeholder="Search camera or district" aria-label="Search cameras"><select class="field" id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option>FRESH</option><option>UNCHANGED</option><option>STALE</option><option>OFFLINE</option><option>PENDING</option><option>UNVERIFIED</option></select><button class="btn" id="importBtn" type="button">Import JSON</button><button class="btn" id="exportBtn" type="button">Export JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden><select class="field" id="slowInterval" aria-label="Slow TV interval"><option value="10">10 sec</option><option value="20" selected>20 sec</option><option value="30">30 sec</option><option value="60">60 sec</option></select><button class="btn primary" id="slowStart" type="button">▶ SLOW TV</button><button class="btn" id="slowStop" type="button" disabled>■ STOP</button></div></div>
  <div class="wall" id="cameraWall" aria-live="polite"></div>
- <div class="notice">FRESH means the collector received a changed image. UNCHANGED means the source responded but the image bytes did not change. STALE means the last changed frame is older than three minutes. A still image is never represented as continuous video.</div>
- <div class="notice">FRESH means the collector received a changed image. UNCHANGED means the source responded but the image bytes did not change. STALE means the last changed frame is older than three minutes. A still image is never represented as continuous video.</div>
+ <div class="notice">FRESH means the collector received a changed image. UNCHANGED means the source responded but the image bytes did not change. STALE means the last changed frame is older than three minutes. Imported local sources are marked UNVERIFIED until tested. A still image is never represented as continuous video.</div>
  <div class="panel-head" style="margin-top:20px"><div><h2>CONNECTED PUBLIC CAMERA PORTALS</h2><p>Verified public entry points. Open the operator's own viewer; direct redistribution is not assumed.</p></div><span class="pill">SOURCE LINKS · NOT PROXIED</span></div>
  <div class="source-grid">
   <article class="source-card"><b>KLCCC · Kuala Lumpur CCTV</b><span class="source-state">OFFICIAL PUBLIC LIVE VIEWER</span><p>DBKL's official CCTV Images page lists public live channels. The operator page publishes a changing list of channel IDs and LIVE / OFFLINE states; availability must be checked in the operator viewer.</p><a href="https://klccc.dbkl.gov.my/cctv-images/" target="_blank" rel="noopener noreferrer">Open official CCTV viewer ↗</a><small>Provider-hosted video · not copied into TRAMPILLERA</small></article>
@@ -56,6 +60,12 @@
  </div>
  <div class="notice">Important: provider catalogue totals are discovery metadata, not our verified camera count. Only direct image/video endpoints with documented access rights can enter the internal camera wall. The current image collector accepts JPEG, PNG or WebP snapshots; it cannot ingest HLS video streams.</div>
 </section>
+
+ <section class="panel" id="newsPanel">
+  <div class="panel-head"><div><h2>GLOBAL NEWSWIRE · RSS</h2><p>Regional headlines aggregated from Google News RSS editions. Stories open at their publishers.</p></div><div class="controls"><select class="field" id="newsRegion"><option value="SEA">SOUTHEAST ASIA</option><option value="WORLD">WORLD</option><option value="US">UNITED STATES & AMERICAS</option><option value="ASIA">ASIA</option><option value="EUROPE">EUROPE</option><option value="RUSSIA">RUSSIA</option><option value="AUSTRALIA">AUSTRALIA & OCEANIA</option><option value="AFRICA">AFRICA</option></select><button class="btn" id="newsRefresh" type="button">Refresh news</button></div></div>
+  <div id="newsState" class="mono">NEWSWIRE READY</div><div id="newsFeed" class="news-grid"><div class="empty-slot">Select a region or refresh to load headlines.</div></div>
+ </section>
+
 <section class="panel hide" id="mapView">
  <div class="panel-head"><div><h2>GEOSPATIAL CAMERA ATLAS</h2><p>Map markers appear only when a source has verified latitude and longitude metadata.</p></div><span class="mono" id="mapCount">0 GEOLOCATED CAMERAS</span></div>
  <div class="map-wrap" id="map"></div>
@@ -92,9 +102,16 @@
   <article class="layer"><b>Radio Browser</b><strong>NOT CONNECTED</strong><p>Regional public radio directory and playback, subject to station stream terms.</p></article>
  </div>
 </section>
+
+<dialog id="cameraDialog" class="camera-dialog">
+ <div class="dialog-head"><div><b id="dialogTitle">CAMERA VIEW</b><small id="dialogMeta">SOURCE · STATUS</small></div><div class="controls"><button class="btn" id="dialogFullscreen" type="button">Fullscreen</button><button class="btn" id="dialogClose" type="button">Close</button></div></div>
+ <div id="dialogMedia" class="dialog-media"></div><div class="dialog-foot" id="dialogFoot">UNVERIFIED SOURCE · CHECK PROVIDER TERMS</div>
+</dialog>
+
 <footer class="foot">RAVEN'S EYE · TRAMPILLERA · MODULE 0.1<br>Public-source information only. Camera publication requires lawful access, provider terms review, privacy safeguards and reliable attribution. The module does not access private CCTV systems, bypass authentication or expose original upstream camera URLs. UNVERIFIED ≠ FALSE.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 (() => {
  "use strict";
@@ -102,6 +119,8 @@
  const $=id=>document.getElementById(id);
  const views={wall:"wallView",map:"mapView",globe:"globeView",transport:"transportView",air:"airView",environment:"environmentView"};
  let cameras=[], map=null, mapMarkers=[], currentView="wall";
+ let localCameras=loadLocalRegistry(), slowTimer=null, slowList=[], slowIndex=0, activeHls=null;
+ const NEWS_API="/api/raven-eye/news";
  const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
  const clock=()=>{const now=new Date();$("clock").textContent=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"medium"}).format(now);};
  function setView(name){
@@ -113,7 +132,7 @@
  function statusLabel(status){return status==="PENDING"?"AWAITING FIRST FRAME":status;}
  function renderWall(){
   const query=$("search").value.trim().toLowerCase(), filter=$("statusFilter").value;
-  const filtered=cameras.filter(camera=>(filter==="ALL"||camera.status===filter)&&[camera.name,camera.district,camera.source].join(" ").toLowerCase().includes(query));
+  const filtered=[...cameras,...localCameras].filter(camera=>(filter==="ALL"||camera.status===filter)&&[camera.name,camera.district,camera.source,camera.region,camera.country].join(" ").toLowerCase().includes(query));
   const wall=$("cameraWall");wall.replaceChildren();
   for(let index=0;index<30;index++){
    const camera=filtered[index];
@@ -124,7 +143,8 @@
    }
    const article=document.createElement("article");article.className="camera";
    const screen=document.createElement("div");screen.className="screen";
-   if(camera.snapshotUrl){const image=document.createElement("img");image.loading="lazy";image.alt=camera.name+" public camera snapshot";image.src=camera.snapshotUrl+"?v="+encodeURIComponent(camera.updatedAt||"");screen.append(image);}
+   if(camera.snapshotUrl||camera.imageUrl){const image=document.createElement("img");image.loading="lazy";image.alt=camera.name+" public camera snapshot";image.src=(camera.snapshotUrl||camera.imageUrl)+(camera.snapshotUrl?"?v="+encodeURIComponent(camera.updatedAt||""):"");screen.append(image);}
+   else if(camera.videoUrl){const video=document.createElement("video");video.muted=true;video.playsInline=true;video.autoplay=true;video.loop=true;video.src=camera.videoUrl;screen.append(video);}
    else{const placeholder=document.createElement("div");placeholder.className="placeholder";placeholder.textContent=statusLabel(camera.status);screen.append(placeholder);}
    const top=document.createElement("div");top.className="camera-top";
    const state=document.createElement("span");state.className="pill "+camera.status;state.textContent=camera.status;
@@ -135,7 +155,7 @@
    const district=document.createElement("p");district.textContent=camera.district+" · "+camera.source;
    info.append(name,district);
    if(camera.latitude!==null&&camera.longitude!==null){const geo=document.createElement("p");geo.textContent=Number(camera.latitude).toFixed(4)+", "+Number(camera.longitude).toFixed(4);info.append(geo);}
-   article.append(screen,info);wall.append(article);
+   article.append(screen,info);article.addEventListener("click",()=>openCamera(camera));wall.append(article);
   }
  }
  function renderMap(){
@@ -175,11 +195,80 @@
    $("cameraWall").innerHTML='<div class="empty-slot">CAMERA API UNAVAILABLE<br>Existing service may be starting or unreachable.</div>';
   }
  }
+ function loadLocalRegistry(){try{const value=JSON.parse(localStorage.getItem("ravenEyeLocalCameras")||"[]");return Array.isArray(value)?value:[];}catch{return[];}}
+ function saveLocalRegistry(){localStorage.setItem("ravenEyeLocalCameras",JSON.stringify(localCameras));}
+ function openCamera(camera){
+  $("dialogTitle").textContent=camera.name||"PUBLIC CAMERA";
+  $("dialogMeta").textContent=[camera.region,camera.country,camera.district,camera.status].filter(Boolean).join(" · ");
+  $("dialogFoot").textContent=(camera.source||"Imported local registry")+" · "+(camera.status==="UNVERIFIED"?"UNVERIFIED — local source not server-tested":"Source status: "+camera.status);
+  const media=$("dialogMedia");media.replaceChildren();
+  if(activeHls){activeHls.destroy();activeHls=null;}
+  const videoUrl=camera.videoUrl;
+  if(videoUrl){
+   const video=document.createElement("video");video.controls=true;video.autoplay=true;video.playsInline=true;media.append(video);
+   if(/\.m3u8(?:$|\?)/i.test(videoUrl)&&window.Hls&&Hls.isSupported()){activeHls=new Hls({enableWorker:true});activeHls.loadSource(videoUrl);activeHls.attachMedia(video);}
+   else video.src=videoUrl;
+  }else{
+   const image=document.createElement("img");image.alt=camera.name||"Camera image";image.src=camera.snapshotUrl||camera.imageUrl||"";media.append(image);
+  }
+  const dialog=$("cameraDialog");if(!dialog.open)dialog.showModal();
+ }
+ function stopSlowTv(){if(slowTimer)clearInterval(slowTimer);slowTimer=null;$("slowStart").disabled=false;$("slowStop").disabled=true;}
+ function startSlowTv(){
+  const filter=$("search").value.trim().toLowerCase();
+  slowList=[...cameras,...localCameras].filter(c=>c.snapshotUrl||c.imageUrl||c.videoUrl).filter(c=>!filter||[c.name,c.district,c.region,c.country].join(" ").toLowerCase().includes(filter));
+  if(!slowList.length){$("serviceState").textContent="NO CAMERA WITH A VIEWABLE SOURCE";return;}
+  stopSlowTv();slowIndex=0;$("slowStart").disabled=true;$("slowStop").disabled=false;openCamera(slowList[slowIndex]);
+  const dialog=$("cameraDialog");const fullscreen=dialog.requestFullscreen||dialog.webkitRequestFullscreen;if(fullscreen)fullscreen.call(dialog).catch?.(()=>{});
+  slowTimer=setInterval(()=>{slowIndex=(slowIndex+1)%slowList.length;openCamera(slowList[slowIndex]);},Number($("slowInterval").value)*1000);
+ }
+ async function loadNews(){
+  const region=$("newsRegion").value;$("newsState").textContent="LOADING "+region+" RSS FEEDS…";
+  try{
+   const response=await fetch(NEWS_API+"?region="+encodeURIComponent(region),{cache:"no-store"});
+   if(!response.ok)throw new Error("RSS service HTTP "+response.status);
+   const data=await response.json();const feed=$("newsFeed");feed.replaceChildren();
+   for(const item of data.items||[]){
+    const article=document.createElement("article");article.className="news-item";
+    const link=document.createElement("a");link.href=item.link;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.title;
+    const meta=document.createElement("small");meta.textContent=[item.source,item.publishedAt?new Date(item.publishedAt).toLocaleString():""].filter(Boolean).join(" · ");
+    article.append(link,meta);feed.append(article);
+   }
+   if(!data.items?.length){const empty=document.createElement("div");empty.className="empty-slot";empty.textContent="No headlines returned for this region.";feed.append(empty);}
+   $("newsState").textContent=data.items.length+" HEADLINES · "+data.feedsSucceeded+"/"+data.feedsRequested+" FEEDS · UPDATED "+new Date(data.fetchedAt).toLocaleTimeString();
+  }catch(error){$("newsState").textContent="NEWSWIRE UNAVAILABLE · "+error.message;}
+ }
+ function exportRegistry(){
+  const payload={schema:"raven-eye-camera-registry",version:1,exportedAt:new Date().toISOString(),providers:[{id:"singapore-lta",name:"Singapore LTA Traffic Images",type:"api",endpoint:"https://api.data.gov.sg/v1/transport/traffic-images",region:"SOUTHEAST_ASIA",country:"Singapore",status:"CONNECTED_BY_SERVER"}],cameras:[...cameras.map(c=>({id:c.id,name:c.name,region:"SOUTHEAST_ASIA",country:"Singapore",district:c.district,latitude:c.latitude,longitude:c.longitude,source:c.source,kind:"server-api-camera",snapshotPath:c.snapshotUrl,status:c.status})),...localCameras]};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="raven-eye-camera-registry.json";a.click();URL.revokeObjectURL(url);
+ }
+ async function importRegistry(file){
+  const parsed=JSON.parse(await file.text());if(parsed.schema!=="raven-eye-camera-registry"||!Array.isArray(parsed.cameras))throw new Error("Unsupported registry schema.");
+  const imported=[];
+  for(const row of parsed.cameras){
+   if(!row||typeof row!=="object"||row.kind==="server-api-camera")continue;
+   const imageUrl=String(row.imageUrl||"");const videoUrl=String(row.videoUrl||"");
+   if(!imageUrl&&!videoUrl)continue;
+   for(const value of [imageUrl,videoUrl])if(value){const url=new URL(value);if(url.protocol!=="https:"||url.username||url.password)throw new Error("Only public HTTPS media URLs are accepted.");}
+   const lat=row.latitude===undefined||row.latitude===null?null:Number(row.latitude),lon=row.longitude===undefined||row.longitude===null?null:Number(row.longitude);
+   if((lat!==null&&(!Number.isFinite(lat)||lat< -90||lat>90))||(lon!==null&&(!Number.isFinite(lon)||lon< -180||lon>180))||(lat===null)!==(lon===null))throw new Error("Invalid camera coordinates.");
+   imported.push({id:String(row.id||("local-"+Math.random().toString(36).slice(2,10))).slice(0,60),name:String(row.name||"Imported camera").slice(0,120),district:String(row.district||row.city||"Unspecified location"),source:String(row.source||row.sourceUrl||"Imported JSON registry"),region:String(row.region||"UNSPECIFIED"),country:String(row.country||""),latitude:lat,longitude:lon,imageUrl,videoUrl,status:"UNVERIFIED"});
+  }
+  const byId=new Map(localCameras.map(c=>[c.id,c]));for(const row of imported)byId.set(row.id,row);localCameras=[...byId.values()].slice(0,100);saveLocalRegistry();renderWall();$("serviceState").textContent="IMPORTED "+imported.length+" LOCAL SOURCES";
+ }
  document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{setView(button.dataset.view);if(button.dataset.view==="map"){initMap();renderMap();}}));
  $("refreshBtn").addEventListener("click",()=>load());
+ $("importBtn").addEventListener("click",()=>$("importFile").click());
+ $("importFile").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;try{await importRegistry(file);}catch(error){$("serviceState").textContent="IMPORT FAILED · "+error.message;}event.target.value="";});
+ $("exportBtn").addEventListener("click",exportRegistry);
+ $("slowStart").addEventListener("click",startSlowTv);$("slowStop").addEventListener("click",stopSlowTv);
+ $("dialogClose").addEventListener("click",()=>{stopSlowTv();$("cameraDialog").close();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});});
+ $("dialogFullscreen").addEventListener("click",()=>{const dialog=$("cameraDialog");const fn=dialog.requestFullscreen||dialog.webkitRequestFullscreen;if(fn)fn.call(dialog).catch?.(()=>{});});
+ $("cameraDialog").addEventListener("close",()=>{if(activeHls){activeHls.destroy();activeHls=null;}});
+ $("newsRefresh").addEventListener("click",loadNews);$("newsRegion").addEventListener("change",loadNews);
  $("search").addEventListener("input",renderWall);$("statusFilter").addEventListener("change",renderWall);
  $("themeBtn").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.colorScheme=light?"light":"dark";});
- clock();setInterval(clock,1000);load();setInterval(load,30000);
+ clock();setInterval(clock,1000);load();setInterval(load,30000);loadNews();setInterval(loadNews,300000);renderWall();
 })();
 </script>
 </body></html>
