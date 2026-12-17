@@ -28,6 +28,40 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 .ny-live-multiplexer{max-height:1250px}.ny-live-camera{cursor:pointer;transition:border-color .15s,transform .15s}.ny-live-camera:hover,.ny-live-camera.is-focused{border-color:var(--gold);transform:translateY(-1px)}.ny-live-player{display:grid;place-items:center}.ny-live-player img,.ny-live-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07100b}.ny-live-player-placeholder{position:relative;z-index:1;min-height:160px;align-content:center}.ny-live-player-top{z-index:3}.ny-live-player-state{display:inline-flex;align-items:center;gap:4px}.ny-live-camera-info{position:relative}.ny-live-expand{position:relative;z-index:4}.ny-live-modal-media{min-height:360px;display:grid;place-items:center;background:#07100b}.ny-live-modal-media iframe{width:100%;height:min(65vh,680px);border:0;background:#0b1711}.ny-live-modal-media img,.ny-live-modal-media video{display:block;max-width:100%;max-height:min(65vh,680px);width:100%;object-fit:contain;background:#000}.ny-live-modal-placeholder{padding:30px;color:var(--muted);font-size:12px;text-align:center}.ny-live-frame-fallback{padding:10px;color:#b0b8a9;font-size:10px}.ny-live-modal-player:fullscreen .ny-live-modal-media{height:calc(100vh - 120px)}html[data-theme="light"] .ny-live-interval select{background:#fff;color:var(--text)}
 @media(max-width:900px){.ny-live-multiplexer{grid-template-columns:repeat(2,minmax(0,1fr));max-height:1100px}}
 @media(max-width:600px){.ny-live-multiplexer{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible;padding:2px;gap:6px}.ny-live-camera{border-radius:8px}.ny-live-player{min-height:0;aspect-ratio:16/9}.ny-live-player iframe{min-height:0}.ny-live-player-placeholder{min-height:0;padding:3px;gap:2px}.ny-live-screen-icon{font-size:15px}.ny-live-player-placeholder b{font-size:7px;letter-spacing:0}.ny-live-player-placeholder small{font-size:6px;line-height:1.2}.ny-live-player-top{font-size:6px;left:3px;right:3px;top:3px}.ny-live-camera-info{padding:6px}.ny-live-camera-info h4{font-size:8px;line-height:1.25;overflow-wrap:anywhere}.ny-live-camera-info p{font-size:7px;line-height:1.3;margin-bottom:5px}.ny-live-camera-info .small{font-size:6px;line-height:1.25;overflow-wrap:anywhere}.ny-live-expand{font-size:6px;padding:5px 2px;line-height:1.2}.ny-live-modal-media{min-height:260px}.ny-live-modal-media iframe{height:55vh}.ny-live-modal-media img,.ny-live-modal-media video{max-height:55vh}}
+
+/* NYONYA CAMERA WALL — restore the requested 3 × 10 multiview layout.
+   The grid contains real source records only; catalogue entries remain labelled as non-live. */
+.ny-live-multiplexer{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:minmax(250px,auto);
+  max-height:2700px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  align-content:start;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) var(--panel);
+}
+@media(max-width:900px){
+  .ny-live-multiplexer{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:minmax(190px,auto);
+    max-height:2000px;
+    overflow-y:auto;
+  }
+}
+@media(max-width:600px){
+  .ny-live-multiplexer{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:minmax(105px,auto);
+    max-height:1200px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    gap:6px;
+    padding:2px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -62,7 +96,7 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
     <label><span>SOURCE TYPE</span><select id="nyLiveType"><option value="all">All source types</option><option value="public">Official public portals</option><option value="wildlife">Wildlife</option><option value="video">Video links</option><option value="directory">Camera directories</option><option value="nature">Nature & weather</option><option value="maritime">Ports & AIS</option></select></label>
    </div>
    <div class="ny-live-toolbar"><div class="ny-live-toolbar-actions"><button type="button" id="nyLivePause" class="ny-live-tool">Ⅱ PAUSE WALL</button><button type="button" id="nyLiveRefresh" class="ny-live-tool">↻ CHECK STATUS</button></div><label class="ny-live-interval">WALL REFRESH <select id="nyLiveInterval"><option value="15">15 SEC</option><option value="30" selected>30 SEC</option><option value="60">60 SEC</option><option value="120">2 MIN</option></select></label></div>
-   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3-COLUMN MULTIVIEW · FOCUS SELECTED CAMERA</span></div>
+   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3 COLUMNS × 10 ROWS · 30 WINDOWS PER VIEW · VERTICAL SCROLL</span></div>
    <div class="ny-live-multiplexer" id="nyLiveResults" aria-live="polite"></div>
    <div class="ny-live-empty" id="nyLiveEmpty" hidden>No approved source matches these filters. Commercial listings appear only after owner authorisation and privacy/security checks.</div>
    <div class="ny-live-bottom"><span>OFFICIAL SOURCE WINDOWS · VERTICAL SCROLL</span><span>VERTICAL SCROLL ↓</span></div>
