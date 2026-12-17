@@ -73,3 +73,21 @@ MediaMTX, RTSP transcoding, Redis and PostGIS are not deployed by this module. T
 - `GET /api/live-camera-aggregator/health`
 - `GET /api/live-camera-aggregator/cameras`
 - `GET /raven-eye/`
+
+
+## Public source portals
+
+The interface includes direct links to verified public operator/catalogue entry points:
+
+- KLCCC / DBKL CCTV Images: `https://klccc.dbkl.gov.my/cctv-images/` — official public page lists provider-hosted live channels. RAVEN'S EYE links to the operator's viewer; it does not extract or redistribute the underlying video.
+- ARGOS ATLAS Malaysia, Selangor and Malacca camera directories.
+- GodsView AI Malaysia public camera directory.
+- Lembaga Lebuhraya Malaysia (LLM) public CCTV page. The portal may display a maintenance notice and points users to the Tuju application.
+
+Provider-reported catalogue counts are discovery metadata, not RAVEN'S EYE verified camera counts. External catalogue pages are not treated as permission to scrape or republish their feeds.
+
+## Deployment configuration audit (17 Dec 2026)
+
+The Render service environment variable name audit returned no `CAMERA_AGGREGATOR_SOURCES_JSON` or `CAMERA_AGGREGATOR_ALLOWED_HOSTS` keys. Therefore the internal image collector currently starts with zero configured sources unless these variables are added. Do not add provider directory URLs as image endpoints: the collector accepts only direct HTTPS JPEG, PNG or WebP image responses and rejects HTML pages and HLS video streams.
+
+The current UI links to public operator viewers, while internal camera-wall ingestion remains pending source-by-source endpoint, permission, attribution and privacy verification. The KLCCC viewer is not yet an internally proxied feed.
