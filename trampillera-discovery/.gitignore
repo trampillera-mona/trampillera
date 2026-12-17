@@ -1,0 +1,5 @@
+# Local camera registry may contain private endpoints; never commit it.
+trampillera-discovery/backend/sources.json
+trampillera-discovery/backend/.venv/
+trampillera-discovery/backend/__pycache__/
+trampillera-discovery/backend/*.pyc
