@@ -20,6 +20,7 @@ const normalizeSpatialFeature=(row)=>{
  if(!street)missing.push("STREET_ADDRESS");
  if(!website)missing.push("WEBSITE");
  if(!phone)missing.push("PHONE");
+ if(!email)missing.push("EMAIL");
  const present=[identityStatus==="NAMED",Boolean(street),Boolean(website),Boolean(phone),Boolean(email)].filter(Boolean).length;
  return {...row,normalized:{category,categoryLabel:category.replace(/_/g," ").toLowerCase(),displayName:identityStatus==="NAMED"?rawName:null,identityStatus,address:address||null,city:city||null,website:website||null,phone:phone||null,email:email||null,operator:clean(p.operator,200)||null,qualityScore:Math.round(present/5*100),qualityBasis:"Completeness indicator only; not a verification or positional-accuracy score.",qualityFlags:missing,coordinates:{latitude:row.latitude,longitude:row.longitude,precision:"SOURCE_REPORTED"}},sourceEvidence:{key:row.source_key,name:row.source_name,license:row.source_license,attribution:clean(p.attribution,300)||"© OpenStreetMap contributors",retrievedAt:row.retrieved_at}};
 };
