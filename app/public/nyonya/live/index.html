@@ -282,7 +282,7 @@ const q=document.getElementById('nyLiveQuery'),s=document.getElementById('nyLive
 const modal=document.getElementById('nyLiveModal'),modalMedia=document.getElementById('nyLiveModalMedia');
 const gatewayById=new Map(),tiles=new Map();let paused=false,refreshTimer=null,focusedId=null,filtered=records,llmCatalogSummary="LLM GIS catalogue loading…";
 const statusLabel={NOT_VERIFIED:"OFFICIAL PORTAL",MAINTENANCE_NOTICE_REPORTED:"MAINTENANCE NOTICE", "PUBLIC IMAGE":"PUBLIC IMAGE · GATEWAY","SOURCE ERROR":"SOURCE ERROR","CHECK PENDING":"CHECK PENDING","CATALOGUE ONLY":"LLM CATALOGUE · NOT LIVE"};
-function mapUrl(r){const d=.035;return 'https://www.openstreetmap.org/export/embed.html?bbox='+(r.lon-d)+'%2C'+(r.lat-d)+'%2C'+(r.lon+d)+'%2C'+(r.lat+d)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lon;}
+function mapUrl(r){if(r.id==='klccc')return 'https://www.google.com/maps?q=3.049111%2C101.701111&output=embed';const d=.035;return 'https://www.openstreetmap.org/export/embed.html?bbox='+(r.lon-d)+'%2C'+(r.lat-d)+'%2C'+(r.lon+d)+'%2C'+(r.lat+d)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lon;}
 function routeUrl(r){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r.lat+','+r.lon)+'&travelmode=driving';}
 function portalState(r){if(r.catalogueOnly)return {feedStatus:"CATALOGUE ONLY",gatewayEnabled:false};if(r.sourceStatus)return {feedStatus:r.sourceStatus,gatewayEnabled:false};return gatewayById.get(r.id)||{feedStatus:r.id==='llm'?'MAINTENANCE_NOTICE_REPORTED':'NOT_VERIFIED',gatewayEnabled:false};}
 function updateSlider(){const slider=document.getElementById('nyLiveSlider'),label=document.getElementById('nyLiveSlideLabel');if(slider)slider.disabled=true;if(label)label.textContent='ALL WINDOWS';}
@@ -336,7 +336,7 @@ else {const iframe=document.createElement('iframe');iframe.title=r.name+' offici
 const external=document.getElementById('nyLiveExternal');external.href=r.url;external.textContent='Open official source ↗';
 document.getElementById('nyLiveDirections').href=routeUrl(r);
 document.getElementById('nyLiveMap').src=mapUrl(r);
-document.querySelector('.ny-live-map-heading').textContent='SERVICE AREA · APPROXIMATE LOCATION';
+document.querySelector('.ny-live-map-heading').textContent=r.id==='klccc'?'OFFICIAL KLCCC OFFICE · GOOGLE MAPS':'SERVICE AREA · APPROXIMATE LOCATION';
 modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function closeCamera(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modalMedia.replaceChildren();document.getElementById('nyLiveMap').src='about:blank';document.body.style.overflow='';focusedId=null;render();}
