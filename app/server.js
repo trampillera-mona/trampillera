@@ -31,10 +31,12 @@ import { loadProposedCoreManifests } from "./federated-core-registry.js";
 import { createUtcUaTimeService } from "./utcua-time-service.js";
 import { createUtcChControlService } from "./utc-ch-control-service.js";
 import { createTimeEventAuthority } from "./time-event-authority.js";
+import { createCameraGateway } from "./nyonya-camera-gateway.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
 const app = express();
+const cameraGateway = createCameraGateway({ express });
 const PORT = Number(process.env.PORT || 3000);
 const NODE_ENV = process.env.NODE_ENV || "development";
 const APP_STARTED_AT = new Date();
@@ -2490,6 +2492,7 @@ app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control
 app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/jarviser-sources.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
+app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
@@ -2505,6 +2508,7 @@ timeAuthority.start();
 utcUaTime.start();
 utcChControl.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
+cameraGateway.start();
 
 // Best-effort feed refresh while the Render web process is awake; no paid cron service required.
 let newsroomFeedChild=null;
