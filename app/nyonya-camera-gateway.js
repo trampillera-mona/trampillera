@@ -88,6 +88,84 @@ export function createCameraGateway({ express, env = process.env, fetchImpl = fe
     return { service:"NYONYA CAMERA GATEWAY", status:sources.length ? "CONFIGURED" : "READY_NO_AUTHORISED_FEEDS", configuredFeeds:sources.length, activeImages:portals.filter(p=>p.feedStatus==="PUBLIC IMAGE").length, pollingEnabled:sources.length>0, portals };
   }
 
+  // Public LLM GIS catalogue: metadata only. CCTV_URL values are deliberately
+  // not returned or fetched here; publication rights and direct-feed access need review.
+  const llmCatalogUrl = "https://gis02.llm.gov.my/llmsmpt/rest/services/GIS_LLM/TMC/FeatureServer/0/query";
+  let llmCatalogCache = null;
+  let llmCatalogFetchedAt = 0;
+  let llmCatalogInFlight = null;
+
+  async function loadLlmCatalog() {
+    if (llmCatalogCache && now() - llmCatalogFetchedAt < 5 * 60 * 1000) return llmCatalogCache;
+    if (llmCatalogInFlight) return llmCatalogInFlight;
+    llmCatalogInFlight = (async () => {
+      const url = new URL(llmCatalogUrl);
+      url.searchParams.set("where", "1=1");
+      url.searchParams.set("outFields", "OBJECTID,Camera,Plaza_Code,Highway_Co,Date_Modif,Y,X,Highway,CCTV_URL");
+      url.searchParams.set("returnGeometry", "false");
+      url.searchParams.set("orderByFields", "OBJECTID");
+      url.searchParams.set("resultRecordCount", "500");
+      url.searchParams.set("f", "json");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetchImpl(url, { method:"GET", redirect:"error", signal:controller.signal, headers:{ "Accept":"application/json", "User-Agent":"NYONYA-Camera-Gateway/1.0 (+https://trampillera.com)" } });
+        if (!response.ok) throw new Error("LLM_GIS_HTTP_" + response.status);
+        const raw = await response.text();
+        if (raw.length > 3 * 1024 * 1024) throw new Error("LLM_GIS_RESPONSE_TOO_LARGE");
+        const payload = JSON.parse(raw);
+        if (payload.error) throw new Error("LLM_GIS_SERVICE_ERROR");
+        const features = Array.isArray(payload.features) ? payload.features : [];
+        const cameras = features.map((feature) => {
+          const a = feature?.attributes || {};
+          const lat = Number(a.Y), lon = Number(a.X);
+          return {
+            id: String(a.OBJECTID ?? ""),
+            camera: String(a.Camera || "Unnamed highway camera").slice(0,120),
+            highway: String(a.Highway || a.Highway_Co || "").slice(0,120),
+            plazaCode: String(a.Plaza_Code || "").slice(0,60),
+            lastModified: String(a.Date_Modif || "").slice(0,80),
+            latitude: Number.isFinite(lat) && lat >= -90 && lat <= 90 ? lat : null,
+            longitude: Number.isFinite(lon) && lon >= -180 && lon <= 180 ? lon : null,
+            hasPublishedCameraReference: Boolean(String(a.CCTV_URL || "").trim())
+          };
+        }).filter(camera => camera.id);
+        const result = {
+          source: "LLM GIS · Highway CCTV Feature Layer",
+          sourceUrl: "https://gis02.llm.gov.my/llmsmpt/rest/services/GIS_LLM/TMC/FeatureServer/0",
+          sourcePortal: "https://www.llm.gov.my/awam/traffic",
+          catalogueStatus: "PUBLIC_METADATA_ONLY",
+          fetchedAt: new Date(now()).toISOString(),
+          cameraRecords: cameras.length,
+          recordsWithCameraReference: cameras.filter(camera => camera.hasPublishedCameraReference).length,
+          exceededTransferLimit: Boolean(payload.exceededTransferLimit),
+          cameras
+        };
+        llmCatalogCache = result;
+        llmCatalogFetchedAt = now();
+        return result;
+      } finally {
+        clearTimeout(timeout);
+        llmCatalogInFlight = null;
+      }
+    })();
+    return llmCatalogInFlight;
+  }
+
+  router.get("/llm-catalog", async (req,res) => {
+    res.set("Cache-Control","no-store");
+    try {
+      const catalog = await loadLlmCatalog();
+      res.json(catalog);
+    } catch (error) {
+      res.status(502).json({
+        source:"LLM GIS · Highway CCTV Feature Layer",
+        catalogueStatus:"SOURCE_UNAVAILABLE",
+        error:String(error?.message || "LLM_GIS_FETCH_FAILED").slice(0,120)
+      });
+    }
+  });
+
   router.get("/status", (_req,res) => {
     res.set("Cache-Control","no-store");
     res.json(statusPayload());
