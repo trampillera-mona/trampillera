@@ -1,0 +1,53 @@
+/* AQUARELLE Cinema Player — scoped player console */
+.aq-cinema-player .aq-player-image{position:relative}
+.aq-cinema-player .aq-player-image video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#09080d;z-index:3;display:none}
+.aq-cinema-player.has-output .aq-player-image video{display:block}
+.aq-cinema-player.has-output .aq-player-image>img,
+.aq-cinema-player.has-output .aq-player-vignette,
+.aq-cinema-player.has-output .aq-player-title,
+.aq-cinema-player.has-output .aq-player-mark{display:none}
+.aq-cinema-player.has-output .aq-player-image{background:#09080d}
+.aq-cinema-player .aq-player-track i{width:0;transition:width .12s linear}
+.aq-cinema-console{margin-top:12px;padding:16px;border:1px solid #ded6eb;border-radius:18px;background:linear-gradient(145deg,#fffefa,#f2eef8);box-shadow:0 16px 38px #37274c12;color:#292338}
+.aq-cinema-console-head,.aq-cinema-console-foot,.aq-cinema-console-actions,.aq-cinema-workflow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.aq-cinema-console-head{margin-bottom:12px}
+.aq-cinema-console-title{font-size:9px;font-weight:850;letter-spacing:.16em;color:#6d5a8e}
+.aq-cinema-engine{font-size:9px;letter-spacing:.1em;color:#746b80}
+.aq-cinema-engine:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#c49b60;vertical-align:1px}
+.aq-cinema-engine.is-ready:before{background:#3e9b78;box-shadow:0 0 8px #3e9b7855}
+.aq-cinema-engine.is-error:before{background:#bd6c59}
+.aq-cinema-prompt{display:block;width:100%;min-height:82px;resize:vertical;padding:12px 13px;border:1px solid #d9d0e5;border-radius:12px;background:#fff;color:#292338;font:inherit;font-size:12px;line-height:1.55;outline:none}
+.aq-cinema-prompt:focus{border-color:#8a70bd;box-shadow:0 0 0 3px #8a70bd1b}
+.aq-cinema-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.aq-cinema-fields label{display:grid;gap:5px;font-size:9px;font-weight:750;letter-spacing:.08em;color:#766d82}
+.aq-cinema-fields select{width:100%;min-height:36px;padding:7px 9px;border:1px solid #d9d0e5;border-radius:9px;background:#fff;color:#292338;font-size:11px}
+.aq-cinema-approval{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:#766d82;font-size:10px;line-height:1.5}
+.aq-cinema-approval input{margin-top:2px;accent-color:#8064d8}
+.aq-cinema-console-actions{justify-content:flex-start;margin-top:12px}
+.aq-cinema-console-actions button,.aq-cinema-console-actions a{min-height:36px;padding:9px 13px;border:1px solid #d7cce6;border-radius:9px;background:#fff;color:#4d4164;font-size:10px;font-weight:800;text-decoration:none;cursor:pointer}
+.aq-cinema-console-actions .primary{border-color:#6f55a7;background:#6f55a7;color:#fff}
+.aq-cinema-console-actions button:disabled{opacity:.45;cursor:not-allowed}
+.aq-cinema-status{min-height:34px;margin-top:11px;padding:9px 11px;border-radius:9px;background:#ebe6f2;color:#655a75;font-size:10px;line-height:1.5}
+.aq-cinema-status[data-state="error"]{background:#f7e9e4;color:#8d4e3d}
+.aq-cinema-status[data-state="working"]{background:#eee9f7;color:#5f4b84}
+.aq-cinema-workflow{justify-content:flex-start;margin-top:13px;padding-top:11px;border-top:1px solid #e5deed}
+.aq-cinema-step{font-size:8px;font-weight:800;letter-spacing:.11em;color:#8b8297}
+.aq-cinema-step.is-active{color:#6f55a7}
+.aq-cinema-step.is-done{color:#52866f}
+.aq-cinema-step.is-locked{color:#a49cab}
+.aq-cinema-step span{margin-left:5px;font-size:7px;font-weight:600;letter-spacing:.06em}
+.aq-cinema-footnote{margin-top:9px;color:#8a8295;font-size:9px;line-height:1.5}
+@media(max-width:620px){
+ .aq-cinema-console{padding:12px;border-radius:14px}
+ .aq-cinema-fields{grid-template-columns:1fr 1fr}
+ .aq-cinema-console-actions button,.aq-cinema-console-actions a{flex:1;text-align:center}
+ .aq-cinema-workflow{gap:7px}
+ .aq-cinema-step{font-size:7px}
+}
+
+.aq-player-live[data-engine-state="ready"] i{background:#66b78e;box-shadow:0 0 9px #66b78e77}
+.aq-player-live[data-engine-state="error"] i{background:#c87562;box-shadow:0 0 8px #c8756266}
+
+.aq-cinema-library{margin-top:13px;padding-top:11px;border-top:1px solid #e5deed}
+.aq-cinema-library select{min-width:0;flex:1;min-height:36px;padding:7px 9px;border:1px solid #d9d0e5;border-radius:9px;background:#fff;color:#292338;font-size:10px}
+.aq-cinema-library .aq-cinema-console-actions{margin-top:8px}
