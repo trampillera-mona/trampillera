@@ -17,6 +17,23 @@
 
 @media(max-width:850px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.source-grid{grid-template-columns:1fr}.shell{width:calc(100% - 22px);padding-top:9px}.top{align-items:flex-start}.top-actions .wide{display:none}.brand strong{font-size:11px}.sigil{width:36px;height:36px}.hero{align-items:flex-start;flex-direction:column;padding-top:18px}.hero-status{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:9px}.metric strong{font-size:19px}.wall{grid-template-columns:1fr}.empty-slot{min-height:135px}.map-wrap{height:360px}.layers{grid-template-columns:1fr 1fr}.panel{padding:10px}.controls{width:100%}.controls input{min-width:100%;flex:1}.controls select{flex:1}.panel-head{align-items:flex-start}}
+
+.tracking-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.tracking-toolbar label{display:grid;gap:4px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}
+.tracking-toolbar input{width:92px;min-width:75px}
+.data-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+.data-table{width:100%;border-collapse:collapse;font:10px ui-monospace,monospace;min-width:720px}
+.data-table th,.data-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.data-table th{color:var(--cyan);background:#ffffff06;font-size:9px;letter-spacing:.08em}
+.data-table td{color:var(--text)}
+.connector-state{font:9px ui-monospace,monospace;letter-spacing:.08em;color:var(--amber)}
+.connector-state.LIVE{color:var(--green)}
+.connector-state.UNAVAILABLE,.connector-state.UPSTREAM_ERROR{color:var(--red)}
+.weather-reading{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.weather-reading .metric{min-width:0}
+.weather-reading strong{font-size:18px}
+@media(max-width:650px){.weather-reading{grid-template-columns:repeat(2,minmax(0,1fr))}.tracking-toolbar input{width:100%}.tracking-toolbar label{flex:1}}
+
 </style>
 </head>
 <body>
@@ -85,21 +102,48 @@
  </div>
 </section>
 <section class="panel hide" id="airView">
- <div class="panel-head"><div><h2>AVIATION & MARITIME TRACKING</h2><p>Future public-data connectors. No live tracking is enabled in this release.</p></div><span class="pill">NOT CONNECTED</span></div>
- <div class="layers">
-  <article class="layer"><b>OpenSky Network</b><strong>NOT CONNECTED</strong><p>Potential aircraft state-vector data, subject to provider access and rate limits.</p></article>
-  <article class="layer"><b>AIS vessel data</b><strong>NOT CONNECTED</strong><p>Potential maritime positions from an authorised AIS data provider.</p></article>
-  <article class="layer"><b>Satellite catalogues</b><strong>NOT CONNECTED</strong><p>Orbital catalogue integration is a separate data and visualisation phase.</p></article>
-  <article class="layer"><b>Event intelligence</b><strong>NOT CONNECTED</strong><p>Only sourced, timestamped public event data will be eligible for this layer.</p></article>
+ <div class="panel-head"><div><h2>AVIATION & MARITIME TRACKING</h2><p>Live public aircraft state vectors from OpenSky Network. Positions are provider-reported, not radar-certified.</p></div><span class="connector-state" id="openSkyState">CHECKING CONNECTOR</span></div>
+ <div class="tracking-toolbar">
+  <label>MIN LATITUDE<input class="field" id="airLamin" type="number" step="0.1" value="-10"></label>
+  <label>MIN LONGITUDE<input class="field" id="airLomin" type="number" step="0.1" value="95"></label>
+  <label>MAX LATITUDE<input class="field" id="airLamax" type="number" step="0.1" value="25"></label>
+  <label>MAX LONGITUDE<input class="field" id="airLomax" type="number" step="0.1" value="135"></label>
+  <button class="btn primary" id="airRefresh" type="button">Refresh aircraft</button>
+  <span class="mono" id="airUpdated">NO DATA REQUESTED</span>
+ </div>
+ <div class="metrics">
+  <div class="metric"><strong id="airCount">—</strong><span>AIRCRAFT IN AREA</span></div>
+  <div class="metric"><strong id="airAltitude">—</strong><span>MEDIAN ALTITUDE · KM</span></div>
+  <div class="metric"><strong id="airGround">—</strong><span>ON GROUND</span></div>
+  <div class="metric"><strong id="airAuth">—</strong><span>API ACCESS</span></div>
+  <div class="metric"><strong id="airTimestamp">—</strong><span>DATA TIMESTAMP</span></div>
+ </div>
+ <div class="data-table-wrap"><table class="data-table"><thead><tr><th>CALLSIGN / ICAO24</th><th>ORIGIN</th><th>ALTITUDE</th><th>SPEED</th><th>HEADING</th><th>POSITION</th><th>LAST CONTACT</th></tr></thead><tbody id="aircraftRows"><tr><td colspan="7">Aircraft data has not been requested.</td></tr></tbody></table></div>
+ <div class="notice">OpenSky access uses OAuth 2.0 Client Credentials when server credentials are configured. Anonymous access may be used with reduced limits. Results are cached briefly to respect provider credits and rate limits. No aircraft identities beyond the public transponder metadata are inferred.</div>
+ <div class="layers" style="margin-top:12px">
+  <article class="layer"><b>AIS vessel data</b><strong>NOT CONFIGURED</strong><p>Maritime positions require a separately authorised AIS provider.</p></article>
+  <article class="layer"><b>Satellite catalogues</b><strong>NOT CONFIGURED</strong><p>Orbital catalogue integration is a separate data and visualisation phase.</p></article>
+  <article class="layer"><b>Event intelligence</b><strong>NOT CONFIGURED</strong><p>Only sourced, timestamped public event data will be eligible for this layer.</p></article>
  </div>
 </section>
 <section class="panel hide" id="environmentView">
- <div class="panel-head"><div><h2>WEATHER, ENVIRONMENT & RADIO</h2><p>Future regional information layers.</p></div><span class="pill">NOT CONNECTED</span></div>
+ <div class="panel-head"><div><h2>WEATHER, ENVIRONMENT & RADIO</h2><p>Weather Underground Personal Weather Station observations via The Weather Company API.</p></div><span class="connector-state" id="weatherState">CHECKING CONNECTOR</span></div>
+ <div class="tracking-toolbar">
+  <label>WEATHER STATION ID<input class="field" id="weatherStation" type="text" placeholder="e.g. KMAHANOV10" maxlength="20" autocomplete="off"></label>
+  <button class="btn primary" id="weatherRefresh" type="button">Load observations</button>
+  <span class="mono" id="weatherUpdated">STATION ID REQUIRED</span>
+ </div>
+ <div class="weather-reading" id="weatherReadings">
+  <div class="metric"><strong>—</strong><span>TEMPERATURE · °C</span></div>
+  <div class="metric"><strong>—</strong><span>HUMIDITY · %</span></div>
+  <div class="metric"><strong>—</strong><span>WIND · KM/H</span></div>
+  <div class="metric"><strong>—</strong><span>PRESSURE · HPA</span></div>
+ </div>
+ <div class="notice">The retired legacy Weather Underground developer API is not used. This connector targets the current Weather Company PWS endpoint and requires a valid server-side WU_API_KEY plus a valid Personal Weather Station ID. No API key is exposed in browser code. Current observations older than 60 minutes may be reported as expired by the provider.</div>
  <div class="layers">
-  <article class="layer"><b>Open-Meteo / MET Norway</b><strong>NOT CONNECTED</strong><p>Weather at a camera location after geospatial metadata is available.</p></article>
-  <article class="layer"><b>NASA FIRMS</b><strong>NOT CONNECTED</strong><p>Thermal anomaly and fire-detection data with source timestamps.</p></article>
-  <article class="layer"><b>USGS Earthquake Hazards</b><strong>NOT CONNECTED</strong><p>Public seismic event information.</p></article>
-  <article class="layer"><b>Radio Browser</b><strong>NOT CONNECTED</strong><p>Regional public radio directory and playback, subject to station stream terms.</p></article>
+  <article class="layer"><b>NASA FIRMS</b><strong>NOT CONFIGURED</strong><p>Thermal anomaly and fire-detection data.</p></article>
+  <article class="layer"><b>USGS Earthquake Hazards</b><strong>NOT CONFIGURED</strong><p>Public seismic event information.</p></article>
+  <article class="layer"><b>Radio Browser</b><strong>NOT CONFIGURED</strong><p>Regional public radio directory and playback, subject to station stream terms.</p></article>
  </div>
 </section>
 
@@ -121,6 +165,7 @@
  let cameras=[], map=null, mapMarkers=[], currentView="wall";
  let localCameras=loadLocalRegistry(), slowTimer=null, slowList=[], slowIndex=0, activeHls=null;
  const NEWS_API="/api/raven-eye/news";
+ const TRACKING_API="/api/raven-eye/tracking";
  const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
  const clock=()=>{const now=new Date();$("clock").textContent=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"medium"}).format(now);};
  function setView(name){
@@ -238,6 +283,52 @@
    $("newsState").textContent=data.items.length+" HEADLINES · "+data.feedsSucceeded+"/"+data.feedsRequested+" FEEDS · UPDATED "+new Date(data.fetchedAt).toLocaleTimeString();
   }catch(error){$("newsState").textContent="NEWSWIRE UNAVAILABLE · "+error.message;}
  }
+
+ async function loadAircraft(){
+  const values={lamin:$("airLamin").value,lomin:$("airLomin").value,lamax:$("airLamax").value,lomax:$("airLomax").value};
+  $("openSkyState").textContent="REQUESTING";$("openSkyState").className="connector-state";
+  try{
+   const query=new URLSearchParams(values);
+   const response=await fetch(TRACKING_API+"/aircraft?"+query.toString(),{cache:"no-store"});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"OpenSky request failed.");
+   const rows=$("aircraftRows");rows.replaceChildren();
+   const aircraft=data.aircraft||[];
+   for(const plane of aircraft.slice(0,150)){
+    const tr=document.createElement("tr");
+    const cells=[(plane.callsign||"UNKNOWN")+" / "+plane.icao24,plane.originCountry||"—",plane.onGround?"ON GROUND":plane.barometricAltitudeM===null?"—":(plane.barometricAltitudeM/1000).toFixed(2)+" km",plane.velocityMs===null?"—":(plane.velocityMs*3.6).toFixed(0)+" km/h",plane.trueTrackDeg===null?"—":plane.trueTrackDeg.toFixed(0)+"°",plane.latitude.toFixed(3)+", "+plane.longitude.toFixed(3),plane.lastContact?new Date(plane.lastContact*1000).toLocaleTimeString():"—"];
+    for(const value of cells){const td=document.createElement("td");td.textContent=value;tr.append(td);}rows.append(tr);
+   }
+   if(!aircraft.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="No aircraft positions returned for this area.";tr.append(td);rows.append(tr);}
+   $("airCount").textContent=data.count;$("airGround").textContent=aircraft.filter(p=>p.onGround).length;
+   const altitudes=aircraft.filter(p=>!p.onGround&&p.barometricAltitudeM!==null).map(p=>p.barometricAltitudeM).sort((a,b)=>a-b);
+   $("airAltitude").textContent=altitudes.length?(altitudes[Math.floor(altitudes.length/2)]/1000).toFixed(1):"—";
+   $("airAuth").textContent=data.authenticated?"OAUTH2":"ANONYMOUS";
+   $("airTimestamp").textContent=data.dataTimestamp?new Date(data.dataTimestamp).toLocaleTimeString():"—";
+   $("airUpdated").textContent="UPDATED "+new Date(data.fetchedAt).toLocaleTimeString()+" · "+data.cache;
+   $("openSkyState").textContent="LIVE · "+(data.authenticated?"AUTHENTICATED":"ANONYMOUS");$("openSkyState").className="connector-state LIVE";
+  }catch(error){$("openSkyState").textContent="UNAVAILABLE";$("openSkyState").className="connector-state UNAVAILABLE";$("airUpdated").textContent=error.message;}
+ }
+ async function loadWeather(){
+  const stationId=$("weatherStation").value.trim().toUpperCase();
+  if(!stationId){$("weatherState").textContent="STATION ID REQUIRED";$("weatherUpdated").textContent="Enter a valid PWS station ID.";return;}
+  $("weatherState").textContent="REQUESTING";$("weatherState").className="connector-state";
+  try{
+   const response=await fetch(TRACKING_API+"/weather?stationId="+encodeURIComponent(stationId),{cache:"no-store"});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"Weather request failed.");
+   const values=[[data.temperatureC,"TEMPERATURE · °C"],[data.humidityPct,"HUMIDITY · %"],[data.windKph,"WIND · KM/H"],[data.pressureHpa,"PRESSURE · HPA"]];
+   const wrap=$("weatherReadings");wrap.replaceChildren();
+   for(const [value,label] of values){const card=document.createElement("div");card.className="metric";const strong=document.createElement("strong");strong.textContent=value===null||value===undefined?"—":Number(value).toFixed(1);const span=document.createElement("span");span.textContent=label;card.append(strong,span);wrap.append(card);}
+   $("weatherUpdated").textContent=[data.neighborhood,data.country,data.observedAt?"OBSERVED "+new Date(data.observedAt).toLocaleString():""].filter(Boolean).join(" · ");
+   $("weatherState").textContent="LIVE · "+data.stationId;$("weatherState").className="connector-state LIVE";
+  }catch(error){$("weatherState").textContent="UNAVAILABLE";$("weatherState").className="connector-state UNAVAILABLE";$("weatherUpdated").textContent=error.message;}
+ }
+ async function loadConnectorStatus(){
+  try{const response=await fetch(TRACKING_API+"/status",{cache:"no-store"});const data=await response.json();
+   if(data.openSky==="NOT_CONFIGURED")$("openSkyState").textContent="ANONYMOUS MODE · OAUTH2 OPTIONAL";
+   if(data.weatherUnderground==="NOT_CONFIGURED")$("weatherState").textContent="API KEY NOT CONFIGURED";
+  }catch{$("openSkyState").textContent="STATUS UNKNOWN";$("weatherState").textContent="STATUS UNKNOWN";}
+ }
  function exportRegistry(){
   const payload={schema:"raven-eye-camera-registry",version:1,exportedAt:new Date().toISOString(),providers:[{id:"singapore-lta",name:"Singapore LTA Traffic Images",type:"api",endpoint:"https://api.data.gov.sg/v1/transport/traffic-images",region:"SOUTHEAST_ASIA",country:"Singapore",status:"CONNECTED_BY_SERVER"}],cameras:[...cameras.map(c=>({id:c.id,name:c.name,region:"SOUTHEAST_ASIA",country:"Singapore",district:c.district,latitude:c.latitude,longitude:c.longitude,source:c.source,kind:"server-api-camera",snapshotPath:c.snapshotUrl,status:c.status})),...localCameras]};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="raven-eye-camera-registry.json";a.click();URL.revokeObjectURL(url);
@@ -266,9 +357,10 @@
  $("dialogFullscreen").addEventListener("click",()=>{const dialog=$("cameraDialog");const fn=dialog.requestFullscreen||dialog.webkitRequestFullscreen;if(fn)fn.call(dialog).catch?.(()=>{});});
  $("cameraDialog").addEventListener("cancel",stopSlowTv);$("cameraDialog").addEventListener("close",()=>{if(activeHls){activeHls.destroy();activeHls=null;}});
  $("newsRefresh").addEventListener("click",loadNews);$("newsRegion").addEventListener("change",loadNews);
+ $("airRefresh").addEventListener("click",loadAircraft);$("weatherRefresh").addEventListener("click",loadWeather);
  $("search").addEventListener("input",renderWall);$("statusFilter").addEventListener("change",renderWall);
  $("themeBtn").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.colorScheme=light?"light":"dark";});
- clock();setInterval(clock,1000);load();setInterval(load,30000);loadNews();setInterval(loadNews,300000);renderWall();
+ clock();setInterval(clock,1000);load();setInterval(load,30000);loadNews();setInterval(loadNews,300000);loadConnectorStatus();renderWall();
 })();
 </script>
 </body></html>
