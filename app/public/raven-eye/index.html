@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e14">
+<meta name="description" content="RAVEN'S EYE — independent public camera atlas and situational monitoring workspace by TRAMPILLERA.">
+<title>RAVEN'S EYE | TRAMPILLERA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:dark;--bg:#080e14;--panel:#101923;--panel2:#14212c;--line:#293b49;--text:#edf4f7;--muted:#91a4b1;--cyan:#8dd5e5;--amber:#d9b979;--green:#63ce98;--red:#df7777;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1d3a46 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1600px,100% - 32px);margin:auto;padding:16px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:9px 0 17px}.brand{display:flex;align-items:center;gap:12px}.sigil{width:42px;height:42px;border:1px solid #8dd5e577;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:23px}.brand strong{display:block;letter-spacing:.17em;font-size:14px}.brand small,.eyebrow,.mono{font:9px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,.field{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);color:var(--text)}.btn:hover{border-color:var(--cyan)}.btn.active{border-color:var(--cyan);color:var(--cyan);background:#18313b}.btn.primary{border-color:#547d88;background:#16313b;color:var(--cyan)}.hero{padding:24px 0 17px;display:flex;justify-content:space-between;align-items:end;gap:18px}.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.05;letter-spacing:-.045em;margin:5px 0}.hero p{max-width:760px;color:var(--muted);font-size:12px;margin:9px 0 0}.hero-status{border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-width:190px;background:#ffffff05}.hero-status b{display:block;color:var(--cyan);font:11px ui-monospace,monospace}.hero-status span{font-size:9px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:10px 0 16px}.metric{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}.metric strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.metric span{font:9px ui-monospace,monospace;letter-spacing:.09em;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}.tab{white-space:nowrap}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px;margin:0 0 14px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.panel-head h2{font-size:13px;letter-spacing:.1em;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:3px 0 0}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls .field{min-width:130px}.controls input{min-width:180px}.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.camera{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1219}.screen{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#1b3440,#070c11 75%);display:grid;place-items:center}.screen img{width:100%;height:100%;object-fit:cover;display:block}.screen .placeholder{text-align:center;color:#7e929f;font:9px ui-monospace,monospace;letter-spacing:.1em;padding:10px}.camera-top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;text-shadow:0 1px 4px #000}.pill{font:8px ui-monospace,monospace;letter-spacing:.08em;border:1px solid #ffffff40;border-radius:99px;background:#05090ddd;padding:4px 7px;color:#d7e3e8}.pill.FRESH{color:var(--green)}.pill.UNCHANGED{color:var(--amber)}.pill.STALE,.pill.OFFLINE{color:var(--red)}.camera-info{padding:10px}.camera-info b{display:block;font-size:11px}.camera-info p{margin:4px 0;color:var(--muted);font:9px ui-monospace,monospace;overflow-wrap:anywhere}.camera-info a{display:inline-block;color:var(--cyan);font-size:9px;margin-top:3px}.empty-slot{border:1px dashed #30424e;border-radius:10px;min-height:155px;display:grid;place-items:center;color:#637987;background:#ffffff02;font:9px ui-monospace,monospace;letter-spacing:.1em;text-align:center;padding:12px}.map-wrap{height:470px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a1219}.map-note{font-size:10px;color:var(--muted);margin:9px 2px 0}.maplibregl-popup-content{background:#101923;color:#edf4f7;border:1px solid #39505f;border-radius:8px}.maplibregl-popup-close-button{color:#edf4f7}.maplibregl-ctrl-group{background:#101923!important}.maplibregl-ctrl button span{filter:invert(1)}.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.layer{border:1px solid var(--line);border-radius:10px;padding:13px;background:#ffffff03}.layer b{display:block;font-size:11px}.layer strong{display:block;margin-top:8px;color:var(--amber);font:9px ui-monospace,monospace;letter-spacing:.1em}.layer p{color:var(--muted);font-size:10px;line-height:1.6;margin:7px 0 0}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#d9b9790b;color:#c8c5b7;font-size:10px;line-height:1.7;margin:12px 0}.foot{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:9px;line-height:1.7}.hide{display:none!important}
+@media(max-width:850px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shell{width:calc(100% - 22px);padding-top:9px}.top{align-items:flex-start}.top-actions .wide{display:none}.brand strong{font-size:11px}.sigil{width:36px;height:36px}.hero{align-items:flex-start;flex-direction:column;padding-top:18px}.hero-status{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:9px}.metric strong{font-size:19px}.wall{grid-template-columns:1fr}.empty-slot{min-height:135px}.map-wrap{height:360px}.layers{grid-template-columns:1fr 1fr}.panel{padding:10px}.controls{width:100%}.controls input{min-width:100%;flex:1}.controls select{flex:1}.panel-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <div class="brand"><div class="sigil" aria-hidden="true">◉</div><div><strong>RAVEN'S EYE</strong><small>TRAMPILLERA · GLOBAL CAMERA & SITUATIONAL INTELLIGENCE</small></div></div>
+ <div class="top-actions"><span class="mono wide" id="clock">LOCAL TIME —</span><button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button><button class="btn primary" id="refreshBtn" type="button">Refresh data</button></div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">INDEPENDENT PUBLIC-SOURCE MONITORING · MVP 0.1</div><h1>See the world in context.</h1><p>A modular workspace for authorised public cameras, regional maps and future transport intelligence. Every feed is labelled by its actual verification state.</p></div>
+ <div class="hero-status"><b id="serviceState">CONNECTING TO CAMERA API</b><span id="lastUpdated">Awaiting first response</span></div>
+</section>
+<section class="metrics" aria-label="Camera network status">
+ <div class="metric"><strong id="mTotal">—</strong><span>REGISTERED SOURCES</span></div>
+ <div class="metric"><strong id="mFresh">—</strong><span>FRESH FRAMES</span></div>
+ <div class="metric"><strong id="mUnchanged">—</strong><span>UNCHANGED</span></div>
+ <div class="metric"><strong id="mStale">—</strong><span>STALE</span></div>
+ <div class="metric"><strong id="mOffline">—</strong><span>OFFLINE / PENDING</span></div>
+</section>
+<nav class="tabs" aria-label="Raven's Eye workspaces">
+ <button class="btn tab active" data-view="wall" type="button">CAMERA WALL</button>
+ <button class="btn tab" data-view="map" type="button">LIVE MAP</button>
+ <button class="btn tab" data-view="globe" type="button">3D GLOBE</button>
+ <button class="btn tab" data-view="transport" type="button">TRANSPORT</button>
+ <button class="btn tab" data-view="air" type="button">AVIATION & MARITIME</button>
+ <button class="btn tab" data-view="environment" type="button">WEATHER & RADIO</button>
+</nav>
+<section class="panel" id="wallView">
+ <div class="panel-head"><div><h2>PUBLIC CAMERA NETWORK</h2><p>30 visible positions · three-column desktop wall · responsive mobile layout</p></div><div class="controls"><input class="field" id="search" type="search" placeholder="Search camera or district" aria-label="Search cameras"><select class="field" id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option>FRESH</option><option>UNCHANGED</option><option>STALE</option><option>OFFLINE</option><option>PENDING</option></select></div></div>
+ <div class="wall" id="cameraWall" aria-live="polite"></div>
+ <div class="notice">FRESH means the collector received a changed image. UNCHANGED means the source responded but the image bytes did not change. STALE means the last changed frame is older than three minutes. A still image is never represented as continuous video.</div>
+</section>
+<section class="panel hide" id="mapView">
+ <div class="panel-head"><div><h2>GEOSPATIAL CAMERA ATLAS</h2><p>Map markers appear only when a source has verified latitude and longitude metadata.</p></div><span class="mono" id="mapCount">0 GEOLOCATED CAMERAS</span></div>
+ <div class="map-wrap" id="map"></div>
+ <p class="map-note" id="mapNote">The map is centred on Malaysia. No camera coordinates are inferred from a city or district name.</p>
+</section>
+<section class="panel hide" id="globeView">
+ <div class="panel-head"><div><h2>3D EARTH & ORBITAL LAYERS</h2><p>Reserved interface for the future CesiumJS globe workspace.</p></div><span class="pill">NOT CONNECTED</span></div>
+ <div class="empty-slot" style="min-height:300px">3D GLOBE ENGINE NOT INSTALLED<br><br>CesiumJS / WebGL integration is a later phase.<br>No satellite, aircraft or vessel positions are simulated here.</div>
+</section>
+<section class="panel hide" id="transportView">
+ <div class="panel-head"><div><h2>ROAD & TRANSPORT TELEMETRY</h2><p>Connector registry for public transport and road-data providers.</p></div><span class="pill">CONNECTORS PENDING</span></div>
+ <div class="layers">
+  <article class="layer"><b>Malaysia · LLM Highway GIS</b><strong>METADATA ONLY</strong><p>Public camera inventory metadata. Direct camera endpoints and reuse permissions require separate verification.</p></article>
+  <article class="layer"><b>Singapore · LTA</b><strong>NOT CONNECTED</strong><p>Potential traffic-image and transport API integration.</p></article>
+  <article class="layer"><b>California · Caltrans</b><strong>NOT CONNECTED</strong><p>Potential QuickMap traffic and road-condition integration.</p></article>
+  <article class="layer"><b>Regional traffic feeds</b><strong>NOT CONNECTED</strong><p>Additional public road feeds can be registered after access and terms review.</p></article>
+ </div>
+</section>
+<section class="panel hide" id="airView">
+ <div class="panel-head"><div><h2>AVIATION & MARITIME TRACKING</h2><p>Future public-data connectors. No live tracking is enabled in this release.</p></div><span class="pill">NOT CONNECTED</span></div>
+ <div class="layers">
+  <article class="layer"><b>OpenSky Network</b><strong>NOT CONNECTED</strong><p>Potential aircraft state-vector data, subject to provider access and rate limits.</p></article>
+  <article class="layer"><b>AIS vessel data</b><strong>NOT CONNECTED</strong><p>Potential maritime positions from an authorised AIS data provider.</p></article>
+  <article class="layer"><b>Satellite catalogues</b><strong>NOT CONNECTED</strong><p>Orbital catalogue integration is a separate data and visualisation phase.</p></article>
+  <article class="layer"><b>Event intelligence</b><strong>NOT CONNECTED</strong><p>Only sourced, timestamped public event data will be eligible for this layer.</p></article>
+ </div>
+</section>
+<section class="panel hide" id="environmentView">
+ <div class="panel-head"><div><h2>WEATHER, ENVIRONMENT & RADIO</h2><p>Future regional information layers.</p></div><span class="pill">NOT CONNECTED</span></div>
+ <div class="layers">
+  <article class="layer"><b>Open-Meteo / MET Norway</b><strong>NOT CONNECTED</strong><p>Weather at a camera location after geospatial metadata is available.</p></article>
+  <article class="layer"><b>NASA FIRMS</b><strong>NOT CONNECTED</strong><p>Thermal anomaly and fire-detection data with source timestamps.</p></article>
+  <article class="layer"><b>USGS Earthquake Hazards</b><strong>NOT CONNECTED</strong><p>Public seismic event information.</p></article>
+  <article class="layer"><b>Radio Browser</b><strong>NOT CONNECTED</strong><p>Regional public radio directory and playback, subject to station stream terms.</p></article>
+ </div>
+</section>
+<footer class="foot">RAVEN'S EYE · TRAMPILLERA · MODULE 0.1<br>Public-source information only. Camera publication requires lawful access, provider terms review, privacy safeguards and reliable attribution. The module does not access private CCTV systems, bypass authentication or expose original upstream camera URLs. UNVERIFIED ≠ FALSE.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script>
+(() => {
+ "use strict";
+ const API="/api/live-camera-aggregator";
+ const $=id=>document.getElementById(id);
+ const views={wall:"wallView",map:"mapView",globe:"globeView",transport:"transportView",air:"airView",environment:"environmentView"};
+ let cameras=[], map=null, mapMarkers=[], currentView="wall";
+ const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+ const clock=()=>{const now=new Date();$("clock").textContent=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"medium"}).format(now);};
+ function setView(name){
+  currentView=name;
+  for(const [key,id] of Object.entries(views)) $(id).classList.toggle("hide",key!==name);
+  document.querySelectorAll(".tab").forEach(button=>button.classList.toggle("active",button.dataset.view===name));
+  if(name==="map") setTimeout(()=>map?.resize(),80);
+ }
+ function statusLabel(status){return status==="PENDING"?"AWAITING FIRST FRAME":status;}
+ function renderWall(){
+  const query=$("search").value.trim().toLowerCase(), filter=$("statusFilter").value;
+  const filtered=cameras.filter(camera=>(filter==="ALL"||camera.status===filter)&&[camera.name,camera.district,camera.source].join(" ").toLowerCase().includes(query));
+  const wall=$("cameraWall");wall.replaceChildren();
+  for(let index=0;index<30;index++){
+   const camera=filtered[index];
+   if(!camera){
+    const slot=document.createElement("div");slot.className="empty-slot";
+    slot.textContent=filtered.length?"NO ADDITIONAL CAMERA IN THIS FILTER":"POSITION "+String(index+1).padStart(2,"0")+" · SOURCE NOT CONFIGURED";
+    wall.append(slot);continue;
+   }
+   const article=document.createElement("article");article.className="camera";
+   const screen=document.createElement("div");screen.className="screen";
+   if(camera.snapshotUrl){const image=document.createElement("img");image.loading="lazy";image.alt=camera.name+" public camera snapshot";image.src=camera.snapshotUrl+"?v="+encodeURIComponent(camera.updatedAt||"");screen.append(image);}
+   else{const placeholder=document.createElement("div");placeholder.className="placeholder";placeholder.textContent=statusLabel(camera.status);screen.append(placeholder);}
+   const top=document.createElement("div");top.className="camera-top";
+   const state=document.createElement("span");state.className="pill "+camera.status;state.textContent=camera.status;
+   const age=document.createElement("span");age.className="pill";age.textContent=camera.ageSec===null?"NO FRAME":camera.ageSec+"s";
+   top.append(state,age);screen.append(top);
+   const info=document.createElement("div");info.className="camera-info";
+   const name=document.createElement("b");name.textContent=camera.name;
+   const district=document.createElement("p");district.textContent=camera.district+" · "+camera.source;
+   info.append(name,district);
+   if(camera.latitude!==null&&camera.longitude!==null){const geo=document.createElement("p");geo.textContent=Number(camera.latitude).toFixed(4)+", "+Number(camera.longitude).toFixed(4);info.append(geo);}
+   article.append(screen,info);wall.append(article);
+  }
+ }
+ function renderMap(){
+  if(!map||!map.isStyleLoaded()) return;
+  mapMarkers.forEach(marker=>marker.remove());mapMarkers=[];
+  const located=cameras.filter(camera=>Number.isFinite(Number(camera.latitude))&&Number.isFinite(Number(camera.longitude))&&camera.latitude!==null&&camera.longitude!==null);
+  $("mapCount").textContent=located.length+" GEOLOCATED CAMERAS";
+  $("mapNote").textContent=located.length?"Showing only cameras with explicit coordinates in the authorised source registry.":"No camera records currently include coordinates. The map does not invent camera locations.";
+  located.forEach(camera=>{
+   const element=document.createElement("button");element.type="button";element.title=camera.name;
+   element.style.cssText="width:13px;height:13px;border-radius:50%;border:2px solid #eaf7fa;background:#58c58b;box-shadow:0 0 0 5px #58c58b33;cursor:pointer";
+   const popup=new maplibregl.Popup({offset:14}).setHTML("<strong>"+esc(camera.name)+"</strong><br>"+esc(camera.district)+"<br><small>"+esc(camera.status)+"</small>");
+   mapMarkers.push(new maplibregl.Marker({element}).setLngLat([camera.longitude,camera.latitude]).setPopup(popup).addTo(map));
+  });
+ }
+ function initMap(){
+  if(map||!window.maplibregl){$("mapNote").textContent="Map library unavailable. Camera wall and status API remain available.";return;}
+  map=new maplibregl.Map({container:"map",center:[102.1,4.2],zoom:5,style:{version:8,sources:{"osm-raster":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"osm",type:"raster",source:"osm-raster"}]}});
+  map.addControl(new maplibregl.NavigationControl(),"top-right");
+  map.on("load",renderMap);
+ }
+ async function load(){
+  $("serviceState").textContent="CHECKING CAMERA SERVICE";
+  try{
+   const response=await fetch(API+"/cameras",{cache:"no-store"});
+   if(!response.ok)throw new Error("Camera API returned HTTP "+response.status);
+   const data=await response.json();cameras=Array.isArray(data.cameras)?data.cameras:[];
+   $("mTotal").textContent=data.count+" / "+data.capacity;
+   $("mFresh").textContent=data.summary.fresh;$("mUnchanged").textContent=data.summary.unchanged;
+   $("mStale").textContent=data.summary.stale;$("mOffline").textContent=data.summary.offline+data.summary.pending;
+   $("serviceState").textContent="CAMERA API ONLINE";
+   $("lastUpdated").textContent="Last API response · "+data.serverTimeMYT+" MYT";
+   renderWall();if(currentView==="map")renderMap();
+  }catch(error){
+   $("serviceState").textContent="API UNAVAILABLE";
+   $("lastUpdated").textContent=error.message;
+   $("cameraWall").innerHTML='<div class="empty-slot">CAMERA API UNAVAILABLE<br>Existing service may be starting or unreachable.</div>';
+  }
+ }
+ document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{setView(button.dataset.view);if(button.dataset.view==="map"){initMap();renderMap();}}));
+ $("refreshBtn").addEventListener("click",()=>load());
+ $("search").addEventListener("input",renderWall);$("statusFilter").addEventListener("change",renderWall);
+ $("themeBtn").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.colorScheme=light?"light":"dark";});
+ clock();setInterval(clock,1000);load();setInterval(load,30000);
+})();
+</script>
+</body></html>
