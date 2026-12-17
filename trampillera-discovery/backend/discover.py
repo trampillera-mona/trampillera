@@ -48,7 +48,7 @@ def discover_onvif(timeout=2.0):
                         "name":"ONVIF device — "+key,"url":xaddrs[0] if xaddrs else "http://"+key,
                         "kind":"ONVIF Network Video Transmitter","status":"TESTING","verified":False,
                         "notes":"ONVIF WS-Discovery response received. Stream URL and publication rights are not verified.",
-                        "discovery":"ONVIF WS-Discovery","onvif_xaddrs":xaddrs,
+                        "discovery":"ONVIF WS-Discovery","device_ip":key,"onvif_xaddrs":xaddrs,
                         "last_checked":datetime.now(timezone.utc).isoformat()}
                 except ET.ParseError: continue
     except OSError: pass
@@ -71,9 +71,11 @@ def scan_subnet(subnet,deep=False,timeout=0.45):
                 "discovery":"LAN port scan","last_checked":datetime.now(timezone.utc).isoformat()}
     # ONVIF is a standards-based multicast discovery step; no credentials are attempted.
     for item in discover_onvif(timeout=min(3.0,max(0.5,timeout*4))):
-        if ipaddress.ip_address(item["url"].split("/")[2].split(":")[0]).version==4:
-            if ipaddress.ip_address(item["url"].split("/")[2].split(":")[0]) in network:
+        try:
+            if ipaddress.ip_address(item["device_ip"]) in network:
                 found["onvif:"+item["id"]]=item
+        except ValueError:
+            continue
     return sorted(found.values(),key=lambda x:(x["url"],x["id"]))
 def main():
     p=argparse.ArgumentParser(description="Discover endpoints on your own private LAN.")
