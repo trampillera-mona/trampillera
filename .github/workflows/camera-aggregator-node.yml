@@ -1,0 +1,39 @@
+name: Camera Aggregator Integration Checks
+
+on:
+  pull_request:
+    paths:
+      - "app/live-camera-aggregator.js"
+      - "app/live-camera-aggregator.test.mjs"
+      - "app/server.js"
+      - "app/public/camera-aggregator/**"
+      - "app/package-lock.json"
+      - ".github/workflows/camera-aggregator-node.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app/live-camera-aggregator.js"
+      - "app/live-camera-aggregator.test.mjs"
+      - "app/server.js"
+      - "app/public/camera-aggregator/**"
+      - "app/package-lock.json"
+      - ".github/workflows/camera-aggregator-node.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: node --check server.js
+      - run: node --check live-camera-aggregator.js
+      - run: node --test live-camera-aggregator.test.mjs
