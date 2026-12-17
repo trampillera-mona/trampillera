@@ -72,13 +72,21 @@ async function readImageBody(response, maxBytes = MAX_IMAGE_BYTES) {
 export function createLiveCameraAggregator({ express, env = process.env, fetchImpl = fetch, now = Date.now } = {}) {
   if (!express?.Router) throw new TypeError("An Express-compatible instance is required.");
   const allowedHosts = parseHostAllowlist(env.CAMERA_AGGREGATOR_ALLOWED_HOSTS);
-  let cameras = parseCameraSources(env.CAMERA_AGGREGATOR_SOURCES_JSON || "[]", allowedHosts);
+  const staticCameras = parseCameraSources(env.CAMERA_AGGREGATOR_SOURCES_JSON || "[]", allowedHosts);
+  let cameras = [...staticCameras];
+  const ltaEnabled = String(env.CAMERA_AGGREGATOR_LTA_ENABLED ?? "true").toLowerCase() !== "false";
+  const LTA_API_URL = "https://api.data.gov.sg/v1/transport/traffic-images";
+  let ltaRefreshing = false;
+  let ltaLastSuccessAt = null;
+  let ltaLastError = null;
+  let ltaCameraCount = 0;
   const adminToken = String(env.CAMERA_AGGREGATOR_ADMIN_TOKEN || "");
   const requestedPollSeconds = Number(env.CAMERA_AGGREGATOR_POLL_INTERVAL_SECONDS || 30);
   const pollIntervalMs = (Number.isFinite(requestedPollSeconds) ? Math.max(10, Math.min(300, requestedPollSeconds)) : 30) * 1000;
   const cache = new Map();
   const router = express.Router();
   let timer = null;
+  let ltaTimer = null;
   let polling = false;
   let closed = false;
 
@@ -125,6 +133,51 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
     }
   }
 
+  async function refreshLtaCameras() {
+    if (!ltaEnabled || ltaRefreshing || closed) return;
+    ltaRefreshing = true;
+    try {
+      const response = await fetchImpl(LTA_API_URL, {
+        method: "GET", redirect: "error", signal: AbortSignal.timeout(10_000),
+        headers: { "User-Agent": "TRAMPILLERA-MEDIA-Ravens-Eye/0.2", "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("Singapore LTA API returned HTTP " + response.status + ".");
+      const payload = await response.json();
+      const rows = Array.isArray(payload?.items) ? payload.items.flatMap(item => Array.isArray(item?.cameras) ? item.cameras : []) : [];
+      if (!rows.length) throw new Error("Singapore LTA API returned no camera records.");
+      const discovered = [];
+      for (const row of rows) {
+        const cameraId = String(row?.camera_id ?? "").trim();
+        const idPart = cameraId.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 28);
+        const image = String(row?.image ?? "");
+        const latitude = Number(row?.location?.latitude);
+        const longitude = Number(row?.location?.longitude);
+        let imageUrl;
+        try { imageUrl = new URL(image); } catch { continue; }
+        if (!idPart || imageUrl.protocol !== "https:" || imageUrl.hostname !== "images.data.gov.sg" ||
+            !imageUrl.pathname.startsWith("/api/traffic-images/") || imageUrl.username || imageUrl.password ||
+            !Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+            !Number.isFinite(longitude) || longitude < -180 || longitude > 180) continue;
+        discovered.push({
+          id: "sg-lta-" + idPart, name: "Singapore LTA Camera " + cameraId,
+          district: "Singapore", source: "Land Transport Authority · data.gov.sg",
+          url: imageUrl.toString(), latitude, longitude, sourceTimestamp: String(row.timestamp || "")
+        });
+      }
+      if (!discovered.length) throw new Error("Singapore LTA response contained no valid, allow-listed image records.");
+      const unique = new Map();
+      for (const camera of discovered) if (!unique.has(camera.id)) unique.set(camera.id, camera);
+      const remaining = Math.max(0, MAX_CAMERAS - staticCameras.length);
+      const ltaCameras = [...unique.values()].slice(0, remaining);
+      cameras = [...staticCameras, ...ltaCameras];
+      ltaCameraCount = ltaCameras.length;
+      ltaLastSuccessAt = new Date(now()).toISOString();
+      ltaLastError = null;
+    } catch (error) {
+      ltaLastError = String(error?.message || "LTA_SOURCE_REFRESH_FAILED").slice(0, 180);
+    } finally { ltaRefreshing = false; }
+  }
+
   async function pollAll() {
     if (polling || closed || !cameras.length) return;
     polling = true;
@@ -135,7 +188,7 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
     } finally { polling = false; }
   }
 
-  router.get("/health", (_req, res) => res.json({ status: "ok", service: "live-camera-aggregator", configuredSources: cameras.length }));
+  router.get("/health", (_req, res) => res.json({ status: "ok", service: "live-camera-aggregator", configuredSources: cameras.length, providers: { singaporeLta: { enabled: ltaEnabled, cameras: ltaCameraCount, lastSuccessAt: ltaLastSuccessAt, lastError: ltaLastError } } }));
   router.get("/cameras", (_req, res) => {
     const timestamp = now();
     const items = cameras.map(camera => {
@@ -153,6 +206,7 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
       serverTimeMYT: MYT.format(new Date(timestamp)),
       pollIntervalSeconds: Math.round(pollIntervalMs / 1000),
       count: items.length, capacity: MAX_CAMERAS,
+      providers: { singaporeLta: { enabled: ltaEnabled, cameras: ltaCameraCount, lastSuccessAt: ltaLastSuccessAt, lastError: ltaLastError } },
       summary: {
         fresh: items.filter(item => item.status === "FRESH").length,
         unchanged: items.filter(item => item.status === "UNCHANGED").length,
@@ -198,7 +252,12 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
   });
 
   function start() {
-    if (timer || closed || !cameras.length) return;
+    if (timer || closed || (!cameras.length && !ltaEnabled)) return;
+    if (ltaEnabled) {
+      refreshLtaCameras().then(() => pollAll()).catch(error => console.error("[CAMERA_AGGREGATOR]", error.message));
+      ltaTimer = setInterval(() => refreshLtaCameras().then(() => pollAll()).catch(error => console.error("[CAMERA_AGGREGATOR]", error.message)), 60_000);
+      ltaTimer.unref?.();
+    }
     pollAll().catch(error => console.error("[CAMERA_AGGREGATOR]", error.message));
     timer = setInterval(() => pollAll().catch(error => console.error("[CAMERA_AGGREGATOR]", error.message)), pollIntervalMs);
     timer.unref?.();
@@ -206,7 +265,9 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
   function stop() {
     closed = true;
     if (timer) clearInterval(timer);
+    if (ltaTimer) clearInterval(ltaTimer);
     timer = null;
+    ltaTimer = null;
   }
-  return { router, start, stop, pollAll, getStatus: () => ({ configuredSources: cameras.length, cacheEntries: cache.size }) };
+  return { router, start, stop, pollAll, refreshLtaCameras, getStatus: () => ({ configuredSources: cameras.length, cacheEntries: cache.size, singaporeLta: { enabled: ltaEnabled, cameras: ltaCameraCount, lastSuccessAt: ltaLastSuccessAt, lastError: ltaLastError } }) };
 }
