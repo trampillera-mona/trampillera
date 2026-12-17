@@ -55,10 +55,22 @@ footer{border-top:1px solid var(--border);padding:26px 0 34px;color:#91a2b4;font
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:46px}.hero-copy{text-align:center}.hero-copy>p{margin-inline:auto}.hero-actions{justify-content:center}.section-head{display:block}.section-head p{margin-top:12px}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:580px){.wrap{width:min(100% - 28px,1200px)}.nav{min-height:66px}.brand{font-size:15px}nav{display:none}.nav-mark{font-size:9px}.hero{padding:38px 0 34px}.hero h1{font-size:42px}.hero-copy>p{font-size:15px}.ribbon .wrap{justify-content:center;text-align:center}.grid-3,.grid-2{grid-template-columns:1fr}.card-media{aspect-ratio:4/3}.card-media.contain{aspect-ratio:4/3}section{padding:42px 0}.foot{display:grid;gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.story-panel{position:relative;overflow:hidden;border:1px solid #38b2ac66;border-radius:20px;background:radial-gradient(circle at 85% 15%,#28776b55,transparent 32%),linear-gradient(135deg,#102d32,#14283a 62%,#332b24);padding:clamp(22px,4vw,42px);margin-top:24px}
+.story-panel:after{content:"";position:absolute;inset:auto -50px -100px auto;width:260px;height:260px;border:1px solid #f5c87833;border-radius:50%;box-shadow:0 0 0 24px #f5c8780a,0 0 0 48px #f5c87808;pointer-events:none}
+.story-panel h3{font-size:clamp(24px,3.5vw,36px);line-height:1.1;margin:10px 0;color:#f5d79b;max-width:760px}
+.story-panel p{color:#c1d2d2;max-width:850px;margin:10px 0;font-size:14px}
+.story-kicker{color:#70d7c7;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.story-tile{background:#071b2488;border:1px solid #b5e5d022;border-radius:13px;padding:16px}
+.story-tile strong{display:block;color:#f5d79b;font-size:13px;margin-bottom:6px}
+.story-tile span{display:block;color:#b6c8ca;font-size:12px}
+.story-disclaimer{font-size:11px!important;color:#b8c4c5!important;border-top:1px solid #ffffff20;padding-top:13px;margin-top:18px!important}
+@media(max-width:580px){.story-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/toogle/"><span class="teal">TOOGLE</span> <span class="gold">DINO™</span></a><nav aria-label="Main navigation"><a href="#merch">Merchandise</a><a href="#stickers">Sticker Packs</a><a href="#character">Character Sheets</a><a href="#contact">Project</a></nav><a class="nav-mark" href="/toogle/dino/">DINO ACADEMY ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="/toogle/"><span class="teal">TOOGLE</span> <span class="gold">DINO™</span></a><nav aria-label="Main navigation"><a href="#merch">Merchandise</a><a href="#stickers">Sticker Packs</a><a href="#tartufini">Tartufini Expedition</a><a href="#character">Character Sheets</a><a href="#contact">Project</a></nav><a class="nav-mark" href="/toogle/dino/">DINO ACADEMY ↗</a></div></header>
 <main>
 <div class="wrap hero">
 <div class="hero-copy"><div class="eyebrow">TRAMPILLERA · Melaka & Southeast Asia</div><h1>Meet <span class="gradient">TOOGLE DINO</span>:<br>The Little Ambassador of Knowledge.</h1><p>Discover the original TOOGLE DINO character and its first merchandise concept collection — collectibles, everyday desk objects, messenger stickers and official character reference artwork.</p><div class="hero-actions"><a class="btn" href="#merch">EXPLORE THE COLLECTION</a><a class="btn secondary" href="#character">VIEW CHARACTER SHEETS</a></div></div>
@@ -76,6 +88,25 @@ footer{border-top:1px solid var(--border);padding:26px 0 34px;color:#91a2b4;font
 <article class="card"><div class="card-media"><span class="tag">Pack 01 · 8 Stickers</span><img src="/toogle/dino/merchandise/assets/sticker-everyday-reactions.jpg" alt="TOOGLE DINO Everyday Reactions sticker sheet with eight expressive character poses" loading="lazy"></div><div class="card-body"><h3>Everyday Reactions</h3><p>Friendly waves, hearts, ideas, celebration, laughter and everyday expressions.</p><div class="card-foot"><span class="status">Digital concept</span><span class="status">8 designs</span></div></div></article>
 <article class="card"><div class="card-media"><span class="tag">Pack 02 · 8 Stickers</span><img src="/toogle/dino/merchandise/assets/sticker-news-tech-discovery.jpg" alt="TOOGLE DINO News, Tech and Discovery sticker sheet" loading="lazy"></div><div class="card-body"><h3>News, Tech & Discovery</h3><p>Reporter microphone, breaking news, technology, globe, research and discovery themes.</p><div class="card-foot"><span class="status">Digital concept</span><span class="status">8 designs</span></div></div></article>
 <article class="card"><div class="card-media"><span class="tag">Pack 03 · 8 Stickers</span><img src="/toogle/dino/merchandise/assets/sticker-business-asean-culture.jpg" alt="TOOGLE DINO Business and ASEAN Culture sticker sheet" loading="lazy"></div><div class="card-body"><h3>Business & ASEAN Culture</h3><p>Business, growth, respectful greetings, regional food, tropical details and cultural motifs.</p><div class="card-foot"><span class="status">Digital concept</span><span class="status">8 designs</span></div></div></article>
+</div></section>
+
+<section class="wrap" id="tartufini"><div class="section-head"><div><div class="eyebrow">Southeast Asia · Tropical story collection</div><h2>The Ancient Truffle Kingdom</h2></div><p>A new original adventure inspired by the warm, humid forests and remarkable fungal life of tropical Southeast Asia.</p></div>
+<div class="story-panel">
+<div class="story-kicker">TOOGLE DINO & TARTUFINI · EXPEDITION 01</div>
+<h3>Welcome to the Tropical Truffle Kingdom.</h3>
+<p>In a story set in a mythical age of dinosaurs, the little elephant-dinosaur explorers travel through steaming rainforests, giant fern valleys and ancient tree groves. Their keen trunks lead them towards mysterious scents beneath the forest floor — where TARTUFINI, keeper of the underground kingdom, reveals the secrets of fungi, roots and hidden forest networks.</p>
+<p>Inspired by Southeast Asia: from the rainforests of the Malay Peninsula and Melaka's wider region to the ancient forests of Borneo and Sumatra. Warm temperatures, seasonal monsoon rains, rich organic matter and extraordinary forest habitats make this a natural setting for a story about the hidden world of fungi.</p>
+<div class="story-grid">
+<div class="story-tile"><strong>🐘 TOOGLE DINO</strong><span>The curious explorer and legendary truffle hunter, equipped with a remarkable nose and an even greater appetite for discovery.</span></div>
+<div class="story-tile"><strong>🍄 TARTUFINI</strong><span>The tiny keeper of fungal knowledge, guiding the expedition through mycelium paths and the secrets beneath ancient trees.</span></div>
+<div class="story-tile"><strong>🌿 TROPICAL SOUTHEAST ASIA</strong><span>A world of rainforest trails, giant leaves, monsoon skies, forest-floor discoveries and biodiversity-inspired adventures.</span></div>
+</div>
+<p class="story-disclaimer">A fictional character universe inspired by real tropical ecology. The dinosaur-era truffle hunts and the elephant-dinosaur creatures are imaginative storytelling, not claims of documented prehistoric behaviour. Fungi existed long before dinosaurs; modern tropical forests contain diverse fungal communities, including species associated with tree roots and decaying wood.</p>
+</div>
+<div class="grid-3" style="margin-top:18px">
+<article class="card"><div class="card-body"><h3>Ancient Forest Explorer Kit</h3><p>A proposed themed collection of field notebook, explorer stickers and TOOGLE DINO discovery cards inspired by Southeast Asian rainforest habitats.</p><div class="card-foot"><span class="status">Story concept</span><span class="status">01</span></div></div></article>
+<article class="card"><div class="card-body"><h3>TARTUFINI — Mycelium Guide</h3><p>A character-led mini knowledge series introducing fungi, mycelium, tree-root partnerships and the importance of forest ecosystems.</p><div class="card-foot"><span class="status">Story concept</span><span class="status">02</span></div></div></article>
+<article class="card"><div class="card-body"><h3>Monsoon Expedition Collection</h3><p>Regional artwork, apparel and collectible designs featuring tropical rain, giant leaves, forest trails and the two little explorers.</p><div class="card-foot"><span class="status">Story concept</span><span class="status">03</span></div></div></article>
 </div></section>
 <section class="wrap" id="character"><div class="section-head"><div><div class="eyebrow">Official visual reference · Edition 01</div><h2>Character Design & Brand Bible</h2></div><p>The supplied original reference artwork establishes the character's appearance, expressions, movement language and regional visual identity.</p></div><p class="gallery-intro">Reference sheets for future illustration, animation, publishing, product development and licensing discussions.</p>
 <div class="grid-2">
