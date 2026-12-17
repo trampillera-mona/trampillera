@@ -53,7 +53,7 @@ async function withService({ fetchImpl, env = {} }, run) {
 }
 
 test("camera API reports pending until a real frame is collected", async () => {
-  await withService({ fetchImpl: async () => new Response(Buffer.from("jpeg"), { headers: { "content-type": "image/jpeg" } }) }, async ({ base }) => {
+  await withService({ fetchImpl: async () => new Response(Buffer.from([0xff, 0xd8, 0xff, 0xd9]), { headers: { "content-type": "image/jpeg" } }) }, async ({ base }) => {
     const response = await fetch(base + "/cameras");
     assert.equal(response.status, 200);
     const payload = await response.json();
@@ -67,7 +67,7 @@ test("collector caches approved image bytes and serves the snapshot", async () =
   let upstreamOptions;
   await withService({ fetchImpl: async (_url, options) => {
     upstreamOptions = options;
-    return new Response(Buffer.from("real-image-bytes"), { headers: { "content-type": "image/jpeg" } });
+    return new Response(Buffer.from([0xff, 0xd8, 0xff, 0xd9]), { headers: { "content-type": "image/jpeg" } });
   } }, async ({ base, aggregator }) => {
     await aggregator.pollAll();
     assert.equal(upstreamOptions.redirect, "error");
@@ -76,7 +76,7 @@ test("collector caches approved image bytes and serves the snapshot", async () =
     const snapshot = await fetch(base + "/snapshot/melaka-01");
     assert.equal(snapshot.status, 200);
     assert.equal(snapshot.headers.get("content-type"), "image/jpeg");
-    assert.equal(Buffer.from(await snapshot.arrayBuffer()).toString(), "real-image-bytes");
+    assert.equal(Buffer.from(await snapshot.arrayBuffer()).toString("hex"), "ffd8ffd9");
   });
 });
 
