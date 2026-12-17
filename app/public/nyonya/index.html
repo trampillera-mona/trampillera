@@ -391,6 +391,101 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 @media(max-width:900px){#news .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#news .feed{grid-template-columns:1fr}#news .news-region-column{padding:11px}#news .news-story-image{height:150px}}
 </style>
+
+<style id="nyonya-visual-refinement-v2">
+/* Visual refinement v2 — layout and hierarchy only. Existing palette and theme tokens are intentionally untouched. */
+/* Header ornament: preserve every existing colour; strengthen only line weight and legibility. */
+.header .ny-header-art>g:first-of-type{stroke-width:1.8}
+.header .ny-header-art>g:nth-of-type(2){stroke-width:1.15}
+.ny-ornament{height:20px;opacity:1}
+.ny-ornament svg{height:20px}
+.ny-ornament svg>path:first-child{stroke-width:1.15}
+.ny-ornament svg>g{stroke-width:1.45}
+.ny-ornament svg>g:last-child{stroke-width:1.1}
+/* Editorial type scale: stronger hierarchy without changing text colours. */
+.hero-immersive .eyebrow,.ny-kicker,.eyebrow.mono{font-size:10px;font-weight:750;letter-spacing:.16em}
+.hero-immersive h1{line-height:1.02;max-width:880px}
+.sectionhead h2,.ny-section-line h2{font-size:clamp(22px,2.7vw,29px);line-height:1.16;font-weight:760;letter-spacing:-.035em}
+.classic-lead h2,.ny-lead-story h2{line-height:1.08;font-weight:760}
+.classic-link b,.ny-side-story h3,.ny-column h3{line-height:1.3;font-weight:720}
+.sectionhead p,.ny-column p,.ny-side-story p,.classic-link span{line-height:1.7}
+/* News desk: align story cards, metadata and spacing as one editorial system. */
+#news .news-region-column{padding:14px;gap:11px}
+#news .news-region-head{padding:5px 2px 12px;margin-bottom:2px}
+#news .news-story-card{border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#news .news-story-image{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+#news .news-story-body{padding:13px;gap:8px}
+#news .news-story-meta{font-size:9px;line-height:1.5;letter-spacing:.07em}
+#news .news-story-card h3{font-size:clamp(13px,1.05vw,15px);line-height:1.42;font-weight:720}
+#news .news-story-card p{font-size:11px;line-height:1.65}
+#news .news-story-card a{margin-top:5px;align-self:flex-start}
+/* Shared spacing and framing for information modules. */
+.ny-column,.feature,.stage,.region,.classic-link{padding:16px;border-radius:14px}
+.ny-columns,.featuregrid,.roadmap,.regions{gap:12px}
+.ny-section-line{padding-bottom:13px;margin-bottom:16px}
+/* Footer: consistent map, project information and navigation groups. */
+.footer{padding:30px 0 42px;line-height:1.75}
+.footer-map{margin:0 0 20px;border-radius:14px;overflow:hidden}
+.footer-map-head{padding:13px 15px}
+.footrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding:4px 0 18px}
+.footer-links{padding-top:14px;margin-top:14px;border-top:1px solid var(--line);gap:10px 16px}
+.social-row{gap:10px;margin:14px 0}
+/* Two-character identity: TOOGLE DINO and TARTUFINI share one assistant space. */
+.ny-dino-head{align-items:center;gap:14px}
+.ny-dino-brand{display:flex;align-items:center;gap:18px;min-width:0;flex-wrap:wrap}
+.ny-dino-identity,.ny-tartufini-identity{display:flex;align-items:center;gap:9px;min-width:0}
+.ny-dino-identity{padding-right:15px;border-right:1px solid var(--line)}
+.ny-dino-avatar,.ny-tartufini-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center}
+.ny-tartufini-avatar{color:var(--gold);border:1px solid var(--line);border-radius:14px}
+.ny-tartufini-avatar svg{width:31px;height:31px;display:block}
+.ny-dino-identity b,.ny-tartufini-identity b{display:block;font-size:11px;letter-spacing:.1em;line-height:1.3}
+.ny-dino-identity small,.ny-tartufini-identity small{display:block;color:var(--muted);font-size:8px;letter-spacing:.07em;line-height:1.45;margin-top:4px}
+.ny-dino-tools{gap:8px;padding:11px 14px}
+.ny-dino-chat{padding:16px;gap:12px}
+.ny-dino-msg{line-height:1.75}
+.ny-dino-compose{padding:14px}
+.ny-dino-compose textarea{line-height:1.55}
+/* Responsive refinements: keep controls and the character duo readable on phones. */
+@media(max-width:900px){
+ .footrow{gap:16px}
+ #news .news-region-column{padding:12px}
+}
+@media(max-width:760px){
+ .header .ny-header-art>g:first-of-type{stroke-width:1.65}
+ .ny-ornament{height:18px}.ny-ornament svg{height:18px}
+ .ny-dino-brand{gap:12px}
+ .ny-dino-identity{padding-right:10px}
+ .ny-dino-identity small,.ny-tartufini-identity small{max-width:170px}
+}
+@media(max-width:600px){
+ .sectionhead{gap:8px}
+ .sectionhead h2,.ny-section-line h2{font-size:22px}
+ #news .feed{grid-template-columns:1fr;gap:12px}
+ #news .news-region-column{padding:11px}
+ #news .news-story-body{padding:12px}
+ .ny-columns,.featuregrid,.roadmap,.regions{gap:9px}
+ .footrow{grid-template-columns:1fr;gap:14px}
+ .footer-map iframe{height:190px}
+ .ny-dino-head{align-items:flex-start;padding:13px}
+ .ny-dino-brand{display:grid;grid-template-columns:1fr;gap:10px}
+ .ny-dino-identity{border-right:0;padding-right:0}
+ .ny-tartufini-identity{padding-left:0}
+ .ny-dino-avatar,.ny-tartufini-avatar{width:36px;height:36px;flex-basis:36px}
+ .ny-tartufini-avatar svg{width:27px;height:27px}
+ .ny-dino-identity small,.ny-tartufini-identity small{font-size:7px}
+ .ny-dino-window{height:94dvh;max-height:94dvh}
+ .ny-dino-tools{max-height:112px;overflow:auto}
+ .ny-dino-compose-row{align-items:flex-start}
+ .ny-dino-compose-row small{max-width:65%;line-height:1.5}
+}
+@media(max-width:380px){
+ .ny-dino-head{gap:7px}
+ .ny-dino-identity b,.ny-tartufini-identity b{font-size:10px}
+ .ny-dino-identity small,.ny-tartufini-identity small{letter-spacing:.03em}
+ .footer-links{gap:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){.ny-dino-launch,.ny-dino-window{scroll-behavior:auto}}
+</style>
 </head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
@@ -811,7 +906,7 @@ if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")|
 <button class="ny-dino-launch" id="nyDinoLaunch" type="button"><span class="ny-dino-dot"></span> ASK TOOGLE DINO <span>✦</span></button>
 <div class="ny-dino-backdrop" id="nyDinoBackdrop" role="dialog" aria-modal="true" aria-label="TOOGLE DINO regional AI assistant">
  <section class="ny-dino-window">
-  <header class="ny-dino-head"><div class="ny-dino-brand"><div class="ny-dino-avatar">D</div><div><b>TOOGLE DINO</b><small>REGIONAL INTELLIGENCE · MELAKA & SOUTHEAST ASIA</small></div></div><button type="button" id="nyDinoClose" aria-label="Close assistant">✕</button></header>
+  <header class="ny-dino-head"><div class="ny-dino-brand"><div class="ny-dino-identity"><div class="ny-dino-avatar" aria-hidden="true">D</div><div><b>TOOGLE DINO</b><small>KNOWLEDGE · DISCOVERY · REGIONAL INTELLIGENCE</small></div></div><div class="ny-tartufini-identity"><div class="ny-tartufini-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Truffle mushroom"><path d="M24 5c4-2 7 1 10 2 4 1 7 4 8 8 2 3 1 7-1 10-1 3-4 5-5 8-1 4-4 8-9 9-4 1-8-1-10-4-3-1-6-3-7-7-3-2-4-6-2-10 1-4 4-7 8-9 2-3 5-5 8-7Z" fill="currentColor" opacity=".88"/><path d="M14 18c3-2 4-5 8-6M31 12c-1 3 1 5 4 7M12 27c4-1 6 1 7 4M29 27c3-2 6-1 8 1M22 37c2-3 5-4 8-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/><circle cx="19" cy="20" r="1.2" fill="currentColor"/><circle cx="30" cy="22" r="1.1" fill="currentColor"/><circle cx="24" cy="30" r="1.1" fill="currentColor"/></svg></div><div><b>TARTUFINI</b><small>TRUFFLE · GASTRONOMY · TASTE</small></div></div></div><button type="button" id="nyDinoClose" aria-label="Close assistant">✕</button></header>
   <div class="ny-dino-tools"><button type="button" id="nyDinoMic">🎙 Voice</button><label>＋ Import file<input type="file" id="nyDinoFile" accept=".txt,.md,.csv,.json,.log,text/plain,text/markdown,text/csv,application/json"></label><button type="button" id="nyDinoExport">⇩ Export chat</button><button type="button" id="nyDinoStopVoice">Stop speech</button><label style="display:flex;align-items:center;gap:5px"> <input type="checkbox" id="nyDinoVoiceOut" style="display:inline;width:auto"> Speak replies</label></div>
   <div class="ny-dino-chat" id="nyDinoChat" aria-live="polite"></div>
   <div class="ny-dino-compose"><textarea id="nyDinoInput" placeholder="Ask TOOGLE DINO about Melaka, Malaysia or Southeast Asia…"></textarea><div class="ny-dino-file" id="nyDinoFileLabel">No file selected · TXT / MD / CSV / JSON / LOG · 150 KB max</div><div class="ny-dino-compose-row"><small>AI assists. Human judgement remains essential.</small><button id="nyDinoSend" type="button">SEND ↗</button></div></div>
