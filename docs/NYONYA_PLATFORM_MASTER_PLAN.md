@@ -252,3 +252,32 @@ A phase is not complete until:
 ---
 
 **Current checkpoint:** this document records the initial repository and deployment audit. It does not claim that every public page, API, feed, database record or user workflow has been tested. No production files have been changed by this planning checkpoint.
+
+
+## 10. Section behavior observed in source review
+
+The current shared section template is not yet a complete implementation of every named destination:
+
+- **News:** reads `/api/v1/news`, separates Melaka, Malaysia and Southeast Asia desks, paginates approved items, displays original source links and explicitly labels empty slots rather than inventing headlines.
+- **Assistant:** sends reader questions to `/api/ai/chat` with the `NYONYA_PUBLIC` domain and a TOOGLE DINO regional-assistant instruction. The interface correctly labels AI output as analysis rather than independent verification.
+- **Map:** embeds OpenStreetMap for the Melaka area.
+- **Weather:** requests current conditions from Open-Meteo and displays a source-unavailable message if the request fails.
+- **Beaches, restaurants, stay, clubs, travel, shops, business, discover and culture:** currently use a generic external-discovery handoff to Google Maps, OpenStreetMap and web search. These are discovery links, not a NYONYA-verified directory.
+- **Market, radio, TV, events and community:** currently show explicit future-work / disabled-state notices. No live marketplace, broadcaster, verified event calendar or public community posting is claimed as operational.
+
+This is a useful and honest prototype foundation. The next work should replace generic handoffs with structured, sourced NYONYA records one module at a time, and replace future-work notices only when the relevant operational safeguards and data sources exist.
+
+## 11. First implementation priorities
+
+Priority order based on the current source review:
+
+1. **Baseline verification:** test the production homepage, representative section routes, readiness/health endpoints and news API. Capture actual response codes and observed behavior.
+2. **Newsroom completeness:** verify live feed population, source attribution, categories, pagination and empty/error states. Add editorial standards and archive navigation where absent.
+3. **Melaka discovery data model:** build a source-backed place directory and detail page before expanding external search handoffs.
+4. **Events directory:** establish organiser, source, start/end time, venue, status, last-checked date and moderation fields before public event listings.
+5. **Business and hospitality directory:** establish partner/owner provenance, contact verification and listing expiry before displaying directory claims.
+6. **Community and marketplace safeguards:** identity, moderation queue, abuse reporting, privacy controls, listing expiry and audit trail before enabling public submissions.
+7. **Radio/TV rights and player integration:** connect only licensed streams and rights-cleared media; keep idle/empty states honest.
+8. **TOOGLE DINO:** improve source-linked answers and route-aware discovery after the underlying directories and content records are dependable.
+
+No module should be marked LIVE or VERIFIED merely because its page or navigation link exists.
