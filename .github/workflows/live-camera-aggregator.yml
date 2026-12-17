@@ -1,0 +1,30 @@
+name: Live Camera Aggregator Checks
+on:
+  push:
+    paths:
+      - "trampillera-live-camera-aggregator/**"
+      - ".github/workflows/live-camera-aggregator.yml"
+  pull_request:
+    paths:
+      - "trampillera-live-camera-aggregator/**"
+      - ".github/workflows/live-camera-aggregator.yml"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trampillera-live-camera-aggregator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: trampillera-live-camera-aggregator/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile Python
+        run: python -m compileall -q app.py tests
+      - name: Run tests
+        run: pytest -q
