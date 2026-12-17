@@ -23,13 +23,29 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 @media(max-width:900px){.ny-live-controls{grid-template-columns:1fr 1fr}.ny-live-query{grid-column:1/-1}.ny-live-multiplexer{grid-template-columns:repeat(2,minmax(0,1fr));max-height:1050px}}
 @media(max-width:600px){.ny-live-heading{align-items:start;flex-direction:column}.ny-live-feature{grid-template-columns:1fr}.ny-live-search-panel{padding:12px}.ny-live-search-title{align-items:start;flex-direction:column}.ny-live-controls{grid-template-columns:1fr}.ny-live-query{grid-column:auto}.ny-live-multiplexer{grid-template-columns:1fr;max-height:1100px}.ny-live-player{min-height:175px}.ny-live-results-head{flex-direction:column}.ny-live-bottom{display:grid;gap:8px}.ny-live-modal{padding:10px}.ny-live-modal-head{align-items:start;flex-direction:column}.ny-live-modal-grid{grid-template-columns:1fr}.ny-live-modal-player iframe{height:55vh}.ny-live-modal-map iframe{height:300px}.ny-live-modal:fullscreen .ny-live-modal-grid{height:auto}.ny-live-modal:fullscreen .ny-live-modal-player iframe{height:55vh}.ny-live-modal:fullscreen .ny-live-modal-map iframe{height:300px}}
 
+
+/* Provider-hosted live camera panels */
+.ny-live-video-section{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(145deg,#16251b44,#0a120d22)}
+.ny-live-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ny-live-video-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+.ny-live-video-frame{position:relative;aspect-ratio:16/9;background:#05090d}
+.ny-live-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ny-live-video-info{padding:12px 13px}
+.ny-live-video-info h3{font-size:14px;margin:0 0 5px}
+.ny-live-video-info p{font-size:10px;color:var(--muted);margin:0 0 9px}
+.ny-live-video-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font:9px ui-monospace,monospace;color:var(--muted)}
+.ny-live-video-meta a{color:var(--gold2)}
+.ny-live-video-status{color:var(--teal);letter-spacing:.07em}
+@media(max-width:900px){.ny-live-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ny-live-video-grid{grid-template-columns:1fr}.ny-live-video-info{padding:11px}}
+
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap">MELAKA · MALAYSIA · NUSANTARA &nbsp; / &nbsp; REGIONAL LIVE INFORMATION</div></div>
 <header class="head"><div class="wrap nav">
 <a class="brand" href="/nyonya/" aria-label="NYONYA.NEWS home"><span class="mark">N</span><span><strong>NYONYA.NEWS</strong><small>REGIONAL MEDIA · MELAKA</small></span></a>
-<nav class="navlinks"><a href="#public">PUBLIC LIVE</a><a href="#business">BUSINESS LIVE</a><a href="#map">LIVE MAP</a><a href="#privacy">PRIVACY</a></nav>
+<nav class="navlinks"><a href="#public">PUBLIC LIVE</a><a href="#regional-video">SELANGOR LIVE</a><a href="#business">BUSINESS LIVE</a><a href="#map">LIVE MAP</a><a href="#privacy">PRIVACY</a></nav>
 <div class="actions"><a class="btn" href="/nyonya/">← NYONYA HOME</a><button class="theme" id="themeToggle" type="button" aria-label="Switch day/night theme">☀</button></div>
 </div></header>
 <main>
@@ -66,6 +82,17 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
  <div class="ny-live-modal" id="nyLiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Camera player and location map"><div class="ny-live-modal-head"><div><span class="small">NYONYA LIVE · MULTIPLEXER</span><h3 id="nyLiveModalTitle">Camera source</h3></div><div class="ny-live-modal-actions"><button type="button" id="nyLiveFullscreen">FULL SCREEN ⛶</button><button type="button" id="nyLiveClose" aria-label="Close player">CLOSE ✕</button></div></div><div class="ny-live-modal-grid"><div class="ny-live-modal-player"><div class="ny-live-modal-status" id="nyLiveModalStatus">OFFICIAL EXTERNAL SOURCE · EMBED AVAILABILITY VARIES</div><iframe id="nyLiveFrame" title="Official camera source portal" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="ny-live-frame-fallback">If the authority does not allow its portal to be embedded, <a id="nyLiveExternal" href="#" target="_blank" rel="noopener noreferrer">open the official source in a new tab ↗</a>.</div></div><div class="ny-live-modal-map"><div class="ny-live-map-heading">SERVICE AREA MAP · APPROXIMATE CITY CENTRE</div><iframe id="nyLiveMap" title="Map for selected camera location" loading="lazy"></iframe><a id="nyLiveDirections" class="ny-live-map-route" href="#" target="_blank" rel="noopener noreferrer">DIRECTIONS TO THIS LOCATION ↗</a></div></div></div>
 </div>
 </section>
+
+<section class="ny-live-video-section" id="regional-video"><div class="wrap">
+ <div class="section-head"><div><div class="eyebrow">NYONYA LIVE · REGIONAL VIDEO</div><h2>Selangor live cameras</h2><p>Three public camera players hosted by OpenCCTV. The original provider serves each stream; NYONYA.NEWS does not relay or record the video.</p></div><span class="tag">3 PROVIDER PLAYERS</span></div>
+ <div class="ny-live-video-grid">
+  <article class="ny-live-video-card" id="ny-live-cheras"><div class="ny-live-video-frame"><iframe src="https://opencctv.org/embed/310576" title="Cheras, Selangor — OpenCCTV live camera" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="ny-live-video-info"><h3>Cheras · Selangor</h3><p>Public traffic camera · Cheras</p><div class="ny-live-video-meta"><span class="ny-live-video-status">● EXTERNAL PLAYER</span><a href="https://opencctv.org/cameras/malaysia/selangor/cheras/cheras-310576" target="_blank" rel="noopener noreferrer">Open at OpenCCTV ↗</a></div></div></article>
+  <article class="ny-live-video-card" id="ny-live-meru-taman"><div class="ny-live-video-frame"><iframe src="https://opencctv.org/embed/309976" title="Meru North-west, Taman Daya Meru — OpenCCTV live camera" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="ny-live-video-info"><h3>Meru · North-west · Taman Daya Meru</h3><p>Public camera · Meru, Selangor</p><div class="ny-live-video-meta"><span class="ny-live-video-status">● EXTERNAL PLAYER</span><a href="https://opencctv.org/cameras/malaysia/selangor/meru/meru-north-west-taman-daya-meru-309976" target="_blank" rel="noopener noreferrer">Open at OpenCCTV ↗</a></div></div></article>
+  <article class="ny-live-video-card" id="ny-live-meru-bukit"><div class="ny-live-video-frame"><iframe src="https://opencctv.org/embed/318471" title="Meru, Jalan Bukit Payung — OpenCCTV live camera" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="ny-live-video-info"><h3>Meru · Jalan Bukit Payung</h3><p>Public camera · Meru, Selangor</p><div class="ny-live-video-meta"><span class="ny-live-video-status">● EXTERNAL PLAYER</span><a href="https://opencctv.org/cameras/malaysia/selangor/meru/meru-jalan-bukit-payung-318471" target="_blank" rel="noopener noreferrer">Open at OpenCCTV ↗</a></div></div></article>
+ </div>
+ <p class="small" style="margin-top:12px">Playback is provided by OpenCCTV and may depend on provider availability, browser restrictions and regional network access. If a player is blank, use its direct provider link. These external players are separate from the NYONYA still-image camera index.</p>
+</div></section>
+
 <section class="section" id="business"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">02 · BUSINESS NETWORK</div><h2>Business Live</h2><p>Camera listings are published only after the business owner authorises the public feed and its display conditions.</p></div></div>
 <div class="grid">
