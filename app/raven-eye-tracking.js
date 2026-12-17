@@ -1,4 +1,5 @@
 import { Router } from "express";
+import rateLimit from "express-rate-limit";
 
 const OPEN_SKY_TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky/protocol/openid-connect/token";
 const OPEN_SKY_API = "https://opensky-network.org/api";
@@ -57,6 +58,7 @@ async function getOpenSkyToken(fetchImpl) {
 }
 export function createRavenEyeTrackingRouter({ fetchImpl = fetch } = {}) {
   const router = Router();
+  router.use(rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false }));
 
   router.get("/status", (_req, res) => {
     res.json({
@@ -72,8 +74,8 @@ export function createRavenEyeTrackingRouter({ fetchImpl = fetch } = {}) {
     const lomin = numberParam(req.query.lomin, 95, -180, 180);
     const lamax = numberParam(req.query.lamax, 25, -90, 90);
     const lomax = numberParam(req.query.lomax, 135, -180, 180);
-    if ([lamin, lomin, lamax, lomax].some(value => value === null) || lamin >= lamax || lomin >= lomax) {
-      return res.status(400).json({ status: "INVALID_REQUEST", error: "Provide a valid bounding box: lamin < lamax and lomin < lomax." });
+    if ([lamin, lomin, lamax, lomax].some(value => value === null) || lamin >= lamax || lomin >= lomax || (lamax - lamin) * (lomax - lomin) > 2500) {
+      return res.status(400).json({ status: "INVALID_REQUEST", error: "Provide a valid bounding box: lamin < lamax, lomin < lomax and area no larger than 2,500 square degrees." });
     }
     const key = ["aircraft", lamin, lomin, lamax, lomax].join(":");
     const previous = cached(key, 15_000);
