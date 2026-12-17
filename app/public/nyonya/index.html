@@ -507,6 +507,62 @@ html[data-theme="light"] #news .news-story-card{background:#f7f9f7}
  .ny-brand-copy strong{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.classic-link,.ny-photo-tile img{transition:none}}
+
+/* USER REQUEST — restore the original forest-green / warm-gold palette.
+   Keep the refreshed layout and typography; remove decorative image overlays only. */
+:root{--bg:#09110e;--panel:#111d17;--panel2:#17271e;--line:#314538;--text:#f2f4ec;--muted:#aab8aa;--gold:#dfc18a;--gold2:#f3dfb8;--teal:#8bc8b3;--cyan:#8bc8b3;--shadow:0 24px 70px #0008}
+body.nyonya-home{background:radial-gradient(ellipse at 78% -8%,#3a4b37 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#172b22 0,transparent 40%),var(--bg);color:var(--text)}
+.topline{background:#08100de8;border-bottom-color:#ffffff16}
+.topline .wrap{color:#bdc9bc}
+.topline a,.navlinks a:hover,.classic-sections a:hover{color:var(--gold)}
+.header{background:#0c1511ef;border-bottom-color:var(--line);box-shadow:none}
+.ny-brand-copy strong{color:var(--gold2)}
+.ny-brand .mark{background:linear-gradient(145deg,#344637,#111b15);border-color:#dfc18a88;color:var(--gold)}
+.navdrop>button,.pill,.theme-toggle,.lang-select{border-color:var(--line);background:#ffffff08;color:var(--text)}
+.navdrop .dropmenu{background:#111d17;border-color:var(--line)}
+.navdrop .dropmenu button:hover{background:#8bc8b31a;color:var(--teal)}
+.navright .btn,.ny-dino-launch{background:var(--gold);border-color:var(--gold);color:#1b241b}
+.ny-header-live{background:#0c1511;border-top-color:#dfc18a33}
+.ny-live-kicker,.ny-clock b,.ny-weather-copy strong{color:var(--gold2)}
+.ny-ticker{background:#111d17;border-block-color:var(--line)}
+.ny-ticker b{background:#a9232e;color:#fff}
+.ny-ticker-window span{color:#d8e1d3}
+.hero.hero-immersive{background:#09140f}
+.hero.hero-immersive:before{content:none!important;display:none!important;background:none!important}
+.hero-immersive .hero-slide{filter:none!important}
+.hero-immersive h1 em{color:#ffe0a6}
+.hero-immersive .stat{background:rgba(5,16,11,.72);border-color:#ffffff66}
+.hero-dot.is-active{background:var(--gold);border-color:var(--gold)}
+.classic-front{background:linear-gradient(180deg,#0c1511,#101b15)}
+.classic-lead,.classic-link,.ny-side-story,.ny-media-card,.ny-column{border-color:var(--line);background:linear-gradient(145deg,#1b2a20,#101913)}
+.classic-link:hover{border-color:var(--teal)}
+.classic-link b,.ny-lead-story .eyebrow,#news .news-region-title{color:var(--gold2)}
+.classic-sections a{border-color:var(--line);background:#ffffff05}
+.ny-photo-tile{border-color:#ffffff22;background:#18251c}
+.ny-photo-tile img{filter:none!important}
+.ny-photo-tile:after{content:none!important;display:none!important;background:none!important}
+.ny-lead-story:after{content:none!important;display:none!important;background:none!important}
+.ny-side-story a,.ny-link,.ny-media-copy a,.ny-column a,#news .news-story-meta{color:var(--teal)}
+.ny-media-art{background:radial-gradient(circle at 75% 22%,#dfc18a66,transparent 22%),linear-gradient(135deg,#3d5947,#1b3023 65%,#0b130e)}
+#news{background:linear-gradient(145deg,#0b130e,#152219 55%,#0c1511);border-block-color:var(--line)}
+#news .news-region-column{background:linear-gradient(145deg,#1b2a20,#101913)}
+#news .news-story-card{background:#0e1711}
+#news .news-placeholder{border-left-color:var(--gold)}
+#news .statusnote{color:var(--gold2)}
+footer,.footer{background:#08100d;border-top-color:var(--line)}
+.ny-dino-window{background:#111d17;border-color:var(--line)}
+.ny-dino-head{background:linear-gradient(120deg,#22372a,#111d17)}
+html[data-theme="light"] body.nyonya-home{background:#edf1e9;color:#1b2920}
+html[data-theme="light"] .topline{background:#dce5da;color:#526252}
+html[data-theme="light"] .header{background:#f7f8f4f8}
+html[data-theme="light"] .ny-brand-copy strong{color:#4c3b20}
+html[data-theme="light"] .navlinks{color:#334536}
+html[data-theme="light"] .ny-header-live,html[data-theme="light"] .ny-ticker{background:#e4ebe0}
+html[data-theme="light"] .classic-front{background:#e9efe8}
+html[data-theme="light"] .classic-lead,html[data-theme="light"] .classic-link,html[data-theme="light"] .ny-side-story,html[data-theme="light"] .ny-media-card,html[data-theme="light"] .ny-column{background:#fff}
+html[data-theme="light"] #news{background:#e6ece5}
+html[data-theme="light"] #news .news-region-column{background:#fff}
+html[data-theme="light"] #news .news-story-card{background:#f7f9f7}
 </style>
 
 </head>
