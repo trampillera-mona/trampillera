@@ -22,6 +22,15 @@ function parseFeed(xml,region,country) {
 export function createRavenEyeNewsRouter({express,fetchImpl=fetch,now=Date.now}={}) {
   if(!express?.Router)throw new TypeError("An Express-compatible instance is required.");
   const router=express.Router();
+  router.use((req,res,next)=>{
+    if(req.method==="GET"||req.method==="OPTIONS"){
+      res.set("Access-Control-Allow-Origin","*");
+      res.set("Access-Control-Allow-Methods","GET, OPTIONS");
+      res.set("Access-Control-Allow-Headers","Accept");
+      if(req.method==="OPTIONS")return res.sendStatus(204);
+    }
+    next();
+  });
   router.get("/",async(req,res)=>{
     const region=String(req.query.region||"SEA").toUpperCase();
     const editions=REGION_FEEDS[region];
