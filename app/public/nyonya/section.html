@@ -62,6 +62,40 @@ html[data-theme=light] .newsroom-filters input,html[data-theme=light] .newsroom-
 @media(max-width:900px){.newsroom-feed{grid-template-columns:repeat(2,minmax(0,1fr))}.newsroom-hero{grid-template-columns:1fr}.newsroom-hero-art{min-height:220px}.newsroom-hero-art img{min-height:220px}.newsroom-hero-art:after{background:linear-gradient(0deg,#09110e55,transparent 65%)}}
 @media(max-width:600px){.newsroom-feed{grid-template-columns:1fr}.newsroom-standards{grid-template-columns:1fr}.newsroom-hero{margin-top:10px}.newsroom-hero-copy{padding:23px}.newsroom-story{min-height:0}.newsroom-story img{height:165px}.newsroom-toolbar{align-items:flex-start}.newsroom-filters{width:100%}.newsroom-filters input,.newsroom-filters select{flex:1;min-width:0}}
 
+
+/* NEWSROOM v2 — multimedia player and explanatory editorial desk windows */
+.newsroom-media{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:14px;margin:18px 0 22px}
+.newsroom-player-window,.newsroom-playlist-window{min-width:0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17271e,#0d1711);overflow:hidden}
+.newsroom-player-stage{position:relative;min-height:260px;background:#050a07;display:grid;place-items:center}
+.newsroom-player-stage video{display:block;width:100%;max-height:420px;aspect-ratio:16/9;object-fit:contain;background:#050a07}
+.newsroom-player-empty{padding:32px;text-align:center;color:#c2cebf;max-width:520px}
+.newsroom-player-empty strong{display:block;color:var(--gold);font:11px ui-monospace,monospace;letter-spacing:.12em;margin-bottom:9px}
+.newsroom-player-empty p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.newsroom-player-caption{padding:13px 16px;border-top:1px solid var(--line)}
+.newsroom-player-caption b{display:block;font-size:13px;margin-bottom:4px}
+.newsroom-player-caption p{margin:0;color:var(--muted);font-size:10px;line-height:1.6}
+.newsroom-playlist-window{padding:15px}
+.newsroom-window-label{font:9px ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:9px}
+.newsroom-playlist-window h3{font-size:16px;margin:0 0 8px}
+.newsroom-playlist-window>p{font-size:10px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.newsroom-playlist{display:grid;gap:7px;max-height:270px;overflow:auto}
+.newsroom-playlist-item{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;padding:10px;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff05;color:var(--text);cursor:pointer}
+.newsroom-playlist-item:hover,.newsroom-playlist-item.active{border-color:#dfc18a88;background:#dfc18a12}
+.newsroom-playlist-item strong{display:block;font-size:10px;line-height:1.45}
+.newsroom-playlist-item small{display:block;color:var(--muted);font:8px ui-monospace,monospace;margin-top:4px}
+.newsroom-playlist-empty{border:1px dashed #dfc18a55;padding:12px;border-radius:9px;color:var(--muted);font-size:10px;line-height:1.65}
+.newsroom-desk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.68fr);gap:9px;align-items:start}
+.newsroom-desk-stories{min-width:0}
+.newsroom-desk-info{position:sticky;top:90px;border-left:2px solid #dfc18a66;padding:7px 0 7px 10px}
+.newsroom-desk-info b{display:block;color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.08em;margin-bottom:7px}
+.newsroom-desk-info p{font-size:9px;line-height:1.65;color:var(--muted);margin:0}
+.newsroom-desk-info small{display:block;color:var(--teal);font:8px ui-monospace,monospace;margin-top:9px}
+.newsroom-story{min-height:0}
+.newsroom-story img{height:100px}
+@media(max-width:900px){.newsroom-media{grid-template-columns:1fr}.newsroom-player-stage{min-height:220px}.newsroom-desk-body{grid-template-columns:1fr}.newsroom-desk-info{position:static;border-left:0;border-top:1px solid #dfc18a55;padding:10px 2px 2px}}
+@media(max-width:600px){.newsroom-player-stage{min-height:190px}.newsroom-story img{height:145px}.newsroom-desk-info p{font-size:10px}}
+html[data-theme=light] .newsroom-player-window,html[data-theme=light] .newsroom-playlist-window{background:linear-gradient(145deg,#fff,#edf2eb)}
+html[data-theme=light] .newsroom-playlist-item{color:#17231b;background:#fff}
 </style></head>
 <body><div class="top"><div class="wrap">TRAMPILLERA MEDIA · REGIONAL DESK &nbsp; / &nbsp; MELAKA · MALAYSIA</div></div>
 <header class="head"><div class="wrap nav"><a class="brand" href="/nyonya/"><span class="mark">N</span><span><b>NYONYA.NEWS</b><small>THE VOICE OF MELAKA</small></span></a><nav class="links"><a href="/nyonya/news/">NEWS</a><a href="/nyonya/discover/">DISCOVER</a><a href="/nyonya/business/">BUSINESS</a><a href="/nyonya/culture/">CULTURE</a><a href="/nyonya/travel/">TRAVEL</a></nav><div class="navright"><button class="btn mobile-menu" id="menuToggle">☰ MENU</button><a class="btn primary" href="/nyonya/assistant/">TOOGLE DINO</a><button class="btn" id="themeToggle">☀</button><a class="back" href="/nyonya/">← HOME</a></div></div></header>
@@ -115,7 +149,7 @@ else if(slug==='news'){
  const toolbar=el('div','newsroom-toolbar');toolbar.append(el('h2','',"Connected newsroom"));
  const filters=el('div','newsroom-filters');const region=el('select');[['all','All regional desks'],['melaka','Melaka'],['MY','Malaysia'],['SEA','Southeast Asia']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;region.append(o)});const search=el('input');search.type='search';search.placeholder='Search approved stories';filters.append(region,search);toolbar.append(filters);room.append(toolbar);
  const status=el('div','newsroom-status');const statusMain=el('span','',"CHECKING CONNECTED NEWSROOM…");const updated=el('span','',"SOURCE STATUS · PENDING");status.append(statusMain,updated);room.append(status);
- const feed=el('div','newsroom-feed');room.append(feed);
+ const media=el('section','newsroom-media');const playerWindow=el('section','newsroom-player-window');const stage=el('div','newsroom-player-stage');const video=el('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.hidden=true;const empty=el('div','newsroom-player-empty');empty.append(el('strong','', 'NYONYA MULTIMEDIA DESK'),el('p','', 'The newsroom media window is ready for source-attributed video and audio. No live stream or media item is claimed as connected until an approved media URL is supplied by the newsroom feed.'));stage.append(video,empty);const caption=el('div','newsroom-player-caption');caption.append(el('b','', 'Regional media player'),el('p','', 'Select an approved item from the playlist when media is available.'));playerWindow.append(stage,caption);const playlistWindow=el('aside','newsroom-playlist-window');playlistWindow.append(el('div','newsroom-window-label','MEDIA PLAYLIST'),el('h3','', 'Watch & listen'),el('p','', 'A source-aware queue for regional video and audio reports. Media is loaded only from URLs supplied by the connected newsroom feed.'));const playlist=el('div','newsroom-playlist');playlist.append(el('div','newsroom-playlist-empty','No approved video or audio items are currently available. The player remains idle rather than showing simulated playback.'));playlistWindow.append(playlist);media.append(playerWindow,playlistWindow);room.append(media);const deskDescriptions={MELAKA:'The Melaka desk follows city and district affairs, heritage, public services, the coast, tourism and community life across the state.',MALAYSIA:'The national desk tracks public policy, society, the economy, business, infrastructure and developments across Malaysia.',SEA:'The regional desk connects Malaysia with Southeast Asian neighbours, ASEAN affairs, trade, culture, mobility and cross-border developments.'};const feed=el('div','newsroom-feed');room.append(feed);
  const standards=el('div','newsroom-standards');const policy=el('section','newsroom-standard-panel');policy.append(el('h3','',"EDITORIAL STANDARD"),el('p','',"Every published item should retain its original source, publication date and verification status. External discovery results are leads, not NYONYA-verified records."));const note=el('section','newsroom-standard-panel');note.append(el('h3','',"EVIDENCE FIRST"),el('p','',"UNVERIFIED ≠ FALSE · NO SIMULATED SUCCESS. Empty results are reported honestly and are never replaced with invented headlines."));standards.append(policy,note);room.append(standards);
  content.append(room);
  const seaCodes=['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'];
@@ -140,8 +174,8 @@ else if(slug==='news'){
   desks.forEach(desk=>{
    if(selected==='melaka'&&desk.key!=='MELAKA'||selected==='MY'&&desk.key!=='MALAYSIA'&&desk.key!=='MELAKA'||selected==='SEA'&&desk.key!=='SEA')return;
    const found=items.filter(desk.match).filter(x=>!q||[x.title,x.summary,x.source_name,x.region_name].join(' ').toLowerCase().includes(q));
-   const col=el('section','newsroom-desk');const head=el('div','newsroom-desk-head');const labels=el('div');labels.append(el('b','',desk.title),el('small','',desk.subtitle));const controls=el('div','newsroom-pager');const count=el('span','newsroom-desk-count',found.length+' STORIES');const prev=el('button','',"‹");prev.type='button';prev.disabled=found.length<=3;prev.setAttribute('aria-label','Previous '+desk.title+' stories');prev.addEventListener('click',()=>{page[desk.key]=Math.max(0,page[desk.key]-1);render()});const next=el('button','',"›");next.type='button';next.disabled=found.length<=3;next.setAttribute('aria-label','Next '+desk.title+' stories');next.addEventListener('click',()=>{page[desk.key]++;render()});controls.append(count,prev,next);head.append(labels,controls);col.append(head);
-   const pages=Math.max(1,Math.ceil(found.length/3));page[desk.key]=page[desk.key]%pages;const visible=found.slice(page[desk.key]*3,page[desk.key]*3+3);for(let i=0;i<3;i++)col.append(story(visible[i]||null,desk,i));
+   const col=el('section','newsroom-desk');const head=el('div','newsroom-desk-head');const labels=el('div');labels.append(el('b','',desk.title),el('small','',desk.subtitle));const controls=el('div','newsroom-pager');const count=el('span','newsroom-desk-count',found.length+' STORIES');const prev=el('button','',"‹");prev.type='button';prev.disabled=found.length<=3;prev.setAttribute('aria-label','Previous '+desk.title+' stories');prev.addEventListener('click',()=>{page[desk.key]=Math.max(0,page[desk.key]-1);render()});const next=el('button','',"›");next.type='button';next.disabled=found.length<=3;next.setAttribute('aria-label','Next '+desk.title+' stories');next.addEventListener('click',()=>{page[desk.key]++;render()});controls.append(count,prev,next);head.append(labels,controls);col.append(head);const deskBody=el('div','newsroom-desk-body');const storyList=el('div','newsroom-desk-stories');const deskInfo=el('aside','newsroom-desk-info');deskInfo.append(el('b','', 'ABOUT THIS DESK'),el('p','',deskDescriptions[desk.key]),el('small','', 'SCOPE · '+desk.subtitle));deskBody.append(storyList,deskInfo);col.append(deskBody);
+   const pages=Math.max(1,Math.ceil(found.length/3));page[desk.key]=page[desk.key]%pages;const visible=found.slice(page[desk.key]*3,page[desk.key]*3+3);for(let i=0;i<3;i++)storyList.append(story(visible[i]||null,desk,i));
    col.append(el('div','newsroom-placeholder-note',found.length?'APPROVED ITEMS · PAGE '+(page[desk.key]+1)+' / '+pages:'No approved items returned for this desk. This does not mean no news exists.'));feed.append(col);
   });
  }
@@ -152,7 +186,11 @@ else if(slug==='news'){
   statusMain.textContent=malaysian+' MALAYSIAN ITEM(S) RETURNED · '+items.length+' REGIONAL ITEM(S)';
   updated.textContent='LAST CHECK · '+new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())+' MYT · APPROVED FEED';
   render();
- }).catch(e=>{statusMain.textContent='CONNECTED NEWSROOM UNAVAILABLE · '+e.message;updated.textContent='NO RESULTS ASSUMED';render()});
+  const mediaItems=items.filter(x=>[x.video_url,x.media_url,x.audio_url].some(u=>/^https?:\/\//i.test(String(u||''))));
+  playlist.replaceChildren();
+  if(!mediaItems.length){playlist.append(el('div','newsroom-playlist-empty','No approved video or audio items are currently available. The player remains idle rather than showing simulated playback.'))}
+  else mediaItems.slice(0,12).forEach((item,index)=>{const url=item.video_url||item.media_url||item.audio_url;const b=el('button','newsroom-playlist-item');b.type='button';const info=el('span');info.append(el('strong','',item.title||'Regional media item'),el('small','',(item.source_name||'APPROVED SOURCE')+' · '+(item.audio_url&&!item.video_url?'AUDIO':'VIDEO')));b.append(el('span','',String(index+1).padStart(2,'0')),info);b.addEventListener('click',()=>{video.src=url;video.hidden=false;empty.hidden=true;caption.replaceChildren(el('b','',item.title||'Regional media item'),el('p','',(item.source_name||'Source not supplied')+' · '+safeDate(item.published_at)));playlist.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');video.load();video.play().catch(()=>{})});playlist.append(b)});
+ }).catch(e=>{statusMain.textContent='CONNECTED NEWSROOM UNAVAILABLE · '+e.message;updated.textContent='NO RESULTS ASSUMED';render();playlist.replaceChildren(el('div','newsroom-playlist-empty','The newsroom feed is unavailable. No media has been assumed or fabricated.'))});
 }
 else if(['market','radio','tv','events','community'].includes(slug)){const note={community:'Community participation is planned. Public profiles, posting and messaging are not enabled until identity, privacy, moderation and reporting controls are operational.',market:'No public posting or seller accounts are enabled yet. The marketplace requires identity, moderation, fraud reporting, privacy and listing expiry controls.',radio:'No authorised live radio stream is connected. This workspace is reserved for licensed or rights-cleared broadcasters and audio publishers.',tv:'No live television channel is connected. Video publication requires rights, source and moderation checks.',events:'No verified event calendar is connected yet. Event records must include organiser, date, location and source.'};content.append(el('section','panel',note[slug]));}
 else if(['beaches','restaurants','stay','clubs','travel','shops','business','discover','culture'].includes(slug)){external(({beaches:'beaches and coastal places',restaurants:'restaurants and cafes',stay:'hotels resorts guesthouses',clubs:'clubs and nightlife',travel:'travel agencies and tours',shops:'shops and services',business:'businesses and industries',discover:'heritage districts transport public services',culture:'Melaka heritage culture museums'}[slug]));}
