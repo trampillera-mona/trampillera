@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import net from "node:net";
 
 const MAX_CAMERAS = 100;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -29,12 +30,19 @@ export function parseCameraSources(raw = "[]", allowedHosts = new Set()) {
     let url;
     try { url = new URL(String(row.url || "")); } catch { throw new Error("Camera source " + (index + 1) + " has an invalid URL."); }
     if (!CAMERA_ID.test(id) || seen.has(id)) throw new Error("Camera source IDs must be unique and use 2–40 lowercase letters, digits, underscores or hyphens.");
-    if (url.protocol !== "https:" || url.username || url.password || url.hash) throw new Error("Camera source URLs must use HTTPS and contain no credentials or fragments.");
+    if (url.protocol !== "https:" || url.username || url.password || url.hash || (url.port && url.port !== "443") || net.isIP(url.hostname)) throw new Error("Camera source URLs must use HTTPS on the standard port, use a hostname, and contain no credentials or fragments.");
     if (!allowedHosts.has(url.hostname.toLowerCase())) throw new Error("Camera source hostname is not in CAMERA_AGGREGATOR_ALLOWED_HOSTS.");
     if (!name || name.length > 120 || district.length > 80 || source.length > 120) throw new Error("Camera source display metadata is invalid.");
     seen.add(id);
     return { id, name, district, source, url: url.toString() };
   });
+}
+
+function hasValidImageSignature(bytes, contentType) {
+  if (contentType === "image/jpeg") return bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (contentType === "image/png") return bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  if (contentType === "image/webp") return bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
+  return false;
 }
 
 async function readImageBody(response, maxBytes = MAX_IMAGE_BYTES) {
@@ -92,6 +100,7 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
       const contentType = String(response.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
       if (!IMAGE_TYPES.has(contentType)) throw new Error("Upstream did not return an approved image content type.");
       const bytes = await readImageBody(response);
+      if (!hasValidImageSignature(bytes, contentType)) throw new Error("Image bytes do not match the declared content type.");
       const digest = crypto.createHash("sha256").update(bytes).digest("hex");
       const previous = cache.get(camera.id);
       const changed = !previous || previous.digest !== digest;
