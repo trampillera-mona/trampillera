@@ -18,7 +18,7 @@ test("source registry accepts exact allow-listed HTTPS hosts", () => {
 });
 
 test("source registry rejects unlisted hosts, HTTP and duplicate IDs", () => {
-  assert.throws(() => parseCameraSources(JSON.stringify([{ ...source, url: "https://unlisted.example/frame.jpg" }]), hosts), /allowlist/i);
+  assert.throws(() => parseCameraSources(JSON.stringify([{ ...source, url: "https://unlisted.example/frame.jpg" }]), hosts), /CAMERA_AGGREGATOR_ALLOWED_HOSTS/i);
   assert.throws(() => parseCameraSources(JSON.stringify([{ ...source, url: "http://camera.example.org/frame.jpg" }]), hosts), /HTTPS/i);
   assert.throws(() => parseCameraSources(JSON.stringify([source, source]), hosts), /unique/i);
 });
