@@ -99,6 +99,40 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
  .ny-live-reserved-slot .ny-live-player-placeholder b{font-size:6px;letter-spacing:0}
  .ny-live-reserved-slot .ny-live-player-placeholder small{font-size:6px;line-height:1.15}
 }
+
+/* WALL OVERRIDE — independent tiles, no single-player dependency. */
+#nyLiveResults{
+ display:grid !important;
+ grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+ grid-auto-flow:row !important;
+ grid-auto-rows:auto !important;
+ width:100% !important;
+ height:auto !important;
+ max-height:none !important;
+ overflow:visible !important;
+ visibility:visible !important;
+}
+#nyLiveResults[hidden]{display:none !important}
+#nyLiveResults>.ny-live-camera,
+#nyLiveResults>.ny-live-reserved-slot{
+ display:flex !important;
+ flex-direction:column !important;
+ min-width:0 !important;
+ width:auto !important;
+ visibility:visible !important;
+}
+#nyLiveResults .ny-live-player{min-height:0 !important;aspect-ratio:16/9}
+#nyLiveResults .ny-live-camera-info{min-width:0}
+#nyLiveResults .ny-live-reserved-slot{min-height:170px}
+@media(max-width:600px){
+ #nyLiveResults{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:5px !important;padding:2px !important}
+ #nyLiveResults>.ny-live-camera,#nyLiveResults>.ny-live-reserved-slot{border-radius:7px}
+ #nyLiveResults .ny-live-camera-info{padding:5px}
+ #nyLiveResults .ny-live-camera-info h4{font-size:8px;overflow-wrap:anywhere}
+ #nyLiveResults .ny-live-camera-info p{font-size:7px;line-height:1.25}
+ #nyLiveResults .ny-live-reserved-slot{min-height:90px}
+}
+
 </style>
 </head>
 <body>
@@ -126,7 +160,7 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
  <div class="wrap">
   <div class="ny-live-heading"><div><div class="eyebrow">NYONYA LIVE · PUBLIC CAMERA INDEX</div><h2>Malaysia, live.</h2><p>An official-source camera wall for Malaysia. Each window uses a municipal, government or venue-operated portal; direct feeds are marked separately only after the operator endpoint and display rights are verified.</p></div></div>
   <div class="ny-live-search-panel">
-   <div class="ny-live-search-title"><div><span class="small">NATIONAL CAMERA MULTIPLEXER</span><h3>Official camera services · one NYONYA player</h3></div><span class="ny-live-scope">MALAYSIA · OFFICIAL SOURCES</span></div>
+   <div class="ny-live-search-title"><div><span class="small">NATIONAL CAMERA MULTIPLEXER</span><h3>Independent source tiles · 30-position camera wall</h3></div><span class="ny-live-scope">MALAYSIA · OFFICIAL SOURCES</span></div>
    <div class="ny-live-controls">
     <label class="ny-live-query"><span>SEARCH CAMERA / LOCATION / OPERATOR</span><input id="nyLiveQuery" type="search" placeholder="Kuala Lumpur, Melaka, highway, venue…" autocomplete="off"></label>
     <label><span>STATE / TERRITORY</span><select id="nyLiveState"><option value="">All Malaysia</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Kuala Lumpur</option><option>Putrajaya</option><option>Labuan</option></select></label>
@@ -136,7 +170,7 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
    <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3 COLUMNS × 10 ROWS · 30 WINDOWS PER VIEW · VERTICAL SCROLL</span></div>
    <div class="ny-live-multiplexer" id="nyLiveResults" aria-live="polite"></div>
    <div class="ny-live-empty" id="nyLiveEmpty" hidden>No approved source matches these filters. Commercial listings appear only after owner authorisation and privacy/security checks.</div>
-   <div class="ny-live-bottom"><span>OFFICIAL SOURCE WINDOWS · VERTICAL SCROLL</span><span>VERTICAL SCROLL ↓</span></div>
+   <div class="ny-live-bottom"><span>INDEPENDENT SOURCE TILES · 3 COLUMNS × 10 ROWS</span><span>VERTICAL SCROLL ↓</span></div>
    <div class="ny-live-footnote">NYONYA CAMERA GATEWAY is installed in portal-only mode. No direct image endpoint has yet passed permission and technical verification, so no camera is labelled LIVE. Cards do not load third-party pages in the grid; the selected official portal opens only inside the NYONYA viewer. Authorised direct image sources can later be added through server configuration.</div>
   </div>
  </div>
@@ -242,8 +276,8 @@ filtered.forEach(r=>{
  const h=document.createElement('h4');h.textContent=r.name;
  const p=document.createElement('p');p.textContent=r.city+' · '+r.desc;
  const meta=document.createElement('div');meta.className='small';meta.textContent=(statusLabel[status.feedStatus]||status.feedStatus||'OFFICIAL PORTAL')+' · '+r.provider;
- const button=document.createElement('button');button.type='button';button.className='ny-live-expand';button.textContent='FOCUS IN NYONYA PLAYER';button.addEventListener('click',e=>{e.stopPropagation();openCamera(r.id);});
- const sourceLink=document.createElement('a');sourceLink.className='ny-live-expand';sourceLink.href=r.url;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='OPEN SOURCE ↗';sourceLink.addEventListener('click',e=>e.stopPropagation());info.append(h,p,meta,button,sourceLink);card.append(player,info);card.addEventListener('click',()=>openCamera(r.id));list.append(card);tiles.set(r.id,{img,status});
+ const button=document.createElement('span');button.className='ny-live-expand';button.textContent='SOURCE TILE · INDEPENDENT';
+ const sourceLink=document.createElement('a');sourceLink.className='ny-live-expand';sourceLink.href=r.url;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='OPEN THIS SOURCE ↗';sourceLink.addEventListener('click',e=>e.stopPropagation());info.append(h,p,meta,button,sourceLink);card.append(player,info);list.append(card);tiles.set(r.id,{img,status});
 });
 if(!query&&!state&&type==='all'&&filtered.length<30){
  for(let slot=filtered.length+1;slot<=30;slot++){
