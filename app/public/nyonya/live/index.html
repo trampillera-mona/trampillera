@@ -23,6 +23,11 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 @media(max-width:900px){.ny-live-controls{grid-template-columns:1fr 1fr}.ny-live-query{grid-column:1/-1}.ny-live-multiplexer{grid-template-columns:repeat(2,minmax(0,1fr));max-height:1050px}}
 @media(max-width:600px){.ny-live-heading{align-items:start;flex-direction:column}.ny-live-feature{grid-template-columns:1fr}.ny-live-search-panel{padding:12px}.ny-live-search-title{align-items:start;flex-direction:column}.ny-live-controls{grid-template-columns:1fr}.ny-live-query{grid-column:auto}.ny-live-multiplexer{grid-template-columns:1fr;max-height:1100px}.ny-live-player{min-height:175px}.ny-live-results-head{flex-direction:column}.ny-live-bottom{display:grid;gap:8px}.ny-live-modal{padding:10px}.ny-live-modal-head{align-items:start;flex-direction:column}.ny-live-modal-grid{grid-template-columns:1fr}.ny-live-modal-player iframe{height:55vh}.ny-live-modal-map iframe{height:300px}.ny-live-modal:fullscreen .ny-live-modal-grid{height:auto}.ny-live-modal:fullscreen .ny-live-modal-player iframe{height:55vh}.ny-live-modal:fullscreen .ny-live-modal-map iframe{height:300px}}
 
+
+.ny-live-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px}.ny-live-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.ny-live-tool{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#ffffff08;color:var(--gold2);font:9px ui-monospace,monospace;cursor:pointer}.ny-live-tool:hover{border-color:var(--gold)}.ny-live-interval{display:flex;align-items:center;gap:8px;color:var(--muted);font:9px ui-monospace,monospace}.ny-live-interval select{border:1px solid var(--line);border-radius:8px;padding:8px;background:#07100b;color:var(--text);font:9px ui-monospace,monospace}
+.ny-live-multiplexer{max-height:1250px}.ny-live-camera{cursor:pointer;transition:border-color .15s,transform .15s}.ny-live-camera:hover,.ny-live-camera.is-focused{border-color:var(--gold);transform:translateY(-1px)}.ny-live-player{display:grid;place-items:center}.ny-live-player img,.ny-live-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07100b}.ny-live-player-placeholder{position:relative;z-index:1;min-height:160px;align-content:center}.ny-live-player-top{z-index:3}.ny-live-player-state{display:inline-flex;align-items:center;gap:4px}.ny-live-camera-info{position:relative}.ny-live-expand{position:relative;z-index:4}.ny-live-modal-media{min-height:360px;display:grid;place-items:center;background:#07100b}.ny-live-modal-media iframe{width:100%;height:min(65vh,680px);border:0;background:#0b1711}.ny-live-modal-media img,.ny-live-modal-media video{display:block;max-width:100%;max-height:min(65vh,680px);width:100%;object-fit:contain;background:#000}.ny-live-modal-placeholder{padding:30px;color:var(--muted);font-size:12px;text-align:center}.ny-live-frame-fallback{padding:10px;color:#b0b8a9;font-size:10px}.ny-live-modal-player:fullscreen .ny-live-modal-media{height:calc(100vh - 120px)}html[data-theme="light"] .ny-live-interval select{background:#fff;color:var(--text)}
+@media(max-width:900px){.ny-live-multiplexer{grid-template-columns:repeat(2,minmax(0,1fr));max-height:1100px}}
+@media(max-width:600px){.ny-live-multiplexer{grid-template-columns:1fr;max-height:1100px}.ny-live-modal-media{min-height:260px}.ny-live-modal-media iframe{height:55vh}.ny-live-modal-media img,.ny-live-modal-media video{max-height:55vh}}
 </style>
 </head>
 <body>
@@ -52,18 +57,19 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
   <div class="ny-live-search-panel">
    <div class="ny-live-search-title"><div><span class="small">NATIONAL CAMERA MULTIPLEXER</span><h3>Official camera services · one NYONYA player</h3></div><span class="ny-live-scope">MALAYSIA · OFFICIAL SOURCES</span></div>
    <div class="ny-live-controls">
-    <label class="ny-live-query"><span>SEARCH LOCATION / ROAD / VENUE</span><input id="nyLiveQuery" type="search" placeholder="Kuala Lumpur, Melaka, highway, venue…" autocomplete="off"></label>
+    <label class="ny-live-query"><span>SEARCH CAMERA / LOCATION / OPERATOR</span><input id="nyLiveQuery" type="search" placeholder="Kuala Lumpur, Melaka, highway, venue…" autocomplete="off"></label>
     <label><span>STATE / TERRITORY</span><select id="nyLiveState"><option value="">All Malaysia</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Penang</option><option>Perak</option><option>Perlis</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Kuala Lumpur</option><option>Putrajaya</option><option>Labuan</option></select></label>
     <label><span>SOURCE TYPE</span><select id="nyLiveType"><option value="all">All source types</option><option value="public">Official public portals</option><option value="wildlife">Official wildlife cameras</option></select></label>
    </div>
-   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3-COLUMN CAMERA DIRECTORY · NYONYA VIEWER</span></div>
+   <div class="ny-live-toolbar"><div class="ny-live-toolbar-actions"><button type="button" id="nyLivePause" class="ny-live-tool">Ⅱ PAUSE WALL</button><button type="button" id="nyLiveRefresh" class="ny-live-tool">↻ CHECK STATUS</button></div><label class="ny-live-interval">WALL REFRESH <select id="nyLiveInterval"><option value="15">15 SEC</option><option value="30" selected>30 SEC</option><option value="60">60 SEC</option><option value="120">2 MIN</option></select></label></div>
+   <div class="ny-live-results-head"><span id="nyLiveCount" aria-live="polite">5 official source portals</span><span>3-COLUMN MULTIVIEW · FOCUS SELECTED CAMERA</span></div>
    <div class="ny-live-multiplexer" id="nyLiveResults" aria-live="polite"></div>
    <div class="ny-live-empty" id="nyLiveEmpty" hidden>No approved source matches these filters. Commercial listings appear only after owner authorisation and privacy/security checks.</div>
    <div class="ny-live-bottom"><span>OFFICIAL SOURCE WINDOWS · VERTICAL SCROLL</span><span>VERTICAL SCROLL ↓</span></div>
    <div class="ny-live-footnote">NYONYA CAMERA GATEWAY is installed in portal-only mode. No direct image endpoint has yet passed permission and technical verification, so no camera is labelled LIVE. Cards do not load third-party pages in the grid; the selected official portal opens only inside the NYONYA viewer. Authorised direct image sources can later be added through server configuration.</div>
   </div>
  </div>
- <div class="ny-live-modal" id="nyLiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Camera player and location map"><div class="ny-live-modal-head"><div><span class="small">NYONYA LIVE · MULTIPLEXER</span><h3 id="nyLiveModalTitle">Camera source</h3></div><div class="ny-live-modal-actions"><button type="button" id="nyLiveFullscreen">FULL SCREEN ⛶</button><button type="button" id="nyLiveClose" aria-label="Close player">CLOSE ✕</button></div></div><div class="ny-live-modal-grid"><div class="ny-live-modal-player"><div class="ny-live-modal-status" id="nyLiveModalStatus">OFFICIAL EXTERNAL SOURCE · EMBED AVAILABILITY VARIES</div><iframe id="nyLiveFrame" title="Official camera source portal" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="ny-live-frame-fallback">If the authority does not allow its portal to be embedded, <a id="nyLiveExternal" href="#" target="_blank" rel="noopener noreferrer">open the official source in a new tab ↗</a>.</div></div><div class="ny-live-modal-map"><div class="ny-live-map-heading">SERVICE AREA MAP · APPROXIMATE CITY CENTRE</div><iframe id="nyLiveMap" title="Map for selected camera location" loading="lazy"></iframe><a id="nyLiveDirections" class="ny-live-map-route" href="#" target="_blank" rel="noopener noreferrer">DIRECTIONS TO THIS LOCATION ↗</a></div></div></div>
+ <div class="ny-live-modal" id="nyLiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Camera player and location map"><div class="ny-live-modal-head"><div><span class="small">NYONYA LIVE · MULTIPLEXER</span><h3 id="nyLiveModalTitle">Camera source</h3></div><div class="ny-live-modal-actions"><button type="button" id="nyLiveFullscreen">FULL SCREEN ⛶</button><button type="button" id="nyLiveClose" aria-label="Close player">CLOSE ✕</button></div></div><div class="ny-live-modal-grid"><div class="ny-live-modal-player"><div class="ny-live-modal-status" id="nyLiveModalStatus">OFFICIAL EXTERNAL SOURCE · EMBED AVAILABILITY VARIES</div><div id="nyLiveModalMedia" class="ny-live-modal-media"><div class="ny-live-modal-placeholder">Select an official source to open its NYONYA viewer.</div></div><div class="ny-live-frame-fallback">If the authority does not allow its portal to be embedded, <a id="nyLiveExternal" href="#" target="_blank" rel="noopener noreferrer">open the official source in a new tab ↗</a>.</div></div><div class="ny-live-modal-map"><div class="ny-live-map-heading">SERVICE AREA MAP · APPROXIMATE CITY CENTRE</div><iframe id="nyLiveMap" title="Map for selected camera location" loading="lazy"></iframe><a id="nyLiveDirections" class="ny-live-map-route" href="#" target="_blank" rel="noopener noreferrer">DIRECTIONS TO THIS LOCATION ↗</a></div></div></div>
 </div>
 </section>
 <section class="section" id="business"><div class="wrap">
@@ -109,60 +115,70 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 <script>
 (()=>{const root=document.getElementById('malaysia-live');if(!root)return;
 const records=[
-{id:"klccc",type:"public",state:"Kuala Lumpur",city:"Kuala Lumpur",name:"KLCCC · DBKL CCTV",url:"https://klccc.dbkl.gov.my/cctv-images/",lat:3.1390,lon:101.6869,desc:"Official Kuala Lumpur City Hall CCTV image portal. Individual cameras may be live, offline or not broadcasting.",provider:"DBKL / KLCCC",status:"OFFICIAL PORTAL · CAMERA STATUS VARIES"},
-{id:"putrajaya",type:"public",state:"Putrajaya",city:"Putrajaya",name:"Putrajaya CityView",url:"https://cityview.ppj.gov.my/",lat:2.9264,lon:101.6964,desc:"Official Putrajaya CityView with precinct-based CCTV snapshots and traffic views.",provider:"Perbadanan Putrajaya",status:"OFFICIAL PORTAL · SNAPSHOTS"},
-{id:"mbmb",type:"public",state:"Melaka",city:"Melaka",name:"MBMB i-Trafik",url:"https://itrafik.mbmb.gov.my/",lat:2.1896,lon:102.2501,desc:"Official Melaka city traffic information service. Public camera access and embed availability must be confirmed by MBMB.",provider:"MBMB",status:"OFFICIAL PORTAL · ACCESS CHECK"},
-{id:"llm",type:"public",state:"All Malaysia",city:"Malaysia highways",name:"LLM · Highway CCTV",url:"https://www.llm.gov.my/awam/traffic",lat:3.1390,lon:101.6869,desc:"Malaysian Highway Authority traffic and CCTV portal. The authority has reported maintenance notices on its public CCTV display.",provider:"Lembaga Lebuhraya Malaysia",status:"OFFICIAL PORTAL · MAINTENANCE NOTICE REPORTED"},
-{id:"zoo",type:"wildlife",state:"Selangor",city:"Kuala Lumpur area",name:"Zoo Negara · Wildlife Live Camera",url:"https://www.zoonegara.my/wildlife-encounter/live-camera",lat:3.2100,lon:101.7580,desc:"Official Zoo Negara live-camera page for selected wildlife. The zoo may direct viewers to its authorised YouTube streams.",provider:"Zoo Negara",status:"OFFICIAL VENUE PAGE · STREAM VARIES"}
+{id:"klccc",type:"public",state:"Kuala Lumpur",city:"Kuala Lumpur",name:"KLCCC · DBKL CCTV",url:"https://klccc.dbkl.gov.my/cctv-images/",lat:3.1390,lon:101.6869,desc:"Official Kuala Lumpur City Hall CCTV image portal. Individual cameras may be live, offline or not broadcasting.",provider:"DBKL / KLCCC"},
+{id:"putrajaya",type:"public",state:"Putrajaya",city:"Putrajaya",name:"Putrajaya CityView",url:"https://cityview.ppj.gov.my/",lat:2.9264,lon:101.6964,desc:"Official Putrajaya CityView with precinct-based CCTV snapshots and traffic views.",provider:"Perbadanan Putrajaya"},
+{id:"mbmb",type:"public",state:"Melaka",city:"Melaka",name:"MBMB i-Trafik",url:"https://itrafik.mbmb.gov.my/",lat:2.1896,lon:102.2501,desc:"Official Melaka city traffic information service. Public camera access and embed availability must be confirmed by MBMB.",provider:"MBMB"},
+{id:"llm",type:"public",state:"All Malaysia",city:"Malaysia highways",name:"LLM · Highway CCTV",url:"https://www.llm.gov.my/awam/traffic",lat:3.1390,lon:101.6869,desc:"Malaysian Highway Authority traffic and CCTV portal. Maintenance notices have been reported on its public CCTV display.",provider:"Lembaga Lebuhraya Malaysia"},
+{id:"zoo",type:"wildlife",state:"Selangor",city:"Kuala Lumpur area",name:"Zoo Negara · Wildlife Camera",url:"https://www.zoonegara.my/wildlife-encounter/live-camera",lat:3.2100,lon:101.7580,desc:"Official Zoo Negara wildlife camera page. Stream availability and embedding vary.",provider:"Zoo Negara"}
 ];
 const q=document.getElementById('nyLiveQuery'),s=document.getElementById('nyLiveState'),t=document.getElementById('nyLiveType'),list=document.getElementById('nyLiveResults'),empty=document.getElementById('nyLiveEmpty'),count=document.getElementById('nyLiveCount');
-const modal=document.getElementById('nyLiveModal'),frame=document.getElementById('nyLiveFrame'),map=document.getElementById('nyLiveMap');
-const gatewayById=new Map();
-async function loadGateway(){try{const response=await fetch('/api/nyonya/cameras/status',{cache:'no-store'});if(!response.ok)throw new Error('Gateway status unavailable');const data=await response.json();(data.portals||[]).forEach(item=>gatewayById.set(item.id,item));const live=data.activeImages||0;const configured=data.configuredFeeds||0;document.getElementById('nyLiveCount').textContent=records.length+' official source portals · '+live+' authorised image feeds · '+configured+' configured';render();}catch(error){document.getElementById('nyLiveCount').textContent=records.length+' official source portals · gateway status unavailable';}}
+const modal=document.getElementById('nyLiveModal'),modalMedia=document.getElementById('nyLiveModalMedia');
+const gatewayById=new Map(),tiles=new Map();let paused=false,refreshTimer=null,focusedId=null;
+const statusLabel={NOT_VERIFIED:"OFFICIAL PORTAL",MAINTENANCE_NOTICE_REPORTED:"MAINTENANCE NOTICE", "PUBLIC IMAGE":"PUBLIC IMAGE · GATEWAY","SOURCE ERROR":"SOURCE ERROR","CHECK PENDING":"CHECK PENDING"};
 function mapUrl(r){const d=.035;return 'https://www.openstreetmap.org/export/embed.html?bbox='+(r.lon-d)+'%2C'+(r.lat-d)+'%2C'+(r.lon+d)+'%2C'+(r.lat+d)+'&layer=mapnik&marker='+r.lat+'%2C'+r.lon;}
 function routeUrl(r){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r.lat+','+r.lon)+'&travelmode=driving';}
-function openCamera(id){const r=records.find(x=>x.id===id);if(!r)return;
-document.getElementById('nyLiveModalTitle').textContent=r.name;
-document.getElementById('nyLiveModalStatus').textContent=r.status+' · SOURCE: '+r.provider.toUpperCase();
-frame.src=r.url;frame.title=r.name+' official camera portal';
-map.src=mapUrl(r);
-const external=document.getElementById('nyLiveExternal');external.href=r.url;external.textContent='Open official source ↗';
-const directions=document.getElementById('nyLiveDirections');directions.href=routeUrl(r);directions.hidden=false;
-document.querySelector('.ny-live-map-heading').textContent='SERVICE AREA · APPROXIMATE PORTAL LOCATION';
-modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-}
-function closeCamera(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');frame.src='about:blank';map.src='about:blank';document.body.style.overflow='';}
+function portalState(r){return gatewayById.get(r.id)||{feedStatus:r.id==='llm'?'MAINTENANCE_NOTICE_REPORTED':'NOT_VERIFIED',gatewayEnabled:false};}
 function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,type=t.value;
 const filtered=records.filter(r=>(type==='all'||r.type===type)&&(!state||r.state===state||r.state==='All Malaysia')&&(!query||(r.name+' '+r.city+' '+r.state+' '+r.provider+' '+r.desc).toLowerCase().includes(query)));
-list.replaceChildren();
+list.replaceChildren();tiles.clear();
 filtered.forEach(r=>{
- const card=document.createElement('article');card.className='ny-live-camera';
+ const status=portalState(r),card=document.createElement('article');card.className='ny-live-camera'+(focusedId===r.id?' is-focused':'');
  const player=document.createElement('div');player.className='ny-live-player';
  const top=document.createElement('div');top.className='ny-live-player-top';
- const st=document.createElement('span');st.className='ny-live-player-state';st.textContent='OFFICIAL SOURCE';
+ const st=document.createElement('span');st.className='ny-live-player-state';st.textContent=statusLabel[status.feedStatus]||status.feedStatus||'OFFICIAL PORTAL';
  const place=document.createElement('span');place.textContent=r.state.toUpperCase();top.append(st,place);
- const preview=document.createElement('div');preview.className='ny-live-player-placeholder';
- const glyph=document.createElement('span');glyph.className='ny-live-screen-icon';glyph.textContent='◉';
- const previewTitle=document.createElement('b');previewTitle.textContent=(gatewayById.get(r.id)?.feedStatus||'OFFICIAL PORTAL').replaceAll('_',' ');
- const previewNote=document.createElement('small');previewNote.textContent=gatewayById.get(r.id)?.lastFrameAt?'Last image: '+new Date(gatewayById.get(r.id).lastFrameAt).toLocaleString():'No authorised direct image feed is configured yet.';
- preview.append(glyph,previewTitle,previewNote);
+ const placeholder=document.createElement('div');placeholder.className='ny-live-player-placeholder';
+ const glyph=document.createElement('span');glyph.className='ny-live-screen-icon';glyph.textContent=status.feedStatus==='PUBLIC IMAGE'?'◉':'⌁';
+ const title=document.createElement('b');title.textContent=status.feedStatus==='PUBLIC IMAGE'?'NYONYA CAMERA GATEWAY':'OFFICIAL SOURCE';
+ const note=document.createElement('small');note.textContent=status.lastFrameAt?'Last received: '+new Date(status.lastFrameAt).toLocaleString():(status.lastError?'Gateway check: '+status.lastError:'No authorised direct image endpoint configured.');
+ placeholder.append(glyph,title,note);player.append(placeholder,top);
+ if(status.snapshotPath){const img=document.createElement('img');img.alt=r.name+' authorised public camera image';img.loading='lazy';img.src=status.snapshotPath+'?v='+(status.lastFrameAt||'0');player.insertBefore(img,top);placeholder.hidden=true;}
  const info=document.createElement('div');info.className='ny-live-camera-info';
  const h=document.createElement('h4');h.textContent=r.name;
  const p=document.createElement('p');p.textContent=r.city+' · '+r.desc;
- const meta=document.createElement('div');meta.className='small';meta.textContent=r.status;
- const button=document.createElement('button');button.type='button';button.className='ny-live-expand';button.textContent='OPEN IN NYONYA PLAYER';button.addEventListener('click',()=>openCamera(r.id));
- info.append(h,p,meta,button);player.append(preview,top);card.append(player,info);list.append(card);
+ const meta=document.createElement('div');meta.className='small';meta.textContent=(statusLabel[status.feedStatus]||status.feedStatus||'OFFICIAL PORTAL')+' · '+r.provider;
+ const button=document.createElement('button');button.type='button';button.className='ny-live-expand';button.textContent='FOCUS IN NYONYA PLAYER';button.addEventListener('click',e=>{e.stopPropagation();openCamera(r.id);});
+ info.append(h,p,meta,button);card.append(player,info);card.addEventListener('click',()=>openCamera(r.id));list.append(card);tiles.set(r.id,{img,status});
 });
-count.textContent=filtered.length+' official source portal'+(filtered.length===1?'':'s')+' · '+records.length+' registered';
+count.textContent=filtered.length+' source'+(filtered.length===1?'':'s')+' shown · '+records.length+' official portals · '+[...gatewayById.values()].filter(x=>x.feedStatus==='PUBLIC IMAGE').length+' authorised image feeds';
 empty.hidden=filtered.length>0;list.hidden=filtered.length===0;
 }
+async function loadGateway(){try{const response=await fetch('/api/nyonya/cameras/status',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();gatewayById.clear();(data.portals||[]).forEach(item=>gatewayById.set(item.id,item));render();}catch(error){count.textContent=records.length+' official portals · gateway status unavailable';}}
+function refreshVisibleImages(){if(paused)return;for(const [id,tile] of tiles){if(!tile.img||!tile.status.snapshotPath)continue;const status=gatewayById.get(id);if(status?.lastFrameAt)tile.img.src=status.snapshotPath+'?v='+encodeURIComponent(status.lastFrameAt);}}
+function startRefresh(){if(refreshTimer)clearInterval(refreshTimer);const seconds=Math.max(15,Math.min(300,Number(document.getElementById('nyLiveInterval').value)||30));refreshTimer=setInterval(async()=>{if(paused)return;await loadGateway();refreshVisibleImages();},seconds*1000);}
+function openCamera(id){const r=records.find(x=>x.id===id);if(!r)return;focusedId=id;render();
+document.getElementById('nyLiveModalTitle').textContent=r.name;
+const status=portalState(r);document.getElementById('nyLiveModalStatus').textContent=(statusLabel[status.feedStatus]||status.feedStatus)+' · '+r.provider.toUpperCase();
+modalMedia.replaceChildren();
+if(status.streamPath){const img=document.createElement('img');img.alt=r.name+' authorised MJPEG stream';img.src=status.streamPath;modalMedia.append(img);}
+else if(status.snapshotPath){const img=document.createElement('img');img.alt=r.name+' latest authorised snapshot';img.src=status.snapshotPath+'?v='+Date.now();modalMedia.append(img);}
+else {const iframe=document.createElement('iframe');iframe.title=r.name+' official source portal';iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;iframe.src=r.url;modalMedia.append(iframe);}
+const external=document.getElementById('nyLiveExternal');external.href=r.url;external.textContent='Open official source ↗';
+document.getElementById('nyLiveDirections').href=routeUrl(r);
+document.getElementById('nyLiveMap').src=mapUrl(r);
+document.querySelector('.ny-live-map-heading').textContent='SERVICE AREA · APPROXIMATE LOCATION';
+modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeCamera(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modalMedia.replaceChildren();document.getElementById('nyLiveMap').src='about:blank';document.body.style.overflow='';focusedId=null;render();}
 [q,s,t].forEach(el=>el.addEventListener(el===q?'input':'change',render));
 document.getElementById('nyLiveClose').addEventListener('click',closeCamera);
 document.getElementById('nyLiveFullscreen').addEventListener('click',()=>{if(modal.requestFullscreen)modal.requestFullscreen().catch(()=>{});});
+document.getElementById('nyLivePause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ RESUME WALL':'Ⅱ PAUSE WALL';});
+document.getElementById('nyLiveRefresh').addEventListener('click',async()=>{await loadGateway();refreshVisibleImages();});
+document.getElementById('nyLiveInterval').addEventListener('change',startRefresh);
 modal.addEventListener('click',e=>{if(e.target===modal)closeCamera();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCamera();});
-render();
-loadGateway();
+render();loadGateway();startRefresh();
 })();
 </script>
 </body></html>
