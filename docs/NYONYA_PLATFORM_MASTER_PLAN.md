@@ -281,3 +281,35 @@ Priority order based on the current source review:
 8. **TOOGLE DINO:** improve source-linked answers and route-aware discovery after the underlying directories and content records are dependable.
 
 No module should be marked LIVE or VERIFIED merely because its page or navigation link exists.
+
+
+## 12. Read-only smoke-test harness
+
+Added `app/scripts/nyonya-smoke-test.mjs` on the working branch. It performs read-only GET requests against 19 public NYONYA page routes plus `/ready`, `/api/health`, `/api/v1/news` and `/api/localization`. It reports HTTP status, elapsed time, content type and a final pass/fail count. It exits non-zero if any check fails.
+
+Run from the repository root:
+
+```bash
+node app/scripts/nyonya-smoke-test.mjs https://trampillera.onrender.com
+```
+
+Or against a local app:
+
+```bash
+node app/scripts/nyonya-smoke-test.mjs http://localhost:10000
+```
+
+The test makes GET requests only and does not modify production data.
+
+### Test execution limitation at this checkpoint
+
+An attempted live probe from the current execution environment could not resolve `trampillera.onrender.com` (DNS/network resolution failure). The web retrieval path also reported the host as inaccessible. Render service metadata confirms that the production service is configured on the `main` branch with auto-deploy disabled, and the latest recorded deployment is live; this is not equivalent to a successful HTTP smoke test of the NYONYA routes.
+
+Therefore, no live route is marked PASS or FAIL from this environment. Run the smoke-test script from a network with access to Render (for example, the user's Termux device or another local machine) and retain its output as the first real HTTP baseline.
+
+## 13. Working-branch changes in this test cycle
+
+- `docs/NYONYA_PLATFORM_MASTER_PLAN.md` — architecture, audit findings, priorities and test procedure.
+- `app/scripts/nyonya-smoke-test.mjs` — read-only public route/API smoke test.
+
+These changes are isolated to `nyonya-platform-foundation`. The production `main` branch and Render service configuration were not changed, and no deployment was triggered.
