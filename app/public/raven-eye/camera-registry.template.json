@@ -1,7 +1,7 @@
 {
   "schema": "raven-eye-camera-registry",
   "version": 1,
-  "description": "Portable global camera registry template. Catalogue entries are discovery portals, not direct camera streams. Only verified camera records belong in cameras[].",
+  "description": "Portable global camera registry. Discovery portals are not direct camera streams. Only verified direct camera records belong in cameras[].",
   "exportedAt": null,
   "regions": [
     {
@@ -68,6 +68,30 @@
           "kind": "discovery-catalog",
           "status": "CATALOG_ONLY",
           "url": "https://godsviewai.com/live-cameras/in/malaysia"
+        },
+        {
+          "id": "jakarta-public-cctv",
+          "name": "Jakarta Public CCTV",
+          "country": "Indonesia",
+          "kind": "public-government-cctv-portal",
+          "status": "PUBLIC_PORTAL_REPORTED_DIRECT_STREAM_ACCESS_NOT_API_VERIFIED",
+          "url": "https://jakcctv.jakarta.go.id/publik"
+        },
+        {
+          "id": "mmda-traffic-mirror",
+          "name": "MMDA Traffic Mirror",
+          "country": "Philippines",
+          "kind": "public-traffic-viewer",
+          "status": "LEGACY_VIEWER_REQUIRES_CURRENT_REVALIDATION",
+          "url": "https://mmda.nowplanet.tv"
+        },
+        {
+          "id": "mmda-official",
+          "name": "Metropolitan Manila Development Authority",
+          "country": "Philippines",
+          "kind": "official-operator-portal",
+          "status": "OPERATOR_CONFIRMED_SELECTED_PUBLIC_FEEDS_NO_DIRECT_ENDPOINT",
+          "url": "https://mmda.gov.ph/"
         }
       ]
     },
@@ -103,6 +127,22 @@
           "kind": "government-portal-directory",
           "status": "REGIONAL_PORTALS_REQUIRE_STATE_SELECTION",
           "url": "https://www.511.org/"
+        },
+        {
+          "id": "511ny",
+          "name": "New York State 511NY Traffic & Cameras",
+          "country": "United States",
+          "kind": "official-state-traffic-viewer",
+          "status": "PUBLIC_VIEWER_DEVELOPER_ACCESS_REQUIRES_DATA_SHARING_AGREEMENT",
+          "url": "https://511ny.org/"
+        },
+        {
+          "id": "nyc-dot-cameras",
+          "name": "NYC DOT Real-Time Traffic Cameras",
+          "country": "United States",
+          "kind": "official-city-camera-directory",
+          "status": "CAMERA_DATA_FEED_REQUIRES_CONTACT_AND_DATA_SHARING_AGREEMENT",
+          "url": "https://www.nyc.gov/html/dot/html/motorist/atis.shtml"
         }
       ]
     },
@@ -148,6 +188,15 @@
           "name": "Transport for NSW Live Traffic camera GeoJSON",
           "kind": "open-data-feed",
           "status": "DOCUMENTED_ENDPOINT_HTTP_NEEDS_HTTPS_REVIEW",
+          "endpoint": "http://data.livetraffic.com/cameras/traffic-cam.json",
+          "docs": "https://opendata.transport.nsw.gov.au/"
+        },
+        {
+          "id": "nsw-live-traffic",
+          "name": "Transport for NSW Live Traffic",
+          "country": "Australia",
+          "kind": "official-traffic-data",
+          "status": "CAMERA_GEOJSON_DOCUMENTED_DIRECT_ENDPOINT_NEEDS_HTTPS_AND_CURRENT_UPTIME_REVALIDATION",
           "endpoint": "http://data.livetraffic.com/cameras/traffic-cam.json",
           "docs": "https://opendata.transport.nsw.gov.au/"
         }
