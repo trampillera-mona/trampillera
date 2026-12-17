@@ -36,6 +36,60 @@ test("source registry enforces the 100-camera capacity", () => {
   assert.throws(() => parseCameraSources(JSON.stringify(many), hosts), /100/);
 });
 
+
+test("Singapore LTA provider discovers only validated image URLs and real coordinates", async () => {
+  const apiPayload = { items: [{ timestamp: "2026-12-17T10:00:00+08:00", cameras: [{
+    camera_id: 2701, timestamp: "2026-12-17T10:00:00+08:00",
+    image: "https://images.data.gov.sg/api/traffic-images/2026/12/example.jpg",
+    location: { latitude: 1.4470, longitude: 103.7716 }
+  }] }] };
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+  const calls = [];
+  const app = express();
+  const aggregator = createLiveCameraAggregator({
+    express, env: { CAMERA_AGGREGATOR_LTA_ENABLED: "true", CAMERA_AGGREGATOR_POLL_INTERVAL_SECONDS: "60" },
+    fetchImpl: async (url) => {
+      calls.push(String(url));
+      if (String(url) === "https://api.data.gov.sg/v1/transport/traffic-images")
+        return new Response(JSON.stringify(apiPayload), { headers: { "content-type": "application/json" } });
+      return new Response(jpeg, { headers: { "content-type": "image/jpeg" } });
+    },
+    now: () => 1_800_000_000_000
+  });
+  app.use("/api/live-camera-aggregator", aggregator.router);
+  const server = createServer(app);
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const base = "http://127.0.0.1:" + server.address().port + "/api/live-camera-aggregator";
+  try {
+    await aggregator.refreshLtaCameras();
+    await aggregator.pollAll();
+    const payload = await (await fetch(base + "/cameras")).json();
+    assert.equal(payload.count, 1);
+    assert.equal(payload.cameras[0].id, "sg-lta-2701");
+    assert.equal(payload.cameras[0].latitude, 1.447);
+    assert.equal(payload.cameras[0].longitude, 103.7716);
+    assert.equal(payload.cameras[0].status, "FRESH");
+    assert.equal(payload.providers.singaporeLta.cameras, 1);
+    assert.ok(calls.includes("https://images.data.gov.sg/api/traffic-images/2026/12/example.jpg"));
+  } finally { aggregator.stop(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test("Singapore LTA provider rejects untrusted image hosts", async () => {
+  const apiPayload = { items: [{ cameras: [{
+    camera_id: 2702, image: "https://evil.example/frame.jpg",
+    location: { latitude: 1.4, longitude: 103.8 }
+  }] }] };
+  const aggregator = createLiveCameraAggregator({
+    express, env: { CAMERA_AGGREGATOR_LTA_ENABLED: "true" },
+    fetchImpl: async () => new Response(JSON.stringify(apiPayload), { headers: { "content-type": "application/json" } })
+  });
+  try {
+    await aggregator.refreshLtaCameras();
+    assert.equal(aggregator.getStatus().configuredSources, 0);
+    assert.match(aggregator.getStatus().singaporeLta.lastError, /allow-listed/i);
+  } finally { aggregator.stop(); }
+});
+
 async function withService({ fetchImpl, env = {} }, run) {
   const app = express();
   const aggregator = createLiveCameraAggregator({
@@ -44,6 +98,7 @@ async function withService({ fetchImpl, env = {} }, run) {
       CAMERA_AGGREGATOR_ALLOWED_HOSTS: "camera.example.org",
       CAMERA_AGGREGATOR_SOURCES_JSON: JSON.stringify([source]),
       CAMERA_AGGREGATOR_ADMIN_TOKEN: "test-admin-token",
+      CAMERA_AGGREGATOR_LTA_ENABLED: "false",
       ...env
     },
     fetchImpl,
