@@ -91,3 +91,10 @@ Provider-reported catalogue counts are discovery metadata, not RAVEN'S EYE verif
 The Render service environment variable name audit returned no `CAMERA_AGGREGATOR_SOURCES_JSON` or `CAMERA_AGGREGATOR_ALLOWED_HOSTS` keys. Therefore the internal image collector currently starts with zero configured sources unless these variables are added. Do not add provider directory URLs as image endpoints: the collector accepts only direct HTTPS JPEG, PNG or WebP image responses and rejects HTML pages and HLS video streams.
 
 The current UI links to public operator viewers, while internal camera-wall ingestion remains pending source-by-source endpoint, permission, attribution and privacy verification. The KLCCC viewer is not yet an internally proxied feed.
+
+
+## Singapore LTA integration (0.2)
+
+The collector now discovers Singapore's official Data.gov.sg Traffic Images API by default (set CAMERA_AGGREGATOR_LTA_ENABLED=false to disable it). It refreshes the provider directory every 60 seconds, validates every returned image URL against the exact HTTPS host images.data.gov.sg and path prefix /api/traffic-images/, requires actual latitude/longitude coordinates, and sends snapshots through the existing JPEG/PNG/WebP signature validator and cache. Camera images are fetched server-side; upstream image URLs are not exposed to the browser. The API is documented by Data.gov.sg as updated from LTA Datamall every 20 seconds and recommends one-minute polling.
+
+Provider health and camera counts are included in /api/live-camera-aggregator/health and /cameras. LTA records are labeled Singapore and Land Transport Authority · data.gov.sg; the existing 100-camera capacity is shared with manually configured sources. Only actual returned records are listed; failed provider refreshes retain the previous known directory and report the error.
