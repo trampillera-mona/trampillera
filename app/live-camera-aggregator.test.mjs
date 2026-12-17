@@ -23,6 +23,14 @@ test("source registry rejects unlisted hosts, HTTP and duplicate IDs", () => {
   assert.throws(() => parseCameraSources(JSON.stringify([source, source]), hosts), /unique/i);
 });
 
+test("source registry accepts valid optional coordinates and rejects incomplete or invalid pairs", () => {
+  const geocoded = parseCameraSources(JSON.stringify([{ ...source, latitude: 2.1896, longitude: 102.2501 }]), hosts)[0];
+  assert.equal(geocoded.latitude, 2.1896);
+  assert.equal(geocoded.longitude, 102.2501);
+  assert.throws(() => parseCameraSources(JSON.stringify([{ ...source, latitude: 2.1896 }]), hosts), /both latitude and longitude/i);
+  assert.throws(() => parseCameraSources(JSON.stringify([{ ...source, latitude: 95, longitude: 102.25 }]), hosts), /valid latitude and longitude/i);
+});
+
 test("source registry enforces the 100-camera capacity", () => {
   const many = Array.from({ length: 101 }, (_, i) => ({ ...source, id: "cam-" + String(i).padStart(3, "0") }));
   assert.throws(() => parseCameraSources(JSON.stringify(many), hosts), /100/);
@@ -59,6 +67,8 @@ test("camera API reports pending until a real frame is collected", async () => {
     const payload = await response.json();
     assert.equal(payload.capacity, 100);
     assert.equal(payload.cameras[0].status, "PENDING");
+    assert.equal(payload.cameras[0].latitude, null);
+    assert.equal(payload.cameras[0].longitude, null);
     assert.equal(payload.summary.pending, 1);
   });
 });
