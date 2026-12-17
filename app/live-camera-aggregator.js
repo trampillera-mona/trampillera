@@ -33,8 +33,16 @@ export function parseCameraSources(raw = "[]", allowedHosts = new Set()) {
     if (url.protocol !== "https:" || url.username || url.password || url.hash || (url.port && url.port !== "443") || net.isIP(url.hostname)) throw new Error("Camera source URLs must use HTTPS on the standard port, use a hostname, and contain no credentials or fragments.");
     if (!allowedHosts.has(url.hostname.toLowerCase())) throw new Error("Camera source hostname is not in CAMERA_AGGREGATOR_ALLOWED_HOSTS.");
     if (!name || name.length > 120 || district.length > 80 || source.length > 120) throw new Error("Camera source display metadata is invalid.");
+    const hasLatitude = row.latitude !== undefined && row.latitude !== null && row.latitude !== "";
+    const hasLongitude = row.longitude !== undefined && row.longitude !== null && row.longitude !== "";
+    if (hasLatitude !== hasLongitude) throw new Error("Camera coordinates must include both latitude and longitude.");
+    const latitude = hasLatitude ? Number(row.latitude) : null;
+    const longitude = hasLongitude ? Number(row.longitude) : null;
+    if (hasLatitude && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180)) {
+      throw new Error("Camera coordinates must be valid latitude and longitude values.");
+    }
     seen.add(id);
-    return { id, name, district, source, url: url.toString() };
+    return { id, name, district, source, url: url.toString(), latitude, longitude };
   });
 }
 
@@ -134,6 +142,7 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
       const state = cameraStatus(camera, timestamp);
       return {
         id: camera.id, name: camera.name, district: camera.district, source: camera.source,
+        latitude: camera.latitude, longitude: camera.longitude,
         status: state.status, ageSec: state.ageSec, updatedAt: state.updatedAt,
         error: state.error, snapshotUrl: state.snapshotUrl
       };
