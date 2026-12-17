@@ -34,6 +34,7 @@ import { createTimeEventAuthority } from "./time-event-authority.js";
 import { createCameraGateway } from "./nyonya-camera-gateway.js";
 import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
 import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
+import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -2499,6 +2500,7 @@ app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
 app.use("/api/raven-eye/news", ravenEyeNewsRouter);
+app.use("/api/raven-eye/tracking", createRavenEyeTrackingRouter());
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
