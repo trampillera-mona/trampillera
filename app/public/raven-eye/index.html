@@ -62,7 +62,7 @@
  <button class="btn tab" data-view="environment" type="button">WEATHER & RADIO</button>
 </nav>
 <section class="panel" id="wallView">
- <div class="panel-head"><div><h2>PUBLIC CAMERA NETWORK</h2><p>30 visible positions · click any camera for fullscreen · local registry import/export</p></div><div class="controls"><input class="field" id="search" type="search" placeholder="Search camera or district" aria-label="Search cameras"><select class="field" id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option>FRESH</option><option>UNCHANGED</option><option>STALE</option><option>OFFLINE</option><option>PENDING</option><option>UNVERIFIED</option></select><button class="btn" id="importBtn" type="button">Import JSON</button><button class="btn" id="exportBtn" type="button">Export JSON</button><a class="btn" href="/raven-eye/camera-registry.template.json" download>Template JSON</a><input id="importFile" type="file" accept=".json,application/json" hidden><select class="field" id="slowInterval" aria-label="Slow TV interval"><option value="10">10 sec</option><option value="20" selected>20 sec</option><option value="30">30 sec</option><option value="60">60 sec</option></select><button class="btn primary" id="slowStart" type="button">▶ SLOW TV</button><button class="btn" id="slowStop" type="button" disabled>■ STOP</button></div></div>
+ <div class="panel-head"><div><h2>PUBLIC CAMERA NETWORK</h2><p>48 global registry sources · click any camera for fullscreen · local registry import/export</p></div><div class="controls"><input class="field" id="search" type="search" placeholder="Search camera or district" aria-label="Search cameras"><select class="field" id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option>FRESH</option><option>UNCHANGED</option><option>STALE</option><option>OFFLINE</option><option>PENDING</option><option>UNVERIFIED</option></select><button class="btn" id="importBtn" type="button">Import JSON</button><button class="btn" id="exportBtn" type="button">Export JSON</button><a class="btn" href="/raven-eye/camera-registry.template.json" download>Template JSON</a><input id="importFile" type="file" accept=".json,application/json" hidden><select class="field" id="slowInterval" aria-label="Slow TV interval"><option value="10">10 sec</option><option value="20" selected>20 sec</option><option value="30">30 sec</option><option value="60">60 sec</option></select><button class="btn primary" id="slowStart" type="button">▶ SLOW TV</button><button class="btn" id="slowStop" type="button" disabled>■ STOP</button></div></div>
  <div class="wall" id="cameraWall" aria-live="polite"></div>
  <div class="notice">FRESH means the collector received a changed image. UNCHANGED means the source responded but the image bytes did not change. STALE means the last changed frame is older than three minutes. Imported local sources are marked UNVERIFIED until tested. A still image is never represented as continuous video.</div>
  <div class="panel-head" style="margin-top:20px"><div><h2>CONNECTED PUBLIC CAMERA PORTALS</h2><p>Verified public entry points. Open the operator's own viewer; direct redistribution is not assumed.</p></div><span class="pill">SOURCE LINKS · NOT PROXIED</span></div>
@@ -179,7 +179,7 @@
   const query=$("search").value.trim().toLowerCase(), filter=$("statusFilter").value;
   const filtered=[...cameras,...localCameras].filter(camera=>(filter==="ALL"||camera.status===filter)&&[camera.name,camera.district,camera.source,camera.region,camera.country].join(" ").toLowerCase().includes(query));
   const wall=$("cameraWall");wall.replaceChildren();
-  for(let index=0;index<30;index++){
+  for(let index=0;index<48;index++){
    const camera=filtered[index];
    if(!camera){
     const slot=document.createElement("div");slot.className="empty-slot";
@@ -189,6 +189,7 @@
    const article=document.createElement("article");article.className="camera";
    const screen=document.createElement("div");screen.className="screen";
    if(camera.snapshotUrl||camera.imageUrl){const image=document.createElement("img");image.loading="lazy";image.alt=camera.name+" public camera snapshot";image.src=(camera.snapshotUrl||camera.imageUrl)+(camera.snapshotUrl?"?v="+encodeURIComponent(camera.updatedAt||""):"");screen.append(image);}
+   else if(camera.embedUrl){const frame=document.createElement("iframe");frame.src=camera.embedUrl;frame.title=camera.name;frame.loading="lazy";frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;frame.style.cssText="width:100%;height:100%;border:0";screen.append(frame);}
    else if(camera.videoUrl){const video=document.createElement("video");video.muted=true;video.playsInline=true;video.autoplay=true;video.loop=true;video.src=camera.videoUrl;screen.append(video);}
    else{const placeholder=document.createElement("div");placeholder.className="placeholder";placeholder.textContent=statusLabel(camera.status);screen.append(placeholder);}
    const top=document.createElement("div");top.className="camera-top";
@@ -206,7 +207,7 @@
  function renderMap(){
   if(!map||!map.isStyleLoaded()) return;
   mapMarkers.forEach(marker=>marker.remove());mapMarkers=[];
-  const located=cameras.filter(camera=>Number.isFinite(Number(camera.latitude))&&Number.isFinite(Number(camera.longitude))&&camera.latitude!==null&&camera.longitude!==null);
+  const located=[...cameras,...localCameras].filter(camera=>camera.latitude!==null&&camera.longitude!==null&&Number.isFinite(Number(camera.latitude))&&Number.isFinite(Number(camera.longitude)));
   $("mapCount").textContent=located.length+" GEOLOCATED CAMERAS";
   $("mapNote").textContent=located.length?"Showing only cameras with explicit coordinates in the authorised source registry.":"No camera records currently include coordinates. The map does not invent camera locations.";
   located.forEach(camera=>{
@@ -249,7 +250,8 @@
   const media=$("dialogMedia");media.replaceChildren();
   if(activeHls){activeHls.destroy();activeHls=null;}
   const videoUrl=camera.videoUrl;
-  if(videoUrl){
+  if(camera.embedUrl){const frame=document.createElement("iframe");frame.src=camera.embedUrl;frame.title=camera.name||"Public camera";frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;frame.style.cssText="width:100%;height:100%;border:0";media.append(frame);}
+  else if(videoUrl){
    const video=document.createElement("video");video.controls=true;video.autoplay=true;video.playsInline=true;media.append(video);
    if(/\.m3u8(?:$|\?)/i.test(videoUrl)&&window.Hls&&Hls.isSupported()){activeHls=new Hls({enableWorker:true});activeHls.loadSource(videoUrl);activeHls.attachMedia(video);}
    else video.src=videoUrl;
@@ -261,7 +263,7 @@
  function stopSlowTv(){if(slowTimer)clearInterval(slowTimer);slowTimer=null;$("slowStart").disabled=false;$("slowStop").disabled=true;}
  function startSlowTv(){
   const filter=$("search").value.trim().toLowerCase();
-  slowList=[...cameras,...localCameras].filter(c=>c.snapshotUrl||c.imageUrl||c.videoUrl).filter(c=>!filter||[c.name,c.district,c.region,c.country].join(" ").toLowerCase().includes(filter));
+  slowList=[...cameras,...localCameras].filter(c=>c.snapshotUrl||c.imageUrl||c.videoUrl||c.embedUrl).filter(c=>!filter||[c.name,c.district,c.region,c.country].join(" ").toLowerCase().includes(filter));
   if(!slowList.length){$("serviceState").textContent="NO CAMERA WITH A VIEWABLE SOURCE";return;}
   stopSlowTv();slowIndex=0;$("slowStart").disabled=true;$("slowStop").disabled=false;openCamera(slowList[slowIndex]);
   const dialog=$("cameraDialog");const fullscreen=dialog.requestFullscreen||dialog.webkitRequestFullscreen;if(fullscreen)fullscreen.call(dialog).catch?.(()=>{});
@@ -333,19 +335,45 @@
   const payload={schema:"raven-eye-camera-registry",version:1,exportedAt:new Date().toISOString(),providers:[{id:"singapore-lta",name:"Singapore LTA Traffic Images",type:"api",endpoint:"https://api.data.gov.sg/v1/transport/traffic-images",region:"SOUTHEAST_ASIA",country:"Singapore",status:"CONNECTED_BY_SERVER"}],cameras:[...cameras.map(c=>({id:c.id,name:c.name,region:"SOUTHEAST_ASIA",country:"Singapore",district:c.district,latitude:c.latitude,longitude:c.longitude,source:c.source,kind:"server-api-camera",snapshotPath:c.snapshotUrl,status:c.status})),...localCameras]};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="raven-eye-camera-registry.json";a.click();URL.revokeObjectURL(url);
  }
- async function importRegistry(file){
-  const parsed=JSON.parse(await file.text());if(parsed.schema!=="raven-eye-camera-registry"||!Array.isArray(parsed.cameras))throw new Error("Unsupported registry schema.");
+ function normalizeRegistry(parsed){
+  const supportedV1=parsed?.schema==="raven-eye-camera-registry"&&Array.isArray(parsed.cameras);
+  const supportedV2=parsed?.app==="Glaz Vorona / Crow's Eye"&&Array.isArray(parsed.cameras);
+  if(!supportedV1&&!supportedV2)throw new Error("Unsupported registry. Expected RAVEN'S EYE registry v1 or Crow's Eye app v2.");
   const imported=[];
   for(const row of parsed.cameras){
    if(!row||typeof row!=="object"||row.kind==="server-api-camera")continue;
-   const imageUrl=String(row.imageUrl||"");const videoUrl=String(row.videoUrl||"");
-   if(!imageUrl&&!videoUrl)continue;
-   for(const value of [imageUrl,videoUrl])if(value){const url=new URL(value);if(url.protocol!=="https:"||url.username||url.password)throw new Error("Only public HTTPS media URLs are accepted.");}
-   const lat=row.latitude===undefined||row.latitude===null?null:Number(row.latitude),lon=row.longitude===undefined||row.longitude===null?null:Number(row.longitude);
+   const imageUrl=String(row.imageUrl||"");
+   const rawSrc=String(row.src||"");
+   const isYouTube=String(row.type||"").toLowerCase()==="youtube"||/youtube\.com\/embed\//i.test(rawSrc)||/youtu\.be\//i.test(rawSrc);
+   const embedUrl=isYouTube?rawSrc:"";
+   const videoUrl=String(row.videoUrl||(!isYouTube&&String(row.type||"").toLowerCase()==="hls"?rawSrc:""));
+   const mediaUrls=[imageUrl,embedUrl,videoUrl].filter(Boolean);
+   if(!mediaUrls.length)continue;
+   for(const value of mediaUrls){const url=new URL(value);if(url.protocol!=="https:"||url.username||url.password)throw new Error("Only public HTTPS media URLs are accepted.");}
+   const lat=row.latitude===undefined||row.latitude===null?(row.lat===undefined||row.lat===null?null:Number(row.lat)):Number(row.latitude);
+   const lon=row.longitude===undefined||row.longitude===null?(row.lon===undefined||row.lon===null?null:Number(row.lon)):Number(row.longitude);
+   const isISS=Boolean(row.isISS)||String(row.id||"")==="iss-live-orb";
    if((lat!==null&&(!Number.isFinite(lat)||lat< -90||lat>90))||(lon!==null&&(!Number.isFinite(lon)||lon< -180||lon>180))||(lat===null)!==(lon===null))throw new Error("Invalid camera coordinates.");
-   imported.push({id:String(row.id||("local-"+Math.random().toString(36).slice(2,10))).slice(0,60),name:String(row.name||"Imported camera").slice(0,120),district:String(row.district||row.city||"Unspecified location"),source:String(row.source||row.sourceUrl||"Imported JSON registry"),region:String(row.region||"UNSPECIFIED"),country:String(row.country||""),latitude:lat,longitude:lon,imageUrl,videoUrl,status:"UNVERIFIED"});
+   imported.push({id:String(row.id||("local-"+Math.random().toString(36).slice(2,10))).slice(0,60),name:String(row.name||row.title||"Imported camera").slice(0,120),district:String(row.district||row.city||"Unspecified location"),source:String(row.source||row.sourceUrl||(isYouTube?"YouTube public embed":videoUrl?"Public HLS source":"Imported JSON registry")),region:String(row.region||"GLOBAL"),country:String(row.country||""),latitude:isISS?null:lat,longitude:isISS?null:lon,imageUrl,videoUrl,embedUrl,radioUrl:String(row.radioUrl||""),category:String(row.category||"public"),status:"UNVERIFIED"});
   }
-  const byId=new Map(localCameras.map(c=>[c.id,c]));for(const row of imported)byId.set(row.id,row);localCameras=[...byId.values()].slice(0,100);saveLocalRegistry();renderWall();$("serviceState").textContent="IMPORTED "+imported.length+" LOCAL SOURCES";
+  return imported;
+ }
+ async function importRegistry(file){
+  const parsed=JSON.parse(await file.text());
+  const imported=normalizeRegistry(parsed);
+  mergeLocalRegistry(imported);
+ }
+ function mergeLocalRegistry(imported){
+  const byId=new Map(localCameras.map(c=>[c.id,c]));for(const row of imported)byId.set(row.id,row);
+  localCameras=[...byId.values()].slice(0,100);saveLocalRegistry();renderWall();if(currentView==="map")renderMap();
+  $("serviceState").textContent="IMPORTED "+imported.length+" LOCAL SOURCES";
+ }
+ async function loadBundledRegistry(){
+  if(localCameras.length)return;
+  try{const response=await fetch("/raven-eye/global-camera-registry.json",{cache:"no-store"});if(!response.ok)throw new Error("Global camera registry unavailable.");
+   const imported=normalizeRegistry(await response.json());mergeLocalRegistry(imported);
+   $("serviceState").textContent="GLOBAL REGISTRY READY · "+imported.length+" UNVERIFIED SOURCES";
+  }catch(error){$("serviceState").textContent="GLOBAL REGISTRY NOT LOADED · "+error.message;}
  }
  document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{setView(button.dataset.view);if(button.dataset.view==="map"){initMap();renderMap();}}));
  $("refreshBtn").addEventListener("click",()=>load());
@@ -360,7 +388,7 @@
  $("airRefresh").addEventListener("click",loadAircraft);$("weatherRefresh").addEventListener("click",loadWeather);
  $("search").addEventListener("input",renderWall);$("statusFilter").addEventListener("change",renderWall);
  $("themeBtn").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.documentElement.style.colorScheme=light?"light":"dark";});
- clock();setInterval(clock,1000);load();setInterval(load,30000);loadNews();setInterval(loadNews,300000);loadConnectorStatus();renderWall();
+ clock();setInterval(clock,1000);load();setInterval(load,30000);loadBundledRegistry();loadNews();setInterval(loadNews,300000);loadConnectorStatus();renderWall();
 })();
 </script>
 </body></html>
