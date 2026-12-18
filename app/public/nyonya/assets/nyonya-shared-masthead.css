@@ -5,8 +5,8 @@ body>.head,body>header:not(.site-footer){
   position:relative;isolation:isolate;
   padding-top:clamp(150px,18.75vw,210px);
   background-color:var(--ny-masthead-ink);
-  background-image:url('/nyonya/assets/nyonya-press-header.svg');
-  background-position:center top;background-size:100% clamp(150px,18.75vw,210px);
+  background-image:url('/nyonya/assets/nyonya-press-rainforest-header.avif');
+  background-position:center top;background-size:cover;
   background-repeat:no-repeat;
   border-bottom:1px solid #bda36c88;
   box-shadow:0 8px 24px #0004;
@@ -44,8 +44,8 @@ body>.head a:hover,body>header:not(.site-footer) a:hover{color:#ffe8b3}
 @media(max-width:850px){
  body>.head,body>header:not(.site-footer){
   padding-top:clamp(150px,34vw,190px);
-  background-image:url('/nyonya/assets/nyonya-press-header-mobile.svg');
-  background-size:100% clamp(150px,34vw,190px);
+  background-image:url('/nyonya/assets/nyonya-press-rainforest-header.avif');
+  background-size:cover;
  }
  body>.head>.nav,body>header:not(.site-footer)>.nav,
  body>header:not(.site-footer)>.wrap.nav{flex-wrap:wrap;padding:8px 11px;gap:7px}
@@ -68,7 +68,7 @@ body>.head a:hover,body>header:not(.site-footer) a:hover{color:#ffe8b3}
 }
 @media(max-width:480px){
  body>.head,body>header:not(.site-footer){
-  padding-top:170px;background-size:100% 170px;
+  padding-top:170px;background-size:cover;
  }
  body>.head>.nav,body>header:not(.site-footer)>.nav,
  body>header:not(.site-footer)>.wrap.nav{min-height:0}
