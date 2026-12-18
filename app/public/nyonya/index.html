@@ -486,7 +486,35 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 }
 @media(prefers-reduced-motion:reduce){.ny-dino-launch,.ny-dino-window{scroll-behavior:auto}}
 </style>
-<style id="nyonya-character-avatar-refinement">.ny-dino-avatar{overflow:hidden}.ny-dino-avatar svg{display:block;width:42px;height:42px;max-width:100%}@media(max-width:600px){.ny-dino-avatar svg{width:36px;height:36px}}</style></head>
+<style id="nyonya-character-avatar-refinement">.ny-dino-avatar{overflow:hidden}.ny-dino-avatar svg{display:block;width:42px;height:42px;max-width:100%}@media(max-width:600px){.ny-dino-avatar svg{width:36px;height:36px}}</style>
+<style id="nyonya-press-rainforest-header">
+/* NYONYA PRESS rainforest banner — isolated header-only visual update. */
+.header{
+  background:#09130e url('/nyonya/assets/nyonya-press-header.webp') center 47%/cover no-repeat!important;
+  backdrop-filter:none!important;
+}
+.header:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,10,7,.78) 0%,rgba(3,10,7,.28) 34%,rgba(3,10,7,.22) 68%,rgba(3,10,7,.68) 100%),
+             linear-gradient(0deg,rgba(3,10,7,.72),rgba(3,10,7,.12) 58%,rgba(3,10,7,.48));
+}
+.header .ny-header-art{opacity:.12}
+.header .wrap.nav{background:linear-gradient(90deg,rgba(3,10,7,.66),rgba(3,10,7,.10) 42%,rgba(3,10,7,.62))}
+.header .ny-header-live{background:rgba(3,10,7,.48);border-top-color:#d9bd8055}
+.header .ny-ornament{position:relative;z-index:1;background:rgba(3,10,7,.28)}
+@media(max-width:760px){
+  .header{background-position:50% 48%;background-size:auto 310px}
+  .header .ny-header-art{opacity:.08}
+  .header .wrap.nav{background:rgba(3,10,7,.44)}
+  .header .ny-header-live{background:rgba(3,10,7,.62)}
+}
+@media(max-width:480px){
+  .header{background-position:50% 48%;background-size:auto 285px}
+  .header .ny-header-art{opacity:.04}
+}
+@media(prefers-reduced-motion:reduce){.header{background-attachment:scroll}}
+</style>
+</head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
 <header class="header"><svg class="ny-header-art" viewBox="0 0 1440 156" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
