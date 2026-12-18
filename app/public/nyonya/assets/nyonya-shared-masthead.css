@@ -1,0 +1,84 @@
+/* NYONYA shared rainforest masthead — used by every standalone desk page.
+   The main homepage keeps its richer integrated header; this file unifies subpages. */
+:root{--ny-masthead-ink:#07150d;--ny-masthead-gold:#d9bd7d}
+body>.head,body>header:not(.site-footer){
+  position:relative;isolation:isolate;
+  padding-top:clamp(150px,18.75vw,210px);
+  background-color:var(--ny-masthead-ink);
+  background-image:url('/nyonya/assets/nyonya-press-header.svg');
+  background-position:center top;background-size:100% clamp(150px,18.75vw,210px);
+  background-repeat:no-repeat;
+  border-bottom:1px solid #bda36c88;
+  box-shadow:0 8px 24px #0004;
+  backdrop-filter:none;
+}
+body>.head>.nav,body>header:not(.site-footer)>.nav,
+body>header:not(.site-footer)>.wrap.nav{
+  position:relative;z-index:1;
+  min-height:58px;padding:8px max(12px,calc((100% - 1240px)/2));
+  background:rgba(5,15,9,.94);
+  border-top:1px solid #d7bd8355;
+  gap:10px;
+}
+body>.head .brand,body>header:not(.site-footer) .brand{color:#f0e4c5}
+body>.head .brand small,body>header:not(.site-footer) .brand small{color:#c8bea4}
+body>.head .links,body>.head .navlinks,
+body>header:not(.site-footer) .links,body>header:not(.site-footer) .navlinks{
+  min-width:0;scrollbar-width:thin;scrollbar-color:#a88c58 transparent;
+}
+body>.head .links a,body>.head .navlinks a,
+body>header:not(.site-footer) .links a,body>header:not(.site-footer) .navlinks a{
+  flex:0 0 auto;white-space:nowrap;
+}
+body>.head .navright,body>.head .actions,
+body>header:not(.site-footer) .navright,body>header:not(.site-footer) .actions{
+  flex:0 0 auto;gap:7px;
+}
+body>.head .btn,body>.head .back,body>.head .theme,
+body>header:not(.site-footer) .btn,body>header:not(.site-footer) .home-link,
+body>header:not(.site-footer) .theme{
+  border:1px solid #c9ad735f;border-radius:7px;
+  background:#ffffff0b;color:#ead7aa;
+}
+body>.head a:hover,body>header:not(.site-footer) a:hover{color:#ffe8b3}
+@media(max-width:850px){
+ body>.head,body>header:not(.site-footer){
+  padding-top:clamp(150px,34vw,190px);
+  background-image:url('/nyonya/assets/nyonya-press-header-mobile.svg');
+  background-size:100% clamp(150px,34vw,190px);
+ }
+ body>.head>.nav,body>header:not(.site-footer)>.nav,
+ body>header:not(.site-footer)>.wrap.nav{flex-wrap:wrap;padding:8px 11px;gap:7px}
+ body>.head .links,body>.head .navlinks,
+ body>header:not(.site-footer) .links,body>header:not(.site-footer) .navlinks{
+  order:4;display:flex!important;width:100%;max-width:100%;
+  overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;
+  gap:7px;padding:6px 1px 7px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ }
+ body>.head .links a,body>.head .navlinks a,
+ body>header:not(.site-footer) .links a,body>header:not(.site-footer) .navlinks a{
+  padding:7px 9px;border:1px solid #bda36c55;border-radius:6px;
+  background:#ffffff08;font-size:9px;
+ }
+ body>.head .navright,body>.head .actions,
+ body>header:not(.site-footer) .navright,body>header:not(.site-footer) .actions{
+  margin-left:auto;display:flex;align-items:center;flex-wrap:nowrap;
+ }
+}
+@media(max-width:480px){
+ body>.head,body>header:not(.site-footer){
+  padding-top:170px;background-size:100% 170px;
+ }
+ body>.head>.nav,body>header:not(.site-footer)>.nav,
+ body>header:not(.site-footer)>.wrap.nav{min-height:0}
+ body>.head .brand b,body>.head .brand strong,
+ body>header:not(.site-footer) .brand b,body>header:not(.site-footer) .brand strong{
+  font-size:12px;letter-spacing:.09em
+ }
+ body>.head .navright .btn,body>.head .actions .btn,
+ body>header:not(.site-footer) .navright .btn,body>header:not(.site-footer) .actions .btn{
+  padding:7px 8px;font-size:9px
+ }
+}
+/* Keep existing theme toggle and per-page controls functional. */
