@@ -124,7 +124,13 @@ radio:['REGIONAL BROADCAST','NYONYA Radio','Audio publishing and radio directory
 tv:['VIDEO & BROADCAST','NYONYA TV','Regional video, documentary and broadcast workspace. No live channel is currently claimed as operational.'],
 culture:['HERITAGE & PEOPLE','Culture & heritage','Melaka’s living heritage, communities, architecture, foodways, crafts and documented history.'],
 community:['COMMUNITY DESK','Local community','A regional space for community information and participation. Public profiles, posting and messaging remain disabled until privacy, moderation and account safeguards are connected.'],
-assistant:['TOOGLE DINO · REGIONAL AI','TOOGLE DINO','Your regional AI expert for Melaka, Malaysia and Southeast Asia — designed as the local knowledge and assistance layer within the JARVISER CORE governance model.']
+assistant:['TOOGLE DINO · REGIONAL AI','TOOGLE DINO','Your regional AI expert for Melaka, Malaysia and Southeast Asia — designed as the local knowledge and assistance layer within the JARVISER CORE governance model.'],
+real-estate:['PROPERTY & ASSET DESK','Real estate & property','Residential, commercial, hospitality and land opportunities. For Melaka property discovery see the dedicated LUXIMMO workspace. Listings require source, operator authority and verification.'],
+vehicles:['MOVABLE ASSETS','Vehicles & movable assets','A planned discovery desk for cars, motorcycles, boats, equipment and other movable assets. Listings are not accepted as verified without ownership and seller checks.'],
+tartufini:['TOOGLE · NATURE UNIVERSE','TARTUFINI — The Ancient Truffle','Meet TARTUFINI and explore the truffle kingdom: fungi, forest ecology, biodiversity, spores and the hidden life beneath the forest floor. Educational storytelling is separated from scientific fact.'],
+mycelium:['MYCELIUM LAB','The living underground network','Explore fungal mycelium, decomposition, soil ecology and mycorrhizal relationships. The network is a biological ecosystem, not a single intelligent organism.'],
+toogle:['TOOGLE KNOWLEDGE WORLD','TOOGLE DINO & TARTUFINI','A shared educational universe: the little elephant-dinosaur ambassador, TARTUFINI the ancient truffle, and the mycelium kingdom.'],
+science:['SCIENCE & ECOLOGY','Regional science desk','Nature, biodiversity, mycology, environmental research, education and technology — with clear sourcing and evidence labels.']
 };
 const p=pages[slug]||pages.discover;$('eyebrow').textContent=p[0];$('title').textContent=p[1];$('crumb').textContent=p[1].toUpperCase();$('lead').textContent=p[2];document.title='NYONYA.NEWS — '+p[1];
 document.querySelectorAll('[data-link]').forEach(a=>a.classList.toggle('active',a.dataset.link===slug));
