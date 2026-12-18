@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11191e">
-<meta name="description" content="NYONYA PRESS — Melaka's independent literary, author, publisher and cultural publishing desk, with NYONYA MEMORY tourist print studio.">
+<meta name="description" content="NYONYA PRESS — a regional literary, publishing and memory desk for Melaka, Malaysia and Nusantara. Discover local voices, independent publishers and create a personal Melaka newspaper.">
 <title>NYONYA PRESS — Literature, Publishing & Memory | NYONYA.NEWS</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="NYONYA PRESS — Every place has a story">
+<meta property="og:description" content="A regional literary and publishing desk for Melaka, Malaysia and Nusantara. Discover authors, books, cultural memory and create your own Melaka newspaper.">
+<meta property="og:url" content="https://trampillera.com/nyonya/press/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark;--bg:#101519;--panel:#171e23;--panel2:#202a30;--line:#52616a66;--text:#e8edf0;--muted:#a6b1b7;--gold:#d6b878;--gold2:#f0dba9;--cyan:#79c8d4;--red:#a9232e;--radius:15px;--shadow:0 20px 60px #0008}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#34433b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1240px,calc(100% - 34px));margin:auto}.mono{font:9px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}.muted{color:var(--muted)}
@@ -72,6 +77,46 @@ html[data-theme="light"] .language-control{background:#fff;border-color:var(--li
 html[data-theme="light"] .lang-select,html[data-theme="light"] .lang-select option{color:var(--text);background:#fff}
 @media(max-width:760px){.nav{flex-wrap:wrap;padding:9px 0;gap:8px}.navlinks{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.navright{margin-left:auto;gap:6px}.language-control{min-height:34px;padding:0 7px}.lang-select{max-width:115px;min-width:94px;font-size:8px}}
 
+
+/* Editorial finish: feature desk, print mock-up and contribution journey */
+.editorial-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:24px;align-items:stretch}
+.editorial-copy{padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1d2a28,#12191d)}
+.editorial-copy h2{font:500 clamp(25px,3.5vw,38px)/1.08 Georgia,serif;margin:8px 0 12px}
+.editorial-copy p{max-width:650px;color:var(--muted);font-size:11px;line-height:1.85}
+.editorial-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}
+.editorial-point{padding:11px;border:1px solid var(--line);border-radius:10px;background:#ffffff06}
+.editorial-point b{display:block;color:var(--gold2);font:11px Georgia,serif}
+.editorial-point span{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.6}
+.newspaper-stage{min-height:330px;display:grid;place-items:center;padding:18px;border:1px solid #b99c6655;border-radius:15px;background:radial-gradient(circle at 50% 35%,#42564b,#17201e 68%,#101619);overflow:hidden}
+.newspaper-sheet{width:min(100%,330px);min-height:285px;padding:15px 16px;background:#f0e8d5;color:#20251f;box-shadow:0 18px 42px #0008;transform:rotate(-2deg);border:1px solid #d5c7a8}
+.paper-top{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #343b32;padding-bottom:6px;color:#55594f;font:7px ui-monospace,monospace;letter-spacing:.1em}
+.paper-title{text-align:center;padding:11px 0 7px;border-bottom:3px double #353a32;font:700 24px/.95 Georgia,serif;letter-spacing:.035em}
+.paper-deck{text-align:center;padding:6px 0 9px;color:#65675c;font:7px ui-monospace,monospace;letter-spacing:.1em}
+.paper-photo{height:105px;background:linear-gradient(0deg,#17241d22,#17241d00),url('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid #b9b09a}
+.paper-headline{margin:9px 0 5px;font:700 18px/1.05 Georgia,serif}
+.paper-columns{display:grid;grid-template-columns:1.3fr .7fr;gap:8px}
+.paper-columns p{margin:0;color:#55594f;font:8px/1.55 Georgia,serif}
+.paper-side{border-left:1px solid #b8b19f;padding-left:7px;color:#55594f;font:7px/1.55 ui-monospace,monospace}
+.paper-foot{margin-top:9px;padding-top:5px;border-top:1px solid #77796e;color:#66695e;font:6px ui-monospace,monospace;letter-spacing:.08em}
+.story-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.story-step{padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1c2829,#121a1e);min-height:130px}
+.story-step .num{color:var(--gold2);font:10px ui-monospace,monospace;letter-spacing:.12em}
+.story-step b{display:block;margin:8px 0 5px;font:15px Georgia,serif}
+.story-step p{margin:0;color:var(--muted);font-size:9px;line-height:1.65}
+.editorial-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.service-tile{border:1px solid var(--line);border-radius:12px;padding:15px;background:#ffffff05}
+.service-tile .service-icon{font-size:20px;color:var(--gold2)}
+.service-tile h3{font:16px Georgia,serif;margin:8px 0 5px}
+.service-tile p{margin:0;color:var(--muted);font-size:9px;line-height:1.7}
+.editorial-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.principle{padding:12px;border-top:2px solid var(--gold);background:#ffffff05}
+.principle b{display:block;font:12px Georgia,serif}
+.principle span{display:block;margin-top:5px;color:var(--muted);font-size:8px;line-height:1.6}
+html[data-theme="light"] .editorial-copy,html[data-theme="light"] .story-step{background:linear-gradient(145deg,#fff,#edf1e9)}
+html[data-theme="light"] .service-tile,html[data-theme="light"] .principle{background:#fff}
+@media(max-width:760px){.editorial-intro{grid-template-columns:1fr}.newspaper-stage{min-height:310px}.story-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-services{grid-template-columns:1fr 1fr}.editorial-principles{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.editorial-points{grid-template-columns:1fr}.editorial-services{grid-template-columns:1fr}.story-step{min-height:116px}.newspaper-sheet{transform:none}}
+
 </style>
 </head>
 <body>
@@ -98,6 +143,57 @@ html[data-theme="light"] .lang-select,html[data-theme="light"] .lang-select opti
 <article class="panel"><div class="cover" style="background-image:url('https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=800&q=80')"><span>CONVERSATIONS</span></div><div class="pad"><h3>Interviews & media</h3><p>Listen to conversations with writers and editors.</p><button class="btn" data-open="interviews">OPEN STUDIO</button></div></article>
 <article class="panel"><div class="cover" style="background-image:url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80')"><span>THE READING ROOM</span></div><div class="pad"><h3>Bookshop & club</h3><p>Browse new voices and join literary discussions.</p><button class="btn" data-open="bookshop">VISIT BOOKSHOP</button></div></article>
 </div>
+
+<div class="editorial-intro">
+ <article class="editorial-copy">
+  <div class="kicker">A REGIONAL PUBLISHING HOUSE IN THE MAKING</div>
+  <h2>Not only a place to read.<br><em style="color:var(--gold2);font-style:normal">A place to make something worth keeping.</em></h2>
+  <p>NYONYA PRESS brings together the people and practical tools behind a living publishing culture: local writers, independent publishers, translators, printers, readers and travellers. The desk is designed to grow through real contributors and reviewed partnerships — not anonymous or invented listings.</p>
+  <div class="editorial-points">
+   <div class="editorial-point"><b>Literature</b><span>Local voices, essays, poetry, fiction and authorised excerpts.</span></div>
+   <div class="editorial-point"><b>Publishing</b><span>Editorial support, translation, design, print and distribution partners.</span></div>
+   <div class="editorial-point"><b>Memory</b><span>Personal stories, family archives and the changing memory of place.</span></div>
+   <div class="editorial-point"><b>Discovery</b><span>Books, conversations and cultural routes across Melaka and Nusantara.</span></div>
+  </div>
+ </article>
+ <div class="newspaper-stage" aria-label="Illustrative mock-up of a personal Melaka newspaper">
+  <div class="newspaper-sheet">
+   <div class="paper-top"><span>NYONYA PRESS · TRAVEL EDITION</span><span>NO. 001</span></div>
+   <div class="paper-title">THE MELAKA<br>CHRONICLE</div>
+   <div class="paper-deck">A PERSONAL NEWSPAPER · MELAKA, MALAYSIA</div>
+   <div class="paper-photo" role="img" aria-label="Illustrative photograph of historic Melaka"></div>
+   <div class="paper-headline">A city of stories, waiting to be discovered.</div>
+   <div class="paper-columns"><p>Old streets, river light, familiar flavours and unexpected conversations. Bring together the moments that made your journey yours — then shape them into a keepsake edition.</p><div class="paper-side">YOUR PHOTOS<br><br>YOUR WORDS<br><br>YOUR ROUTE<br><br>YOUR EDITION</div></div>
+   <div class="paper-foot">CREATED WITH NYONYA MEMORY · SAMPLE LAYOUT, NOT A PUBLISHED ISSUE</div>
+  </div>
+ </div>
+</div>
+<div class="section-head" style="margin-top:27px"><div><div class="kicker">FROM A VISIT TO A PRINTED KEEPSAKE</div><h2>Create your own Melaka newspaper.</h2></div><p>A simple browser-based starting point for a personal travel edition. The current studio creates a local preview and print-ready browser output; online ordering and physical fulfilment are future partner services.</p></div>
+<div class="story-steps">
+ <article class="story-step"><span class="num">01 / COLLECT</span><b>Choose your moments</b><p>Add your photographs, places, dates and the small details you want to remember.</p></article>
+ <article class="story-step"><span class="num">02 / WRITE</span><b>Tell the story</b><p>Write a headline and short account in your own words. Editorial assistance can be added later.</p></article>
+ <article class="story-step"><span class="num">03 / DESIGN</span><b>Shape the edition</b><p>Preview a newspaper-style page, check the text and prepare a keepsake layout.</p></article>
+ <article class="story-step"><span class="num">04 / KEEP</span><b>Print or save</b><p>Save as PDF or print locally. A partner print-and-pickup network is a planned next stage.</p></article>
+</div>
+<div class="form-actions" style="margin-top:13px"><button class="btn" type="button" data-open="memory">OPEN THE MY MELAKA STORY STUDIO ↗</button><span class="muted" style="font-size:9px">No account required for the local preview.</span></div>
+<div class="section-head" style="margin-top:29px"><div><div class="kicker">MORE THAN A BOOKSHELF</div><h2>Services for a regional creative community.</h2></div><p>NYONYA PRESS can connect editorial work with practical production — from a first manuscript to a small publication ready to meet its readers.</p></div>
+<div class="editorial-services">
+ <article class="service-tile"><div class="service-icon">✍</div><h3>Editorial & writing</h3><p>Feature writing, interviews, copy-editing, proofreading, author profiles and commissioned regional stories.</p></article>
+ <article class="service-tile"><div class="service-icon">◫</div><h3>Design & production</h3><p>Newspaper layouts, booklets, zines, digital editions, cover design and print-ready files.</p></article>
+ <article class="service-tile"><div class="service-icon">文</div><h3>Translation & access</h3><p>Multilingual publishing, localisation and cross-cultural storytelling with contributor approval.</p></article>
+ <article class="service-tile"><div class="service-icon">▤</div><h3>Books & discovery</h3><p>Curated reading lists, publisher showcases, new-release features and independent book discovery.</p></article>
+ <article class="service-tile"><div class="service-icon">◎</div><h3>Talks & recordings</h3><p>Author conversations, readings, oral-history projects and moderated literary gatherings.</p></article>
+ <article class="service-tile"><div class="service-icon">⌂</div><h3>Local print partners</h3><p>A future directory of verified printers, bookshops, cultural venues and distribution partners in Melaka.</p></article>
+</div>
+<div class="section-head" style="margin-top:29px"><div><div class="kicker">OUR EDITORIAL PROMISE</div><h2>Stories with care. Publishing with permission.</h2></div><p>Trust is part of the product. Every real listing, story, image and commercial offer must have a source, a rights basis and a clear status.</p></div>
+<div class="editorial-principles">
+ <div class="principle"><b>Contributor first</b><span>Respect author ownership, attribution, consent and agreed usage.</span></div>
+ <div class="principle"><b>Reviewed, not assumed</b><span>Profiles and partners are labelled pending until independently checked.</span></div>
+ <div class="principle"><b>Clear commercial terms</b><span>Prices, commissions, print costs and delivery terms must be visible before purchase.</span></div>
+ <div class="principle"><b>Memory with context</b><span>Historical and community material is presented with provenance and sensitivity.</span></div>
+</div>
+<div class="note" style="margin-top:13px">CURRENT STATUS · The editorial windows, local draft forms and personal newspaper preview are interface prototypes. No author directory, publisher catalogue, media stream, book inventory, payment, online submission or print fulfilment is currently represented as live. Real services will be marked active only after their integrations and partners are verified.</div>
+
 </section>
 <section class="screen" id="screen-authors" role="tabpanel" aria-labelledby="tab-authors" tabindex="0">
 <div class="section-head"><div><div class="kicker">01 · WRITERS & VOICES</div><h2>Author directory</h2></div><p>A discovery and networking directory for writers, poets, essayists, translators, researchers and independent storytellers.</p></div>
