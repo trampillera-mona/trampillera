@@ -62,6 +62,16 @@ html[data-theme="light"]{color-scheme:light;--bg:#f2f3ed;--panel:#fff;--panel2:#
 html[data-theme="light"] .site-footer{background:linear-gradient(145deg,#e5ebe2,#f6f7f2)}
 html[data-theme="light"] .footer-links a{color:#26352d}
 
+
+/* Shared NYONYA 12-language selector */
+.language-control{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:#ffffff08;color:var(--gold2)}
+.language-control>span{font-size:14px;line-height:1}
+.lang-select{max-width:142px;min-width:112px;border:0;outline:0;background:transparent;color:var(--gold2);font:9px ui-monospace,monospace;letter-spacing:.04em}
+.lang-select option{background:#111a1f;color:#e8edf0}
+html[data-theme="light"] .language-control{background:#fff;border-color:var(--line)}
+html[data-theme="light"] .lang-select,html[data-theme="light"] .lang-select option{color:var(--text);background:#fff}
+@media(max-width:760px){.nav{flex-wrap:wrap;padding:9px 0;gap:8px}.navlinks{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.navright{margin-left:auto;gap:6px}.language-control{min-height:34px;padding:0 7px}.lang-select{max-width:115px;min-width:94px;font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -69,7 +79,9 @@ html[data-theme="light"] .footer-links a{color:#26352d}
 <header><div class="ornament"></div><div class="wrap nav">
 <a class="brand" href="/nyonya/"><span class="mark">N</span><span><strong>NYONYA PRESS</strong><small>LITERATURE · PUBLISHING · MEMORY</small></span></a>
 <nav class="navlinks" aria-label="NYONYA navigation"><a href="/nyonya/">HOME</a><a href="/nyonya/news/">NEWS</a><a class="active" href="/nyonya/press/">PRESS</a><a href="/nyonya/live/">LIVE</a><a href="/nyonya/culture/">CULTURE</a></nav>
-<div class="navright"><a class="home-link" href="/nyonya/">NYONYA.NEWS ↗</a><button class="theme" id="themeToggle" type="button" aria-label="Switch theme">☀</button></div>
+<div class="navright"><label class="language-control" aria-label="Language selection"><span aria-hidden="true">◎</span><select class="lang-select" id="nyLanguage" aria-label="Select language">
+<option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh-CN">中文简体</option><option value="ta">தமிழ்</option><option value="id">Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ru">Русский</option>
+</select></label><a class="home-link" href="/nyonya/">NYONYA.NEWS ↗</a><button class="theme" id="themeToggle" type="button" aria-label="Switch theme">☀</button></div>
 </div><div class="ornament"></div></header>
 <section class="hero"><div class="wrap"><div class="kicker">THE REGIONAL LITERARY & PUBLISHING DESK</div><h1>Every place has a story.<br><em>Every story deserves a page.</em></h1><p>A meeting place for Melaka's writers, readers, publishers and curious visitors — from literary conversations and book discovery to a small printed newspaper about your own journey.</p><div class="hero-actions"><button class="btn" data-open="memory">CREATE YOUR MELAKA STORY ↗</button><button class="btn ghost" data-open="authors">MEET AUTHORS & PUBLISHERS</button></div></div></section>
 <div class="subnav-wrap"><div class="wrap subnav" role="tablist" aria-label="NYONYA PRESS desks">
@@ -204,6 +216,53 @@ memoryFields.forEach(([input,target,format])=>document.getElementById(input).add
 document.getElementById('memoryPhoto').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=document.getElementById('previewPhoto');img.src=reader.result;img.style.display='block'};reader.readAsDataURL(file)});
 document.getElementById('memoryPrint').addEventListener('click',()=>window.print());
 document.getElementById('memoryReset').addEventListener('click',()=>{setTimeout(()=>{memoryFields.forEach(([input,target,format])=>document.getElementById(target).textContent=format(document.getElementById(input).value));const img=document.getElementById('previewPhoto');img.removeAttribute('src');img.style.display='none'},0)});
+
+/* Shared NYONYA locale preference: same 12 locales and storage key as NYONYA.NEWS. */
+const nyPressLabels={
+ en:{home:"HOME",news:"NEWS",press:"PRESS",live:"LIVE",culture:"CULTURE",tabs:["PRESSROOM","AUTHORS","PUBLISHERS","INTERVIEWS","BOOKSHOP","DISCUSSION CLUB","NYONYA MEMORY"]},
+ ms:{home:"LAMAN UTAMA",news:"BERITA",press:"AKHBAR",live:"LANGSUNG",culture:"BUDAYA",tabs:["RUANG AKHBAR","PENULIS","PENERBIT","TEMU BUAL","KEDAI BUKU","KELAB PERBINCANGAN","NYONYA MEMORY"]},
+ "zh-CN":{home:"首页",news:"新闻",press:"出版",live:"直播",culture:"文化",tabs:["编辑部","作者","出版商","访谈","书店","讨论俱乐部","娘惹记忆"]},
+ ta:{home:"முகப்பு",news:"செய்திகள்",press:"பதிப்பகம்",live:"நேரலை",culture:"கலாசாரம்",tabs:["பத்திரிகை அறை","எழுத்தாளர்கள்","பதிப்பாளர்கள்","நேர்காணல்கள்","புத்தகக் கடை","கலந்துரையாடல்","NYONYA நினைவுகள்"]},
+ id:{home:"BERANDA",news:"BERITA",press:"PERS",live:"SIARAN",culture:"BUDAYA",tabs:["RUANG REDAKSI","PENULIS","PENERBIT","WAWANCARA","TOKO BUKU","KLUB DISKUSI","NYONYA MEMORY"]},
+ ja:{home:"ホーム",news:"ニュース",press:"出版",live:"ライブ",culture:"文化",tabs:["編集室","著者","出版社","インタビュー","書店","読書クラブ","NYONYA MEMORY"]},
+ ko:{home:"홈",news:"뉴스",press:"출판",live:"라이브",culture:"문화",tabs:["편집실","작가","출판사","인터뷰","서점","토론 클럽","NYONYA MEMORY"]},
+ ar:{home:"الرئيسية",news:"الأخبار",press:"النشر",live:"مباشر",culture:"الثقافة",tabs:["غرفة التحرير","المؤلفون","الناشرون","المقابلات","المكتبة","نادي النقاش","ذاكرة نيونيا"]},
+ de:{home:"START",news:"NACHRICHTEN",press:"PRESSE",live:"LIVE",culture:"KULTUR",tabs:["REDAKTION","AUTOREN","VERLAGE","INTERVIEWS","BUCHLADEN","DISKUSSIONSCLUB","NYONYA MEMORY"]},
+ fr:{home:"ACCUEIL",news:"ACTUALITÉS",press:"PRESSE",live:"DIRECT",culture:"CULTURE",tabs:["RÉDACTION","AUTEURS","ÉDITEURS","INTERVIEWS","LIBRAIRIE","CLUB DE DISCUSSION","NYONYA MEMORY"]},
+ nl:{home:"HOME",news:"NIEUWS",press:"PERS",live:"LIVE",culture:"CULTUUR",tabs:["REDACTIE","AUTEURS","UITGEVERS","INTERVIEWS","BOEKWINKEL","DISCUSSIECLUB","NYONYA MEMORY"]},
+ ru:{home:"ГЛАВНАЯ",news:"НОВОСТИ",press:"ПРЕССА",live:"ЭФИР",culture:"КУЛЬТУРА",tabs:["РЕДАКЦИЯ","АВТОРЫ","ИЗДАТЕЛИ","ИНТЕРВЬЮ","КНИЖНЫЙ МАГАЗИН","ДИСКУССИОННЫЙ КЛУБ","NYONYA MEMORY"]}
+};
+function nyApplyPressLanguage(code){
+ const labels=nyPressLabels[code]||nyPressLabels.en;
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==="ar"?"rtl":"ltr";
+ const nav=document.querySelectorAll(".navlinks a");
+ const keys=["home","news","press","live","culture"];
+ nav.forEach((a,i)=>{if(labels[keys[i]])a.textContent=labels[keys[i]]});
+ tabs.forEach((t,i)=>{if(labels.tabs[i])t.textContent=labels.tabs[i]});
+ try{localStorage.setItem("nyonya-language",code)}catch(e){}
+}
+const nyLanguageSelect=document.getElementById("nyLanguage");
+if(nyLanguageSelect){
+ let saved="en";
+ try{saved=localStorage.getItem("nyonya-language")||"en"}catch(e){}
+ if(nyPressLabels[saved])nyLanguageSelect.value=saved;
+ nyApplyPressLanguage(nyLanguageSelect.value);
+ nyLanguageSelect.addEventListener("change",()=>nyApplyPressLanguage(nyLanguageSelect.value));
+ fetch("/api/localization").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{
+  const available=data.locales||[];
+  if(!available.length)return;
+  const current=nyLanguageSelect.value;
+  const supported=available.filter(l=>nyPressLabels[l.code]);
+  if(!supported.length)return;
+  nyLanguageSelect.replaceChildren();
+  supported.forEach(l=>{const o=document.createElement("option");o.value=l.code;o.textContent=l.native_name+" · "+l.code;nyLanguageSelect.append(o)});
+  const fallback=(supported.find(l=>l.is_default)||supported.find(l=>l.code==="en")||supported[0]).code;
+  nyLanguageSelect.value=supported.some(l=>l.code===current)?current:fallback;
+  nyApplyPressLanguage(nyLanguageSelect.value);
+ }).catch(()=>{});
+}
+
 const year=document.getElementById('footerYear');if(year)year.textContent=String(new Date().getFullYear());
 const hash=location.hash.slice(1);if(tabs.some(t=>t.dataset.screen===hash))openScreen(hash);
 })();
