@@ -21,6 +21,7 @@ export function parseCameraSources(raw = "[]", allowedHosts = new Set()) {
     throw new Error("Camera source configuration must be an array of no more than 100 entries.");
   }
   const seen = new Set();
+  const seenUrls = new Set();
   return rows.map((row, index) => {
     if (!row || typeof row !== "object" || Array.isArray(row)) throw new Error("Camera source entries must be objects.");
     const id = String(row.id || "").trim().toLowerCase();
@@ -32,6 +33,8 @@ export function parseCameraSources(raw = "[]", allowedHosts = new Set()) {
     if (!CAMERA_ID.test(id) || seen.has(id)) throw new Error("Camera source IDs must be unique and use 2–40 lowercase letters, digits, underscores or hyphens.");
     if (url.protocol !== "https:" || url.username || url.password || url.hash || (url.port && url.port !== "443") || net.isIP(url.hostname)) throw new Error("Camera source URLs must use HTTPS on the standard port, use a hostname, and contain no credentials or fragments.");
     if (!allowedHosts.has(url.hostname.toLowerCase())) throw new Error("Camera source hostname is not in CAMERA_AGGREGATOR_ALLOWED_HOSTS.");
+    const canonicalUrl = url.toString();
+    if (seenUrls.has(canonicalUrl)) throw new Error("Duplicate camera image URL: each camera must have its own unique source URL.");
     if (!name || name.length > 120 || district.length > 80 || source.length > 120) throw new Error("Camera source display metadata is invalid.");
     const hasLatitude = row.latitude !== undefined && row.latitude !== null && row.latitude !== "";
     const hasLongitude = row.longitude !== undefined && row.longitude !== null && row.longitude !== "";
@@ -42,7 +45,8 @@ export function parseCameraSources(raw = "[]", allowedHosts = new Set()) {
       throw new Error("Camera coordinates must be valid latitude and longitude values.");
     }
     seen.add(id);
-    return { id, name, district, source, url: url.toString(), latitude, longitude };
+    seenUrls.add(canonicalUrl);
+    return { id, name, district, source, url: canonicalUrl, mediaType: "STILL_IMAGE", latitude, longitude };
   });
 }
 
@@ -175,7 +179,12 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
       }
       if (!discovered.length) throw new Error("Singapore LTA response contained no valid, allow-listed image records.");
       const unique = new Map();
-      for (const camera of discovered) if (!unique.has(camera.id)) unique.set(camera.id, camera);
+      const uniqueImageUrls = new Set();
+      for (const camera of discovered) {
+        if (unique.has(camera.id) || uniqueImageUrls.has(camera.url)) continue;
+        unique.set(camera.id, camera);
+        uniqueImageUrls.add(camera.url);
+      }
       const remaining = Math.max(0, MAX_CAMERAS - staticCameras.length);
       const ltaCameras = [...unique.values()].slice(0, remaining);
       cameras = [...staticCameras, ...ltaCameras];
@@ -203,7 +212,7 @@ export function createLiveCameraAggregator({ express, env = process.env, fetchIm
     const items = cameras.map(camera => {
       const state = cameraStatus(camera, timestamp);
       return {
-        id: camera.id, name: camera.name, district: camera.district, source: camera.source,
+        id: camera.id, name: camera.name, district: camera.district, source: camera.source, mediaType: camera.mediaType || "STILL_IMAGE",
         latitude: camera.latitude, longitude: camera.longitude,
         status: state.status, ageSec: state.ageSec, updatedAt: state.updatedAt,
         error: state.error, snapshotUrl: state.snapshotUrl
