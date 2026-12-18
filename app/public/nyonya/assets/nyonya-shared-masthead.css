@@ -82,3 +82,6 @@ body>.head a:hover,body>header:not(.site-footer) a:hover{color:#ffe8b3}
  }
 }
 /* Keep existing theme toggle and per-page controls functional. */
+
+/* The horizontal mobile navigation replaces the section template's duplicate drawer trigger. */
+@media(max-width:850px){body>.head .mobile-menu{display:none!important}}
