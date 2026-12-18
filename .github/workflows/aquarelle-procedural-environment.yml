@@ -1,0 +1,44 @@
+name: AQUARELLE Procedural Environment Checks
+
+on:
+  pull_request:
+    paths:
+      - "app/public/aquarelle/scene-engine/**"
+      - "docs/aquarelle/PROCEDURAL_ENVIRONMENT_ENGINE.md"
+      - ".github/workflows/aquarelle-procedural-environment.yml"
+  push:
+    branches:
+      - "feat/aquarelle-procedural-environment-engine"
+    paths:
+      - "app/public/aquarelle/scene-engine/**"
+      - "docs/aquarelle/PROCEDURAL_ENVIRONMENT_ENGINE.md"
+      - ".github/workflows/aquarelle-procedural-environment.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract and syntax-check the browser module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("app/public/aquarelle/scene-engine/cathedral-scene/index.html")
+          html = path.read_text(encoding="utf-8")
+          marker = '<script type="module">'
+          if marker not in html:
+              raise SystemExit("Missing inline module script")
+          module = html.split(marker, 1)[1].split("</script>", 1)[0]
+          Path("/tmp/cathedral-scene.mjs").write_text(module, encoding="utf-8")
+          for required in ('id="canvas-container"', 'id="btnPlay"', 'id="btnReset"', 'id="fps"', 'type="importmap"'):
+              if required not in html:
+                  raise SystemExit(f"Missing required scene element: {required}")
+          print(f"Extracted {len(module.splitlines())} module lines")
+          PY
+          node --check /tmp/cathedral-scene.mjs
