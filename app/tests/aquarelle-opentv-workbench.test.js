@@ -7,7 +7,7 @@ const html = readFileSync(new URL("../public/aquarelle/opentv-workbench.html", i
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join("\n");
 
 test("OpenTV workbench is a standalone AQUARELLE page", () => {
-  assert.match(html, /OPEN TV · CINEMA WORKBENCH/);
+  assert.match(html, /OPEN TV CINEMA WORKBENCH/);
   assert.match(html, /id="view-workbench"/);
   assert.match(html, /id="shotList"/);
   assert.match(html, /id="videoLane"/);
