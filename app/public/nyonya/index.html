@@ -490,7 +490,7 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 <style id="nyonya-press-rainforest-header">
 /* NYONYA PRESS rainforest banner — isolated header-only visual update. */
 .header{
-  background:#09130e url('/nyonya/assets/nyonya-press-header.svg') center 47%/cover no-repeat!important;
+  background:#09130e url('/nyonya/assets/nyonya-press-rainforest-header.avif') center 47%/cover no-repeat!important;
   backdrop-filter:none!important;
 }
 .header:before{
@@ -498,19 +498,19 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
   background:linear-gradient(90deg,rgba(3,10,7,.78) 0%,rgba(3,10,7,.28) 34%,rgba(3,10,7,.22) 68%,rgba(3,10,7,.68) 100%),
              linear-gradient(0deg,rgba(3,10,7,.72),rgba(3,10,7,.12) 58%,rgba(3,10,7,.48));
 }
-.header .ny-header-art{opacity:.12}
+.header .ny-header-art{display:none!important}
 .header .wrap.nav{background:linear-gradient(90deg,rgba(3,10,7,.66),rgba(3,10,7,.10) 42%,rgba(3,10,7,.62))}
 .header .ny-header-live{background:rgba(3,10,7,.48);border-top-color:#d9bd8055}
 .header .ny-ornament{position:relative;z-index:1;background:rgba(3,10,7,.28)}
 @media(max-width:760px){
   .header{background-position:50% 48%;background-size:auto 310px}
-  .header .ny-header-art{opacity:.08}
+  .header .ny-header-art{display:none!important}
   .header .wrap.nav{background:rgba(3,10,7,.44)}
   .header .ny-header-live{background:rgba(3,10,7,.62)}
 }
 @media(max-width:480px){
   .header{background-position:50% 48%;background-size:auto 285px}
-  .header .ny-header-art{opacity:.04}
+  .header .ny-header-art{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.header{background-attachment:scroll}}
 </style>
@@ -1114,7 +1114,7 @@ if(langSelect){let saved="en";try{saved=localStorage.getItem("nyonya-language")|
  .header .navright .header-home-link{top:10px;right:0}
 }
 @media(max-width:760px){
- .header{background:#07150d url('/nyonya/assets/nyonya-press-header-mobile.svg') center 54px/100% 190px no-repeat!important}
+ .header{background:#07150d url('/nyonya/assets/nyonya-press-rainforest-header.avif') left center/cover no-repeat!important}
  .header .ny-header-art{opacity:.05}
  .header .wrap.nav{
    display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
