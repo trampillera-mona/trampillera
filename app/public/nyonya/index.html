@@ -562,6 +562,33 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 @media(max-width:760px){.ny-v52-source-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.ny-v52-source-list{grid-template-columns:1fr}}
 </style>
+<style id="nyonya-home-media-v1">
+/* Homepage editorial cards + visible media player */
+#nyFeaturedStories{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin:10px 0 18px}
+.ny-featured-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#202a31aa,#11171b)}
+.ny-featured-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.ny-featured-copy{display:flex;flex-direction:column;gap:7px;padding:12px;flex:1}
+.ny-featured-copy small{font:8px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:var(--amber)}
+.ny-featured-copy h3{font-size:14px;line-height:1.4;color:var(--silver);margin:0}
+.ny-featured-copy p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.ny-featured-copy a{margin-top:auto;color:var(--cyan);font:8px ui-monospace,monospace}
+#ny-media-room{padding:30px 0 38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(120deg,#16231d,#0b1116)}
+.ny-media-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:14px}
+.ny-media-stage{min-height:300px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#05090d}
+.ny-media-stage iframe,.ny-media-stage video{display:block;width:100%;height:100%;min-height:300px;border:0;background:#000}
+.ny-media-empty{max-width:520px;padding:26px;text-align:center;color:var(--muted);font:10px/1.8 ui-monospace,monospace}
+.ny-media-empty b{display:block;color:var(--silver);font-size:12px;margin-bottom:7px}
+.ny-media-caption{padding:10px 2px;color:var(--muted);font-size:10px}
+.ny-media-playlist{max-height:390px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0b1116}
+.ny-media-playlist button{display:flex;width:100%;gap:10px;align-items:flex-start;padding:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--silver);text-align:left;cursor:pointer}
+.ny-media-playlist button:hover,.ny-media-playlist button.active{background:#ffffff0c}
+.ny-media-playlist button>span:first-child{color:var(--amber);font:10px ui-monospace,monospace}
+.ny-media-playlist strong{display:block;font-size:10px;line-height:1.5}
+.ny-media-playlist small{display:block;margin-top:4px;color:var(--muted);font:8px/1.5 ui-monospace,monospace}
+.ny-media-note{margin-top:9px;color:var(--muted);font:8px/1.7 ui-monospace,monospace}
+@media(max-width:850px){#nyFeaturedStories{grid-template-columns:1fr 1fr}.ny-featured-card:first-child{grid-column:1/-1}.ny-media-grid{grid-template-columns:1fr}}
+@media(max-width:560px){#nyFeaturedStories{grid-template-columns:1fr}.ny-featured-card:first-child{grid-column:auto}.ny-media-stage,.ny-media-stage iframe,.ny-media-stage video{min-height:210px}}
+</style>
 </head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
@@ -669,7 +696,12 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 @media(max-width:520px){.ny-live-directory{padding:24px 0}.ny-live-search-panel{padding:12px}.ny-live-controls{grid-template-columns:1fr}.ny-live-scope{font-size:8px}}
 </style>
 
-<section class="section" id="news"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow mono">EDITORIAL DESK</div><h2>News & regional stories</h2><p>A four-desk regional newsroom: Melaka leads, followed by Malaysia, Southeast Asia and World · Local Perspective. Tourism, hospitality, food, culture, transport and local enterprise are editorial lenses across the entire news agenda.</p></div><span class="mono muted" id="newsState">FEED CHECK PENDING</span></div><div class="news-controls"><div class="news-filters"><select id="newsRegion" aria-label="Filter news by region"><option value="all">ALL REGIONS</option><option value="melaka">MELAKA</option><option value="MY">MALAYSIA</option><option value="SEA">SOUTHEAST ASIA</option><option value="WORLD">WORLD · LOCAL RELEVANCE</option></select><select id="newsCategory" aria-label="Filter news by category"><option value="all">ALL CATEGORIES</option><option value="local-news">LOCAL NEWS</option><option value="tourism-travel">TOURISM & TRAVEL</option><option value="hospitality">HOSPITALITY</option><option value="business-economy">BUSINESS & ECONOMY</option><option value="culture-heritage">CULTURE & HERITAGE</option><option value="food-lifestyle">FOOD & LIFESTYLE</option><option value="events-entertainment">EVENTS & ENTERTAINMENT</option><option value="education-science">EDUCATION & SCIENCE</option><option value="environment-weather">ENVIRONMENT & WEATHER</option><option value="transport-infrastructure">TRANSPORT & INFRASTRUCTURE</option><option value="maritime-shipbuilding">MARITIME & PORTS</option><option value="community">COMMUNITY</option></select><input id="newsQuery" type="search" placeholder="Search approved stories…" aria-label="Search approved stories"></div><div class="news-actions"><button type="button" id="newsPrev" aria-label="Previous stories">←</button><button type="button" id="newsNext" aria-label="Next stories">→</button><button type="button" id="newsRefresh">↻ REFRESH</button></div></div><div class="news-updated" id="newsUpdated">WAITING FOR APPROVED FEED</div><div class="feed" id="newsFeed" aria-live="polite"><div class="empty">Checking the approved newsroom feed…</div></div><div class="statusnote ny-v52-source-desk"><strong>V5.2 · REGIONAL SOURCE ONBOARDING</strong><br>Candidate publishers from the proposed Melaka · Malaysia · ASEAN feed plan. These are discovery candidates only: no RSS stream is publicly activated until source identity, rights, reliability and editorial approval are recorded.<div class="ny-v52-source-list"><a href="https://www.malaymail.com/" target="_blank" rel="noopener noreferrer">MALAY MAIL · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.freemalaysiatoday.com/" target="_blank" rel="noopener noreferrer">FREE MALAYSIA TODAY · NATION / BUSINESS / LEISURE / SEA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.channelnewsasia.com/" target="_blank" rel="noopener noreferrer">CHANNEL NEWSASIA · ASIA / WORLD <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.bernama.com/" target="_blank" rel="noopener noreferrer">BERNAMA · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a></div><small>RSS discovery ≠ permission to republish · UNVERIFIED ≠ FALSE · NO SIMULATED SUCCESS.</small></div></div></section>
+<section class="section" id="news"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow mono">EDITORIAL DESK</div><h2>News & regional stories</h2><p>A four-desk regional newsroom: Melaka leads, followed by Malaysia, Southeast Asia and World · Local Perspective. Tourism, hospitality, food, culture, transport and local enterprise are editorial lenses across the entire news agenda.</p></div><span class="mono muted" id="newsState">FEED CHECK PENDING</span></div><div class="news-controls"><div class="news-filters"><select id="newsRegion" aria-label="Filter news by region"><option value="all">ALL REGIONS</option><option value="melaka">MELAKA</option><option value="MY">MALAYSIA</option><option value="SEA">SOUTHEAST ASIA</option><option value="WORLD">WORLD · LOCAL RELEVANCE</option></select><select id="newsCategory" aria-label="Filter news by category"><option value="all">ALL CATEGORIES</option><option value="local-news">LOCAL NEWS</option><option value="tourism-travel">TOURISM & TRAVEL</option><option value="hospitality">HOSPITALITY</option><option value="business-economy">BUSINESS & ECONOMY</option><option value="culture-heritage">CULTURE & HERITAGE</option><option value="food-lifestyle">FOOD & LIFESTYLE</option><option value="events-entertainment">EVENTS & ENTERTAINMENT</option><option value="education-science">EDUCATION & SCIENCE</option><option value="environment-weather">ENVIRONMENT & WEATHER</option><option value="transport-infrastructure">TRANSPORT & INFRASTRUCTURE</option><option value="maritime-shipbuilding">MARITIME & PORTS</option><option value="community">COMMUNITY</option></select><input id="newsQuery" type="search" placeholder="Search approved stories…" aria-label="Search approved stories"></div><div class="news-actions"><button type="button" id="newsPrev" aria-label="Previous stories">←</button><button type="button" id="newsNext" aria-label="Next stories">→</button><button type="button" id="newsRefresh">↻ REFRESH</button></div></div><div class="news-updated" id="newsUpdated">WAITING FOR APPROVED FEED</div><div class="eyebrow mono">TOP STORIES · APPROVED ONLY</div><div id="nyFeaturedStories" aria-live="polite"><div class="empty">Preparing editorial story cards…</div></div><div class="feed" id="newsFeed" aria-live="polite"><div class="empty">Checking the approved newsroom feed…</div></div><div class="statusnote ny-v52-source-desk"><strong>V5.2 · REGIONAL SOURCE ONBOARDING</strong><br>Candidate publishers from the proposed Melaka · Malaysia · ASEAN feed plan. These are discovery candidates only: no RSS stream is publicly activated until source identity, rights, reliability and editorial approval are recorded.<div class="ny-v52-source-list"><a href="https://www.malaymail.com/" target="_blank" rel="noopener noreferrer">MALAY MAIL · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.freemalaysiatoday.com/" target="_blank" rel="noopener noreferrer">FREE MALAYSIA TODAY · NATION / BUSINESS / LEISURE / SEA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.channelnewsasia.com/" target="_blank" rel="noopener noreferrer">CHANNEL NEWSASIA · ASIA / WORLD <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.bernama.com/" target="_blank" rel="noopener noreferrer">BERNAMA · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a></div><small>RSS discovery ≠ permission to republish · UNVERIFIED ≠ FALSE · NO SIMULATED SUCCESS.</small></div></div></section>
+<section id="ny-media-room" aria-labelledby="ny-media-title"><div class="wrap">
+ <div class="sectionhead"><div><div class="eyebrow mono">NYONYA MEDIA ROOM · VIDEO PLAYER & PLAYLIST</div><h2 id="ny-media-title">Watch · Learn · Discover the region</h2><p>Playable catalogue items from the connected media library. Regional news footage will appear here only after source and publication approval.</p></div><span class="mono muted" id="nyMediaStatus">CHECKING MEDIA CATALOG</span></div>
+ <div class="ny-media-grid"><div><div class="ny-media-stage" id="nyMediaStage"><div class="ny-media-empty" id="nyMediaEmpty"><b>NYONYA VIDEO PLAYER</b>Loading the connected media catalogue. No live broadcast is claimed.</div></div><div class="ny-media-caption" id="nyMediaCaption">Select an available item from the playlist.</div></div>
+ <div><div class="eyebrow mono">PLAYLIST · CONNECTED CATALOG</div><div class="ny-media-playlist" id="nyMediaPlaylist"><div class="ny-media-empty">Loading playlist…</div></div><div class="ny-media-note">CATALOGUE CLASSIFICATION IS PRESERVED. Educational videos are not presented as Melaka or ASEAN news reports.</div></div></div>
+</div></section>
 <section class="ny-second-gallery"><div class="wrap">
  <div class="ny-gallery-heading"><div><div class="eyebrow mono">COAST · COMMUNITY · EVERYDAY LIFE</div><h3>Beyond the historic centre.</h3></div><p>Explore the wider region through its fishing communities, coastal landscapes and living waterfronts.</p></div>
  <div class="ny-photo-gallery" aria-label="Melaka coast and community photo gallery">
@@ -895,6 +927,33 @@ $('newsRefresh').addEventListener('click',loadNews);
 $('newsPrev').addEventListener('click',()=>$('newsFeed').scrollBy({left:-370,behavior:'smooth'}));
 $('newsNext').addEventListener('click',()=>$('newsFeed').scrollBy({left:370,behavior:'smooth'}));
 loadNews();
+
+async function loadNyonyaMedia(){
+ const status=document.getElementById('nyMediaStatus'),list=document.getElementById('nyMediaPlaylist'),stage=document.getElementById('nyMediaStage'),caption=document.getElementById('nyMediaCaption');
+ const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ try{
+  const response=await fetch('/api/webcodepath/videos?limit=12',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json(),items=Array.isArray(data.items)?data.items:[];
+  list.replaceChildren();
+  if(!items.length){status.textContent='NO CATALOG ITEMS RETURNED';list.append(make('div','ny-media-empty','No playable catalogue entries are currently available.'));return}
+  status.textContent=items.length+' CATALOG ITEMS · PLAYER READY';
+  items.forEach((item,index)=>{
+   const button=make('button');button.type='button';const number=make('span','',String(index+1).padStart(2,'0'));const info=make('span');info.append(make('strong','',item.title||'Untitled media item'),make('small','',(item.source_name||item.creator_name||'CATALOG SOURCE')+' · '+(item.category||'MEDIA')+' · '+(item.media_type||'VIDEO')));button.append(number,info);
+   button.addEventListener('click',()=>{
+    const videoId=String(item.video_id||'');const videoUrl=String(item.video_url||item.media_url||'');
+    if(/^[A-Za-z0-9_-]{11}$/.test(videoId)){
+     const frame=make('iframe');frame.title=item.title||'NYONYA media player';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+videoId;stage.replaceChildren(frame);
+    }else if(/^https:\/\//i.test(videoUrl)&&/\.(mp4|webm|ogg)(\?|$)/i.test(videoUrl)){
+     const video=make('video');video.controls=true;video.playsInline=true;video.src=videoUrl;stage.replaceChildren(video);video.play().catch(()=>{});
+    }else{caption.textContent='PLAYER NOT OPENED · This catalogue item has no supported direct video URL or valid YouTube ID.';return}
+    caption.textContent=(item.title||'Media item')+' · '+(item.source_name||item.creator_name||'Catalog source')+' · '+(item.category||'MEDIA');
+    list.querySelectorAll('button').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+   });list.append(button);
+  });
+  const first=list.querySelector('button');if(first)first.click();
+ }catch(error){status.textContent='MEDIA CATALOG UNAVAILABLE';list.replaceChildren(make('div','ny-media-empty','The connected media catalogue could not be loaded. No stream has been fabricated.'));caption.textContent=error.message}
+}
+loadNyonyaMedia();
 
 /* NYONYA portal interactions: all module windows are honest about data availability. */
 const nyModules={
