@@ -1,0 +1,23 @@
+/* NYONYA Intelligence launcher — shared across all five workspaces. */
+.ny-ai-launcher{position:fixed;right:22px;bottom:20px;z-index:1200;display:flex;align-items:center;gap:10px;border:1px solid rgba(104,211,220,.55);border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#123b42,#172a35);color:#f5ffff;font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 10px 32px rgba(0,0,0,.28);cursor:pointer}
+.ny-ai-launcher:hover{transform:translateY(-2px);border-color:#8be4e7}
+.ny-ai-launcher:focus-visible,.ny-ai-close:focus-visible{outline:3px solid #e7bd72;outline-offset:3px}
+.ny-ai-launcher-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d9f0e8;color:#173d42;font-size:17px}
+.ny-ai-panel{position:fixed;right:22px;bottom:82px;z-index:1201;width:min(390px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 112px));overflow:auto;border:1px solid rgba(110,196,201,.48);border-radius:18px;background:#10242b;color:#eef8f5;box-shadow:0 22px 65px rgba(0,0,0,.42);font:14px/1.5 system-ui,sans-serif}
+.ny-ai-panel[hidden]{display:none}
+.ny-ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px;background:linear-gradient(120deg,#16434a,#243b43);border-bottom:1px solid rgba(255,255,255,.12)}
+.ny-ai-kicker{margin:0 0 3px;color:#a9d9d4;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.ny-ai-title{margin:0;color:#fff;font-size:19px;line-height:1.2}
+.ny-ai-subtitle{margin:5px 0 0;color:#c1d8d5;font-size:12px}
+.ny-ai-close{width:32px;height:32px;flex:0 0 32px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.ny-ai-body{padding:17px 18px 19px}
+.ny-ai-characters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.ny-ai-character{padding:11px;border:1px solid rgba(159,208,203,.2);border-radius:12px;background:rgba(255,255,255,.045)}
+.ny-ai-character strong{display:block;margin-bottom:3px;color:#f4d69e;font-size:13px}
+.ny-ai-character span{display:block;color:#c5d8d5;font-size:11px}
+.ny-ai-status{padding:12px 13px;border:1px solid rgba(231,189,114,.38);border-radius:12px;background:rgba(231,189,114,.09);color:#f5e5c8}
+.ny-ai-status strong{display:block;margin-bottom:3px;color:#f4d69e;font-size:12px}
+.ny-ai-status p{margin:0;font-size:12px}
+.ny-ai-foot{margin:13px 0 0;color:#9fbab6;font-size:11px}
+@media(max-width:520px){.ny-ai-launcher{right:12px;bottom:12px;padding:9px 13px}.ny-ai-panel{right:10px;bottom:70px;width:calc(100vw - 20px);max-height:calc(100dvh - 88px)}}
+@media(prefers-reduced-motion:no-preference){.ny-ai-launcher{transition:transform .18s ease,border-color .18s ease}}
