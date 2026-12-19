@@ -19,7 +19,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
 #moduleLabel{color:var(--cyan);font:10px ui-monospace,monospace;margin-left:auto}
 @media(max-width:520px){.hud{inset:8px 8px auto}.brand,.telemetry{padding:7px}.controls{left:8px;right:8px;bottom:8px;padding:8px;gap:6px}button{padding:8px;font-size:9px}#moduleLabel{width:100%;margin:2px 0 0}}
 
-.diag-dock{position:absolute;left:12px;top:96px;display:grid;gap:6px;width:150px;max-height:calc(100% - 190px);overflow:auto;pointer-events:auto}
+.diag-dock[hidden]{display:none}.diag-dock{position:absolute;left:12px;top:96px;display:grid;gap:6px;width:150px;max-height:calc(100% - 190px);overflow:auto;pointer-events:auto}
 .diag-dock button{width:100%;text-align:left;background:rgba(9,20,35,.91);border-color:#29415b;padding:8px 9px}
 .diag-dock button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 2px 0 var(--cyan)}
 .diag-window{position:absolute;right:12px;top:96px;bottom:82px;width:min(440px,calc(100% - 184px));min-width:240px;display:flex;flex-direction:column;background:rgba(7,15,27,.94);border:1px solid #36536d;border-radius:12px;backdrop-filter:blur(14px);box-shadow:0 18px 55px #0008;overflow:hidden}
@@ -63,10 +63,12 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button id="insertBtn" disabled>INSERT OLLAMA LOCAL CORE</button>
  <button id="removeBtn" class="secondary" disabled>REMOVE CORE</button>
  <button id="resetBtn" class="secondary">RESET VIEW</button>
+ <button id="diagToggleBtn" class="secondary" aria-expanded="false">OPEN CONTROL DECK</button>
+ <button id="fullscreenBtn" class="secondary">FULLSCREEN 3D</button>
  <span id="moduleLabel">VIRTUAL CARTRIDGE · NOT A PHYSICAL DEVICE</span>
 </div>
 
-<nav class="diag-dock" aria-label="Diagnostic modules">
+<nav class="diag-dock" id="diagDock" aria-label="Diagnostic modules" hidden>
  <button type="button" data-panel="overview" aria-pressed="true">01 · OVERVIEW</button>
  <button type="button" data-panel="providers" aria-pressed="false">02 · PROVIDERS</button>
  <button type="button" data-panel="processes" aria-pressed="false">03 · PROCESSES</button>
@@ -76,7 +78,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button type="button" data-panel="security" aria-pressed="false">07 · SAFETY</button>
  <button type="button" class="diag-refresh" id="diagRefreshBtn">↻ REFRESH DATA</button>
 </nav>
-<section class="diag-window" id="diagWindow" aria-label="Diagnostic window">
+<section class="diag-window" id="diagWindow" aria-label="Diagnostic window" hidden>
  <header class="diag-head"><strong id="diagTitle">SYSTEM OVERVIEW</strong><button type="button" id="diagCloseBtn" class="secondary">HIDE</button></header>
  <div class="diag-content" id="diagContent" aria-live="polite"><div class="diag-empty">Waiting for authenticated diagnostic data…</div></div>
  <footer class="diag-foot"><span id="diagSource">SOURCE · NOT CONNECTED</span><span id="diagUpdated">NO SNAPSHOT</span></footer>
@@ -153,7 +155,10 @@ function renderDiagnosticPanel(){
 }
 function openPanel(name){activePanel=panelTitles[name]?name:"overview";diagWindow.hidden=false;$("diagTitle").textContent=panelTitles[activePanel];document.querySelectorAll(".diag-dock [data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===activePanel)));renderDiagnosticPanel()}
 document.querySelectorAll(".diag-dock [data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));
-$("diagCloseBtn").addEventListener("click",()=>{diagWindow.hidden=true});
+$("diagCloseBtn").addEventListener("click",()=>{diagWindow.hidden=true;$("diagToggleBtn").setAttribute("aria-expanded","false")});
+$("diagToggleBtn").addEventListener("click",()=>{const show=$("diagDock").hidden;$("diagDock").hidden=!show;if(!show)diagWindow.hidden=true;$("diagToggleBtn").setAttribute("aria-expanded",String(show));$("diagToggleBtn").textContent=show?"CLOSE CONTROL DECK":"OPEN CONTROL DECK"});
+$("fullscreenBtn").addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{$("coreState").textContent="FULLSCREEN NOT SUPPORTED BY THIS BROWSER"}}catch(e){$("coreState").textContent="FULLSCREEN BLOCKED · CHECK BROWSER PERMISSIONS"}});
+document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"EXIT FULLSCREEN":"FULLSCREEN 3D"});
 $("diagRefreshBtn").addEventListener("click",()=>send("DIAGNOSTICS_REFRESH"));
 
 const send=(type,extra={})=>parent.postMessage({source:"TRAMPILLERA_VIRTUAL_STATION",type,...extra},location.origin);
