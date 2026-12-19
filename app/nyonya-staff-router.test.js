@@ -174,3 +174,26 @@ test("NYONYA Academy page exists, closes correctly and links to the live restaur
   assert.equal(scripts.length, 1);
   assert.doesNotThrow(() => new vm.Script(scripts[0], { filename: "nyonya-academy-inline" }));
 });
+
+
+test("NYONYA Staff Tablet, Management Center and Academy share one photographic corporate masthead", () => {
+  const pages = [
+    "./public/nyonya/restaurant/tablet/index.html",
+    "./public/nyonya/restaurant/management/index.html",
+    "./public/nyonya/academy/index.html"
+  ];
+  for (const relativePath of pages) {
+    const html = readFileSync(new URL(relativePath, import.meta.url), "utf8");
+    assert.match(html, /class="nyonya-header"/, relativePath + " must use the shared masthead");
+    assert.match(html, /peranakan-courtyard\.avif/, relativePath + " must show the shared restaurant photograph");
+    assert.match(html, /class="nh-mark">N<\/span>/, relativePath + " must show the NYONYA mark");
+    assert.match(html, /PERANAKAN RESTAURANT · MELAKA/, relativePath + " must use the standard brand descriptor");
+    assert.match(html, /class="nh-section"/, relativePath + " must identify its workspace");
+    assert.match(html, /class="nh-button"/, relativePath + " must use consistent navigation controls");
+    const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+      .map((match) => match[1]).filter((script) => script.trim());
+    for (const [index, script] of scripts.entries()) {
+      assert.doesNotThrow(() => new vm.Script(script, { filename: relativePath + "#" + index }));
+    }
+  }
+});
