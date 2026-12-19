@@ -1,0 +1,166 @@
+import crypto from "node:crypto";
+
+const FEEDS = [
+  { key:"malay-mail-malaysia", name:"Malay Mail · Malaysia", publisher:"https://www.malaymail.com", url:"https://www.malaymail.com/rss/malaysia", fallback:"malaysia" },
+  { key:"fmt-headlines", name:"Free Malaysia Today · Headlines", publisher:"https://www.freemalaysiatoday.com", url:"https://www.freemalaysiatoday.com/feeds/rss/headlines", fallback:"malaysia" },
+  { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
+  { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
+];
+const CATEGORIES = [
+  ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail/],
+  ["hospitality", /hotel|resort|homestay|hospitality|accommodation|guesthouse|room booking|hotelier/],
+  ["business-economy", /business|economy|investment|company|market|trade|jobs|employment|startup|entrepreneur|ringgit/],
+  ["culture-heritage", /culture|heritage|peranakan|baba nyonya|museum|festival|traditional|craft|historic|unesco/],
+  ["food-lifestyle", /food|restaurant|cuisine|hawker|street food|chef|cafe|coffee|culinary|lifestyle/],
+  ["transport-infrastructure", /traffic|transport|road|rail|port|infrastructure|bus|ferry|highway|airport|construction/],
+  ["science-environment", /environment|weather|flood|storm|coast|pollution|conservation|climate|science|research|technology/]
+];
+const ASEAN = /\b(malaysia|singapore|indonesia|brunei|thailand|vietnam|philippines|cambodia|laos|myanmar|asean|nusantara)\b/i;
+const MELAKA = /\b(melaka|malacca|jonker|ayer keroh|klebang|alor gajah|jasin|masjid tanah|durian tunggal|merlimau|melaka raya|portuguese settlement)\b/i;
+const MALAYSIA = /\b(malaysia|kuala lumpur|putrajaya|johor|penang|sabah|sarawak|selangor|perak|pahang|kelantan|terengganu|negeri sembilan|perlis|kedah)\b/i;
+
+function decodeXml(value="") {
+  return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1")
+    .replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"')
+    .replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)))
+    .replace(/\s+/g," ").trim();
+}
+function readTag(xml,name) {
+  const re=new RegExp("<(?:[\\w.-]+:)?" + name + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + name + "\\s*>","i");
+  return decodeXml(xml.match(re)?.[1]||"");
+}
+function safeHttps(value,base) {
+  try { const u=new URL(value,base); return u.protocol==="https:"&&!u.username&&!u.password?u.href:""; } catch { return ""; }
+}
+function imageFromEntry(entry,base) {
+  const patterns=[
+    /<(?:media:content|media:thumbnail|enclosure)\b[^>]*url=["']([^"']+)["']/i,
+    /<img\b[^>]*src=["']([^"']+)["']/i
+  ];
+  for(const re of patterns){const value=entry.match(re)?.[1];const url=safeHttps(value,base);if(url)return url;}
+  return "";
+}
+export function classifyNyonyaItem(title="",summary="",fallback="world") {
+  const text=String(title+" "+summary);
+  const region=MELAKA.test(text)?"melaka":MALAYSIA.test(text)?"malaysia":ASEAN.test(text)?"sea":fallback==="melaka"?"melaka":fallback==="malaysia"?"malaysia":fallback==="sea"?"sea":"world";
+  const category=CATEGORIES.find(([,pattern])=>pattern.test(text))?.[0]||null;
+  return {region,category};
+}
+export function parseNyonyaRss(xml,source) {
+  const entries=[...String(xml).matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].slice(0,50);
+  const rows=[];
+  for(const match of entries){
+    const entry=match[2];
+    const title=readTag(entry,"title");
+    const linkTag=entry.match(/<link\b([^>]*)\/?\s*>/i);
+    const href=linkTag?.[1]?.match(/href=["']([^"']+)["']/i)?.[1]||"";
+    const originalUrl=safeHttps(readTag(entry,"link")||href,source.publisher);
+    if(!title||!originalUrl)continue;
+    const summary=readTag(entry,"description")||readTag(entry,"summary")||readTag(entry,"content");
+    const guid=readTag(entry,"guid")||readTag(entry,"id")||originalUrl;
+    const publishedAt=readTag(entry,"pubDate")||readTag(entry,"published")||readTag(entry,"updated");
+    const imageUrl=imageFromEntry(entry,source.publisher);
+    const classification=classifyNyonyaItem(title,summary,source.fallback);
+    const externalId=crypto.createHash("sha256").update(source.key+"|"+guid+"|"+originalUrl).digest("hex");
+    rows.push({sourceKey:source.key,sourceName:source.name,externalId,title:title.slice(0,500),summary:summary.slice(0,600),
+      originalUrl,publishedAt:publishedAt||null,imageUrl:imageUrl||null,imageStatus:imageUrl?"RIGHTS_REVIEW":"NO_IMAGE",
+      region:classification.region,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
+  }
+  return rows;
+}
+async function fetchFeed(source) {
+  const response=await fetch(source.url,{redirect:"follow",signal:AbortSignal.timeout(12000),headers:{
+    "user-agent":"NYONYA-Regional-Newsroom/1.0 (+https://trampillera.com)",
+    accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"
+  }});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const finalUrl=new URL(response.url||source.url);
+  const allowedHost=new URL(source.publisher).hostname;
+  if(finalUrl.protocol!=="https:"||!(finalUrl.hostname===allowedHost||finalUrl.hostname.endsWith("."+allowedHost)))throw new Error("Feed redirect left publisher domain");
+  const xml=await response.text();
+  if(xml.length>2_000_000)throw new Error("Feed exceeded 2 MB limit");
+  return parseNyonyaRss(xml,source);
+}
+export function createNyonyaRegionalFeedRouter({express,pool}) {
+  const router=express.Router();
+  let lastRunAt=null,lastRunState="NOT_STARTED",lastErrors=[],busy=false;
+  const publicPreview=()=>String(process.env.SEA_FEED_PUBLIC||"false").toLowerCase()==="true";
+  async function ensureTable(){
+    await pool.query(`CREATE TABLE IF NOT EXISTS nyonya_regional_feed_items(
+      id BIGSERIAL PRIMARY KEY,source_key TEXT NOT NULL,source_name TEXT NOT NULL,external_id TEXT NOT NULL,
+      title TEXT NOT NULL,summary TEXT NOT NULL DEFAULT '',original_url TEXT NOT NULL,published_at TIMESTAMPTZ,
+      image_url TEXT,image_status TEXT NOT NULL DEFAULT 'NO_IMAGE',region TEXT NOT NULL CHECK(region IN ('melaka','malaysia','sea','world')),
+      category TEXT,verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED',publication_status TEXT NOT NULL DEFAULT 'DRAFT',
+      first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE(source_key,external_id))`);
+    await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_region_date_idx ON nyonya_regional_feed_items(region,published_at DESC)");
+  }
+  async function sync(){
+    if(busy)return {state:"BUSY"};
+    busy=true;const errors=[];let fetched=0,inserted=0;
+    try{
+      await ensureTable();
+      for(const source of FEEDS){
+        try{
+          const items=await fetchFeed(source);fetched+=items.length;
+          for(const item of items){
+            const r=await pool.query(`INSERT INTO nyonya_regional_feed_items
+              (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category)
+              VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+              ON CONFLICT(source_key,external_id) DO UPDATE SET last_seen_at=NOW(),
+                image_url=COALESCE(nyonya_regional_feed_items.image_url,EXCLUDED.image_url),
+                summary=CASE WHEN nyonya_regional_feed_items.summary='' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
+              RETURNING (xmax=0) AS inserted`,
+              [item.sourceKey,item.sourceName,item.externalId,item.title,item.summary,item.originalUrl,
+                item.publishedAt&&Number.isFinite(Date.parse(item.publishedAt))?new Date(item.publishedAt):null,
+                item.imageUrl,item.imageStatus,item.region,item.category]);
+            if(r.rows[0]?.inserted)inserted++;
+          }
+        }catch(error){errors.push({source:source.key,error:error.message});}
+      }
+      lastRunAt=new Date().toISOString();lastErrors=errors;lastRunState=errors.length===FEEDS.length?"FAILED":errors.length?"PARTIAL":"OK";
+      return {state:lastRunState,fetched,inserted,errors};
+    }finally{busy=false;}
+  }
+  router.get("/status",async(_req,res)=>{
+    try{
+      await ensureTable();
+      const r=await pool.query(`SELECT COUNT(*)::int AS total,
+        COUNT(*) FILTER(WHERE region='melaka')::int AS melaka,
+        COUNT(*) FILTER(WHERE region='malaysia')::int AS malaysia,
+        COUNT(*) FILTER(WHERE region='sea')::int AS sea,
+        COUNT(*) FILTER(WHERE region='world')::int AS world,
+        COUNT(*) FILTER(WHERE verification_status='UNVERIFIED')::int AS unverified
+        FROM nyonya_regional_feed_items`);
+      res.json({service:"NYONYA Regional RSS",state:lastRunState,lastRunAt,publicPreview:publicPreview(),
+        schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",sources:FEEDS.map(({key,name,url})=>({key,name,url})),counts:r.rows[0],errors:lastErrors});
+    }catch(error){res.status(503).json({state:"UNAVAILABLE",error:error.message});}
+  });
+  router.get("/preview",async(req,res)=>{
+    if(!publicPreview())return res.status(403).json({error:"SEA_FEED_PUBLIC is disabled. Regional feed previews are not public."});
+    try{
+      await ensureTable();
+      const region=["melaka","malaysia","sea","world"].includes(req.query.region)?req.query.region:null;
+      const limit=Math.min(60,Math.max(1,Number.parseInt(req.query.limit,10)||24));
+      const values=[];const where=region?"WHERE region=$1":"";
+      if(region)values.push(region);values.push(limit);
+      const r=await pool.query(`SELECT id,source_name,title,summary,original_url,published_at,image_url,image_status,
+        region,category,verification_status,publication_status,first_seen_at
+        FROM nyonya_regional_feed_items ${where}
+        ORDER BY CASE region WHEN 'melaka' THEN 0 WHEN 'malaysia' THEN 1 WHEN 'sea' THEN 2 ELSE 3 END,
+        published_at DESC NULLS LAST,first_seen_at DESC LIMIT $${values.length}`,values);
+      res.set("Cache-Control","no-store");
+      res.json({mode:"PREVIEW_ONLY",items:r.rows.map(item=>({...item,editorialLabel:"UNVERIFIED · NOT PUBLISHED"})),
+        count:r.rowCount,publication:"DISABLED",note:"RSS metadata is shown for editorial preview only. Human verification and rights approval are required before publication."});
+    }catch(error){res.status(503).json({error:"Regional preview is temporarily unavailable.",detail:error.message});}
+  });
+  let timer=null;
+  return {router,start:async()=>{
+    await ensureTable();
+    await sync();
+    timer=setInterval(()=>sync().catch(error=>console.error("[NYONYA_RSS_SYNC]",error.message)),30*60*1000);
+    timer.unref?.();
+  },stop:()=>{if(timer)clearInterval(timer);}};
+}
