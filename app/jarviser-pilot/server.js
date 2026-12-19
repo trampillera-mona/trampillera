@@ -12,6 +12,24 @@ const MAX_BODY_BYTES = 20_000;
 const MAX_TASKS = 100;
 const tasks = new Map();
 const requestTimes = new Map();
+const DIAGNOSTIC_EVENTS = [];
+const DIAGNOSTIC_EVENT_LIMIT = 300;
+const PROCESS_STARTED_AT = Date.now();
+const PROCESS_METRICS = { requests_total:0, requests_active:0, responses_4xx:0, responses_5xx:0 };
+function recordDiagnosticEvent(level, component, event, details = {}) {
+  const item = {
+    id: randomUUID(),
+    timestamp: new Date().toISOString(),
+    level: ["INFO","WARN","ERROR"].includes(level) ? level : "INFO",
+    component: String(component || "SYSTEM").slice(0,40),
+    event: String(event || "EVENT").slice(0,100),
+    details: details && typeof details === "object" ? details : {}
+  };
+  DIAGNOSTIC_EVENTS.push(item);
+  while (DIAGNOSTIC_EVENTS.length > DIAGNOSTIC_EVENT_LIMIT) DIAGNOSTIC_EVENTS.shift();
+  return item;
+}
+recordDiagnosticEvent("INFO","BOOT","PILOT_PROCESS_STARTED",{ mode:"SIMULATION_ONLY" });
 const CONSOLE_HTML = await readFile(new URL("./index.html", import.meta.url), "utf8");
 const STATION_HTML = await readFile(new URL("./station/index.html", import.meta.url), "utf8");
 const OLLAMA_BASE_URL = String(process.env.OLLAMA_BASE_URL || "").trim();
@@ -204,6 +222,10 @@ async function handleTask(req, res) {
     verification_status:task.verification_status,
     error:task.error
   };
+  recordDiagnosticEvent(task.status === "COMPLETED" ? "INFO" : "ERROR","TASK", "PILOT_TASK_"+task.status, {
+    task_id:id, task_type:task.task_type, provider:task.provider, model:task.model,
+    duration_ms:task.duration_ms, verification_status:task.verification_status, error:task.error
+  });
   console.log(JSON.stringify(ledgerEvent));
 
   if (task.status !== "COMPLETED") return json(res,502,{ task:publicTask(task), error:"NO_VERIFIED_SUCCESS" });
@@ -268,6 +290,15 @@ async function handleWebCodePathChat(req, res) {
 }
 
 const server = createServer(async (req,res) => {
+  PROCESS_METRICS.requests_total++;
+  PROCESS_METRICS.requests_active++;
+  let responseCounted = false;
+  res.once("finish", () => {
+    PROCESS_METRICS.requests_active = Math.max(0, PROCESS_METRICS.requests_active - 1);
+    if (res.statusCode >= 500) PROCESS_METRICS.responses_5xx++;
+    else if (res.statusCode >= 400) PROCESS_METRICS.responses_4xx++;
+    responseCounted = true;
+  });
   const url = new URL(req.url || "/", "http://localhost");
   if (url.pathname === "/api/webcodepath/ai/chat") return handleWebCodePathChat(req,res);
   if (req.method === "GET" && (url.pathname === "/station" || url.pathname === "/station/")) {
@@ -288,6 +319,29 @@ const server = createServer(async (req,res) => {
       "Referrer-Policy": "no-referrer"
     });
     return res.end(CONSOLE_HTML);
+  }
+  if (req.method === "GET" && url.pathname === "/api/pilot/diagnostics/summary") {
+    if (!ACCESS_TOKEN) return json(res,503,{ error:"pilot_access_not_configured" });
+    if (!authorized(req)) return json(res,401,{ error:"unauthorized" });
+    const memory = process.memoryUsage();
+    return json(res,200,{
+      status:"LIVE",
+      observed_at:new Date().toISOString(),
+      process:{ uptime_seconds:Math.floor((Date.now()-PROCESS_STARTED_AT)/1000), node:process.version, platform:process.platform, pid:process.pid },
+      memory:{ rss_bytes:memory.rss, heap_used_bytes:memory.heapUsed, heap_total_bytes:memory.heapTotal, external_bytes:memory.external },
+      requests:{ ...PROCESS_METRICS },
+      task_ledger:{ retained:tasks.size, limit:MAX_TASKS, storage:"IN_MEMORY" },
+      diagnostics:{ event_buffer:DIAGNOSTIC_EVENTS.length, event_limit:DIAGNOSTIC_EVENT_LIMIT, source:"PILOT_APPLICATION_EVENTS" },
+      capabilities:{ durable_queue:false, host_cpu_metrics:false, render_platform_logs_in_browser:false }
+    });
+  }
+  if (req.method === "GET" && url.pathname === "/api/pilot/diagnostics/events") {
+    if (!ACCESS_TOKEN) return json(res,503,{ error:"pilot_access_not_configured" });
+    if (!authorized(req)) return json(res,401,{ error:"unauthorized" });
+    const limit = Math.min(100,Math.max(1,Number(url.searchParams.get("limit") || 50)));
+    const since = url.searchParams.get("since") || "";
+    const items = DIAGNOSTIC_EVENTS.filter(item => !since || item.timestamp > since).slice(-limit).reverse();
+    return json(res,200,{ items, count:items.length, retained:DIAGNOSTIC_EVENTS.length, source:"PILOT_APPLICATION_EVENTS" });
   }
   if (req.method === "GET" && (url.pathname === "/ready" || url.pathname === "/api/pilot/health")) {
     return json(res,200,{
@@ -334,10 +388,12 @@ const server = createServer(async (req,res) => {
       const reply = String(result?.message?.content || "").slice(0,16000);
       if (!reply) return json(res,502,{ error:"ollama_empty_reply", verification_status:"UNVERIFIED" });
       const duration = Date.now() - startedAt;
+      recordDiagnosticEvent("INFO","OLLAMA","OLLAMA_GENERATION_COMPLETED",{ model, duration_ms:duration, verification_status:"UNVERIFIED" });
       console.log(JSON.stringify({ event:"JARVISER_OLLAMA_LOCAL_CORE_TEST", provider:"OLLAMA_LOCAL_CORE", model, duration_ms:duration, prompt_chars:prompt.length, reply_chars:reply.length, classification:"PUBLIC", verification_status:"UNVERIFIED" }));
       return json(res,200,{ status:"COMPLETED", provider:"OLLAMA_LOCAL_CORE", model, duration_ms:duration, reply, verification_status:"UNVERIFIED", human_review_required:true });
     } catch (error) {
       const code = String(error?.message || "").startsWith("ollama_http_") ? error.message : "ollama_request_failed";
+      recordDiagnosticEvent("ERROR","OLLAMA","OLLAMA_GENERATION_FAILED",{ model, error:code, duration_ms:Date.now()-startedAt });
       console.error(JSON.stringify({ event:"JARVISER_OLLAMA_LOCAL_CORE_FAILED", model, error:code, duration_ms:Date.now()-startedAt }));
       return json(res,502,{ error:code, verification_status:"UNVERIFIED", human_review_required:true });
     }
