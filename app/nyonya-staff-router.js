@@ -271,32 +271,39 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
         !/^[A-Z]{2}$/.test(countryCode) || !validTimezone(timezone) || !/^[A-Z]{3}$/.test(currency)) {
       return res.status(400).json({ error: "Provide a valid branch key, name, ISO country code, IANA timezone and ISO currency code." });
     }
-    const result = await pool.query(
-      `INSERT INTO nyonya_branches(branch_key,name,country_code,timezone,currency)
-       VALUES($1,$2,$3,$4,$5) RETURNING id,branch_key,name,country_code,timezone,currency,status`,
-      [branchKey, name, countryCode, timezone, currency]
-    );
-    const branch = result.rows[0];
-    await writeAudit(pool, {
-      actorType: "ADMIN", actorKey: req.session.actor || "admin",
-      branchId: branch.id, action: "BRANCH_CREATED",
-      details: { branchKey, name, countryCode, timezone, currency }
+    const branch = await withTransaction(pool, async (client) => {
+      const result = await client.query(
+        `INSERT INTO nyonya_branches(branch_key,name,country_code,timezone,currency)
+         VALUES($1,$2,$3,$4,$5) RETURNING id,branch_key,name,country_code,timezone,currency,status`,
+        [branchKey, name, countryCode, timezone, currency]
+      );
+      const created = result.rows[0];
+      await writeAudit(client, {
+        actorType: "ADMIN", actorKey: req.session.actor || "admin",
+        branchId: created.id, action: "BRANCH_CREATED",
+        details: { branchKey, name, countryCode, timezone, currency }
+      });
+      return created;
     });
     res.status(201).json({ branch: { ...branch, id: String(branch.id) } });
   }));
 
   router.post("/admin/branches/:branchId/activate", requireAdmin, asyncRoute(async (req, res) => {
     if (!validId(req.params.branchId)) return res.status(400).json({ error: "Invalid branch id." });
-    const result = await pool.query(
-      "UPDATE nyonya_branches SET status='ACTIVE',updated_at=NOW() WHERE id=$1 AND status IN ('DRAFT','INACTIVE') AND EXISTS (SELECT 1 FROM nyonya_stations s WHERE s.branch_id=nyonya_branches.id AND s.status='ACTIVE') RETURNING id,branch_key,name,status",
-      [req.params.branchId]
-    );
-    if (!result.rowCount) return res.status(404).json({ error: "Branch not found or already active." });
-    await writeAudit(pool, {
-      actorType: "ADMIN", actorKey: req.session.actor || "admin",
-      branchId: result.rows[0].id, action: "BRANCH_ACTIVATED", details: {}
+    const branch = await withTransaction(pool, async (client) => {
+      const result = await client.query(
+        "UPDATE nyonya_branches SET status='ACTIVE',updated_at=NOW() WHERE id=$1 AND status IN ('DRAFT','INACTIVE') AND EXISTS (SELECT 1 FROM nyonya_stations s WHERE s.branch_id=nyonya_branches.id AND s.status='ACTIVE') RETURNING id,branch_key,name,status",
+        [req.params.branchId]
+      );
+      if (!result.rowCount) return null;
+      await writeAudit(client, {
+        actorType: "ADMIN", actorKey: req.session.actor || "admin",
+        branchId: result.rows[0].id, action: "BRANCH_ACTIVATED", details: {}
+      });
+      return result.rows[0];
     });
-    res.json({ branch: { ...result.rows[0], id: String(result.rows[0].id) } });
+    if (!branch) return res.status(404).json({ error: "Branch not found, has no active station, or is already active." });
+    res.json({ branch: { ...branch, id: String(branch.id) } });
   }));
 
   router.post("/admin/branches/:branchId/stations", requireAdmin, asyncRoute(async (req, res) => {
@@ -307,62 +314,72 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
     if (!allowed.includes(stationKey) || !displayName) {
       return res.status(400).json({ error: "Choose a supported station key and display name." });
     }
-    const result = await pool.query(
-      `INSERT INTO nyonya_stations(branch_id,station_key,display_name)
-       SELECT id,$2,$3 FROM nyonya_branches WHERE id=$1
-       RETURNING id,branch_id,station_key,display_name,status`,
-      [req.params.branchId, stationKey, displayName]
-    );
-    if (!result.rowCount) return res.status(404).json({ error: "Branch not found." });
-    const station = result.rows[0];
-    await writeAudit(pool, {
-      actorType: "ADMIN", actorKey: req.session.actor || "admin",
-      branchId: station.branch_id, stationId: station.id, action: "STATION_CREATED",
-      details: { stationKey, displayName }
+    const station = await withTransaction(pool, async (client) => {
+      const result = await client.query(
+        `INSERT INTO nyonya_stations(branch_id,station_key,display_name)
+         SELECT id,$2,$3 FROM nyonya_branches WHERE id=$1
+         RETURNING id,branch_id,station_key,display_name,status`,
+        [req.params.branchId, stationKey, displayName]
+      );
+      if (!result.rowCount) return null;
+      const created = result.rows[0];
+      await writeAudit(client, {
+        actorType: "ADMIN", actorKey: req.session.actor || "admin",
+        branchId: created.branch_id, stationId: created.id, action: "STATION_CREATED",
+        details: { stationKey, displayName }
+      });
+      return created;
     });
+    if (!station) return res.status(404).json({ error: "Branch not found." });
     res.status(201).json({ station: { ...station, id: String(station.id), branchId: String(station.branch_id) } });
   }));
 
   router.post("/admin/assignments", requireAdmin, asyncRoute(async (req, res) => {
-    const employeeId = clean(String(req.body?.employeeId ?? ""), 18);
-    const branchId = clean(String(req.body?.branchId ?? ""), 18);
-    const stationId = clean(String(req.body?.stationId ?? ""), 18);
+    const employeeId = clean(String(req.body?.employeeId ?? ""), 19);
+    const branchId = clean(String(req.body?.branchId ?? ""), 19);
+    const stationId = clean(String(req.body?.stationId ?? ""), 19);
     const roleKey = clean(req.body?.roleKey, 24).toUpperCase();
     if (!validId(employeeId) || !validId(branchId) || !validId(stationId) || !ROLE_STATION[roleKey]) {
       return res.status(400).json({ error: "Provide valid employee, branch, station and role identifiers." });
     }
 
-    const check = await pool.query(
-      `SELECT e.id,s.id AS station_id,s.station_key,b.id AS branch_id,b.status AS branch_status,s.status AS station_status
-         FROM employees e
-         JOIN nyonya_branches b ON b.id=$2
-         JOIN nyonya_stations s ON s.id=$3 AND s.branch_id=b.id
-        WHERE e.id=$1 AND e.active=TRUE`,
-      [employeeId, branchId, stationId]
-    );
-    if (!check.rowCount) return res.status(404).json({ error: "Active employee, branch or station was not found." });
-    const target = check.rows[0];
-    if (target.branch_status !== "ACTIVE" || target.station_status !== "ACTIVE") {
-      return res.status(409).json({ error: "Activate the branch and station before assigning staff." });
-    }
-    if (target.station_key !== ROLE_STATION[roleKey]) {
-      return res.status(400).json({ error: `Role ${roleKey} must be assigned to the ${ROLE_STATION[roleKey]} station.` });
-    }
+    const outcome = await withTransaction(pool, async (client) => {
+      const check = await client.query(
+        `SELECT e.id,s.id AS station_id,s.station_key,b.id AS branch_id,b.status AS branch_status,s.status AS station_status
+           FROM employees e
+           JOIN nyonya_branches b ON b.id=$2
+           JOIN nyonya_stations s ON s.id=$3 AND s.branch_id=b.id
+          WHERE e.id=$1 AND e.active=TRUE
+          FOR UPDATE OF e,b,s`,
+        [employeeId, branchId, stationId]
+      );
+      if (!check.rowCount) return { error: "Active employee, branch or station was not found.", status: 404 };
+      const target = check.rows[0];
+      if (target.branch_status !== "ACTIVE" || target.station_status !== "ACTIVE") {
+        return { error: "Activate the branch and station before assigning staff.", status: 409 };
+      }
+      if (target.station_key !== ROLE_STATION[roleKey]) {
+        return { error: `Role ${roleKey} must be assigned to the ${ROLE_STATION[roleKey]} station.`, status: 400 };
+      }
 
-    const result = await pool.query(
-      `INSERT INTO nyonya_staff_assignments(employee_id,branch_id,station_id,role_key,assigned_by)
-       VALUES($1,$2,$3,$4,$5)
-       ON CONFLICT(employee_id,branch_id,station_id,role_key)
-       DO UPDATE SET status='ACTIVE',valid_from=CURRENT_DATE,valid_until=NULL,assigned_by=EXCLUDED.assigned_by,updated_at=NOW()
-       RETURNING id,employee_id,branch_id,station_id,role_key,status,valid_from,valid_until`,
-      [employeeId, branchId, stationId, roleKey, req.session.actor || "admin"]
-    );
-    const assignment = result.rows[0];
-    await writeAudit(pool, {
-      actorType: "ADMIN", actorKey: req.session.actor || "admin",
-      branchId, stationId, action: "STAFF_ASSIGNMENT_CREATED",
-      details: { employeeId, assignmentId: String(assignment.id), roleKey }
+      const result = await client.query(
+        `INSERT INTO nyonya_staff_assignments(employee_id,branch_id,station_id,role_key,assigned_by)
+         VALUES($1,$2,$3,$4,$5)
+         ON CONFLICT(employee_id,branch_id,station_id,role_key)
+         DO UPDATE SET status='ACTIVE',valid_from=CURRENT_DATE,valid_until=NULL,assigned_by=EXCLUDED.assigned_by,updated_at=NOW()
+         RETURNING id,employee_id,branch_id,station_id,role_key,status,valid_from,valid_until`,
+        [employeeId, branchId, stationId, roleKey, req.session.actor || "admin"]
+      );
+      const created = result.rows[0];
+      await writeAudit(client, {
+        actorType: "ADMIN", actorKey: req.session.actor || "admin",
+        branchId, stationId, action: "STAFF_ASSIGNMENT_CREATED",
+        details: { employeeId, assignmentId: String(created.id), roleKey }
+      });
+      return { assignment: created };
     });
+    if (outcome.error) return res.status(outcome.status).json({ error: outcome.error });
+    const assignment = outcome.assignment;
     res.status(201).json({ assignment: { ...assignment, id: String(assignment.id), employeeId: String(assignment.employee_id), branchId: String(assignment.branch_id), stationId: String(assignment.station_id) } });
   }));
 
