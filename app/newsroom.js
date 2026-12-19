@@ -32,7 +32,7 @@ export function inferNewsRegion(countryCode, value = "") {
   if(code==="MY") return "Malaysia";
   if(code==="SEA") return "Southeast Asia";
   if(code==="INT") return "International";
-  return ({SG:"Singapore",ID:"Indonesia",BN:"Brunei",TH:"Thailand",VN:"Vietnam",PH:"Philippines",KH:"Cambodia",LA:"Laos",MM:"Myanmar"})[code] || code;
+  return ({SG:"Singapore",ID:"Indonesia",BN:"Brunei",TH:"Thailand",VN:"Vietnam",PH:"Philippines",KH:"Cambodia",LA:"Laos",MM:"Myanmar",RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",GR:"Greece",TR:"European Turkey",WB:"Western Balkans"})[code] || code;
 }
 
 export function inferNewsCountry(value, fallbackCountry = "INT") {
