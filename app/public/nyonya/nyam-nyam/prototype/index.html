@@ -212,6 +212,34 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 }
 @media(max-width:390px){.photo-ribbon img{height:90px!important}}
 
+
+/* NYAM-NYAM 0.6 — image visibility and cache-safe photo refresh */
+.hero-photo{
+  display:block!important;position:relative!important;inset:auto!important;
+  order:2!important;grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:clamp(260px,32vw,440px)!important;
+  min-height:260px!important;object-fit:cover!important;object-position:center!important;
+  opacity:1!important;visibility:visible!important;filter:none!important;
+  z-index:1!important;border-radius:8px!important;background:#e8dfc9!important;
+}
+.hero{background:var(--paper)!important}
+.hero:before,.hero:after{display:none!important;content:none!important}
+.hero-copy{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:2!important}
+.photo-ribbon figure{background:#eee5d4!important}
+.photo-ribbon img,.food-art img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+  opacity:1!important;visibility:visible!important;filter:none!important;
+}
+.food-art{height:190px!important;overflow:hidden!important;background:#eee5d4!important}
+.photo-ribbon figcaption{background:none!important;color:var(--muted)!important}
+@media(max-width:700px){
+ .hero{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .hero-photo{order:1!important;width:100%!important;height:250px!important;min-height:250px!important}
+ .hero-copy{order:2!important}
+ .food-art{height:170px!important}
+}
+
 </style>
 </head>
 <body>
@@ -263,12 +291,12 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 <div class="searchbar"><input id="foodSearch" placeholder="Search laksa, nasi lemak, dessert, seafood…"><button class="btn" id="clearSearch">Clear</button></div>
 <div class="filters" id="foodFilters"><button class="active" data-filter="all">All</button><button data-filter="main">Mains</button><button data-filter="street">Street food</button><button data-filter="dessert">Desserts</button><button data-filter="drink">Drinks</button></div>
 <div class="grid three" id="foodResults">
-<article class="card food-card" data-category="main" data-search="nyonya laksa noodle coconut spicy"><div class="food-art">🍜</div><div class="pad"><span class="tag">MAIN · MELAKA</span><h3>Nyonya Laksa</h3><p class="muted">Coconut broth, noodles, herbs. Ask about spice level.</p><div class="between"><b>RM 18*</b><button class="btn addFood" data-item="Nyonya Laksa">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="main" data-search="nasi lemak rice coconut sambal"><div class="food-art">🍚</div><div class="pad"><span class="tag">MAIN · MALAYSIA</span><h3>Nasi Lemak</h3><p class="muted">Coconut rice, sambal, peanuts and anchovies.</p><div class="between"><b>RM 12*</b><button class="btn addFood" data-item="Nasi Lemak">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="street" data-search="satay chicken skewers peanut street"><div class="food-art">🍢</div><div class="pad"><span class="tag">STREET FOOD</span><h3>Chicken Satay</h3><p class="muted">Grilled skewers with peanut sauce.</p><div class="between"><b>RM 15*</b><button class="btn addFood" data-item="Chicken Satay">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="dessert" data-search="cendol pandan shaved ice dessert"><div class="food-art">🍧</div><div class="pad"><span class="tag">DESSERT</span><h3>Cendol</h3><p class="muted">Pandan jelly, coconut milk and palm sugar.</p><div class="between"><b>RM 7*</b><button class="btn addFood" data-item="Cendol">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="drink" data-search="teh tarik milk tea drink"><div class="food-art">🫖</div><div class="pad"><span class="tag">DRINK</span><h3>Teh Tarik</h3><p class="muted">Pulled milk tea, served hot or iced.</p><div class="between"><b>RM 5*</b><button class="btn addFood" data-item="Teh Tarik">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="street" data-search="popiah spring roll vegetable snack"><div class="food-art">🥢</div><div class="pad"><span class="tag">SNACK</span><h3>Popiah</h3><p class="muted">Fresh spring roll with local fillings.</p><div class="between"><b>RM 8*</b><button class="btn addFood" data-item="Popiah">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="main" data-search="nyonya laksa noodle coconut spicy"><div class="food-art"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Nyonya laksa noodle soup" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MELAKA</span><h3>Nyonya Laksa</h3><p class="muted">Coconut broth, noodles, herbs. Ask about spice level.</p><div class="between"><b>RM 18*</b><button class="btn addFood" data-item="Nyonya Laksa">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="main" data-search="nasi lemak rice coconut sambal"><div class="food-art"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Nasi lemak rice and accompaniments" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MALAYSIA</span><h3>Nasi Lemak</h3><p class="muted">Coconut rice, sambal, peanuts and anchovies.</p><div class="between"><b>RM 12*</b><button class="btn addFood" data-item="Nasi Lemak">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="street" data-search="satay chicken skewers peanut street"><div class="food-art"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Grilled chicken satay skewers" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">STREET FOOD</span><h3>Chicken Satay</h3><p class="muted">Grilled skewers with peanut sauce.</p><div class="between"><b>RM 15*</b><button class="btn addFood" data-item="Chicken Satay">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="dessert" data-search="cendol pandan shaved ice dessert"><div class="food-art"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Cendol-style chilled dessert" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DESSERT</span><h3>Cendol</h3><p class="muted">Pandan jelly, coconut milk and palm sugar.</p><div class="between"><b>RM 7*</b><button class="btn addFood" data-item="Cendol">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="drink" data-search="teh tarik milk tea drink"><div class="food-art"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Milk tea in a glass" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DRINK</span><h3>Teh Tarik</h3><p class="muted">Pulled milk tea, served hot or iced.</p><div class="between"><b>RM 5*</b><button class="btn addFood" data-item="Teh Tarik">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="street" data-search="popiah spring roll vegetable snack"><div class="food-art"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Fresh vegetable spring rolls and greens" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">SNACK</span><h3>Popiah</h3><p class="muted">Fresh spring roll with local fillings.</p><div class="between"><b>RM 8*</b><button class="btn addFood" data-item="Popiah">Add to demo order</button></div></div></article>
 </div><p class="note">*Illustrative prototype prices. Not verified restaurant menu prices. Confirm allergens, ingredients and halal status directly with the food provider.</p>
 </section>
 
