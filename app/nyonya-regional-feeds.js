@@ -81,7 +81,7 @@ async function fetchFeed(source) {
   if(finalUrl.protocol!=="https:"||!(finalUrl.hostname===allowedHost||finalUrl.hostname.endsWith("."+allowedHost)))throw new Error("Feed redirect left publisher domain");
   const xml=await response.text();
   if(xml.length>2_000_000)throw new Error("Feed exceeded 2 MB limit");
-  if(!/<(?:rss|feed|rdf:RDF)\\b/i.test(xml))throw new Error("Publisher endpoint returned HTML or an unsupported document, not RSS/Atom XML");
+  if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Publisher endpoint returned HTML or an unsupported document, not RSS/Atom XML");
   return parseNyonyaRss(xml,source);
 }
 export function createNyonyaRegionalFeedRouter({express,pool}) {
