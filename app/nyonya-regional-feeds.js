@@ -23,7 +23,7 @@ const CATEGORIES = [
   ["science-environment", /environment|weather|flood|storm|coast|pollution|conservation|climate|science|research|technology/]
 ];
 const ASEAN = /\b(malaysia|singapore|indonesia|brunei|thailand|vietnam|philippines|cambodia|laos|myanmar|asean|nusantara)\b/i;
-const MELAKA = /\b(melaka|malacca|jonker|ayer keroh|klebang|alor gajah|jasin|masjid tanah|durian tunggal|merlimau|melaka raya|portuguese settlement)\b/i;
+const MELAKA = /\b(melaka|malacca|jonker|ayer keroh|klebang|alor gajah|jasin|masjid tanah|durian tunggal|merlimau|melaka raya|portuguese settlement|bandar hilir|pantai puteri|tanjung kling|sungai udang|batu berendam|umbai|pengkalan balak|kuala sungai baru)\b/i;
 const MALAYSIA = /\b(malaysia|kuala lumpur|putrajaya|johor|penang|sabah|sarawak|selangor|perak|pahang|kelantan|terengganu|negeri sembilan|perlis|kedah)\b/i;
 
 function decodeXml(value="") {
