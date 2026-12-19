@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - "app/server.js"
+      - "app/nyonya-intelligence.js"
+      - "app/nyonya-intelligence.test.js"
+      - "app/public/nyonya/assets/nyonya-ai-desk.*"
+      - "app/public/nyonya/restaurant/**"
+      - "app/public/nyonya/academy/**"
       - "app/nyonya-staff-router.js"
       - "app/nyonya-staff-router.test.js"
       - "app/migrations/0029_nyonya_staff_identity_and_stations.sql"
@@ -24,5 +29,13 @@ jobs:
         run: |
           node --check app/server.js
           node --check app/nyonya-staff-router.js
-      - name: Test staff identity and station assignment guards
-        run: node --test app/nyonya-staff-router.test.js
+          node --check app/nyonya-intelligence.js
+          node --check app/public/nyonya/assets/nyonya-ai-desk.js
+      - name: Test staff identity, workspace policy and NAN/TARTUFINI contract
+        run: node --test app/nyonya-staff-router.test.js app/nyonya-intelligence.test.js
+      - name: Verify the shared assistant is included in all five workspaces
+        run: |
+          for page in app/public/nyonya/restaurant/index.html app/public/nyonya/restaurant/admin/index.html app/public/nyonya/restaurant/tablet/index.html app/public/nyonya/restaurant/management/index.html app/public/nyonya/academy/index.html; do
+            grep -q "nyonya-ai-desk.css" "$page"
+            grep -q "nyonya-ai-desk.js" "$page"
+          done
