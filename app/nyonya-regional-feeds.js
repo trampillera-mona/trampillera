@@ -90,6 +90,10 @@ export function parseNyonyaHtmlNews(html,source) {
     if(!chosen||!title||seen.has(chosen))continue;
     const originalUrl=safeHttps(chosen,source.publisher);
     if(!originalUrl)continue;seen.add(chosen);
+    if(/\b(foto|photo|gambar|image|caption)\b/i.test(title)){
+      const slug=new URL(originalUrl).pathname.split("/").filter(Boolean).pop()||"";
+      if(slug)title=slug.replace(/[-_]+/g," ").toUpperCase();
+    }
     const paragraph=decodeXml(block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
     const summary=paragraph||decodeXml(block).replace(title,"").trim();
     const date=block.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1]||"";
