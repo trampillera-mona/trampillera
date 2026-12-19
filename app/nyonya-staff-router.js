@@ -33,8 +33,23 @@ function validTimezone(value) {
   }
 }
 
-async function writeAudit(pool, { actorType, actorKey, branchId = null, stationId = null, action, details = {} }) {
-  await pool.query(
+async function withTransaction(pool, work) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await work(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+async function writeAudit(db, { actorType, actorKey, branchId = null, stationId = null, action, details = {} }) {
+  await db.query(
     `INSERT INTO nyonya_staff_audit
       (actor_type, actor_key, branch_id, station_id, action, details)
      VALUES ($1,$2,$3,$4,$5,$6::jsonb)`,
