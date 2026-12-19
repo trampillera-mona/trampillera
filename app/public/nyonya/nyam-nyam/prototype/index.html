@@ -281,6 +281,41 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
  .photo-ribbon img{height:150px!important}
 }
 
+/* NYAM-NYAM 0.8 — full-width photographic hero background */
+.hero{
+  display:flex!important;
+  align-items:center!important;
+  min-height:clamp(330px,38vw,480px)!important;
+  padding:clamp(24px,4vw,54px)!important;
+  background-color:#294b35!important;
+  background-image:
+    linear-gradient(90deg,rgba(18,39,26,.88) 0%,rgba(25,52,34,.72) 48%,rgba(25,52,34,.18) 100%),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=88")!important;
+  background-size:cover!important;
+  background-position:center 52%!important;
+  background-repeat:no-repeat!important;
+}
+.hero-photo{display:none!important}
+.hero-copy{
+  order:initial!important;grid-column:auto!important;grid-row:auto!important;
+  max-width:700px!important;color:#fff8e8!important;z-index:2!important;
+}
+.hero h1,.hero-copy h1{color:#fff8e8!important}
+.hero p,.hero-copy p{color:#f4ebd7!important}
+.hero .eyebrow{color:#f6d16c!important}
+@media(max-width:700px){
+ .hero{
+  display:flex!important;min-height:390px!important;
+  padding:26px 20px!important;
+  background-image:
+   linear-gradient(0deg,rgba(18,39,26,.91) 0%,rgba(25,52,34,.68) 58%,rgba(25,52,34,.20) 100%),
+   url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=88")!important;
+  background-position:center!important;
+ }
+ .hero-photo{display:none!important}
+ .hero-copy{width:100%!important;max-width:100%!important}
+}
+
 </style>
 </head>
 <body>
