@@ -91,6 +91,35 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  .brand b{font-size:8px}.brand span,.telemetry span{font-size:7px}
 }
 
+
+/* COMPONENT EXPLORER + OBSERVABILITY DRAWER */
+.inspector-window{position:absolute;z-index:13;left:66px;top:78px;width:min(330px,calc(100% - 140px));max-height:calc(100% - 170px);display:flex;flex-direction:column;background:rgba(7,15,27,.97);border:1px solid #36536d;border-radius:12px;box-shadow:0 18px 55px #0008;overflow:hidden}
+.inspector-window[hidden],.bottom-drawer[hidden]{display:none}
+.inspector-body{display:grid;grid-template-columns:125px 1fr;gap:9px;padding:10px;overflow:auto;min-height:0}
+.inspector-tree{display:flex;flex-direction:column;gap:5px}
+.inspector-tree button{text-align:left;padding:8px 6px;font-size:9px;background:#0d1b2d;border-color:#29415b}
+.inspector-tree button.selected{border-color:var(--cyan);color:var(--cyan)}
+.inspector-properties{font:10px/1.6 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+.inspector-properties b{color:var(--cyan)}
+.bottom-drawer{position:absolute;z-index:14;left:66px;right:66px;bottom:58px;height:min(245px,45vh);display:flex;flex-direction:column;background:rgba(7,15,27,.98);border:1px solid #36536d;border-radius:12px;box-shadow:0 18px 55px #0009;overflow:hidden}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#102039;border-bottom:1px solid var(--line)}
+.drawer-head strong{font:700 10px ui-monospace,monospace;color:var(--cyan);letter-spacing:.08em}
+.drawer-head button{padding:5px 8px}
+.drawer-tabs{display:flex;gap:5px;padding:6px 9px;border-bottom:1px solid var(--line)}
+.drawer-tabs button{padding:5px 9px;font-size:9px;background:#0d1b2d}
+.drawer-tabs button.active{border-color:var(--cyan);color:var(--cyan)}
+.drawer-filter{display:flex;align-items:center;gap:10px;padding:6px 9px;border-bottom:1px solid #20334a}
+.drawer-filter input{min-width:0;flex:1;background:#081321;border:1px solid #29415b;border-radius:6px;color:var(--text);padding:6px 8px;font:10px ui-monospace,monospace}
+.drawer-filter span{font:9px ui-monospace,monospace;color:var(--muted)}
+.drawer-content{padding:7px 10px;overflow:auto;min-height:0;flex:1;font:10px ui-monospace,monospace;color:var(--muted)}
+.drawer-content .diag-row{padding:5px 0}
+.drawer-content .diag-row b{font-size:9px}
+@media(max-width:650px){
+ .inspector-window{left:43px;right:43px;top:64px;width:auto;max-height:calc(100% - 165px)}
+ .bottom-drawer{left:42px;right:42px;bottom:88px;height:min(220px,42vh)}
+ .drawer-head strong{font-size:8px}.drawer-filter input{font-size:9px}
+ .controls #bottomToggleBtn{display:none}
+}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -108,6 +137,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button id="removeBtn" class="secondary" disabled>REMOVE CORE</button>
  <button id="resetBtn" class="secondary">RESET VIEW</button>
  <button id="diagToggleBtn" class="secondary" aria-expanded="false">OPEN CONTROL DECK</button>
+ <button id="bottomToggleBtn" class="secondary" aria-expanded="false">OBSERVABILITY</button>
  <button id="fullscreenBtn" class="secondary">FULLSCREEN 3D</button>
  <span id="moduleLabel">VIRTUAL CARTRIDGE · NOT A PHYSICAL DEVICE</span>
 </div>
@@ -115,6 +145,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
 
 <nav class="side-tools left" aria-label="3D construction tools">
  <button id="toolSelect" class="active" title="3D selection">⌖<span>SELECT / ORBIT</span></button>
+ <button id="toolExplorer" title="Component explorer">▦<span>3D COMPONENT EXPLORER</span></button>
  <button id="toolBay" title="Hardware bay">▣<span>HARDWARE BAY</span></button>
  <button id="toolInsert" title="Insert virtual core">＋<span>INSERT VIRTUAL CORE</span></button>
  <button id="toolReset" title="Reset camera">⌂<span>RESET CAMERA</span></button>
@@ -150,6 +181,25 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <header class="diag-head"><strong id="diagTitle">SYSTEM OVERVIEW</strong><button type="button" id="diagCloseBtn" class="secondary">HIDE</button></header>
  <div class="diag-content" id="diagContent" aria-live="polite"><div class="diag-empty">Waiting for authenticated diagnostic data…</div></div>
  <footer class="diag-foot"><span id="diagSource">SOURCE · NOT CONNECTED</span><span id="diagUpdated">NO SNAPSHOT</span></footer>
+</section>
+<section class="inspector-window" id="inspectorWindow" hidden aria-label="3D component explorer">
+ <header class="diag-head"><strong>3D COMPONENT EXPLORER</strong><button id="inspectorClose" class="secondary" type="button">HIDE</button></header>
+ <div class="inspector-body">
+  <div class="inspector-tree">
+   <button data-object="chassis" class="selected">▣ CHASSIS</button>
+   <button data-object="lid">◉ TOP COVER</button>
+   <button data-object="status">✧ STATUS RING</button>
+   <button data-object="cartridge">▤ VIRTUAL CORE</button>
+  </div>
+  <div id="inspectorProperties" class="inspector-properties">Select a component to inspect its properties.</div>
+ </div>
+ <footer class="diag-foot"><span>SCENE GRAPH · LOCAL 3D OBJECTS</span><span>EDIT MODE · SAFE</span></footer>
+</section>
+<section class="bottom-drawer" id="bottomDrawer" hidden aria-label="Event and task workspace">
+ <header class="drawer-head"><strong>OBSERVABILITY WORKSPACE</strong><div><button id="drawerExport" class="secondary" type="button">EXPORT CSV</button><button id="drawerClose" class="secondary" type="button">×</button></div></header>
+ <nav class="drawer-tabs"><button data-drawer="events" class="active">EVENTS</button><button data-drawer="tasks">TASKS</button><button data-drawer="runtime">RUNTIME</button></nav>
+ <div class="drawer-filter"><input id="drawerSearch" type="search" placeholder="Filter events, tasks or runtime fields…"><span id="drawerCount">NO DATA</span></div>
+ <div class="drawer-content" id="drawerContent">Unlock the Pilot Console to load live application data.</div>
 </section>
 <script type="module">
 import * as THREE from "three";
@@ -227,7 +277,65 @@ $("diagCloseBtn").addEventListener("click",()=>{diagWindow.hidden=true;$("diagTo
 $("diagToggleBtn").addEventListener("click",()=>{const show=$("diagDock").hidden;$("diagDock").hidden=!show;if(!show)diagWindow.hidden=true;$("diagToggleBtn").setAttribute("aria-expanded",String(show));$("diagToggleBtn").textContent=show?"CLOSE CONTROL DECK":"OPEN CONTROL DECK"});
 $("fullscreenBtn").addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{$("coreState").textContent="FULLSCREEN NOT SUPPORTED BY THIS BROWSER"}}catch(e){$("coreState").textContent="FULLSCREEN BLOCKED · CHECK BROWSER PERMISSIONS"}});
 document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"EXIT FULLSCREEN":"FULLSCREEN 3D"});
+
 $("diagRefreshBtn").addEventListener("click",()=>send("DIAGNOSTICS_REFRESH"));
+
+/* Scene component explorer: reports only objects present in this 3D scene. */
+let selectedComponent="chassis";
+const componentData={
+ chassis:{name:"Main chassis",type:"THREE.Mesh",geometry:"BoxGeometry 0.30 × 0.50 × 0.30",material:"CanvasTexture / StandardMaterial",position:"(0, 0.25, 0)",status:"PRESENT IN LOCAL SCENE"},
+ lid:{name:"Top cover",type:"THREE.Mesh",geometry:"CylinderGeometry · radius 0.142",material:"Metallic StandardMaterial",position:"(0, 0.514, 0)",status:"PRESENT IN LOCAL SCENE"},
+ status:{name:"Status ring",type:"THREE.Mesh",geometry:"TorusGeometry · radius 0.115",material:"Emissive violet StandardMaterial",position:"(0, 0.528, 0)",status:"ANIMATED VISUAL INDICATOR"},
+ cartridge:{name:"Virtual core cartridge",type:"THREE.Group",geometry:"Box body + top plate + 3 contact pins",material:"Metallic / emissive materials",position:"(0.12, 0.18, 0)",status:()=>installed?"INSERTED IN VIRTUAL BAY":"NOT INSERTED"}
+};
+function renderInspector(){
+ const d=componentData[selectedComponent];$("inspectorProperties").replaceChildren();
+ const fields=[["NAME",d.name],["OBJECT TYPE",d.type],["GEOMETRY",d.geometry],["MATERIAL",d.material],["POSITION",d.position],["STATE",typeof d.status==="function"?d.status():d.status]];
+ for(const [k,v] of fields){const line=node("div","diag-row");line.append(node("b","",k),node("small","",v));$("inspectorProperties").append(line)}
+ document.querySelectorAll(".inspector-tree [data-object]").forEach(b=>b.classList.toggle("selected",b.dataset.object===selectedComponent));
+}
+$("toolExplorer").addEventListener("click",()=>{$("inspectorWindow").hidden=!$("inspectorWindow").hidden;if(!$("inspectorWindow").hidden)renderInspector()});
+$("inspectorClose").addEventListener("click",()=>{$("inspectorWindow").hidden=true});
+document.querySelectorAll(".inspector-tree [data-object]").forEach(b=>b.addEventListener("click",()=>{selectedComponent=b.dataset.object;renderInspector()}));
+
+/* Bottom observability drawer: filters the latest authenticated snapshot; no fabricated metrics. */
+let drawerPanel="events";
+function renderDrawer(){
+ const root=$("drawerContent");root.replaceChildren();
+ const q=$("drawerSearch").value.trim().toLowerCase();
+ if(!diagSnapshot){root.textContent="No authenticated snapshot. Unlock the Pilot Console and refresh."; $("drawerCount").textContent="NO DATA";return}
+ let rows=[];
+ if(drawerPanel==="events") rows=(diagSnapshot.events||[]).map(e=>({title:[e.level,e.component,e.event].filter(Boolean).join(" · "),detail:[e.timestamp,JSON.stringify(e.details||{})].filter(Boolean).join(" · ")}));
+ if(drawerPanel==="tasks") rows=(diagSnapshot.tasks||[]).map(t=>({title:[t.status,t.title].filter(Boolean).join(" · "),detail:[t.created_at,t.task_type,t.provider,t.model,t.duration_ms==null?"":t.duration_ms+" ms",t.verification_status,t.error].filter(Boolean).join(" · ")}));
+ if(drawerPanel==="runtime"){const s=diagSnapshot.summary||{},p=s.process||{},m=s.memory||{},r=s.requests||{};rows=[{title:"PROCESS",detail:[p.node,p.platform,"PID "+(p.pid??"UNAVAILABLE"),"UPTIME "+(p.uptime_seconds??"UNAVAILABLE")+" s"].join(" · ")},{title:"MEMORY",detail:["RSS "+(m.rss_bytes??"UNAVAILABLE"),"HEAP "+(m.heap_used_bytes??"UNAVAILABLE")+" / "+(m.heap_total_bytes??"UNAVAILABLE"),"EXTERNAL "+(m.external_bytes??"UNAVAILABLE")].join(" · ")},{title:"HTTP",detail:["TOTAL "+(r.requests_total??"UNAVAILABLE"),"ACTIVE "+(r.requests_active??"UNAVAILABLE"),"4XX "+(r.responses_4xx??"UNAVAILABLE"),"5XX "+(r.responses_5xx??"UNAVAILABLE")].join(" · ")},{title:"CAPABILITIES",detail:JSON.stringify(s.capabilities||{})}]}
+ const filtered=rows.filter(x=>(x.title+" "+x.detail).toLowerCase().includes(q));
+ $("drawerCount").textContent=filtered.length+" / "+rows.length+" RECORDS";
+ if(!filtered.length){root.textContent=rows.length?"No records match this filter.":"No records in this data source.";return}
+ for(const x of filtered)root.append(row(x.title,x.detail));
+}
+document.querySelectorAll(".drawer-tabs [data-drawer]").forEach(b=>b.addEventListener("click",()=>{drawerPanel=b.dataset.drawer;document.querySelectorAll(".drawer-tabs button").forEach(x=>x.classList.toggle("active",x===b));renderDrawer()}));
+$("drawerSearch").addEventListener("input",renderDrawer);
+$("bottomToggleBtn").addEventListener("click",()=>{$("bottomDrawer").hidden=!$("bottomDrawer").hidden;$("bottomToggleBtn").setAttribute("aria-expanded",String(!$("bottomDrawer").hidden));if(!$("bottomDrawer").hidden)renderDrawer()});
+$("drawerClose").addEventListener("click",()=>{$("bottomDrawer").hidden=true;$("bottomToggleBtn").setAttribute("aria-expanded","false")});
+$("drawerExport").addEventListener("click",()=>{
+ const events=diagSnapshot?.events||[];if(!events.length){$("drawerCount").textContent="NO EVENTS TO EXPORT";return}
+ const csv=["timestamp,level,component,event,details",...events.map(e=>[e.timestamp,e.level,e.component,e.event,JSON.stringify(e.details||{})].map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="jarviser-pilot-events.csv";a.click();URL.revokeObjectURL(url);
+});
+
+/* Draggable diagnostic windows; positions remain local to this browser tab. */
+function makeDraggable(panel,handle,key){
+ let drag=null;
+ handle.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;if(e.pointerType==="touch"&&window.matchMedia("(max-width:650px)").matches)return;const r=panel.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};handle.setPointerCapture?.(e.pointerId)});
+ handle.addEventListener("pointermove",e=>{if(!drag)return;const left=Math.max(4,Math.min(window.innerWidth-panel.offsetWidth-4,drag.left+e.clientX-drag.x));const top=Math.max(4,Math.min(window.innerHeight-panel.offsetHeight-4,drag.top+e.clientY-drag.y));panel.style.left=left+"px";panel.style.top=top+"px";panel.style.right="auto";panel.style.bottom="auto"});
+ const stop=()=>{if(!drag)return;try{sessionStorage.setItem(key,JSON.stringify({left:panel.style.left,top:panel.style.top}))}catch{}drag=null};
+ handle.addEventListener("pointerup",stop);handle.addEventListener("pointercancel",stop);
+ try{const saved=JSON.parse(sessionStorage.getItem(key)||"null");if(saved?.left&&saved?.top){panel.style.left=saved.left;panel.style.top=saved.top;panel.style.right="auto";panel.style.bottom="auto"}}catch{}
+}
+makeDraggable(diagWindow,diagWindow.querySelector(".diag-head"),"jarviser.diag.position");
+makeDraggable($("aiWindow"),$("aiWindow").querySelector(".ai-head"),"jarviser.ai.position");
+makeDraggable($("inspectorWindow"),$("inspectorWindow").querySelector(".diag-head"),"jarviser.inspector.position");
+
 
 
 function openAssistant(){ $("aiWindow").hidden=false; $("aiInput").focus(); }
@@ -262,12 +370,12 @@ else{
 const send=(type,extra={})=>parent.postMessage({source:"TRAMPILLERA_VIRTUAL_STATION",type,...extra},location.origin);
 function renderState(){ $("bayBtn").textContent=open?"CLOSE HARDWARE BAY":"OPEN HARDWARE BAY";$("insertBtn").disabled=!open||installed;$("removeBtn").disabled=!installed;$("coreState").textContent=installed?"OLLAMA CORE INSTALLED":"CORE NOT INSTALLED";$("linkState").textContent="OLLAMA · "+link;$("linkState").style.color=link==="CONNECTED"?"var(--green)":link==="LOCKED"?"var(--muted)":"var(--amber)"}
 $("bayBtn").addEventListener("click",()=>{open=!open;renderState()});
-$("insertBtn").addEventListener("click",()=>{if(!open)return;installed=true;cartridge.visible=true;glow.intensity=2;renderState();send("CORE_INSERTED")});
-$("removeBtn").addEventListener("click",()=>{installed=false;cartridge.visible=false;glow.intensity=0;link=access?"NOT VERIFIED":"LOCKED";renderState();send("CORE_REMOVED")});
+$("insertBtn").addEventListener("click",()=>{if(!open)return;installed=true;cartridge.visible=true;glow.intensity=2;renderState();renderInspector();send("CORE_INSERTED")});
+$("removeBtn").addEventListener("click",()=>{installed=false;cartridge.visible=false;glow.intensity=0;link=access?"NOT VERIFIED":"LOCKED";renderState();renderInspector();send("CORE_REMOVED")});
 $("resetBtn").addEventListener("click",()=>{if(controls){camera.position.set(.9,.62,1.65);controls.target.set(0,.27,0);controls.update()}});
 window.addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==parent)return;const d=event.data||{};if(d.source!=="TRAMPILLERA_JARVISER_PILOT")return;
- if(d.type==="DIAGNOSTICS_SNAPSHOT"){diagSnapshot=d.payload||null;renderDiagnosticPanel()}
- if(d.type==="ASSISTANT_RESPONSE"){assistantMessage("assistant",d.reply||d.error||"No response returned.");$("aiStatus").textContent=d.status||"RESPONSE RECEIVED";$("aiSend").disabled=false;$("aiVoice").disabled=!SpeechRecognition;}
+ if(d.type==="DIAGNOSTICS_SNAPSHOT"){diagSnapshot=d.payload||null;renderDiagnosticPanel();renderDrawer();renderInspector()}
+ if(d.type==="ASSISTANT_RESPONSE"){if(d.status==="PROCESSING"){$("aiStatus").textContent=d.status+" · PROVIDER REQUEST IN FLIGHT";return}assistantMessage("assistant",d.reply||d.error||"No response returned.");$("aiStatus").textContent=d.status||"RESPONSE RECEIVED";$("aiSend").disabled=false;$("aiVoice").disabled=!SpeechRecognition;renderDrawer();renderInspector();}
  if(d.type==="PILOT_ACCESS"){access=Boolean(d.unlocked);if(!access){link="LOCKED";diagSnapshot=null;renderDiagnosticPanel()}renderState()}
  if(d.type==="OLLAMA_STATUS"){link=d.status||"NOT VERIFIED";renderState()}
 });
