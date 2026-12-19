@@ -21,6 +21,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap
 footer{color:#7890aa;text-align:center;font-size:11px;padding:26px 0 12px}.loader{display:inline-block;width:13px;height:13px;border:2px solid #ffffff40;border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wrap{padding:15px}.hero{padding:35px 0 18px}.searchbox{border-radius:14px}.searchbox input{font-size:15px;padding:9px}.searchbox button{padding:0 14px}.side{grid-template-columns:1fr}.maincol{padding:15px}.top{align-items:flex-start}}
 </style>
+<link rel="stylesheet" href="/shared/jarviser-public-assistant.css?v=1">
 </head>
 <body data-mode="science">
 <div class="wrap">
@@ -58,5 +59,6 @@ async function run(q){lastQuery=q;$('resultTitle').textContent='Results for “'
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('query').value.trim();if(q){$('query').value=q;run(q)}});document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const q=$('query').value.trim()||lastQuery;const next=b.dataset.mode==='web'?'search':b.dataset.mode;location.href='/toogle/'+next+'/' +(q?'?q='+encodeURIComponent(q):'')}));document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('resultTitle').textContent=mode.toUpperCase()+' search workspace';renderProviders('');
 const initial=new URLSearchParams(location.search).get('q');if(initial){$('query').value=initial;run(initial)}else{$('status').textContent=mode.toUpperCase()+' mode · enter a query'}
 </script>
+<script src="/shared/jarviser-public-assistant.js?v=1" defer></script>
 </body>
 </html>
