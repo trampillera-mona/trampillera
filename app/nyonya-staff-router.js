@@ -136,14 +136,6 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
       return res.status(403).json({ error: "This branch/station assignment is not active for your account." });
     }
 
-    req.session.nyonyaStaff = {
-      assignmentId: String(assignment.id),
-      branchId: String(assignment.branch_id),
-      stationId: String(assignment.station_id),
-      roleKey: assignment.role_key,
-      selectedAt: Date.now()
-    };
-
     await writeAudit(pool, {
       actorType: "EMPLOYEE",
       actorKey: req.session.employeeId,
@@ -152,6 +144,14 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
       action: "STAFF_STATION_SELECTED",
       details: { roleKey: assignment.role_key }
     });
+
+    req.session.nyonyaStaff = {
+      assignmentId: String(assignment.id),
+      branchId: String(assignment.branch_id),
+      stationId: String(assignment.station_id),
+      roleKey: assignment.role_key,
+      selectedAt: Date.now()
+    };
 
     res.set("Cache-Control", "no-store");
     res.json({
@@ -268,7 +268,7 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
   router.post("/admin/branches/:branchId/activate", requireAdmin, asyncRoute(async (req, res) => {
     if (!validId(req.params.branchId)) return res.status(400).json({ error: "Invalid branch id." });
     const result = await pool.query(
-      "UPDATE nyonya_branches SET status='ACTIVE',updated_at=NOW() WHERE id=$1 AND status IN ('DRAFT','INACTIVE') RETURNING id,branch_key,name,status",
+      "UPDATE nyonya_branches SET status='ACTIVE',updated_at=NOW() WHERE id=$1 AND status IN ('DRAFT','INACTIVE') AND EXISTS (SELECT 1 FROM nyonya_stations s WHERE s.branch_id=nyonya_branches.id AND s.status='ACTIVE') RETURNING id,branch_key,name,status",
       [req.params.branchId]
     );
     if (!result.rowCount) return res.status(404).json({ error: "Branch not found or already active." });
