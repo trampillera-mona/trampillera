@@ -14,10 +14,13 @@ async function discoverHordeModels(config, fetchImpl) {
   if (!response.ok) throw new Error(`model_catalog_http_${response.status}`);
   const payload = await response.json();
   const models = Array.isArray(payload?.data) ? payload.data : [];
-  return models
+  const online = models
     .filter(item => typeof item?.id === "string" && item.id && Number(item?.x_horde?.workers ?? 0) > 0)
-    .slice(0, 5)
     .map(item => item.id);
+  if (config.preferredModel) {
+    return online.includes(config.preferredModel) ? [config.preferredModel] : [];
+  }
+  return online.slice(0, 5);
 }
 
 export async function requestAIWithFallback({
@@ -69,12 +72,17 @@ export async function requestAIWithFallback({
         attempts.push({ provider: config.provider, error: "empty_response" });
         continue;
       }
+      const returnedModel = typeof data?.model === "string" ? data.model : "";
+      if (config.preferredModel && returnedModel !== config.preferredModel) {
+        attempts.push({ provider: config.provider, error: returnedModel ? "model_identity_mismatch" : "model_identity_missing" });
+        continue;
+      }
 
       return {
         ok: true,
         reply,
         provider: config.provider,
-        model: typeof data?.model === "string" ? data.model : config.model,
+        model: returnedModel || config.model,
         usage: extractAIUsage(data),
         attempts
       };
