@@ -137,7 +137,7 @@ async function fetchFeed(source) {
   if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Publisher endpoint returned HTML or an unsupported document, not RSS/Atom XML");
   return parseNyonyaRss(xml,source);
 }
-export function createNyonyaRegionalFeedRouter({express,pool}) {
+export function createNyonyaRegionalFeedRouter({express,pool,requireAdmin}) {
   const router=express.Router();
   let lastRunAt=null,lastRunState="NOT_STARTED",lastErrors=[],busy=false;
   const publicPreview=()=>String(process.env.SEA_FEED_PUBLIC||"false").toLowerCase()==="true";
