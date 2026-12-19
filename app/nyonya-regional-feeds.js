@@ -9,9 +9,9 @@ const FEEDS = [
   { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
   { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" },
   { key:"cna-singapore", name:"CNA · Singapore", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", fallback:"sea", countryCode:"SG" },
-  { key:"antara-indonesia", name:"ANTARA · Indonesia (English)", publisher:"https://en.antaranews.com", url:"https://en.antaranews.com/rss/latest-news.xml", fallback:"sea", countryCode:"ID" },
+  { key:"antara-indonesia", name:"ANTARA · Indonesia (English)", publisher:"https://en.antaranews.com", url:"https://en.antaranews.com/rss/news.xml", fallback:"sea", countryCode:"ID" },
   { key:"bangkok-post-thailand", name:"Bangkok Post · Thailand", publisher:"https://www.bangkokpost.com", url:"https://www.bangkokpost.com/rss/data/thailand.xml", fallback:"sea", countryCode:"TH" },
-  { key:"vietnam-news-travel", name:"Viet Nam News · Travel", publisher:"https://vietnamnews.vn", url:"https://vietnamnews.vn/rss/travel.rss", fallback:"sea", countryCode:"VN" }
+  { key:"vietnam-news-travel", name:"Vietnam News Agency · Economy", publisher:"https://vnanet.vn", url:"https://vnanet.vn/en/rss/economy-423.rss", fallback:"sea", countryCode:"VN" }
 ];
 const CATEGORIES = [
   ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail|pelancong|pelancongan|percutian|perjalanan|destinasi|pantai|jeti|muzium|sungai|bot pelancong/i],
