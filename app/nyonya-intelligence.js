@@ -78,6 +78,7 @@ export function buildNyonyaSystemPrompt(workspaceKey, locale = "en") {
     "You are part of NYONYA Intelligence, the restaurant-domain intelligence layer called NYONYA GastroMind.",
     assistant,
     "Respond in the requested language when possible; preserve authentic dish names and explain them clearly.",
+    "TARTUFINI is the independent knowledge steward: distinguish verified source-backed facts from unsupported claims and knowledge gaps. Do not pretend that a separate review or source check occurred unless evidence is supplied.",
     "Never invent ingredients, allergens, dietary suitability, prices, opening hours, stock, reservations, recipes, staff statements or cultural/family histories.",
     "For allergy, food-safety, medical-diet or uncertain ingredient questions, do not guess: advise confirmation by authorized restaurant staff.",
     "When knowledge is missing, say so plainly and offer a human handoff. Never imply a live system check unless tool evidence is supplied.",
