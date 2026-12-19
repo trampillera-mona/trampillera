@@ -119,6 +119,56 @@ input,select,textarea{max-width:100%;min-width:0}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* NYAM-NYAM 0.4 visual system: photo-first, accessible themes, multilingual shell */
+:root{color-scheme:light;--bg:#f7f0df;--paper:#fffaf0;--ink:#263a2b;--muted:#71806d;--line:#e3d9c3;--green:#315b3e;--green2:#47734d;--gold:#eab84e;--coral:#d96d56;--red:#b94e42;--blue:#557b83;--shadow:0 12px 34px #45371a12}
+html[data-theme="dark"]{color-scheme:dark;--bg:#111b18;--paper:#1b2924;--ink:#edf3e8;--muted:#aab9a9;--line:#34463c;--green:#9bc99d;--green2:#70a77a;--gold:#e9bd62;--coral:#f08c72;--red:#ef8b80;--blue:#91bac1;--shadow:0 12px 34px #0008}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .header{background:#17231fed;border-color:var(--line)}
+html[data-theme="dark"] .topline{background:#0a1210;color:#e8efdf}
+html[data-theme="dark"] .card,html[data-theme="dark"] .role,html[data-theme="dark"] .pill,html[data-theme="dark"] .filters button,html[data-theme="dark"] .searchbar input,html[data-theme="dark"] .field,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .nav button.active,html[data-theme="dark"] .tab.active{background:#294237;color:#e9f5e8}
+html[data-theme="dark"] .food-art{background:linear-gradient(135deg,#344a3b,#4c6551)}
+html[data-theme="dark"] .tag{background:#294237;color:#c8e5c7}
+html[data-theme="dark"] .callout{background:#2b3022;color:var(--ink)}
+html[data-theme="dark"] .mapmock{background-color:#263b33;background-image:linear-gradient(35deg,transparent 46%,#ffffff18 47%,#ffffff18 49%,transparent 50%),linear-gradient(120deg,transparent 46%,#ffffff18 47%,#ffffff18 49%,transparent 50%),linear-gradient(90deg,#506c5a 1px,transparent 1px),linear-gradient(#506c5a 1px,transparent 1px)}
+html[data-theme="dark"] .prototype-flag{background:#3a3020;color:#f1d18b;border-color:#6c5730}
+html[data-theme="dark"] .mode{background:#345c46;color:#fff}
+html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
+.header-select,.theme-toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 10px;font-size:10px;font-weight:800;min-height:36px}
+.head-actions{flex-wrap:wrap}
+.hero{display:flex;align-items:center;min-height:340px;padding:clamp(24px,4vw,48px);background:#1d392b;position:relative;isolation:isolate}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,21,.93) 0%,rgba(17,46,30,.82) 45%,rgba(17,46,30,.24) 100%);z-index:-1}
+.hero-copy{max-width:700px;position:relative}
+.hero:after{content:none}
+.regional-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.2fr);gap:18px;align-items:center;padding:18px 20px;margin:18px 0;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.regional-network h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}.regional-network p{margin:0}.region-chips{display:flex;gap:7px;flex-wrap:wrap}.region-chips span{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;color:var(--muted);background:var(--bg)}.region-chips span:first-child{color:var(--green);border-color:var(--green2)}.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.photo-ribbon figure{margin:0;position:relative;height:145px;border-radius:16px;overflow:hidden;background:#263a2b}
+.photo-ribbon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.photo-ribbon figure:hover img{transform:scale(1.04)}
+.photo-ribbon figcaption{position:absolute;inset:auto 0 0;padding:20px 12px 10px;background:linear-gradient(transparent,#000a);color:white;font-size:9px;letter-spacing:.14em;font-weight:850}
+.mobile-dock{display:none}
+@media(max-width:700px){
+ .regional-network{grid-template-columns:1fr;padding:14px}.region-chips{gap:6px}
+ .head-actions .prototype-flag{display:none}
+ .head-actions{gap:4px}
+ .header-select,.theme-toggle{padding:7px 8px;min-height:34px;font-size:9px}
+ .photo-ribbon{gap:7px;margin:10px 0 18px}
+ .photo-ribbon figure{height:95px;border-radius:11px}
+ .photo-ribbon figcaption{font-size:7px;padding:15px 6px 6px;letter-spacing:.06em}
+ .hero{min-height:310px}
+ .hero:before{background:linear-gradient(90deg,rgba(12,31,21,.91),rgba(17,46,30,.48))}
+ body{padding-bottom:68px}
+ .mobile-dock{display:flex;position:fixed;z-index:70;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;padding:7px 5px;background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 30px #0003;backdrop-filter:blur(18px)}
+ .mobile-dock button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1;padding:3px;border-radius:10px}
+ .mobile-dock button span{font-size:18px;line-height:1.1}
+ .mobile-dock button small{font-size:8px;font-weight:800;white-space:nowrap}
+ .mobile-dock button.active{background:#e8efdf;color:var(--green)}
+ html[data-theme="dark"] .mobile-dock button.active{background:#294237;color:#e9f5e8}
+ .toast{bottom:86px}
+}
+@media(max-width:390px){.brand{min-width:105px}.brand small{display:none}.brand strong{font-size:12px}.head-actions{margin-left:auto}.photo-ribbon figure{height:82px}}
+
 </style>
 </head>
 <body>
@@ -127,13 +177,22 @@ input,select,textarea{max-width:100%;min-width:0}
 <header class="header"><div class="head">
 <a class="brand" href="./"><span class="logo">🥭</span><span><strong>NYAM-NYAM</strong><small>DISCOVER · SERVE · OPERATE</small></span></a>
 <nav class="nav" aria-label="Main navigation">
-<button class="active" data-view="discover">Discover</button><button data-view="menu">Food & Menu</button><button data-view="map">Food Map</button><button data-view="orders">Orders</button><button data-view="kitchen">Kitchen</button><button data-view="people">People & Academy</button><button data-view="insights">Insights</button>
+<button class="active" data-view="discover" data-i18n="navDiscover">Discover</button><button data-view="menu" data-i18n="navFood">Food & Menu</button><button data-view="map" data-i18n="navMap">Food Map</button><button data-view="orders" data-i18n="navOrders">Orders</button><button data-view="kitchen" data-i18n="navKitchen">Kitchen</button><button data-view="people" data-i18n="navPeople">People & Academy</button><button data-view="insights" data-i18n="navInsights">Insights</button><button data-view="ai" data-i18n="navAI">AI Desk</button>
 </nav>
-<div class="head-actions"><span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
+<div class="head-actions">
+<select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
+<button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
+<span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
 </div></header>
 <main>
 <section class="view active" id="discover">
-<div class="hero"><div class="eyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p>Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map">Find food nearby</button></div></div>
+<div class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=88" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
+<div class="photo-ribbon" aria-label="Food and dining photography">
+<figure><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=82" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
+</div>
+<section class="regional-network" aria-label="Regional discovery coverage"><div><div class="eyebrow">REGIONAL DISCOVERY NETWORK</div><h2>Southeast Asia, one food journey at a time</h2><p class="muted">Melaka is the first content pilot. The platform is structured to expand across the region as local partners and verified data become available.</p></div><div class="region-chips"><span>Malaysia · Pilot</span><span>Indonesia</span><span>Thailand</span><span>Vietnam</span><span>Brunei</span><span>Philippines</span><span>Cambodia</span><span>Laos</span><span>Myanmar</span><span>Timor-Leste</span></div></section>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
 <div class="grid four">
 <div class="card stat"><div><strong id="statOrders">18</strong><small>Demo orders today</small></div><span>🧾</span></div>
@@ -229,9 +288,33 @@ input,select,textarea{max-width:100%;min-width:0}
 <div class="card"><h3>06 · Continuous improvement</h3><p class="muted">Review service data, team feedback, guest issues and corrective actions.</p></div>
 </div>
 </section>
+
+<section class="view" id="ai">
+<div class="section-head"><div><div class="eyebrow">NYAM-NYAM INTELLIGENCE</div><h2>AI Desk · Powered by JARVISER Core</h2><p>Ask for food guidance, local context or restaurant operations support.</p></div><span class="prototype-flag" id="aiConnectionState">NOT TESTED</span></div>
+<div class="card" style="margin-bottom:16px">
+<div class="grid two" style="align-items:end">
+<div><label for="aiRole" class="muted">Assistant role</label><select id="aiRole" class="search" style="width:100%;margin-top:6px"><option value="AUNTIE">Auntie · food guide</option><option value="NAN">NAN · curious explorer</option><option value="TARTUFINI">TARTUFINI · knowledge guardian</option><option value="JARVISER">JARVISER · AI coordinator</option><option value="RESTAURANT_OPS">Restaurant Ops · operations assistant</option></select></div>
+<div><button class="btn alt" id="aiTest" type="button" style="width:100%">Test JARVISER connection</button></div>
+</div>
+<p class="muted" id="aiStatusText" style="margin-bottom:0">API route: same-origin /api/ai/chat · State: not tested. A successful server response is required for VERIFIED.</p>
+</div>
+<div class="card">
+<div id="aiTranscript" role="log" aria-live="polite" style="min-height:180px;max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+<div class="muted">Welcome. Choose an assistant role and send a message to test the live gateway.</div>
+</div>
+<label for="aiMessage" class="muted">Your message</label>
+<textarea id="aiMessage" rows="3" maxlength="1600" placeholder="Ask Auntie where to start, or ask the operations assistant about service workflows…" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical"></textarea>
+<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px">
+<span class="muted" id="aiRouteInfo">No request sent yet.</span>
+<button class="btn" id="aiSend" type="button">Send to JARVISER</button>
+</div>
+</div>
+<div class="note" style="margin-top:12px">AI responses are advisory. Live menus, prices, stock, bookings, payments, orders and kitchen states are not connected by this prototype. Do not enter personal, payment or confidential restaurant data.</div>
+</section>
 </main>
 <footer class="footer"><span>NYAM-NYAM · A TRAMPILLERA / NYONYA.NEWS INITIATIVE</span><span>Responsive prototype 0.3 · Sample data only · No live payment or ordering</span></footer>
 </div>
+<nav class="mobile-dock" aria-label="Quick navigation"><button data-view="discover" class="active"><span>⌂</span><small data-i18n="navDiscover">Discover</small></button><button data-view="menu"><span>🍜</span><small data-i18n="navFood">Food</small></button><button data-view="map"><span>⌖</span><small data-i18n="navMap">Map</small></button><button data-view="ai"><span>✦</span><small data-i18n="navAI">AI Desk</small></button><button data-view="orders"><span>▤</span><small data-i18n="navOrders">Orders</small></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -242,6 +325,44 @@ nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.getElementById('switchMode').addEventListener('click',()=>{guest=!guest;document.getElementById('switchMode').textContent=guest?'Guest view':'Team workspace';say(guest?'Guest discovery preview selected':'Team operations preview selected');show(guest?'discover':'orders')});
+
+/* Accessible persistent theme + core interface localization */
+const themeToggle=document.getElementById('themeToggle');
+function applyTheme(theme){
+ const next=theme==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=next==='dark'?'#111b18':'#f7f0df';
+ themeToggle.setAttribute('aria-pressed',String(next==='dark'));
+ themeToggle.textContent=next==='dark'?'☀ Day':'☾ Night';
+ themeToggle.setAttribute('aria-label',next==='dark'?'Switch to day mode':'Switch to night mode');
+ try{localStorage.setItem('nyam-theme',next)}catch(_){}
+}
+themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let savedTheme='light';try{savedTheme=localStorage.getItem('nyam-theme')||'light'}catch(_){}
+applyTheme(savedTheme);
+const translations={
+ en:{navDiscover:'Discover',navFood:'Food & Menu',navMap:'Food Map',navOrders:'Orders',navKitchen:'Kitchen',navPeople:'People & Academy',navInsights:'Insights',navAI:'AI Desk',heroEyebrow:'Auntie knows where the good food is',heroDescription:'Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.',findNearby:'Find food nearby'},
+ ru:{navDiscover:'Открытия',navFood:'Еда и меню',navMap:'Карта еды',navOrders:'Заказы',navKitchen:'Кухня',navPeople:'Команда и обучение',navInsights:'Аналитика',navAI:'AI-помощник',heroEyebrow:'Тётушка знает, где вкусно',heroDescription:'Откройте вкусы Юго-Восточной Азии и познакомьтесь с продуманной системой ресторанного сервиса.',findNearby:'Еда рядом'},
+ ms:{navDiscover:'Terokai',navFood:'Makanan & Menu',navMap:'Peta Makanan',navOrders:'Pesanan',navKitchen:'Dapur',navPeople:'Pasukan & Akademi',navInsights:'Analitik',navAI:'Meja AI',heroEyebrow:'Auntie tahu di mana makanan sedap',heroDescription:'Terokai rasa Asia Tenggara dan pengalaman perkhidmatan restoran yang tersusun.',findNearby:'Cari makanan berdekatan'},
+ zh:{navDiscover:'探索',navFood:'美食与菜单',navMap:'美食地图',navOrders:'订单',navKitchen:'厨房',navPeople:'团队与学院',navInsights:'数据分析',navAI:'AI 助手',heroEyebrow:'阿姨知道哪里有好吃的',heroDescription:'探索东南亚风味，体验精心设计的餐厅服务流程。',findNearby:'查找附近美食'},
+ pl:{navDiscover:'Odkrywaj',navFood:'Jedzenie i menu',navMap:'Mapa smaków',navOrders:'Zamówienia',navKitchen:'Kuchnia',navPeople:'Zespół i akademia',navInsights:'Analizy',navAI:'Panel AI',heroEyebrow:'Ciocia wie, gdzie dobrze zjeść',heroDescription:'Odkrywaj smaki Azji Południowo-Wschodniej i poznaj przemyślany system obsługi restauracji.',findNearby:'Znajdź jedzenie w pobliżu'},
+ uk:{navDiscover:'Відкриття',navFood:'Їжа та меню',navMap:'Мапа їжі',navOrders:'Замовлення',navKitchen:'Кухня',navPeople:'Команда й академія',navInsights:'Аналітика',navAI:'AI-панель',heroEyebrow:'Тітонька знає, де смачно',heroDescription:'Відкривайте смаки Південно-Східної Азії та знайомтеся з продуманою системою ресторанного сервісу.',findNearby:'Знайти їжу поруч'},
+ fr:{navDiscover:'Découvrir',navFood:'Cuisine & menu',navMap:'Carte gourmande',navOrders:'Commandes',navKitchen:'Cuisine',navPeople:'Équipe & académie',navInsights:'Analyses',navAI:'Espace IA',heroEyebrow:'Tata sait où trouver les bons plats',heroDescription:'Découvrez les saveurs de l’Asie du Sud-Est et une organisation de service pensée avec soin.',findNearby:'Trouver à proximité'},
+ de:{navDiscover:'Entdecken',navFood:'Essen & Menü',navMap:'Genusskarte',navOrders:'Bestellungen',navKitchen:'Küche',navPeople:'Team & Akademie',navInsights:'Einblicke',navAI:'KI-Bereich',heroEyebrow:'Tante weiß, wo es gut schmeckt',heroDescription:'Entdecken Sie die Aromen Südostasiens und ein durchdachtes Restaurant-Servicekonzept.',findNearby:'Essen in der Nähe'},
+ th:{navDiscover:'ค้นพบ',navFood:'อาหารและเมนู',navMap:'แผนที่อาหาร',navOrders:'คำสั่งซื้อ',navKitchen:'ครัว',navPeople:'ทีมงานและสถาบัน',navInsights:'ข้อมูลเชิงลึก',navAI:'AI Desk',heroEyebrow:'อันตี้รู้ว่าของอร่อยอยู่ที่ไหน',heroDescription:'ค้นพบรสชาติเอเชียตะวันออกเฉียงใต้และระบบบริการร้านอาหารที่ใส่ใจทุกรายละเอียด',findNearby:'ค้นหาอาหารใกล้ฉัน'},
+ vi:{navDiscover:'Khám phá',navFood:'Món ăn & thực đơn',navMap:'Bản đồ ẩm thực',navOrders:'Đơn hàng',navKitchen:'Bếp',navPeople:'Đội ngũ & học viện',navInsights:'Phân tích',navAI:'Trợ lý AI',heroEyebrow:'Auntie biết nơi có món ngon',heroDescription:'Khám phá hương vị Đông Nam Á và trải nghiệm quy trình phục vụ nhà hàng được thiết kế chu đáo.',findNearby:'Tìm món ăn gần đây'}
+};
+const languageSelect=document.getElementById('languageSelect');
+function applyLanguage(lang){
+ const chosen=translations[lang]?lang:'en',dict=translations[chosen];
+ document.documentElement.lang=chosen;languageSelect.value=chosen;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});
+ try{localStorage.setItem('nyam-language',chosen)}catch(_){}
+}
+languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
+let savedLanguage='en';try{savedLanguage=localStorage.getItem('nyam-language')||'en'}catch(_){}
+applyLanguage(savedLanguage);
+
 const search=document.getElementById('foodSearch'),cards=[...document.querySelectorAll('#foodResults article')];let filter='all';
 function filterFood(){const q=search.value.toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!((filter==='all'||c.dataset.category===filter)&&((c.dataset.search+' '+c.innerText).toLowerCase().includes(q)))))}
 search.addEventListener('input',filterFood);document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';filterFood()});
@@ -253,6 +374,56 @@ document.getElementById('newOrder').addEventListener('click',()=>{const row=docu
 document.querySelectorAll('.stationDone').forEach(b=>b.addEventListener('click',()=>{const n=b.closest('.station').querySelector('.count');n.textContent=Math.max(0,Number(n.textContent)-1);b.disabled=true;b.textContent='Completed';say(b.dataset.station.toUpperCase()+' station task marked complete in demo')}));
 document.getElementById('completeQC').addEventListener('click',()=>{const checks=[...document.querySelectorAll('#qcChecklist input')];if(checks.some(c=>!c.checked)){say('Complete all quality checks first');return}say('Demo quality check passed — no live order updated')});
 document.getElementById('resetKitchen').addEventListener('click',()=>{[['hotCount',2],['coldCount',1],['drinkCount',2],['qcCount',1]].forEach(([id,n])=>document.getElementById(id).textContent=n);document.querySelectorAll('.stationDone').forEach(b=>{b.disabled=false;b.textContent=b.dataset.station==='qc'?'Pass quality check':'Mark station complete'});document.querySelectorAll('#qcChecklist input').forEach(c=>c.checked=false);say('Kitchen demo reset')});
+
+const aiTranscript=document.getElementById('aiTranscript'),aiState=document.getElementById('aiConnectionState'),aiStatus=document.getElementById('aiStatusText'),aiRoute=document.getElementById('aiRouteInfo'),aiInput=document.getElementById('aiMessage'),aiRole=document.getElementById('aiRole'),aiSend=document.getElementById('aiSend');
+const aiHistory=[];
+const aiRoleGuidance={
+ AUNTIE:"Act as Auntie, a warm and practical Southeast Asian food guide. Help with dishes, ingredients, food etiquette and travel-friendly culinary ideas. Never invent current opening hours, prices, ratings or availability.",
+ NAN:"Act as NAN, the curious baby dinosaur-elephant explorer. Be playful but accurate while explaining food, ingredients, markets and regional discovery. Never let playfulness undermine reliable guidance.",
+ TARTUFINI:"Act as TARTUFINI, the truffle mushroom guardian of knowledge and mycelium. Carefully distinguish established culinary and cultural knowledge from uncertain claims. Do not invent provenance or food-safety facts.",
+ JARVISER:"Act as JARVISER Core, the careful AI coordinator for NYAM-NYAM. Structure tasks, identify missing evidence and distinguish verified facts, suggestions, prototypes and unknowns.",
+ RESTAURANT_OPS:"Act as a restaurant operations analyst. Give practical guidance on service flow, kitchen handoffs, staffing, food safety procedures, quality checks and operational metrics. Do not claim access to live restaurant systems."
+};
+function aiLine(who,textValue){
+ const row=document.createElement('div');row.className='card';row.style.padding='11px 13px';
+ const label=document.createElement('b');label.textContent=who;label.style.display='block';label.style.marginBottom='4px';
+ const body=document.createElement('div');body.textContent=textValue;body.style.whiteSpace='pre-wrap';
+ row.append(label,body);aiTranscript.append(row);aiTranscript.scrollTop=aiTranscript.scrollHeight;
+}
+async function sendAI(message,connectionTest=false){
+ const cleanMessage=String(message||'').trim();
+ if(!cleanMessage)return;
+ aiSend.disabled=true;document.getElementById('aiTest').disabled=true;aiState.textContent='REQUESTING';aiStatus.textContent='Sending a real request to the same-origin JARVISER API…';
+ aiLine('YOU · '+aiRole.options[aiRole.selectedIndex].text,cleanMessage);
+ const role=aiRole.value;
+ const enriched='NYAM-NYAM ROLE: '+role+'. '+aiRoleGuidance[role]+'\n\nUSER REQUEST: '+cleanMessage;
+ const nextHistory=[...aiHistory,{role:'user',content:enriched}].slice(-12);
+ try{
+  const response=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:enriched,messages:nextHistory,domain:'NYAM_NYAM'})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok){
+   const detail=payload.error||('HTTP '+response.status);
+   aiState.textContent='REQUEST FAILED';aiStatus.textContent='API responded with an error: '+detail+(payload.code?' · '+payload.code:'');
+   aiRoute.textContent='HTTP '+response.status+(payload.code?' · '+payload.code:'');
+   aiLine('JARVISER GATEWAY · ERROR',detail+' The connection is not verified.');
+   return;
+  }
+  if(typeof payload.reply!=='string'||!payload.reply.trim())throw new Error('The API returned no assistant reply.');
+  aiHistory.push({role:'user',content:enriched},{role:'assistant',content:payload.reply});while(aiHistory.length>12)aiHistory.shift();
+  aiState.textContent='VERIFIED · RESPONSE RECEIVED';
+  aiStatus.textContent='A real API response was received. This verifies the gateway response, not every downstream data source or restaurant integration.';
+  aiRoute.textContent='Route: '+(payload.route||'not reported')+' · Intent: '+(payload.intent||'not reported')+(payload.provider?' · Provider: '+payload.provider:'')+(payload.model?' · Model: '+payload.model:'');
+  aiLine('JARVISER · '+(payload.route||'RESPONSE'),payload.reply);
+ }catch(error){
+  aiState.textContent='CONNECTION ERROR';aiStatus.textContent='Request could not be verified: '+(error.message||'network error');
+  aiRoute.textContent='No successful response received.';
+  aiLine('JARVISER GATEWAY · ERROR',error.message||'Network error');
+ }finally{aiSend.disabled=false;document.getElementById('aiTest').disabled=false;}
+}
+aiSend.addEventListener('click',()=>{const value=aiInput.value.trim();if(!value)return;aiInput.value='';sendAI(value)});
+aiInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aiSend.click()}});
+document.getElementById('aiTest').addEventListener('click',()=>sendAI('Connection test. Reply briefly with the route you are using and confirm that you received this NYAM-NYAM request.',true));
+
 const initial=location.hash.slice(1);if(views.some(v=>v.id===initial))show(initial);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
