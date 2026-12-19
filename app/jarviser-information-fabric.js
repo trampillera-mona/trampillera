@@ -25,7 +25,7 @@ export function createInformationFabric(env = process.env) {
   const writeEnabled = flags.FABRIC_WRITE_ENABLED;
   const externalActionsEnabled = flags.FABRIC_EXTERNAL_ACTIONS_ENABLED;
   return Object.freeze({
-    getStatus() {
+    getStatus(evidence = {}) {
       return Object.freeze({
         component: "JARVISER_INFORMATION_FABRIC",
         role: "INTERNAL_INFORMATION_LAYER",
@@ -44,11 +44,11 @@ export function createInformationFabric(env = process.env) {
           human_approval_required: true
         },
         evidence: {
-          sources_registered: 0,
-          connectors_probed: 0,
-          records_collected: 0,
-          verified_records: 0,
-          persistence: "NOT_CONNECTED"
+          sources_registered: Number(evidence.sources_registered || 0),
+          connectors_probed: Number(evidence.connectors_probed || 0),
+          records_collected: Number(evidence.records_collected || 0),
+          verified_records: Number(evidence.verified_records || 0),
+          persistence: evidence.persistence || "NOT_CONNECTED"
         },
         warning: "A configured flag is not proof of an operational connector or verified information."
       });
