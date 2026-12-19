@@ -27,7 +27,7 @@ export function flattenEurostatJsonStat(payload) {
   }
   return rows;
 }
-export async function fetchEurostatHousePriceIndex({geo="RS",fetchImpl=fetch,timeoutMs=20000}={}) {
+export async function fetchEurostatHousePriceIndex({geo="LU",fetchImpl=fetch,timeoutMs=20000}={}) {
   const country=String(geo).toUpperCase();
   if(!ALLOWED_GEO.has(country)) throw new Error("EUROSTAT_GEO_NOT_ALLOWED");
   const url=new URL(DATASET,API_ROOT);url.searchParams.set("geo",country);url.searchParams.set("lang","en");
