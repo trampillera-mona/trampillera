@@ -2,7 +2,7 @@ import express from "express";
 import rateLimit from "express-rate-limit";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { resolveAIProviderPool } from "../ai-provider.js";
+import { resolveArchitectProviderPool } from "./provider-config.js";
 import { requestAIWithFallback } from "../jarviser-router.js";
 import { buildArchitectSystemPrompt, buildProjectBrief, validateArchitectChatInput } from "./assistant-core.js";
 
@@ -39,7 +39,7 @@ export function createArchitectAssistantRouter(profileKey = "atelje-gea") {
     const localeInstruction = `The visitor selected locale code "${locale}". Reply in that language when you can do so reliably; otherwise clearly use English rather than pretending to be fluent.`;
     try {
       const result = await requestAIWithFallback({
-        providers:resolveAIProviderPool(),
+        providers:resolveArchitectProviderPool(profileKey),
         message,
         messages,
         systemPrompt:buildArchitectSystemPrompt(profile)+"\n\n"+localeInstruction
@@ -55,10 +55,10 @@ export function createArchitectAssistantRouter(profileKey = "atelje-gea") {
       return res.json({
         reply:result.reply,
         profileId:profile.profile_id,
-        route:"JARVISER_ARCHITECT_CORE → MODEL_POOL",
+        route:"JARVISER ARCHITECT CORE → MODEL_POOL",
         provider:result.provider,
         model:result.model,
-        verification:"UNVERIFIED_MODEL_OUTPUT",
+        verification:result.modelIdentityMatched ? "MODEL_IDENTITY_MATCHED_SOURCE_UNVERIFIED" : "UNVERIFIED_MODEL_OUTPUT",
         stored:false
       });
     } catch {

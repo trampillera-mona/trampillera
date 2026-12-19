@@ -13,11 +13,15 @@ async function discoverHordeModels(config, fetchImpl) {
   });
   if (!response.ok) throw new Error(`model_catalog_http_${response.status}`);
   const payload = await response.json();
-  const models = Array.isArray(payload?.data) ? payload.data : [];
-  return models
-    .filter(item => typeof item?.id === "string" && item.id && Number(item?.x_horde?.workers ?? 0) > 0)
-    .slice(0, 5)
-    .map(item => item.id);
+  const online = (Array.isArray(payload?.data) ? payload.data : [])
+    .filter(item => typeof item?.id === "string" && item.id && Number(item?.x_horde?.workers ?? 0) > 0);
+
+  if (config.strictModel) {
+    const preferred = config.preferredModel || config.model;
+    return preferred && online.some(item => item.id === preferred) ? [preferred] : [];
+  }
+
+  return online.slice(0, 5).map(item => item.id);
 }
 
 export async function requestAIWithFallback({
@@ -64,6 +68,11 @@ export async function requestAIWithFallback({
       }
 
       const data = await response.json().catch(() => ({}));
+      if (config.strictModel && data?.model !== (config.preferredModel || config.model)) {
+        attempts.push({ provider: config.provider, error: "model_identity_mismatch" });
+        continue;
+      }
+
       const reply = extractAIReply(data, config.protocol);
       if (!reply) {
         attempts.push({ provider: config.provider, error: "empty_response" });
@@ -75,6 +84,7 @@ export async function requestAIWithFallback({
         reply,
         provider: config.provider,
         model: typeof data?.model === "string" ? data.model : config.model,
+        modelIdentityMatched: Boolean(config.strictModel),
         usage: extractAIUsage(data),
         attempts
       };
