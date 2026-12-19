@@ -46,3 +46,9 @@ test("HTML article image captions are not mistaken for the headline",()=>{
  assert.equal(items[0].title,"PANTAI PERINGGIT KINI LEBIH SELAMAT");
  assert.equal(items[0].category,"tourism-travel");
 });
+
+test("image caption metadata falls back to the original story slug",()=>{
+ const html='<article><a href="/bukan-ronda-suka-suka-tok-rauf-selami-kehidupan-rakyat-di-setiap-lorong/"><h3>AB Rauf bergambar bersama rakyat. Foto Iqmal Haqim Rosman</h3></a><p>Menelusuri kawasan sekitar menerusi program turun padang.</p></article>';
+ const items=parseNyonyaHtmlNews(html,{key:"melaka",name:"Melaka Hari Ini",publisher:"https://www.melakahariini.my",fallback:"melaka"});
+ assert.equal(items[0].title,"BUKAN RONDA SUKA SUKA TOK RAUF SELAMI KEHIDUPAN RAKYAT DI SETIAP LORONG");
+});
