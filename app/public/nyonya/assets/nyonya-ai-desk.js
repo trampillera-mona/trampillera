@@ -15,6 +15,7 @@
   const path=location.pathname;
   const workspace=path.includes("/restaurant/admin/")?"administration":path.includes("/restaurant/tablet/")?"staff":path.includes("/restaurant/management/")?"management":path.includes("/academy/")?"academy":"guest";
   const locale=new URLSearchParams(location.search).get("lang")||document.documentElement.lang||"en";
+  const history=[];
   function setOpen(open){panel.hidden=!open;launcher.setAttribute("aria-expanded",String(open));if(open)input.focus();else launcher.focus();}
   function addMessage(role,text){const row=document.createElement("div");row.className="ny-ai-message "+role;const label=document.createElement("strong");label.textContent=role==="user"?"You":role==="assistant"?"NAN / NYONYA Intelligence":"Notice";const body=document.createElement("p");body.textContent=text;row.append(label,body);messages.append(row);messages.scrollTop=messages.scrollHeight;}
   launcher.addEventListener("click",()=>setOpen(panel.hidden));
@@ -22,13 +23,13 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden)setOpen(false);});
   form.addEventListener("submit",async event=>{
     event.preventDefault();const message=input.value.trim();if(!message)return;
-    addMessage("user",message);input.value="";send.disabled=true;send.textContent="Connecting…";
+    addMessage("user",message);history.push({role:"user",content:message});input.value="";send.disabled=true;send.textContent="Connecting…";
     status.querySelector("p").textContent="Checking workspace access and approved model availability…";
     try{
-      const response=await fetch("/api/nyonya/intelligence/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({workspace,message,locale})});
+      const response=await fetch("/api/nyonya/intelligence/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({workspace,message,locale,history:history.slice(-10)})});
       const data=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(data.error||"The assistant is currently unavailable.");
-      addMessage("assistant",data.reply||"No reply was returned.");
+      addMessage("assistant",data.reply||"No reply was returned.");history.push({role:"assistant",content:data.reply||""});if(history.length>10)history.splice(0,history.length-10);
       status.querySelector("p").textContent="Reply received via "+data.provider+" · "+data.model+". Restaurant live data: NOT CONNECTED.";
     }catch(error){
       addMessage("notice",error.message);
