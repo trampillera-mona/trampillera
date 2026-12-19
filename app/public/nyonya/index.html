@@ -585,6 +585,7 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 .ny-media-empty b{display:block;color:var(--silver);font-size:12px;margin-bottom:7px}
 .ny-media-caption{padding:10px 2px;color:var(--muted);font-size:10px}
 .ny-media-playlist{max-height:390px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0b1116}
+.ny-media-playlist a{display:flex;width:100%;gap:10px;align-items:flex-start;padding:12px;border-bottom:1px solid var(--line);color:var(--silver);text-decoration:none}.ny-media-playlist a:hover{background:#ffffff0c}.ny-media-playlist a>span:first-child{color:var(--amber);font:10px ui-monospace,monospace}.ny-media-playlist a strong{display:block;font-size:10px;line-height:1.5}.ny-media-playlist a small{display:block;margin-top:4px;color:var(--muted);font:8px/1.5 ui-monospace,monospace}
 .ny-media-playlist button{display:flex;width:100%;gap:10px;align-items:flex-start;padding:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--silver);text-align:left;cursor:pointer}
 .ny-media-playlist button:hover,.ny-media-playlist button.active{background:#ffffff0c}
 .ny-media-playlist button>span:first-child{color:var(--amber);font:10px ui-monospace,monospace}
@@ -823,9 +824,17 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
  <p class="ny-rss-state" style="margin-top:10px">PREVIEW MODE · UNVERIFIED · NOT PUBLISHED · Publisher links remain the canonical destination. Image and content reuse rights require separate approval.</p>
 </div></section>
 <section id="ny-media-room" aria-labelledby="ny-media-title"><div class="wrap">
- <div class="sectionhead"><div><div class="eyebrow mono">NYONYA MEDIA ROOM · VIDEO PLAYER & PLAYLIST</div><h2 id="ny-media-title">Watch · Learn · Discover the region</h2><p>Playable catalogue items from the connected media library. Regional news footage will appear here only after source and publication approval.</p></div><span class="mono muted" id="nyMediaStatus">CHECKING MEDIA CATALOG</span></div>
- <div class="ny-media-grid"><div><div class="ny-media-stage" id="nyMediaStage"><div class="ny-media-empty" id="nyMediaEmpty"><b>NYONYA VIDEO PLAYER</b>Loading the connected media catalogue. No live broadcast is claimed.</div></div><div class="ny-media-caption" id="nyMediaCaption">Select an available item from the playlist.</div></div>
- <div><div class="eyebrow mono">PLAYLIST · CONNECTED CATALOG</div><div class="ny-media-playlist" id="nyMediaPlaylist"><div class="ny-media-empty">Loading playlist…</div></div><div class="ny-media-note">CATALOGUE CLASSIFICATION IS PRESERVED. Educational videos are not presented as Melaka or ASEAN news reports.</div></div></div>
+ <div class="sectionhead"><div><div class="eyebrow mono">NYONYA MEDIA ROOM · MELAKA & REGIONAL TRAVEL</div><h2 id="ny-media-title">Discover · Watch · Experience the region</h2><p>Travel inspiration from Melaka and Malaysia: heritage streets, river journeys, beaches, food, hotels, resorts and local experiences. Videos open from their original publishers.</p></div><span class="mono muted" id="nyMediaStatus">OFFICIAL TOURISM VIDEO</span></div>
+ <div class="ny-media-grid"><div><div class="ny-media-stage" id="nyMediaStage"><iframe title="Hello Travellers — Welcome back to Melaka" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen src="https://www.youtube-nocookie.com/embed/2imxLZ7gnOk"></iframe></div><div class="ny-media-caption" id="nyMediaCaption"><strong>Hello Travellers! Welcome back to Melaka.</strong> · Tourism Melaka Channel · Official destination introduction</div></div>
+ <div><div class="eyebrow mono">EXPLORE THE REGION · VIDEO GUIDES</div><div class="ny-media-playlist" id="nyMediaPlaylist">
+ <a href="https://www.youtube.com/watch?v=2imxLZ7gnOk" target="_blank" rel="noopener"><span>01</span><span><strong>Hello Travellers! Welcome back to Melaka.</strong><small>TOURISM MELAKA · DESTINATION INTRODUCTION</small></span></a>
+ <a href="https://www.youtube.com/@tourismmelakaofficial" target="_blank" rel="noopener"><span>02</span><span><strong>Melaka attractions & heritage</strong><small>OFFICIAL TOURISM MELAKA VIDEO CHANNEL</small></span></a>
+ <a href="https://www.youtube.com/@tourismmelakaofficial/search?query=food" target="_blank" rel="noopener"><span>03</span><span><strong>Local food & culinary experiences</strong><small>MELAKA · FOOD & CULTURE VIDEO SEARCH</small></span></a>
+ <a href="https://www.youtube.com/@tourismmelakaofficial/search?query=beach" target="_blank" rel="noopener"><span>04</span><span><strong>Beaches, coast & outdoor activities</strong><small>MELAKA · COASTAL DISCOVERY</small></span></a>
+ <a href="https://www.youtube.com/@tourismmelakaofficial/search?query=hotel" target="_blank" rel="noopener"><span>05</span><span><strong>Places to stay & visitor experiences</strong><small>MELAKA · HOSPITALITY DISCOVERY</small></span></a>
+ <a href="https://www.youtube.com/@MalaysiaTrulyAsia" target="_blank" rel="noopener"><span>06</span><span><strong>Malaysia · journeys beyond Melaka</strong><small>TOURISM MALAYSIA · OFFICIAL CHANNEL</small></span></a>
+ <a href="https://www.youtube.com/@MalaysiaTrulyAsia/search?query=travel" target="_blank" rel="noopener"><span>07</span><span><strong>Discover Malaysia & Southeast Asia</strong><small>TRAVEL IDEAS · REGIONAL EXPERIENCES</small></span></a>
+ </div><div class="ny-media-note">VIDEO PLAYBACK IS PROVIDED BY THE ORIGINAL PUBLISHERS. The playlist links open publisher channels and topic searches; only the featured video is embedded here. NYONYA does not claim ownership of third-party footage.</div></div></div>
 </div></section>
 <section class="ny-second-gallery"><div class="wrap">
  <div class="ny-gallery-heading"><div><div class="eyebrow mono">COAST · COMMUNITY · EVERYDAY LIFE</div><h3>Beyond the historic centre.</h3></div><p>Explore the wider region through its fishing communities, coastal landscapes and living waterfronts.</p></div>
@@ -1077,32 +1086,7 @@ $('newsPrev').addEventListener('click',()=>$('newsFeed').scrollBy({left:-370,beh
 $('newsNext').addEventListener('click',()=>$('newsFeed').scrollBy({left:370,behavior:'smooth'}));
 loadNews();
 
-async function loadNyonyaMedia(){
- const status=document.getElementById('nyMediaStatus'),list=document.getElementById('nyMediaPlaylist'),stage=document.getElementById('nyMediaStage'),caption=document.getElementById('nyMediaCaption');
- const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
- try{
-  const response=await fetch('/api/webcodepath/videos?limit=12',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
-  const data=await response.json(),items=Array.isArray(data.items)?data.items:[];
-  list.replaceChildren();
-  if(!items.length){status.textContent='NO CATALOG ITEMS RETURNED';list.append(make('div','ny-media-empty','No playable catalogue entries are currently available.'));return}
-  status.textContent=items.length+' CATALOG ITEMS · PLAYER READY';
-  items.forEach((item,index)=>{
-   const button=make('button');button.type='button';const number=make('span','',String(index+1).padStart(2,'0'));const info=make('span');info.append(make('strong','',item.title||'Untitled media item'),make('small','',(item.source_name||item.creator_name||'CATALOG SOURCE')+' · '+(item.category||'MEDIA')+' · '+(item.media_type||'VIDEO')));button.append(number,info);
-   button.addEventListener('click',()=>{
-    const videoId=String(item.video_id||'');const videoUrl=String(item.video_url||item.media_url||'');
-    if(/^[A-Za-z0-9_-]{11}$/.test(videoId)){
-     const frame=make('iframe');frame.title=item.title||'NYONYA media player';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+videoId;stage.replaceChildren(frame);
-    }else if(/^https:\/\//i.test(videoUrl)&&/\.(mp4|webm|ogg)(\?|$)/i.test(videoUrl)){
-     const video=make('video');video.controls=true;video.playsInline=true;video.src=videoUrl;stage.replaceChildren(video);video.play().catch(()=>{});
-    }else{caption.textContent='PLAYER NOT OPENED · This catalogue item has no supported direct video URL or valid YouTube ID.';return}
-    caption.textContent=(item.title||'Media item')+' · '+(item.source_name||item.creator_name||'Catalog source')+' · '+(item.category||'MEDIA');
-    list.querySelectorAll('button').forEach(x=>x.classList.remove('active'));button.classList.add('active');
-   });list.append(button);
-  });
-  const first=list.querySelector('button');if(first)first.click();
- }catch(error){status.textContent='MEDIA CATALOG UNAVAILABLE';list.replaceChildren(make('div','ny-media-empty','The connected media catalogue could not be loaded. No stream has been fabricated.'));caption.textContent=error.message}
-}
-loadNyonyaMedia();
+// Tourism-first media room: no educational catalogue is loaded into the visitor experience.
 
 /* NYONYA portal interactions: all module windows are honest about data availability. */
 const nyModules={
