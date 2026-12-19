@@ -10,7 +10,7 @@ function harness(queryImpl) {
   };
   const requireEmployee = (_req, _res, next) => next();
   const requireAdmin = (_req, _res, next) => next();
-  const pool = { query: queryImpl };
+  const pool = { query: queryImpl, async connect() { return { query: queryImpl, release() {} }; } };
   createNyonyaStaffRouter({ express: { Router: () => router }, pool, requireEmployee, requireAdmin });
   return { routes, requireEmployee, requireAdmin };
 }
