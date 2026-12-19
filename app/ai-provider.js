@@ -61,6 +61,26 @@ export function resolveAIProviderConfig(env = process.env) {
 export function resolveAIProviderPool(env = process.env) {
   const requested = textValue(env.AI_PROVIDER || "auto",32).toLowerCase() || "auto";
   const providers = [];
+  const gemmaStrict = String(env.JARVISER_PILOT_GEMMA_STRICT || "").trim().toLowerCase() === "true";
+  if (gemmaStrict) {
+    const preferredModel = textValue(
+      env.JARVISER_PILOT_GEMMA_MODEL || "koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1",
+      180
+    );
+    if (!preferredModel) return [];
+    return [{
+      provider:"aihorde-anonymous",
+      endpoint:"https://oai.aihorde.net/v1/chat/completions",
+      modelsEndpoint:"https://oai.aihorde.net/v1/models",
+      apiKey:"0000000000",
+      model:preferredModel,
+      preferredModel,
+      protocol:"chat_completions",
+      configured:true,
+      anonymous:true,
+      strictModel:true
+    }];
+  }
   const addConfigured = name => {
     const config = resolveAIProviderConfig({ ...env, AI_PROVIDER:name });
     if (config.configured) providers.push(config);
