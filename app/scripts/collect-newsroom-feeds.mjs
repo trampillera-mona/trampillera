@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, extractNewsImage, isPublisherArticleUrl } from "../newsroom.js";
+import { inferNewsCountry, inferNewsRegion, isInternationalFeedItem, buildLocalRelevance, extractNewsImage, isPublisherArticleUrl } from "../newsroom.js";
 import { visualSearchTerms, selectCommonsImage } from "../newsroom-visuals.js";
 
 const apiBase = String(process.env.NEWSROOM_API_BASE || "https://trampillera.com").replace(/\/$/, "");
@@ -37,8 +37,11 @@ function classifyCategory(value) {
   const rules=[["aerospace-space",/space|satellite|aerospace|aircraft|aviation/],["maritime-shipbuilding",/naval|maritime|shipyard|shipbuilding|port|adriatic|black sea/],["defence-technology",/defen[cs]e|military|arms|weapon|drone|radar|missile|nato/],["electronics-robotics",/robot|electronics|semiconductor|automation|artificial intelligence|cyber/],["industrial-production",/factory|manufactur|production|industrial|steel|automotive/],["defence-markets-economics",/defence budget|military spending|arms export|defence market/],["energy-infrastructure",/energy|electricity|power plant|gas|oil|pipeline|renewable|railway|highway|infrastructure/],["research-innovation",/research|university|science|innovation|laboratory/],["supply-chains",/supply chain|logistics|freight|export|import|trade corridor/]];
   return rules.find(([,pattern])=>pattern.test(t))?.[0]||"international-events";
 }
-function regionTag(country) { return ({MY:"melaka",SG:"singapore",ID:"indonesia",BN:"brunei",TH:"thailand",VN:"vietnam",PH:"philippines",KH:"cambodia",LA:"laos",MM:"myanmar",SEA:"southeast-asia",RS:"serbia",XK:"kosovo-metohija",BA:"bosnia-and-herzegovina",ME:"montenegro",HR:"croatia",AL:"albania",MK:"north-macedonia",SI:"slovenia",BG:"bulgaria",RO:"romania",GR:"greece",TR:"turkey",WB:"western-balkans",INT:"international"})[country]||"western-balkans"; }
-function regionName(country) { return ({MY:"Malaysia",SG:"Singapore",ID:"Indonesia",BN:"Brunei",TH:"Thailand",VN:"Vietnam",PH:"Philippines",KH:"Cambodia",LA:"Laos",MM:"Myanmar",SEA:"Southeast Asia",RS:"Serbia",XK:"Kosovo and Metohija",BA:"Bosnia and Herzegovina",ME:"Montenegro",HR:"Croatia",AL:"Albania",MK:"North Macedonia",SI:"Slovenia",BG:"Bulgaria",RO:"Romania",GR:"Greece",TR:"European Turkey",WB:"Western Balkans",INT:"International"})[country]||"Unclassified region"; }
+function regionTag(country, value="") {
+  const region=inferNewsRegion(country,value).toLowerCase();
+  return ({melaka:"melaka",malaysia:"malaysia","southeast asia":"southeast-asia",international:"international",singapore:"singapore",indonesia:"indonesia",brunei:"brunei",thailand:"thailand",vietnam:"vietnam",philippines:"philippines",cambodia:"cambodia",laos:"laos",myanmar:"myanmar",serbia:"serbia","kosovo and metohija":"kosovo-metohija","bosnia and herzegovina":"bosnia-and-herzegovina",montenegro:"montenegro",croatia:"croatia",albania:"albania","north macedonia":"north-macedonia",slovenia:"slovenia",bulgaria:"bulgaria",romania:"romania",greece:"greece","european turkey":"turkey","western balkans":"western-balkans"})[region]||"international";
+}
+function regionName(country,value="") { return inferNewsRegion(country,value); }
 function parseFeed(xml, fallbackCountry="WB") {
   const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return entries.slice(0, 30).map(entry => {
@@ -57,7 +60,7 @@ function parseFeed(xml, fallbackCountry="WB") {
     return { externalId:guid, title, originalUrl:link, summary:summary.slice(0,700), publishedAt:pub, imageUrl:image,
       imageOrigin:image?"PUBLISHER_IMAGE":"UNKNOWN",imageCredit:image?"Publisher-provided feed image":"",
       imageLicense:image?"Rights review required":"",imageSourceUrl:image?link:"",
-      countryCode, regionName:regionName(countryCode), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode)], localRelevance:buildLocalRelevance(audienceMode) };
+      countryCode, regionName:regionName(countryCode,title+" "+summary), category:classifyCategory(title+" "+summary), regionTags:[regionTag(countryCode,title+" "+summary)], localRelevance:buildLocalRelevance(audienceMode) };
   }).filter(x => x.title && /^https:\/\//i.test(x.originalUrl));
 }
 
@@ -213,9 +216,9 @@ async function collectFeedBridge() {
         imageLicense: thumbnail ? "Rights review required" : "",
         imageSourceUrl: thumbnail ? originalUrl : "",
         countryCode,
-        regionName: regionName(countryCode),
+        regionName: regionName(countryCode,title+" "+summary),
         category: classifyCategory(title + " " + summary + " " + String(item?.category || "")),
-        regionTags: [regionTag(countryCode)],
+        regionTags: [regionTag(countryCode,title+" "+summary)],
         localRelevance: buildLocalRelevance(audienceMode)
       };
       if (!groups.has(sourceKey)) groups.set(sourceKey, []);

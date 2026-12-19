@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { isReusableCommonsLicense, selectCommonsImage, visualSearchTerms, buildEditorialVisualSvg } from "../app/newsroom-visuals.js";
-import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES, extractNewsImage, isPublisherArticleUrl } from "../app/newsroom.js";
+import { normalizeReviewInput, publicNewsEligibility, validateNewsSourceUrl, normalizeLocalAudience, inferNewsCountry, inferNewsRegion, isInternationalFeedItem, buildLocalRelevance, NEWS_COUNTRIES, NEWS_LANGUAGES, extractNewsImage, isPublisherArticleUrl } from "../app/newsroom.js";
 
 test("source URLs must be HTTPS and cannot target local or credentialed endpoints", () => {
   assert.equal(validateNewsSourceUrl("https://publisher.example/feed.xml"), true);
@@ -109,5 +109,24 @@ test("NYONYA regional taxonomy recognises Malaysia and Southeast Asia without ch
   assert.equal(normalizeLocalAudience("SEA"), "REGIONAL_CONTEXT");
   assert.equal(inferNewsCountry("Melaka heritage tourism Malaysia"), "MY");
   assert.equal(inferNewsCountry("Singapore transport update"), "SG");
+  assert.equal(inferNewsRegion("MY","Melaka heritage tourism and Jonker Street"), "Melaka");
+  assert.equal(inferNewsRegion("MY","Malaysia national budget update"), "Malaysia");
+  assert.equal(inferNewsRegion("INT","World aviation market update"), "International");
+  assert.equal(inferNewsRegion("WB","Western Balkans regional update"), "Western Balkans");
+  assert.equal(inferNewsRegion("RS","Serbia local update"), "Serbia");
   assert.equal(NEWS_LANGUAGES.includes("ms"), true);
+});
+
+test("NYONYA Malaysia-first news desks include world context without weakening publication gates", async () => {
+  const page = await readFile(new URL("../app/public/nyonya/index.html", import.meta.url), "utf8");
+  const migration = await readFile(new URL("../app/migrations/0030_nyonya_regional_news_sources.sql", import.meta.url), "utf8");
+  const collector = await readFile(new URL("../app/scripts/collect-newsroom-feeds.mjs", import.meta.url), "utf8");
+  assert.match(page, /WORLD · LOCAL PERSPECTIVE/);
+  assert.match(page, /region==='WORLD'&&country==='INT'/);
+  assert.match(page, /'INT'\]\.includes/);
+  assert.match(collector, /inferNewsRegion\(country,value\)/);
+  assert.match(migration, /bernama-en/);
+  assert.match(migration, /malaymail-malaysia/);
+  assert.match(migration, /malaymail-world/);
+  assert.match(migration, /FALSE,'PENDING_REVIEW'/);
 });
