@@ -240,6 +240,47 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
  .food-art{height:170px!important}
 }
 
+
+/* NYAM-NYAM 0.7 — reliable hero photography and visible content widgets */
+.hero{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(38%,.92fr)!important;
+ align-items:stretch!important;
+ min-height:320px!important;
+}
+.hero-photo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;grid-column:2!important;grid-row:1!important;
+ align-self:stretch!important;width:100%!important;height:100%!important;
+ min-height:300px!important;max-height:460px!important;
+ object-fit:cover!important;object-position:center!important;
+ filter:none!important;transform:none!important;
+}
+.hero-copy{grid-column:1!important;grid-row:1!important;align-self:center!important;min-width:0!important}
+.photo-ribbon{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important}
+.photo-ribbon figure{display:block!important;min-width:0!important;min-height:140px!important;overflow:hidden!important}
+.photo-ribbon img{display:block!important;width:100%!important;height:clamp(130px,16vw,210px)!important;min-height:130px!important;object-fit:cover!important;visibility:visible!important;opacity:1!important;filter:none!important}
+.food-art{display:block!important;position:relative!important;width:100%!important;height:190px!important;min-height:170px!important;overflow:hidden!important}
+.food-art img{display:block!important;width:100%!important;height:100%!important;min-height:170px!important;object-fit:cover!important;visibility:visible!important;opacity:1!important;filter:none!important}
+#discover .grid.four>.card,#discover .grid.three>.card,#menu #foodResults>.food-card,
+#discover .regional-network,#discover .photo-ribbon{visibility:visible!important;opacity:1!important}
+#discover .stat{display:flex!important;min-height:88px!important}
+.view.active{visibility:visible!important;opacity:1!important}
+@media(max-width:700px){
+ .hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important}
+ .hero-photo{order:1!important;display:block!important;width:100%!important;height:clamp(210px,62vw,290px)!important;min-height:210px!important;max-height:none!important}
+ .hero-copy{order:2!important;width:100%!important}
+ .photo-ribbon{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .photo-ribbon figure{min-height:0!important}
+ .photo-ribbon img{height:clamp(84px,25vw,120px)!important;min-height:84px!important}
+ .food-art{height:clamp(150px,48vw,210px)!important;min-height:150px!important}
+ .food-art img{min-height:150px!important}
+}
+@media(max-width:360px){
+ .photo-ribbon{grid-template-columns:1fr!important}
+ .photo-ribbon img{height:150px!important}
+}
+
 </style>
 </head>
 <body>
@@ -257,11 +298,11 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 </div></header>
 <main>
 <section class="view active" id="discover">
-<div class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?fit=crop&w=2200&q=88&fm=jpg" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
+<div class="hero"><img referrerpolicy="no-referrer" class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?fit=crop&w=2200&q=88" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
 <div class="photo-ribbon" aria-label="Food and dining photography">
-<figure><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?fit=crop&w=900&q=88&fm=jpg" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fit=crop&w=900&q=88&fm=jpg" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?fit=crop&w=900&q=88&fm=jpg" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
+<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?fit=crop&w=900&q=88" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
+<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fit=crop&w=900&q=88" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
+<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?fit=crop&w=900&q=88" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
 </div>
 <section class="regional-network" aria-label="Regional discovery coverage"><div><div class="eyebrow">REGIONAL DISCOVERY NETWORK</div><h2>Southeast Asia, one food journey at a time</h2><p class="muted">Melaka is the first content pilot. The platform is structured to expand across the region as local partners and verified data become available.</p></div><div class="region-chips"><span>Malaysia · Pilot</span><span>Indonesia</span><span>Thailand</span><span>Vietnam</span><span>Brunei</span><span>Philippines</span><span>Cambodia</span><span>Laos</span><span>Myanmar</span><span>Timor-Leste</span></div></section>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
@@ -273,9 +314,9 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 </div>
 <div class="section-head"><div><div class="eyebrow">Regional favourites</div><h2>Explore the taste of Melaka</h2></div><button class="btn ghost" data-go="menu">All dishes →</button></div>
 <div class="grid three">
-<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?fit=crop&w=900&q=88&fm=jpg" alt="A steaming bowl of noodle soup"></div><div class="pad"><span class="tag">NYONYA CLASSIC</span><h3>Nyonya Laksa</h3><div class="muted">Rich coconut broth · aromatic herbs</div></div></article>
-<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?fit=crop&w=900&q=88&fm=jpg" alt="A freshly prepared rice and vegetable meal"></div><div class="pad"><span class="tag">LOCAL FAVOURITE</span><h3>Nasi Lemak</h3><div class="muted">Coconut rice · sambal · crisp anchovies</div></div></article>
-<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?fit=crop&w=900&q=88&fm=jpg" alt="A traditional-style chilled dessert"></div><div class="pad"><span class="tag">SWEET DISCOVERY</span><h3>Cendol</h3><div class="muted">Pandan jelly · shaved ice · gula melaka</div></div></article>
+<article class="card food-card"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?fit=crop&w=900&q=88" alt="A steaming bowl of noodle soup"></div><div class="pad"><span class="tag">NYONYA CLASSIC</span><h3>Nyonya Laksa</h3><div class="muted">Rich coconut broth · aromatic herbs</div></div></article>
+<article class="card food-card"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?fit=crop&w=900&q=88" alt="A freshly prepared rice and vegetable meal"></div><div class="pad"><span class="tag">LOCAL FAVOURITE</span><h3>Nasi Lemak</h3><div class="muted">Coconut rice · sambal · crisp anchovies</div></div></article>
+<article class="card food-card"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?fit=crop&w=900&q=88" alt="A traditional-style chilled dessert"></div><div class="pad"><span class="tag">SWEET DISCOVERY</span><h3>Cendol</h3><div class="muted">Pandan jelly · shaved ice · gula melaka</div></div></article>
 </div>
 <div class="section-head"><div><div class="eyebrow">One connected operation</div><h2>From guest to kitchen to handover</h2></div></div>
 <div class="grid four">
@@ -291,12 +332,12 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 <div class="searchbar"><input id="foodSearch" placeholder="Search laksa, nasi lemak, dessert, seafood…"><button class="btn" id="clearSearch">Clear</button></div>
 <div class="filters" id="foodFilters"><button class="active" data-filter="all">All</button><button data-filter="main">Mains</button><button data-filter="street">Street food</button><button data-filter="dessert">Desserts</button><button data-filter="drink">Drinks</button></div>
 <div class="grid three" id="foodResults">
-<article class="card food-card" data-category="main" data-search="nyonya laksa noodle coconut spicy"><div class="food-art"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Nyonya laksa noodle soup" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MELAKA</span><h3>Nyonya Laksa</h3><p class="muted">Coconut broth, noodles, herbs. Ask about spice level.</p><div class="between"><b>RM 18*</b><button class="btn addFood" data-item="Nyonya Laksa">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="main" data-search="nasi lemak rice coconut sambal"><div class="food-art"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Nasi lemak rice and accompaniments" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MALAYSIA</span><h3>Nasi Lemak</h3><p class="muted">Coconut rice, sambal, peanuts and anchovies.</p><div class="between"><b>RM 12*</b><button class="btn addFood" data-item="Nasi Lemak">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="street" data-search="satay chicken skewers peanut street"><div class="food-art"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Grilled chicken satay skewers" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">STREET FOOD</span><h3>Chicken Satay</h3><p class="muted">Grilled skewers with peanut sauce.</p><div class="between"><b>RM 15*</b><button class="btn addFood" data-item="Chicken Satay">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="dessert" data-search="cendol pandan shaved ice dessert"><div class="food-art"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Cendol-style chilled dessert" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DESSERT</span><h3>Cendol</h3><p class="muted">Pandan jelly, coconut milk and palm sugar.</p><div class="between"><b>RM 7*</b><button class="btn addFood" data-item="Cendol">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="drink" data-search="teh tarik milk tea drink"><div class="food-art"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Milk tea in a glass" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DRINK</span><h3>Teh Tarik</h3><p class="muted">Pulled milk tea, served hot or iced.</p><div class="between"><b>RM 5*</b><button class="btn addFood" data-item="Teh Tarik">Add to demo order</button></div></div></article>
-<article class="card food-card" data-category="street" data-search="popiah spring roll vegetable snack"><div class="food-art"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=90&fm=jpg" alt="Fresh vegetable spring rolls and greens" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">SNACK</span><h3>Popiah</h3><p class="muted">Fresh spring roll with local fillings.</p><div class="between"><b>RM 8*</b><button class="btn addFood" data-item="Popiah">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="main" data-search="nyonya laksa noodle coconut spicy"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=90" alt="Nyonya laksa noodle soup" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MELAKA</span><h3>Nyonya Laksa</h3><p class="muted">Coconut broth, noodles, herbs. Ask about spice level.</p><div class="between"><b>RM 18*</b><button class="btn addFood" data-item="Nyonya Laksa">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="main" data-search="nasi lemak rice coconut sambal"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=90" alt="Nasi lemak rice and accompaniments" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">MAIN · MALAYSIA</span><h3>Nasi Lemak</h3><p class="muted">Coconut rice, sambal, peanuts and anchovies.</p><div class="between"><b>RM 12*</b><button class="btn addFood" data-item="Nasi Lemak">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="street" data-search="satay chicken skewers peanut street"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=90" alt="Grilled chicken satay skewers" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">STREET FOOD</span><h3>Chicken Satay</h3><p class="muted">Grilled skewers with peanut sauce.</p><div class="between"><b>RM 15*</b><button class="btn addFood" data-item="Chicken Satay">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="dessert" data-search="cendol pandan shaved ice dessert"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=90" alt="Cendol-style chilled dessert" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DESSERT</span><h3>Cendol</h3><p class="muted">Pandan jelly, coconut milk and palm sugar.</p><div class="between"><b>RM 7*</b><button class="btn addFood" data-item="Cendol">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="drink" data-search="teh tarik milk tea drink"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=90" alt="Milk tea in a glass" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">DRINK</span><h3>Teh Tarik</h3><p class="muted">Pulled milk tea, served hot or iced.</p><div class="between"><b>RM 5*</b><button class="btn addFood" data-item="Teh Tarik">Add to demo order</button></div></div></article>
+<article class="card food-card" data-category="street" data-search="popiah spring roll vegetable snack"><div class="food-art"><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=90" alt="Fresh vegetable spring rolls and greens" loading="lazy" decoding="async"></div><div class="pad"><span class="tag">SNACK</span><h3>Popiah</h3><p class="muted">Fresh spring roll with local fillings.</p><div class="between"><b>RM 8*</b><button class="btn addFood" data-item="Popiah">Add to demo order</button></div></div></article>
 </div><p class="note">*Illustrative prototype prices. Not verified restaurant menu prices. Confirm allergens, ingredients and halal status directly with the food provider.</p>
 </section>
 
