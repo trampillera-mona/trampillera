@@ -2509,7 +2509,7 @@ app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control
 app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/jarviser-sources.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
-const nyonyaRegionalFeeds = createNyonyaRegionalFeedRouter({ express, pool });
+const nyonyaRegionalFeeds = createNyonyaRegionalFeedRouter({ express, pool, requireAdmin });
 app.use("/api/nyonya/feeds", nyonyaRegionalFeeds.router);
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/nyonya/staff", createNyonyaStaffRouter({ express, pool, requireEmployee, requireAdmin }));
