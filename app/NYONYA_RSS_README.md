@@ -55,7 +55,7 @@ docker compose down -v
 - `GET /api/nyonya/feeds/items?limit=24&cursor=<id>&region=<region>&category=<category>&q=<query>` — cursor-paginated preview.
 - `GET /api/nyonya/feeds/item/:id` — individual story metadata for a standalone NYONYA story window.
 - `GET /api/nyonya/feeds/preview?limit=48` — backward-compatible first page. Preview endpoints require `SEA_FEED_PUBLIC=true`.
-- The service refreshes on startup, every 30 minutes while the Render web process is awake, and when a visitor requests the feed after a 15-minute stale interval. Render Free instances may sleep; the next request after wake-up triggers a refresh. This is best-effort polling, not a guaranteed always-on scheduler.
+- The service refreshes on startup, every 30 minutes while the Render web process is awake, and when a visitor requests the feed after a 15-minute stale interval. Render Free instances may sleep; the next request after wake-up triggers a refresh. A GitHub Actions schedule also requests the public feed status endpoint every 30 minutes to wake the Render Free service and trigger stale refresh. Scheduled workflow timing can be delayed, so this remains best-effort polling rather than a guaranteed real-time or always-on SLA.
 
 ## Editorial and rights policy
 
