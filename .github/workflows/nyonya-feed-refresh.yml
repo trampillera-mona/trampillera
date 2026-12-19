@@ -1,0 +1,40 @@
+name: NYONYA Regional Feed Refresh
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nyonya-regional-feed-refresh
+  cancel-in-progress: true
+
+jobs:
+  wake-and-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Wake NYONYA and trigger stale-source refresh
+        shell: bash
+        run: |
+          response="$(curl --fail --silent --show-error --max-time 100 "https://trampillera.onrender.com/api/nyonya/feeds/status")"
+          printf '%s' "$response" | node -e '
+            let body = "";
+            process.stdin.on("data", chunk => body += chunk);
+            process.stdin.on("end", () => {
+              const data = JSON.parse(body);
+              if (data.service !== "NYONYA Regional RSS") {
+                console.error("Unexpected service response");
+                process.exit(1);
+              }
+              console.log(JSON.stringify({
+                service: data.service,
+                state: data.state,
+                lastRunAt: data.lastRunAt,
+                counts: data.counts
+              }));
+            });
+          '
