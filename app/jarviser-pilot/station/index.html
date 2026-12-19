@@ -18,6 +18,35 @@ button{border:1px solid #3a6073;background:#15364a;color:#eafaff;border-radius:8
 button.secondary{background:#172235;border-color:var(--line);color:var(--text)}button:disabled{opacity:.42;cursor:not-allowed}
 #moduleLabel{color:var(--cyan);font:10px ui-monospace,monospace;margin-left:auto}
 @media(max-width:520px){.hud{inset:8px 8px auto}.brand,.telemetry{padding:7px}.controls{left:8px;right:8px;bottom:8px;padding:8px;gap:6px}button{padding:8px;font-size:9px}#moduleLabel{width:100%;margin:2px 0 0}}
+
+.diag-dock{position:absolute;left:12px;top:96px;display:grid;gap:6px;width:150px;max-height:calc(100% - 190px);overflow:auto;pointer-events:auto}
+.diag-dock button{width:100%;text-align:left;background:rgba(9,20,35,.91);border-color:#29415b;padding:8px 9px}
+.diag-dock button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 2px 0 var(--cyan)}
+.diag-window{position:absolute;right:12px;top:96px;bottom:82px;width:min(440px,calc(100% - 184px));min-width:240px;display:flex;flex-direction:column;background:rgba(7,15,27,.94);border:1px solid #36536d;border-radius:12px;backdrop-filter:blur(14px);box-shadow:0 18px 55px #0008;overflow:hidden}
+.diag-window[hidden]{display:none}
+.diag-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#102039}
+.diag-head strong{font:700 11px ui-monospace,monospace;letter-spacing:.08em;color:var(--cyan)}
+.diag-head button{padding:5px 8px}
+.diag-content{padding:12px;overflow:auto;min-height:0;flex:1}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.diag-card{background:#0d1b2d;border:1px solid #263d56;border-radius:9px;padding:10px;min-width:0}
+.diag-card b{display:block;font:700 14px ui-monospace,monospace;color:var(--cyan);overflow-wrap:anywhere}
+.diag-card span{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:4px}
+.diag-row{border-bottom:1px solid #20334a;padding:8px 0;overflow-wrap:anywhere}
+.diag-row:last-child{border-bottom:0}
+.diag-row b{font:700 10px ui-monospace,monospace;color:var(--cyan)}
+.diag-row small{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px;overflow-wrap:anywhere}
+.diag-empty{color:var(--muted);padding:14px 2px;font-size:11px}
+.diag-foot{border-top:1px solid var(--line);padding:7px 11px;color:var(--muted);font:9px ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px}
+.diag-refresh{background:#174054!important;border-color:#3a7184!important}
+@media(max-width:650px){
+ .diag-dock{left:7px;right:7px;top:auto;bottom:66px;width:auto;max-height:none;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden}
+ .diag-dock button{width:auto;white-space:nowrap;flex:0 0 auto;padding:7px 9px}
+ .diag-window{left:7px;right:7px;top:75px;bottom:112px;width:auto;min-width:0}
+ .hud{inset:7px 7px auto}.brand,.telemetry{padding:6px 8px}.brand b{font-size:9px}.brand span,.telemetry span{font-size:8px}
+ .controls{left:7px;right:7px;bottom:7px;padding:7px;gap:5px}
+ .controls button{padding:7px 8px;font-size:8px}
+}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -36,6 +65,22 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button id="resetBtn" class="secondary">RESET VIEW</button>
  <span id="moduleLabel">VIRTUAL CARTRIDGE · NOT A PHYSICAL DEVICE</span>
 </div>
+
+<nav class="diag-dock" aria-label="Diagnostic modules">
+ <button type="button" data-panel="overview" aria-pressed="true">01 · OVERVIEW</button>
+ <button type="button" data-panel="providers" aria-pressed="false">02 · PROVIDERS</button>
+ <button type="button" data-panel="processes" aria-pressed="false">03 · PROCESSES</button>
+ <button type="button" data-panel="logs" aria-pressed="false">04 · LIVE LOGS</button>
+ <button type="button" data-panel="performance" aria-pressed="false">05 · PERFORMANCE</button>
+ <button type="button" data-panel="tasks" aria-pressed="false">06 · TASK LEDGER</button>
+ <button type="button" data-panel="security" aria-pressed="false">07 · SAFETY</button>
+ <button type="button" class="diag-refresh" id="diagRefreshBtn">↻ REFRESH DATA</button>
+</nav>
+<section class="diag-window" id="diagWindow" aria-label="Diagnostic window">
+ <header class="diag-head"><strong id="diagTitle">SYSTEM OVERVIEW</strong><button type="button" id="diagCloseBtn" class="secondary">HIDE</button></header>
+ <div class="diag-content" id="diagContent" aria-live="polite"><div class="diag-empty">Waiting for authenticated diagnostic data…</div></div>
+ <footer class="diag-foot"><span id="diagSource">SOURCE · NOT CONNECTED</span><span id="diagUpdated">NO SNAPSHOT</span></footer>
+</section>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -68,6 +113,49 @@ for(let i=0;i<3;i++){const pin=new THREE.Mesh(new THREE.BoxGeometry(.004,.012,.0
 const glow=new THREE.PointLight(0x7e66ff,0,1.2);glow.position.set(.13,.18,0);bodyGroup.add(glow);
 let open=false,installed=false,elapsed=0,access=false,link="LOCKED";
 const $=id=>document.getElementById(id);
+
+const diagContent=$("diagContent"),diagWindow=$("diagWindow");
+let diagSnapshot=null,activePanel="overview";
+const panelTitles={overview:"SYSTEM OVERVIEW",providers:"MODEL & PROVIDERS",processes:"PROCESS MONITOR",logs:"LIVE EVENT JOURNAL",performance:"PERFORMANCE",tasks:"TASK LEDGER",security:"SAFETY & GOVERNANCE"};
+function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=String(txt);return el}
+function metric(label,value){const card=node("div","diag-card");card.append(node("b","",value??"UNAVAILABLE"),node("span","",label));return card}
+function row(title,detail){const el=node("div","diag-row");el.append(node("b","",title),node("small","",detail??""));return el}
+function renderDiagnosticPanel(){
+ diagContent.replaceChildren();
+ if(!diagSnapshot){diagContent.append(node("div","diag-empty","No authenticated snapshot received. Unlock the Pilot Console and refresh."));return}
+ const s=diagSnapshot.summary||{},p=s.process||{},m=s.memory||{},r=s.requests||{},ledger=s.task_ledger||{};
+ if(activePanel==="overview"){
+  const g=node("div","diag-grid");
+  g.append(metric("PILOT API",s.status||"UNAVAILABLE"),metric("PROCESS UPTIME",p.uptime_seconds==null?"UNAVAILABLE":p.uptime_seconds+" s"),metric("ACTIVE REQUESTS",r.requests_active??"UNAVAILABLE"),metric("REQUESTS TOTAL",r.requests_total??"UNAVAILABLE"),metric("RETAINED TASKS",ledger.retained??"UNAVAILABLE"),metric("EVENTS BUFFERED",s.diagnostics?.event_buffer??"UNAVAILABLE"));
+  diagContent.append(g,row("RUNTIME",p.node+" · "+p.platform),row("DATA SOURCE",s.diagnostics?.source||"UNAVAILABLE"),row("OBSERVED",s.observed_at||"UNAVAILABLE"));
+ }else if(activePanel==="providers"){
+  const h=diagSnapshot.health||{},o=diagSnapshot.ollama||{};
+  diagContent.append(row("AI HORDE ROUTE",h.horde_route||"UNAVAILABLE"),row("OLLAMA ROUTE",o.status||h.ollama_route||"UNAVAILABLE"),row("OLLAMA MODELS",(o.models||[]).map(x=>x.name||x.model).join(", ")||"NOT REPORTED"),row("MODEL IDENTITY","Verified only when a real response returns matching provider/model metadata."),row("PROVIDER AVAILABILITY","CONFIGURED is not the same as LIVE. Run a test to confirm inference."));
+ }else if(activePanel==="processes"){
+  diagContent.append(row("NODE PROCESS","PID "+(p.pid??"UNAVAILABLE")+" · "+(p.node||"UNAVAILABLE")),row("UPTIME",p.uptime_seconds==null?"UNAVAILABLE":p.uptime_seconds+" seconds"),row("ACTIVE REQUESTS",r.requests_active??"UNAVAILABLE"),row("TOTAL REQUESTS",r.requests_total??"UNAVAILABLE"),row("TASK HANDLER","Synchronous request execution; no durable worker queue."),row("PROCESS ISOLATION","This Pilot service is separate from the production TRAMPILLERA web service."));
+ }else if(activePanel==="logs"){
+  const items=diagSnapshot.events||[];
+  if(!items.length)diagContent.append(node("div","diag-empty","No application diagnostic events recorded yet."));
+  for(const e of items){const detail=JSON.stringify(e.details||{});diagContent.append(row((e.level||"INFO")+" · "+(e.component||"SYSTEM")+" · "+(e.event||"EVENT"),(e.timestamp||"")+" · "+detail.slice(0,420)))}
+ }else if(activePanel==="performance"){
+  const mb=n=>n==null?"UNAVAILABLE":(n/1048576).toFixed(1)+" MB";
+  const g=node("div","diag-grid");g.append(metric("RSS",mb(m.rss_bytes)),metric("HEAP USED",mb(m.heap_used_bytes)),metric("HEAP TOTAL",mb(m.heap_total_bytes)),metric("EXTERNAL",mb(m.external_bytes)),metric("HTTP 4XX",r.responses_4xx??"UNAVAILABLE"),metric("HTTP 5XX",r.responses_5xx??"UNAVAILABLE"));diagContent.append(g,row("LATENCY","Per-task duration is shown in the event journal. No synthetic latency is generated."),row("HOST CPU","UNAVAILABLE · not exposed by this application endpoint."));
+ }else if(activePanel==="tasks"){
+  const items=diagSnapshot.tasks||[];
+  if(!items.length)diagContent.append(node("div","diag-empty","No task records in the current process memory."));
+  for(const t of items)diagContent.append(row((t.status||"UNKNOWN")+" · "+(t.title||"Untitled"),[t.task_type,t.provider,t.model,t.duration_ms==null?"":t.duration_ms+" ms",t.verification_status].filter(Boolean).join(" · ")));
+  diagContent.append(row("RETENTION",ledger.retained+" of "+ledger.limit+" · "+(ledger.storage||"UNKNOWN")));
+ }else if(activePanel==="security"){
+  diagContent.append(row("EXECUTION MODE","SIMULATION_ONLY"),row("INPUT CLASSIFICATION","PUBLIC DATA ONLY"),row("EXTERNAL SIDE EFFECTS","DISABLED"),row("HUMAN APPROVAL","REQUIRED"),row("AUTHENTICATION","Bearer token stays in Pilot Console tab memory; it is not passed to this 3D frame."),row("LIMITATIONS","No durable queue; no platform-level raw logs in browser; no host CPU metrics."));
+ }
+ $("diagSource").textContent="SOURCE · "+(s.diagnostics?.source||"WAITING");
+ $("diagUpdated").textContent=diagSnapshot.received_at||"NO SNAPSHOT";
+}
+function openPanel(name){activePanel=panelTitles[name]?name:"overview";diagWindow.hidden=false;$("diagTitle").textContent=panelTitles[activePanel];document.querySelectorAll(".diag-dock [data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===activePanel)));renderDiagnosticPanel()}
+document.querySelectorAll(".diag-dock [data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));
+$("diagCloseBtn").addEventListener("click",()=>{diagWindow.hidden=true});
+$("diagRefreshBtn").addEventListener("click",()=>send("DIAGNOSTICS_REFRESH"));
+
 const send=(type,extra={})=>parent.postMessage({source:"TRAMPILLERA_VIRTUAL_STATION",type,...extra},location.origin);
 function renderState(){ $("bayBtn").textContent=open?"CLOSE HARDWARE BAY":"OPEN HARDWARE BAY";$("insertBtn").disabled=!open||installed;$("removeBtn").disabled=!installed;$("coreState").textContent=installed?"OLLAMA CORE INSTALLED":"CORE NOT INSTALLED";$("linkState").textContent="OLLAMA · "+link;$("linkState").style.color=link==="CONNECTED"?"var(--green)":link==="LOCKED"?"var(--muted)":"var(--amber)"}
 $("bayBtn").addEventListener("click",()=>{open=!open;renderState()});
@@ -75,7 +163,8 @@ $("insertBtn").addEventListener("click",()=>{if(!open)return;installed=true;cart
 $("removeBtn").addEventListener("click",()=>{installed=false;cartridge.visible=false;glow.intensity=0;link=access?"NOT VERIFIED":"LOCKED";renderState();send("CORE_REMOVED")});
 $("resetBtn").addEventListener("click",()=>{if(controls){camera.position.set(.9,.62,1.65);controls.target.set(0,.27,0);controls.update()}});
 window.addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==parent)return;const d=event.data||{};if(d.source!=="TRAMPILLERA_JARVISER_PILOT")return;
- if(d.type==="PILOT_ACCESS"){access=Boolean(d.unlocked);if(!access)link="LOCKED";renderState()}
+ if(d.type==="DIAGNOSTICS_SNAPSHOT"){diagSnapshot=d.payload||null;renderDiagnosticPanel()}
+ if(d.type==="PILOT_ACCESS"){access=Boolean(d.unlocked);if(!access){link="LOCKED";diagSnapshot=null;renderDiagnosticPanel()}renderState()}
  if(d.type==="OLLAMA_STATUS"){link=d.status||"NOT VERIFIED";renderState()}
 });
 renderState();send("STATION_READY");
