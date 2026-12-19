@@ -110,3 +110,4 @@ $('management-password').addEventListener('keydown',event=>{if(event.key==='Ente
 $('management-signout').addEventListener('click',async()=>{try{await authRequest('/api/auth/logout',{method:'POST',body:'{}'});authMessage('Signed out.');await refreshManagementSession()}catch(error){authMessage(error.message,true)}});
 refreshManagementSession();
 </script>
+</body></html>
