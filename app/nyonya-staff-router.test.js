@@ -159,3 +159,18 @@ test("NYONYA admin provisioning UI uses existing authenticated APIs and does not
   assert.match(html, /No branch, employee or assignment has been created automatically/);
   assert.match(html, /temporary password/i);
 });
+
+
+test("NYONYA Academy page exists, closes correctly and links to the live restaurant workspaces", () => {
+  const html = readFileSync(new URL("./public/nyonya/academy/index.html", import.meta.url), "utf8");
+  assert.match(html, /<title>NYONYA Academy/);
+  assert.match(html, /\/nyonya\/restaurant\/tablet\//);
+  assert.match(html, /\/nyonya\/restaurant\/admin\//);
+  assert.match(html, /\/nyonya\/restaurant\/management\//);
+  assert.match(html, /LMS database persistence are not implemented/);
+  assert.match(html, /<\/body>\s*<\/html>\s*$/i);
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+    .map((match) => match[1]).filter((script) => script.trim());
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new vm.Script(scripts[0], { filename: "nyonya-academy-inline" }));
+});
