@@ -119,6 +119,55 @@ input,select,textarea{max-width:100%;min-width:0}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* NYAM-NYAM 0.4 visual system: photo-first, accessible themes, multilingual shell */
+:root{color-scheme:light;--bg:#f7f0df;--paper:#fffaf0;--ink:#263a2b;--muted:#71806d;--line:#e3d9c3;--green:#315b3e;--green2:#47734d;--gold:#eab84e;--coral:#d96d56;--red:#b94e42;--blue:#557b83;--shadow:0 12px 34px #45371a12}
+html[data-theme="dark"]{color-scheme:dark;--bg:#111b18;--paper:#1b2924;--ink:#edf3e8;--muted:#aab9a9;--line:#34463c;--green:#9bc99d;--green2:#70a77a;--gold:#e9bd62;--coral:#f08c72;--red:#ef8b80;--blue:#91bac1;--shadow:0 12px 34px #0008}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .header{background:#17231fed;border-color:var(--line)}
+html[data-theme="dark"] .topline{background:#0a1210;color:#e8efdf}
+html[data-theme="dark"] .card,html[data-theme="dark"] .role,html[data-theme="dark"] .pill,html[data-theme="dark"] .filters button,html[data-theme="dark"] .searchbar input,html[data-theme="dark"] .field,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .nav button.active,html[data-theme="dark"] .tab.active{background:#294237;color:#e9f5e8}
+html[data-theme="dark"] .food-art{background:linear-gradient(135deg,#344a3b,#4c6551)}
+html[data-theme="dark"] .tag{background:#294237;color:#c8e5c7}
+html[data-theme="dark"] .callout{background:#2b3022;color:var(--ink)}
+html[data-theme="dark"] .mapmock{background-color:#263b33;background-image:linear-gradient(35deg,transparent 46%,#ffffff18 47%,#ffffff18 49%,transparent 50%),linear-gradient(120deg,transparent 46%,#ffffff18 47%,#ffffff18 49%,transparent 50%),linear-gradient(90deg,#506c5a 1px,transparent 1px),linear-gradient(#506c5a 1px,transparent 1px)}
+html[data-theme="dark"] .prototype-flag{background:#3a3020;color:#f1d18b;border-color:#6c5730}
+html[data-theme="dark"] .mode{background:#345c46;color:#fff}
+html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
+.header-select,.theme-toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 10px;font-size:10px;font-weight:800;min-height:36px}
+.head-actions{flex-wrap:wrap}
+.hero{display:flex;align-items:center;min-height:340px;padding:clamp(24px,4vw,48px);background:#1d392b;position:relative;isolation:isolate}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,21,.93) 0%,rgba(17,46,30,.82) 45%,rgba(17,46,30,.24) 100%);z-index:-1}
+.hero-copy{max-width:700px;position:relative}
+.hero:after{content:none}
+.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.photo-ribbon figure{margin:0;position:relative;height:145px;border-radius:16px;overflow:hidden;background:#263a2b}
+.photo-ribbon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.photo-ribbon figure:hover img{transform:scale(1.04)}
+.photo-ribbon figcaption{position:absolute;inset:auto 0 0;padding:20px 12px 10px;background:linear-gradient(transparent,#000a);color:white;font-size:9px;letter-spacing:.14em;font-weight:850}
+.mobile-dock{display:none}
+@media(max-width:700px){
+ .head-actions .prototype-flag{display:none}
+ .head-actions{gap:4px}
+ .header-select,.theme-toggle{padding:7px 8px;min-height:34px;font-size:9px}
+ .photo-ribbon{gap:7px;margin:10px 0 18px}
+ .photo-ribbon figure{height:95px;border-radius:11px}
+ .photo-ribbon figcaption{font-size:7px;padding:15px 6px 6px;letter-spacing:.06em}
+ .hero{min-height:310px}
+ .hero:before{background:linear-gradient(90deg,rgba(12,31,21,.91),rgba(17,46,30,.48))}
+ body{padding-bottom:68px}
+ .mobile-dock{display:flex;position:fixed;z-index:70;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;padding:7px 5px;background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 30px #0003;backdrop-filter:blur(18px)}
+ .mobile-dock button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1;padding:3px;border-radius:10px}
+ .mobile-dock button span{font-size:18px;line-height:1.1}
+ .mobile-dock button small{font-size:8px;font-weight:800;white-space:nowrap}
+ .mobile-dock button.active{background:#e8efdf;color:var(--green)}
+ html[data-theme="dark"] .mobile-dock button.active{background:#294237;color:#e9f5e8}
+ .toast{bottom:86px}
+}
+@media(max-width:390px){.brand{min-width:105px}.brand small{display:none}.brand strong{font-size:12px}.head-actions{margin-left:auto}.photo-ribbon figure{height:82px}}
+
 </style>
 </head>
 <body>
@@ -127,13 +176,21 @@ input,select,textarea{max-width:100%;min-width:0}
 <header class="header"><div class="head">
 <a class="brand" href="./"><span class="logo">🥭</span><span><strong>NYAM-NYAM</strong><small>DISCOVER · SERVE · OPERATE</small></span></a>
 <nav class="nav" aria-label="Main navigation">
-<button class="active" data-view="discover">Discover</button><button data-view="menu">Food & Menu</button><button data-view="map">Food Map</button><button data-view="orders">Orders</button><button data-view="kitchen">Kitchen</button><button data-view="people">People & Academy</button><button data-view="insights">Insights</button><button data-view="ai">AI Desk</button>
+<button class="active" data-view="discover" data-i18n="navDiscover">Discover</button><button data-view="menu" data-i18n="navFood">Food & Menu</button><button data-view="map" data-i18n="navMap">Food Map</button><button data-view="orders" data-i18n="navOrders">Orders</button><button data-view="kitchen" data-i18n="navKitchen">Kitchen</button><button data-view="people" data-i18n="navPeople">People & Academy</button><button data-view="insights" data-i18n="navInsights">Insights</button><button data-view="ai" data-i18n="navAI">AI Desk</button>
 </nav>
-<div class="head-actions"><span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
+<div class="head-actions">
+<select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
+<button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
+<span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
 </div></header>
 <main>
 <section class="view active" id="discover">
-<div class="hero"><div class="eyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p>Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map">Find food nearby</button></div></div>
+<div class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=88" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
+<div class="photo-ribbon" aria-label="Food and dining photography">
+<figure><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=82" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
+</div>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
 <div class="grid four">
 <div class="card stat"><div><strong id="statOrders">18</strong><small>Demo orders today</small></div><span>🧾</span></div>
@@ -265,6 +322,42 @@ nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.getElementById('switchMode').addEventListener('click',()=>{guest=!guest;document.getElementById('switchMode').textContent=guest?'Guest view':'Team workspace';say(guest?'Guest discovery preview selected':'Team operations preview selected');show(guest?'discover':'orders')});
+
+/* Accessible persistent theme + core interface localization */
+const themeToggle=document.getElementById('themeToggle');
+function applyTheme(theme){
+ const next=theme==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ themeToggle.textContent=next==='dark'?'☀ Day':'☾ Night';
+ themeToggle.setAttribute('aria-label',next==='dark'?'Switch to day mode':'Switch to night mode');
+ try{localStorage.setItem('nyam-theme',next)}catch(_){}
+}
+themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let savedTheme='light';try{savedTheme=localStorage.getItem('nyam-theme')||'light'}catch(_){}
+applyTheme(savedTheme);
+const translations={
+ en:{navDiscover:'Discover',navFood:'Food & Menu',navMap:'Food Map',navOrders:'Orders',navKitchen:'Kitchen',navPeople:'People & Academy',navInsights:'Insights',navAI:'AI Desk',heroEyebrow:'Auntie knows where the good food is',heroDescription:'Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.',findNearby:'Find food nearby'},
+ ru:{navDiscover:'Открытия',navFood:'Еда и меню',navMap:'Карта еды',navOrders:'Заказы',navKitchen:'Кухня',navPeople:'Команда и обучение',navInsights:'Аналитика',navAI:'AI-помощник',heroEyebrow:'Тётушка знает, где вкусно',heroDescription:'Откройте вкусы Юго-Восточной Азии и познакомьтесь с продуманной системой ресторанного сервиса.',findNearby:'Еда рядом'},
+ ms:{navDiscover:'Terokai',navFood:'Makanan & Menu',navMap:'Peta Makanan',navOrders:'Pesanan',navKitchen:'Dapur',navPeople:'Pasukan & Akademi',navInsights:'Analitik',navAI:'Meja AI',heroEyebrow:'Auntie tahu di mana makanan sedap',heroDescription:'Terokai rasa Asia Tenggara dan pengalaman perkhidmatan restoran yang tersusun.',findNearby:'Cari makanan berdekatan'},
+ zh:{navDiscover:'探索',navFood:'美食与菜单',navMap:'美食地图',navOrders:'订单',navKitchen:'厨房',navPeople:'团队与学院',navInsights:'数据分析',navAI:'AI 助手',heroEyebrow:'阿姨知道哪里有好吃的',heroDescription:'探索东南亚风味，体验精心设计的餐厅服务流程。',findNearby:'查找附近美食'},
+ pl:{navDiscover:'Odkrywaj',navFood:'Jedzenie i menu',navMap:'Mapa smaków',navOrders:'Zamówienia',navKitchen:'Kuchnia',navPeople:'Zespół i akademia',navInsights:'Analizy',navAI:'Panel AI',heroEyebrow:'Ciocia wie, gdzie dobrze zjeść',heroDescription:'Odkrywaj smaki Azji Południowo-Wschodniej i poznaj przemyślany system obsługi restauracji.',findNearby:'Znajdź jedzenie w pobliżu'},
+ uk:{navDiscover:'Відкриття',navFood:'Їжа та меню',navMap:'Мапа їжі',navOrders:'Замовлення',navKitchen:'Кухня',navPeople:'Команда й академія',navInsights:'Аналітика',navAI:'AI-панель',heroEyebrow:'Тітонька знає, де смачно',heroDescription:'Відкривайте смаки Південно-Східної Азії та знайомтеся з продуманою системою ресторанного сервісу.',findNearby:'Знайти їжу поруч'},
+ fr:{navDiscover:'Découvrir',navFood:'Cuisine & menu',navMap:'Carte gourmande',navOrders:'Commandes',navKitchen:'Cuisine',navPeople:'Équipe & académie',navInsights:'Analyses',navAI:'Espace IA',heroEyebrow:'Tata sait où trouver les bons plats',heroDescription:'Découvrez les saveurs de l’Asie du Sud-Est et une organisation de service pensée avec soin.',findNearby:'Trouver à proximité'},
+ de:{navDiscover:'Entdecken',navFood:'Essen & Menü',navMap:'Genusskarte',navOrders:'Bestellungen',navKitchen:'Küche',navPeople:'Team & Akademie',navInsights:'Einblicke',navAI:'KI-Bereich',heroEyebrow:'Tante weiß, wo es gut schmeckt',heroDescription:'Entdecken Sie die Aromen Südostasiens und ein durchdachtes Restaurant-Servicekonzept.',findNearby:'Essen in der Nähe'},
+ th:{navDiscover:'ค้นพบ',navFood:'อาหารและเมนู',navMap:'แผนที่อาหาร',navOrders:'คำสั่งซื้อ',navKitchen:'ครัว',navPeople:'ทีมงานและสถาบัน',navInsights:'ข้อมูลเชิงลึก',navAI:'AI Desk',heroEyebrow:'อันตี้รู้ว่าของอร่อยอยู่ที่ไหน',heroDescription:'ค้นพบรสชาติเอเชียตะวันออกเฉียงใต้และระบบบริการร้านอาหารที่ใส่ใจทุกรายละเอียด',findNearby:'ค้นหาอาหารใกล้ฉัน'},
+ vi:{navDiscover:'Khám phá',navFood:'Món ăn & thực đơn',navMap:'Bản đồ ẩm thực',navOrders:'Đơn hàng',navKitchen:'Bếp',navPeople:'Đội ngũ & học viện',navInsights:'Phân tích',navAI:'Trợ lý AI',heroEyebrow:'Auntie biết nơi có món ngon',heroDescription:'Khám phá hương vị Đông Nam Á và trải nghiệm quy trình phục vụ nhà hàng được thiết kế chu đáo.',findNearby:'Tìm món ăn gần đây'}
+};
+const languageSelect=document.getElementById('languageSelect');
+function applyLanguage(lang){
+ const chosen=translations[lang]?lang:'en',dict=translations[chosen];
+ document.documentElement.lang=chosen;languageSelect.value=chosen;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});
+ try{localStorage.setItem('nyam-language',chosen)}catch(_){}
+}
+languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
+let savedLanguage='en';try{savedLanguage=localStorage.getItem('nyam-language')||'en'}catch(_){}
+applyLanguage(savedLanguage);
+
 const search=document.getElementById('foodSearch'),cards=[...document.querySelectorAll('#foodResults article')];let filter='all';
 function filterFood(){const q=search.value.toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!((filter==='all'||c.dataset.category===filter)&&((c.dataset.search+' '+c.innerText).toLowerCase().includes(q)))))}
 search.addEventListener('input',filterFood);document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';filterFood()});
