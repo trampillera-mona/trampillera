@@ -158,7 +158,6 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_region_date_idx ON nyonya_regional_feed_items(region,published_at DESC)");
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_public_idx ON nyonya_regional_feed_items(region,publication_status,verification_status,published_at DESC)");
     await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
-    await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
   }
   async function sync(){
     if(busy)return {state:"BUSY"};
@@ -225,7 +224,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       if(region){values.push(region);clauses.push("region=$"+values.length);}
       if(category){values.push(category);clauses.push("category=$"+values.length);}
       if(q){values.push("%"+q.replace(/[\\%_]/g,"\\$&")+"%");clauses.push("(title ILIKE $"+values.length+" OR summary ILIKE $"+values.length+" OR source_name ILIKE $"+values.length+")");}
-      if(req.query.cursor&&/^\\d+$/.test(String(req.query.cursor))){values.push(String(req.query.cursor));clauses.push("id < $"+values.length);}
+      if(req.query.cursor&&/^\d+$/.test(String(req.query.cursor))){values.push(String(req.query.cursor));clauses.push("id < $"+values.length);}
       const where=clauses.length?"WHERE "+clauses.join(" AND "):"";
       values.push(limit+1);
       const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items "+where+" ORDER BY id DESC LIMIT $"+values.length;
@@ -239,7 +238,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
   router.get("/items",readPage);
   router.get("/item/:id",async(req,res)=>{
     if(!publicPreview())return res.status(403).json({error:"Regional preview is disabled."});
-    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    if(!/^\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
     try{
       await ensureTable();
       const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items WHERE id=$1 LIMIT 1";
@@ -274,7 +273,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     }catch(error){res.status(503).json({error:"Editorial queue unavailable.",detail:error.message});}
   });
   router.post("/item/:id/approve",requireAdmin,async(req,res)=>{
-    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    if(!/^\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
     if(req.body?.contentRightsApproved!==true)return res.status(400).json({error:"Explicit content-rights approval is required before publication."});
     const actor=String(req.session?.actor||"admin").slice(0,120);
     const client=await pool.connect();
@@ -294,7 +293,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     finally{client.release();}
   });
   router.post("/item/:id/reject",requireAdmin,async(req,res)=>{
-    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    if(!/^\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
     const actor=String(req.session?.actor||"admin").slice(0,120),reason=String(req.body?.reason||"").trim().slice(0,500);
     if(reason.length<4)return res.status(400).json({error:"A short editorial rejection reason is required."});
     const r=await pool.query("UPDATE nyonya_regional_feed_items SET publication_status='REJECTED',reviewed_at=NOW(),reviewed_by=$2,last_seen_at=NOW() WHERE id=$1 AND publication_status='DRAFT' RETURNING id,title,region,publication_status,reviewed_at,reviewed_by",[req.params.id,actor]);
