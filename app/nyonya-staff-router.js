@@ -20,7 +20,7 @@ const ROLE_PERMISSIONS = Object.freeze({
 
 const clean = (value, max = 160) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
-const validId = (value) => /^[1-9][0-9]{0,17}$/.test(String(value ?? ""));
+const validId = (value) => /^[1-9][0-9]{0,18}$/.test(String(value ?? ""));
 const asyncRoute = (handler) => (req, res, next) =>
   Promise.resolve(handler(req, res, next)).catch(next);
 
