@@ -36,6 +36,7 @@ import { createNyonyaStaffRouter } from "./nyonya-staff-router.js";
 import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
 import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
+import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -2508,6 +2509,8 @@ app.get("/control/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control
 app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/jarviser-sources.html")));
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
+const nyonyaRegionalFeeds = createNyonyaRegionalFeedRouter({ express, pool });
+app.use("/api/nyonya/feeds", nyonyaRegionalFeeds.router);
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/nyonya/staff", createNyonyaStaffRouter({ express, pool, requireEmployee, requireAdmin }));
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
@@ -2530,7 +2533,8 @@ utcChControl.start();
 const server=app.listen(PORT,"0.0.0.0",()=>console.log(`TRAMPILLERA UNIFIED COMPLETE listening on ${PORT}`));
 cameraGateway.start();
 liveCameraAggregator.start();
-server.on("close", () => liveCameraAggregator.stop());
+nyonyaRegionalFeeds.start().catch(error=>console.error("[NYONYA_RSS_START_ERROR]",error.message));
+server.on("close", () => { liveCameraAggregator.stop(); nyonyaRegionalFeeds.stop(); });
 
 // Best-effort feed refresh while the Render web process is awake; no paid cron service required.
 let newsroomFeedChild=null;
