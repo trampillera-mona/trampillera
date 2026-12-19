@@ -141,24 +141,27 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
   }));
 
   router.post("/station/select", requireEmployee, asyncRoute(async (req, res) => {
-    const assignmentId = clean(String(req.body?.assignmentId ?? ""), 18);
+    const assignmentId = clean(String(req.body?.assignmentId ?? ""), 19);
     if (!validId(assignmentId)) {
       return res.status(400).json({ error: "A valid station assignment is required." });
     }
 
-    const assignment = await resolveActiveAssignment(pool, req.session.employeeId, assignmentId);
+    const assignment = await withTransaction(pool, async (client) => {
+      const active = await resolveActiveAssignment(client, req.session.employeeId, assignmentId);
+      if (!active) return null;
+      await writeAudit(client, {
+        actorType: "EMPLOYEE",
+        actorKey: req.session.employeeId,
+        branchId: active.branch_id,
+        stationId: active.station_id,
+        action: "STAFF_STATION_SELECTED",
+        details: { roleKey: active.role_key }
+      });
+      return active;
+    });
     if (!assignment) {
       return res.status(403).json({ error: "This branch/station assignment is not active for your account." });
     }
-
-    await writeAudit(pool, {
-      actorType: "EMPLOYEE",
-      actorKey: req.session.employeeId,
-      branchId: assignment.branch_id,
-      stationId: assignment.station_id,
-      action: "STAFF_STATION_SELECTED",
-      details: { roleKey: assignment.role_key }
-    });
 
     req.session.nyonyaStaff = {
       assignmentId: String(assignment.id),
@@ -220,14 +223,16 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
   router.post("/station/clear", requireEmployee, asyncRoute(async (req, res) => {
     const selected = req.session.nyonyaStaff;
     if (selected?.assignmentId) {
-      const assignment = await resolveActiveAssignment(pool, req.session.employeeId, selected.assignmentId);
-      await writeAudit(pool, {
-        actorType: "EMPLOYEE",
-        actorKey: req.session.employeeId,
-        branchId: assignment?.branch_id ?? selected.branchId ?? null,
-        stationId: assignment?.station_id ?? selected.stationId ?? null,
-        action: "STAFF_STATION_CLEARED",
-        details: {}
+      await withTransaction(pool, async (client) => {
+        const assignment = await resolveActiveAssignment(client, req.session.employeeId, selected.assignmentId);
+        await writeAudit(client, {
+          actorType: "EMPLOYEE",
+          actorKey: req.session.employeeId,
+          branchId: assignment?.branch_id ?? selected.branchId ?? null,
+          stationId: assignment?.station_id ?? selected.stationId ?? null,
+          action: "STAFF_STATION_CLEARED",
+          details: {}
+        });
       });
     }
     delete req.session.nyonyaStaff;
