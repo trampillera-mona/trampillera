@@ -21,12 +21,12 @@ test("Eurostat JSON-stat values are flattened with geography and period dimensio
 
 test("Eurostat adapter restricts geography and records dataset provenance",async()=>{
  let requested;
- const result=await fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{RS:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
+ const result=await fetchEurostatHousePriceIndex({geo:"LU",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{RS:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
  assert.match(requested,/prc_hpi_q/);
  assert.match(requested,/geo=RS/);
  assert.equal(result.dataset,"prc_hpi_q");
  assert.equal(result.rows[0].value,108.2);
- await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"ZZ",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
+ await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"ZZ",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);\n await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
 });
 
 test("OSM bounding boxes are finite, ordered and bounded",()=>{
@@ -38,7 +38,7 @@ test("OSM bounding boxes are finite, ordered and bounded",()=>{
 
 test("OSM adapter issues a fixed amenity query and retains attribution",async()=>{
  let body="";
- const result=await fetchOsmContext({bbox:[42,20,43,21],fetchImpl:async(_url,options)=>{body=String(options.body);return{ok:true,json:async()=>({elements:[{type:"node",id:12,lat:42.5,lon:20.5,tags:{amenity:"school",name:"Example School"}}]})}}});
+ const result=await fetchOsmContext({bbox:[42,20,43,21],fetchImpl:async(_url,options)=>{body=String(options.body);return{ok:true,text:async()=>JSON.stringify({elements:[{type:"node",id:12,lat:42.5,lon:20.5,tags:{amenity:"school",name:"Example School"}}]})}}});
  assert.match(body,/amenity/);
  assert.match(body,/public_transport/);
  assert.equal(result.features[0].name,"Example School");
