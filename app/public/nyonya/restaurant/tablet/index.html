@@ -1,3 +1,171 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073c2e"><title>NYONYA · Staff Tablet Preview</title><style>
-:root{font-family:system-ui,sans-serif;--bg:#071d17;--panel:#0d3025;--line:#c4a66a66;--ink:#fff8e8;--gold:#e2c17e;--muted:#c3cdbd}*{box-sizing:border-box}body{--page-backdrop:url('/nyonya/restaurant/assets/peranakan-courtyard.avif');position:relative}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,rgba(5,25,18,.78),rgba(5,25,18,.90)),var(--page-backdrop) center 42%/cover no-repeat;opacity:.44}body>*{position:relative;z-index:1}body{margin:0;background:var(--bg);color:var(--ink)}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background-color:#071d17;background-image:linear-gradient(90deg,rgba(5,25,18,.22),rgba(5,25,18,.08)),var(--page-backdrop);background-size:cover;background-position:center 42%;background-repeat:no-repeat}header b{letter-spacing:.15em}header small{display:block;color:var(--muted);font-size:10px}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.notice{margin:20px 0;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:130px}.tile h2{font-size:17px;margin:0 0 8px}.tile p{color:var(--muted);font-size:12px}button{border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:var(--panel);color:var(--ink);font-size:14px;min-height:50px}a{color:var(--gold)}.status{display:flex;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid var(--line);font-size:12px}.tag{color:var(--gold)}@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
-</style></head><body><header><div><b>NYONYA · STAFF TABLET</b><small>EMERALD & GOLD · TOUCH WORKSPACE</small></div><a href="/nyonya/restaurant/">← Guest workspace</a></header><main class="wrap"><div class="notice"><b>TABLET MODE PREVIEW.</b> QR/NFC table binding, staff authentication, POS and Kitchen Display System are not connected. No real order or table session is created.</div><section class="grid"><article class="tile"><h2>01 · Table session</h2><p>Bind a table number after staff authentication and verified QR/NFC integration.</p><label for="table">Table number</label><input id="table" inputmode="numeric" placeholder="Table #" style="display:block;margin-top:12px;width:100%;padding:14px;border-radius:10px;border:1px solid #c4a66a66;background:#071d17;color:white"><div id="binding" class="notice">No table is currently bound.</div></article><article class="tile"><h2>02 · Menu availability</h2><p>86'ing and prep-time controls will be connected to the branch menu service.</p><span class="tag">Not connected</span></article><article class="tile"><h2>03 · Kitchen tickets</h2><p>Incoming orders and ticket progress from KDS.</p><span class="tag">Preview only</span></article><article class="tile"><h2>04 · Reservations</h2><p>Floor-plan and time-slot management for authorised hosts.</p><span class="tag">Not connected</span></article><article class="tile"><h2>05 · Guest care</h2><p>Dietary notes, allergen escalation and service requests.</p><span class="tag">Manual workflow</span></article><article class="tile"><h2>06 · Branch health</h2><p>POS, printer, network and service availability checks.</p><span class="tag">No telemetry</span></article></section></main><script>document.getElementById('table').addEventListener('change',e=>{const v=e.target.value.trim();document.getElementById('binding').textContent=v?'Table '+v+' entered locally for preview only. No live session was created.':'No table is currently bound.'})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251d">
+<meta name="robots" content="noindex,nofollow">
+<title>NYONYA Staff Workspace</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;--bg:#0b1712;--panel:#13251c;--panel2:#1b3327;--line:#c4a66a55;--ink:#f5f0e3;--muted:#bdc7b9;--gold:#d8b978;--gold2:#f0dcae;--green:#8fc2a0;--amber:#e6b46b;--red:#df8f80;--shadow:0 22px 60px #0006}
+:root[data-theme="day"]{color-scheme:light;--bg:#f1efe6;--panel:#fffaf0;--panel2:#e8eddf;--line:#82907866;--ink:#24372b;--muted:#68766a;--gold:#92703a;--gold2:#715326;--green:#34785c;--amber:#9c651c;--red:#a64e3e;--shadow:0 18px 44px #273a2918}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh}button,input{font:inherit}button{cursor:pointer}.top{border-bottom:1px solid var(--line);background:var(--panel)}.top-inner{max-width:1240px;margin:auto;padding:0 18px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px}.seal{width:39px;height:39px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font:24px Georgia,serif;background:var(--panel2)}.brand strong{display:block;letter-spacing:.17em;font-size:13px}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.13em}.top-right{display:flex;gap:8px;align-items:center}.chip,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:10px}.chip{font:9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.btn.primary{background:var(--gold);border-color:var(--gold);color:#1b291e;font-weight:850}.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1240px;margin:auto;padding:24px 18px 55px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:clamp(30px,5vw,50px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:10px 0 12px}h2{font:27px Georgia,serif;margin:8px 0}h3{font-size:14px;margin:0 0 7px}.muted{color:var(--muted)}.intro{font-size:12px;line-height:1.75;color:var(--muted);max-width:720px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.auth-layout{min-height:calc(100vh - 120px);display:grid;grid-template-columns:1fr minmax(300px,430px);gap:28px;align-items:center}.welcome{padding:20px 0}.welcome h1{max-width:660px}.welcome .courtyard{margin-top:25px;max-width:640px;min-height:190px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(90deg,#07180fdd,#07180f55),url('/nyonya/restaurant/assets/peranakan-courtyard.avif') center/cover}.welcome .courtyard div{padding:24px;max-width:440px;color:#fff5dc}.welcome .courtyard b{font:25px Georgia,serif}.welcome .courtyard p{font-size:11px;line-height:1.7;color:#eee4cc;margin:8px 0 0}.auth-card{padding:24px}.auth-card h2{font-size:24px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:10px;color:var(--muted)}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}.wide{width:100%;padding:13px 16px}.hint{font-size:10px;line-height:1.65;color:var(--muted);margin:12px 0 0}.alert{display:none;margin:12px 0;padding:11px 13px;border-radius:10px;background:color-mix(in srgb,var(--red) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));font-size:11px;line-height:1.6}.alert.show{display:block}.success{border-color:color-mix(in srgb,var(--green) 50%,var(--line));background:color-mix(in srgb,var(--green) 10%,var(--panel))}.screen{display:none}.screen.active{display:block}.workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 20px}.workspace-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.status{font:9px ui-monospace,monospace;letter-spacing:.1em;border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:var(--muted)}.status.live{color:var(--green);border-color:color-mix(in srgb,var(--green) 50%,var(--line))}.status.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}.assignment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.assignment{padding:18px;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:15px;min-height:150px;display:flex;flex-direction:column;gap:10px}.assignment:hover,.assignment:focus-visible{border-color:var(--gold);outline:none}.assignment b{font:21px Georgia,serif}.assignment small{font-size:10px;color:var(--muted)}.assignment span:last-child{margin-top:auto;color:var(--gold);font-size:10px}.no-assignment{padding:22px;margin-top:18px}.no-assignment p{font-size:11px;color:var(--muted);line-height:1.7}.workspace-grid{display:grid;grid-template-columns:1fr 330px;gap:14px}.main-work{padding:20px}.side-work{padding:18px}.empty-queue{border:1px dashed var(--line);border-radius:14px;padding:30px 18px;text-align:center;margin-top:16px}.empty-queue .symbol{font-size:32px;color:var(--gold)}.empty-queue p{font-size:11px;color:var(--muted);line-height:1.75;max-width:520px;margin:9px auto 0}.side-list{display:grid;gap:9px;margin-top:15px}.side-item{border-top:1px solid var(--line);padding-top:10px}.side-item b{display:block;font-size:10px}.side-item small{font-size:9px;color:var(--muted)}.footnote{font-size:9px;color:var(--muted);line-height:1.65;margin-top:15px}.permissions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.permission{font:8px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 6px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;background:var(--panel2);border:1px solid var(--gold);border-radius:99px;padding:10px 16px;font-size:10px;box-shadow:var(--shadow);display:none;max-width:calc(100% - 24px)}.toast.show{display:block}.hidden{display:none!important}
+@media(max-width:850px){.auth-layout{grid-template-columns:1fr;gap:12px;max-width:560px;margin:auto}.welcome .courtyard{min-height:145px}.workspace-grid{grid-template-columns:1fr}.assignment-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.top-inner{padding:0 12px;min-height:60px}.brand strong{font-size:11px}.brand small{font-size:8px}.top-right .chip{display:none}.wrap{padding:18px 12px 40px}.auth-card{padding:19px}.assignment-grid{grid-template-columns:1fr}.workspace-head{display:block}.workspace-head .top-right{margin-top:12px}.main-work,.side-work{padding:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="/nyonya/restaurant/tablet/" aria-label="NYONYA Staff Workspace"><span class="seal">N</span><span><strong>NYONYA</strong><small>STAFF WORKSPACE · MELAKA</small></span></a>
+<div class="top-right"><span class="chip" id="connection">NOT SIGNED IN</span><button class="btn ghost" id="themeBtn" type="button">☼</button><a class="btn ghost" href="/nyonya/restaurant/">Guest</a></div>
+</div></header>
+<main class="wrap">
+<section class="screen active" id="loginScreen">
+<div class="auth-layout">
+<div class="welcome"><div class="eyebrow">Restaurant operations · Staff access</div><h1>One team.<br>Every station connected.</h1><p class="intro">A role-based workspace for the people who welcome guests, prepare dishes, coordinate service and lead each shift. Sign in with your individual employee account to access your assigned branch and station.</p>
+<div class="courtyard"><div><b>Care in every detail.</b><p>Peranakan hospitality is a team effort — from the first welcome to the final handoff.</p></div></div></div>
+<div class="panel auth-card" id="loginCard"><div class="eyebrow">01 / Secure access</div><h2>Team sign in</h2><p class="hint">Use the personal employee account issued by an authorised NYONYA administrator. Guest accounts cannot access this workspace.</p>
+<div class="alert" id="loginAlert" role="alert"></div>
+<form id="loginForm" autocomplete="on">
+<div class="field"><label for="email">Employee email</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required></div>
+<button class="btn primary wide" id="loginButton" type="submit">Sign in securely</button>
+</form>
+<p class="hint">If you do not have an employee account, contact your manager. Do not share passwords or use a shared station login.</p>
+</div>
+<div class="panel auth-card hidden" id="passwordCard"><div class="eyebrow">02 / Account setup</div><h2>Set your personal password</h2><p class="hint">Your account requires a password change before accessing the staff workspace.</p>
+<div class="alert" id="passwordAlert" role="alert"></div>
+<form id="passwordForm">
+<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></div>
+<div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></div>
+<button class="btn primary wide" type="submit">Update password</button>
+</form><p class="hint">Use at least 12 characters. Your password is never displayed in the workspace.</p>
+</div>
+</div>
+</section>
+
+<section class="screen" id="stationScreen">
+<div class="eyebrow">02 / Your work assignment</div><h1>Choose your station.</h1><p class="intro" id="employeeIntro">Your available branch and role assignments are loaded from the secure staff service.</p>
+<div class="alert" id="stationAlert" role="alert"></div>
+<div class="assignment-grid" id="assignmentGrid"></div>
+<div class="panel no-assignment hidden" id="noAssignment"><h3>No station assignment is available yet.</h3><p>Your employee account is recognised, but no active NYONYA branch and station assignment is configured for you. Ask an authorised manager to provision your branch, station and role. Do not use another employee's account.</p></div>
+<div style="margin-top:18px"><button class="btn ghost" id="logoutFromStation" type="button">Sign out</button></div>
+</section>
+
+<section class="screen" id="workspaceScreen">
+<div class="workspace-head"><div><div class="eyebrow">03 / Active station workspace</div><h1 id="workspaceTitle">Staff workspace</h1><div class="muted" id="workspaceSubtitle" style="font-size:11px"></div><div class="workspace-meta"><span class="status live" id="roleStatus">ASSIGNED ROLE</span><span class="status" id="branchStatus">BRANCH</span><span class="status warn">ORDER CORE NOT CONNECTED</span></div></div>
+<div class="top-right"><button class="btn ghost" id="changeStation" type="button">Change station</button><button class="btn" id="logoutButton" type="button">Sign out</button></div></div>
+<div class="workspace-grid">
+<div class="panel main-work"><div class="eyebrow">Station console</div><h2 id="stationHeading">Your station</h2><p class="intro" id="stationDescription"></p>
+<div class="empty-queue"><div class="symbol">◇</div><h3 id="queueTitle">Operational queue is not connected</h3><p id="queueDescription">This stage establishes employee identity, branch scope and station selection. Real orders, kitchen tickets and service actions will only appear after the restaurant core is implemented and verified.</p></div>
+<div class="permissions" id="permissionList"></div>
+</div>
+<aside class="panel side-work"><div class="eyebrow">Shift context</div><h3>Workspace status</h3><div class="side-list">
+<div class="side-item"><b>Employee identity</b><small id="employeeName">Verified employee session</small></div>
+<div class="side-item"><b>Branch</b><small id="branchName">Assigned branch</small></div>
+<div class="side-item"><b>Station</b><small id="stationName">Assigned station</small></div>
+<div class="side-item"><b>Connection</b><small id="apiStatus">Secure API session</small></div>
+<div class="side-item"><b>Order processing</b><small>Not implemented in this release</small></div>
+</div><p class="footnote">No shift clock, order queue, kitchen display, payment or POS operation is active in this release. Do not use this screen to process real guest orders.</p></aside>
+</div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const state={employee:null,assignments:[],selected:null};
+const roleNames={HOST:"Host & Reception",WAITER:"Guest Service / Waiter",KITCHEN:"Kitchen Team",BAR:"Bar & Beverage",EXPO:"Pass / Expo",RUNNER:"Food Runner",SHIFT_MANAGER:"Shift Manager"};
+const stationDescriptions={
+ HOST:"Coordinate arrivals, waitlists and seating after the reservation and floor services are connected.",
+ WAITER:"Manage your assigned section, guest requests and orders after the restaurant order service is enabled.",
+ KITCHEN:"Work from the kitchen production queue, station tickets and food-safety controls when the KDS service is connected.",
+ BAR:"Coordinate beverage tickets, preparation and stock availability when the bar queue is connected.",
+ EXPO:"Verify order completeness, dietary checks and station handoffs when the pass workflow is connected.",
+ RUNNER:"See ready-to-deliver items and confirm table handoff when runner dispatch is connected.",
+ SHIFT_MANAGER:"Review shift readiness, service exceptions and station coverage when operational controls are connected."
+};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function alertBox(id,message,success=false){const el=$(id);el.textContent=message;el.classList.add('show');el.classList.toggle('success',success)}
+function clearAlert(id){$(id).textContent='';$(id).classList.remove('show','success')}
+let toastTimer;
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3400)}
+async function api(url,options={}){
+ const response=await fetch(url,{credentials:'same-origin',cache:'no-store',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok){const error=new Error(data.error||'The request could not be completed.');error.status=response.status;error.data=data;throw error}
+ return data;
+}
+function setConnection(value){$('connection').textContent=value}
+function renderAssignments(){
+ const grid=$('assignmentGrid');grid.innerHTML='';
+ state.assignments.forEach(a=>{
+  const button=document.createElement('button');button.type='button';button.className='assignment';
+  const role=document.createElement('b');role.textContent=roleNames[a.roleKey]||a.roleKey;
+  const branch=document.createElement('small');branch.textContent=a.branch.name+' · '+a.branch.countryCode;
+  const station=document.createElement('small');station.textContent='Station: '+a.station.name;
+  const action=document.createElement('span');action.textContent='Open this workspace →';
+  button.append(role,branch,station,action);
+  button.addEventListener('click',()=>selectAssignment(a.id));
+  grid.append(button);
+ });
+ $('noAssignment').classList.toggle('hidden',state.assignments.length>0);
+}
+async function loadContext(){
+ const data=await api('/api/nyonya/staff/context');
+ state.employee=data.employee;state.assignments=data.assignments||[];
+ $('employeeIntro').textContent='Signed in as '+state.employee.name+'. Select one of your active branch and station assignments.';
+ renderAssignments();setConnection('EMPLOYEE VERIFIED');show('stationScreen');
+ if(data.selectedAssignmentId){try{const current=await api('/api/nyonya/staff/station/current');if(current.selected){renderWorkspace(current.assignment);return}}catch{}}
+}
+async function selectAssignment(id){
+ clearAlert('stationAlert');
+ try{
+  const data=await api('/api/nyonya/staff/station/select',{method:'POST',body:JSON.stringify({assignmentId:id})});
+  renderWorkspace(data.assignment);toast('Station assignment verified by the server.');
+ }catch(error){alertBox('stationAlert',error.message)}
+}
+function renderWorkspace(a){
+ state.selected=a;show('workspaceScreen');setConnection('EMPLOYEE VERIFIED');
+ $('workspaceTitle').textContent=roleNames[a.roleKey]||a.roleKey;
+ $('workspaceSubtitle').textContent=a.branch.name+' · '+a.station.name;
+ $('roleStatus').textContent=a.roleKey;$('branchStatus').textContent=a.branch.name;
+ $('stationHeading').textContent=a.station.name;
+ $('stationDescription').textContent=stationDescriptions[a.roleKey]||'Your assigned restaurant workstation.';
+ $('employeeName').textContent=state.employee?.name||'Verified employee';
+ $('branchName').textContent=a.branch.name;$('stationName').textContent=a.station.name;
+ $('apiStatus').textContent='Staff identity and assignment API confirmed';
+ $('permissionList').innerHTML='';
+ (a.permissions||[]).forEach(p=>{const tag=document.createElement('span');tag.className='permission';tag.textContent=p;$('permissionList').append(tag)});
+}
+async function signOut(){
+ try{await api('/api/nyonya/staff/station/clear',{method:'POST',body:'{}'})}catch{}
+ try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch{}
+ state.employee=null;state.assignments=[];state.selected=null;
+ $('loginForm').reset();$('passwordForm').reset();$('passwordCard').classList.add('hidden');$('loginCard').classList.remove('hidden');
+ setConnection('NOT SIGNED IN');show('loginScreen');toast('Signed out.');
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearAlert('loginAlert');$('loginButton').disabled=true;$('loginButton').textContent='Verifying…';
+ try{
+  const data=await api('/api/auth/employee-login',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});
+  if(data.mustChangePassword){$('loginCard').classList.add('hidden');$('passwordCard').classList.remove('hidden');return}
+  await loadContext();
+ }catch(error){alertBox('loginAlert',error.message)}
+ finally{$('loginButton').disabled=false;$('loginButton').textContent='Sign in securely'}
+});
+$('passwordForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearAlert('passwordAlert');
+ const password=$('newPassword').value,confirm=$('confirmPassword').value;
+ if(password!==confirm){alertBox('passwordAlert','The passwords do not match.');return}
+ try{await api('/api/auth/change-password',{method:'POST',body:JSON.stringify({newPassword:password})});$('passwordForm').reset();$('passwordCard').classList.add('hidden');$('loginCard').classList.remove('hidden');await loadContext()}
+ catch(error){alertBox('passwordAlert',error.message)}
+});
+$('changeStation').addEventListener('click',async()=>{try{await api('/api/nyonya/staff/station/clear',{method:'POST',body:'{}'})}catch{}state.selected=null;renderAssignments();show('stationScreen')});
+$('logoutButton').addEventListener('click',signOut);$('logoutFromStation').addEventListener('click',signOut);
+$('themeBtn').addEventListener('click',()=>{const day=document.documentElement.dataset.theme!=='day';document.documentElement.dataset.theme=day?'day':'night';$('themeBtn').textContent=day?'☾':'☼'});
+(async()=>{
+ try{await loadContext()}catch(error){setConnection('NOT SIGNED IN');show('loginScreen');if(error.status!==401&&error.status!==403)alertBox('loginAlert','Staff service is unavailable: '+error.message)}
+})();
+</script>
+</body>
+</html>
