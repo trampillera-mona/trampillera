@@ -33,6 +33,7 @@ import { createUtcChControlService } from "./utc-ch-control-service.js";
 import { createTimeEventAuthority } from "./time-event-authority.js";
 import { createCameraGateway } from "./nyonya-camera-gateway.js";
 import { createNyonyaStaffRouter } from "./nyonya-staff-router.js";
+import { buildNyonyaSystemPrompt, resolveNyonyaWorkspace } from "./nyonya-intelligence.js";
 import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
 import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
@@ -2111,6 +2112,36 @@ app.post("/api/control/ai/chat", rateLimit({windowMs:60_000,limit:12,standardHea
   await audit("AI_REQUEST_COMPLETED","ai",result.provider,"model="+result.model+"; input_tokens="+usage.inputTokens+"; output_tokens="+usage.outputTokens+"; fallback_count="+result.attempts.length);
   res.set("Cache-Control","no-store");
   res.json({reply:result.reply,provider:result.provider,model:result.model,route:"JARVISER_CORE → MODEL_POOL",knowledgeRefs:knowledge.map(item=>item.id)});
+}));
+
+app.post("/api/nyonya/intelligence/chat", rateLimit({windowMs:60_000,limit:8,standardHeaders:"draft-8",legacyHeaders:false}), asyncRoute(async (req,res,next) => {
+  const workspaceKey=clean(req.body?.workspace,32).toLowerCase();
+  const workspace=resolveNyonyaWorkspace(workspaceKey);
+  const message=clean(req.body?.message,1600);
+  const locale=clean(req.body?.locale,16)||"en";
+  if(!workspace) return res.status(400).json({error:"A valid NYONYA workspace is required.",code:"INVALID_WORKSPACE"});
+  if(!message) return res.status(400).json({error:"Message is required.",code:"MESSAGE_REQUIRED"});
+  if(["administration","management"].includes(workspaceKey)) {
+    await requireAdmin(req,res,()=>{});
+    if(res.headersSent || res.statusCode>=400) return;
+  } else if(["staff","academy"].includes(workspaceKey)) {
+    let denied=false;
+    await new Promise(resolve=>requireEmployee(req,res,()=>{denied=false;resolve();}));
+    if(!req.session?.authenticated || req.session?.role!=="employee") return;
+  }
+  const providers=resolveAIProviderPool().filter(provider=>provider.configured && !provider.anonymous);
+  if(!providers.length) return res.status(503).json({error:"NYONYA GastroMind has no approved, authenticated model provider configured. No message was sent to a public fallback service.",code:"NYONYA_AI_PROVIDER_NOT_CONFIGURED"});
+  const systemPrompt=buildNyonyaSystemPrompt(workspaceKey,locale)
+    +"\n\nIMPORTANT CURRENT DATA LIMITATION: No verified NYONYA menu, ingredient/allergen, price, stock, reservation, order, staff, supplier or operational database context is connected to this request. Do not answer as if those records were checked. For specific restaurant facts, clearly say that confirmation from restaurant staff is required.";
+  const result=await requestAIWithFallback({providers,message,systemPrompt});
+  const actor=workspaceKey==="guest"?"guest":String(req.session?.actor||"authenticated_user");
+  if(!result.ok) {
+    await audit("NYONYA_AI_ROUTE_FAILED","nyonya_ai",workspaceKey,"attempts="+JSON.stringify(result.attempts).slice(0,1200),actor);
+    return res.status(502).json({error:"The approved NYONYA AI model route is currently unavailable. No answer was generated.",code:"NYONYA_AI_UNAVAILABLE"});
+  }
+  await audit("NYONYA_AI_REQUEST_COMPLETED","nyonya_ai",workspaceKey,"provider="+result.provider+"; model="+result.model+"; input_tokens="+result.usage.inputTokens+"; output_tokens="+result.usage.outputTokens,actor);
+  res.set("Cache-Control","no-store");
+  res.json({reply:result.reply,assistant:workspace.assistant==="nan"?"NAN":"JARVISER",steward:"TARTUFINI",workspace:workspaceKey,provider:result.provider,model:result.model,dataContext:"NOT_CONNECTED"});
 }));
 
 app.post("/api/auth/employee-login", rateLimit({windowMs:15*60_000,limit:8,standardHeaders:"draft-8",legacyHeaders:false}), asyncRoute(async (req,res) => {
