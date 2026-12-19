@@ -67,7 +67,7 @@
       try { out.realm = typeof RealmRouter !== 'undefined'; } catch (_) { out.realm = false; }
       try { out.router = typeof Router !== 'undefined'; } catch (_) { out.router = false; }
       try { out.navigator = typeof MischiefNavigator !== 'undefined'; } catch (_) { out.navigator = false; }
-      try { out.jarviser = typeof JarviserOrchestrator !== 'undefined'; } catch (_) { out.jarviser = false; }
+      try { out.jarviser = typeof JarvisOrchestrator !== 'undefined'; } catch (_) { out.jarviser = false; }
       out.three = !!window.THREE;
       out.vector3 = !!(window.THREE && window.THREE.Vector3);
       out.clock = !!(window.THREE && window.THREE.Clock);
@@ -2396,7 +2396,7 @@
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>1.</strong> Drag a model card into a cauldron slot (TRIAGE / ANALYSIS / SYNTHESIS).</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>2.</strong> Click a card to open its info panel: description, instructions, recommendation. You can voice it.</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>3.</strong> Click 🎤 and say: "triage — extract facts", "analysis — assess markets", "synthesis — build the brief".</div>
-          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>4.</strong> Click <code style="color:var(--or)">▶ MIX</code> — the orchestrator runs the pipeline, scores fit, and voices the verdict.</div>
+          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>4.</strong> Click <code style="color:var(--or)">▶ MIX</code> — in Gemma test mode, JARVISER sends one live request to the selected stage using the exact Gemma model. TRIAGE / ANALYSIS / SYNTHESIS multi-stage orchestration is not yet enabled in this test.</div>
           <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">LOCAL SETUP (OLLAMA)</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><code style="color:var(--or)">ollama pull qwen2.5:3b</code><br><code style="color:var(--or)">ollama pull llama3.2:3b</code><br><code style="color:var(--or)">ollama serve</code></div>
           <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">PROXY (FASTAPI)</div>
