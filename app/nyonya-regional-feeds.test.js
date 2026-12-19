@@ -8,9 +8,14 @@ test("Melaka is the highest regional priority",()=>{
 test("Malaysia is classified before general ASEAN context",()=>{
  assert.equal(classifyNyonyaItem("Malaysia hospitality investment","Kuala Lumpur").region,"malaysia");
 });
-test("ASEAN stories map to SEA and unrelated stories map to world",()=>{
+test("ASEAN stories map to SEA and country feeds retain their country codes",()=>{
  assert.equal(classifyNyonyaItem("ASEAN tourism outlook","").region,"sea");
  assert.equal(classifyNyonyaItem("European market outlook","").region,"world");
+ assert.equal(classifyNyonyaItem("Singapore hotel investment","","sea","SG").countryCode,"SG");
+ assert.equal(classifyNyonyaItem("Indonesia tourism outlook","","sea","ID").countryCode,"ID");
+ assert.equal(classifyNyonyaItem("Thailand resort investment","","sea","TH").countryCode,"TH");
+ assert.equal(classifyNyonyaItem("Vietnam travel demand","","sea","VN").countryCode,"VN");
+ assert.equal(classifyNyonyaItem("Jonker Street visitor economy","").countryCode,"MY");
 });
 test("seven editorial categories are deterministic",()=>{
  assert.equal(classifyNyonyaItem("New hotel resort opens","").category,"hospitality");
