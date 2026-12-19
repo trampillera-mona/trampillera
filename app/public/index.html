@@ -2281,7 +2281,7 @@
         <button class="jv-chip" id="btnVault">VAULT</button>
         <button class="jv-chip" id="btnHowto">INSTRUCTIONS</button>
         <span class="sep"></span>
-        <span id="statusProxy" class="jv-chip red">PROXY: OFFLINE</span>
+        <span id="statusProxy" class="jv-chip red">RENDER API: OFFLINE</span>
         <span id="statusPlan" class="jv-chip green">PRO</span>
         <span id="statusBalance" class="jv-chip green">120 TRP</span>
         <span class="sep"></span>
@@ -2326,7 +2326,7 @@
 
         <div id="orchestrator">
           <div id="orch-head">
-            <span id="orch-title">ORCHESTRATOR · Qwen 2.5 3B (Alibaba · base)</span>
+            <span id="orch-title">ORCHESTRATOR · Gemma 4 E2B IT (default base · availability checked per run)</span>
             <span id="orch-voice">voice: on</span>
           </div>
           <div id="orch-log">[BOOT] Orchestrator ready. C2PA watermarking active for trampillera.com.</div>
@@ -2373,9 +2373,9 @@
             <strong style="color:#3b82f6">VAULT · AES-GCM</strong>
             <button class="jv-btn" id="closeVault">✕</button>
           </div>
-          <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">PROXY (<span id="proxyState">OFFLINE</span>)</div>
+          <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">RENDER API (<span id="proxyState">OFFLINE</span>)</div>
           <div style="display:flex;gap:4px;margin-bottom:10px">
-            <input id="proxyUrlInput" value="http://localhost:8080" />
+            <input id="proxyUrlInput" value="Same-origin Render API · /ready" />
             <button class="jv-btn primary" id="pingBtn">PING</button>
           </div>
           <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">PIN CODE</div>
@@ -4799,6 +4799,9 @@ const JarvisOrchestrator = (() => {
 
   /* ---------- Full AI Intelligence Registry (63 models) ---------- */
   const MODELS = [
+    /* --- JARVISER default base model --- */
+    { id: 'gemma-default', name: 'Gemma 4 E2B IT · AI Horde', dev: 'Community model · AI Horde workers', country: 'INT', region: 'GLOBAL', family: 'Gemma', arch: 'Transformer', deploy: ['L5'], cost: 0,
+      tags: ['General', 'Reasoning', 'Multilingual'], desc: 'JARVISER default base-model target. Remote worker availability and exact model identity are checked for each request; this is not a locally installed model.', instructions: 'Strict AI Horde model ID: koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1. Availability is not guaranteed.', recommendation: 'Default JARVISER base model. No silent fallback to another model.' },
     /* --- USA / Canada --- */
     { id: 'us-openai-gpt4o', name: 'GPT-4o Mini', dev: 'OpenAI', country: 'US', region: 'US', family: 'GPT', arch: 'Transformer', deploy: ['L5'], cost: 1,
       tags: ['General', 'Reasoning', 'Vision'], desc: 'Fast and affordable OpenAI model. General purpose with image support.', instructions: 'OpenAI key in Vault. ROUTE=PROXY or DIRECT.', recommendation: 'Great for synthesis and reasoning. Not for private data.' },
@@ -4906,7 +4909,7 @@ const JarvisOrchestrator = (() => {
   const MODELS_MAP = Object.fromEntries(MODELS.map(m => [m.id, m]));
 
   const state = {
-    pot: { triage: null, analysis: null, synthesis: null },
+    pot: { triage: 'gemma-default', analysis: null, synthesis: null },
     roleInstructions: {
       triage: ROLES.triage.defaultInstruction,
       analysis: ROLES.analysis.defaultInstruction,
@@ -4920,7 +4923,7 @@ const JarvisOrchestrator = (() => {
     plan: 'PRO',
     transactions: [],
     proxyOnline: false,
-    proxyBase: 'http://localhost:8080',
+    proxyBase: window.location.origin,
     sessionKeys: {},
     locked: false,
     positions: {}
@@ -5166,57 +5169,76 @@ const JarvisOrchestrator = (() => {
 
   /* ---------- Mix ---------- */
   async function runMix() {
-    const filled = Object.entries(state.pot).filter(([, v]) => v);
-    if (filled.length === 0) { showToast('Cauldron is empty'); speak('The cauldron is empty. Drag at least one model.'); return; }
-
-    const plan = PLANS.find(p => p.id === state.plan) || PLANS[1];
-    const totalCost = filled.reduce((s, [, id]) => s + (MODELS_MAP[id]?.cost || 0), 0) + plan.runCost;
-    if (UNIFIED_STATE.trp < totalCost) {
-      speak(`Insufficient TRP. Need ${totalCost}, balance ${UNIFIED_STATE.trp}.`);
-      showToast(`Insufficient TRP: need ${totalCost}`);
+    const filled = Object.entries(state.pot).filter(([, modelId]) => modelId);
+    const gemmaEntry = filled.find(([, modelId]) => modelId === 'gemma-default');
+    if (!gemmaEntry) {
+      showToast('Assign the Gemma default model to a cauldron stage first.');
+      return;
+    }
+    if (filled.some(([, modelId]) => modelId !== 'gemma-default')) {
+      showToast('Gemma test mode: remove other models before running this test.');
+      log('[MIX] BLOCKED · this test is strictly Gemma-only; no model substitution.');
       return;
     }
 
+    const [roleKey] = gemmaEntry;
+    const role = ROLES[roleKey];
+    const slotEl = document.querySelector(`.slot[data-role="${roleKey}"]`);
+    const instruction = state.roleInstructions[roleKey] || role.defaultInstruction;
+    const prompt = [
+      'JARVISER CORE — LIVE GEMMA BASE-MODEL TEST.',
+      'You are the default Gemma base model inside the JARVISER orchestrator for the TRAMPILLERA MEDIA platform.',
+      'Do not claim to be the orchestrator or governing core. Follow the assigned stage only.',
+      'Stage: ' + role.label,
+      'Stage instruction: ' + instruction,
+      'Return a useful, substantive answer. Clearly mark uncertainty. Do not claim external actions or verification.',
+      'Test request: Explain your role in this stage and demonstrate it with a concise, practical response.'
+    ].join('\n');
+
     const potEl = document.getElementById('pot');
     if (potEl) potEl.classList.add('boiling');
-    log(`[MIX] Start · plan ${state.plan} · cost ${totalCost} TRP`);
-    speak('Starting the mixer. Analyzing the cauldron composition.');
-
-    for (const [roleKey, modelId] of filled) {
-      const model = MODELS_MAP[modelId];
-      const role = ROLES[roleKey];
-      const slotEl = document.querySelector(`.slot[data-role="${roleKey}"]`);
-      if (slotEl) slotEl.classList.add('bubbling');
-      const fit = evaluateFit(roleKey);
-      await new Promise(r => setTimeout(r, 700));
-
-      if (slotEl) {
-        let outEl = slotEl.querySelector('.slot-output');
-        if (!outEl) { outEl = document.createElement('div'); outEl.className = 'slot-output'; outEl.style.cssText = 'font-size:10px;color:#8a8f99;max-height:44px;overflow-y:auto;margin-top:4px;border-top:1px dashed #262932;padding-top:4px;white-space:pre-wrap;'; slotEl.appendChild(outEl); }
-        outEl.textContent = '';
-        const demo = `[${model.name}] ${role.label}: processing... ${fit ? fit.verdict : ''} (${fit ? fit.score : 0}/100)`;
-        for (const w of demo.split(' ')) {
-          await new Promise(r => setTimeout(r, 35));
-          outEl.textContent += (outEl.textContent ? ' ' : '') + w;
-        }
-        slotEl.classList.remove('bubbling');
-      }
+    if (slotEl) slotEl.classList.add('bubbling');
+    let outEl = slotEl?.querySelector('.slot-output');
+    if (!outEl && slotEl) {
+      outEl = document.createElement('div');
+      outEl.className = 'slot-output';
+      outEl.style.cssText = 'font-size:10px;color:#c8d6e5;max-height:180px;overflow-y:auto;margin-top:4px;border-top:1px dashed #262932;padding-top:6px;white-space:pre-wrap;';
+      slotEl.appendChild(outEl);
     }
-
-    const allScores = filled.map(([k]) => (evaluateFit(k) || { score: 0 }).score);
-    const avg = allScores.reduce((a, b) => a + b, 0) / allScores.length;
-    const verdict = avg >= 75 ? 'The cauldron composition is excellent.' : avg >= 50 ? 'The composition is acceptable, with some weak spots.' : 'The composition is weak; consider replacing models.';
-    log(`[MIX] Result: ${avg.toFixed(0)}/100 · ${verdict}`);
-    speak(`Mix complete. Average compatibility ${avg.toFixed(0)} out of 100. ${verdict}`);
-
-    UNIFIED_STATE.trp -= totalCost;
-    state.transactions.unshift({ ts: Date.now(), amount: -totalCost, reason: `MIX (${filled.length} slots)`, balance: UNIFIED_STATE.trp });
-    window.dispatchEvent(new CustomEvent('jarviser:trp-charged', { detail: { amount: totalCost, reason: 'mix', balance: UNIFIED_STATE.trp } }));
-    dispatch('TRP_TRANSACTION', { delta: -totalCost, reason: 'Mix' });
-    if (typeof MV !== 'undefined' && MV.syncHUD) MV.syncHUD();
-    setTimeout(() => { if (potEl) potEl.classList.remove('boiling'); }, 1200);
-    renderStatus();
-    renderPricing();
+    if (outEl) outEl.textContent = 'Waiting for the exact Gemma model on an online AI Horde worker…';
+    log('[MIX] LIVE MODEL REQUEST · Gemma only · no fallback');
+    try {
+      const response = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        cache: 'no-store',
+        body: JSON.stringify({
+          message: prompt,
+          messages: [{ role: 'user', content: prompt }],
+          preferredModel: 'koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1'
+        })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = payload?.attempts?.map(a => a.error || a.status || a.provider).filter(Boolean).join(', ');
+        throw new Error(payload?.error || detail || ('HTTP ' + response.status));
+      }
+      if (payload.model !== 'koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1' || payload.provider !== 'aihorde-anonymous') {
+        throw new Error('Returned provider/model identity did not match the requested Gemma model.');
+      }
+      if (outEl) outEl.textContent = payload.reply;
+      log('[GEMMA VERIFIED] provider=' + payload.provider + ' · model=' + payload.model);
+      log('[MIX] Completed with an actual provider response. No TRP charged.');
+      speak('Gemma returned a verified model response.');
+    } catch (error) {
+      if (outEl) outEl.textContent = 'NO VERIFIED SUCCESS · ' + String(error?.message || error);
+      log('[GEMMA TEST FAILED] ' + String(error?.message || error));
+      speak('Gemma test failed. No verified response was received.');
+    } finally {
+      if (slotEl) slotEl.classList.remove('bubbling');
+      setTimeout(() => { if (potEl) potEl.classList.remove('boiling'); }, 500);
+    }
   }
 
   /* ---------- Rendering ---------- */
@@ -5420,13 +5442,13 @@ const JarvisOrchestrator = (() => {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 2000);
-      const res = await fetch(`${state.proxyBase}/health`, { signal: ctrl.signal });
+      const res = await fetch(`${state.proxyBase}/ready`, { signal: ctrl.signal, cache: 'no-store' });
       clearTimeout(t);
       state.proxyOnline = res.ok;
     } catch (_) { state.proxyOnline = false; }
     renderStatus();
     window.dispatchEvent(new CustomEvent('jarviser:proxy-status', { detail: { online: state.proxyOnline, baseUrl: state.proxyBase } }));
-    log(`[PROXY] ${state.proxyBase} → ${state.proxyOnline ? 'ONLINE' : 'OFFLINE'}`);
+    log(`[API GATEWAY] same-origin /ready → ${state.proxyOnline ? 'ONLINE' : 'OFFLINE'}`);
   }
 
   /* ---------- Bind UI ---------- */
@@ -5507,7 +5529,7 @@ const JarvisOrchestrator = (() => {
       const v = document.getElementById('proxyUrlInput')?.value?.trim();
       if (v) state.proxyBase = v.replace(/\/$/, '');
       await checkProxy();
-      showToast(state.proxyOnline ? 'Proxy online' : 'Proxy offline');
+      showToast(state.proxyOnline ? 'Render API reachable' : 'Render API unavailable');
     });
     document.getElementById('saveBtn')?.addEventListener('click', saveVault);
     document.getElementById('unlockBtn')?.addEventListener('click', unlockVault);
@@ -5955,7 +5977,8 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
  if(!realTime||!realDate||!corpTime||!corpDate)return;
  let anchorEpoch=Date.now(),anchorMono=performance.now(),syncState='HOST FALLBACK';
  const fmtTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
- const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});\n const fmtCorporateWeekday=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'});
+ const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const fmtCorporateWeekday=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'});
  const corporateBase=new Date(0);corporateBase.setUTCFullYear(1,0,1);corporateBase.setUTCHours(0,0,0,0);
  const pad=n=>String(n).padStart(2,'0');
  function render(){
