@@ -306,6 +306,16 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
     res.json({ branch: { ...branch, id: String(branch.id) } });
   }));
 
+  router.get("/admin/branches/:branchId/stations", requireAdmin, asyncRoute(async (req, res) => {
+    if (!validId(req.params.branchId)) return res.status(400).json({ error: "Invalid branch id." });
+    const result = await pool.query(
+      "SELECT id,branch_id,station_key,display_name,status FROM nyonya_stations WHERE branch_id=$1 ORDER BY display_name",
+      [req.params.branchId]
+    );
+    res.set("Cache-Control", "no-store");
+    res.json({ items: result.rows.map((row) => ({ ...row, id: String(row.id), branchId: String(row.branch_id) })) });
+  }));
+
   router.post("/admin/branches/:branchId/stations", requireAdmin, asyncRoute(async (req, res) => {
     if (!validId(req.params.branchId)) return res.status(400).json({ error: "Invalid branch id." });
     const stationKey = clean(req.body?.stationKey, 20).toUpperCase();

@@ -17,6 +17,23 @@ a{color:var(--gold);text-decoration:none}.wrap{width:min(1450px,calc(100% - 32px
 <main class="wrap">
 <section class="hero"><div class="eyebrow">OWNER & GENERAL MANAGER · EXECUTIVE OVERSIGHT</div><h1>See the whole business.<br>Decide with expertise.</h1><p class="lead">One management environment for the owner and the person entrusted to run the business. Every department is visible for review. Professional work remains with qualified people, while management can investigate, request advice, weigh options, decide and delegate.</p>
 <div class="principle"><strong>MANAGEMENT DOCTRINE · INFORMED DECISION, PROFESSIONAL EXECUTION</strong><p>Broad visibility is a management right. Safe execution is a governed process. A review boundary is not a loss of authority: it is a safeguard against accidental changes, incomplete information and avoidable operational mistakes.</p></div></section>
+
+<section class="section" id="management-auth">
+  <h2>Secure management access</h2>
+  <p class="hint">The existing platform administrator session is validated by the server. Separate named OWNER and GENERAL MANAGER accounts, delegated scopes and approval workflows remain future implementation items.</p>
+  <div id="management-login">
+    <label for="management-password">Administrator password</label>
+    <input id="management-password" type="password" autocomplete="current-password" placeholder="Administrator password" style="width:min(420px,100%);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)">
+    <button id="management-signin" type="button">Sign in</button>
+  </div>
+  <div id="management-session" hidden>
+    <span class="tag green">SERVER-VERIFIED ADMIN SESSION</span>
+    <p class="hint" id="management-session-label">Authenticated administrator.</p>
+    <a class="linkbtn" href="/nyonya/restaurant/admin/">Open secure branch & staff administration ↗</a>
+    <button id="management-signout" type="button">Sign out</button>
+  </div>
+  <p class="hint" id="management-auth-feedback" role="status">No authentication state has been assumed.</p>
+</section>
 <section class="stats">
 <div class="stat"><span>Management visibility</span><b>ALL DEPARTMENTS</b><small class="tag cyan">TARGET ACCESS MODEL</small></div>
 <div class="stat"><span>Decision method</span><b>EXPERT-INFORMED</b><small class="tag cyan">GOVERNANCE PRINCIPLE</small></div>
@@ -68,7 +85,7 @@ a{color:var(--gold);text-decoration:none}.wrap{width:min(1450px,calc(100% - 32px
 </section>
 <section class="section"><h2>System truth & readiness</h2>
 <div class="sideitem"><span>Staff identity & station foundation</span><b class="tag green">DEPLOYED</b></div>
-<div class="sideitem"><span>Owner / manager login UI</span><b class="tag amber">NOT BUILT</b></div>
+<div class="sideitem"><span>Administrator sign-in UI</span><b class="tag amber">NOT BUILT</b></div>
 <div class="sideitem"><span>Department-wide live data</span><b class="tag amber">NOT CONNECTED</b></div>
 <div class="sideitem"><span>Expert opinion register</span><b class="tag amber">NOT BUILT</b></div>
 <div class="sideitem"><span>Decision & delegation register</span><b class="tag amber">NOT BUILT</b></div>
@@ -78,10 +95,19 @@ a{color:var(--gold);text-decoration:none}.wrap{width:min(1450px,calc(100% - 32px
 </aside></div>
 <footer class="foot">NYONYA · CORPORATE MANAGEMENT SYSTEM · MANAGEMENT BY INFORMED DECISION<br>Design preview only. No simulated business data, approvals, integrations or successful operations are represented as live.</footer>
 </main>
+
 <script>
 const root=document.documentElement,theme=document.getElementById('theme');
 function setTheme(value){root.dataset.theme=value;theme.textContent=value==='night'?'☼ DAY':'☾ NIGHT'}
 setTheme(localStorage.getItem('nyonya-management-theme')||'night');
 theme.addEventListener('click',()=>{const value=root.dataset.theme==='night'?'day':'night';localStorage.setItem('nyonya-management-theme',value);setTheme(value)});
+const $=id=>document.getElementById(id);
+async function authRequest(url,options={}){const response=await fetch(url,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('Request failed: '+response.status));return data}
+function authMessage(value,isError=false){$('management-auth-feedback').textContent=value;$('management-auth-feedback').style.color=isError?'var(--red)':'var(--muted)'}
+async function refreshManagementSession(){try{const data=await authRequest('/api/auth/me');const valid=data.authenticated&&data.role==='admin';$('management-login').hidden=valid;$('management-session').hidden=!valid;if(valid)$('management-session-label').textContent='Authenticated platform administrator. Protected management APIs are available.';else $('management-password').value='';}catch(error){$('management-login').hidden=false;$('management-session').hidden=true;authMessage(error.message,true)}}
+$('management-signin').addEventListener('click',async()=>{try{await authRequest('/api/auth/login',{method:'POST',body:JSON.stringify({password:$('management-password').value})});$('management-password').value='';authMessage('Administrator session created and verified by server.');await refreshManagementSession()}catch(error){authMessage(error.message,true)}});
+$('management-password').addEventListener('keydown',event=>{if(event.key==='Enter')$('management-signin').click()});
+$('management-signout').addEventListener('click',async()=>{try{await authRequest('/api/auth/logout',{method:'POST',body:'{}'});authMessage('Signed out.');await refreshManagementSession()}catch(error){authMessage(error.message,true)}});
+refreshManagementSession();
 </script>
 </body></html>
