@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyNyonyaItem, parseNyonyaRss } from "./nyonya-regional-feeds.js";
+import { classifyNyonyaItem, parseNyonyaRss, parseNyonyaHtmlNews } from "./nyonya-regional-feeds.js";
 const source={key:"test",name:"Test Feed",publisher:"https://example.com",fallback:"world"};
 test("Melaka is the highest regional priority",()=>{
  assert.equal(classifyNyonyaItem("Jonker Street heritage project","Melaka tourism").region,"melaka");
@@ -21,4 +21,16 @@ test("RSS parser extracts title, URL, image and deduplicates by stable identity"
  const items=parseNyonyaRss(xml,source);
  assert.equal(items.length,1);assert.equal(items[0].region,"melaka");assert.equal(items[0].imageUrl,"https://example.com/cover.jpg");
  assert.equal(items[0].verificationStatus,"UNVERIFIED");assert.equal(items[0].publicationStatus,"DRAFT");
+});
+
+test("Malay travel vocabulary maps into tourism and hospitality categories",()=>{
+ assert.equal(classifyNyonyaItem("Pelancongan pantai dan jeti bot pelancong","Melaka").category,"tourism-travel");
+ assert.equal(classifyNyonyaItem("Hotel dan penginapan baharu","Melaka").category,"hospitality");
+});
+test("Melaka Hari Ini article cards become original-link preview records",()=>{
+ const html='<article><h2><a href="/berita/melaka-tourism-story/">Melaka tourism heritage story</a></h2><p>Pelancongan pantai and heritage visitor update.</p><time datetime="2026-12-19T10:00:00+08:00"></time></article>';
+ const items=parseNyonyaHtmlNews(html,{key:"melaka",name:"Melaka Hari Ini",publisher:"https://www.melakahariini.my",fallback:"melaka"});
+ assert.equal(items.length,1);assert.equal(items[0].region,"melaka");assert.equal(items[0].category,"tourism-travel");
+ assert.equal(items[0].originalUrl,"https://www.melakahariini.my/berita/melaka-tourism-story/");
+ assert.equal(items[0].publicationStatus,"DRAFT");
 });
