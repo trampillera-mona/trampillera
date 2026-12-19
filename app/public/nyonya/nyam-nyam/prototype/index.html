@@ -169,6 +169,49 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 }
 @media(max-width:390px){.brand{min-width:105px}.brand small{display:none}.brand strong{font-size:12px}.head-actions{margin-left:auto}.photo-ribbon figure{height:82px}}
 
+
+/* NYAM-NYAM 0.5 — clean editorial, photo-first interface */
+.topline{display:none!important}
+.header{position:relative!important;top:auto!important;background:var(--paper)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important}
+.logo{background:#315b3e!important;box-shadow:none!important;border-radius:10px!important}
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(42%,.95fr)!important;gap:clamp(20px,4vw,48px)!important;align-items:center!important;min-height:0!important;padding:clamp(18px,3vw,36px)!important;background:var(--paper)!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;isolation:auto!important}
+.hero-photo{position:relative!important;inset:auto!important;order:2!important;display:block!important;width:100%!important;height:clamp(260px,32vw,440px)!important;object-fit:cover!important;object-position:center!important;z-index:auto!important;border-radius:8px!important}
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero-copy{order:1!important;max-width:620px!important;color:var(--ink)!important}
+.hero h1{color:var(--ink)!important;max-width:unset!important}
+.hero h1 span{color:var(--green)!important}
+.hero p{color:var(--muted)!important}
+.hero .eyebrow{color:var(--coral)!important}
+.hero .btn.alt{background:var(--paper)!important;color:var(--green)!important;border:1px solid var(--line)!important}
+.photo-ribbon{gap:16px!important;margin:22px 0 30px!important}
+.photo-ribbon figure{height:auto!important;overflow:visible!important;background:transparent!important;border-radius:0!important}
+.photo-ribbon img{height:clamp(130px,16vw,210px)!important;border-radius:8px!important;object-fit:cover!important;box-shadow:none!important}
+.photo-ribbon figure:hover img{transform:none!important}
+.photo-ribbon figcaption{position:static!important;display:block!important;padding:9px 0 0!important;background:none!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.1em!important}
+.food-art{height:190px!important;display:block!important;overflow:hidden!important;background:transparent!important;border-radius:0!important;font-size:0!important}
+.food-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.card,.regional-network,.role,.task,.mapmock,.mobile-dock{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card{border-radius:8px!important}
+.regional-network{border-radius:8px!important}
+.pill,.header-select,.theme-toggle,.btn,.tag,.prototype-flag{box-shadow:none!important}
+button,.card,.photo-ribbon img{filter:none!important}
+html[data-theme="dark"] .header{background:var(--paper)!important}
+html[data-theme="dark"] .hero{background:var(--paper)!important}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero-copy{color:var(--ink)!important}
+html[data-theme="dark"] .hero p{color:var(--muted)!important}
+html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:var(--green)!important}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr!important;gap:18px!important;padding:8px 0 18px!important}
+ .hero-photo{order:1!important;height:250px!important;width:100%!important}
+ .hero-copy{order:2!important;padding:0 8px!important}
+ .hero-actions{flex-direction:row!important;max-width:none!important;flex-wrap:wrap!important}
+ .photo-ribbon{gap:9px!important}
+ .photo-ribbon img{height:110px!important}
+ .photo-ribbon figcaption{font-size:8px!important;letter-spacing:.04em!important}
+ .food-art{height:155px!important}
+}
+@media(max-width:390px){.photo-ribbon img{height:90px!important}}
+
 </style>
 </head>
 <body>
@@ -186,11 +229,11 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 </div></header>
 <main>
 <section class="view active" id="discover">
-<div class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=88" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
+<div class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?fit=crop&w=2200&q=88&fm=jpg" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Good food.<br><span>Good people.</span><br>One smooth flow.</h1><p data-i18n="heroDescription">Discover the flavours of Southeast Asia — and experience the thoughtful service system behind every great meal.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
 <div class="photo-ribbon" aria-label="Food and dining photography">
-<figure><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=82" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?fit=crop&w=900&q=88&fm=jpg" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fit=crop&w=900&q=88&fm=jpg" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?fit=crop&w=900&q=88&fm=jpg" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
 </div>
 <section class="regional-network" aria-label="Regional discovery coverage"><div><div class="eyebrow">REGIONAL DISCOVERY NETWORK</div><h2>Southeast Asia, one food journey at a time</h2><p class="muted">Melaka is the first content pilot. The platform is structured to expand across the region as local partners and verified data become available.</p></div><div class="region-chips"><span>Malaysia · Pilot</span><span>Indonesia</span><span>Thailand</span><span>Vietnam</span><span>Brunei</span><span>Philippines</span><span>Cambodia</span><span>Laos</span><span>Myanmar</span><span>Timor-Leste</span></div></section>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
@@ -202,9 +245,9 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 </div>
 <div class="section-head"><div><div class="eyebrow">Regional favourites</div><h2>Explore the taste of Melaka</h2></div><button class="btn ghost" data-go="menu">All dishes →</button></div>
 <div class="grid three">
-<article class="card food-card"><div class="food-art">🍜</div><div class="pad"><span class="tag">NYONYA CLASSIC</span><h3>Nyonya Laksa</h3><div class="muted">Rich coconut broth · aromatic herbs</div></div></article>
-<article class="card food-card"><div class="food-art">🍚</div><div class="pad"><span class="tag">LOCAL FAVOURITE</span><h3>Nasi Lemak</h3><div class="muted">Coconut rice · sambal · crisp anchovies</div></div></article>
-<article class="card food-card"><div class="food-art">🍧</div><div class="pad"><span class="tag">SWEET DISCOVERY</span><h3>Cendol</h3><div class="muted">Pandan jelly · shaved ice · gula melaka</div></div></article>
+<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?fit=crop&w=900&q=88&fm=jpg" alt="A steaming bowl of noodle soup"></div><div class="pad"><span class="tag">NYONYA CLASSIC</span><h3>Nyonya Laksa</h3><div class="muted">Rich coconut broth · aromatic herbs</div></div></article>
+<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?fit=crop&w=900&q=88&fm=jpg" alt="A freshly prepared rice and vegetable meal"></div><div class="pad"><span class="tag">LOCAL FAVOURITE</span><h3>Nasi Lemak</h3><div class="muted">Coconut rice · sambal · crisp anchovies</div></div></article>
+<article class="card food-card"><div class="food-art"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?fit=crop&w=900&q=88&fm=jpg" alt="A traditional-style chilled dessert"></div><div class="pad"><span class="tag">SWEET DISCOVERY</span><h3>Cendol</h3><div class="muted">Pandan jelly · shaved ice · gula melaka</div></div></article>
 </div>
 <div class="section-head"><div><div class="eyebrow">One connected operation</div><h2>From guest to kitchen to handover</h2></div></div>
 <div class="grid four">
