@@ -158,6 +158,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_region_date_idx ON nyonya_regional_feed_items(region,published_at DESC)");
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_public_idx ON nyonya_regional_feed_items(region,publication_status,verification_status,published_at DESC)");
     await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
+    await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
   }
   async function sync(){
     if(busy)return {state:"BUSY"};
