@@ -204,10 +204,14 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
         COUNT(*) FILTER(WHERE region='malaysia')::int AS malaysia,
         COUNT(*) FILTER(WHERE region='sea')::int AS sea,
         COUNT(*) FILTER(WHERE region='world')::int AS world,
-        COUNT(*) FILTER(WHERE verification_status='UNVERIFIED')::int AS unverified
+        COUNT(*) FILTER(WHERE verification_status='UNVERIFIED')::int AS unverified,
+        COUNT(*) FILTER(WHERE publication_status='DRAFT')::int AS draft,
+        COUNT(*) FILTER(WHERE verification_status='VERIFIED' AND publication_status='PUBLISHED' AND content_rights_status='APPROVED')::int AS published
         FROM nyonya_regional_feed_items`);
+      const sourceRows=await pool.query("SELECT source_key,source_name,source_url,country_code,region,connection_status,ingestion_status,last_checked_at,last_success_at,last_error FROM nyonya_regional_feed_sources ORDER BY source_name");
+      res.set("Cache-Control","no-store");
       res.json({service:"NYONYA Regional RSS",state:lastRunState,lastRunAt,publicPreview:publicPreview(),
-        schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",sources:FEEDS.map(({key,name,url})=>({key,name,url})),counts:r.rows[0],errors:lastErrors});
+        schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",configuredSources:FEEDS.length,sources:sourceRows.rows,counts:r.rows[0],errors:lastErrors});
     }catch(error){res.status(503).json({state:"UNAVAILABLE",error:error.message});}
   });
   function refreshIfStale(){if(!busy&&(!lastRunAt||Date.now()-Date.parse(lastRunAt)>15*60*1000))sync().catch(error=>console.error("[NYONYA_RSS_ON_DEMAND]",error.message));}
