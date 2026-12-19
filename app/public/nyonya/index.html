@@ -815,7 +815,7 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 @media(max-width:520px){.ny-live-directory{padding:24px 0}.ny-live-search-panel{padding:12px}.ny-live-controls{grid-template-columns:1fr}.ny-live-scope{font-size:8px}}
 </style>
 
-<section class="section" id="news"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow mono">EDITORIAL DESK</div><h2>News & regional stories</h2><p>A four-desk regional newsroom: Melaka leads, followed by Malaysia, Southeast Asia and World · Local Perspective. Tourism, hospitality, food, culture, transport and local enterprise are editorial lenses across the entire news agenda.</p></div><span class="mono muted" id="newsState">FEED CHECK PENDING</span></div><div class="news-controls"><div class="news-filters"><select id="newsRegion" aria-label="Filter news by region"><option value="all">ALL REGIONS</option><option value="melaka">MELAKA</option><option value="MY">MALAYSIA</option><option value="SEA">SOUTHEAST ASIA</option><option value="WORLD">WORLD · LOCAL RELEVANCE</option></select><select id="newsCategory" aria-label="Filter news by category"><option value="all">ALL CATEGORIES</option><option value="local-news">LOCAL NEWS</option><option value="tourism-travel">TOURISM & TRAVEL</option><option value="hospitality">HOSPITALITY</option><option value="business-economy">BUSINESS & ECONOMY</option><option value="culture-heritage">CULTURE & HERITAGE</option><option value="food-lifestyle">FOOD & LIFESTYLE</option><option value="events-entertainment">EVENTS & ENTERTAINMENT</option><option value="education-science">EDUCATION & SCIENCE</option><option value="environment-weather">ENVIRONMENT & WEATHER</option><option value="transport-infrastructure">TRANSPORT & INFRASTRUCTURE</option><option value="maritime-shipbuilding">MARITIME & PORTS</option><option value="community">COMMUNITY</option></select><input id="newsQuery" type="search" placeholder="Search approved stories…" aria-label="Search approved stories"></div><div class="news-actions"><button type="button" id="newsPrev" aria-label="Previous stories">←</button><button type="button" id="newsNext" aria-label="Next stories">→</button><button type="button" id="newsRefresh">↻ REFRESH</button></div></div><div class="news-updated" id="newsUpdated">WAITING FOR APPROVED FEED</div><div class="eyebrow mono">TOP STORIES · APPROVED ONLY</div><div id="nyFeaturedStories" aria-live="polite"><div class="empty">Preparing editorial story cards…</div></div><div class="feed" id="newsFeed" aria-live="polite"><div class="empty">Checking the approved newsroom feed…</div></div><div class="statusnote ny-v52-source-desk"><strong>V5.2 · REGIONAL SOURCE ONBOARDING</strong><br>Candidate publishers from the proposed Melaka · Malaysia · ASEAN feed plan. These are discovery candidates only: no RSS stream is publicly activated until source identity, rights, reliability and editorial approval are recorded.<div class="ny-v52-source-list"><a href="https://www.malaymail.com/" target="_blank" rel="noopener noreferrer">MALAY MAIL · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.freemalaysiatoday.com/" target="_blank" rel="noopener noreferrer">FREE MALAYSIA TODAY · NATION / BUSINESS / LEISURE / SEA <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.channelnewsasia.com/" target="_blank" rel="noopener noreferrer">CHANNEL NEWSASIA · ASIA / WORLD <span>RIGHTS REVIEW REQUIRED</span></a><a href="https://www.bernama.com/" target="_blank" rel="noopener noreferrer">BERNAMA · MALAYSIA <span>RIGHTS REVIEW REQUIRED</span></a></div><small>RSS discovery ≠ permission to republish · UNVERIFIED ≠ FALSE · NO SIMULATED SUCCESS.</small></div></div></section>
+<section class="section" id="news"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow mono">EDITORIAL DESK</div><h2>News & regional stories</h2><p>A four-desk regional newsroom: Melaka leads, followed by Malaysia, Southeast Asia and World · Local Perspective. Tourism, hospitality, food, culture, transport and local enterprise are editorial lenses across the entire news agenda.</p></div><span class="mono muted" id="newsState">FEED CHECK PENDING</span></div><div class="news-controls"><div class="news-filters"><select id="newsRegion" aria-label="Filter news by region"><option value="all">ALL REGIONS</option><option value="melaka">MELAKA</option><option value="MY">MALAYSIA</option><option value="SEA">SOUTHEAST ASIA</option><option value="WORLD">WORLD · LOCAL RELEVANCE</option></select><select id="newsCategory" aria-label="Filter news by category"><option value="all">ALL CATEGORIES</option><option value="local-news">LOCAL NEWS</option><option value="tourism-travel">TOURISM & TRAVEL</option><option value="hospitality">HOSPITALITY</option><option value="business-economy">BUSINESS & ECONOMY</option><option value="culture-heritage">CULTURE & HERITAGE</option><option value="food-lifestyle">FOOD & LIFESTYLE</option><option value="events-entertainment">EVENTS & ENTERTAINMENT</option><option value="education-science">EDUCATION & SCIENCE</option><option value="environment-weather">ENVIRONMENT & WEATHER</option><option value="transport-infrastructure">TRANSPORT & INFRASTRUCTURE</option><option value="maritime-shipbuilding">MARITIME & PORTS</option><option value="community">COMMUNITY</option></select><input id="newsQuery" type="search" placeholder="Search approved stories…" aria-label="Search approved stories"></div><div class="news-actions"><button type="button" id="newsPrev" aria-label="Previous stories">←</button><button type="button" id="newsNext" aria-label="Next stories">→</button><button type="button" id="newsRefresh">↻ REFRESH</button></div></div><div class="news-updated" id="newsUpdated">WAITING FOR APPROVED FEED</div><div class="eyebrow mono">TOP STORIES · APPROVED ONLY</div><div id="nyFeaturedStories" aria-live="polite"><div class="empty">Preparing editorial story cards…</div></div><div class="feed" id="newsFeed" aria-live="polite"><div class="empty">Checking the approved newsroom feed…</div></div><div class="statusnote ny-v52-source-desk"><strong>LIVE REGIONAL SOURCE REGISTRY · V5.3</strong><br>Configured regional publishers and their latest connection, ingestion and editorial-review states. A connected source is not automatically approved for republication.<div class="ny-v52-source-list" id="nySourceRegistry"><span>Loading configured publisher registry…</span></div><small>RSS discovery ≠ permission to republish · UNVERIFIED ≠ FALSE · NO SIMULATED SUCCESS.</small></div></div></section>
 
 <section id="ny-regional-feed" aria-labelledby="ny-regional-feed-title"><div class="wrap">
  <div class="sectionhead"><div><div class="eyebrow mono">NYONYA REGIONAL RSS · PREVIEW ONLY</div><h2 id="ny-regional-feed-title">The regional newsroom wall</h2><p>Melaka first, then Malaysia, Southeast Asia and international stories. Incoming RSS material remains unverified until editorial review.</p></div><span class="mono muted" id="nyRssState">CHECKING FEED GATE</span></div>
@@ -983,6 +983,7 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mo
 $('askAI').addEventListener('click',async()=>{const message=$('aiQuestion').value.trim();if(!message)return;$('aiAnswer').textContent='Routing request through JARVISER CORE…';$('askAI').disabled=true;try{const r=await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,domain:'NYONYA_PUBLIC'})});const d=await r.json();if(!r.ok)throw Error(d.error||'JARVISER unavailable');$('aiAnswer').textContent=(d.reply||'No response supplied.')+'\n\nRoute: '+(d.route||'not supplied')+' · Source: '+(d.source||d.provider||'not supplied')}catch(e){$('aiAnswer').textContent='JARVISER did not return a verified response: '+e.message}finally{$('askAI').disabled=false}});
 document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.region+' Melaka';$('query').value=q;mode='maps';document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));run(q);$('intelligence').scrollIntoView({behavior:'smooth'})}));
 let nyNewsItems=[];
+let nyNewsCounts={};
 const nyNewsPage={MELAKA:0,MALAYSIA:0,SEA:0,WORLD:0};
 const nySeaCodes=['SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA'];
 function nyIsMelaka(item){const text=[item.title,item.summary,item.region_name,item.source_name].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /\b(melaka|malacca|jonker(?: street)?|a famosa|st paul'?s hill|bukit st paul|melaka river|strait of malacca|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau|bandar hilir|batu berendam|pengkalan balak)\b/.test(text)}
@@ -1046,14 +1047,14 @@ const root=$('newsFeed');root.replaceChildren();
   const head=document.createElement('div');head.className='news-region-head';
   const titles=document.createElement('div');const title=document.createElement('div');title.className='news-region-title';title.textContent=desk.title;const sub=document.createElement('div');sub.className='news-column-note';sub.textContent=desk.subtitle;titles.append(title,sub);
   const controls=document.createElement('div');controls.className='news-region-controls';
-  const count=document.createElement('span');count.className='news-region-count';count.textContent=items.length?items.length+' STORIES':'0 STORIES';
+  const count=document.createElement('span');count.className='news-region-count';const metric=nyNewsCounts[desk.key.toLowerCase()]||{incoming:0,draft:0,published:items.length};count.textContent=metric.published+' PUBLISHED · '+metric.draft+' DRAFT';
   const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous '+desk.title+' stories');prev.dataset.newsPage=desk.key;prev.dataset.direction='-1';prev.disabled=items.length<=3;
   const next=document.createElement('button');next.type='button';next.textContent='›';next.setAttribute('aria-label','Next '+desk.title+' stories');next.dataset.newsPage=desk.key;next.dataset.direction='1';next.disabled=items.length<=3;
   controls.append(count,prev,next);head.append(titles,controls);col.append(head);
   const totalPages=Math.max(1,Math.ceil(items.length/3));nyNewsPage[desk.key]=((nyNewsPage[desk.key]%totalPages)+totalPages)%totalPages;
   const pageItems=items.slice(nyNewsPage[desk.key]*3,nyNewsPage[desk.key]*3+3);
   for(let i=0;i<3;i++)col.append(nyNewsCard(pageItems[i]||null,desk,i));
-  const note=document.createElement('div');note.className='news-column-note';note.textContent=items.length?'EDITORIALLY APPROVED · '+(nyNewsPage[desk.key]+1)+' / '+totalPages:'No approved items in this regional desk yet. This is not evidence that no news exists.';col.append(note);
+  const note=document.createElement('div');note.className='news-column-note';note.textContent=items.length?'PUBLIC VERIFIED STORIES · '+(nyNewsPage[desk.key]+1)+' / '+totalPages:'INCOMING '+(nyNewsCounts[desk.key.toLowerCase()]?.incoming||0)+' · AWAITING EDITORIAL REVIEW. No approved public stories yet.';col.append(note);
   root.append(col);
  });
 }
@@ -1065,12 +1066,13 @@ async function loadNews(){
  $('newsState').textContent='CHECKING APPROVED FEED';
  $('newsUpdated').textContent='UPDATING FROM CONNECTED NEWSROOM…';
  try{
-  const r=await fetch('/api/v1/news?limit=50',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const r=await fetch('/api/nyonya/feeds/regional-newsroom?limit=60',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();
-  const approvedGate=d.editorialGate==='VERIFIED_AND_PUBLISHED'&&d.sourceRightsGate==='APPROVED_AND_ENABLED';
-  nyNewsItems=(d.items||[]).filter(x=>['MY','SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA','INT'].includes(String(x.country_code||'').toUpperCase())).map(x=>({...x,verification_status:approvedGate?'VERIFIED':'UNVERIFIED',publication_status:approvedGate?'PUBLISHED':'DRAFT'}));
-  $('newsState').textContent=nyNewsItems.length+' VERIFIED REGIONAL STORIES';
-  if(!nyNewsItems.length){$('newsUpdated').textContent='FEED REACHABLE · 0 PUBLISHED + VERIFIED ITEMS · SOURCE RIGHTS GATE ACTIVE';}
+  nyNewsItems=d.items||[];nyNewsCounts=d.counts||{};
+  const metrics=Object.values(nyNewsCounts);
+  const published=metrics.reduce((n,x)=>n+Number(x.published||0),0),draft=metrics.reduce((n,x)=>n+Number(x.draft||0),0),incoming=metrics.reduce((n,x)=>n+Number(x.incoming||0),0);
+  $('newsState').textContent=published+' PUBLISHED · '+draft+' DRAFT · '+incoming+' INCOMING';
+  if(!published){$('newsUpdated').textContent='REGIONAL FEED CONNECTED · '+incoming+' INCOMING · 0 APPROVED PUBLIC STORIES';}
   const ticker=document.getElementById('nyTickerText');if(ticker){const priority={MY:0,SEA:1,SG:1,ID:1,BN:1,TH:1,VN:1,PH:1,KH:1,LA:1,MM:1,INT:2};const headlines=[...nyNewsItems].sort((a,b)=>{const rank=x=>nyIsMelaka(x)?0:(priority[String(x.country_code||'').toUpperCase()]??9);return rank(a)-rank(b)}).slice(0,8).map(x=>String(x.title||'').trim()).filter(Boolean);ticker.textContent=headlines.length?'MELAKA FIRST · MALAYSIA · ASEAN · WORLD CONTEXT  ◆  '+headlines.join('   ◆   ')+'   ◆   VERIFIED STORIES · ORIGINAL SOURCES':'MELAKA · MALAYSIA · SOUTHEAST ASIA  ◆  REGIONAL EDITORIAL DESK  ◆  APPROVED FEED ONLY  ◆  SOURCE TRANSPARENCY';}
   $('newsUpdated').textContent='LAST CHECK · '+new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())+' MYT · APPROVED FEED ONLY';
   renderNews();
@@ -1637,6 +1639,58 @@ function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,t
  const sentinel=el('div');sentinel.style.cssText='height:2px;grid-column:1/-1';grid.after(sentinel);
  const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))loadPage();},{rootMargin:'700px'});observer.observe(sentinel);
  loadPage();
+})();
+</script>
+<script>
+(()=> {
+ const registry=document.getElementById('nySourceRegistry');
+ if(registry){fetch('/api/nyonya/feeds/status',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||'Registry unavailable');registry.replaceChildren();for(const source of d.sources||[]){const a=document.createElement('a');a.href=source.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=source.source_name+' · '+(source.country_code||source.region.toUpperCase());const state=document.createElement('span');state.textContent=(source.connection_status||'CONFIGURED')+' · '+(source.ingestion_status||'NOT RUN')+' · '+(source.editorial_status||'PENDING REVIEW');a.append(state);registry.append(a);}if(!d.sources?.length)registry.textContent='No source status records yet. The collector will register sources during its next run.';}).catch(e=>{registry.textContent='SOURCE STATUS UNAVAILABLE · '+e.message;});}
+ const host=document.getElementById('nyRssGrid');
+ if(!host||document.getElementById('nyEditorialDesk'))return;
+ const section=document.createElement('section');section.id='nyEditorialDesk';section.className='wrap';
+ section.style.cssText='padding:18px 0 30px';
+ const head=document.createElement('div');head.className='sectionhead';
+ const title=document.createElement('h2');title.textContent='EDITORIAL REVIEW · ADMINISTRATOR ACCESS';
+ const status=document.createElement('span');status.className='mono muted';status.textContent='DRAFTS ARE NOT PUBLIC';
+ head.append(title,status);
+ const load=document.createElement('button');load.type='button';load.className='btn';load.textContent='OPEN EDITORIAL QUEUE';
+ const list=document.createElement('div');list.className='ny-rss-grid';list.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+ const note=document.createElement('p');note.className='ny-rss-state';note.textContent='Editorial approval is restricted to the authenticated platform administrator. Public visitors cannot approve or publish stories.';
+ section.append(head,load,note,list);host.closest('section')?.after(section);
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ async function loadQueue(){
+  note.textContent='CHECKING ADMINISTRATOR SESSION…';list.replaceChildren();
+  try{
+   const r=await fetch('/api/nyonya/feeds/editorial?limit=60',{cache:'no-store',credentials:'same-origin'}),d=await r.json();
+   if(r.status===401||r.status===403)throw Error('Administrator sign-in required. Editorial queue is not available to public visitors.');
+   if(!r.ok)throw Error(d.error||'Editorial queue unavailable');
+   note.textContent=d.count+' DRAFTS · PRIVATE ADMIN REVIEW';
+   for(const item of d.items||[]){
+    const card=el('article','ny-rss-card'),h=el('h3','',item.title),meta=el('small','',(item.source_name||'SOURCE')+' · '+String(item.region||'').toUpperCase()+' · '+(item.country_code||'COUNTRY UNASSIGNED')+' · '+(item.category||'GENERAL'));
+    const summary=el('p','',item.summary||'No summary supplied.');
+    const link=el('a','','OPEN ORIGINAL SOURCE ↗');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';
+    const rights=el('p','ny-rss-state','CONTENT RIGHTS MUST BE CONFIRMED. Source images remain hidden unless image rights are separately approved.');
+    const actions=el('div','ny-rss-actions');
+    const approve=el('button','','APPROVE TEXT + PUBLISH');approve.type='button';
+    approve.addEventListener('click',async()=>{
+     if(!window.confirm('Confirm that you reviewed this story and have permission to publish its headline and summary. Any source image will remain hidden.'))return;
+     approve.disabled=true;
+     try{const response=await fetch('/api/nyonya/feeds/item/'+encodeURIComponent(item.id)+'/approve',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({contentRightsApproved:true})});const result=await response.json();if(!response.ok)throw Error(result.error||'Approval failed');card.remove();note.textContent='STORY APPROVED · TEXT PUBLISHED · SOURCE IMAGE NOT APPROVED';}
+     catch(e){note.textContent=e.message;approve.disabled=false;}
+    });
+    const reject=el('button','','REJECT DRAFT');reject.type='button';
+    reject.addEventListener('click',async()=>{
+     const reason=window.prompt('Enter a short editorial rejection reason:');if(!reason||reason.trim().length<4)return;
+     reject.disabled=true;
+     try{const response=await fetch('/api/nyonya/feeds/item/'+encodeURIComponent(item.id)+'/reject',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({reason})});const result=await response.json();if(!response.ok)throw Error(result.error||'Rejection failed');card.remove();note.textContent='DRAFT REJECTED · DECISION AUDITED';}
+     catch(e){note.textContent=e.message;reject.disabled=false;}
+    });
+    actions.append(approve,reject);card.append(h,meta,summary,link,rights,actions);list.append(card);
+   }
+   if(!d.items?.length)list.append(el('p','ny-rss-state','No draft items are waiting for review.'));
+  }catch(e){note.textContent=e.message;}
+ }
+ load.addEventListener('click',loadQueue);
 })();
 </script>
 </body></html>
