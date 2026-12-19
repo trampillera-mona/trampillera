@@ -1,20 +1,21 @@
 import crypto from "node:crypto";
 
 const FEEDS = [
-  { key:"malay-mail-malaysia", name:"Malay Mail · Malaysia", publisher:"https://www.malaymail.com", url:"https://www.malaymail.com/rss/malaysia", fallback:"malaysia" },
   { key:"fmt-headlines", name:"Free Malaysia Today · Headlines", publisher:"https://www.freemalaysiatoday.com", url:"https://www.freemalaysiatoday.com/feeds/rss/headlines", fallback:"malaysia" },
   { key:"fmt-main-feed", name:"Free Malaysia Today · Main Feed", publisher:"https://freemalaysiatoday.com", url:"https://cms.freemalaysiatoday.com/feed", fallback:"malaysia" },
-  { key:"planmalaysia-melaka", name:"PLANMalaysia Melaka · Official Updates", publisher:"https://jpbdmelaka.gov.my", url:"https://jpbdmelaka.gov.my/v2/xs/news_rss_msmy.php", fallback:"melaka" },
+  { key:"melaka-hari-ini", name:"Melaka Hari Ini · Latest", publisher:"https://www.melakahariini.my", url:"https://www.melakahariini.my/category/terkini/", format:"html", fallback:"melaka" },
+  { key:"malaysiakini-my", name:"Malaysiakini · Malaysia", publisher:"https://www.malaysiakini.com", url:"https://www.malaysiakini.com/my/rss/news.rss", fallback:"malaysia" },
+  { key:"malaysia-asia-travel", name:"Malaysia Asia · Travel & Tourism", publisher:"https://malaysia-asia.my", url:"https://malaysia-asia.my/feed", fallback:"malaysia" },
   { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
   { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
 ];
 const CATEGORIES = [
-  ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail/],
-  ["hospitality", /hotel|resort|homestay|hospitality|accommodation|guesthouse|room booking|hotelier/],
+  ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail|pelancong|pelancongan|percutian|perjalanan|destinasi|pantai|jeti|muzium|sungai|bot pelancong/],
+  ["hospitality", /hotel|resort|homestay|hospitality|accommodation|guesthouse|room booking|hotelier|penginapan|inap desa/],
   ["business-economy", /business|economy|investment|company|market|trade|jobs|employment|startup|entrepreneur|ringgit/],
-  ["culture-heritage", /culture|heritage|peranakan|baba nyonya|museum|festival|traditional|craft|historic|unesco/],
-  ["food-lifestyle", /food|restaurant|cuisine|hawker|street food|chef|cafe|coffee|culinary|lifestyle/],
-  ["transport-infrastructure", /traffic|transport|road|rail|port|infrastructure|bus|ferry|highway|airport|construction/],
+  ["culture-heritage", /culture|heritage|peranakan|baba nyonya|museum|festival|traditional|craft|historic|unesco|warisan|budaya|sejarah|kebudayaan|seni/],
+  ["food-lifestyle", /food|restaurant|cuisine|hawker|street food|chef|cafe|coffee|culinary|lifestyle|makanan|restoran|masakan/],
+  ["transport-infrastructure", /traffic|transport|road|rail|port|infrastructure|bus|ferry|highway|airport|construction|pengangkutan|jalan raya|pelabuhan|lapangan terbang/],
   ["science-environment", /environment|weather|flood|storm|coast|pollution|conservation|climate|science|research|technology/]
 ];
 const ASEAN = /\b(malaysia|singapore|indonesia|brunei|thailand|vietnam|philippines|cambodia|laos|myanmar|asean|nusantara)\b/i;
@@ -72,17 +73,47 @@ export function parseNyonyaRss(xml,source) {
   }
   return rows;
 }
+export function parseNyonyaHtmlNews(html,source) {
+  const blocks=[...String(html).matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)].slice(0,60);
+  const rows=[],seen=new Set();
+  for(const match of blocks){
+    const block=match[1];
+    const anchors=[...block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+    const blockTitle=decodeXml(block.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i)?.[1]||"");
+    let chosen=null,title="";
+    for(const a of anchors){
+      const href=a[1].match(/\bhref=["']([^"']+)["']/i)?.[1]||"";
+      const heading=a[2].match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i)?.[1]||a[2];
+      const candidate=decodeXml(heading)||blockTitle;
+      if(candidate.length>=12&&safeHttps(href,source.publisher)){chosen=href;title=candidate;break;}
+    }
+    if(!chosen||!title||seen.has(chosen))continue;
+    const originalUrl=safeHttps(chosen,source.publisher);
+    if(!originalUrl)continue;seen.add(chosen);
+    const summary=decodeXml(block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
+    const date=block.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1]||"";
+    const imageUrl=imageFromEntry(block,source.publisher);
+    const classification=classifyNyonyaItem(title,summary,source.fallback);
+    const externalId=crypto.createHash("sha256").update(source.key+"|"+originalUrl).digest("hex");
+    rows.push({sourceKey:source.key,sourceName:source.name,externalId,title:title.slice(0,500),summary:summary.slice(0,600),
+      originalUrl,publishedAt:date||null,imageUrl:imageUrl||null,imageStatus:imageUrl?"RIGHTS_REVIEW":"NO_IMAGE",
+      region:classification.region,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
+  }
+  if(!blocks.length)throw new Error("Melaka page returned no article cards; HTML structure may have changed");
+  return rows;
+}
 async function fetchFeed(source) {
   const response=await fetch(source.url,{redirect:"follow",signal:AbortSignal.timeout(12000),headers:{
     "user-agent":"NYONYA-Regional-Newsroom/1.0 (+https://trampillera.com)",
-    accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"
+    accept:source.format==="html"?"text/html,application/xhtml+xml":"application/rss+xml, application/atom+xml, application/xml, text/xml"
   }});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const finalUrl=new URL(response.url||source.url);
-  const allowedHost=new URL(source.publisher).hostname;
+  const allowedHost=new URL(source.feedHost||source.publisher).hostname;
   if(finalUrl.protocol!=="https:"||!(finalUrl.hostname===allowedHost||finalUrl.hostname.endsWith("."+allowedHost)))throw new Error("Feed redirect left publisher domain");
   const xml=await response.text();
   if(xml.length>2_000_000)throw new Error("Feed exceeded 2 MB limit");
+  if(source.format==="html")return parseNyonyaHtmlNews(xml,source);
   if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Publisher endpoint returned HTML or an unsupported document, not RSS/Atom XML");
   return parseNyonyaRss(xml,source);
 }

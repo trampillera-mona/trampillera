@@ -4,9 +4,9 @@ This is an isolated NYONYA regional intake layer inside the existing TRAMPILLERA
 
 ## Included
 
-- Malay Mail Malaysia RSS (source availability may vary)
+- Melaka Hari Ini latest news page (HTML metadata parser)
 - Free Malaysia Today headlines and main feeds
-- PLANMalaysia Melaka official updates RSS
+- Malaysiakini Malaysia RSS and Malaysia Asia travel RSS
 - Channel NewsAsia Asia and World RSS
 - Image metadata extraction from RSS enclosure / media tags
 - Stable item identity and PostgreSQL deduplication
