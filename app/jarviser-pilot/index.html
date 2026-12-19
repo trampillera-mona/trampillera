@@ -258,6 +258,21 @@ window.addEventListener("message",event=>{
   if(accessToken)refreshDiagnostics();
  }
  if(d.type==="DIAGNOSTICS_REFRESH"){refreshDiagnostics()}
+
+ if(d.type==="ASSISTANT_REQUEST"){
+  const prompt=typeof d.prompt==="string"?d.prompt.trim().slice(0,4000):"";
+  if(!accessToken){stationMessage("ASSISTANT_RESPONSE",{error:"Pilot console is locked. Unlock the console first.",status:"LOCKED"});return}
+  if(!prompt){stationMessage("ASSISTANT_RESPONSE",{error:"Please enter a message.",status:"EMPTY INPUT"});return}
+  stationMessage("ASSISTANT_RESPONSE",{reply:"Request accepted. Waiting for the AI provider…",status:"PROCESSING"});
+  api("/api/pilot/tasks",{method:"POST",body:JSON.stringify({title:"JARVISER NATURAL LANGUAGE REQUEST",task_type:"INTELLIGENCE",classification:"PUBLIC",prompt})})
+   .then(result=>{
+    const task=result.task||{};
+    stationMessage("ASSISTANT_RESPONSE",{reply:result.reply||"No provider response returned.",status:[task.status||"UNKNOWN",task.provider||"PROVIDER UNKNOWN",task.model||"MODEL UNKNOWN","UNVERIFIED · HUMAN REVIEW REQUIRED"].join(" · ")});
+    refreshDiagnostics();
+   })
+   .catch(error=>stationMessage("ASSISTANT_RESPONSE",{error:error.data?.error||error.message||"AI provider request failed.",status:"REQUEST FAILED · NO SUCCESS CLAIMED"}));
+ }
+
  if(d.type==="CORE_INSERTED"){
   if(accessToken)checkOllama();
   else setMessage("ollamaResult","Virtual cartridge inserted. Unlock the pilot console to verify a real Ollama connection.");
