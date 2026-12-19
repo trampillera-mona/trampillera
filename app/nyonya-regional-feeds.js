@@ -157,7 +157,8 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     await pool.query("ALTER TABLE nyonya_regional_feed_items ADD COLUMN IF NOT EXISTS reviewed_by TEXT");
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_region_date_idx ON nyonya_regional_feed_items(region,published_at DESC)");
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_public_idx ON nyonya_regional_feed_items(region,publication_status,verification_status,published_at DESC)");
-    await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
+    await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',editorial_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
+    await pool.query("ALTER TABLE nyonya_regional_feed_sources ADD COLUMN IF NOT EXISTS editorial_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW'");
   }
   async function sync(){
     if(busy)return {state:"BUSY"};
@@ -208,7 +209,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
         COUNT(*) FILTER(WHERE publication_status='DRAFT')::int AS draft,
         COUNT(*) FILTER(WHERE verification_status='VERIFIED' AND publication_status='PUBLISHED' AND content_rights_status='APPROVED')::int AS published
         FROM nyonya_regional_feed_items`);
-      const sourceRows=await pool.query("SELECT source_key,source_name,source_url,country_code,region,connection_status,ingestion_status,last_checked_at,last_success_at,last_error FROM nyonya_regional_feed_sources ORDER BY source_name");
+      const sourceRows=await pool.query("SELECT source_key,source_name,source_url,country_code,region,connection_status,ingestion_status,editorial_status,last_checked_at,last_success_at,last_error FROM nyonya_regional_feed_sources ORDER BY source_name");
       res.set("Cache-Control","no-store");
       res.json({service:"NYONYA Regional RSS",state:lastRunState,lastRunAt,publicPreview:publicPreview(),
         schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",configuredSources:FEEDS.length,sources:sourceRows.rows,counts:r.rows[0],errors:lastErrors});
