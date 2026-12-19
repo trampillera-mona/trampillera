@@ -32,6 +32,7 @@ html[data-theme="light"] .ny-live-feature{background:linear-gradient(120deg,#e6e
 .ny-live-camera.has-embed .ny-live-player-link{position:absolute;z-index:2;right:8px;bottom:7px;padding:5px 7px;border-radius:5px;background:#06100ddd;color:#f2dfb5}
 </style>
 <link rel="stylesheet" href="/nyonya/assets/nyonya-shared-masthead.css?v=3">
+<link rel="stylesheet" href="/shared/jarviser-public-assistant.css?v=1">
 </head>
 <body>
 <div class="topline"><div class="wrap">MELAKA · MALAYSIA · NUSANTARA &nbsp; / &nbsp; REGIONAL LIVE INFORMATION</div></div>
@@ -163,4 +164,5 @@ function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,t
 [q,s,t].forEach(el=>el.addEventListener(el===q?'input':'change',render));document.getElementById('nyLiveClose').addEventListener('click',closeCamera);document.getElementById('nyLiveFullscreen').addEventListener('click',()=>{if(modal.requestFullscreen)modal.requestFullscreen().catch(()=>{});});modal.addEventListener('click',e=>{if(e.target===modal)closeCamera();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCamera();});render();
 })();
 </script>
+<script src="/shared/jarviser-public-assistant.js?v=1" defer></script>
 </body></html>
