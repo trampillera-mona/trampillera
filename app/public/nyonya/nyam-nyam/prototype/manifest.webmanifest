@@ -1,0 +1,24 @@
+{
+  "name": "NYAM-NYAM — Food Discovery & Operations",
+  "short_name": "NYAM-NYAM",
+  "description": "Food discovery and restaurant operations prototype.",
+  "start_url": "/nyonya/nyam-nyam/prototype/",
+  "scope": "/nyonya/nyam-nyam/prototype/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f0df",
+  "theme_color": "#315b3e",
+  "categories": [
+    "food",
+    "travel",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
