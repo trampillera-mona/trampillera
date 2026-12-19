@@ -1,0 +1,85 @@
+-- NYONYA data model proposal v0.1
+-- DESIGN DOCUMENT ONLY. NOT A MIGRATION. DO NOT EXECUTE.
+-- Requires review against the live platform schema, migration history,
+-- backup/restore procedure, data retention, and branch ownership model.
+
+-- Proposed tables (names are reserved for review):
+-- restaurant_organizations
+--   id UUID PK, name TEXT, created_at TIMESTAMPTZ
+-- restaurant_branches
+--   id UUID PK, organization_id UUID FK, branch_code TEXT,
+--   name TEXT, currency CHAR(3), timezone TEXT, default_locale TEXT,
+--   status TEXT, created_at TIMESTAMPTZ, UNIQUE(organization_id, branch_code)
+-- restaurant_users
+--   id UUID PK, email CITEXT UNIQUE, display_name TEXT,
+--   password_hash TEXT or external_identity_id TEXT, status TEXT
+-- restaurant_roles
+--   id UUID PK, role_key TEXT UNIQUE
+-- restaurant_user_branch_roles
+--   user_id UUID FK, branch_id UUID FK, role_id UUID FK,
+--   PRIMARY KEY(user_id, branch_id, role_id)
+-- restaurant_tables
+--   id UUID PK, branch_id UUID FK, table_code TEXT, capacity INT,
+--   area_key TEXT, active BOOLEAN, UNIQUE(branch_id, table_code)
+-- restaurant_menu_categories
+--   id UUID PK, branch_id UUID FK, category_key TEXT,
+--   sort_order INT, published BOOLEAN
+-- restaurant_dishes
+--   id UUID PK, branch_id UUID FK, category_id UUID FK,
+--   dish_key TEXT, original_name TEXT, price NUMERIC(12,2),
+--   currency CHAR(3), spice_level SMALLINT CHECK (spice_level BETWEEN 0 AND 3),
+--   available BOOLEAN, published BOOLEAN, prep_minutes INT
+-- restaurant_dish_translations
+--   dish_id UUID FK, locale_code TEXT, name TEXT, description TEXT,
+--   PRIMARY KEY(dish_id, locale_code)
+-- restaurant_ingredients
+--   id UUID PK, ingredient_key TEXT UNIQUE, canonical_name TEXT
+-- restaurant_dish_ingredients
+--   dish_id UUID FK, ingredient_id UUID FK, quantity NUMERIC,
+--   unit TEXT, PRIMARY KEY(dish_id, ingredient_id)
+-- restaurant_dish_allergens
+--   dish_id UUID FK, allergen_key TEXT, evidence_status TEXT,
+--   reviewed_by UUID, reviewed_at TIMESTAMPTZ,
+--   PRIMARY KEY(dish_id, allergen_key)
+-- restaurant_reservations
+--   id UUID PK, branch_id UUID FK, table_id UUID NULL FK,
+--   guest_name TEXT, guest_contact TEXT, party_size INT,
+--   requested_at TIMESTAMPTZ, status TEXT, hold_expires_at TIMESTAMPTZ,
+--   created_at TIMESTAMPTZ, updated_at TIMESTAMPTZ
+-- restaurant_orders
+--   id UUID PK, branch_id UUID FK, reservation_id UUID NULL FK,
+--   table_id UUID NULL FK, status TEXT, payment_status TEXT,
+--   currency CHAR(3), subtotal NUMERIC(12,2), tax_total NUMERIC(12,2),
+--   total NUMERIC(12,2), created_at TIMESTAMPTZ, updated_at TIMESTAMPTZ
+-- restaurant_order_items
+--   id UUID PK, order_id UUID FK, dish_id UUID FK,
+--   dish_name_snapshot TEXT, unit_price_snapshot NUMERIC(12,2),
+--   quantity INT, modifiers JSONB, item_status TEXT
+-- restaurant_kitchen_tickets
+--   id UUID PK, order_id UUID FK, branch_id UUID FK,
+--   station_key TEXT, status TEXT, created_at TIMESTAMPTZ,
+--   updated_at TIMESTAMPTZ
+-- restaurant_kitchen_ticket_events
+--   id UUID PK, ticket_id UUID FK, event_type TEXT,
+--   actor_user_id UUID NULL, details JSONB, created_at TIMESTAMPTZ
+-- restaurant_audit_events
+--   id UUID PK, branch_id UUID NULL FK, actor_user_id UUID NULL,
+--   event_type TEXT, entity_type TEXT, entity_id UUID,
+--   details JSONB, created_at TIMESTAMPTZ
+-- restaurant_idempotency_keys
+--   id UUID PK, scope_key TEXT, idempotency_key TEXT,
+--   request_hash TEXT, response_status INT, response_body JSONB,
+--   expires_at TIMESTAMPTZ, created_at TIMESTAMPTZ,
+--   UNIQUE(scope_key, idempotency_key)
+
+-- Required design decisions before migration:
+-- 1. Decide organization/branch ownership and whether shared menu templates exist.
+-- 2. Define exclusion constraints for overlapping table holds/reservations.
+-- 3. Define exact status enums and permitted transition functions.
+-- 4. Decide money precision, tax calculation, rounding, and receipt rules.
+-- 5. Define guest identity/token storage and retention.
+-- 6. Define inventory recipe units and stock movement ledger.
+-- 7. Add indexes based on actual query patterns.
+-- 8. Define deletion/anonymization rules for personal data.
+-- 9. Verify PostgreSQL extension availability before using CITEXT or UUID helpers.
+-- 10. Add migration only after a verified backup and restore test.
