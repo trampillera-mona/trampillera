@@ -112,6 +112,8 @@ test("NYONYA regional taxonomy recognises Malaysia and Southeast Asia without ch
   assert.equal(inferNewsRegion("MY","Melaka heritage tourism and Jonker Street"), "Melaka");
   assert.equal(inferNewsRegion("MY","Malaysia national budget update"), "Malaysia");
   assert.equal(inferNewsRegion("INT","World aviation market update"), "International");
+  assert.equal(inferNewsRegion("WB","Western Balkans regional update"), "Western Balkans");
+  assert.equal(inferNewsRegion("RS","Serbia local update"), "Serbia");
   assert.equal(NEWS_LANGUAGES.includes("ms"), true);
 });
 
