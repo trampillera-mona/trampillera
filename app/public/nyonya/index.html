@@ -873,6 +873,29 @@ function nyNewsCard(item,desk,index){
  if(item){const sourceLine=document.createElement('div');sourceLine.className='news-source-line';const sourceName=document.createElement('span');sourceName.textContent='SOURCE · '+(item.source_name||'NOT SUPPLIED');sourceLine.append(sourceName);if(item.original_url&&/^https?:\/\//i.test(item.original_url)){const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='OPEN ORIGINAL ↗';sourceLine.append(link)}else{const missing=document.createElement('span');missing.textContent='ORIGINAL LINK NOT SUPPLIED';sourceLine.append(missing)}body.append(sourceLine)}
  a.append(img,body);return a;
 }
+function renderFeaturedStories(){
+ const root=document.getElementById('nyFeaturedStories');if(!root)return;root.replaceChildren();
+ const ordered=[...nyNewsItems].sort((a,b)=>{
+  const rank=x=>nyIsMelaka(x)?0:(String(x.country_code||'').toUpperCase()==='MY'?1:(nySeaCodes.includes(String(x.country_code||'').toUpperCase())?2:3));
+  return rank(a)-rank(b)||new Date(b.published_at||0)-new Date(a.published_at||0);
+ }).slice(0,3);
+ const fallback=[
+  {title:'MELAKA · HERITAGE & CITY LIFE',desc:'Lead editorial slot reserved for the next approved Melaka report.',image:nyNewsDesks[0].image},
+  {title:'MALAYSIA · HOSPITALITY & ECONOMY',desc:'Lead editorial slot reserved for an approved national report.',image:nyNewsDesks[1].image},
+  {title:'SOUTHEAST ASIA · REGIONAL CONTEXT',desc:'Lead editorial slot reserved for an approved ASEAN report.',image:nyNewsDesks[2].image}
+ ];
+ for(let i=0;i<3;i++){
+  const item=ordered[i]||null,base=fallback[i],card=document.createElement('article');card.className='ny-featured-card';
+  const img=document.createElement('img');img.loading='lazy';img.alt=item?(item.title||'Approved regional story'):base.title;img.src=nySafeImage(item&&item.image_url,base.image);img.onerror=()=>{img.onerror=null;img.src=base.image};
+  const copy=document.createElement('div');copy.className='ny-featured-copy';
+  const meta=document.createElement('small');meta.textContent=item?'✓ VERIFIED · '+(item.source_name||'APPROVED SOURCE'):'EDITORIAL SLOT · AWAITING APPROVAL';
+  const title=document.createElement('h3');title.textContent=item?(item.title||'Untitled approved story'):base.title;
+  const summary=document.createElement('p');summary.textContent=item?(item.summary||'Open the original source for the full report.'):base.desc;
+  copy.append(meta,title,summary);
+  if(item&&item.original_url&&/^https?:\/\//i.test(item.original_url)){const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='READ ORIGINAL SOURCE ↗';copy.append(link)}
+  card.append(img,copy);root.append(card);
+ }
+}
 function renderNews(){
  const region=$('newsRegion').value,category=$('newsCategory').value,query=$('newsQuery').value.trim().toLowerCase();
  const filtered=nyNewsItems.filter(x=>{
@@ -882,6 +905,7 @@ function renderNews(){
   return (region==='all'||(region==='melaka'&&nyIsMelaka(x)&&(country==='MY'||nySeaCodes.includes(country)))||(region==='MY'&&country==='MY'&&!nyIsMelaka(x))||(region==='SEA'&&nySeaCodes.includes(country))||(region==='WORLD'&&country==='INT'))&&(category==='all'||cat===category)&&(!query||text.includes(query));
 });
 const root=$('newsFeed');root.replaceChildren();
+ renderFeaturedStories();
  nyNewsDesks.forEach(desk=>{
   const col=document.createElement('section');col.className='news-region-column';col.setAttribute('aria-label',desk.title+' news');
   const items=filtered.filter(desk.match);
