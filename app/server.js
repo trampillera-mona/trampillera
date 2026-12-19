@@ -2119,6 +2119,7 @@ app.post("/api/nyonya/intelligence/chat", rateLimit({windowMs:60_000,limit:8,sta
   const workspace=resolveNyonyaWorkspace(workspaceKey);
   const message=clean(req.body?.message,1600);
   const locale=clean(req.body?.locale,16)||"en";
+  const messages=Array.isArray(req.body?.history)?req.body.history.slice(-10).map(item=>({role:item?.role==="assistant"?"assistant":"user",content:clean(item?.content,1200)})).filter(item=>item.content):[];
   if(!workspace) return res.status(400).json({error:"A valid NYONYA workspace is required.",code:"INVALID_WORKSPACE"});
   if(!message) return res.status(400).json({error:"Message is required.",code:"MESSAGE_REQUIRED"});
   if(["administration","management"].includes(workspaceKey)) {
@@ -2141,7 +2142,7 @@ app.post("/api/nyonya/intelligence/chat", rateLimit({windowMs:60_000,limit:8,sta
   if(!providers.length) return res.status(503).json({error:"NYONYA GastroMind has no approved, authenticated model provider configured. No message was sent to a public fallback service.",code:"NYONYA_AI_PROVIDER_NOT_CONFIGURED"});
   const systemPrompt=buildNyonyaSystemPrompt(workspaceKey,locale)
     +"\n\nIMPORTANT CURRENT DATA LIMITATION: No verified NYONYA menu, ingredient/allergen, price, stock, reservation, order, staff, supplier or operational database context is connected to this request. Do not answer as if those records were checked. For specific restaurant facts, clearly say that confirmation from restaurant staff is required.";
-  const result=await requestAIWithFallback({providers,message,systemPrompt});
+  const result=await requestAIWithFallback({providers,message,messages,systemPrompt});
   const actor=workspaceKey==="guest"?"guest":String(req.session?.actor||"authenticated_user");
   if(!result.ok) {
     await audit("NYONYA_AI_ROUTE_FAILED","nyonya_ai",workspaceKey,"attempts="+JSON.stringify(result.attempts).slice(0,1200),actor);
