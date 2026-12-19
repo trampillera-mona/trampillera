@@ -47,6 +47,50 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  .controls{left:7px;right:7px;bottom:7px;padding:7px;gap:5px}
  .controls button{padding:7px 8px;font-size:8px}
 }
+
+/* WORKSTATION LAYOUT */
+#stage{inset:0 58px 0 58px}
+.side-tools{position:absolute;z-index:8;top:50%;transform:translateY(-50%);width:46px;display:flex;flex-direction:column;gap:7px;padding:8px 5px;background:rgba(7,15,27,.82);border:1px solid #29415b;border-radius:13px;backdrop-filter:blur(12px)}
+.side-tools.left{left:8px}.side-tools.right{right:8px}
+.side-tools button{width:34px;height:38px;padding:0;border-radius:9px;font-size:15px;display:grid;place-items:center;position:relative}
+.side-tools button span{position:absolute;left:42px;white-space:nowrap;background:#0b1829;border:1px solid var(--line);padding:5px 8px;border-radius:6px;font:9px ui-monospace,monospace;opacity:0;pointer-events:none;z-index:20}
+.side-tools.right button span{left:auto;right:42px}
+.side-tools button:hover span,.side-tools button:focus-visible span{opacity:1}
+.side-tools .active{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 0 1px #58d5e855}
+.diag-dock{left:auto;right:62px;top:76px;width:58px;max-height:calc(100% - 160px);display:flex;flex-direction:column;align-items:center;padding:6px;background:rgba(7,15,27,.88);border:1px solid var(--line);border-radius:12px}
+.diag-dock button{width:42px;height:38px;padding:4px;text-align:center;font-size:0;position:relative}
+.diag-dock button:after{font:11px ui-monospace,monospace}
+.diag-dock button[data-panel="overview"]:after{content:"OV"}.diag-dock button[data-panel="providers"]:after{content:"AI"}.diag-dock button[data-panel="processes"]:after{content:"PS"}.diag-dock button[data-panel="logs"]:after{content:"LG"}.diag-dock button[data-panel="performance"]:after{content:"PF"}.diag-dock button[data-panel="tasks"]:after{content:"TK"}.diag-dock button[data-panel="security"]:after{content:"SC"}
+.diag-window{right:128px;width:min(430px,calc(100% - 270px));top:78px;bottom:76px}
+.ai-window{position:absolute;z-index:12;left:66px;bottom:72px;width:min(390px,calc(100% - 140px));height:min(460px,calc(100% - 150px));display:flex;flex-direction:column;background:rgba(7,15,27,.97);border:1px solid #3b607a;border-radius:13px;box-shadow:0 18px 55px #0009;backdrop-filter:blur(16px);overflow:hidden}
+.ai-window[hidden]{display:none}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#102039;border-bottom:1px solid var(--line)}
+.ai-head strong{font:700 11px ui-monospace,monospace;color:var(--cyan);letter-spacing:.08em}
+.ai-messages{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ai-message{max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 10px;border:1px solid #29415b;border-radius:10px;background:#0d1b2d;font-size:11px}
+.ai-message.user{align-self:flex-end;background:#123449;border-color:#2e6579}
+.ai-message.assistant{align-self:flex-start}
+.ai-compose{padding:9px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:7px}
+.ai-compose textarea{width:100%;min-height:58px;max-height:110px;resize:vertical;background:#081321;border:1px solid #29415b;border-radius:8px;color:var(--text);padding:9px;font:11px/1.4 system-ui}
+.ai-actions{display:flex;flex-direction:column;gap:6px}.ai-actions button{padding:7px 9px;font-size:10px}
+.ai-meta{padding:5px 10px;color:var(--muted);font:9px ui-monospace,monospace}
+.controls{left:66px;right:66px;justify-content:center;padding:7px;gap:6px}
+.controls button{padding:7px 9px;font-size:9px}
+@media(max-width:650px){
+ #stage{inset:0 42px}
+ .side-tools{width:34px;padding:5px 3px;gap:5px}.side-tools.left{left:3px}.side-tools.right{right:3px}
+ .side-tools button{width:26px;height:32px;font-size:12px}
+ .side-tools button span{display:none}
+ .diag-dock{right:42px;left:auto;top:65px;bottom:auto;width:42px;max-height:calc(100% - 140px);display:flex;flex-direction:column;overflow:auto}
+ .diag-dock button{width:30px;height:30px;padding:2px}
+ .diag-window{left:44px;right:44px;top:65px;bottom:100px;width:auto;min-width:0}
+ .ai-window{left:43px;right:43px;bottom:100px;width:auto;height:min(420px,calc(100% - 150px))}
+ .controls{left:42px;right:42px;bottom:5px;padding:5px;gap:4px}
+ .controls button{padding:6px 6px;font-size:8px}
+ .hud{left:43px;right:43px;inset:6px 43px auto}
+ .brand b{font-size:8px}.brand span,.telemetry span{font-size:7px}
+}
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -67,6 +111,30 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button id="fullscreenBtn" class="secondary">FULLSCREEN 3D</button>
  <span id="moduleLabel">VIRTUAL CARTRIDGE · NOT A PHYSICAL DEVICE</span>
 </div>
+
+
+<nav class="side-tools left" aria-label="3D construction tools">
+ <button id="toolSelect" class="active" title="3D selection">⌖<span>SELECT / ORBIT</span></button>
+ <button id="toolBay" title="Hardware bay">▣<span>HARDWARE BAY</span></button>
+ <button id="toolInsert" title="Insert virtual core">＋<span>INSERT VIRTUAL CORE</span></button>
+ <button id="toolReset" title="Reset camera">⌂<span>RESET CAMERA</span></button>
+ <button id="toolAssistant" title="AI Assistant">✧<span>AI ASSISTANT</span></button>
+</nav>
+<nav class="side-tools right" aria-label="Monitoring tools">
+ <button id="toolOverview" title="System overview">◫<span>SYSTEM OVERVIEW</span></button>
+ <button id="toolProviders" title="AI models and providers">AI<span>MODELS & PROVIDERS</span></button>
+ <button id="toolProcesses" title="Process monitor">▤<span>PROCESS MONITOR</span></button>
+ <button id="toolLogs" title="Event journal">≋<span>EVENT JOURNAL</span></button>
+ <button id="toolPerformance" title="Performance">◷<span>PERFORMANCE</span></button>
+ <button id="toolTasks" title="Task ledger">☷<span>TASK LEDGER</span></button>
+ <button id="toolSecurity" title="Security and audit">◇<span>SAFETY & AUDIT</span></button>
+</nav>
+<section class="ai-window" id="aiWindow" aria-label="JARVISER natural language assistant" hidden>
+ <header class="ai-head"><strong>JARVISER · NATURAL LANGUAGE CONSOLE</strong><button id="aiClose" class="secondary" type="button">×</button></header>
+ <div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-message assistant">Hello. Describe what you want to inspect, understand or prepare. This Pilot can analyze and draft; it cannot perform external actions.</div></div>
+ <div class="ai-meta" id="aiStatus">READY · PUBLIC DATA ONLY · HUMAN REVIEW REQUIRED</div>
+ <div class="ai-compose"><textarea id="aiInput" maxlength="4000" placeholder="Ask JARVISER in natural language…"></textarea><div class="ai-actions"><button id="aiSend" type="button">SEND</button><button id="aiVoice" class="secondary" type="button" title="Voice input">🎙 VOICE</button></div></div>
+</section>
 
 <nav class="diag-dock" id="diagDock" aria-label="Diagnostic modules" hidden>
  <button type="button" data-panel="overview" aria-pressed="true">01 · OVERVIEW</button>
@@ -161,6 +229,36 @@ $("fullscreenBtn").addEventListener("click",async()=>{try{if(document.fullscreen
 document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"EXIT FULLSCREEN":"FULLSCREEN 3D"});
 $("diagRefreshBtn").addEventListener("click",()=>send("DIAGNOSTICS_REFRESH"));
 
+
+function openAssistant(){ $("aiWindow").hidden=false; $("aiInput").focus(); }
+function closeAssistant(){ $("aiWindow").hidden=true; }
+function assistantMessage(role,text){const el=node("div","ai-message "+role,text);$("aiMessages").append(el);$("aiMessages").scrollTop=$("aiMessages").scrollHeight;}
+$("toolAssistant").addEventListener("click",()=> $("aiWindow").hidden?openAssistant():closeAssistant());
+$("aiClose").addEventListener("click",closeAssistant);
+$("toolReset").addEventListener("click",()=>$("resetBtn").click());
+$("toolBay").addEventListener("click",()=>$("bayBtn").click());
+$("toolInsert").addEventListener("click",()=>$("insertBtn").click());
+const toolPanels={toolOverview:"overview",toolProviders:"providers",toolProcesses:"processes",toolLogs:"logs",toolPerformance:"performance",toolTasks:"tasks",toolSecurity:"security"};
+Object.entries(toolPanels).forEach(([id,panel])=>$(id).addEventListener("click",()=>{if($("diagDock").hidden){$("diagDock").hidden=false;$("diagToggleBtn").setAttribute("aria-expanded","true");$("diagToggleBtn").textContent="CLOSE CONTROL DECK"}openPanel(panel);}));
+function sendAssistantPrompt(){
+ const prompt=$("aiInput").value.trim();if(!prompt)return;
+ if(!access){$("aiStatus").textContent="LOCKED · UNLOCK PILOT CONSOLE FIRST";return}
+ assistantMessage("user",prompt);$("aiInput").value="";$("aiSend").disabled=true;$("aiVoice").disabled=true;$("aiStatus").textContent="REQUEST SENT · WAITING FOR PROVIDER";
+ send("ASSISTANT_REQUEST",{prompt});
+}
+$("aiSend").addEventListener("click",sendAssistantPrompt);
+$("aiInput").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendAssistantPrompt()}});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){$("aiVoice").disabled=true;$("aiVoice").title="Speech recognition is not supported by this browser.";}
+else{
+ const recognition=new SpeechRecognition();recognition.lang=navigator.language||"en-US";recognition.interimResults=true;recognition.continuous=false;
+ recognition.onstart=()=>{$("aiStatus").textContent="LISTENING · SPEAK NOW";$("aiVoice").textContent="■ STOP"};
+ recognition.onresult=event=>{let transcript="";for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;$("aiInput").value=transcript};
+ recognition.onerror=event=>{$("aiStatus").textContent="VOICE INPUT ERROR · "+event.error;$("aiVoice").textContent="🎙 VOICE"};
+ recognition.onend=()=>{$("aiVoice").textContent="🎙 VOICE";if($("aiInput").value.trim())$("aiStatus").textContent="TRANSCRIPT READY · PRESS SEND";};
+ $("aiVoice").addEventListener("click",()=>{if($("aiVoice").textContent.includes("STOP"))recognition.stop();else{try{recognition.start()}catch(e){$("aiStatus").textContent="VOICE INPUT UNAVAILABLE"}}});
+}
+
 const send=(type,extra={})=>parent.postMessage({source:"TRAMPILLERA_VIRTUAL_STATION",type,...extra},location.origin);
 function renderState(){ $("bayBtn").textContent=open?"CLOSE HARDWARE BAY":"OPEN HARDWARE BAY";$("insertBtn").disabled=!open||installed;$("removeBtn").disabled=!installed;$("coreState").textContent=installed?"OLLAMA CORE INSTALLED":"CORE NOT INSTALLED";$("linkState").textContent="OLLAMA · "+link;$("linkState").style.color=link==="CONNECTED"?"var(--green)":link==="LOCKED"?"var(--muted)":"var(--amber)"}
 $("bayBtn").addEventListener("click",()=>{open=!open;renderState()});
@@ -169,6 +267,7 @@ $("removeBtn").addEventListener("click",()=>{installed=false;cartridge.visible=f
 $("resetBtn").addEventListener("click",()=>{if(controls){camera.position.set(.9,.62,1.65);controls.target.set(0,.27,0);controls.update()}});
 window.addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==parent)return;const d=event.data||{};if(d.source!=="TRAMPILLERA_JARVISER_PILOT")return;
  if(d.type==="DIAGNOSTICS_SNAPSHOT"){diagSnapshot=d.payload||null;renderDiagnosticPanel()}
+ if(d.type==="ASSISTANT_RESPONSE"){assistantMessage("assistant",d.reply||d.error||"No response returned.");$("aiStatus").textContent=d.status||"RESPONSE RECEIVED";$("aiSend").disabled=false;$("aiVoice").disabled=!SpeechRecognition;}
  if(d.type==="PILOT_ACCESS"){access=Boolean(d.unlocked);if(!access){link="LOCKED";diagSnapshot=null;renderDiagnosticPanel()}renderState()}
  if(d.type==="OLLAMA_STATUS"){link=d.status||"NOT VERIFIED";renderState()}
 });
