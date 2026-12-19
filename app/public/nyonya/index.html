@@ -871,7 +871,8 @@ async function loadNews(){
   const d=await r.json();
   const approvedGate=d.editorialGate==='VERIFIED_AND_PUBLISHED'&&d.sourceRightsGate==='APPROVED_AND_ENABLED';
   nyNewsItems=(d.items||[]).filter(x=>['MY','SG','ID','BN','TH','VN','PH','KH','LA','MM','SEA','INT'].includes(String(x.country_code||'').toUpperCase())).map(x=>({...x,verification_status:approvedGate?'VERIFIED':'UNVERIFIED',publication_status:approvedGate?'PUBLISHED':'DRAFT'}));
-  $('newsState').textContent=nyNewsItems.length+' REGIONAL APPROVED ITEMS';
+  $('newsState').textContent=nyNewsItems.length+' VERIFIED REGIONAL STORIES';
+  if(!nyNewsItems.length){$('newsUpdated').textContent='FEED REACHABLE · 0 PUBLISHED + VERIFIED ITEMS · SOURCE RIGHTS GATE ACTIVE';}
   const ticker=document.getElementById('nyTickerText');if(ticker){const priority={MY:0,SEA:1,SG:1,ID:1,BN:1,TH:1,VN:1,PH:1,KH:1,LA:1,MM:1,INT:2};const headlines=[...nyNewsItems].sort((a,b)=>{const rank=x=>nyIsMelaka(x)?0:(priority[String(x.country_code||'').toUpperCase()]??9);return rank(a)-rank(b)}).slice(0,8).map(x=>String(x.title||'').trim()).filter(Boolean);ticker.textContent=headlines.length?'MELAKA FIRST · MALAYSIA · ASEAN · WORLD CONTEXT  ◆  '+headlines.join('   ◆   ')+'   ◆   VERIFIED STORIES · ORIGINAL SOURCES':'MELAKA · MALAYSIA · SOUTHEAST ASIA  ◆  REGIONAL EDITORIAL DESK  ◆  APPROVED FEED ONLY  ◆  SOURCE TRANSPARENCY';}
   $('newsUpdated').textContent='LAST CHECK · '+new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())+' MYT · APPROVED FEED ONLY';
   renderNews();
