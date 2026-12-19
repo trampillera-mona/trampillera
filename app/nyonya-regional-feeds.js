@@ -7,7 +7,11 @@ const FEEDS = [
   { key:"malaysiakini-my", name:"Malaysiakini · Malaysia", publisher:"https://www.malaysiakini.com", url:"https://www.malaysiakini.com/my/rss/news.rss", fallback:"malaysia" },
   { key:"malaysia-asia-travel", name:"Malaysia Asia · Travel & Tourism", publisher:"https://malaysia-asia.my", url:"https://malaysia-asia.my/feed", fallback:"malaysia" },
   { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
-  { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
+  { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" },
+  { key:"cna-singapore", name:"CNA · Singapore", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", fallback:"sea", countryCode:"SG" },
+  { key:"antara-indonesia", name:"ANTARA · Indonesia (English)", publisher:"https://en.antaranews.com", url:"https://en.antaranews.com/rss/latest-news.xml", fallback:"sea", countryCode:"ID" },
+  { key:"bangkok-post-thailand", name:"Bangkok Post · Thailand", publisher:"https://www.bangkokpost.com", url:"https://www.bangkokpost.com/rss/data/thailand.xml", fallback:"sea", countryCode:"TH" },
+  { key:"vietnam-news-travel", name:"Viet Nam News · Travel", publisher:"https://vietnamnews.vn", url:"https://vietnamnews.vn/rss/travel.rss", fallback:"sea", countryCode:"VN" }
 ];
 const CATEGORIES = [
   ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail|pelancong|pelancongan|percutian|perjalanan|destinasi|pantai|jeti|muzium|sungai|bot pelancong/i],
@@ -45,11 +49,22 @@ function imageFromEntry(entry,base) {
   for(const re of patterns){const value=entry.match(re)?.[1];const url=safeHttps(value,base);if(url)return url;}
   return "";
 }
-export function classifyNyonyaItem(title="",summary="",fallback="world") {
+const COUNTRY_RULES = [
+  ["MY", /\b(malaysia|kuala lumpur|putrajaya|johor|penang|sabah|sarawak|selangor|perak|pahang|kelantan|terengganu|negeri sembilan|perlis|kedah|melaka|malacca)\b/i],
+  ["SG", /\b(singapore|singapura|changi|sentosa|marina bay)\b/i],
+  ["ID", /\b(indonesia|jakarta|bali|bandung|surabaya|yogyakarta|nusantara|batam|lombok)\b/i],
+  ["TH", /\b(thailand|bangkok|phuket|chiang mai|pattaya|krabi)\b/i],
+  ["VN", /\b(vietnam|viet nam|hanoi|ho chi minh|da nang|hoi an|phu quoc)\b/i],
+  ["BN", /\b(brunei|bandar seri begawan)\b/i], ["PH", /\b(philippines|manila|cebu|boracay|palawan)\b/i],
+  ["KH", /\b(cambodia|phnom penh|siem reap|angkor)\b/i], ["LA", /\b(laos|vientiane|luang prabang)\b/i],
+  ["MM", /\b(myanmar|burma|yangon|mandalay)\b/i]
+];
+export function classifyNyonyaItem(title="",summary="",fallback="world",countryFallback=null) {
   const text=String(title+" "+summary);
   const region=MELAKA.test(text)?"melaka":MALAYSIA.test(text)?"malaysia":ASEAN.test(text)?"sea":fallback==="melaka"?"melaka":fallback==="malaysia"?"malaysia":fallback==="sea"?"sea":"world";
   const category=CATEGORIES.find(([,pattern])=>pattern.test(text))?.[0]||null;
-  return {region,category};
+  const countryCode=COUNTRY_RULES.find(([,pattern])=>pattern.test(text))?.[0]||countryFallback||(region==="melaka"||region==="malaysia"?"MY":region==="world"?"INT":null);
+  return {region,category,countryCode};
 }
 export function parseNyonyaRss(xml,source) {
   const entries=[...String(xml).matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].slice(0,50);
@@ -65,11 +80,11 @@ export function parseNyonyaRss(xml,source) {
     const guid=readTag(entry,"guid")||readTag(entry,"id")||originalUrl;
     const publishedAt=readTag(entry,"pubDate")||readTag(entry,"published")||readTag(entry,"updated");
     const imageUrl=imageFromEntry(entry,source.publisher);
-    const classification=classifyNyonyaItem(title,summary,source.fallback);
+    const classification=classifyNyonyaItem(title,summary,source.fallback,source.countryCode);
     const externalId=crypto.createHash("sha256").update(source.key+"|"+guid+"|"+originalUrl).digest("hex");
     rows.push({sourceKey:source.key,sourceName:source.name,externalId,title:title.slice(0,500),summary:summary.slice(0,600),
       originalUrl,publishedAt:publishedAt||null,imageUrl:imageUrl||null,imageStatus:imageUrl?"RIGHTS_REVIEW":"NO_IMAGE",
-      region:classification.region,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
+      region:classification.region,countryCode:classification.countryCode,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
   }
   return rows;
 }
@@ -98,11 +113,11 @@ export function parseNyonyaHtmlNews(html,source) {
     const summary=paragraph||decodeXml(block).replace(title,"").trim();
     const date=block.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1]||"";
     const imageUrl=imageFromEntry(block,source.publisher);
-    const classification=classifyNyonyaItem(title,summary,source.fallback);
+    const classification=classifyNyonyaItem(title,summary,source.fallback,source.countryCode);
     const externalId=crypto.createHash("sha256").update(source.key+"|"+originalUrl).digest("hex");
     rows.push({sourceKey:source.key,sourceName:source.name,externalId,title:title.slice(0,500),summary:summary.slice(0,600),
       originalUrl,publishedAt:date||null,imageUrl:imageUrl||null,imageStatus:imageUrl?"RIGHTS_REVIEW":"NO_IMAGE",
-      region:classification.region,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
+      region:classification.region,countryCode:classification.countryCode,category:classification.category,verificationStatus:"UNVERIFIED",publicationStatus:"DRAFT"});
   }
   if(!blocks.length)throw new Error("Melaka page returned no article cards; HTML structure may have changed");
   return rows;
