@@ -219,6 +219,16 @@ export function createNyonyaStaffRouter({ express, pool, requireEmployee, requir
     res.json({ cleared: true });
   }));
 
+  router.get("/admin/employees", requireAdmin, asyncRoute(async (req, res) => {
+    const query = clean(req.query?.q, 120);
+    if (query.length < 2) return res.status(400).json({ error: "Provide at least two characters of an employee name or email." });
+    const result = await pool.query(
+      "SELECT id,email,display_name,department,job_title FROM employees WHERE active=TRUE AND (email ILIKE $1 OR display_name ILIKE $1) ORDER BY display_name LIMIT 30",
+      ["%" + query + "%"]
+    );
+    res.set("Cache-Control", "no-store");
+    res.json({ items: result.rows.map((row) => ({ ...row, id: String(row.id) })) });
+  }));
   // Bootstrap/configuration endpoints are restricted to the existing platform administrator.
   // Branch-scoped manager permissions will be introduced separately; employee UI cannot call these.
   router.get("/admin/branches", requireAdmin, asyncRoute(async (_req, res) => {
