@@ -32,7 +32,7 @@ test("employee routes require the employee guard and provisioning routes require
     assert.equal(h.routes.get(key)[0], h.requireEmployee, key);
   }
   for (const key of [
-    "GET /admin/employees", "GET /admin/branches", "POST /admin/branches",
+    "GET /admin/employees", "GET /admin/branches", "GET /admin/branches/:branchId/stations", "POST /admin/branches",
     "POST /admin/branches/:branchId/activate", "POST /admin/branches/:branchId/stations",
     "POST /admin/assignments"
   ]) assert.equal(h.routes.get(key)[0], h.requireAdmin, key);
@@ -104,4 +104,29 @@ test("revoked selected assignment is cleared on current-station revalidation", a
   assert.equal(res.statusCode, 409);
   assert.equal(res.body.selected, false);
   assert.equal(req.session.nyonyaStaff, undefined);
+});
+
+test("admin can list only stations belonging to the requested branch", async () => {
+  const h = harness(async (sql, params) => {
+    assert.match(sql, /FROM nyonya_stations WHERE branch_id=\$1/);
+    assert.deepEqual(params, ["3"]);
+    return { rowCount: 1, rows: [{ id: "9", branch_id: "3", station_key: "SERVICE", display_name: "Service Floor", status: "ACTIVE" }] };
+  });
+  const res = response();
+  await h.routes.get("GET /admin/branches/:branchId/stations").at(-1)(
+    { params: { branchId: "3" } }, res, (error) => { if (error) throw error; }
+  );
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.items[0].id, "9");
+  assert.equal(res.body.items[0].branchId, "3");
+  assert.equal(res.headers["Cache-Control"], "no-store");
+});
+
+test("admin station list rejects malformed branch identifiers", async () => {
+  const h = harness(async () => { throw new Error("query must not run"); });
+  const res = response();
+  await h.routes.get("GET /admin/branches/:branchId/stations").at(-1)(
+    { params: { branchId: "0;drop" } }, res, (error) => { if (error) throw error; }
+  );
+  assert.equal(res.statusCode, 400);
 });
