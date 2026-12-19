@@ -32,6 +32,7 @@ function recordDiagnosticEvent(level, component, event, details = {}) {
 recordDiagnosticEvent("INFO","BOOT","PILOT_PROCESS_STARTED",{ mode:"SIMULATION_ONLY" });
 const CONSOLE_HTML = await readFile(new URL("./index.html", import.meta.url), "utf8");
 const STATION_HTML = await readFile(new URL("./station/index.html", import.meta.url), "utf8");
+const PLANETARY_HTML = await readFile(new URL("./planetary/index.html", import.meta.url), "utf8");
 const OLLAMA_BASE_URL = String(process.env.OLLAMA_BASE_URL || "").trim();
 const OLLAMA_API_KEY = String(process.env.OLLAMA_API_KEY || "");
 function resolveOllamaBaseUrl() {
@@ -301,6 +302,16 @@ const server = createServer(async (req,res) => {
   });
   const url = new URL(req.url || "/", "http://localhost");
   if (url.pathname === "/api/webcodepath/ai/chat") return handleWebCodePathChat(req,res);
+  if (req.method === "GET" && (url.pathname === "/planetary" || url.pathname === "/planetary/")) {
+    res.writeHead(200, {
+      "Content-Type":"text/html; charset=utf-8",
+      "Cache-Control":"no-store",
+      "X-Content-Type-Options":"nosniff",
+      "Referrer-Policy":"no-referrer",
+      "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    });
+    return res.end(PLANETARY_HTML);
+  }
   if (req.method === "GET" && (url.pathname === "/station" || url.pathname === "/station/")) {
     res.writeHead(200, {
       "Content-Type":"text/html; charset=utf-8",
