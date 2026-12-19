@@ -147,9 +147,9 @@ export function createLuximmoPlatformRouter(express,pool,requireAdmin){
   const args=[];let where="";
   if(geo){args.push(geo);where="WHERE geography_code=$1";}
   args.push(limit);
-  const sql="SELECT m.indicator_key,m.geography_code,m.geography_name,m.period,m.value,m.unit,m.price_basis,m.methodology,m.observation_flags,m.source_updated_at,m.retrieved_at FROM luximmo_market_observations m JOIN luximmo_source_registry s ON s.id=m.source_id WHERE s.access_model='OPEN' AND s.rights_status='APPROVED' "+(geo?"AND m.geography_code=$1 ":"")+"ORDER BY m.period DESC,m.id DESC LIMIT $"+args.length;
+  const sql="SELECT m.indicator_key,m.geography_code,m.geography_name,m.period,m.value,m.unit,m.price_basis,m.methodology,m.observation_flags,m.source_updated_at,m.retrieved_at,s.source_key,s.display_name AS source_name,s.documentation_url AS source_documentation_url,m.dimensions->>'source_url' AS source_url FROM luximmo_market_observations m JOIN luximmo_source_registry s ON s.id=m.source_id WHERE ((s.access_model='OPEN' AND s.rights_status='APPROVED') OR (s.source_key='serbia-rgz-quarterly-house-price-index' AND s.access_model='OPEN' AND s.rights_status='UNREVIEWED' AND s.metadata->>'public_statistical_summary'='true')) "+(geo?"AND m.geography_code=$1 ":"")+"ORDER BY m.period DESC,m.id DESC LIMIT $"+args.length;
   const r=await pool.query(sql,args);
-  res.json({items:r.rows,notice:"Official statistical index observations are not listing prices or individual transaction records."});
+  res.json({items:r.rows,notice:"Official statistical index observations are not listing prices or individual transaction records. Serbia RGZ figures are public-source statistical summaries with attribution; reuse rights remain under review."});
  }));
  router.get("/spatial/context",asyncRoute(async(req,res)=>{
   // A missing bbox uses a small Vranje-area default for the first-run test view.

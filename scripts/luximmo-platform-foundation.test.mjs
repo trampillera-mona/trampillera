@@ -21,12 +21,14 @@ test("Eurostat JSON-stat values are flattened with geography and period dimensio
 
 test("Eurostat adapter restricts geography and records dataset provenance",async()=>{
  let requested;
- const result=await fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{RS:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
+ const result=await fetchEurostatHousePriceIndex({geo:"LU",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{LU:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
  assert.match(requested,/prc_hpi_q/);
- assert.match(requested,/geo=RS/);
+ assert.match(requested,/geo=LU/);
  assert.equal(result.dataset,"prc_hpi_q");
+ assert.equal(result.geography,"LU");
  assert.equal(result.rows[0].value,108.2);
  await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"ZZ",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
+ await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
 });
 
 test("OSM bounding boxes are finite, ordered and bounded",()=>{
@@ -38,7 +40,7 @@ test("OSM bounding boxes are finite, ordered and bounded",()=>{
 
 test("OSM adapter issues a fixed amenity query and retains attribution",async()=>{
  let body="";
- const result=await fetchOsmContext({bbox:[42,20,43,21],fetchImpl:async(_url,options)=>{body=String(options.body);return{ok:true,json:async()=>({elements:[{type:"node",id:12,lat:42.5,lon:20.5,tags:{amenity:"school",name:"Example School"}}]})}}});
+ const result=await fetchOsmContext({bbox:[42,20,43,21],fetchImpl:async(_url,options)=>{body=String(options.body);return{ok:true,text:async()=>JSON.stringify({elements:[{type:"node",id:12,lat:42.5,lon:20.5,tags:{amenity:"school",name:"Example School"}}]})}}});
  assert.match(body,/amenity/);
  assert.match(body,/public_transport/);
  assert.equal(result.features[0].name,"Example School");
@@ -101,4 +103,16 @@ test("property lifecycle import is persistent and public reads are review-gated"
  assert.match(service,/UNVERIFIED','DRAFT','UNCONFIRMED'/);
  assert.match(service,/publication_status='PUBLISHED'/);
  assert.match(service,/luximmo_property_history/);
+});
+
+test("Serbia RGZ public summary is exposed with attribution without clearing rights review",()=>{
+ const service=readFileSync(new URL("../app/luximmo-platform/service.js",import.meta.url),"utf8");
+ const migration=readFileSync(new URL("../app/migrations/0031_luximmo_serbia_rgz_public_summary.sql",import.meta.url),"utf8");
+ assert.match(service,/serbia-rgz-quarterly-house-price-index/);
+ assert.match(service,/public_statistical_summary/);
+ assert.match(service,/source_documentation_url/);
+ assert.match(service,/reuse rights remain under review/i);
+ assert.match(migration,/access_model='OPEN'/);
+ assert.match(migration,/rights_status='UNREVIEWED'/);
+ assert.match(migration,/attribution_required/);
 });

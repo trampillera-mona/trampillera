@@ -1,0 +1,18 @@
+name: ATELJE GEA Cross-Project Live Smoke
+on:
+  pull_request:
+    paths:
+      - "scripts/atelje-cross-project-smoke.mjs"
+      - ".github/workflows/atelje-cross-project-smoke.yml"
+  workflow_dispatch:
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run six sequential ATELJE live requests
+        run: node scripts/atelje-cross-project-smoke.mjs
