@@ -98,3 +98,48 @@ test("JARVISER forwards bounded multi-turn context to the selected model", async
   assert.deepEqual(sent.messages.map(item=>item.role),["system","user","assistant","user"]);
   assert.match(sent.messages[1].content,/Polar Settlement/);
 });
+
+test("strict Gemma pilot mode selects only the exact AI Horde model", () => {
+  const providers = resolveAIProviderPool({
+    JARVISER_PILOT_GEMMA_STRICT:"true",
+    JARVISER_PILOT_GEMMA_MODEL:"koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1",
+    QWEN_API_KEY:"must-not-be-used",
+    QWEN_API_URL:"https://ws-123.eu-central-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
+  });
+  assert.equal(providers.length,1);
+  assert.equal(providers[0].provider,"aihorde-anonymous");
+  assert.equal(providers[0].preferredModel,"koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1");
+  assert.equal(providers[0].strictModel,true);
+});
+
+test("strict Gemma mode fails closed when the exact model has no online worker", async () => {
+  const providers = resolveAIProviderPool({JARVISER_PILOT_GEMMA_STRICT:"true"});
+  let posted = false;
+  const result = await requestAIWithFallback({
+    providers,
+    message:"Return exactly: GEMMA_TEST_OK",
+    systemPrompt:"Identity test only.",
+    fetchImpl:async url => {
+      if (url.endsWith("/models")) return {ok:true,json:async()=>({data:[{id:"other/model",x_horde:{workers:9}}]})};
+      posted = true;
+      return {ok:true,json:async()=>({model:"other/model",choices:[{message:{content:"wrong"}}]})};
+    }
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.attempts[0].error,"no_online_models");
+  assert.equal(posted,false);
+});
+
+test("strict Gemma mode rejects an answer whose returned model identity differs", async () => {
+  const providers = resolveAIProviderPool({JARVISER_PILOT_GEMMA_STRICT:"true"});
+  const result = await requestAIWithFallback({
+    providers,
+    message:"Return exactly: GEMMA_TEST_OK",
+    systemPrompt:"Identity test only.",
+    fetchImpl:async url => url.endsWith("/models")
+      ? {ok:true,json:async()=>({data:[{id:"koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1",x_horde:{workers:1}}]})}
+      : {ok:true,json:async()=>({model:"different-model",choices:[{message:{content:"wrong model answer"}}]})}
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.attempts[0].error,"model_identity_mismatch");
+});

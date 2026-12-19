@@ -4,12 +4,14 @@ import { randomUUID, timingSafeEqual } from "node:crypto";
 import { resolveAIProviderPool } from "../ai-provider.js";
 import { requestAIWithFallback } from "../jarviser-router.js";
 import { validatePilotTask, orderPilotProviders } from "./policy.js";
+import { createInformationFabric } from "../jarviser-information-fabric.js";
 
 const PORT = Number(process.env.PORT || 3000);
 const WEBCODEPATH_ORIGIN = "https://webcodepath-learning-ecosystem.onrender.com";
 const ACCESS_TOKEN = String(process.env.PILOT_ACCESS_TOKEN || "");
 const MAX_BODY_BYTES = 20_000;
 const MAX_TASKS = 100;
+const informationFabric = createInformationFabric(process.env);
 const tasks = new Map();
 const requestTimes = new Map();
 const DIAGNOSTIC_EVENTS = [];
@@ -169,7 +171,7 @@ async function handleTask(req, res) {
   };
 
   try {
-    const providers = orderPilotProviders(resolveAIProviderPool({ AI_PROVIDER:"auto" }));
+    const providers = orderPilotProviders(resolveAIProviderPool({ ...process.env, AI_PROVIDER:"auto" }));
     const result = await requestAIWithFallback({
       providers,
       message:checked.value.prompt,
@@ -343,6 +345,7 @@ const server = createServer(async (req,res) => {
       requests:{ ...PROCESS_METRICS },
       task_ledger:{ retained:tasks.size, limit:MAX_TASKS, storage:"IN_MEMORY" },
       diagnostics:{ event_buffer:DIAGNOSTIC_EVENTS.length, event_limit:DIAGNOSTIC_EVENT_LIMIT, source:"PILOT_APPLICATION_EVENTS" },
+      information_fabric:informationFabric.getStatus(),
       capabilities:{ durable_queue:false, host_cpu_metrics:false, render_platform_logs_in_browser:false }
     });
   }
