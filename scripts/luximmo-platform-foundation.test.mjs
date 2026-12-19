@@ -104,3 +104,15 @@ test("property lifecycle import is persistent and public reads are review-gated"
  assert.match(service,/publication_status='PUBLISHED'/);
  assert.match(service,/luximmo_property_history/);
 });
+
+test("Serbia RGZ public summary is exposed with attribution without clearing rights review",()=>{
+ const service=readFileSync(new URL("../app/luximmo-platform/service.js",import.meta.url),"utf8");
+ const migration=readFileSync(new URL("../app/migrations/0031_luximmo_serbia_rgz_public_summary.sql",import.meta.url),"utf8");
+ assert.match(service,/serbia-rgz-quarterly-house-price-index/);
+ assert.match(service,/public_statistical_summary/);
+ assert.match(service,/source_documentation_url/);
+ assert.match(service,/reuse rights remain under review/i);
+ assert.match(migration,/access_model='OPEN'/);
+ assert.match(migration,/rights_status='UNREVIEWED'/);
+ assert.match(migration,/attribution_required/);
+});
