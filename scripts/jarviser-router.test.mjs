@@ -98,3 +98,58 @@ test("JARVISER forwards bounded multi-turn context to the selected model", async
   assert.deepEqual(sent.messages.map(item=>item.role),["system","user","assistant","user"]);
   assert.match(sent.messages[1].content,/Polar Settlement/);
 });
+
+test("strict preferred AI Horde model selects only the exact online Gemma model", async () => {
+  const calls = [];
+  const gemma = "koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1";
+  const result = await requestAIWithFallback({
+    providers:[{
+      provider:"aihorde-anonymous",
+      endpoint:"https://oai.aihorde.net/v1/chat/completions",
+      modelsEndpoint:"https://oai.aihorde.net/v1/models",
+      apiKey:"0000000000",
+      model:"online-worker-pool",
+      protocol:"chat_completions",
+      preferredModel:gemma
+    }],
+    message:"Identify your model and answer: Gemma pilot check.",
+    systemPrompt:"Return a short test response.",
+    fetchImpl:async (url,options={}) => {
+      calls.push({url,options});
+      if (url.endsWith("/models")) return {ok:true,json:async()=>({data:[
+        {id:"worker/other-model",x_horde:{workers:8}},
+        {id:gemma,x_horde:{workers:1}}
+      ]})};
+      return {ok:true,json:async()=>({model:gemma,choices:[{message:{content:"Gemma route response"}}]})};
+    }
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.model,gemma);
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body).models,[gemma]);
+});
+
+test("strict preferred AI Horde model fails closed when Gemma has no online worker", async () => {
+  let generationCalled=false;
+  const gemma = "koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1";
+  const result = await requestAIWithFallback({
+    providers:[{
+      provider:"aihorde-anonymous",
+      endpoint:"https://oai.aihorde.net/v1/chat/completions",
+      modelsEndpoint:"https://oai.aihorde.net/v1/models",
+      apiKey:"0000000000",
+      model:"online-worker-pool",
+      protocol:"chat_completions",
+      preferredModel:gemma
+    }],
+    message:"test",
+    systemPrompt:"test",
+    fetchImpl:async url => {
+      if (url.endsWith("/models")) return {ok:true,json:async()=>({data:[{id:"worker/other-model",x_horde:{workers:5}}]})};
+      generationCalled=true;
+      return {ok:true,json:async()=>({choices:[{message:{content:"must not run"}}]})};
+    }
+  });
+  assert.equal(result.ok,false);
+  assert.equal(generationCalled,false);
+  assert.equal(result.attempts[0].error,"preferred_model_unavailable");
+});

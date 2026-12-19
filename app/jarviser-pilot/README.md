@@ -1,14 +1,16 @@
-# JARVISER × AI HORDE Pilot
+# JARVISER × Gemma Model Pilot
 
 Isolated Render web service for controlled, public-data-only model trials.
 
 ## Runtime contract
 
-- AI Horde is attempted first; OVH anonymous is the fallback.
-- Ollama is explicitly reported as NOT_CONNECTED until a private, reachable endpoint is configured and verified.
+- The pilot requests exactly `koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1` from AI Horde.
+- Gemma availability is checked against the live worker catalogue for each task. If no worker is online or the response reports a different model, the request fails closed; no alternate model/provider is silently substituted.
+- Ollama remains an optional separate local-core route and is reported as NOT_CONNECTED until a private, reachable endpoint is configured and verified.
 - Only PUBLIC-classified inputs are accepted. Confidential/private inputs are rejected.
 - Task types: INTELLIGENCE, MEDIA_DRAFT, AUTOMATION_PLAN, COMMERCE_SIMULATION.
-- All execution is SIMULATION_ONLY. No publication, transactions, messages, purchases, infrastructure changes, or other external side effects.
+- Text generation is real provider inference in the isolated pilot; the pilot does not publish content, execute tools, send messages, make purchases, move money, or change infrastructure.
+- Every generated response remains UNVERIFIED and requires human review.
 - Human approval remains mandatory for consequential actions.
 - Every task emits a structured Render log event with task ID, provider/model, duration, token usage, retries, worker ID availability, cost status, and verification status.
 - Worker ID and actual cost are reported as UNAVAILABLE unless a provider response supports them. They are never invented.

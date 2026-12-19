@@ -2080,7 +2080,7 @@
         <div class="mv-pane active" id="mv-worlds">
           <div class="grid">
             <div class="mv-card"><div class="source-tag">3D FUI REALM</div><h4>Hex Planet &amp; Saucers</h4><p>Interactive geodesic micro-hex planet, orbiting crafts, Neocube dome magnetizer, and spatial windows.</p><button class="btn primary" onclick="RealmRouter.switchRealm('fui')">Launch 3D FUI ↗</button></div>
-            <div class="mv-card"><div class="source-tag">ORCHESTRATOR</div><h4>JARVISER Reactor</h4><p>53 AI models across regions &amp; architectures, 3-stage pipeline cauldron, voice roles, and AES-GCM vault.</p><button class="btn cyan" onclick="JarvisOrchestrator.open()">Open Reactor ⚙</button></div>
+            <div class="mv-card"><div class="source-tag">ORCHESTRATOR</div><h4>JARVISER Reactor</h4><p>58 model entries, including the Gemma default, across regions &amp; architectures, 3-stage pipeline cauldron, voice roles, and AES-GCM vault.</p><button class="btn cyan" onclick="JarvisOrchestrator.open()">Open Reactor ⚙</button></div>
           </div>
         </div>
         <div class="mv-pane" id="mv-studio">
@@ -2200,7 +2200,7 @@
           </div>
           <div class="cn-footer-col">
             <h4>JARVISER</h4>
-            <a href="#" onclick="event.preventDefault();JarvisOrchestrator.open()">53-Model Reactor &amp; Vault</a>
+            <a href="#" onclick="event.preventDefault();JarvisOrchestrator.open()">Model Pool &amp; Reactor Vault</a>
             <a href="#" onclick="event.preventDefault();MischiefNavigator.open()">Floating Mischief Navigator</a>
             <a href="#" onclick="event.preventDefault();DisplayBuilder.openModal()">Custom Display Builder</a>
           </div>
@@ -2281,11 +2281,11 @@
         <button class="jv-chip" id="btnVault">VAULT</button>
         <button class="jv-chip" id="btnHowto">INSTRUCTIONS</button>
         <span class="sep"></span>
-        <span id="statusProxy" class="jv-chip red">PROXY: OFFLINE</span>
+        <span id="statusProxy" class="jv-chip red">PILOT API: OFFLINE</span>
         <span id="statusPlan" class="jv-chip green">PRO</span>
         <span id="statusBalance" class="jv-chip green">120 TRP</span>
         <span class="sep"></span>
-        <button class="jv-chip" id="btnMix">▶ MIX</button>
+        <button class="jv-chip" id="btnMix">▶ PREVIEW</button>
         <button class="jv-chip" id="btnClear">↻ CLEAR</button>
         <button class="jv-chip" id="btnReset">⇄ RESET CARDS</button>
         <span style="flex:1"></span>
@@ -2326,7 +2326,7 @@
 
         <div id="orchestrator">
           <div id="orch-head">
-            <span id="orch-title">ORCHESTRATOR · Qwen 2.5 3B (Alibaba · base)</span>
+            <span id="orch-title">ORCHESTRATOR · Gemma 4 E2B (Google · default base)</span>
             <span id="orch-voice">voice: on</span>
           </div>
           <div id="orch-log">[BOOT] Orchestrator ready. C2PA watermarking active for trampillera.com.</div>
@@ -2373,9 +2373,9 @@
             <strong style="color:#3b82f6">VAULT · AES-GCM</strong>
             <button class="jv-btn" id="closeVault">✕</button>
           </div>
-          <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">PROXY (<span id="proxyState">OFFLINE</span>)</div>
+          <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">JARVISER PILOT API (<span id="proxyState">OFFLINE</span>)</div>
           <div style="display:flex;gap:4px;margin-bottom:10px">
-            <input id="proxyUrlInput" value="http://localhost:8080" />
+            <input id="proxyUrlInput" value="https://trampillera-jarviser-pilot.onrender.com" />
             <button class="jv-btn primary" id="pingBtn">PING</button>
           </div>
           <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">PIN CODE</div>
@@ -2396,11 +2396,11 @@
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>1.</strong> Drag a model card into a cauldron slot (TRIAGE / ANALYSIS / SYNTHESIS).</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>2.</strong> Click a card to open its info panel: description, instructions, recommendation. You can voice it.</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>3.</strong> Click 🎤 and say: "triage — extract facts", "analysis — assess markets", "synthesis — build the brief".</div>
-          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>4.</strong> Click <code style="color:var(--or)">▶ MIX</code> — the orchestrator runs the pipeline, scores fit, and voices the verdict.</div>
+          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><strong>4.</strong> Click <code style="color:var(--or)">▶ PREVIEW</code> to inspect role-fit estimates only. This does not execute models or charge TRP. Use the Pilot Console for a real Gemma inference test.</div>
           <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">LOCAL SETUP (OLLAMA)</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><code style="color:var(--or)">ollama pull qwen2.5:3b</code><br><code style="color:var(--or)">ollama pull llama3.2:3b</code><br><code style="color:var(--or)">ollama serve</code></div>
-          <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">PROXY (FASTAPI)</div>
-          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><code style="color:var(--or)">pip install fastapi uvicorn httpx pydantic</code><br><code style="color:var(--or)">uvicorn jarviser_proxy:app --port 8080</code></div>
+          <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">LIVE MODEL TEST · GEMMA</div>
+          <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5">Open the <a href="https://trampillera-jarviser-pilot.onrender.com" target="_blank" rel="noopener noreferrer" style="color:var(--or);text-decoration:underline">JARVISER Pilot Console</a>. Submit PUBLIC-only tasks. The pilot requests the exact Gemma model ID and fails rather than silently switching models if Gemma has no online worker.</div>
           <div style="color:#8a8f99;font-size:10px;letter-spacing:.06em;margin:12px 0 6px;border-bottom:1px solid #262932;padding-bottom:3px">ACTION BUS</div>
           <div class="howto-step" style="border-left:2px solid var(--or);padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.5"><code style="color:var(--or)">trampillera:command</code> · <code style="color:var(--or)">jarviser:trp-charged</code> · <code style="color:var(--or)">jarviser:proxy-status</code> · <code style="color:var(--or)">jarviser:model-assigned</code></div>
         </div>
@@ -2422,7 +2422,7 @@
     <div class="nav-header" id="nav-drag-handle">
       <b>JARVISER · MISCHIEF NAVIGATOR</b>
       <div style="display:flex;gap:4px">
-        <button class="icon-btn" onclick="JarvisOrchestrator.open()" title="Open 53-Model Reactor">⚙</button>
+        <button class="icon-btn" onclick="JarvisOrchestrator.open()" title="Open JARVISER Reactor">⚙</button>
         <button class="icon-btn" onclick="MischiefNavigator.close()" aria-label="Close">✕</button>
       </div>
     </div>
@@ -4799,6 +4799,8 @@ const JarvisOrchestrator = (() => {
 
   /* ---------- Full AI Intelligence Registry (63 models) ---------- */
   const MODELS = [
+    { id: 'base-gemma-4-e2b', name: 'Gemma 4 E2B · default', dev: 'Google Gemma · AI Horde worker route', country: 'US', region: 'OTHER', family: 'Gemma', arch: 'Transformer', deploy: ['L5'], cost: 0,
+      tags: ['General', 'Multilingual', 'Reasoning', 'Default'], desc: 'Preferred base model for JARVISER. Requested through the AI Horde worker pool; live worker availability and the actual response model are checked for each pilot request.', instructions: 'AI Horde model ID: koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1. Run a strict test in the JARVISER Pilot Console.', recommendation: 'Default base model. Responses remain UNVERIFIED until provenance checks and human review.' },
     /* --- USA / Canada --- */
     { id: 'us-openai-gpt4o', name: 'GPT-4o Mini', dev: 'OpenAI', country: 'US', region: 'US', family: 'GPT', arch: 'Transformer', deploy: ['L5'], cost: 1,
       tags: ['General', 'Reasoning', 'Vision'], desc: 'Fast and affordable OpenAI model. General purpose with image support.', instructions: 'OpenAI key in Vault. ROUTE=PROXY or DIRECT.', recommendation: 'Great for synthesis and reasoning. Not for private data.' },
@@ -4820,7 +4822,7 @@ const JarvisOrchestrator = (() => {
 
     /* --- China --- */
     { id: 'cn-qwen-base', name: 'Qwen 2.5 3B', dev: 'Alibaba', country: 'CN', region: 'CN', family: 'Qwen', arch: 'Transformer', deploy: ['L1', 'L2', 'L3'], cost: 0,
-      tags: ['General', 'Local', 'Multilingual'], desc: 'Base orchestrator model. Local, free, multilingual.', instructions: 'ollama pull qwen2.5:3b', recommendation: 'Recommended as orchestrator and for TRIAGE.' },
+      tags: ['General', 'Local', 'Multilingual'], desc: 'Additional local model in the JARVISER Model Pool; it is not the default base model.', instructions: 'ollama pull qwen2.5:3b', recommendation: 'Optional local alternative for TRIAGE or analysis.' },
     { id: 'cn-qwen-max', name: 'Qwen Max', dev: 'Alibaba', country: 'CN', region: 'CN', family: 'Qwen', arch: 'Transformer', deploy: ['L5'], cost: 2,
       tags: ['General', 'Coding', 'Vision'], desc: 'Alibaba flagship. Strong at code and vision.', instructions: 'DashScope key.', recommendation: 'Excellent for code and multimodal.' },
     { id: 'cn-deepseek', name: 'DeepSeek V3', dev: 'DeepSeek', country: 'CN', region: 'CN', family: 'DeepSeek', arch: 'MoE', deploy: ['L5', 'L3'], cost: 2,
@@ -4920,7 +4922,7 @@ const JarvisOrchestrator = (() => {
     plan: 'PRO',
     transactions: [],
     proxyOnline: false,
-    proxyBase: 'http://localhost:8080',
+    proxyBase: 'https://trampillera-jarviser-pilot.onrender.com',
     sessionKeys: {},
     locked: false,
     positions: {}
@@ -5164,59 +5166,45 @@ const JarvisOrchestrator = (() => {
     document.getElementById('modalClose').onclick = () => { modal.style.display = 'none'; };
   }
 
-  /* ---------- Mix ---------- */
+  /* ---------- Configuration preview (no model execution) ---------- */
   async function runMix() {
-    const filled = Object.entries(state.pot).filter(([, v]) => v);
-    if (filled.length === 0) { showToast('Cauldron is empty'); speak('The cauldron is empty. Drag at least one model.'); return; }
-
-    const plan = PLANS.find(p => p.id === state.plan) || PLANS[1];
-    const totalCost = filled.reduce((s, [, id]) => s + (MODELS_MAP[id]?.cost || 0), 0) + plan.runCost;
-    if (UNIFIED_STATE.trp < totalCost) {
-      speak(`Insufficient TRP. Need ${totalCost}, balance ${UNIFIED_STATE.trp}.`);
-      showToast(`Insufficient TRP: need ${totalCost}`);
+    const filled = Object.entries(state.pot).filter(([, value]) => value);
+    if (!filled.length) {
+      showToast('Cauldron is empty');
+      speak('The cauldron is empty. Assign models to the stages to preview the configuration.');
       return;
     }
 
     const potEl = document.getElementById('pot');
     if (potEl) potEl.classList.add('boiling');
-    log(`[MIX] Start · plan ${state.plan} · cost ${totalCost} TRP`);
-    speak('Starting the mixer. Analyzing the cauldron composition.');
+    log('[PREVIEW] Configuration review started. No model request will be sent; no TRP will be charged.');
 
+    const results = [];
     for (const [roleKey, modelId] of filled) {
       const model = MODELS_MAP[modelId];
       const role = ROLES[roleKey];
       const slotEl = document.querySelector(`.slot[data-role="${roleKey}"]`);
-      if (slotEl) slotEl.classList.add('bubbling');
       const fit = evaluateFit(roleKey);
-      await new Promise(r => setTimeout(r, 700));
-
+      const score = fit ? fit.score : 0;
+      results.push({ role: role.label, model: model ? model.name : modelId, score });
       if (slotEl) {
-        let outEl = slotEl.querySelector('.slot-output');
-        if (!outEl) { outEl = document.createElement('div'); outEl.className = 'slot-output'; outEl.style.cssText = 'font-size:10px;color:#8a8f99;max-height:44px;overflow-y:auto;margin-top:4px;border-top:1px dashed #262932;padding-top:4px;white-space:pre-wrap;'; slotEl.appendChild(outEl); }
-        outEl.textContent = '';
-        const demo = `[${model.name}] ${role.label}: processing... ${fit ? fit.verdict : ''} (${fit ? fit.score : 0}/100)`;
-        for (const w of demo.split(' ')) {
-          await new Promise(r => setTimeout(r, 35));
-          outEl.textContent += (outEl.textContent ? ' ' : '') + w;
-        }
         slotEl.classList.remove('bubbling');
+        let outEl = slotEl.querySelector('.slot-output');
+        if (!outEl) {
+          outEl = document.createElement('div');
+          outEl.className = 'slot-output';
+          outEl.style.cssText = 'font-size:10px;color:#8a8f99;max-height:44px;overflow-y:auto;margin-top:4px;border-top:1px dashed #262932;padding-top:4px;white-space:pre-wrap;';
+          slotEl.appendChild(outEl);
+        }
+        outEl.textContent = `CONFIGURATION PREVIEW · ${model ? model.name : modelId} · ${role.label} · estimated fit ${score}/100 · NOT EXECUTED`;
       }
     }
 
-    const allScores = filled.map(([k]) => (evaluateFit(k) || { score: 0 }).score);
-    const avg = allScores.reduce((a, b) => a + b, 0) / allScores.length;
-    const verdict = avg >= 75 ? 'The cauldron composition is excellent.' : avg >= 50 ? 'The composition is acceptable, with some weak spots.' : 'The composition is weak; consider replacing models.';
-    log(`[MIX] Result: ${avg.toFixed(0)}/100 · ${verdict}`);
-    speak(`Mix complete. Average compatibility ${avg.toFixed(0)} out of 100. ${verdict}`);
-
-    UNIFIED_STATE.trp -= totalCost;
-    state.transactions.unshift({ ts: Date.now(), amount: -totalCost, reason: `MIX (${filled.length} slots)`, balance: UNIFIED_STATE.trp });
-    window.dispatchEvent(new CustomEvent('jarviser:trp-charged', { detail: { amount: totalCost, reason: 'mix', balance: UNIFIED_STATE.trp } }));
-    dispatch('TRP_TRANSACTION', { delta: -totalCost, reason: 'Mix' });
-    if (typeof MV !== 'undefined' && MV.syncHUD) MV.syncHUD();
-    setTimeout(() => { if (potEl) potEl.classList.remove('boiling'); }, 1200);
+    results.forEach(item => log(`[PREVIEW] ${item.role}: ${item.model} · estimated fit ${item.score}/100 · NOT EXECUTED`));
+    log('[PREVIEW] Complete. Open the JARVISER Pilot Console to run the strict Gemma test.');
+    speak('Configuration preview complete. No model was executed and no credits were charged.');
+    if (potEl) setTimeout(() => potEl.classList.remove('boiling'), 500);
     renderStatus();
-    renderPricing();
   }
 
   /* ---------- Rendering ---------- */
@@ -5284,7 +5272,7 @@ const JarvisOrchestrator = (() => {
   function renderStatus() {
     const sp = document.getElementById('statusProxy');
     if (sp) {
-      sp.textContent = state.proxyOnline ? 'PROXY: ONLINE' : 'PROXY: OFFLINE';
+      sp.textContent = state.proxyOnline ? 'PILOT API: ONLINE' : 'PILOT API: OFFLINE';
       sp.className = 'jv-chip ' + (state.proxyOnline ? 'green' : 'red');
     }
     const planEl = document.getElementById('statusPlan');
@@ -5419,14 +5407,15 @@ const JarvisOrchestrator = (() => {
   async function checkProxy() {
     try {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 2000);
-      const res = await fetch(`${state.proxyBase}/health`, { signal: ctrl.signal });
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(`${state.proxyBase}/api/pilot/health`, { signal: ctrl.signal, cache: 'no-store' });
       clearTimeout(t);
-      state.proxyOnline = res.ok;
+      const health = await res.json().catch(() => ({}));
+      state.proxyOnline = res.ok && health.status === 'available';
     } catch (_) { state.proxyOnline = false; }
     renderStatus();
     window.dispatchEvent(new CustomEvent('jarviser:proxy-status', { detail: { online: state.proxyOnline, baseUrl: state.proxyBase } }));
-    log(`[PROXY] ${state.proxyBase} → ${state.proxyOnline ? 'ONLINE' : 'OFFLINE'}`);
+    log(`[PILOT API] ${state.proxyBase} → ${state.proxyOnline ? 'SERVICE AVAILABLE' : 'NOT VERIFIED'}`);
   }
 
   /* ---------- Bind UI ---------- */
@@ -5955,7 +5944,8 @@ if (requestedView === 'classic' || requestedView === 'cinderella') {
  if(!realTime||!realDate||!corpTime||!corpDate)return;
  let anchorEpoch=Date.now(),anchorMono=performance.now(),syncState='HOST FALLBACK';
  const fmtTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
- const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});\n const fmtCorporateWeekday=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'});
+ const fmtDate=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const fmtCorporateWeekday=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'});
  const corporateBase=new Date(0);corporateBase.setUTCFullYear(1,0,1);corporateBase.setUTCHours(0,0,0,0);
  const pad=n=>String(n).padStart(2,'0');
  function render(){

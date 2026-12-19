@@ -16,6 +16,7 @@ const CONSOLE_HTML = await readFile(new URL("./index.html", import.meta.url), "u
 const STATION_HTML = await readFile(new URL("./station/index.html", import.meta.url), "utf8");
 const OLLAMA_BASE_URL = String(process.env.OLLAMA_BASE_URL || "").trim();
 const OLLAMA_API_KEY = String(process.env.OLLAMA_API_KEY || "");
+const PREFERRED_GEMMA_MODEL = String(process.env.AI_HORDE_MODEL || "koboldcpp/debug-Gemma-4-E2B-it-ARA-Abliterated.i1").trim();
 function resolveOllamaBaseUrl() {
   if (!OLLAMA_BASE_URL) return null;
   try {
@@ -150,7 +151,9 @@ async function handleTask(req, res) {
   };
 
   try {
-    const providers = orderPilotProviders(resolveAIProviderPool({ AI_PROVIDER:"auto" }));
+    const providers = orderPilotProviders(resolveAIProviderPool({ AI_PROVIDER:"auto" }))
+      .filter(provider => provider.provider === "aihorde-anonymous")
+      .map(provider => ({ ...provider, preferredModel:PREFERRED_GEMMA_MODEL }));
     const result = await requestAIWithFallback({
       providers,
       message:checked.value.prompt,
@@ -168,7 +171,11 @@ async function handleTask(req, res) {
     task.retries = Math.max(0,(result.attempts || []).length - (result.ok ? 0 : 1));
     if (!result.ok) {
       task.status = "FAILED";
-      task.error = "all_configured_providers_failed";
+      task.error = (result.attempts || []).some(attempt => attempt.error === "preferred_model_unavailable")
+        ? "preferred_model_unavailable"
+        : (result.attempts || []).some(attempt => attempt.error === "preferred_model_mismatch")
+          ? "preferred_model_mismatch"
+          : "gemma_provider_unavailable";
       task.attempts = result.attempts || [];
     } else {
       task.status = "COMPLETED";
@@ -290,11 +297,19 @@ const server = createServer(async (req,res) => {
     return res.end(CONSOLE_HTML);
   }
   if (req.method === "GET" && (url.pathname === "/ready" || url.pathname === "/api/pilot/health")) {
+    const origin = String(req.headers.origin || "");
+    const allowedOrigins = new Set(["https://trampillera.com","https://www.trampillera.com","https://trampillera.onrender.com"]);
+    if (allowedOrigins.has(origin)) {
+      res.setHeader("Access-Control-Allow-Origin",origin);
+      res.setHeader("Vary","Origin");
+    }
     return json(res,200,{
       status:"available",
-      service:"JARVISER × AI HORDE PILOT",
-      execution_mode:"SIMULATION_ONLY",
-      horde_route:"CONFIGURED_NOT_LIVE_CHECKED",
+      service:"JARVISER × GEMMA MODEL PILOT",
+      execution_mode:"LIVE_MODEL_INFERENCE_ONLY",
+      horde_route:"STRICT_GEMMA_PREFERENCE · NOT_LIVE_CHECKED",
+      preferred_model:PREFERRED_GEMMA_MODEL,
+      preferred_model_policy:"EXACT_MODEL_ONLY · NO_PROVIDER_FALLBACK",
       ollama_route:OLLAMA_BASE_URL ? "CONFIGURED_NOT_LIVE_CHECKED" : "NOT_CONFIGURED",
       task_ledger:"IN_MEMORY_AND_RENDER_LOGS",
       durable_queue:false,
