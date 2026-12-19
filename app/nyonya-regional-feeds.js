@@ -3,6 +3,8 @@ import crypto from "node:crypto";
 const FEEDS = [
   { key:"malay-mail-malaysia", name:"Malay Mail · Malaysia", publisher:"https://www.malaymail.com", url:"https://www.malaymail.com/rss/malaysia", fallback:"malaysia" },
   { key:"fmt-headlines", name:"Free Malaysia Today · Headlines", publisher:"https://www.freemalaysiatoday.com", url:"https://www.freemalaysiatoday.com/feeds/rss/headlines", fallback:"malaysia" },
+  { key:"fmt-main-feed", name:"Free Malaysia Today · Main Feed", publisher:"https://cms.freemalaysiatoday.com", url:"https://cms.freemalaysiatoday.com/feed", fallback:"malaysia" },
+  { key:"planmalaysia-melaka", name:"PLANMalaysia Melaka · Official Updates", publisher:"https://jpbdmelaka.gov.my", url:"https://jpbdmelaka.gov.my/v2/xs/news_rss_msmy.php", fallback:"melaka" },
   { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
   { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
 ];
@@ -140,24 +142,41 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
         schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",sources:FEEDS.map(({key,name,url})=>({key,name,url})),counts:r.rows[0],errors:lastErrors});
     }catch(error){res.status(503).json({state:"UNAVAILABLE",error:error.message});}
   });
-  router.get("/preview",async(req,res)=>{
+  async function readPage(req,res){
     if(!publicPreview())return res.status(403).json({error:"SEA_FEED_PUBLIC is disabled. Regional feed previews are not public."});
     try{
       await ensureTable();
       const region=["melaka","malaysia","sea","world"].includes(req.query.region)?req.query.region:null;
-      const limit=Math.min(60,Math.max(1,Number.parseInt(req.query.limit,10)||24));
-      const values=[];const where=region?"WHERE region=$1":"";
-      if(region)values.push(region);values.push(limit);
-      const r=await pool.query(`SELECT id,source_name,title,summary,original_url,published_at,
-        CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,
-        region,category,verification_status,publication_status,first_seen_at
-        FROM nyonya_regional_feed_items ${where}
-        ORDER BY CASE region WHEN 'melaka' THEN 0 WHEN 'malaysia' THEN 1 WHEN 'sea' THEN 2 ELSE 3 END,
-        published_at DESC NULLS LAST,first_seen_at DESC LIMIT $${values.length}`,values);
+      const category=["tourism-travel","hospitality","business-economy","culture-heritage","food-lifestyle","transport-infrastructure","science-environment"].includes(req.query.category)?req.query.category:null;
+      const q=String(req.query.q||"").trim().slice(0,120);
+      const limit=Math.min(40,Math.max(1,Number.parseInt(req.query.limit,10)||24));
+      const clauses=[],values=[];
+      if(region){values.push(region);clauses.push("region=$"+values.length);}
+      if(category){values.push(category);clauses.push("category=$"+values.length);}
+      if(q){values.push("%"+q.replace(/[\\%_]/g,"\\$&")+"%");clauses.push("(title ILIKE $"+values.length+" OR summary ILIKE $"+values.length+" OR source_name ILIKE $"+values.length+")");}
+      if(req.query.cursor&&/^\\d+$/.test(String(req.query.cursor))){values.push(String(req.query.cursor));clauses.push("id < $"+values.length);}
+      const where=clauses.length?"WHERE "+clauses.join(" AND "):"";
+      values.push(limit+1);
+      const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items "+where+" ORDER BY COALESCE(published_at,first_seen_at) DESC,id DESC LIMIT $"+values.length;
+      const r=await pool.query(sql,values);
+      const hasMore=r.rows.length>limit,items=r.rows.slice(0,limit);
       res.set("Cache-Control","no-store");
-      res.json({mode:"PREVIEW_ONLY",items:r.rows.map(item=>({...item,editorialLabel:"UNVERIFIED · NOT PUBLISHED"})),
-        count:r.rowCount,publication:"DISABLED",note:"RSS metadata is shown for editorial preview only. Human verification and rights approval are required before publication."});
+      res.json({mode:"PREVIEW_ONLY",items:items.map(item=>({...item,editorialLabel:"UNVERIFIED · NOT PUBLISHED"})),count:items.length,hasMore,nextCursor:hasMore?String(items[items.length-1].id):null,publication:"DISABLED",note:"RSS metadata is shown for editorial preview only. Human verification and rights approval are required before publication."});
     }catch(error){res.status(503).json({error:"Regional preview is temporarily unavailable.",detail:error.message});}
+  }
+  router.get("/preview",readPage);
+  router.get("/items",readPage);
+  router.get("/item/:id",async(req,res)=>{
+    if(!publicPreview())return res.status(403).json({error:"Regional preview is disabled."});
+    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    try{
+      await ensureTable();
+      const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items WHERE id=$1 LIMIT 1";
+      const r=await pool.query(sql,[req.params.id]);
+      if(!r.rowCount)return res.status(404).json({error:"Story not found."});
+      res.set("Cache-Control","no-store");
+      res.json({mode:"PREVIEW_ONLY",item:{...r.rows[0],editorialLabel:"UNVERIFIED · NOT PUBLISHED"},publication:"DISABLED"});
+    }catch(error){res.status(503).json({error:"Story preview is temporarily unavailable.",detail:error.message});}
   });
   let timer=null;
   return {router,start:async()=>{
