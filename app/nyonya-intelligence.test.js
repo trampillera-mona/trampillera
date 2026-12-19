@@ -26,6 +26,7 @@ test("guest workspace excludes private commercial and employee records", () => {
 test("builds a workspace-specific prompt and falls back to English for unsupported locales", () => {
   const prompt = buildNyonyaSystemPrompt("guest", "ru");
   assert.match(prompt, /NAN/);
+  assert.match(prompt, /TARTUFINI is the independent knowledge steward/);
   assert.match(prompt, /employee_personal_data/);
   assert.match(prompt, /Requested language code: ru/);
   assert.match(buildNyonyaSystemPrompt("academy", "fr"), /Requested language code: en/);
