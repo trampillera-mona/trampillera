@@ -129,6 +129,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
     }finally{busy=false;}
   }
   router.get("/status",async(_req,res)=>{
+    refreshIfStale();
     try{
       await ensureTable();
       const r=await pool.query(`SELECT COUNT(*)::int AS total,
@@ -142,7 +143,9 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
         schedule:"30_MINUTES_WHILE_WEB_SERVICE_AWAKE",sources:FEEDS.map(({key,name,url})=>({key,name,url})),counts:r.rows[0],errors:lastErrors});
     }catch(error){res.status(503).json({state:"UNAVAILABLE",error:error.message});}
   });
+  function refreshIfStale(){if(!busy&&(!lastRunAt||Date.now()-Date.parse(lastRunAt)>15*60*1000))sync().catch(error=>console.error("[NYONYA_RSS_ON_DEMAND]",error.message));}
   async function readPage(req,res){
+    refreshIfStale();
     if(!publicPreview())return res.status(403).json({error:"SEA_FEED_PUBLIC is disabled. Regional feed previews are not public."});
     try{
       await ensureTable();
@@ -157,7 +160,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       if(req.query.cursor&&/^\\d+$/.test(String(req.query.cursor))){values.push(String(req.query.cursor));clauses.push("id < $"+values.length);}
       const where=clauses.length?"WHERE "+clauses.join(" AND "):"";
       values.push(limit+1);
-      const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items "+where+" ORDER BY COALESCE(published_at,first_seen_at) DESC,id DESC LIMIT $"+values.length;
+      const sql="SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,verification_status,publication_status,first_seen_at FROM nyonya_regional_feed_items "+where+" ORDER BY id DESC LIMIT $"+values.length;
       const r=await pool.query(sql,values);
       const hasMore=r.rows.length>limit,items=r.rows.slice(0,limit);
       res.set("Cache-Control","no-store");
