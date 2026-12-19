@@ -286,7 +286,7 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 @media(max-width:900px){#news .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#news .feed{grid-template-columns:1fr}#news .news-region-column{padding:11px}#news .news-story-image{height:auto}}
 
-</style>
+#nyRssGrid .ny-rss-column-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.ny-rss-open-desk,.ny-rss-actions button{border:1px solid var(--line);background:#ffffff08;color:var(--gold);padding:6px 8px;font:8px ui-monospace,monospace}.ny-rss-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ny-rss-actions a{font:8px ui-monospace,monospace;color:var(--cyan)}.ny-rss-card{min-width:0}body.ny-autonomous-desk .ny-rss-grid{grid-template-columns:minmax(0,1fr)!important}</style>
 <style>
 /* NYONYA Classic Editorial Desk — 2026.12 */
 .ny-classic{padding:30px 0 12px}
@@ -1561,12 +1561,82 @@ function render(){const query=(q.value||'').trim().toLowerCase(),state=s.value,t
 <script>
 (()=>{
  const grid=document.getElementById('nyRssGrid'),state=document.getElementById('nyRssState'),search=document.getElementById('nyRssSearch'),cats=document.getElementById('nyRssCategories');
- if(!grid||!state)return;let rows=[],category='all';
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ if(!grid||!state)return;
+ const regions=['melaka','malaysia','sea','world'];
  const labels={melaka:'01 · MELAKA',malaysia:'02 · MALAYSIA',sea:'03 · SOUTHEAST ASIA',world:'04 · WORLD · LOCAL PERSPECTIVE'};
- function render(){const q=(search.value||'').trim().toLowerCase();grid.innerHTML='';for(const region of ['melaka','malaysia','sea','world']){const col=document.createElement('section');col.className='ny-rss-column';const head=document.createElement('header');head.textContent=labels[region];col.append(head);const found=rows.filter(x=>x.region===region&&(category==='all'||x.category===category)&&(!q||[x.title,x.summary,x.source_name].join(' ').toLowerCase().includes(q)));if(!found.length){const empty=document.createElement('div');empty.className='ny-rss-state';empty.textContent='No matching preview items.';col.append(empty);}for(const item of found){const card=document.createElement('article');card.className='ny-rss-card';if(item.image_url&&item.image_status==='RIGHTS_APPROVED'){const img=document.createElement('img');img.loading='lazy';img.src=item.image_url;img.alt='Rights-approved publisher image';img.referrerPolicy='no-referrer';card.append(img);}else{const pending=document.createElement('div');pending.className='ny-rss-state';pending.textContent='IMAGE · RIGHTS REVIEW PENDING';card.append(pending);}const title=document.createElement('h3');title.textContent=item.title;const summary=document.createElement('p');summary.textContent=item.summary||'Open the original publisher report for details.';const meta=document.createElement('small');meta.textContent=(item.source_name||'PUBLISHER')+' · UNVERIFIED · NOT PUBLISHED';const link=document.createElement('a');link.href=item.original_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='OPEN ORIGINAL SOURCE ↗';card.append(title,summary,meta,link);col.append(card);}grid.append(col);}}
- cats.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;category=b.dataset.category;cats.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render();});search.addEventListener('input',render);
- fetch('/api/nyonya/feeds/preview?limit=48',{headers:{accept:'application/json'},cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Preview unavailable');rows=Array.isArray(d.items)?d.items:[];state.textContent='PREVIEW · '+rows.length+' ITEMS · '+d.publication;render();}).catch(e=>{state.textContent='PREVIEW NOT PUBLIC';grid.innerHTML='<div class="ny-rss-state">'+esc(e.message)+'<br>RSS intake may continue privately. SEA_FEED_PUBLIC must be explicitly enabled for this preview surface.</div>';});
+ const params=new URLSearchParams(location.search),storyId=params.get('story'),desk=params.get('desk');
+ let category='all',cursor=null,loading=false,hasMore=true,query='',regionFilter=regions.includes(desk)?desk:null;
+ const columns=new Map();
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ const openStory=id=>window.open('/nyonya/?story='+encodeURIComponent(id),'nyonya-story-'+id,'noopener');
+ const openDesk=r=>window.open('/nyonya/?desk='+encodeURIComponent(r),'nyonya-desk-'+r,'noopener');
+ function makeCard(x){
+  const card=el('article','ny-rss-card');
+  if(x.image_url&&x.image_status==='RIGHTS_APPROVED'){const im=el('img');im.loading='lazy';im.src=x.image_url;im.alt='Rights-approved publisher image';im.referrerPolicy='no-referrer';card.append(im);}
+  else card.append(el('div','ny-rss-state','IMAGE · RIGHTS REVIEW PENDING'));
+  card.append(el('h3','',x.title),el('p','',x.summary||'Open the original publisher report for details.'));
+  card.append(el('small','',(x.source_name||'PUBLISHER')+' · '+(x.category||'GENERAL')+' · UNVERIFIED · NOT PUBLISHED'));
+  const actions=el('div','ny-rss-actions'),view=el('button','ny-rss-story-button','OPEN STORY WINDOW ⛶');
+  view.type='button';view.addEventListener('click',()=>openStory(x.id));
+  const source=el('a','', 'ORIGINAL SOURCE ↗');source.href=x.original_url;source.target='_blank';source.rel='noopener noreferrer';
+  actions.append(view,source);card.append(actions);return card;
+ }
+ function setupColumns(){
+  grid.replaceChildren();columns.clear();
+  for(const r of (regionFilter?[regionFilter]:regions)){
+   const col=el('section','ny-rss-column');col.dataset.region=r;
+   const head=el('header','ny-rss-column-head'),name=el('span','',labels[r]),open=el('button','ny-rss-open-desk','OPEN WINDOW ↗');
+   open.type='button';open.addEventListener('click',()=>openDesk(r));
+   const list=el('div','ny-rss-items');head.append(name,open);col.append(head,list);grid.append(col);columns.set(r,list);
+  }
+ }
+ async function loadPage(targetColumns=columns,region=regionFilter){
+  if(loading||!hasMore)return;loading=true;state.textContent='LOADING REGIONAL STORIES…';
+  const p=new URLSearchParams({limit:'24'});if(cursor)p.set('cursor',cursor);if(region)p.set('region',region);if(category!=='all')p.set('category',category);if(query)p.set('q',query);
+  try{
+   const r=await fetch('/api/nyonya/feeds/items?'+p,{headers:{accept:'application/json'},cache:'no-store'}),d=await r.json();
+   if(!r.ok)throw Error(d.error||'News feed unavailable');
+   for(const x of (d.items||[])){const list=targetColumns.get(x.region);if(list)list.append(makeCard(x));}
+   cursor=d.nextCursor||null;hasMore=!!d.hasMore;
+   const loaded=grid.querySelectorAll('.ny-rss-card').length;
+   state.textContent='PREVIEW · '+loaded+' STORIES LOADED · '+(hasMore?'SCROLL FOR MORE':'LATEST AVAILABLE STORIES')+' · NOT PUBLISHED';
+   if(!d.items?.length&&!cursor){for(const list of targetColumns.values())list.append(el('div','ny-rss-state','No matching preview items yet. New stories appear after the next successful source sync.'));hasMore=false;}
+  }catch(e){state.textContent='FEED TEMPORARILY UNAVAILABLE · '+e.message;}
+  finally{loading=false;}
+ }
+ function reset(){cursor=null;hasMore=true;for(const list of columns.values())list.replaceChildren();loadPage();}
+ function standaloneShell(title){
+  document.body.replaceChildren();
+  const main=el('main','wrap');main.style.cssText='padding:28px 0;max-width:940px';
+  main.append(el('div','mono','NYONYA.NEWS · TRAMPILLERA REGIONAL EDITION'));
+  main.append(el('h1','',title));main.lastChild.style.cssText='font-size:clamp(30px,5vw,52px);margin:14px 0';
+  document.body.append(main);return main;
+ }
+ if(storyId){
+  const main=standaloneShell('EDITORIAL STORY WINDOW'),root=el('section','panel','Loading story…');main.append(root);
+  fetch('/api/nyonya/feeds/item/'+encodeURIComponent(storyId),{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||'Story unavailable');const x=d.item;root.replaceChildren();
+   root.append(el('div','mono',labels[x.region]+' · '+(x.category||'GENERAL')+' · UNVERIFIED / NOT PUBLISHED'));
+   root.append(el('h2','',x.title));root.lastChild.style.cssText='font-size:clamp(24px,4vw,40px);margin:14px 0';
+   root.append(el('p','muted',(x.source_name||'Publisher')+' · '+(x.published_at?new Date(x.published_at).toLocaleString():'Publication date not supplied')));
+   root.append(el('p','',x.summary||'Summary not supplied. Open the original publisher for the full report.'));
+   root.append(el('p','mono','PREVIEW ONLY · HUMAN EDITORIAL VERIFICATION REQUIRED · IMAGE RIGHTS REVIEW REQUIRED'));
+   const link=el('a','btn','OPEN ORIGINAL PUBLISHER ↗');link.href=x.original_url;link.target='_blank';link.rel='noopener noreferrer';root.append(link);
+   const close=el('button','ghost','CLOSE WINDOW');close.style.marginLeft='8px';close.addEventListener('click',()=>window.close());root.append(close);
+  }).catch(e=>root.textContent=e.message);return;
+ }
+ if(desk){
+  const main=standaloneShell(labels[desk]||'REGIONAL DESK'),wall=el('div','ny-rss-grid'),status=el('div','ny-rss-state','Loading…');
+  wall.style.gridTemplateColumns='1fr';main.append(wall,status);
+  const list=new Map([[desk,wall]]);let next=null,more=true,busy=false;
+  async function nextPage(){if(busy||!more)return;busy=true;const p=new URLSearchParams({region:desk,limit:'24'});if(next)p.set('cursor',next);try{const r=await fetch('/api/nyonya/feeds/items?'+p),d=await r.json();if(!r.ok)throw Error(d.error||'Unavailable');for(const x of (d.items||[]))wall.append(makeCard(x));next=d.nextCursor;more=!!d.hasMore;status.textContent=more?'SCROLL FOR MORE · PREVIEW ONLY':'LATEST AVAILABLE STORIES · PREVIEW ONLY';if(!d.items?.length)more=false;}catch(e){status.textContent=e.message;more=false;}finally{busy=false;}}
+  window.addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.body.scrollHeight-500)nextPage();});nextPage();return;
+ }
+ setupColumns();
+ cats.addEventListener('click',e=>{const btn=e.target.closest('button[data-category]');if(!btn)return;category=btn.dataset.category;cats.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===btn));reset();});
+ search.addEventListener('input',()=>{clearTimeout(search._nyTimer);search._nyTimer=setTimeout(()=>{query=search.value.trim();reset();},250);});
+ const sentinel=el('div');sentinel.style.cssText='height:2px;grid-column:1/-1';grid.after(sentinel);
+ const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))loadPage();},{rootMargin:'700px'});observer.observe(sentinel);
+ loadPage();
 })();
 </script>
 </body></html>
