@@ -145,8 +145,10 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
               (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category)
               VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
               ON CONFLICT(source_key,external_id) DO UPDATE SET last_seen_at=NOW(),
+                title=EXCLUDED.title,region=EXCLUDED.region,category=EXCLUDED.category,
+                published_at=COALESCE(EXCLUDED.published_at,nyonya_regional_feed_items.published_at),
                 image_url=COALESCE(nyonya_regional_feed_items.image_url,EXCLUDED.image_url),
-                summary=CASE WHEN nyonya_regional_feed_items.summary='' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
+                summary=CASE WHEN EXCLUDED.summary<>'' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
               RETURNING (xmax=0) AS inserted`,
               [item.sourceKey,item.sourceName,item.externalId,item.title,item.summary,item.originalUrl,
                 item.publishedAt&&Number.isFinite(Date.parse(item.publishedAt))?new Date(item.publishedAt):null,
