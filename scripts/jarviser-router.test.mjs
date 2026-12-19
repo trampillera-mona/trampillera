@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveAIProviderPool, buildAIRequestBody } from "../app/ai-provider.js";
 import { requestAIWithFallback } from "../app/jarviser-router.js";
+import { resolveArchitectProviderPool } from "../app/jarviser-architect/provider-config.js";
 
 test("JARVISER defaults to an anonymous multi-provider pool", () => {
   const providers = resolveAIProviderPool({});
@@ -97,4 +98,62 @@ test("JARVISER forwards bounded multi-turn context to the selected model", async
   assert.equal(result.ok,true);
   assert.deepEqual(sent.messages.map(item=>item.role),["system","user","assistant","user"]);
   assert.match(sent.messages[1].content,/Polar Settlement/);
+});
+
+test("Atelje strict profile selects only the configured RPBizkit Gemma model", () => {
+  const providers = resolveArchitectProviderPool("atelje-gea", {
+    JARVISER_ATELJE_GEMMA_STRICT:"true",
+    JARVISER_ATELJE_GEMMA_MODEL:"koboldcpp/RPBizkit-Gemma4-v2-26B-A4B",
+    QWEN_API_KEY:"must-not-be-used",
+    QWEN_API_URL:"https://ws-123.eu-central-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
+  });
+  assert.equal(providers.length,1);
+  assert.equal(providers[0].provider,"aihorde-anonymous");
+  assert.equal(providers[0].preferredModel,"koboldcpp/RPBizkit-Gemma4-v2-26B-A4B");
+  assert.equal(providers[0].strictModel,true);
+});
+
+test("Atelje strict profile fails closed when the exact model is not configured", () => {
+  assert.deepEqual(resolveArchitectProviderPool("atelje-gea", {JARVISER_ATELJE_GEMMA_STRICT:"true"}), []);
+});
+
+test("strict AI Horde selection finds the exact model even after the first five catalog entries", async () => {
+  const target = "koboldcpp/RPBizkit-Gemma4-v2-26B-A4B";
+  const catalog = Array.from({length:6},(_,i)=>({id:`other/model-${i+1}`,x_horde:{workers:1}}));
+  catalog.push({id:target,x_horde:{workers:1}});
+  let sentModels;
+  const result = await requestAIWithFallback({
+    providers:resolveArchitectProviderPool("atelje-gea", {
+      JARVISER_ATELJE_GEMMA_STRICT:"true",
+      JARVISER_ATELJE_GEMMA_MODEL:target
+    }),
+    message:"Return exactly: ATELJE_RPBIZKIT_OK",
+    systemPrompt:"Identity test only.",
+    fetchImpl:async (url,options={}) => url.endsWith("/models")
+      ? {ok:true,json:async()=>({data:catalog})}
+      : (sentModels=JSON.parse(options.body).models,{ok:true,json:async()=>({model:target,choices:[{message:{content:"ATELJE_RPBIZKIT_OK"}}]})})
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.model,target);
+  assert.equal(result.modelIdentityMatched,true);
+  assert.deepEqual(sentModels,[target]);
+});
+
+test("strict AI Horde mode rejects a different or missing returned model identity", async () => {
+  const target = "koboldcpp/RPBizkit-Gemma4-v2-26B-A4B";
+  for (const returnedModel of ["different/model",undefined]) {
+    const result = await requestAIWithFallback({
+      providers:resolveArchitectProviderPool("atelje-gea", {
+        JARVISER_ATELJE_GEMMA_STRICT:"true",
+        JARVISER_ATELJE_GEMMA_MODEL:target
+      }),
+      message:"identity check",
+      systemPrompt:"Identity test only.",
+      fetchImpl:async url => url.endsWith("/models")
+        ? {ok:true,json:async()=>({data:[{id:target,x_horde:{workers:1}}]})}
+        : {ok:true,json:async()=>({model:returnedModel,choices:[{message:{content:"must be rejected"}}]})}
+    });
+    assert.equal(result.ok,false);
+    assert.equal(result.attempts[0].error,"model_identity_mismatch");
+  }
 });
