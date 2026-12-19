@@ -21,12 +21,14 @@ test("Eurostat JSON-stat values are flattened with geography and period dimensio
 
 test("Eurostat adapter restricts geography and records dataset provenance",async()=>{
  let requested;
- const result=await fetchEurostatHousePriceIndex({geo:"LU",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{RS:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
+ const result=await fetchEurostatHousePriceIndex({geo:"LU",fetchImpl:async(url)=>{requested=String(url);return{ok:true,json:async()=>({id:["geo","time"],size:[1,1],dimension:{geo:{category:{index:{LU:0}}},time:{category:{index:{2025:0}}}},value:[108.2]})}}});
  assert.match(requested,/prc_hpi_q/);
- assert.match(requested,/geo=RS/);
+ assert.match(requested,/geo=LU/);
  assert.equal(result.dataset,"prc_hpi_q");
+ assert.equal(result.geography,"LU");
  assert.equal(result.rows[0].value,108.2);
- await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"ZZ",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);\n await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
+ await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"ZZ",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
+ await assert.rejects(()=>fetchEurostatHousePriceIndex({geo:"RS",fetchImpl:async()=>{throw new Error("should not fetch")}}),/EUROSTAT_GEO_NOT_ALLOWED/);
 });
 
 test("OSM bounding boxes are finite, ordered and bounded",()=>{
