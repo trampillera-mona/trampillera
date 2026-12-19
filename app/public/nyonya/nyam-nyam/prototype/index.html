@@ -142,13 +142,14 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,21,.93) 0%,rgba(17,46,30,.82) 45%,rgba(17,46,30,.24) 100%);z-index:-1}
 .hero-copy{max-width:700px;position:relative}
 .hero:after{content:none}
-.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.regional-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.2fr);gap:18px;align-items:center;padding:18px 20px;margin:18px 0;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.regional-network h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}.regional-network p{margin:0}.region-chips{display:flex;gap:7px;flex-wrap:wrap}.region-chips span{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;color:var(--muted);background:var(--bg)}.region-chips span:first-child{color:var(--green);border-color:var(--green2)}.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
 .photo-ribbon figure{margin:0;position:relative;height:145px;border-radius:16px;overflow:hidden;background:#263a2b}
 .photo-ribbon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .photo-ribbon figure:hover img{transform:scale(1.04)}
 .photo-ribbon figcaption{position:absolute;inset:auto 0 0;padding:20px 12px 10px;background:linear-gradient(transparent,#000a);color:white;font-size:9px;letter-spacing:.14em;font-weight:850}
 .mobile-dock{display:none}
 @media(max-width:700px){
+ .regional-network{grid-template-columns:1fr;padding:14px}.region-chips{gap:6px}
  .head-actions .prototype-flag{display:none}
  .head-actions{gap:4px}
  .header-select,.theme-toggle{padding:7px 8px;min-height:34px;font-size:9px}
@@ -191,6 +192,7 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
 <figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
 </div>
+<section class="regional-network" aria-label="Regional discovery coverage"><div><div class="eyebrow">REGIONAL DISCOVERY NETWORK</div><h2>Southeast Asia, one food journey at a time</h2><p class="muted">Melaka is the first content pilot. The platform is structured to expand across the region as local partners and verified data become available.</p></div><div class="region-chips"><span>Malaysia · Pilot</span><span>Indonesia</span><span>Thailand</span><span>Vietnam</span><span>Brunei</span><span>Philippines</span><span>Cambodia</span><span>Laos</span><span>Myanmar</span><span>Timor-Leste</span></div></section>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
 <div class="grid four">
 <div class="card stat"><div><strong id="statOrders">18</strong><small>Demo orders today</small></div><span>🧾</span></div>
@@ -328,6 +330,8 @@ const themeToggle=document.getElementById('themeToggle');
 function applyTheme(theme){
  const next=theme==='dark'?'dark':'light';
  document.documentElement.dataset.theme=next;
+ const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=next==='dark'?'#111b18':'#f7f0df';
+ themeToggle.setAttribute('aria-pressed',String(next==='dark'));
  themeToggle.textContent=next==='dark'?'☀ Day':'☾ Night';
  themeToggle.setAttribute('aria-label',next==='dark'?'Switch to day mode':'Switch to night mode');
  try{localStorage.setItem('nyam-theme',next)}catch(_){}
