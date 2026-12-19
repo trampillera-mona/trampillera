@@ -60,7 +60,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
 .diag-dock{left:auto;right:62px;top:76px;width:58px;max-height:calc(100% - 160px);display:flex;flex-direction:column;align-items:center;padding:6px;background:rgba(7,15,27,.88);border:1px solid var(--line);border-radius:12px}
 .diag-dock button{width:42px;height:38px;padding:4px;text-align:center;font-size:0;position:relative}
 .diag-dock button:after{font:11px ui-monospace,monospace}
-.diag-dock button[data-panel="overview"]:after{content:"OV"}.diag-dock button[data-panel="providers"]:after{content:"AI"}.diag-dock button[data-panel="processes"]:after{content:"PS"}.diag-dock button[data-panel="logs"]:after{content:"LG"}.diag-dock button[data-panel="performance"]:after{content:"PF"}.diag-dock button[data-panel="tasks"]:after{content:"TK"}.diag-dock button[data-panel="security"]:after{content:"SC"}
+.diag-dock button[data-panel="overview"]:after{content:"OV"}.diag-dock button[data-panel="providers"]:after{content:"AI"}.diag-dock button[data-panel="processes"]:after{content:"PS"}.diag-dock button[data-panel="logs"]:after{content:"LG"}.diag-dock button[data-panel="performance"]:after{content:"PF"}.diag-dock button[data-panel="tasks"]:after{content:"TK"}.diag-dock button[data-panel="security"]:after{content:"SC"}.diag-dock button[data-panel="fabric"]:after{content:"IF"}
 .diag-window{right:128px;width:min(430px,calc(100% - 270px));top:78px;bottom:76px}
 .ai-window{position:absolute;z-index:12;left:66px;bottom:72px;width:min(390px,calc(100% - 140px));height:min(460px,calc(100% - 150px));display:flex;flex-direction:column;background:rgba(7,15,27,.97);border:1px solid #3b607a;border-radius:13px;box-shadow:0 18px 55px #0009;backdrop-filter:blur(16px);overflow:hidden}
 .ai-window[hidden]{display:none}
@@ -175,6 +175,7 @@ button.secondary{background:#172235;border-color:var(--line);color:var(--text)}b
  <button type="button" data-panel="performance" aria-pressed="false">05 · PERFORMANCE</button>
  <button type="button" data-panel="tasks" aria-pressed="false">06 · TASK LEDGER</button>
  <button type="button" data-panel="security" aria-pressed="false">07 · SAFETY</button>
+ <button type="button" data-panel="fabric" aria-pressed="false">08 · INFORMATION FABRIC</button>
  <button type="button" class="diag-refresh" id="diagRefreshBtn">↻ REFRESH DATA</button>
 </nav>
 <section class="diag-window" id="diagWindow" aria-label="Diagnostic window" hidden>
@@ -236,7 +237,7 @@ const $=id=>document.getElementById(id);
 
 const diagContent=$("diagContent"),diagWindow=$("diagWindow");
 let diagSnapshot=null,activePanel="overview";
-const panelTitles={overview:"SYSTEM OVERVIEW",providers:"MODEL & PROVIDERS",processes:"PROCESS MONITOR",logs:"LIVE EVENT JOURNAL",performance:"PERFORMANCE",tasks:"TASK LEDGER",security:"SAFETY & GOVERNANCE"};
+const panelTitles={overview:"SYSTEM OVERVIEW",providers:"MODEL & PROVIDERS",processes:"PROCESS MONITOR",logs:"LIVE EVENT JOURNAL",performance:"PERFORMANCE",tasks:"TASK LEDGER",security:"SAFETY & GOVERNANCE",fabric:"JARVISER INFORMATION FABRIC"};
 function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=String(txt);return el}
 function metric(label,value){const card=node("div","diag-card");card.append(node("b","",value??"UNAVAILABLE"),node("span","",label));return card}
 function row(title,detail){const el=node("div","diag-row");el.append(node("b","",title),node("small","",detail??""));return el}
@@ -267,6 +268,11 @@ function renderDiagnosticPanel(){
   diagContent.append(row("RETENTION",ledger.retained+" of "+ledger.limit+" · "+(ledger.storage||"UNKNOWN")));
  }else if(activePanel==="security"){
   diagContent.append(row("EXECUTION MODE","SIMULATION_ONLY"),row("INPUT CLASSIFICATION","PUBLIC DATA ONLY"),row("EXTERNAL SIDE EFFECTS","DISABLED"),row("HUMAN APPROVAL","REQUIRED"),row("AUTHENTICATION","Bearer token stays in Pilot Console tab memory; it is not passed to this 3D frame."),row("LIMITATIONS","No durable queue; no platform-level raw logs in browser; no host CPU metrics."));
+ }else if(activePanel==="fabric"){
+  const f=s.information_fabric||{};
+  diagContent.append(row("FABRIC STATUS",f.status||"UNAVAILABLE"),row("ROLE",f.role||"UNAVAILABLE"),row("OPERATING MODE",f.operating_mode||"UNAVAILABLE"),row("SOURCES REGISTERED",f.evidence?.sources_registered??"UNAVAILABLE"),row("CONNECTORS PROBED",f.evidence?.connectors_probed??"UNAVAILABLE"),row("RECORDS COLLECTED",f.evidence?.records_collected??"UNAVAILABLE"),row("VERIFIED RECORDS",f.evidence?.verified_records??"UNAVAILABLE"),row("PERSISTENCE",f.evidence?.persistence||"UNAVAILABLE"));
+  for(const item of f.modules||[])diagContent.append(row(item.name,item.status));
+  diagContent.append(row("GOVERNANCE",f.warning||"No status evidence supplied."));
  }
  $("diagSource").textContent="SOURCE · "+(s.diagnostics?.source||"WAITING");
  $("diagUpdated").textContent=diagSnapshot.received_at||"NO SNAPSHOT";
