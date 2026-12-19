@@ -594,6 +594,119 @@ html[data-theme="light"] .ny-header-live{border-top-color:#8c744522}
 @media(max-width:850px){#nyFeaturedStories{grid-template-columns:1fr 1fr}.ny-featured-card:first-child{grid-column:1/-1}.ny-media-grid{grid-template-columns:1fr}}
 @media(max-width:560px){#nyFeaturedStories{grid-template-columns:1fr}.ny-featured-card:first-child{grid-column:auto}.ny-media-stage,.ny-media-stage iframe,.ny-media-stage video{min-height:210px}}
 </style>
+
+<style id="nyonya-reuters-editorial-grid-v1">
+/* NYONYA editorial grid: Reuters-inspired clarity and rhythm; original NYONYA identity retained. */
+:root{--ny-grid-gap:18px;--ny-grid-rule:var(--line)}
+body.nyonya-home{overflow-x:hidden}
+body.nyonya-home .wrap{width:min(1280px,calc(100% - 40px));margin-inline:auto}
+body.nyonya-home main>section,body.nyonya-home .ny-second-gallery{margin-inline:0}
+body.nyonya-home .sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 0 14px;margin:0 0 18px;border-bottom:1px solid var(--ny-grid-rule)}
+body.nyonya-home .sectionhead h2{font-size:clamp(23px,2.6vw,31px);line-height:1.12;letter-spacing:-.025em}
+body.nyonya-home .sectionhead p{max-width:650px;margin:7px 0 0;font-size:12px;line-height:1.65}
+body.nyonya-home .eyebrow.mono{font-size:9px;letter-spacing:.14em}
+body.nyonya-home .classic-grid,body.nyonya-home .ny-ed-grid{grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:var(--ny-grid-gap)}
+body.nyonya-home .classic-lead,body.nyonya-home .ny-lead-story{border-radius:2px}
+body.nyonya-home .classic-side,body.nyonya-home .ny-side-stories{gap:0}
+body.nyonya-home .classic-link,body.nyonya-home .ny-side-story{border-radius:0;border:0;border-top:1px solid var(--ny-grid-rule);padding:14px 4px;background:transparent}
+body.nyonya-home .classic-link:last-child,body.nyonya-home .ny-side-story:last-child{border-bottom:1px solid var(--ny-grid-rule)}
+body.nyonya-home .classic-sections{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--ny-grid-rule)}
+body.nyonya-home .classic-sections a{border:0;border-right:1px solid var(--ny-grid-rule);border-radius:0;padding:13px;background:transparent}
+body.nyonya-home .classic-sections a:last-child{border-right:0}
+body.nyonya-home #news{padding:30px 0 34px;background:var(--bg);border-block:1px solid var(--ny-grid-rule)}
+body.nyonya-home #news .sectionhead{margin-bottom:14px}
+body.nyonya-home #news .feed{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:var(--ny-grid-gap);overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+body.nyonya-home #news .news-region-column,
+body.nyonya-home #news .news-region-column:first-child{grid-column:auto!important;min-width:0;display:flex;flex-direction:column;gap:10px;padding:0;border:0;border-top:3px solid var(--ny-grid-rule);border-radius:0;background:transparent}
+body.nyonya-home #news .news-region-column:first-child{border-top-color:var(--gold)}
+body.nyonya-home #news .news-region-column:nth-child(2){border-top-color:var(--teal)}
+body.nyonya-home #news .news-region-column:nth-child(3){border-top-color:var(--steel)}
+body.nyonya-home #news .news-region-column:nth-child(4){border-top-color:var(--red)}
+body.nyonya-home #news .news-region-head{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--ny-grid-rule);margin:0}
+body.nyonya-home #news .news-region-title{font-size:11px;line-height:1.35;letter-spacing:.08em}
+body.nyonya-home #news .news-column-note{font-size:9px;line-height:1.5;letter-spacing:.025em}
+body.nyonya-home #news .news-story-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;margin:0;border:1px solid var(--ny-grid-rule);border-radius:2px;background:var(--panel)}
+body.nyonya-home #news .news-story-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:0;border-bottom:1px solid var(--ny-grid-rule)}
+body.nyonya-home #news .news-story-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:12px}
+body.nyonya-home #news .news-story-meta{min-height:24px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:8px;line-height:1.45}
+body.nyonya-home #news .news-story-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.1em;font-size:14px;line-height:1.38;font-weight:700}
+body.nyonya-home #news .news-story-card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:5.8em;margin:0;font-size:11px;line-height:1.48}
+body.nyonya-home #news .news-source-line{margin-top:auto;padding-top:8px;border-top:1px solid var(--ny-grid-rule);font-size:8px}
+body.nyonya-home #news .news-story-card a{align-self:flex-start;margin-top:auto;border-radius:2px}
+body.nyonya-home #news .news-region-column>.news-column-note:last-child{margin-top:auto;padding:8px 0;border-top:1px solid var(--ny-grid-rule)}
+body.nyonya-home #nyFeaturedStories{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:var(--ny-grid-gap);margin:14px 0 22px}
+body.nyonya-home .ny-featured-card{min-width:0;border:1px solid var(--ny-grid-rule);border-radius:2px;background:var(--panel)}
+body.nyonya-home .ny-featured-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+body.nyonya-home .ny-featured-copy{min-height:170px;padding:13px;gap:8px}
+body.nyonya-home .ny-featured-copy h3{font-size:15px;line-height:1.35}
+body.nyonya-home .ny-featured-copy p{font-size:11px;line-height:1.55}
+body.nyonya-home #ny-regional-feed{padding:30px 0 34px;background:var(--bg);border-block:1px solid var(--ny-grid-rule)}
+body.nyonya-home .ny-rss-toolbar{align-items:flex-start;gap:12px;margin:16px 0}
+body.nyonya-home .ny-rss-toolbar input{min-width:220px;min-height:38px;border:1px solid var(--ny-grid-rule);border-radius:2px;background:var(--panel);padding:9px 11px;color:var(--text);font:inherit;font-size:11px}
+body.nyonya-home .ny-rss-categories{gap:0;border:1px solid var(--ny-grid-rule)}
+body.nyonya-home .ny-rss-categories button{border:0;border-right:1px solid var(--ny-grid-rule);border-radius:0;padding:9px 10px;font-size:8px}
+body.nyonya-home .ny-rss-categories button:last-child{border-right:0}
+body.nyonya-home .ny-rss-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:var(--ny-grid-gap)}
+body.nyonya-home .ny-rss-column{height:680px;min-width:0;overflow:auto;border:0;border-top:3px solid var(--ny-grid-rule);border-radius:0;background:var(--panel);scrollbar-width:thin}
+body.nyonya-home .ny-rss-column:nth-child(1){border-top-color:var(--gold)}
+body.nyonya-home .ny-rss-column:nth-child(2){border-top-color:var(--teal)}
+body.nyonya-home .ny-rss-column:nth-child(3){border-top-color:var(--steel)}
+body.nyonya-home .ny-rss-column:nth-child(4){border-top-color:var(--red)}
+body.nyonya-home .ny-rss-column>header{position:sticky;top:0;z-index:2;min-height:58px;display:flex;align-items:center;padding:12px;border:0;border-bottom:1px solid var(--ny-grid-rule);background:var(--panel);font-size:10px;letter-spacing:.08em}
+body.nyonya-home .ny-rss-card{padding:13px;border:0;border-bottom:1px solid var(--ny-grid-rule);background:transparent}
+body.nyonya-home .ny-rss-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.1em;margin:8px 0;font-size:14px;line-height:1.4}
+body.nyonya-home .ny-rss-card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:5.7em;margin:0;font-size:11px;line-height:1.5}
+body.nyonya-home .ny-rss-card small{margin:9px 0;font-size:8px}
+body.nyonya-home .ny-rss-card a{display:inline-block;padding-top:8px;border-top:1px solid var(--ny-grid-rule);font-size:8px}
+body.nyonya-home .ny-rss-state{border:1px solid var(--ny-grid-rule);border-radius:2px;background:var(--panel);font-size:10px}
+body.nyonya-home #ny-media-room{padding:30px 0 36px;background:var(--bg);border-bottom:1px solid var(--ny-grid-rule)}
+body.nyonya-home .ny-media-grid{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:var(--ny-grid-gap);align-items:start}
+body.nyonya-home .ny-media-stage{width:100%;min-height:0;aspect-ratio:16/9;border:1px solid var(--ny-grid-rule);border-radius:2px}
+body.nyonya-home .ny-media-stage iframe,body.nyonya-home .ny-media-stage video{width:100%;height:100%;min-height:0;aspect-ratio:16/9}
+body.nyonya-home .ny-media-playlist{max-height:440px;border:1px solid var(--ny-grid-rule);border-radius:2px;background:var(--panel)}
+body.nyonya-home .ny-media-playlist button{min-height:72px;padding:12px;border-radius:0}
+body.nyonya-home .ny-second-gallery{padding:28px 0;background:var(--bg);border-bottom:1px solid var(--ny-grid-rule)}
+body.nyonya-home .ny-photo-gallery,body.nyonya-home .ny-second-gallery .ny-photo-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ny-grid-gap)}
+body.nyonya-home .ny-photo-tile,body.nyonya-home .ny-second-gallery .ny-photo-tile{height:auto;aspect-ratio:16/9;border-radius:2px}
+body.nyonya-home .module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ny-grid-gap)}
+body.nyonya-home .module-card{min-width:0;border-radius:2px}
+body.nyonya-home .portal-hub{border-radius:2px}
+body.nyonya-home .statusnote,body.nyonya-home .ny-v52-source-desk{border-radius:2px}
+body.nyonya-home .footer-map iframe{width:100%}
+@media(max-width:1100px){
+ body.nyonya-home #news .feed,body.nyonya-home .ny-rss-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.nyonya-home #news .news-region-column:first-child{grid-column:auto!important}
+ body.nyonya-home .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.nyonya-home .wrap{width:calc(100% - 28px)}
+ body.nyonya-home .classic-grid,body.nyonya-home .ny-ed-grid,body.nyonya-home .ny-media-grid{grid-template-columns:1fr}
+ body.nyonya-home #nyFeaturedStories{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.nyonya-home #nyFeaturedStories .ny-featured-card:first-child{grid-column:1/-1}
+ body.nyonya-home .ny-rss-column{height:560px}
+ body.nyonya-home .sectionhead{align-items:flex-start;flex-direction:column;gap:8px}
+ body.nyonya-home .classic-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.nyonya-home .classic-sections a:nth-child(2){border-right:0}
+ body.nyonya-home .classic-sections a:nth-child(-n+2){border-bottom:1px solid var(--ny-grid-rule)}
+ body.nyonya-home .ny-photo-gallery,body.nyonya-home .ny-second-gallery .ny-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.nyonya-home .ny-gallery-heading{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+ body.nyonya-home #news .feed,body.nyonya-home .ny-rss-grid{grid-template-columns:1fr!important}
+ body.nyonya-home #nyFeaturedStories{grid-template-columns:1fr}
+ body.nyonya-home #nyFeaturedStories .ny-featured-card:first-child{grid-column:auto}
+ body.nyonya-home .ny-rss-column{height:440px}
+ body.nyonya-home .ny-rss-toolbar{flex-direction:column}
+ body.nyonya-home .ny-rss-toolbar input{width:100%;min-width:0}
+ body.nyonya-home .ny-rss-categories{width:100%;flex-wrap:wrap}
+ body.nyonya-home .ny-rss-categories button{border-bottom:1px solid var(--ny-grid-rule)}
+ body.nyonya-home .ny-photo-gallery,body.nyonya-home .ny-second-gallery .ny-photo-gallery{grid-template-columns:1fr}
+ body.nyonya-home .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body.nyonya-home #news .news-story-card h3{min-height:0}
+ body.nyonya-home #news .news-story-card p{min-height:0}
+}
+</style>
+
 </head>
 <body class="nyonya-home">
 <div class="topline"><div class="wrap"><span class="mono">TRAMPILLERA.COM · REGIONAL PROJECTS & BUSINESS OPPORTUNITIES</span><span class="mono">MELAKA · MALAYSIA <a href="/nyonya/events/">PARTICIPATION OPEN</a></span></div></div>
