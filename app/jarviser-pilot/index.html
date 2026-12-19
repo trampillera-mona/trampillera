@@ -65,7 +65,7 @@ main{max-width:1040px;margin:0 auto;padding:30px 18px 56px}.top{display:flex;jus
 </main>
 <script>
 (()=>{
-let accessToken="";
+let accessToken="",diagnosticsTimer=null;
 const $=id=>document.getElementById(id);
 const setMessage=(id,text,kind="")=>{$(id).textContent=text;$(id).className="message "+kind};
 const api=async(path,options={})=>{
@@ -88,6 +88,37 @@ async function loadHealth(){
   $("healthNote").textContent="Ledger: "+(d.task_ledger||"unknown")+" · Durable queue: "+String(Boolean(d.durable_queue))+" · Human approval: "+String(Boolean(d.human_approval_required));
  }catch(e){$("serviceBadge").textContent="HEALTH CHECK FAILED";$("healthNote").textContent=e.message}
 }
+async function refreshDiagnostics(){
+ if(!accessToken)return;
+ try{
+  const [summary,events,tasksData,healthResponse]=await Promise.all([
+   api("/api/pilot/diagnostics/summary"),
+   api("/api/pilot/diagnostics/events?limit=60"),
+   api("/api/pilot/tasks"),
+   fetch("/api/pilot/health",{cache:"no-store"})
+  ]);
+  const health=await healthResponse.json().catch(()=>({}));
+  stationMessage("DIAGNOSTICS_SNAPSHOT",{payload:{
+   summary,events:events.items||[],tasks:tasksData.items||[],health,
+   ollama:{status:$("ollamaStatus").textContent,models:Array.from($("ollamaModelSelect").options).filter(x=>x.value).map(x=>({name:x.value}))},
+   received_at:new Date().toISOString()
+  }});
+ }catch(error){
+  stationMessage("DIAGNOSTICS_SNAPSHOT",{payload:{
+   summary:{status:"UNAVAILABLE",diagnostics:{source:"PILOT_APPLICATION_EVENTS"}},
+   events:[],tasks:[],health:{},received_at:new Date().toISOString(),error:error.message
+  }});
+ }
+}
+function startDiagnostics(){
+ stopDiagnostics();
+ refreshDiagnostics();
+ diagnosticsTimer=setInterval(refreshDiagnostics,8000);
+}
+function stopDiagnostics(){
+ if(diagnosticsTimer){clearInterval(diagnosticsTimer);diagnosticsTimer=null}
+ stationMessage("DIAGNOSTICS_SNAPSHOT",{payload:null});
+}
 function stationMessage(type, data={}) {
  const frame=$("stationFrame");
  if(frame&&frame.contentWindow) frame.contentWindow.postMessage({source:"TRAMPILLERA_JARVISER_PILOT",type,...data},location.origin);
@@ -106,6 +137,7 @@ function setOllamaLocked() {
  stationMessage("OLLAMA_STATUS",{status:"LOCKED"});
 }
 function lock(){
+ stopDiagnostics();
  accessToken="";
  $("tokenInput").value="";
  $("connectBtn").disabled=false;
@@ -139,6 +171,7 @@ $("connectBtn").addEventListener("click",async()=>{
   $("disconnectBtn").disabled=false;$("submitBtn").disabled=false;$("refreshBtn").disabled=false;
   setMessage("accessMessage","Access confirmed. Console unlocked.","ok");
   stationMessage("PILOT_ACCESS",{unlocked:true});
+  startDiagnostics();
   $("ollamaCheckBtn").disabled=false;
   $("ollamaPrompt").disabled=false;
   $("taskList").textContent="";
@@ -159,6 +192,7 @@ $("taskForm").addEventListener("submit",async event=>{
   const t=d.task||{};
   setMessage("result",JSON.stringify({task:t,reply:d.reply},null,2),"ok");
   await refreshTasks();
+  refreshDiagnostics();
  }catch(e){setMessage("result",JSON.stringify(e.data||{error:e.message},null,2),"error")}
  finally{$("submitBtn").disabled=!accessToken}
 });
@@ -189,6 +223,7 @@ async function checkOllama(){
    setMessage("ollamaResult",d.message||"Ollama is not configured or is not reachable. Set OLLAMA_BASE_URL on the pilot Render service, then verify again.", "error");
   }
   stationMessage("OLLAMA_STATUS",{status:d.status||"NOT VERIFIED"});
+  refreshDiagnostics();
  }catch(e){
   $("ollamaStatus").textContent="CHECK FAILED";
   $("ollamaModelCount").textContent="—";
@@ -220,7 +255,9 @@ window.addEventListener("message",event=>{
  if(d.source!=="TRAMPILLERA_VIRTUAL_STATION")return;
  if(d.type==="STATION_READY"){
   stationMessage("PILOT_ACCESS",{unlocked:Boolean(accessToken)});
+  if(accessToken)refreshDiagnostics();
  }
+ if(d.type==="DIAGNOSTICS_REFRESH"){refreshDiagnostics()}
  if(d.type==="CORE_INSERTED"){
   if(accessToken)checkOllama();
   else setMessage("ollamaResult","Virtual cartridge inserted. Unlock the pilot console to verify a real Ollama connection.");
