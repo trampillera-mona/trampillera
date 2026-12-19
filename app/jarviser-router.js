@@ -14,10 +14,13 @@ async function discoverHordeModels(config, fetchImpl) {
   if (!response.ok) throw new Error(`model_catalog_http_${response.status}`);
   const payload = await response.json();
   const models = Array.isArray(payload?.data) ? payload.data : [];
-  return models
-    .filter(item => typeof item?.id === "string" && item.id && Number(item?.x_horde?.workers ?? 0) > 0)
-    .slice(0, 5)
-    .map(item => item.id);
+  const online = models.filter(item => typeof item?.id === "string" && item.id && Number(item?.x_horde?.workers ?? 0) > 0);
+  if (config.preferredModel) {
+    const preferred = online.find(item => item.id === config.preferredModel);
+    if (!preferred) throw new Error("preferred_model_unavailable");
+    return [preferred.id];
+  }
+  return online.slice(0, 5).map(item => item.id);
 }
 
 export async function requestAIWithFallback({
@@ -69,12 +72,17 @@ export async function requestAIWithFallback({
         attempts.push({ provider: config.provider, error: "empty_response" });
         continue;
       }
+      const returnedModel = typeof data?.model === "string" ? data.model : (config.models?.[0] || config.model);
+      if (config.preferredModel && returnedModel !== config.preferredModel) {
+        attempts.push({ provider: config.provider, error: "preferred_model_mismatch", model: returnedModel });
+        continue;
+      }
 
       return {
         ok: true,
         reply,
         provider: config.provider,
-        model: typeof data?.model === "string" ? data.model : config.model,
+        model: returnedModel,
         usage: extractAIUsage(data),
         attempts
       };
