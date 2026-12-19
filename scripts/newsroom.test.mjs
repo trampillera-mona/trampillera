@@ -123,7 +123,7 @@ test("NYONYA Malaysia-first news desks include world context without weakening p
   const collector = await readFile(new URL("../app/scripts/collect-newsroom-feeds.mjs", import.meta.url), "utf8");
   assert.match(page, /WORLD · LOCAL PERSPECTIVE/);
   assert.match(page, /region==='WORLD'&&country==='INT'/);
-  assert.match(page, /'INT'\]\.includes/);
+  assert.match(page, /country_code\|\|''\)\.toUpperCase\(\)==='INT'/);
   assert.match(collector, /inferNewsRegion\(country,value\)/);
   assert.match(migration, /bernama-en/);
   assert.match(migration, /malaymail-malaysia/);
