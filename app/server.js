@@ -2122,12 +2122,20 @@ app.post("/api/nyonya/intelligence/chat", rateLimit({windowMs:60_000,limit:8,sta
   if(!workspace) return res.status(400).json({error:"A valid NYONYA workspace is required.",code:"INVALID_WORKSPACE"});
   if(!message) return res.status(400).json({error:"Message is required.",code:"MESSAGE_REQUIRED"});
   if(["administration","management"].includes(workspaceKey)) {
-    await requireAdmin(req,res,()=>{});
-    if(res.headersSent || res.statusCode>=400) return;
+    let authorized=false;
+    await requireAdmin(req,res,()=>{authorized=true;});
+    if(!authorized) return;
   } else if(["staff","academy"].includes(workspaceKey)) {
-    let denied=false;
-    await new Promise(resolve=>requireEmployee(req,res,()=>{denied=false;resolve();}));
-    if(!req.session?.authenticated || req.session?.role!=="employee") return;
+    if(req.session?.authenticated!==true || req.session?.role!=="employee" || !req.session?.employeeId) {
+      return res.status(403).json({error:"Employee session required.",code:"EMPLOYEE_SESSION_REQUIRED"});
+    }
+    const employeeAuth=await pool.query("SELECT active,must_change_password,auth_version FROM employees WHERE id=$1",[req.session.employeeId]);
+    const employee=employeeAuth.rows[0];
+    if(!employee || !employee.active || Number(req.session.authVersion)!==Number(employee.auth_version)) {
+      req.session=null;
+      return res.status(401).json({error:"Employee session is no longer valid. Sign in again.",code:"EMPLOYEE_SESSION_INVALID"});
+    }
+    if(employee.must_change_password) return res.status(403).json({error:"Change your temporary password before using the NYONYA assistant.",code:"PASSWORD_CHANGE_REQUIRED"});
   }
   const providers=resolveAIProviderPool().filter(provider=>provider.configured && !provider.anonymous);
   if(!providers.length) return res.status(503).json({error:"NYONYA GastroMind has no approved, authenticated model provider configured. No message was sent to a public fallback service.",code:"NYONYA_AI_PROVIDER_NOT_CONFIGURED"});
