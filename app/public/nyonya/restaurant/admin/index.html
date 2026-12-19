@@ -95,3 +95,4 @@ $('employee-create').onclick=async()=>{try{const result=await post('/api/control
 $('assignment-create').onclick=async()=>{try{const branchId=$('branch-select').value,employeeId=$('assignment-employee').value,stationId=$('assignment-station').value;if(!branchId||!employeeId||!stationId)throw new Error('Select an active branch, employee and station.');const result=await post('/api/nyonya/staff/admin/assignments',{employeeId,branchId,stationId,roleKey:$('assignment-role').value});say('Staff assignment created for employee #'+result.assignment.employeeId+'. It is now available in Staff Tablet after password setup.')}catch(e){say(e.message,true)}};
 showSession();
 </script>
+</body></html>
