@@ -146,10 +146,18 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       id BIGSERIAL PRIMARY KEY,source_key TEXT NOT NULL,source_name TEXT NOT NULL,external_id TEXT NOT NULL,
       title TEXT NOT NULL,summary TEXT NOT NULL DEFAULT '',original_url TEXT NOT NULL,published_at TIMESTAMPTZ,
       image_url TEXT,image_status TEXT NOT NULL DEFAULT 'NO_IMAGE',region TEXT NOT NULL CHECK(region IN ('melaka','malaysia','sea','world')),
-      category TEXT,verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED',publication_status TEXT NOT NULL DEFAULT 'DRAFT',
+      category TEXT,country_code TEXT,content_rights_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW',
+      verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED',publication_status TEXT NOT NULL DEFAULT 'DRAFT',
+      reviewed_at TIMESTAMPTZ,reviewed_by TEXT,
       first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE(source_key,external_id))`);
+    await pool.query("ALTER TABLE nyonya_regional_feed_items ADD COLUMN IF NOT EXISTS country_code TEXT");
+    await pool.query("ALTER TABLE nyonya_regional_feed_items ADD COLUMN IF NOT EXISTS content_rights_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW'");
+    await pool.query("ALTER TABLE nyonya_regional_feed_items ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ");
+    await pool.query("ALTER TABLE nyonya_regional_feed_items ADD COLUMN IF NOT EXISTS reviewed_by TEXT");
     await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_region_date_idx ON nyonya_regional_feed_items(region,published_at DESC)");
+    await pool.query("CREATE INDEX IF NOT EXISTS nyonya_regional_feed_items_public_idx ON nyonya_regional_feed_items(region,publication_status,verification_status,published_at DESC)");
+    await pool.query("CREATE TABLE IF NOT EXISTS nyonya_regional_feed_sources(source_key TEXT PRIMARY KEY,source_name TEXT NOT NULL,source_url TEXT NOT NULL,country_code TEXT,region TEXT NOT NULL,connection_status TEXT NOT NULL DEFAULT 'CONFIGURED',ingestion_status TEXT NOT NULL DEFAULT 'NOT_RUN',last_checked_at TIMESTAMPTZ,last_success_at TIMESTAMPTZ,last_error TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
   }
   async function sync(){
     if(busy)return {state:"BUSY"};
@@ -161,17 +169,18 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
           const items=await fetchFeed(source);fetched+=items.length;
           for(const item of items){
             const r=await pool.query(`INSERT INTO nyonya_regional_feed_items
-              (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category)
-              VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+              (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category,country_code)
+              VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
               ON CONFLICT(source_key,external_id) DO UPDATE SET last_seen_at=NOW(),
                 title=EXCLUDED.title,region=EXCLUDED.region,category=EXCLUDED.category,
                 published_at=COALESCE(EXCLUDED.published_at,nyonya_regional_feed_items.published_at),
                 image_url=COALESCE(nyonya_regional_feed_items.image_url,EXCLUDED.image_url),
-                summary=CASE WHEN EXCLUDED.summary<>'' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
+                summary=CASE WHEN EXCLUDED.summary<>'' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END,
+                country_code=COALESCE(EXCLUDED.country_code,nyonya_regional_feed_items.country_code)
               RETURNING (xmax=0) AS inserted`,
               [item.sourceKey,item.sourceName,item.externalId,item.title,item.summary,item.originalUrl,
                 item.publishedAt&&Number.isFinite(Date.parse(item.publishedAt))?new Date(item.publishedAt):null,
-                item.imageUrl,item.imageStatus,item.region,item.category]);
+                item.imageUrl,item.imageStatus,item.region,item.category,item.countryCode]);
             if(r.rows[0]?.inserted)inserted++;
           }
         }catch(error){errors.push({source:source.key,error:error.message});}
