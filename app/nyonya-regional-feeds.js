@@ -79,11 +79,12 @@ export function parseNyonyaHtmlNews(html,source) {
   for(const match of blocks){
     const block=match[1];
     const anchors=[...block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+    const blockTitle=decodeXml(block.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i)?.[1]||"");
     let chosen=null,title="";
     for(const a of anchors){
       const href=a[1].match(/\bhref=["']([^"']+)["']/i)?.[1]||"";
       const heading=a[2].match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i)?.[1]||a[2];
-      const candidate=decodeXml(heading);
+      const candidate=decodeXml(heading)||blockTitle;
       if(candidate.length>=12&&safeHttps(href,source.publisher)){chosen=href;title=candidate;break;}
     }
     if(!chosen||!title||seen.has(chosen))continue;
@@ -104,7 +105,7 @@ export function parseNyonyaHtmlNews(html,source) {
 async function fetchFeed(source) {
   const response=await fetch(source.url,{redirect:"follow",signal:AbortSignal.timeout(12000),headers:{
     "user-agent":"NYONYA-Regional-Newsroom/1.0 (+https://trampillera.com)",
-    accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"
+    accept:source.format==="html"?"text/html,application/xhtml+xml":"application/rss+xml, application/atom+xml, application/xml, text/xml"
   }});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const finalUrl=new URL(response.url||source.url);
