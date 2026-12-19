@@ -199,7 +199,38 @@ else if(slug==='news'){
   else mediaItems.slice(0,12).forEach((item,index)=>{const url=item.video_url||item.media_url||item.audio_url;const b=el('button','newsroom-playlist-item');b.type='button';const info=el('span');info.append(el('strong','',item.title||'Regional media item'),el('small','',(item.source_name||'APPROVED SOURCE')+' · '+(item.audio_url&&!item.video_url?'AUDIO':'VIDEO')));b.append(el('span','',String(index+1).padStart(2,'0')),info);b.addEventListener('click',()=>{video.src=url;video.hidden=false;empty.hidden=true;caption.replaceChildren(el('b','',item.title||'Regional media item'),el('p','',(item.source_name||'Source not supplied')+' · '+safeDate(item.published_at)));playlist.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');video.load();video.play().catch(()=>{})});playlist.append(b)});
  }).catch(e=>{statusMain.textContent='CONNECTED NEWSROOM UNAVAILABLE · '+e.message;updated.textContent='NO RESULTS ASSUMED';render();playlist.replaceChildren(el('div','newsroom-playlist-empty','The newsroom feed is unavailable. No media has been assumed or fabricated.'))});
 }
-else if(['market','radio','tv','events','community'].includes(slug)){const note={community:'Community participation is planned. Public profiles, posting and messaging are not enabled until identity, privacy, moderation and reporting controls are operational.',market:'No public posting or seller accounts are enabled yet. The marketplace requires identity, moderation, fraud reporting, privacy and listing expiry controls.',radio:'No authorised live radio stream is connected. This workspace is reserved for licensed or rights-cleared broadcasters and audio publishers.',tv:'No live television channel is connected. Video publication requires rights, source and moderation checks.',events:'No verified event calendar is connected yet. Event records must include organiser, date, location and source.'};content.append(el('section','panel',note[slug]));}
+else if(slug==='tv'){
+ const panel=el('section','panel');
+ panel.append(el('div','eyebrow','NYONYA TV · VIDEO & LEARNING CATALOG'));
+ panel.append(el('h2','', 'Approved video library'));
+ panel.append(el('p','status','This connected catalog currently contains educational and technology learning material. It is presented separately from regional news; no Melaka or tourism reporting is implied.'));
+ const player=el('div','ny-tv-player');
+ const playerNote=el('div','empty','Choose a catalog item to open its YouTube player. Playback is not started automatically.');
+ player.append(playerNote);panel.append(player);
+ const state=el('p','status','Checking approved video catalog…');panel.append(state);
+ const grid=el('div','grid');panel.append(grid);content.append(panel);
+ const style=el('style');style.textContent='.ny-tv-player{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#050908;aspect-ratio:16/9;max-height:560px}.ny-tv-player iframe{width:100%;height:100%;border:0}.ny-tv-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff06;min-width:0}.ny-tv-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#080e0b}.ny-tv-card h3{font-size:13px;margin:9px 0 5px}.ny-tv-card p{font-size:10px;color:var(--muted);line-height:1.6}.ny-tv-card button{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#ffffff08;color:var(--gold2);font-size:10px}';
+ panel.append(style);
+ fetch('/api/webcodepath/videos?limit=12',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+  const items=Array.isArray(d.items)?d.items:[];
+  state.textContent=items.length+' APPROVED CATALOG ITEMS · METADATA SOURCE '+(d.source||'NOT SUPPLIED');
+  if(!items.length){grid.append(el('div','empty','No approved catalog items are currently returned. The library is empty until an eligible source is available.'));return}
+  items.forEach(item=>{
+   const card=el('article','ny-tv-card');const img=el('img');img.loading='lazy';img.alt=item.title||'Video thumbnail';
+   const thumb=String(item.thumbnail_url||'');if(/^https:\/\/i\.ytimg\.com\//i.test(thumb))img.src=thumb;else img.hidden=true;
+   card.append(img,el('h3','',item.title||'Untitled learning video'));
+   card.append(el('p','',(item.source_name||item.creator_name||'Approved source')+' · '+(item.category||'Learning')+' · '+(item.duration_label||'Duration not supplied')));
+   const play=el('button','', 'OPEN VIDEO');play.type='button';
+   play.addEventListener('click',()=>{
+    const id=String(item.video_id||'');if(!/^[A-Za-z0-9_-]{11}$/.test(id)){state.textContent='This catalog item has no valid YouTube video identifier. No player was opened.';return}
+    const frame=document.createElement('iframe');frame.title=item.title||'Approved learning video';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+id;
+    player.replaceChildren(frame);player.scrollIntoView({behavior:'smooth',block:'nearest'});
+   });
+   card.append(play);grid.append(card);
+  });
+ }).catch(e=>{state.textContent='VIDEO CATALOG UNAVAILABLE · '+e.message;grid.append(el('div','empty','The approved video catalog could not be reached. No video is being simulated.'))});
+}
+else if(['market','radio','events','community'].includes(slug)){const note={community:'Community participation is planned. Public profiles, posting and messaging are not enabled until identity, privacy, moderation and reporting controls are operational.',market:'No public posting or seller accounts are enabled yet. The marketplace requires identity, moderation, fraud reporting, privacy and listing expiry controls.',radio:'No authorised live radio stream is connected. This workspace is reserved for licensed or rights-cleared broadcasters and audio publishers.',events:'No verified event calendar is connected yet. Event records must include organiser, date, location and source.'};content.append(el('section','panel',note[slug]));}
 else if(['beaches','restaurants','stay','clubs','travel','shops','business','discover','culture'].includes(slug)){external(({beaches:'beaches and coastal places',restaurants:'restaurants and cafes',stay:'hotels resorts guesthouses',clubs:'clubs and nightlife',travel:'travel agencies and tours',shops:'shops and services',business:'businesses and industries',discover:'heritage districts transport public services',culture:'Melaka heritage culture museums'}[slug]));}
 const suggestions=[['NEWS','/nyonya/news/'],['DISCOVER','/nyonya/discover/'],['BUSINESS','/nyonya/business/'],['TRAVEL','/nyonya/travel/'],['TOOGLE DINO','/nyonya/assistant/']];const grid=el('div','grid');suggestions.forEach(([t,u])=>grid.append(card(t,'Open the dedicated regional page.',u)));content.append(grid);
 $('menuToggle').addEventListener('click',()=>$('side').classList.toggle('open'));
