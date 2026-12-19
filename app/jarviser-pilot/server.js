@@ -171,7 +171,7 @@ async function handleTask(req, res) {
   };
 
   try {
-    const providers = orderPilotProviders(resolveAIProviderPool({ AI_PROVIDER:"auto" }));
+    const providers = orderPilotProviders(resolveAIProviderPool({ ...process.env, AI_PROVIDER:"auto" }));
     const result = await requestAIWithFallback({
       providers,
       message:checked.value.prompt,
