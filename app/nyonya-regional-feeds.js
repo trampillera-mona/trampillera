@@ -167,6 +167,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       for(const source of FEEDS){
         try{
           const items=await fetchFeed(source);fetched+=items.length;
+          await pool.query("INSERT INTO nyonya_regional_feed_sources(source_key,source_name,source_url,country_code,region,connection_status,ingestion_status,last_checked_at,last_success_at,last_error) VALUES($1,$2,$3,$4,$5,'CONNECTED','INGESTING',NOW(),NOW(),'') ON CONFLICT(source_key) DO UPDATE SET source_name=EXCLUDED.source_name,source_url=EXCLUDED.source_url,country_code=EXCLUDED.country_code,region=EXCLUDED.region,connection_status='CONNECTED',ingestion_status='INGESTING',last_checked_at=NOW(),last_success_at=NOW(),last_error='',updated_at=NOW()",[source.key,source.name,source.url,source.countryCode||null,source.fallback]);
           for(const item of items){
             const r=await pool.query(`INSERT INTO nyonya_regional_feed_items
               (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category,country_code)
@@ -183,7 +184,11 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
                 item.imageUrl,item.imageStatus,item.region,item.category,item.countryCode]);
             if(r.rows[0]?.inserted)inserted++;
           }
-        }catch(error){errors.push({source:source.key,error:error.message});}
+          await pool.query("UPDATE nyonya_regional_feed_sources SET ingestion_status='INGESTED',updated_at=NOW() WHERE source_key=$1",[source.key]);
+        }catch(error){
+          errors.push({source:source.key,error:error.message});
+          await pool.query("INSERT INTO nyonya_regional_feed_sources(source_key,source_name,source_url,country_code,region,connection_status,ingestion_status,last_checked_at,last_error) VALUES($1,$2,$3,$4,$5,'ERROR','ERROR',NOW(),$6) ON CONFLICT(source_key) DO UPDATE SET connection_status='ERROR',ingestion_status='ERROR',last_checked_at=NOW(),last_error=EXCLUDED.last_error,updated_at=NOW()",[source.key,source.name,source.url,source.countryCode||null,source.fallback,String(error.message).slice(0,500)]);
+        }
       }
       lastRunAt=new Date().toISOString();lastErrors=errors;lastRunState=errors.length===FEEDS.length?"FAILED":errors.length?"PARTIAL":"OK";
       console.log(JSON.stringify({event:"nyonya_rss_sync",state:lastRunState,sources:FEEDS.length,fetched,inserted,failedSources:errors}));
