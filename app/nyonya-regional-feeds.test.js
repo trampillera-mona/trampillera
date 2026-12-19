@@ -34,3 +34,15 @@ test("Melaka Hari Ini article cards become original-link preview records",()=>{
  assert.equal(items[0].originalUrl,"https://www.melakahariini.my/berita/melaka-tourism-story/");
  assert.equal(items[0].publicationStatus,"DRAFT");
 });
+
+test("uppercase Malay headlines are classified case-insensitively",()=>{
+ assert.equal(classifyNyonyaItem("PANTAI PERINGGIT KINI LEBIH SELAMAT","").category,"tourism-travel");
+ assert.equal(classifyNyonyaItem("HOTEL BAHARU DIBUKA DI MELAKA","").category,"hospitality");
+ assert.equal(classifyNyonyaItem("WARISAN SEJARAH MELAKA TERUS DIPULIHARA","").category,"culture-heritage");
+});
+test("HTML article image captions are not mistaken for the headline",()=>{
+ const html='<article><a href="/story/"><img src="/photo.jpg" alt="Caption that is not the headline"></a><h2><a href="/story/">PANTAI PERINGGIT KINI LEBIH SELAMAT</a></h2><p>Pelancongan pantai Melaka update.</p></article>';
+ const items=parseNyonyaHtmlNews(html,{key:"melaka",name:"Melaka Hari Ini",publisher:"https://www.melakahariini.my",fallback:"melaka"});
+ assert.equal(items[0].title,"PANTAI PERINGGIT KINI LEBIH SELAMAT");
+ assert.equal(items[0].category,"tourism-travel");
+});

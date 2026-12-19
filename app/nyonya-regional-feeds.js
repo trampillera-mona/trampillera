@@ -10,12 +10,12 @@ const FEEDS = [
   { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
 ];
 const CATEGORIES = [
-  ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail|pelancong|pelancongan|percutian|perjalanan|destinasi|pantai|jeti|muzium|sungai|bot pelancong/],
-  ["hospitality", /hotel|resort|homestay|hospitality|accommodation|guesthouse|room booking|hotelier|penginapan|inap desa/],
-  ["business-economy", /business|economy|investment|company|market|trade|jobs|employment|startup|entrepreneur|ringgit/],
-  ["culture-heritage", /culture|heritage|peranakan|baba nyonya|museum|festival|traditional|craft|historic|unesco|warisan|budaya|sejarah|kebudayaan|seni/],
-  ["food-lifestyle", /food|restaurant|cuisine|hawker|street food|chef|cafe|coffee|culinary|lifestyle|makanan|restoran|masakan/],
-  ["transport-infrastructure", /traffic|transport|road|rail|port|infrastructure|bus|ferry|highway|airport|construction|pengangkutan|jalan raya|pelabuhan|lapangan terbang/],
+  ["tourism-travel", /touris|travel|visitor|destination|beach|cruise|airport|attraction|heritage trail|pelancong|pelancongan|percutian|perjalanan|destinasi|pantai|jeti|muzium|sungai|bot pelancong/i],
+  ["hospitality", /hotel|resort|homestay|hospitality|accommodation|guesthouse|room booking|hotelier|penginapan|inap desa/i],
+  ["business-economy", /business|economy|investment|company|market|trade|jobs|employment|startup|entrepreneur|ringgit/i],
+  ["culture-heritage", /culture|heritage|peranakan|baba nyonya|museum|festival|traditional|craft|historic|unesco|warisan|budaya|sejarah|kebudayaan|seni/i],
+  ["food-lifestyle", /food|restaurant|cuisine|hawker|street food|chef|cafe|coffee|culinary|lifestyle|makanan|restoran|masakan/i],
+  ["transport-infrastructure", /traffic|transport|road|rail|port|infrastructure|bus|ferry|highway|airport|construction|pengangkutan|jalan raya|pelabuhan|lapangan terbang/i],
   ["science-environment", /environment|weather|flood|storm|coast|pollution|conservation|climate|science|research|technology/]
 ];
 const ASEAN = /\b(malaysia|singapore|indonesia|brunei|thailand|vietnam|philippines|cambodia|laos|myanmar|asean|nusantara)\b/i;
@@ -84,13 +84,14 @@ export function parseNyonyaHtmlNews(html,source) {
     for(const a of anchors){
       const href=a[1].match(/\bhref=["']([^"']+)["']/i)?.[1]||"";
       const heading=a[2].match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i)?.[1]||a[2];
-      const candidate=decodeXml(heading)||blockTitle;
+      const candidate=decodeXml(heading);
       if(candidate.length>=12&&safeHttps(href,source.publisher)){chosen=href;title=candidate;break;}
     }
     if(!chosen||!title||seen.has(chosen))continue;
     const originalUrl=safeHttps(chosen,source.publisher);
     if(!originalUrl)continue;seen.add(chosen);
-    const summary=decodeXml(block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
+    const paragraph=decodeXml(block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||"");
+    const summary=paragraph||decodeXml(block).replace(title,"").trim();
     const date=block.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1]||"";
     const imageUrl=imageFromEntry(block,source.publisher);
     const classification=classifyNyonyaItem(title,summary,source.fallback);
@@ -144,8 +145,10 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
               (source_key,source_name,external_id,title,summary,original_url,published_at,image_url,image_status,region,category)
               VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
               ON CONFLICT(source_key,external_id) DO UPDATE SET last_seen_at=NOW(),
+                title=EXCLUDED.title,region=EXCLUDED.region,category=EXCLUDED.category,
+                published_at=COALESCE(EXCLUDED.published_at,nyonya_regional_feed_items.published_at),
                 image_url=COALESCE(nyonya_regional_feed_items.image_url,EXCLUDED.image_url),
-                summary=CASE WHEN nyonya_regional_feed_items.summary='' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
+                summary=CASE WHEN EXCLUDED.summary<>'' THEN EXCLUDED.summary ELSE nyonya_regional_feed_items.summary END
               RETURNING (xmax=0) AS inserted`,
               [item.sourceKey,item.sourceName,item.externalId,item.title,item.summary,item.originalUrl,
                 item.publishedAt&&Number.isFinite(Date.parse(item.publishedAt))?new Date(item.publishedAt):null,
