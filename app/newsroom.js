@@ -27,8 +27,8 @@ export function normalizeLocalAudience(countryCode) {
 
 export function inferNewsRegion(countryCode, value = "") {
   const code=String(countryCode||"INT").toUpperCase();
-  const text=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
-  if(code==="MY" && /\\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau|masjid tanah)\\b/.test(text)) return "Melaka";
+  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
   if(code==="MY") return "Malaysia";
   if(code==="SEA") return "Southeast Asia";
   if(code==="INT") return "International";
