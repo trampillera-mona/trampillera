@@ -18,6 +18,7 @@ import { createWebCodePathRouter } from "./webcodepath-videos.js";
 import { createWebCodePathOrchestratorRouter } from "./webcodepath-orchestrator.js";
 import { retrieveApprovedWebCodePathKnowledge } from "./webcodepath-orchestrator.js";
 import { retrieveJARVISEREvidence, formatJARVISEREvidenceContext } from "./jarviser-evidence.js";
+import { createInformationFabric } from "./jarviser-information-fabric.js";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -41,6 +42,7 @@ import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
 const app = express();
+const informationFabric = createInformationFabric(process.env);
 const cameraGateway = createCameraGateway({ express });
 const liveCameraAggregator = createLiveCameraAggregator({ express });
 const ravenEyeNewsRouter = createRavenEyeNewsRouter({ express });
@@ -1167,6 +1169,23 @@ app.get("/api/control/federated-cores", asyncRoute(async (_req,res) => {
   const registry=await loadProposedCoreManifests();
   res.set("Cache-Control","no-store");
   res.json(registry);
+}));
+
+// INFORMATION FABRIC is a read-only view over existing JARVISER capabilities.
+// It does not activate connectors, run collection, write data, or publish content.
+app.get("/api/control/jarviser/information-fabric", asyncRoute(async (_req,res) => {
+  const [sources,documents] = await Promise.all([
+    pool.query("SELECT COUNT(*)::int AS total FROM jarviser_sources"),
+    pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE verification_status='VERIFIED')::int AS verified FROM jarviser_documents")
+  ]);
+  const status = informationFabric.getStatus({
+    sources_registered: sources.rows[0].total,
+    records_collected: documents.rows[0].total,
+    verified_records: documents.rows[0].verified,
+    persistence: "POSTGRESQL_EXISTING_JARVISER_TABLES_READ_ONLY"
+  });
+  res.set("Cache-Control","no-store");
+  res.json({ ...status, integration: "READ_ONLY_ADAPTER", core: "JARVISER", governance: "HUMAN_APPROVAL_REQUIRED" });
 }));
 
 // JARVISER source registry, capture, evidence review and claim provenance desk.
