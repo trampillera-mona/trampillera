@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 const FEEDS = [
   { key:"malay-mail-malaysia", name:"Malay Mail · Malaysia", publisher:"https://www.malaymail.com", url:"https://www.malaymail.com/rss/malaysia", fallback:"malaysia" },
   { key:"fmt-headlines", name:"Free Malaysia Today · Headlines", publisher:"https://www.freemalaysiatoday.com", url:"https://www.freemalaysiatoday.com/feeds/rss/headlines", fallback:"malaysia" },
-  { key:"fmt-main-feed", name:"Free Malaysia Today · Main Feed", publisher:"https://cms.freemalaysiatoday.com", url:"https://cms.freemalaysiatoday.com/feed", fallback:"malaysia" },
+  { key:"fmt-main-feed", name:"Free Malaysia Today · Main Feed", publisher:"https://freemalaysiatoday.com", url:"https://cms.freemalaysiatoday.com/feed", fallback:"malaysia" },
   { key:"planmalaysia-melaka", name:"PLANMalaysia Melaka · Official Updates", publisher:"https://jpbdmelaka.gov.my", url:"https://jpbdmelaka.gov.my/v2/xs/news_rss_msmy.php", fallback:"melaka" },
   { key:"cna-asia", name:"CNA · Asia", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511", fallback:"sea" },
   { key:"cna-world", name:"CNA · World", publisher:"https://www.channelnewsasia.com", url:"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", fallback:"world" }
