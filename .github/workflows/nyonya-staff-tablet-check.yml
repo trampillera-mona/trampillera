@@ -1,0 +1,28 @@
+name: NYONYA Staff Tablet foundation checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/server.js"
+      - "app/nyonya-staff-router.js"
+      - "app/nyonya-staff-router.test.js"
+      - "app/migrations/0029_nyonya_staff_identity_and_stations.sql"
+      - "app/public/nyonya/restaurant/tablet/**"
+      - ".github/workflows/nyonya-staff-tablet-check.yml"
+  workflow_dispatch:
+
+jobs:
+  staff-tablet-foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check server and staff router syntax
+        run: |
+          node --check app/server.js
+          node --check app/nyonya-staff-router.js
+      - name: Test staff identity and station assignment guards
+        run: node --test app/nyonya-staff-router.test.js

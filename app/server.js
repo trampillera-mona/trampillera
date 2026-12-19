@@ -32,6 +32,7 @@ import { createUtcUaTimeService } from "./utcua-time-service.js";
 import { createUtcChControlService } from "./utc-ch-control-service.js";
 import { createTimeEventAuthority } from "./time-event-authority.js";
 import { createCameraGateway } from "./nyonya-camera-gateway.js";
+import { createNyonyaStaffRouter } from "./nyonya-staff-router.js";
 import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
 import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
@@ -2498,6 +2499,7 @@ app.get("/control/jarviser-sources/",(_req,res)=>res.sendFile(path.join(__dirnam
 app.get("/control/index.html",(_req,res)=>res.sendFile(path.join(__dirname,"public/control/index.html")));
 app.get("/ready",asyncRoute(async (_req,res)=>{await pool.query("SELECT 1");res.json({ready:true});}));
 app.use("/api/nyonya/cameras", cameraGateway.router);
+app.use("/api/nyonya/staff", createNyonyaStaffRouter({ express, pool, requireEmployee, requireAdmin }));
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
 app.use("/api/raven-eye/news", ravenEyeNewsRouter);
 app.use("/api/raven-eye/tracking", createRavenEyeTrackingRouter());
