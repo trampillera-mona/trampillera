@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import { createNyonyaStaffRouter } from "./nyonya-staff-router.js";
 
 function harness(queryImpl) {
@@ -129,4 +131,31 @@ test("admin station list rejects malformed branch identifiers", async () => {
     { params: { branchId: "0;drop" } }, res, (error) => { if (error) throw error; }
   );
   assert.equal(res.statusCode, 400);
+});
+
+test("NYONYA admin and management inline scripts parse and documents close correctly", () => {
+  const pages = [
+    "./public/nyonya/restaurant/admin/index.html",
+    "./public/nyonya/restaurant/management/index.html"
+  ];
+  for (const relativePath of pages) {
+    const html = readFileSync(new URL(relativePath, import.meta.url), "utf8");
+    assert.match(html, /<\/body>\s*<\/html>\s*$/i, relativePath + " must close its document");
+    const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+      .map((match) => match[1])
+      .filter((script) => script.trim());
+    assert.ok(scripts.length > 0, relativePath + " must contain an inline controller");
+    for (const [index, script] of scripts.entries()) {
+      assert.doesNotThrow(() => new vm.Script(script, { filename: relativePath + "#" + index }), relativePath + " inline script " + index);
+    }
+  }
+});
+
+test("NYONYA admin provisioning UI uses existing authenticated APIs and does not seed records", () => {
+  const html = readFileSync(new URL("./public/nyonya/restaurant/admin/index.html", import.meta.url), "utf8");
+  assert.match(html, /\/api\/auth\/login/);
+  assert.match(html, /\/api\/nyonya\/staff\/admin\/branches/);
+  assert.match(html, /\/api\/control\/team\/employees/);
+  assert.match(html, /No branch, employee or assignment has been created automatically/);
+  assert.match(html, /temporary password/i);
 });
