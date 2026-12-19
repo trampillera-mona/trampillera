@@ -2375,7 +2375,7 @@
           </div>
           <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">RENDER API (<span id="proxyState">OFFLINE</span>)</div>
           <div style="display:flex;gap:4px;margin-bottom:10px">
-            <input id="proxyUrlInput" value="Same-origin Render API · /ready" />
+            <input id="proxyUrlInput" value="" placeholder="Same-origin Render API" />
             <button class="jv-btn primary" id="pingBtn">PING</button>
           </div>
           <div style="font-size:9.5px;color:#8a8f99;margin-bottom:4px">PIN CODE</div>
@@ -5526,8 +5526,7 @@ const JarvisOrchestrator = (() => {
     });
 
     document.getElementById('pingBtn')?.addEventListener('click', async () => {
-      const v = document.getElementById('proxyUrlInput')?.value?.trim();
-      if (v) state.proxyBase = v.replace(/\/$/, '');
+      state.proxyBase = window.location.origin;
       await checkProxy();
       showToast(state.proxyOnline ? 'Render API reachable' : 'Render API unavailable');
     });
