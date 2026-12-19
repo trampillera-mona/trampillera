@@ -39,10 +39,10 @@ test("property desk local state and evidence-safe rendering are preserved", () =
   assert.match(platform, /Source URL must be a valid HTTP or HTTPS address/);
 });
 
-test("NEXUS homepage retains its dark luxury visual system while workspaces retain shared theme preference", () => {
-  assert.match(home, /--bg-base:\s*#0b0d10/);
-  assert.match(home, /--accent:\s*#e5c17b/);
-  assert.match(home, /html\.light-theme/);
+test("LUXIMMO editorial palette and shared workspace theme preference remain available", () => {
+  assert.match(home, /--paper:\s*#f6f5f1/);
+  assert.match(home, /--teal:\s*#1b6868/);
+  assert.match(home, /--gold:\s*#c4a36a/);
   assert.match(internal, /data-lux-theme-toggle/);
   assert.match(workspaceHtml, /theme-toggle/);
   assert.match(theme, /luximmo\.platform\.workspace\.v1/);
