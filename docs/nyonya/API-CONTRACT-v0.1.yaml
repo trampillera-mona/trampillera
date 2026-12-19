@@ -1,0 +1,336 @@
+openapi: 3.1.0
+info:
+  title: NYONYA Restaurant API
+  version: 0.1.0-draft
+  description: Design contract only. No routes are implemented by this specification.
+servers:
+  - url: /api/nyonya/v1
+tags:
+  - name: Public
+  - name: Reservations
+  - name: Orders
+  - name: Admin
+  - name: Kitchen
+security: []
+paths:
+  /branches:
+    get:
+      tags: [Public]
+      summary: List published restaurant branches
+      responses:
+        "200":
+          description: Published branches
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Branch"
+  /branches/{branchId}/menu:
+    get:
+      tags: [Public]
+      summary: Read published branch menu
+      parameters:
+        - $ref: "#/components/parameters/BranchId"
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum: [en, ms, zh-Hans, id, ru]
+      responses:
+        "200":
+          description: Published menu
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      branch:
+                        $ref: "#/components/schemas/Branch"
+                      categories:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/MenuCategory"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /branches/{branchId}/reservations:
+    post:
+      tags: [Reservations]
+      summary: Submit a reservation request (not an automatic confirmation)
+      parameters:
+        - $ref: "#/components/parameters/BranchId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReservationRequest"
+      responses:
+        "202":
+          description: Request accepted for review; no table is confirmed unless status says CONFIRMED.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReservationResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /branches/{branchId}/orders:
+    post:
+      tags: [Orders]
+      summary: Submit a guest order for server-side validation
+      parameters:
+        - $ref: "#/components/parameters/BranchId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+      responses:
+        "201":
+          description: Order created; payment and kitchen acceptance are separate states.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /orders/{orderId}:
+    get:
+      tags: [Orders]
+      summary: Read order status using a scoped guest access token or staff session
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      security:
+        - guestOrderToken: []
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Order state and permitted status details
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/session:
+    get:
+      tags: [Admin]
+      summary: Read current authenticated operator session
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Authenticated operator and branch-scoped roles
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /admin/menu/{dishId}/availability:
+    patch:
+      tags: [Admin]
+      summary: Update dish availability (manager or authorized service role)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: dishId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [available]
+              properties:
+                available: { type: boolean }
+                reason: { type: string, maxLength: 240 }
+      responses:
+        "200":
+          description: Availability updated and audited
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /kitchen/tickets:
+    get:
+      tags: [Kitchen]
+      summary: List tickets for the operator's authorized branch
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Branch-scoped kitchen tickets
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /kitchen/tickets/{ticketId}/status:
+    post:
+      tags: [Kitchen]
+      summary: Advance a kitchen ticket through an allowed transition
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [REMPAH_PREP, COOKING, READY]
+      responses:
+        "200":
+          description: Ticket state updated and event recorded
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: nyonya.sid
+    guestOrderToken:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque scoped token
+  parameters:
+    BranchId:
+      name: branchId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+  responses:
+    Unauthorized:
+      description: Authentication required
+    Forbidden:
+      description: Authenticated but not authorized for this operation or branch
+    NotFound:
+      description: Resource not found or not visible to caller
+    Conflict:
+      description: State conflict, unavailable slot, or idempotency conflict
+    ValidationError:
+      description: Request validation failed
+  schemas:
+    Branch:
+      type: object
+      required: [id, name, currency, timezone]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        currency: { type: string, example: MYR }
+        timezone: { type: string, example: Asia/Kuala_Lumpur }
+        localeDefault: { type: string, example: en }
+    MenuCategory:
+      type: object
+      required: [id, slug, name, dishes]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        dishes:
+          type: array
+          items:
+            type: object
+            required: [id, name, price, currency, available]
+            properties:
+              id: { type: string, format: uuid }
+              name: { type: string, description: Preserve authentic dish name }
+              description: { type: string }
+              price: { type: string, pattern: '^[0-9]+(\.[0-9]{1,2})?$' }
+              currency: { type: string }
+              spiceLevel: { type: integer, minimum: 0, maximum: 3 }
+              allergens:
+                type: array
+                items: { type: string }
+              dietaryFlags:
+                type: array
+                items: { type: string }
+              available: { type: boolean }
+    ReservationRequest:
+      type: object
+      required: [guestName, guestContact, partySize, requestedAt]
+      properties:
+        guestName: { type: string, minLength: 1, maxLength: 120 }
+        guestContact: { type: string, minLength: 3, maxLength: 200 }
+        partySize: { type: integer, minimum: 1, maximum: 20 }
+        requestedAt: { type: string, format: date-time }
+        preferredArea: { type: string, maxLength: 80 }
+        guestNotes: { type: string, maxLength: 1000 }
+    ReservationResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [id, status]
+          properties:
+            id: { type: string, format: uuid }
+            status:
+              type: string
+              enum: [REQUESTED, HELD, CONFIRMED]
+            holdExpiresAt: { type: [string, "null"], format: date-time }
+    OrderRequest:
+      type: object
+      required: [items]
+      properties:
+        tableSessionToken: { type: string, maxLength: 256 }
+        items:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            required: [dishId, quantity]
+            properties:
+              dishId: { type: string, format: uuid }
+              quantity: { type: integer, minimum: 1, maximum: 30 }
+              spiceLevel: { type: integer, minimum: 0, maximum: 3 }
+              modifiers:
+                type: array
+                items: { type: string, maxLength: 80 }
+        guestNote: { type: string, maxLength: 1000 }
+    OrderResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [id, status, paymentStatus, currency, total]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [SUBMITTED, ACCEPTED, REJECTED] }
+            paymentStatus: { type: string, enum: [NOT_REQUIRED, PENDING, AUTHORIZED, PAID, FAILED] }
+            currency: { type: string }
+            total: { type: string }
+            guestStatusToken: { type: string, description: Return only once; store securely on client }
