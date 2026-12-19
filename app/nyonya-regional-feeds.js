@@ -249,6 +249,59 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       res.json({mode:"PREVIEW_ONLY",item:{...r.rows[0],editorialLabel:"UNVERIFIED · NOT PUBLISHED"},publication:"DISABLED"});
     }catch(error){res.status(503).json({error:"Story preview is temporarily unavailable.",detail:error.message});}
   });
+  router.get("/regional-newsroom",async(req,res)=>{
+    try{
+      await ensureTable();
+      const region=["melaka","malaysia","sea","world"].includes(req.query.region)?req.query.region:null;
+      const limit=Math.min(60,Math.max(1,Number.parseInt(req.query.limit,10)||40));
+      const [counts,items]=await Promise.all([
+        pool.query("SELECT region,COUNT(*) FILTER(WHERE publication_status='DRAFT')::int AS draft,COUNT(*) FILTER(WHERE publication_status='PUBLISHED' AND verification_status='VERIFIED' AND content_rights_status='APPROVED')::int AS published,COUNT(*) FILTER(WHERE publication_status='DRAFT' OR verification_status<>'VERIFIED' OR content_rights_status<>'APPROVED')::int AS incoming FROM nyonya_regional_feed_items GROUP BY region"),
+        pool.query("SELECT id,source_name,title,summary,original_url,published_at,CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,region,category,country_code,verification_status,publication_status FROM nyonya_regional_feed_items WHERE verification_status='VERIFIED' AND publication_status='PUBLISHED' AND content_rights_status='APPROVED' AND ($1::text IS NULL OR region=$1) ORDER BY published_at DESC NULLS LAST,id DESC LIMIT $2",[region,limit])
+      ]);
+      const summary={melaka:{incoming:0,draft:0,published:0},malaysia:{incoming:0,draft:0,published:0},sea:{incoming:0,draft:0,published:0},world:{incoming:0,draft:0,published:0}};
+      for(const row of counts.rows)if(summary[row.region])summary[row.region]={incoming:row.incoming,draft:row.draft,published:row.published};
+      res.set("Cache-Control","no-store");
+      res.json({service:"NYONYA Regional Newsroom",mode:"PUBLIC_APPROVED_ONLY",counts:summary,items:items.rows,editorialGate:"VERIFIED_AND_PUBLISHED",rightsGate:"CONTENT_RIGHTS_APPROVED",note:"Only editor-approved material is public. Incoming drafts remain in the protected editorial desk."});
+    }catch(error){res.status(503).json({error:"Regional newsroom unavailable.",detail:error.message});}
+  });
+  router.get("/editorial",requireAdmin,async(req,res)=>{
+    try{
+      await ensureTable();
+      const region=["melaka","malaysia","sea","world"].includes(req.query.region)?req.query.region:null;
+      const limit=Math.min(100,Math.max(1,Number.parseInt(req.query.limit,10)||50));
+      const r=await pool.query("SELECT id,source_key,source_name,title,summary,original_url,published_at,image_url,image_status,region,category,country_code,verification_status,publication_status,content_rights_status,first_seen_at,last_seen_at FROM nyonya_regional_feed_items WHERE ($1::text IS NULL OR region=$1) AND publication_status='DRAFT' ORDER BY published_at DESC NULLS LAST,id DESC LIMIT $2",[region,limit]);
+      res.set("Cache-Control","no-store");res.json({mode:"ADMIN_EDITORIAL_REVIEW",items:r.rows,count:r.rowCount});
+    }catch(error){res.status(503).json({error:"Editorial queue unavailable.",detail:error.message});}
+  });
+  router.post("/item/:id/approve",requireAdmin,async(req,res)=>{
+    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    if(req.body?.contentRightsApproved!==true)return res.status(400).json({error:"Explicit content-rights approval is required before publication."});
+    const actor=String(req.session?.actor||"admin").slice(0,120);
+    const client=await pool.connect();
+    try{
+      await client.query("BEGIN");
+      const current=await client.query("SELECT id,image_url,image_status,publication_status FROM nyonya_regional_feed_items WHERE id=$1 FOR UPDATE",[req.params.id]);
+      if(!current.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Story not found."});}
+      if(current.rows[0].publication_status!=="DRAFT"){await client.query("ROLLBACK");return res.status(409).json({error:"Only draft stories can be approved."});}
+      const imageApproved=req.body?.imageRightsApproved===true;
+      if(imageApproved&&!current.rows[0].image_url){await client.query("ROLLBACK");return res.status(400).json({error:"No source image exists to approve."});}
+      const updated=await client.query("UPDATE nyonya_regional_feed_items SET verification_status='VERIFIED',publication_status='PUBLISHED',content_rights_status='APPROVED',image_status=CASE WHEN $2::boolean THEN 'RIGHTS_APPROVED' ELSE image_status END,reviewed_at=NOW(),reviewed_by=$3,last_seen_at=NOW() WHERE id=$1 RETURNING id,title,region,country_code,verification_status,publication_status,content_rights_status,image_status,reviewed_at,reviewed_by",[req.params.id,imageApproved,actor]);
+      const item=updated.rows[0];
+      await client.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('NYONYA_STORY_APPROVED','nyonya_regional_feed_item',$1,$2,$3)",[String(item.id),JSON.stringify({region:item.region,imageRightsApproved:imageApproved}),actor]);
+      await client.query("COMMIT");
+      res.set("Cache-Control","no-store");res.json({approved:true,item});
+    }catch(error){await client.query("ROLLBACK");res.status(500).json({error:"Editorial approval failed."});}
+    finally{client.release();}
+  });
+  router.post("/item/:id/reject",requireAdmin,async(req,res)=>{
+    if(!/^\\d+$/.test(String(req.params.id)))return res.status(400).json({error:"Invalid story identifier."});
+    const actor=String(req.session?.actor||"admin").slice(0,120),reason=String(req.body?.reason||"").trim().slice(0,500);
+    if(reason.length<4)return res.status(400).json({error:"A short editorial rejection reason is required."});
+    const r=await pool.query("UPDATE nyonya_regional_feed_items SET publication_status='REJECTED',reviewed_at=NOW(),reviewed_by=$2,last_seen_at=NOW() WHERE id=$1 AND publication_status='DRAFT' RETURNING id,title,region,publication_status,reviewed_at,reviewed_by",[req.params.id,actor]);
+    if(!r.rowCount)return res.status(404).json({error:"Draft not found or already reviewed."});
+    await pool.query("INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES('NYONYA_STORY_REJECTED','nyonya_regional_feed_item',$1,$2,$3)",[String(r.rows[0].id),JSON.stringify({reason}),actor]);
+    res.set("Cache-Control","no-store");res.json({rejected:true,item:r.rows[0]});
+  });
   let timer=null;
   return {router,start:async()=>{
     await ensureTable();
