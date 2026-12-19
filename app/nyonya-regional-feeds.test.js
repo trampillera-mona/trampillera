@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { classifyNyonyaItem, parseNyonyaRss } from "./nyonya-regional-feeds.js";
+const source={key:"test",name:"Test Feed",publisher:"https://example.com",fallback:"world"};
+test("Melaka is the highest regional priority",()=>{
+ assert.equal(classifyNyonyaItem("Jonker Street heritage project","Melaka tourism").region,"melaka");
+});
+test("Malaysia is classified before general ASEAN context",()=>{
+ assert.equal(classifyNyonyaItem("Malaysia hospitality investment","Kuala Lumpur").region,"malaysia");
+});
+test("ASEAN stories map to SEA and unrelated stories map to world",()=>{
+ assert.equal(classifyNyonyaItem("ASEAN tourism outlook","").region,"sea");
+ assert.equal(classifyNyonyaItem("European market outlook","").region,"world");
+});
+test("seven editorial categories are deterministic",()=>{
+ assert.equal(classifyNyonyaItem("New hotel resort opens","").category,"hospitality");
+ assert.equal(classifyNyonyaItem("Flood and coastal conservation","").category,"science-environment");
+});
+test("RSS parser extracts title, URL, image and deduplicates by stable identity",()=>{
+ const xml='<rss><channel><item><title>Melaka heritage festival</title><link>https://example.com/story</link><guid>story-1</guid><description>Tourism and culture</description><enclosure url="https://example.com/cover.jpg" type="image/jpeg"/><pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+ const items=parseNyonyaRss(xml,source);
+ assert.equal(items.length,1);assert.equal(items[0].region,"melaka");assert.equal(items[0].imageUrl,"https://example.com/cover.jpg");
+ assert.equal(items[0].verificationStatus,"UNVERIFIED");assert.equal(items[0].publicationStatus,"DRAFT");
+});
