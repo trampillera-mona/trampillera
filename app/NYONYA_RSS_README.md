@@ -4,8 +4,9 @@ This is an isolated NYONYA regional intake layer inside the existing TRAMPILLERA
 
 ## Included
 
-- Malay Mail Malaysia RSS
-- Free Malaysia Today headlines RSS
+- Malay Mail Malaysia RSS (source availability may vary)
+- Free Malaysia Today headlines and main feeds
+- PLANMalaysia Melaka official updates RSS
 - Channel NewsAsia Asia and World RSS
 - Image metadata extraction from RSS enclosure / media tags
 - Stable item identity and PostgreSQL deduplication
@@ -13,7 +14,8 @@ This is an isolated NYONYA regional intake layer inside the existing TRAMPILLERA
 - Seven editorial topics: Tourism & Travel, Hospitality, Business & Economy, Culture & Heritage, Food & Lifestyle, Transport & Infrastructure, Science & Environment
 - Explicit UNVERIFIED / DRAFT intake state
 - Optional public preview controlled by `SEA_FEED_PUBLIC`
-- Read-only status and preview endpoints
+- Read-only status, cursor-paginated item/story endpoints, and preview endpoints
+- Infinite-scroll newsroom with autonomous story and regional-desk windows
 
 ## Docker Compose
 
@@ -50,8 +52,10 @@ docker compose down -v
 ## RSS API
 
 - `GET /api/nyonya/feeds/status` — feed sync state, sources and item counts.
-- `GET /api/nyonya/feeds/preview?limit=48` — public preview only when `SEA_FEED_PUBLIC=true`.
-- The service refreshes feeds at a best-effort 30-minute interval while the web process is awake.
+- `GET /api/nyonya/feeds/items?limit=24&cursor=<id>&region=<region>&category=<category>&q=<query>` — cursor-paginated preview.
+- `GET /api/nyonya/feeds/item/:id` — individual story metadata for a standalone NYONYA story window.
+- `GET /api/nyonya/feeds/preview?limit=48` — backward-compatible first page. Preview endpoints require `SEA_FEED_PUBLIC=true`.
+- The service refreshes on startup, every 30 minutes while the Render web process is awake, and when a visitor requests the feed after a 15-minute stale interval. Render Free instances may sleep; the next request after wake-up triggers a refresh. This is best-effort polling, not a guaranteed always-on scheduler.
 
 ## Editorial and rights policy
 
