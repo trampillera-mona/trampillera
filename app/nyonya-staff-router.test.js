@@ -1,0 +1,107 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createNyonyaStaffRouter } from "./nyonya-staff-router.js";
+
+function harness(queryImpl) {
+  const routes = new Map();
+  const router = {
+    get(path, ...handlers) { routes.set("GET " + path, handlers); },
+    post(path, ...handlers) { routes.set("POST " + path, handlers); }
+  };
+  const requireEmployee = (_req, _res, next) => next();
+  const requireAdmin = (_req, _res, next) => next();
+  const pool = { query: queryImpl };
+  createNyonyaStaffRouter({ express: { Router: () => router }, pool, requireEmployee, requireAdmin });
+  return { routes, requireEmployee, requireAdmin };
+}
+
+function response() {
+  return {
+    statusCode: 200,
+    headers: {},
+    body: undefined,
+    status(code) { this.statusCode = code; return this; },
+    set(key, value) { this.headers[key] = value; return this; },
+    json(value) { this.body = value; return this; }
+  };
+}
+
+test("employee routes require the employee guard and provisioning routes require platform admin", () => {
+  const h = harness(async () => ({ rows: [], rowCount: 0 }));
+  for (const key of ["GET /context", "POST /station/select", "GET /station/current", "POST /station/clear"]) {
+    assert.equal(h.routes.get(key)[0], h.requireEmployee, key);
+  }
+  for (const key of [
+    "GET /admin/employees", "GET /admin/branches", "POST /admin/branches",
+    "POST /admin/branches/:branchId/activate", "POST /admin/branches/:branchId/stations",
+    "POST /admin/assignments"
+  ]) assert.equal(h.routes.get(key)[0], h.requireAdmin, key);
+});
+
+test("context returns only the employee's database assignments", async () => {
+  const h = harness(async (sql) => {
+    if (sql.includes("FROM employees WHERE id=$1")) {
+      return { rowCount: 1, rows: [{ id: "17", display_name: "Test Crew", department: "Service", job_title: "Waiter" }] };
+    }
+    return { rowCount: 1, rows: [{
+      id: "81", role_key: "WAITER", valid_from: "2026-12-01", valid_until: null,
+      branch_id: "3", branch_key: "melaka-main", branch_name: "Melaka Main",
+      country_code: "MY", timezone: "Asia/Kuala_Lumpur", currency: "MYR",
+      station_id: "9", station_key: "SERVICE", station_name: "Service Floor"
+    }] };
+  });
+  const req = { session: { employeeId: "17" } };
+  const res = response();
+  await h.routes.get("GET /context").at(-1)(req, res, (error) => { if (error) throw error; });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.employee.id, "17");
+  assert.equal(res.body.assignments[0].roleKey, "WAITER");
+  assert.equal(res.body.assignments[0].station.key, "SERVICE");
+  assert.equal(res.headers["Cache-Control"], "no-store");
+});
+
+test("station selection is checked against the employee assignment and audited", async () => {
+  const calls = [];
+  const h = harness(async (sql) => {
+    calls.push(sql);
+    if (sql.includes("FROM nyonya_staff_assignments a")) return { rowCount: 1, rows: [{
+      id: "81", employee_id: "17", branch_id: "3", station_id: "9", role_key: "WAITER",
+      branch_key: "melaka-main", branch_name: "Melaka Main", country_code: "MY",
+      timezone: "Asia/Kuala_Lumpur", currency: "MYR", station_key: "SERVICE", station_name: "Service Floor"
+    }] };
+    return { rowCount: 1, rows: [] };
+  });
+  const req = { body: { assignmentId: "81" }, session: { employeeId: "17" } };
+  const res = response();
+  await h.routes.get("POST /station/select").at(-1)(req, res, (error) => { if (error) throw error; });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.selected, true);
+  assert.equal(req.session.nyonyaStaff.assignmentId, "81");
+  assert.equal(req.session.nyonyaStaff.branchId, "3");
+  assert.ok(calls.some((sql) => sql.includes("INSERT INTO nyonya_staff_audit")));
+});
+
+test("station selection rejects an assignment that does not belong to the employee", async () => {
+  let auditWritten = false;
+  const h = harness(async (sql) => {
+    if (sql.includes("INSERT INTO nyonya_staff_audit")) auditWritten = true;
+    return { rowCount: 0, rows: [] };
+  });
+  const req = { body: { assignmentId: "81" }, session: { employeeId: "999" } };
+  const res = response();
+  await h.routes.get("POST /station/select").at(-1)(req, res, (error) => { if (error) throw error; });
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.body.selected, undefined);
+  assert.equal(req.session.nyonyaStaff, undefined);
+  assert.equal(auditWritten, false);
+});
+
+test("revoked selected assignment is cleared on current-station revalidation", async () => {
+  const h = harness(async () => ({ rowCount: 0, rows: [] }));
+  const req = { session: { employeeId: "17", nyonyaStaff: { assignmentId: "81", branchId: "3", stationId: "9" } } };
+  const res = response();
+  await h.routes.get("GET /station/current").at(-1)(req, res, (error) => { if (error) throw error; });
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.body.selected, false);
+  assert.equal(req.session.nyonyaStaff, undefined);
+});
