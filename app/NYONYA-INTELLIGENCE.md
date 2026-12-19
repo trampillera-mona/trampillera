@@ -35,3 +35,14 @@ English, Bahasa Melayu, Simplified Chinese, Bahasa Indonesia and Russian. Authen
 6. Management quality and audit controls.
 
 This foundation file defines the contract only. It does not represent a trained foundation model, live retrieval, connected voice service, POS/KDS integration or deployed assistant.
+
+
+## Workspace-scoped chat API (implementation stage)
+- POST /api/nyonya/intelligence/chat accepts a workspace key, language code and a bounded user message.
+- Guest requests are public and rate-limited. Staff Tablet and Academy require a valid employee session and completed initial-password change. Administration and Management require a valid administrator session.
+- The endpoint routes only to configured authenticated Qwen/OpenAI provider entries. Anonymous public fallback providers are deliberately excluded.
+- Each request is audited without storing the conversation text.
+- The model prompt explicitly states that verified NYONYA menu, ingredient/allergen, price, stock, reservation, order, employee and supplier records are not connected. It must not claim to have checked them.
+- The shared panel now sends questions to this endpoint and displays real server responses or explicit connection/authentication errors.
+- Live provider credentials and live model replies have not been verified in this repository workflow. A provider must be configured in Render before a live request can succeed.
+- No restaurant knowledge retrieval, POS/KDS, reservation, stock, order or voice integration is claimed.
