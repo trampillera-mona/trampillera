@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NYONYA · Management Control Center</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;--bg:#091710;--panel:#12251b;--panel2:#1a3023;--line:#385441;--ink:#f4f0e5;--muted:#aebead;--gold:#d9bd82;--cyan:#8fc8c0;--amber:#d9a45e;--red:#d88c79;--green:#8bc39c}
+:root[data-theme=day]{color-scheme:light;--bg:#f3efe5;--panel:#fffaf0;--panel2:#e9eee2;--line:#c5cfbf;--ink:#26362b;--muted:#667568;--gold:#8d6b35;--cyan:#397f79;--amber:#966b2e;--red:#a24e3d;--green:#34785c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:inherit}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(5,19,12,.88),rgba(5,19,12,.94)),url('/nyonya/restaurant/assets/peranakan-courtyard.avif') center/cover}:root[data-theme=day] body:before{background:linear-gradient(115deg,rgba(243,239,229,.91),rgba(243,239,229,.96)),url('/nyonya/restaurant/assets/peranakan-courtyard.avif') center/cover}
+a{color:var(--gold);text-decoration:none}.wrap{width:min(1450px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);background:var(--panel);padding:14px 0}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:13px;font-weight:850;letter-spacing:.17em}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.linkbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:9px 12px;font:inherit;font-size:11px;cursor:pointer}.hero{padding:30px 0 18px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.16em;color:var(--gold)}h1{font-size:clamp(30px,4.2vw,52px);line-height:1.04;margin:10px 0}.lead{max-width:850px;color:var(--muted);font-size:13px;line-height:1.75}.principle{border:1px solid var(--gold);background:var(--panel);border-radius:14px;padding:17px 19px;margin:16px 0}.principle strong{color:var(--gold);letter-spacing:.04em}.principle p{margin:7px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}.stat,.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:13px}.stat{padding:13px}.stat span{display:block;color:var(--muted);font-size:10px}.stat b{display:block;font-size:15px;margin-top:7px}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 7px;font-size:9px;letter-spacing:.07em;color:var(--muted);white-space:nowrap}.tag.amber{color:var(--amber);border-color:var(--amber)}.tag.green{color:var(--green);border-color:var(--green)}.tag.cyan{color:var(--cyan);border-color:var(--cyan)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:13px}.section{padding:17px;margin-bottom:13px}.section h2{font-size:16px;margin:0 0 6px}.hint{font-size:11px;color:var(--muted);line-height:1.65;margin:0 0 13px}.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:13px;min-height:115px}.moduletop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.module h3{font-size:12px;margin:0}.module p{font-size:10px;line-height:1.55;color:var(--muted);margin:9px 0 0}.module .icon{font-size:18px;color:var(--gold);margin-bottom:8px}.workflow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}.step b{display:block;color:var(--gold);font:10px ui-monospace,monospace;margin-bottom:7px}.step strong{font-size:11px;display:block}.step small{display:block;font-size:9px;color:var(--muted);line-height:1.5;margin-top:5px}.sideitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px}.sideitem:last-child{border:0}.roles{display:grid;gap:8px}.role{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.role b{font-size:11px}.role p{font-size:10px;color:var(--muted);line-height:1.55;margin:5px 0 0}.callout{border-left:3px solid var(--cyan);padding:10px 12px;background:var(--panel2);font-size:10px;color:var(--muted);line-height:1.65}.foot{padding:15px 0 30px;color:var(--muted);font-size:9px;line-height:1.7}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr}.workflow{grid-template-columns:1fr 1fr}.bar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand">NYONYA · MANAGEMENT CONTROL CENTER<small>PERANAKAN RESTAURANT · MELAKA · CORPORATE GOVERNANCE</small></div><div class="actions"><button id="theme">☼ DAY</button><a class="linkbtn" href="/nyonya/restaurant/admin/">← Admin workspace</a><a class="linkbtn" href="/nyonya/restaurant/tablet/">Staff tablet ↗</a><a class="linkbtn" href="/nyonya/">NYONYA home ↗</a></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">OWNER & GENERAL MANAGER · EXECUTIVE OVERSIGHT</div><h1>See the whole business.<br>Decide with expertise.</h1><p class="lead">One management environment for the owner and the person entrusted to run the business. Every department is visible for review. Professional work remains with qualified people, while management can investigate, request advice, weigh options, decide and delegate.</p>
+<div class="principle"><strong>MANAGEMENT DOCTRINE · INFORMED DECISION, PROFESSIONAL EXECUTION</strong><p>Broad visibility is a management right. Safe execution is a governed process. A review boundary is not a loss of authority: it is a safeguard against accidental changes, incomplete information and avoidable operational mistakes.</p></div></section>
+<section class="stats">
+<div class="stat"><span>Management visibility</span><b>ALL DEPARTMENTS</b><small class="tag cyan">TARGET ACCESS MODEL</small></div>
+<div class="stat"><span>Decision method</span><b>EXPERT-INFORMED</b><small class="tag cyan">GOVERNANCE PRINCIPLE</small></div>
+<div class="stat"><span>Execution control</span><b>DELEGATED & TRACKED</b><small class="tag amber">NOT YET CONNECTED</small></div>
+<div class="stat"><span>Decision audit</span><b>END-TO-END HISTORY</b><small class="tag amber">NOT YET CONNECTED</small></div>
+</section>
+<div class="layout"><div>
+<section class="section"><h2>Business-wide visibility</h2><p class="hint">Management can inspect every area, including incomplete, unconfigured and not-yet-built capabilities. These are capability areas, not claims that live integrations already exist.</p>
+<div class="modules">
+<article class="module"><div class="icon">◫</div><div class="moduletop"><h3>Business overview & performance</h3><span class="tag amber">DATA NOT CONNECTED</span></div><p>Branch health, service quality, revenue indicators, operating costs, targets, exceptions and trends.</p></article>
+<article class="module"><div class="icon">♙</div><div class="moduletop"><h3>People, HR & Academy</h3><span class="tag amber">PARTIAL FOUNDATION</span></div><p>Staff structure, roles, onboarding, training progress, performance reviews and workforce planning.</p></article>
+<article class="module"><div class="icon">₥</div><div class="moduletop"><h3>Finance & reporting</h3><span class="tag amber">NOT CONNECTED</span></div><p>Sales, costs, cash reconciliation, budgets, payroll reports, tax documents and management accounts.</p></article>
+<article class="module"><div class="icon">✣</div><div class="moduletop"><h3>Restaurant operations</h3><span class="tag amber">NOT CONNECTED</span></div><p>Reservations, floor, guest service, menu availability, kitchen tickets, bar, events and incidents.</p></article>
+<article class="module"><div class="icon">▤</div><div class="moduletop"><h3>Stock, purchasing & suppliers</h3><span class="tag amber">NOT CONNECTED</span></div><p>Inventory, recipes, waste, purchase orders, supplier terms, delivery checks and stock variance.</p></article>
+<article class="module"><div class="icon">⌂</div><div class="moduletop"><h3>Facilities, safety & security</h3><span class="tag amber">NOT CONNECTED</span></div><p>Equipment, maintenance, food safety, incidents, CCTV channel status, access and compliance.</p></article>
+<article class="module"><div class="icon">⌁</div><div class="moduletop"><h3>Guest experience & reputation</h3><span class="tag amber">NOT CONNECTED</span></div><p>Feedback, complaints, reviews, loyalty, guest recovery and service-quality indicators.</p></article>
+<article class="module"><div class="icon">⚙</div><div class="moduletop"><h3>Technology & infrastructure</h3><span class="tag amber">NOT CONNECTED</span></div><p>POS, KDS, payment services, network, devices, integrations, backups and system health.</p></article>
+</div></section>
+<section class="section"><h2>Decision & delegation workflow</h2><p class="hint">Every material management change follows a traceable path. Urgent safety actions can have a separately defined emergency procedure.</p>
+<div class="workflow">
+<div class="step"><b>01 · OBSERVATION</b><strong>Identify & inspect</strong><small>Problem, opportunity, gap or proposed improvement.</small></div>
+<div class="step"><b>02 · EXPERT OPINION</b><strong>Request expertise</strong><small>Options, evidence, pros, cons, risks, costs and impact.</small></div>
+<div class="step"><b>03 · MANAGEMENT DECISION</b><strong>Weigh & decide</strong><small>Approve, reject, defer or request another proposal.</small></div>
+<div class="step"><b>04 · DELEGATED ASSIGNMENT</b><strong>Appoint an owner</strong><small>Qualified executor, scope, deadline and acceptance criteria.</small></div>
+<div class="step"><b>05 · EXECUTION REPORT</b><strong>Verify the outcome</strong><small>Evidence, result, exceptions and follow-up review.</small></div>
+</div></section>
+<section class="section"><h2>What an expert recommendation must contain</h2><p class="hint">A recommendation should help management understand the decision, not pressure management into accepting it.</p>
+<div class="modules">
+<article class="module"><h3>Options & rationale</h3><p>At least one practical option, the specialist's preferred option and the reasoning behind it.</p></article>
+<article class="module"><h3>Pros, cons & risk</h3><p>Benefits, disadvantages, operational risks, safety or compliance implications and uncertainty.</p></article>
+<article class="module"><h3>Cost & resources</h3><p>One-off and recurring cost, people, time, dependencies and opportunity cost.</p></article>
+<article class="module"><h3>Evidence & confidence</h3><p>Sources, assumptions, what is known, what is estimated and what still needs testing.</p></article>
+</div></section>
+</div>
+<aside>
+<section class="section"><h2>Management roles</h2><p class="hint">Broad visibility with different accountability and delegation boundaries.</p><div class="roles">
+<div class="role"><b>OWNER · Business principal</b><p>Ultimate business oversight, full management visibility, strategic decisions, appointment of management and approval of reserved matters.</p></div>
+<div class="role"><b>GENERAL MANAGER · Owner's delegate</b><p>Whole-business operational oversight and delegated decision-making within the owner's mandate. Reports transparently to the owner.</p></div>
+<div class="role"><b>DEPARTMENT LEAD · Professional authority</b><p>Provides specialist advice, prepares options, manages assigned work and reports outcomes in their area of competence.</p></div>
+<div class="role"><b>EXECUTOR · Assigned specialist</b><p>Performs approved work within scope, records evidence and raises unexpected risks before proceeding.</p></div>
+</div></section>
+<section class="section"><h2>Decision safeguards</h2>
+<div class="sideitem"><span>View business information</span><b class="tag green">BROAD ACCESS</b></div>
+<div class="sideitem"><span>Request expert opinion</span><b class="tag cyan">MANAGEMENT RIGHT</b></div>
+<div class="sideitem"><span>Approve & delegate</span><b class="tag cyan">BY MANDATE</b></div>
+<div class="sideitem"><span>High-impact changes</span><b class="tag amber">CONFIRM & AUDIT</b></div>
+<div class="sideitem"><span>Specialist execution</span><b class="tag cyan">COMPETENCY-BASED</b></div>
+<div class="sideitem"><span>History & accountability</span><b class="tag amber">NOT CONNECTED</b></div>
+</section>
+<section class="section"><h2>System truth & readiness</h2>
+<div class="sideitem"><span>Staff identity & station foundation</span><b class="tag green">DEPLOYED</b></div>
+<div class="sideitem"><span>Owner / manager login UI</span><b class="tag amber">NOT BUILT</b></div>
+<div class="sideitem"><span>Department-wide live data</span><b class="tag amber">NOT CONNECTED</b></div>
+<div class="sideitem"><span>Expert opinion register</span><b class="tag amber">NOT BUILT</b></div>
+<div class="sideitem"><span>Decision & delegation register</span><b class="tag amber">NOT BUILT</b></div>
+<div class="sideitem"><span>Immutable audit trail</span><b class="tag amber">NOT BUILT</b></div>
+<div class="callout" style="margin-top:12px">This page is a management architecture preview. It does not authenticate users, expose live business records or submit real instructions. The current Admin workspace remains a prototype; backend protections and persistent workflows must be implemented before operational use.</div>
+</section>
+</aside></div>
+<footer class="foot">NYONYA · CORPORATE MANAGEMENT SYSTEM · MANAGEMENT BY INFORMED DECISION<br>Design preview only. No simulated business data, approvals, integrations or successful operations are represented as live.</footer>
+</main>
+<script>
+const root=document.documentElement,theme=document.getElementById('theme');
+function setTheme(value){root.dataset.theme=value;theme.textContent=value==='night'?'☼ DAY':'☾ NIGHT'}
+setTheme(localStorage.getItem('nyonya-management-theme')||'night');
+theme.addEventListener('click',()=>{const value=root.dataset.theme==='night'?'day':'night';localStorage.setItem('nyonya-management-theme',value);setTheme(value)});
+</script>
+</body></html>
