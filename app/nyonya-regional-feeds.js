@@ -81,6 +81,7 @@ async function fetchFeed(source) {
   if(finalUrl.protocol!=="https:"||!(finalUrl.hostname===allowedHost||finalUrl.hostname.endsWith("."+allowedHost)))throw new Error("Feed redirect left publisher domain");
   const xml=await response.text();
   if(xml.length>2_000_000)throw new Error("Feed exceeded 2 MB limit");
+  if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Publisher endpoint returned HTML or an unsupported document, not RSS/Atom XML");
   return parseNyonyaRss(xml,source);
 }
 export function createNyonyaRegionalFeedRouter({express,pool}) {
@@ -121,6 +122,7 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
         }catch(error){errors.push({source:source.key,error:error.message});}
       }
       lastRunAt=new Date().toISOString();lastErrors=errors;lastRunState=errors.length===FEEDS.length?"FAILED":errors.length?"PARTIAL":"OK";
+      console.log(JSON.stringify({event:"nyonya_rss_sync",state:lastRunState,sources:FEEDS.length,fetched,inserted,failedSources:errors}));
       return {state:lastRunState,fetched,inserted,errors};
     }finally{busy=false;}
   }
@@ -146,7 +148,8 @@ export function createNyonyaRegionalFeedRouter({express,pool}) {
       const limit=Math.min(60,Math.max(1,Number.parseInt(req.query.limit,10)||24));
       const values=[];const where=region?"WHERE region=$1":"";
       if(region)values.push(region);values.push(limit);
-      const r=await pool.query(`SELECT id,source_name,title,summary,original_url,published_at,image_url,image_status,
+      const r=await pool.query(`SELECT id,source_name,title,summary,original_url,published_at,
+        CASE WHEN image_status='RIGHTS_APPROVED' THEN image_url ELSE NULL END AS image_url,image_status,
         region,category,verification_status,publication_status,first_seen_at
         FROM nyonya_regional_feed_items ${where}
         ORDER BY CASE region WHEN 'melaka' THEN 0 WHEN 'malaysia' THEN 1 WHEN 'sea' THEN 2 ELSE 3 END,
