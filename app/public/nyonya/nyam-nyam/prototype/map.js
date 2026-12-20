@@ -25,7 +25,7 @@ function scopeForZoom(z){return H.inferScopeFromZoom(z)}
 function setStatus(message){const node=el('mapError');if(node){node.hidden=!message;node.textContent=message||''}}
 function allCategoriesActive(){return CATEGORIES.every(category=>activeCategories.has(category))}
 function categoryFilter(){return H.buildCategoryFilter(Array.from(activeCategories),false)}
-function vectorPinFilter(){return ['all',categoryFilter(),['==',['get','minScope'],activeScope]]}
+function vectorPinFilter(){return ['all',categoryFilter(),['<=',['match',['get','minScope'],'city',0,'region',1,'country',2,'sea',3,0],SCOPE_RANK[activeScope]]]}
 function resolvePmtilesUrl(){
  const container=el('nyamDiscoveryMap');
  const params=new URLSearchParams(window.location.search);
@@ -208,7 +208,6 @@ function bindControls(){
  const buildingToggle=el('mapBuildingsToggle'),clusterToggle=el('mapClustersToggle');
  if(buildingToggle)buildingToggle.addEventListener('change',()=>{buildingsEnabled=buildingToggle.checked;setBuildingVisibility()});
  if(clusterToggle)clusterToggle.addEventListener('change',()=>{clustersEnabled=clusterToggle.checked;setClusterVisibility()});
- document.querySelectorAll('[data-map-scope]').forEach(button=>button.addEventListener('click',()=>setScope(button.dataset.mapScope)));
  if(el('mapPinClose'))el('mapPinClose').addEventListener('click',hideSelected);
  updateCategoryUi();
 }
