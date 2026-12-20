@@ -1,4 +1,4 @@
-/* NYAM-NYAM geographic discovery engine.
+/* LUXIMMO Cambodia geographic operations engine.
  * GeoJSON clustering and optional PMTiles vector mode share the same category filters.
  * Fixture pins remain explicitly unverified demo data.
  */
@@ -300,6 +300,6 @@ const fullscreenButton=el('mapFullscreenToggle');
 if(fullscreenButton)fullscreenButton.addEventListener('click',toggleMapFullscreen);
 document.addEventListener('fullscreenchange',syncFullscreenUi);
 document.addEventListener('webkitfullscreenchange',syncFullscreenUi);
-window.NYAMMap={init,resize,setScope,get map(){return map},scopes:SCOPES,categories:CATEGORIES,get mode(){return pinsMode},get activeCategories(){return Array.from(activeCategories)},setCategories:setActiveCategories};
+window.LUXIMMOMap={init,resize,setScope,get map(){return map},scopes:SCOPES,categories:CATEGORIES,get mode(){return pinsMode},get activeCategories(){return Array.from(activeCategories)},setCategories:setActiveCategories};
 init();
 })();
