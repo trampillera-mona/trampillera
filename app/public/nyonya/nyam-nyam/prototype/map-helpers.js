@@ -39,7 +39,7 @@
         if (!active.has(String(properties.category || ''))) return false;
         if (scope === undefined || scope === null) return true;
         const minimum = rank[properties.minScope] === undefined ? 0 : rank[properties.minScope];
-        return minimum === rank[scope];
+        return rank[scope] !== undefined && minimum <= rank[scope];
       })
     };
   }
