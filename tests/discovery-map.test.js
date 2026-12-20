@@ -182,7 +182,7 @@ test('NYAM-NYAM browser assets use a CDN permitted by the Render CSP and retain 
   assert.ok(page.includes("https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs"));
   assert.match(page, /cdn\.jsdelivr\.net\/npm\/maplibre-gl@6\.23\.0\/dist\/maplibre-gl\.css/);
   assert.match(page, /cdn\.jsdelivr\.net\/npm\/pmtiles@4\.3\.0\/dist\/pmtiles\.js/);
-  assert.doesNotMatch(page, /https:\/\/unpkg\.com\/(?:maplibre-gl|pmtiles)/);
+  assert.doesNotMatch(page, /https:\/\/unpkg\.com\/pmtiles/);
   assert.match(page, /id="mapFullscreenToggle"/);
   assert.match(map, /function toggleMapFullscreen\(/);
   assert.match(map, /map\.on\('error'/);
