@@ -137,3 +137,122 @@ The wider project portfolio and implementation boundaries are recorded in [TRAMP
 The current recovery point, source baseline, known capability limits, and operator-controlled Render release procedure are recorded in [Release Baseline & Recovery — 2026-11-25](docs/architecture/audit/TRAMPILLERA_RELEASE_BASELINE_AND_RECOVERY_2026-11-25.md).
 
 **Release rule:** a Git recovery branch is not a database backup; a passing source test is not a production smoke test; a visible module is not proof of execution. Render deployment remains manual and requires an explicit operator decision.
+
+
+## NYAM-NYAM — Melaka & Southeast Asia 3D Discovery Map
+
+The NYAM-NYAM discovery map is an existing **vanilla HTML/CSS/JavaScript + MapLibre GL JS** module inside the main application. It is not a separate React, TypeScript, or Vite application. Its current default data source is GeoJSON; PMTiles manifest loading is optional and remains inactive unless a manifest URL is explicitly configured on the map container.
+
+### Relevant repository paths
+
+```text
+app/public/nyonya/nyam-nyam/prototype/
+  index.html                 # Existing map page
+  map.js                     # MapLibre map and layer integration
+  map-helpers.js             # Dependency-free helpers and manifest loader
+  data/
+    discovery-pins.geojson   # Current demo/unverified discovery fixture
+tests/
+  discovery-map.test.js      # Node built-in test suite
+.github/workflows/
+  nyam-nyam-map-tests.yml    # Map helper tests (Node 22)
+  publish-tiles.yml          # PMTiles build, verification and guarded R2 upload
+scripts/nyam-nyam/
+  build-sea-pmtiles.sh       # Local basemap extract + discovery pins build
+  smoke-test-pmtiles.sh      # Basic HTTP byte-range smoke test
+  smoke-check-pmtiles.sh     # Strict CORS / Range / ETag smoke test
+infra/
+  r2-cors.json               # R2 CORS policy template
+  nginx-pmtiles.conf         # Nginx static byte-range serving template
+  README.md                  # PMTiles hosting preparation and safeguards
+```
+
+### Local development and tests
+
+Requirements: Node.js 22+ for the map test workflow; `curl`, `tippecanoe`, and the `pmtiles` CLI are additionally required for the local tile-build script.
+
+Run the map helper tests from the repository root:
+
+```sh
+node --test tests/discovery-map.test.js
+```
+
+The main application has its own package manifest under `app/`. To run the existing application locally:
+
+```sh
+cd app
+npm install
+npm run dev
+```
+
+This starts the existing Node.js application in watch mode. There is no standalone NYAM-NYAM `npm run build` or `npm run dev` Vite target, and no React entry point is required.
+
+### Build PMTiles locally
+
+The local build script creates two archives: a Southeast Asia basemap extract and a vector archive containing the discovery pins. It downloads the selected Protomaps source archive, so a network connection and a valid source archive are required.
+
+From the repository root:
+
+```sh
+bash scripts/nyam-nyam/build-sea-pmtiles.sh
+```
+
+Optional environment variables:
+
+- `SEA_BBOX` — extraction bounds; default `92.0,-11.5,141.5,28.5`.
+- `MIN_ZOOM` — discovery-pins minimum zoom; default `3`.
+- `MAX_ZOOM` — maximum zoom; default `15`.
+- `PMTILES_BUILD_DATE` — Protomaps source archive date in `YYYYMMDD`; default is yesterday (UTC).
+- `PMTILES_SOURCE_URL` — override the Protomaps source archive URL.
+
+Output directory: `dist/nyam-nyam/tiles/`. The script runs `pmtiles verify` on both generated archives. Building locally does not publish them or activate them in the live map.
+
+The GitHub Actions workflow `.github/workflows/publish-tiles.yml` separately builds and verifies the discovery-pins archive from the repository GeoJSON, then stores it as a 14-day workflow artifact. This workflow does not build the regional basemap.
+
+### Cloudflare R2 publication
+
+The workflow only attempts R2 publication when all of the following GitHub repository settings are present:
+
+| Name | GitHub setting | Purpose |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare API token with the required R2 object-write permissions |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare account ID |
+| `CLOUDFLARE_R2_BUCKET` | Variable | Existing destination bucket name |
+| `NYAM_PMTILES_PUBLISH_ENABLED` | Variable | Must be exactly `true` to enable publication |
+
+The workflow does not create an R2 bucket, configure a public custom domain, or store credentials in the repository. Configure bucket access and CORS separately using the template in `infra/r2-cors.json`. Never place credentials in source files or commit them.
+
+**Publication safety gate:** the workflow refuses to publish while any source feature is marked `demo: true` or is not explicitly `verified: true`. The current sample pins are demo/unverified, so the expected result is a successful build and verification with R2 publication skipped. Do not remove this gate merely to make a demo catalog public.
+
+If publication is later enabled with an approved dataset, versioned archives receive a one-year immutable cache policy and `tiles/latest.json` receives a five-minute cache policy. A manifest is not proof that the map is using the archive: the map still requires an explicit `data-manifest-url` configuration and successful browser-side verification.
+
+### Post-publication HTTP checks
+
+For a basic byte-range check:
+
+```sh
+PMTILES_URL="https://YOUR-PUBLIC-HOST/path/archive.pmtiles" \\
+ORIGIN="https://trampillera.onrender.com" \\
+sh scripts/nyam-nyam/smoke-test-pmtiles.sh
+```
+
+For the stricter CORS, byte-range, ETag, and conditional-request check:
+
+```sh
+bash scripts/nyam-nyam/smoke-check-pmtiles.sh \\
+  "https://YOUR-PUBLIC-HOST/path/archive.pmtiles" \\
+  "https://trampillera.onrender.com"
+```
+
+The strict check expects a successful CORS preflight, HTTP `206` for a byte-range request, a browser-visible ETag, HTTP `206` for a matching `If-Match`, and HTTP `412` for a stale `If-Match`. A passing HTTP check does not by itself prove PMTiles archive integrity or successful MapLibre rendering; the archive must also pass `pmtiles verify` and be tested in the browser.
+
+### Current operational status
+
+- Existing map implementation: **LIVE** as part of the main application.
+- GeoJSON sample data: **ACTIVE**, demo/unverified.
+- PMTiles helper and manifest loader: **IMPLEMENTED**, optional.
+- Automated discovery-pins archive build and verification: **IMPLEMENTED**.
+- R2 bucket and public archive URL: **NOT CONFIGURED / NOT VERIFIED**.
+- Browser map switch to a published PMTiles archive: **NOT ACTIVE / NOT VERIFIED**.
+
+Keep GeoJSON as the fallback and active source until a real archive is published and the complete browser path is verified. See [infra/README.md](infra/README.md) for hosting templates and further operational details.
