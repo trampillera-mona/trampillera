@@ -215,3 +215,29 @@ test('MapLibre v6 loads as an ES module and never requests the removed classic b
   assert.match(page, /import\('\.\/map\.js'\)/);
   assert.match(page, /cdnjs\.cloudflare\.com\/ajax\/libs\/maplibre-gl/);
 });
+
+test('NYAM-NYAM member registration and Google OAuth routes are wired to persistent member records', async () => {
+  const authPath = path.join(__dirname, '../app/nyam-auth.js');
+  const migrationPath = path.join(__dirname, '../app/migrations/0031_nyam_member_accounts.sql');
+  const serverPath = path.join(__dirname, '../app/server.js');
+  const pagePath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/index.html');
+  const auth = await import('../app/nyam-auth.js');
+  const migration = readFileSync(migrationPath, 'utf8');
+  const server = readFileSync(serverPath, 'utf8');
+  const page = readFileSync(pagePath, 'utf8');
+  const routes = [];
+  const router = { get:(route)=>routes.push('GET '+route), post:(route)=>routes.push('POST '+route) };
+  const express = { Router:()=>router };
+  assert.equal(typeof auth.createNyamAuthRouter, 'function');
+  auth.createNyamAuthRouter({express,pool:{query:async()=>({rows:[]})},sessionSecret:'s'.repeat(40)});
+  for (const route of ['POST /register','POST /login','GET /me','POST /logout','GET /google/start','GET /google/callback','GET /providers']) {
+    assert.ok(routes.includes(route), 'missing route '+route);
+  }
+  assert.match(migration,/CREATE TABLE IF NOT EXISTS nyam_members/);
+  assert.match(migration,/google_sub TEXT UNIQUE/);
+  assert.match(migration,/password_hash TEXT/);
+  assert.match(server,/app\.use\("\/api\/nyam-auth", createNyamAuthRouter/);
+  assert.match(page,/id="authDialog"/);
+  assert.match(page,/id="googleSignIn"/);
+  assert.match(page,/id="authRole"/);
+});
