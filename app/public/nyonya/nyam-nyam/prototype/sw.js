@@ -1,4 +1,4 @@
-const CACHE = "nyam-nyam-prototype-v14";
+const CACHE = "nyam-nyam-prototype-v15";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
