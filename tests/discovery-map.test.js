@@ -9,7 +9,9 @@ const {
   buildOsmSearchUrl,
   filterGeoJsonByCategories,
   buildCategoryFilter,
-  resolveByteRange
+  resolveByteRange,
+  loadLatestPinsUrl,
+  resolvePmtilesManifestUrl
 } = globalThis.NYAMMapHelpers;
 
 const SAMPLE_COLLECTION = {
@@ -102,4 +104,69 @@ test('missing Range header describes a full 200 response', () => {
   assert.deepEqual(resolveByteRange(null, 12), {
     status: 200, start: 0, end: 11, length: 12
   });
+});
+
+
+const VALID_MANIFEST = {
+  version: '20261220-abc1234',
+  pinsUrl: '/tiles/sea-discovery-pins.20261220-abc1234.pmtiles',
+  updatedAt: '2026-12-20T09:00:00Z'
+};
+
+test('manifest loader resolves a root-relative PMTiles URL against the configured base', async () => {
+  const fetchImpl = async () => new Response(JSON.stringify(VALID_MANIFEST), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' }
+  });
+  assert.equal(
+    await loadLatestPinsUrl({ baseUrl: 'https://tiles.example.net', fetchImpl }),
+    'https://tiles.example.net/tiles/sea-discovery-pins.20261220-abc1234.pmtiles'
+  );
+});
+
+test('manifest loader accepts a valid HTTPS archive URL and rejects malformed manifests', async () => {
+  const absolute = { ...VALID_MANIFEST, pinsUrl: 'https://cdn.example.net/tiles/pins.pmtiles' };
+  assert.equal(
+    await loadLatestPinsUrl({ baseUrl: 'https://site.example', fetchImpl: async () => new Response(JSON.stringify(absolute)) }),
+    absolute.pinsUrl
+  );
+  const invalid = [
+    { ...VALID_MANIFEST, pinsUrl: 'javascript:alert(1)' },
+    { ...VALID_MANIFEST, pinsUrl: '//evil.example/pins.pmtiles' },
+    { ...VALID_MANIFEST, pinsUrl: '/tiles/pins.geojson' },
+    { ...VALID_MANIFEST, version: '' },
+    { ...VALID_MANIFEST, updatedAt: 'not-a-date' },
+    []
+  ];
+  for (const payload of invalid) {
+    assert.equal(
+      await loadLatestPinsUrl({ baseUrl: 'https://site.example', fetchImpl: async () => new Response(JSON.stringify(payload)) }),
+      undefined
+    );
+  }
+});
+
+test('manifest loader returns undefined for HTTP and JSON failures', async () => {
+  assert.equal(
+    await loadLatestPinsUrl({ fetchImpl: async () => new Response(null, { status: 404 }) }),
+    undefined
+  );
+  assert.equal(
+    await loadLatestPinsUrl({ fetchImpl: async () => ({ ok: true, json: async () => { throw new Error('bad json'); } }) }),
+    undefined
+  );
+});
+
+test('manifest loader times out even if the fetch implementation ignores abort', async () => {
+  const fetchImpl = () => new Promise(() => {});
+  const started = Date.now();
+  const result = await loadLatestPinsUrl({ timeoutMs: 25, fetchImpl });
+  assert.equal(result, undefined);
+  assert.ok(Date.now() - started < 1000);
+});
+
+test('manifest URL resolver rejects protocol-relative URLs and non-PMTiles paths', () => {
+  assert.equal(resolvePmtilesManifestUrl('//cdn.example.net/pins.pmtiles', 'https://site.example'), undefined);
+  assert.equal(resolvePmtilesManifestUrl('/tiles/pins.geojson', 'https://site.example'), undefined);
+  assert.equal(resolvePmtilesManifestUrl('/tiles/pins.pmtiles', 'https://site.example'), 'https://site.example/tiles/pins.pmtiles');
 });
