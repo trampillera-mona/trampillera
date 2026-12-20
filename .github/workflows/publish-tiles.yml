@@ -1,0 +1,164 @@
+name: NYAM-NYAM PMTiles build and publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/public/nyonya/nyam-nyam/prototype/data/discovery-pins.geojson'
+      - '.github/workflows/publish-tiles.yml'
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nyam-nyam-pmtiles-publish
+  cancel-in-progress: false
+
+jobs:
+  build-verify:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      object_key: ${{ steps.build.outputs.object_key }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y tippecanoe curl jq tar
+          ASSET_URL="$(curl -fsSL https://api.github.com/repos/protomaps/go-pmtiles/releases/latest \
+            | jq -r '.assets[] | select(.name | test("Linux_x86_64.*\\.tar\\.gz$")) | .browser_download_url' \
+            | head -n 1)"
+          if [ -z "$ASSET_URL" ] || [ "$ASSET_URL" = "null" ]; then
+            echo "Could not locate the Linux x86_64 PMTiles CLI release asset." >&2
+            exit 1
+          fi
+          curl -fsSL "$ASSET_URL" | sudo tar -xz -C /usr/local/bin pmtiles
+          tippecanoe --version
+          pmtiles version
+
+      - name: Build and verify PMTiles archive
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="app/public/nyonya/nyam-nyam/prototype/data/discovery-pins.geojson"
+          mkdir -p dist/tiles
+          VERSION="$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          OBJECT_KEY="tiles/sea-discovery-pins.${VERSION}.pmtiles"
+          LOCAL_FILE="dist/tiles/sea-discovery-pins.${VERSION}.pmtiles"
+
+          jq -e '.type == "FeatureCollection" and (.features | type == "array" and length > 0)' "$SOURCE" >/dev/null
+
+          tippecanoe \
+            --output="$LOCAL_FILE" \
+            --layer=discovery_pins \
+            --minimum-zoom=3 \
+            --maximum-zoom=15 \
+            --drop-densest-as-needed \
+            --extend-zooms-if-still-dropping \
+            --force \
+            "$SOURCE"
+
+          pmtiles verify "$LOCAL_FILE"
+          pmtiles show "$LOCAL_FILE" --header-json > dist/tiles/header.json
+          jq -n \
+            --arg version "$VERSION" \
+            --arg objectKey "$OBJECT_KEY" \
+            --arg source "$SOURCE" \
+            --arg commit "$GITHUB_SHA" \
+            '{version:$version, objectKey:$objectKey, source:$source, commit:$commit, layer:"discovery_pins", status:"BUILT_AND_VERIFIED_NOT_YET_PUBLISHED"}' \
+            > dist/tiles/build-manifest.json
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "object_key=$OBJECT_KEY" >> "$GITHUB_OUTPUT"
+          echo "local_file=$LOCAL_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyam-nyam-pmtiles-${{ steps.build.outputs.version }}
+          path: |
+            dist/tiles/*.pmtiles
+            dist/tiles/header.json
+            dist/tiles/build-manifest.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Decide whether R2 publication is configured and safe
+        id: publish_gate
+        shell: bash
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.CLOUDFLARE_R2_BUCKET }}
+          PUBLISH_ENABLED: ${{ vars.NYAM_PMTILES_PUBLISH_ENABLED }}
+          SOURCE_FILE: app/public/nyonya/nyam-nyam/prototype/data/discovery-pins.geojson
+        run: |
+          set -euo pipefail
+          if [[ -z "$CF_TOKEN" || -z "$CF_ACCOUNT" || -z "$R2_BUCKET" || "$PUBLISH_ENABLED" != "true" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "R2 publish skipped: credentials, bucket variable, or explicit enable flag is missing."
+            exit 0
+          fi
+
+          # Never publish demo or unverified pins as a public production catalog.
+          if ! jq -e '(.features | length) > 0 and all(.features[]; .properties.demo != true and .properties.verified == true)' "$SOURCE_FILE" >/dev/null; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "R2 publish skipped: source contains demo or unverified features."
+            exit 0
+          fi
+
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "R2 publish gate passed."
+
+      - name: Publish immutable archive to Cloudflare R2
+        if: steps.publish_gate.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.CLOUDFLARE_R2_BUCKET }}
+          OBJECT_KEY: ${{ steps.build.outputs.object_key }}
+          LOCAL_FILE: ${{ steps.build.outputs.local_file }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 r2 object put \
+            "${R2_BUCKET}/${OBJECT_KEY}" \
+            --remote \
+            --file "${LOCAL_FILE}" \
+            --content-type "application/vnd.pmtiles" \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Publish short-cache latest manifest
+        if: steps.publish_gate.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.CLOUDFLARE_R2_BUCKET }}
+          VERSION: ${{ steps.build.outputs.version }}
+          OBJECT_KEY: ${{ steps.build.outputs.object_key }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/tiles
+          jq -n \
+            --arg version "$VERSION" \
+            --arg pinsUrl "/$OBJECT_KEY" \
+            --arg updatedAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{version:$version, pinsUrl:$pinsUrl, updatedAt:$updatedAt}' \
+            > dist/tiles/latest.json
+
+          npx --yes wrangler@4 r2 object put \
+            "${R2_BUCKET}/tiles/latest.json" \
+            --remote \
+            --file dist/tiles/latest.json \
+            --content-type "application/json" \
+            --cache-control "public, max-age=300"
