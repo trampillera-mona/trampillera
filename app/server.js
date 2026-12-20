@@ -38,6 +38,7 @@ import { createLiveCameraAggregator } from "./live-camera-aggregator.js";
 import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
 import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
+import { createNyamAuthRouter } from "./nyam-auth.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -87,7 +88,7 @@ app.use(helmet({
     useDefaults: true,
     directives: {
       "default-src": ["'self'"],
-      "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.tailwindcss.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://unpkg.com", "https://esm.sh", "https://fonts.googleapis.com"],
+      "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://cdn.tailwindcss.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://esm.sh", "https://fonts.googleapis.com"],
       "script-src-attr": ["'unsafe-inline'"],
       "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://unpkg.com"],
       "font-src": ["'self'", "https://fonts.gstatic.com", "data:"],
@@ -2532,6 +2533,7 @@ const nyonyaRegionalFeeds = createNyonyaRegionalFeedRouter({ express, pool, requ
 app.use("/api/nyonya/feeds", nyonyaRegionalFeeds.router);
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/nyonya/staff", createNyonyaStaffRouter({ express, pool, requireEmployee, requireAdmin }));
+app.use("/api/nyam-auth", createNyamAuthRouter({ express, pool, sessionSecret: SESSION_SECRET, googleClientId: process.env.GOOGLE_CLIENT_ID, googleClientSecret: process.env.GOOGLE_CLIENT_SECRET, returnPath: "/nyonya/nyam-nyam/prototype/#network" }));
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
 app.use("/api/raven-eye/news", ravenEyeNewsRouter);
 app.use("/api/raven-eye/tracking", createRavenEyeTrackingRouter());
