@@ -2,15 +2,15 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const helperModule = require('../app/public/nyonya/nyam-nyam/prototype/map-helpers.js');
-// Node 22 may expose a .js file from a nested ESM package as a namespace.
+require('../app/public/nyonya/nyam-nyam/prototype/map-helpers.js');
+// The app's nested package scope may treat browser .js files as ESM in Node.
 const {
   inferScopeFromZoom,
   buildOsmSearchUrl,
   filterGeoJsonByCategories,
   buildCategoryFilter,
   resolveByteRange
-} = helperModule.default || helperModule;
+} = globalThis.NYAMMapHelpers;
 
 const SAMPLE_COLLECTION = {
   type: 'FeatureCollection',
