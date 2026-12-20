@@ -443,6 +443,23 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
  .header-top{padding:8px 12px}
  .header-bottom{padding:7px 12px}
 }
+
+/* NYAM-NYAM rainforest masthead — photographic brand overlay */
+.header-art-banner{position:relative;isolation:isolate}
+.header-art-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,25,17,.76) 0%,rgba(5,25,17,.43) 48%,rgba(5,25,17,.08) 100%);pointer-events:none}
+.header-brand-lockup{position:absolute;z-index:2;left:clamp(20px,5vw,76px);top:50%;transform:translateY(-50%);color:#fffdf3;text-shadow:0 3px 18px rgba(0,0,0,.48);max-width:90%}
+.header-brand-name{font-size:clamp(38px,7vw,88px);line-height:.92;font-weight:950;letter-spacing:.045em}
+.header-brand-tagline{margin-top:13px;color:#f5d47b;font-size:clamp(11px,1.55vw,18px);line-height:1.2;font-weight:850;letter-spacing:.19em;text-transform:uppercase}
+@media(max-width:700px){
+ .header-brand-lockup{left:18px;max-width:94%}
+ .header-brand-name{font-size:clamp(32px,9vw,54px);letter-spacing:.025em}
+ .header-brand-tagline{margin-top:9px;font-size:clamp(9px,2.3vw,12px);letter-spacing:.12em}
+}
+@media(max-width:360px){
+ .header-brand-name{font-size:30px}
+ .header-brand-tagline{font-size:8px;letter-spacing:.1em}
+}
+
 </style>
 </head>
 <body>
@@ -450,7 +467,13 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 <div class="topline"><span>TRAMPILLERA · NYONYA FOOD NETWORK</span><span><b>RESPONSIVE BUILD 0.3</b> · LOCAL DEMO DATA</span></div>
 <header class="header">
   <div class="header-top">
-    <div class="header-art-banner"><img src="../../assets/nyonya-press-rainforest-header.avif" alt="Real tropical rainforest in Southeast Asia" fetchpriority="high"></div>
+    <div class="header-art-banner">
+    <img src="../../assets/nyonya-press-rainforest-header.avif" alt="Real tropical rainforest in Southeast Asia" fetchpriority="high">
+    <div class="header-brand-lockup" aria-label="NYAM-NYAM — Discover. Taste. Fall in Love.">
+      <div class="header-brand-name">NYAM-NYAM</div>
+      <div class="header-brand-tagline">Discover. Taste. Fall in Love.</div>
+    </div>
+  </div>
   <div class="system-controls">
       <select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
