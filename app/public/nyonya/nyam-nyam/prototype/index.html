@@ -701,10 +701,32 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 </div>
 <nav class="mobile-dock" aria-label="Quick navigation"><button data-view="discover" class="active"><span>⌂</span><small data-i18n="navDiscover">Discover</small></button><button data-view="menu"><span>🍜</span><small data-i18n="navFood">Food</small></button><button data-view="map"><span>⌖</span><small data-i18n="navMap">Map</small></button><button data-view="ai"><span>✦</span><small data-i18n="navAI">AI Desk</small></button><button data-view="orders"><span>▤</span><small data-i18n="navOrders">Orders</small></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.js" defer></script>
+<link id="maplibreStylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/6.23.0/maplibre-gl.min.css'">
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@4.3.0/dist/pmtiles.js" defer></script>
 <script src="./map-helpers.js" defer></script>
-<script src="./map.js" defer></script>
+<script type="module">
+(async()=>{
+ const status=document.getElementById('mapError');
+ const report=message=>{if(status){status.hidden=false;status.textContent=message}};
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs',
+  'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/6.23.0/maplibre-gl.mjs',
+  'https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs'
+ ];
+ let engine=null,lastError=null;
+ for(const source of sources){
+  try{engine=await import(source);break}catch(error){lastError=error}
+ }
+ if(!engine||typeof engine.Map!=='function'){
+  report('Map engine could not be downloaded from the available providers. Check the network connection and reload. '+(lastError?.message||''));
+  return;
+ }
+ window.maplibregl=engine;
+ window.addEventListener('DOMContentLoaded',()=>{
+  import('./map.js').catch(error=>report('Map application module failed: '+(error?.message||'unknown error')));
+ },{once:true});
+})();
+</script>
 <script>
 (()=>{'use strict';
 const views=[...document.querySelectorAll('.view')],nav=[...document.querySelectorAll('[data-view]')],toast=document.getElementById('toast');let guest=true,orderNo=1049;
