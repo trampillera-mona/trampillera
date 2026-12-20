@@ -386,26 +386,86 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 @media(max-width:700px){.mascot-stage{min-height:92px;padding:0 12px 7px;gap:12px}.mascot{width:clamp(104px,34vw,145px);height:88px}.mascot-caption{font-size:7px}}
 @media(max-width:360px){.mascot-stage{min-height:78px;gap:7px}.mascot{width:112px;height:76px}}
 
+
+
+/* NYAM-NYAM 1.2 — two-level glassmorphism operations header */
+.header{
+ position:sticky!important;top:0!important;z-index:40!important;
+ padding:12px 24px 0!important;
+ color:#f8fafc!important;
+ background-color:#101713!important;
+ background-image:linear-gradient(90deg,rgba(10,18,13,.84),rgba(14,25,18,.68) 55%,rgba(10,18,13,.82)),url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2200&q=88")!important;
+ background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;
+ border-bottom:1px solid rgba(255,255,255,.16)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.18)!important;
+ backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+}
+.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:0 0 12px!important}
+.header .brand{min-width:0;gap:0!important}
+.header .brand .logo{display:none!important}
+.header .brand strong{font-size:1.35rem!important;font-weight:800!important;letter-spacing:.04em!important;color:#fff!important;text-shadow:none!important}
+.header .brand small{display:block!important;margin-top:2px!important;font-size:.65rem!important;font-weight:600!important;letter-spacing:.16em!important;color:#cbd5d1!important;text-shadow:none!important}
+.system-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header .header-select,.header .pill,.header .prototype-flag{min-height:30px;padding:5px 11px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:#f8fafc!important;font-size:.75rem!important;font-weight:600!important;backdrop-filter:blur(10px)!important}
+.header .prototype-flag{border-color:rgba(251,191,36,.35)!important;background:rgba(251,191,36,.10)!important;color:#fbbf24!important;letter-spacing:.03em!important}
+.header .mode{background:rgba(255,255,255,.08)!important;color:#f8fafc!important;border-color:rgba(255,255,255,.16)!important}
+.header-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:10px 0 12px!important;border-top:1px solid rgba(255,255,255,.10)!important}
+.header .nav{display:flex!important;align-items:center;gap:4px;flex-wrap:wrap;overflow:visible!important}
+.header .nav button{padding:7px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#cbd5e1!important;font-size:.78rem!important;font-weight:600!important;white-space:nowrap}
+.header .nav button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.header .nav button.active{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.telemetry-group{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.telemetry-box{display:flex;flex-direction:column;min-width:112px;font-size:.72rem;line-height:1.3}
+.telemetry-label{font-size:.60rem;text-transform:uppercase;letter-spacing:.08em;color:#b6c3bd}
+.telemetry-value{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.telemetry-sub{font-size:.66rem;color:#cbd5e1}
+.weather-inline-icon{font-size:22px;line-height:1}
+.ai-agents{display:flex;align-items:center;gap:6px}
+.ai-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.12);color:#e0f2fe;font-size:.72rem;font-weight:800;letter-spacing:.05em;cursor:pointer}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+.header .mascot-stage{min-height:78px;padding:0 4px 4px!important;justify-content:flex-end!important}
+.header .mascot{height:72px!important;width:clamp(92px,12vw,132px)!important}
+@media(max-width:900px){.header{padding:10px 14px 0!important}.header-bottom{align-items:flex-start;flex-direction:column}.header .nav{width:100%;overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:3px;scrollbar-width:thin}.header .nav button{flex:0 0 auto}.telemetry-group{width:100%;justify-content:space-between;gap:9px}.telemetry-box{min-width:0;flex:1}.header .mascot-stage{min-height:64px!important}.header .mascot{height:58px!important;width:100px!important}}
+@media(max-width:520px){.header{padding:9px 11px 0!important}.header-top{align-items:flex-start}.header .brand strong{font-size:1.15rem!important}.header .brand small{font-size:.55rem!important}.system-controls{justify-content:flex-end;gap:5px}.header .header-select,.header .pill,.header .prototype-flag{font-size:.64rem!important;padding:5px 8px!important}.header-bottom{gap:8px}.header .nav button{font-size:.68rem!important;padding:7px 8px!important}.telemetry-group{display:grid;grid-template-columns:1fr 1fr auto;align-items:center}.telemetry-box{min-width:0}.telemetry-label{font-size:.52rem}.telemetry-value{font-size:.78rem}.telemetry-sub{font-size:.58rem}.weather-inline-icon{font-size:18px}.ai-agents{grid-column:1/-1;justify-content:flex-end}.header .mascot-stage{min-height:56px!important}.header .mascot{height:50px!important;width:88px!important}}
+html[data-theme="dark"] .header{background-color:#101713!important}
 </style>
 </head>
 <body>
 <div class="shell">
 <div class="topline"><span>TRAMPILLERA · NYONYA FOOD NETWORK</span><span><b>RESPONSIVE BUILD 0.3</b> · LOCAL DEMO DATA</span></div>
-<header class="header"><div class="head">
-<a class="brand" href="./"><span class="logo">🥭</span><span><strong>NYAM-NYAM</strong><small>DISCOVER · SERVE · OPERATE</small></span></a>
-<nav class="nav" aria-label="Main navigation">
-<button class="active" data-view="discover" data-i18n="navDiscover">Discover</button><button data-view="menu" data-i18n="navFood">Food & Menu</button><button data-view="map" data-i18n="navMap">Food Map</button><button data-view="orders" data-i18n="navOrders">Orders</button><button data-view="kitchen" data-i18n="navKitchen">Kitchen</button><button data-view="people" data-i18n="navPeople">People & Academy</button><button data-view="insights" data-i18n="navInsights">Insights</button><button data-view="ai" data-i18n="navAI">AI Desk</button>
-</nav>
-<div class="head-actions">
-<select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
-<button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
-<span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
-</div>
-<div class="header-tools" aria-label="Local time and weather">
-  <div class="local-widget"><span class="widget-icon">◷</span><span><small>LOCAL TIME · MELAKA</small><strong id="localClock">--:--:--</strong><em id="localDate">Loading local date…</em></span></div>
-  <div class="local-widget weather-widget"><span class="widget-icon" id="weatherIcon">☁</span><span><small>LIVE WEATHER · MELAKA</small><strong id="weatherTemp">Loading…</strong><em id="weatherDesc">Checking current conditions</em></span><span class="weather-wind" id="weatherWind"></span></div>
-</div>
-<div class="mascot-stage" aria-label="NYAM-NYAM jungle mascots">
+<header class="header">
+  <div class="header-top">
+    <a class="brand" href="./"><span class="logo">🥭</span><span><strong>NYAM-NYAM</strong><small>DISCOVER · SERVE · OPERATE</small></span></a>
+    <div class="system-controls">
+      <select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
+      <button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
+      <span class="prototype-flag">DEMO / NO LIVE ORDERS</span>
+      <button class="pill mode" id="switchMode" type="button">Guest view</button>
+    </div>
+  </div>
+  <div class="header-bottom">
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-view="discover" data-i18n="navDiscover">Discover</button><button data-view="menu" data-i18n="navFood">Food &amp; Menu</button><button data-view="map" data-i18n="navMap">Food Map</button><button data-view="orders" data-i18n="navOrders">Orders</button><button data-view="kitchen" data-i18n="navKitchen">Kitchen</button><button data-view="people" data-i18n="navPeople">People &amp; Academy</button><button data-view="insights" data-i18n="navInsights">Insights</button><button data-view="ai" data-i18n="navAI">AI Desk</button>
+    </nav>
+    <div class="telemetry-group" aria-label="Melaka local time, weather and AI assistants">
+      <div class="telemetry-box">
+        <span class="telemetry-label">◷ LOCAL TIME · MELAKA</span>
+        <span class="telemetry-value" id="localClock">--:--:--</span>
+        <span class="telemetry-sub" id="localDate">Loading local date…</span>
+      </div>
+      <div class="telemetry-box">
+        <span class="telemetry-label">🌦 LIVE WEATHER · MELAKA</span>
+        <span class="telemetry-value" id="weatherTemp">Loading…</span>
+        <span class="telemetry-sub"><span id="weatherDesc">Checking current conditions</span> <span id="weatherWind"></span></span>
+      </div>
+      <span id="weatherIcon" class="weather-inline-icon" aria-hidden="true">☁</span>
+      <div class="ai-agents">
+        <button class="ai-pill" type="button" data-view="ai" title="Open AI Desk — NAN"><span class="ai-dot"></span>NAN</button>
+        <button class="ai-pill" type="button" data-view="ai" title="Open AI Desk — TARTUFINI"><span class="ai-dot"></span>TARTUFINI</button>
+      </div>
+    </div>
+  </div>
+  <div class="mascot-stage" aria-label="NYAM-NYAM jungle mascots">
 <svg class="mascot" viewBox="0 0 220 140" role="img" aria-label="NAN, turquoise baby elephant dinosaur with a horn and coral dorsal spikes">
  <ellipse cx="107" cy="119" rx="64" ry="10" fill="#071d13" opacity=".35"/>
  <path d="M58 91 Q43 83 29 95 Q18 106 8 98 Q20 119 43 109 Q59 104 72 103" fill="none" stroke="#35a9a7" stroke-width="10" stroke-linecap="round"/>
@@ -441,7 +501,6 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
  <text x="110" y="138" text-anchor="middle" class="mascot-caption">TARTUFINI</text>
 </svg>
 </div>
-
 </header>
 <main>
 <section class="view active" id="discover">
