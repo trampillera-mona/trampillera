@@ -2533,6 +2533,9 @@ const nyonyaRegionalFeeds = createNyonyaRegionalFeedRouter({ express, pool, requ
 app.use("/api/nyonya/feeds", nyonyaRegionalFeeds.router);
 app.use("/api/nyonya/cameras", cameraGateway.router);
 app.use("/api/nyonya/staff", createNyonyaStaffRouter({ express, pool, requireEmployee, requireAdmin }));
+app.use("/api/nyam-auth/login", rateLimit({ windowMs: 15 * 60_000, limit: 8, standardHeaders: "draft-8", legacyHeaders: false }));
+app.use("/api/nyam-auth/register", rateLimit({ windowMs: 60 * 60_000, limit: 5, standardHeaders: "draft-8", legacyHeaders: false }));
+app.use("/api/nyam-auth/google/start", rateLimit({ windowMs: 15 * 60_000, limit: 10, standardHeaders: "draft-8", legacyHeaders: false }));
 app.use("/api/nyam-auth", createNyamAuthRouter({ express, pool, sessionSecret: SESSION_SECRET, googleClientId: process.env.GOOGLE_CLIENT_ID, googleClientSecret: process.env.GOOGLE_CLIENT_SECRET, returnPath: "/nyonya/nyam-nyam/prototype/#network" }));
 app.use("/api/live-camera-aggregator", liveCameraAggregator.router);
 app.use("/api/raven-eye/news", ravenEyeNewsRouter);
