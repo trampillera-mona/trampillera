@@ -760,9 +760,9 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
   return;
  }
  window.maplibregl=engine;
- window.addEventListener('DOMContentLoaded',()=>{
-  import('./map.js').catch(error=>report('Map application module failed: '+(error?.message||'unknown error')));
- },{once:true});
+ const loadMap=()=>import('./map.js').catch(error=>report('Map application module failed: '+(error?.message||'unknown error')));
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadMap,{once:true});
+ else loadMap();
 })();
 </script>
 <script>
