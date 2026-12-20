@@ -556,6 +556,38 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 /* Photo clarity correction: lift the mosaic while keeping copy readable. */
 #discover .hero-photo-stage:before{background:linear-gradient(90deg,rgba(10,27,18,.68) 0%,rgba(12,31,21,.43) 43%,rgba(12,31,21,.10) 100%),linear-gradient(0deg,rgba(10,27,18,.16),transparent 58%)!important}
 @media(max-width:700px){#discover .hero-photo-stage:before{background:linear-gradient(90deg,rgba(10,27,18,.58),rgba(10,27,18,.30)),linear-gradient(0deg,rgba(10,27,18,.20),rgba(10,27,18,.05))!important}}
+
+/* NYAM-NYAM masthead refinement — heritage ornament and compact live weather */
+.header-brand-lockup{left:clamp(24px,5.5vw,84px)!important;padding:15px 22px 13px!important}
+.header-brand-lockup:before{content:"";position:absolute;inset:0;border:1px solid rgba(245,212,123,.72);border-left-width:3px;border-right-width:3px;pointer-events:none;box-shadow:inset 0 0 0 5px rgba(245,212,123,.08)}
+.brand-ornament{position:relative;z-index:1;text-align:center;color:#f5d27a;font:700 12px/1 ui-serif,Georgia,serif;letter-spacing:.48em;text-shadow:0 2px 9px #071d14}
+.brand-ornament span{display:inline-block;margin:0 5px;font-size:15px}
+.brand-ornament-bottom{margin-top:10px;font-size:10px}
+.header-brand-name{position:relative;z-index:1}
+.header-brand-tagline{position:relative;z-index:1;margin-top:9px!important}
+.masthead-weather{position:absolute;z-index:3;right:clamp(16px,4vw,58px);bottom:18px;display:flex;align-items:center;gap:12px;max-width:min(360px,37%);padding:11px 15px;border:1px solid rgba(245,212,123,.72);border-radius:14px;background:rgba(8,34,25,.78);backdrop-filter:blur(10px);color:#fff8e8;box-shadow:0 8px 24px #071d1466}
+.masthead-weather-icon{font-size:32px;line-height:1}
+.masthead-weather-copy{display:grid;gap:2px;min-width:0}
+.masthead-weather-label{font-size:8px;font-weight:900;letter-spacing:.16em;color:#f5d27a}
+.masthead-weather-copy strong{font-size:25px;line-height:1.05;color:#fff8e8}
+.masthead-weather-copy small{font-size:9px;line-height:1.35;color:#e5eddf}
+@media(max-width:700px){
+ .header-brand-lockup{left:12px!important;padding:9px 10px 8px!important;max-width:calc(100% - 24px)!important}
+ .brand-ornament{font-size:9px;letter-spacing:.32em}
+ .brand-ornament span{font-size:11px}
+ .brand-ornament-bottom{margin-top:6px}
+ .header-brand-name{font-size:clamp(27px,8vw,43px)!important}
+ .header-brand-tagline{font-size:clamp(8px,2vw,10px)!important;letter-spacing:.08em!important;margin-top:6px!important}
+ .masthead-weather{right:10px;bottom:9px;gap:6px;max-width:none;padding:6px 9px;border-radius:11px;background:rgba(8,34,25,.86)}
+ .masthead-weather-icon{font-size:20px}
+ .masthead-weather-label{font-size:6px;letter-spacing:.1em}
+ .masthead-weather-copy strong{font-size:17px}
+ .masthead-weather-copy small{display:none}
+}
+@media(max-width:370px){
+ .header-brand-lockup{top:43%!important}
+ .masthead-weather{bottom:7px;right:8px}
+}
 </style>
 </head>
 <body>
@@ -566,8 +598,18 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
     <div class="header-art-banner">
     <img src="../../assets/nyonya-press-rainforest-header.avif" alt="Real tropical rainforest in Southeast Asia" fetchpriority="high">
     <div class="header-brand-lockup" aria-label="NYAM-NYAM — Discover. Taste. Fall in Love.">
+      <div class="brand-ornament" aria-hidden="true">✦ <span>❖</span> ✦</div>
       <div class="header-brand-name">NYAM-NYAM</div>
       <div class="header-brand-tagline">Discover. Taste. Fall in Love.</div>
+      <div class="brand-ornament brand-ornament-bottom" aria-hidden="true">✧ <span>❖</span> ✧</div>
+    </div>
+    <div class="masthead-weather" aria-label="Live weather in Melaka">
+      <span id="weatherIcon" class="masthead-weather-icon" aria-hidden="true">☁</span>
+      <span class="masthead-weather-copy">
+        <span class="masthead-weather-label">LIVE WEATHER · MELAKA</span>
+        <strong id="weatherTemp">Loading…</strong>
+        <small><span id="weatherDesc">Checking current conditions</span> <span id="weatherWind"></span></small>
+      </span>
     </div>
   </div>
   <div class="system-controls">
@@ -582,18 +624,12 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
     <nav class="nav" aria-label="Main navigation">
       <button class="active" data-view="discover" data-i18n="navDiscover">Discover</button><button data-view="menu" data-i18n="navFood">Food &amp; Menu</button><button data-view="map" data-i18n="navMap">Food Map</button><button data-view="orders" data-i18n="navOrders">Orders</button><button data-view="kitchen" data-i18n="navKitchen">Kitchen</button><button data-view="people" data-i18n="navPeople">People &amp; Academy</button><button data-view="insights" data-i18n="navInsights">Insights</button><button data-view="ai" data-i18n="navAI">AI Desk</button><button data-view="network">Network &amp; City</button>
     </nav>
-    <div class="telemetry-group" aria-label="Melaka local time, weather and AI assistants">
+    <div class="telemetry-group" aria-label="Melaka local time and AI assistants">
       <div class="telemetry-box">
         <span class="telemetry-label">◷ LOCAL TIME · MELAKA</span>
         <span class="telemetry-value" id="localClock">--:--:--</span>
         <span class="telemetry-sub" id="localDate">Loading local date…</span>
       </div>
-      <div class="telemetry-box">
-        <span class="telemetry-label">🌦 LIVE WEATHER · MELAKA</span>
-        <span class="telemetry-value" id="weatherTemp">Loading…</span>
-        <span class="telemetry-sub"><span id="weatherDesc">Checking current conditions</span> <span id="weatherWind"></span></span>
-      </div>
-      <span id="weatherIcon" class="weather-inline-icon" aria-hidden="true">☁</span>
       <div class="ai-agents">
         <button class="ai-pill" type="button" data-view="ai" title="Open AI Desk — NAN"><span class="ai-dot"></span>NAN</button>
         <button class="ai-pill" type="button" data-view="ai" title="Open AI Desk — TARTUFINI"><span class="ai-dot"></span>TARTUFINI</button>
