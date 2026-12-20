@@ -1,1 +1,257 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[102.2487,2.1964]},"properties":{"id":"demo-jonker","title":"Jonker Street food area","shortLabel":"Jonker","category":"street-food","city":"Melaka","countryCode":"MY","minScope":"city","verified":false,"demo":true}},{"type":"Feature","geometry":{"type":"Point","coordinates":[102.2494,2.1952]},"properties":{"id":"demo-market","title":"Central Market area","shortLabel":"Market","category":"market","city":"Melaka","countryCode":"MY","minScope":"city","verified":false,"demo":true}},{"type":"Feature","geometry":{"type":"Point","coordinates":[102.251,2.1888]},"properties":{"id":"demo-raya","title":"Melaka Raya dining area","shortLabel":"Raya","category":"dining","city":"Melaka","countryCode":"MY","minScope":"city","verified":false,"demo":true}},{"type":"Feature","geometry":{"type":"Point","coordinates":[102.2473,2.2018]},"properties":{"id":"demo-hulu","title":"Kampung Hulu food area","shortLabel":"Hulu","category":"cafe","city":"Melaka","countryCode":"MY","minScope":"city","verified":false,"demo":true}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2477,
+          2.1959
+        ]
+      },
+      "properties": {
+        "id": "my-mkz-jonker",
+        "title": "Jonker Walk Night Market",
+        "shortLabel": "Jonker",
+        "category": "street-food",
+        "minScope": "city",
+        "city": "Melaka",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2449,
+          2.2145
+        ]
+      },
+      "properties": {
+        "id": "my-mkz-market",
+        "title": "Pasar Besar Melaka",
+        "shortLabel": "Market",
+        "category": "market",
+        "minScope": "city",
+        "city": "Melaka",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2512,
+          2.1981
+        ]
+      },
+      "properties": {
+        "id": "my-mkz-raya",
+        "title": "Jalan Bunga Raya Dining Lane",
+        "shortLabel": "Raya",
+        "category": "dining",
+        "minScope": "city",
+        "city": "Melaka",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2491,
+          2.1992
+        ]
+      },
+      "properties": {
+        "id": "my-mkz-hulu",
+        "title": "Kampung Hulu Riverside",
+        "shortLabel": "Hulu",
+        "category": "cafe",
+        "minScope": "city",
+        "city": "Melaka",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2148,
+          2.3826
+        ]
+      },
+      "properties": {
+        "id": "my-mkz-alor-gajah",
+        "title": "Alor Gajah District Hub",
+        "shortLabel": "Alor Gajah",
+        "category": "hub",
+        "minScope": "region",
+        "city": "Alor Gajah",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.9424,
+          2.7258
+        ]
+      },
+      "properties": {
+        "id": "my-nsn-seremban",
+        "title": "Seremban Regional Hub",
+        "shortLabel": "Seremban",
+        "category": "hub",
+        "minScope": "region",
+        "city": "Seremban",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.6869,
+          3.139
+        ]
+      },
+      "properties": {
+        "id": "my-kul-hub",
+        "title": "Kuala Lumpur Editorial Hub",
+        "shortLabel": "Kuala Lumpur",
+        "category": "hub",
+        "minScope": "country",
+        "city": "Kuala Lumpur",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.3327,
+          5.4141
+        ]
+      },
+      "properties": {
+        "id": "my-pen-georgetown",
+        "title": "George Town Heritage Hub",
+        "shortLabel": "Penang",
+        "category": "hub",
+        "minScope": "country",
+        "city": "George Town",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3592,
+          1.5533
+        ]
+      },
+      "properties": {
+        "id": "my-kch-kuching",
+        "title": "Kuching Sarawak Hub",
+        "shortLabel": "Kuching",
+        "category": "hub",
+        "minScope": "country",
+        "city": "Kuching",
+        "countryCode": "MY",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8198,
+          1.3521
+        ]
+      },
+      "properties": {
+        "id": "sg-sin-gateway",
+        "title": "Singapore Straits Gateway",
+        "shortLabel": "Singapore",
+        "category": "hub",
+        "minScope": "sea",
+        "city": "Singapore",
+        "countryCode": "SG",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.5018,
+          13.7563
+        ]
+      },
+      "properties": {
+        "id": "th-bkk-gateway",
+        "title": "Bangkok Mekong Gateway",
+        "shortLabel": "Bangkok",
+        "category": "hub",
+        "minScope": "sea",
+        "city": "Bangkok",
+        "countryCode": "TH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8456,
+          -6.2088
+        ]
+      },
+      "properties": {
+        "id": "id-jkt-gateway",
+        "title": "Jakarta Archipelago Gateway",
+        "shortLabel": "Jakarta",
+        "category": "hub",
+        "minScope": "sea",
+        "city": "Jakarta",
+        "countryCode": "ID",
+        "verified": false,
+        "demo": true
+      }
+    }
+  ]
+}
