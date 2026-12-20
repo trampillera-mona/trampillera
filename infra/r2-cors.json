@@ -1,0 +1,18 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://trampillera.onrender.com",
+      "https://trampillera.com",
+      "https://www.trampillera.com"
+    ],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["Range", "If-Match", "If-None-Match"],
+    "ExposeHeaders": [
+      "Accept-Ranges",
+      "Content-Length",
+      "Content-Range",
+      "ETag"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]
