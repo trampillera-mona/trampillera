@@ -204,3 +204,14 @@ test('NYAM-NYAM exposes customer, food partner, manager, courier and mobility wo
   assert.match(page, /No points or cashback are issued in this preview/);
   assert.match(page, /no account has been created/i);
 });
+
+test('MapLibre v6 loads as an ES module and never requests the removed classic bundle', () => {
+  const pagePath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/index.html');
+  const page = readFileSync(pagePath, 'utf8');
+  assert.doesNotMatch(page, /maplibre-gl@6\.23\.0\/dist\/maplibre-gl\.js/);
+  assert.match(page, /maplibre-gl@6\.23\.0\/dist\/maplibre-gl\.mjs/);
+  assert.match(page, /await import\(source\)/);
+  assert.match(page, /window\.maplibregl=engine/);
+  assert.match(page, /import\('\.\/map\.js'\)/);
+  assert.match(page, /cdnjs\.cloudflare\.com\/ajax\/libs\/maplibre-gl/);
+});
