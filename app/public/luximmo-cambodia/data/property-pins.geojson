@@ -1,0 +1,236 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9252,
+          11.5487
+        ]
+      },
+      "properties": {
+        "id": "pp-bkk1",
+        "title": "BKK1 residential district",
+        "shortLabel": "BKK1 residenti",
+        "category": "property",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9344,
+          11.5358
+        ]
+      },
+      "properties": {
+        "id": "pp-tonle-bassac",
+        "title": "Tonle Bassac mixed-use district",
+        "shortLabel": "Tonle Bassac m",
+        "category": "commercial",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.8985,
+          11.5751
+        ]
+      },
+      "properties": {
+        "id": "pp-toul-kork",
+        "title": "Toul Kork residential district",
+        "shortLabel": "Toul Kork resi",
+        "category": "property",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9365,
+          11.5921
+        ]
+      },
+      "properties": {
+        "id": "pp-chroy-changvar",
+        "title": "Chroy Changvar development context",
+        "shortLabel": "Chroy Changvar",
+        "category": "developer",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.8835,
+          11.6038
+        ]
+      },
+      "properties": {
+        "id": "pp-sen-sok",
+        "title": "Sen Sok growth area",
+        "shortLabel": "Sen Sok growth",
+        "category": "land",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9231,
+          11.5695
+        ]
+      },
+      "properties": {
+        "id": "pp-daun-penh",
+        "title": "Daun Penh central district",
+        "shortLabel": "Daun Penh cent",
+        "category": "agency",
+        "minScope": "city",
+        "city": "Phnom Penh",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8564,
+          13.3633
+        ]
+      },
+      "properties": {
+        "id": "siem-reap-city",
+        "title": "Siem Reap city hub",
+        "shortLabel": "Siem Reap city",
+        "category": "property",
+        "minScope": "region",
+        "city": "Siem Reap",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.5234,
+          10.6253
+        ]
+      },
+      "properties": {
+        "id": "sihanoukville-city",
+        "title": "Sihanoukville city hub",
+        "shortLabel": "Sihanoukville ",
+        "category": "commercial",
+        "minScope": "region",
+        "city": "Sihanoukville",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.1815,
+          10.6104
+        ]
+      },
+      "properties": {
+        "id": "kampot-city",
+        "title": "Kampot city hub",
+        "shortLabel": "Kampot city hu",
+        "category": "property",
+        "minScope": "region",
+        "city": "Kampot",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.2022,
+          13.0957
+        ]
+      },
+      "properties": {
+        "id": "battambang-city",
+        "title": "Battambang city hub",
+        "shortLabel": "Battambang cit",
+        "category": "agency",
+        "minScope": "region",
+        "city": "Battambang",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.3167,
+          10.4833
+        ]
+      },
+      "properties": {
+        "id": "kep-city",
+        "title": "Kep coastal area",
+        "shortLabel": "Kep coastal ar",
+        "category": "land",
+        "minScope": "region",
+        "city": "Kep",
+        "countryCode": "KH",
+        "verified": false,
+        "demo": true
+      }
+    }
+  ]
+}
