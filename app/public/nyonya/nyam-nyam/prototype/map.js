@@ -19,10 +19,12 @@ const SCOPES={
 const CATEGORIES=['street-food','market','dining','cafe','hub'];
 let map=null,initializing=false,allData=null,buildingsEnabled=true,clustersEnabled=true,activeCategories=new Set(CATEGORIES),activeScope='city',selectedFeature=null,pmtilesUrl=null,pinsMode='geojson';
 const el=id=>document.getElementById(id);
-function scopeForZoom(z){return z>=14.5?'city':z>=9.5?'region':z>=5.5?'country':'sea'}
+const H=window.NYAMMapHelpers;
+if(!H)throw new Error('NYAM map helpers did not load.');
+function scopeForZoom(z){return H.inferScopeFromZoom(z)}
 function setStatus(message){const node=el('mapError');if(node){node.hidden=!message;node.textContent=message||''}}
 function allCategoriesActive(){return CATEGORIES.every(category=>activeCategories.has(category))}
-function categoryFilter(){return ['in',['get','category'],['literal',Array.from(activeCategories)]]}
+function categoryFilter(){return H.buildCategoryFilter(Array.from(activeCategories),false)}
 function vectorPinFilter(){return ['all',categoryFilter(),['==',['get','minScope'],activeScope]]}
 function resolvePmtilesUrl(){
  const container=el('nyamDiscoveryMap');
@@ -48,7 +50,7 @@ function ensurePmtilesProtocol(){
 function updateExternalLink(){
  const link=el('openMelakaMap');if(!link||!map)return;
  const c=map.getCenter(),lat=c.lat.toFixed(5),lng=c.lng.toFixed(5);
- link.href='https://www.openstreetmap.org/search?query='+encodeURIComponent((selectedFeature&&selectedFeature.properties&&selectedFeature.properties.title||'food and restaurants')+', '+(selectedFeature&&selectedFeature.properties&&selectedFeature.properties.city||SCOPES[activeScope].label))+'#map='+Math.round(map.getZoom())+'/'+lat+'/'+lng;
+ link.href=H.buildOsmSearchUrl(selectedFeature&&selectedFeature.properties&&selectedFeature.properties.title||'food and restaurants',selectedFeature&&selectedFeature.properties&&selectedFeature.properties.city||SCOPES[activeScope].label,lat,lng,map.getZoom());
 }
 function updateScopeUi(id){
  activeScope=SCOPES[id]?id:'sea';const s=SCOPES[activeScope];
@@ -61,11 +63,7 @@ function updateScopeUi(id){
 }
 function visibleFeatures(){
  if(!allData)return[];
- const rank=SCOPE_RANK[activeScope];
- return allData.features.filter(f=>{
-  const p=f.properties||{},min=SCOPE_RANK[p.minScope]??0;
-  return min===rank&&activeCategories.has(String(p.category||''));
- });
+ return H.filterGeoJsonByCategories(allData,Array.from(activeCategories),activeScope,SCOPE_RANK).features;
 }
 function updateCategoryUi(){
  document.querySelectorAll('[data-map-category]').forEach(button=>{
@@ -132,7 +130,7 @@ function showSelected(feature){
  el('mapPinMeta').textContent=[p.city,p.countryCode,p.category].filter(Boolean).join(' · ');
  el('mapPinStatus').textContent=p.verified===true?'Verified place':'Sample preview pin · not verified';
  const link=el('mapPinOsm');
- link.href='https://www.openstreetmap.org/search?query='+encodeURIComponent((p.title||'food')+', '+(p.city||''))+'#map=17/'+Number(coords[1]).toFixed(5)+'/'+Number(coords[0]).toFixed(5);
+ link.href=H.buildOsmSearchUrl(p.title||'food',p.city||'',Number(coords[1]),Number(coords[0]));
  link.textContent='Open real map search ↗';updateExternalLink();
 }
 function hideSelected(){selectedFeature=null;if(el('mapSelectedPin'))el('mapSelectedPin').hidden=true;updateExternalLink()}
