@@ -187,3 +187,20 @@ test('NYAM-NYAM browser assets use a CDN permitted by the Render CSP and retain 
   assert.match(map, /function toggleMapFullscreen\(/);
   assert.match(map, /map\.on\('error'/);
 });
+
+
+test('NYAM-NYAM exposes customer, food partner, manager, courier and mobility workspaces without claiming live integrations', () => {
+  const pagePath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/index.html');
+  const page = readFileSync(pagePath, 'utf8');
+  for (const id of ['network-customer', 'network-partner', 'network-manager', 'network-courier', 'network-mobility']) {
+    assert.match(page, new RegExp('id="' + id + '"'));
+  }
+  for (const role of ['customer', 'partner', 'manager', 'courier', 'mobility']) {
+    assert.match(page, new RegExp('data-network-tab="' + role + '"'));
+  }
+  assert.match(page, /INTERFACE PREVIEW · NOT CONNECTED/);
+  assert.match(page, /No live departure times are shown/);
+  assert.match(page, /Taxi booking unavailable/);
+  assert.match(page, /No points or cashback are issued in this preview/);
+  assert.match(page, /No account has been created/);
+});
