@@ -351,6 +351,32 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
   .header .nav button{background-color:rgba(255,250,240,.92)!important}
 }
 
+
+/* NYAM-NYAM 1.0 — complete jungle header + live local widgets */
+.header{
+ background-color:#183523!important;
+ background-image:linear-gradient(90deg,rgba(12,34,21,.30),rgba(12,34,21,.12) 55%,rgba(12,34,21,.28)),url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2200&q=88")!important;
+ background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;
+ border-bottom:1px solid rgba(255,255,255,.28)!important;
+}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 22px 12px}
+.local-widget{display:flex;align-items:center;gap:10px;min-width:190px;padding:8px 13px;border:1px solid rgba(255,255,255,.68);border-radius:12px;background:rgba(255,250,240,.90);color:#263a2b;backdrop-filter:blur(7px)}
+.local-widget>span:last-child{display:flex;flex-direction:column;min-width:0}
+.local-widget small{font-size:8px;letter-spacing:.13em;font-weight:900;color:#61705d}
+.local-widget strong{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
+.local-widget em{font-size:9px;font-style:normal;color:#61705d}
+.widget-icon{font-size:23px;line-height:1}
+.weather-wind{font-size:9px;color:#61705d;white-space:nowrap}
+@media(max-width:700px){
+ .header-tools{padding:0 12px 10px;gap:7px;justify-content:stretch}
+ .local-widget{flex:1;min-width:0;padding:7px 8px;gap:7px}
+ .local-widget small{font-size:7px;letter-spacing:.06em}
+ .local-widget strong{font-size:15px}
+ .local-widget em{font-size:8px}
+ .widget-icon{font-size:19px}
+ .weather-wind{display:none}
+}
+@media(max-width:360px){.header-tools{gap:5px}.local-widget{padding:6px}.local-widget small{font-size:6px}}
 </style>
 </head>
 <body>
@@ -365,6 +391,10 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 <select id="languageSelect" class="header-select" aria-label="Choose language" title="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ms">BM</option><option value="zh">中文</option><option value="pl">PL</option><option value="uk">UA</option><option value="fr">FR</option><option value="de">DE</option><option value="th">ไทย</option><option value="vi">VI</option></select>
 <button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
 <span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
+</div>
+<div class="header-tools" aria-label="Local time and weather">
+  <div class="local-widget"><span class="widget-icon">◷</span><span><small>LOCAL TIME · VRANJE</small><strong id="localClock">--:--:--</strong><em id="localDate">Loading local date…</em></span></div>
+  <div class="local-widget weather-widget"><span class="widget-icon" id="weatherIcon">☁</span><span><small>LIVE WEATHER · VRANJE</small><strong id="weatherTemp">Loading…</strong><em id="weatherDesc">Checking current conditions</em></span><span class="weather-wind" id="weatherWind"></span></div>
 </div></header>
 <main>
 <section class="view active" id="discover">
@@ -544,6 +574,30 @@ function applyLanguage(lang){
 languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
 let savedLanguage='en';try{savedLanguage=localStorage.getItem('nyam-language')||'en'}catch(_){}
 applyLanguage(savedLanguage);
+
+
+/* Local Vranje clock + live Open-Meteo conditions (no API key required) */
+const clockEl=document.getElementById('localClock');
+const dateEl=document.getElementById('localDate');
+const localZone='Europe/Belgrade';
+function updateLocalClock(){
+ const now=new Date();
+ clockEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:localZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+ dateEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:localZone,weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now);
+}
+updateLocalClock();setInterval(updateLocalClock,1000);
+const weatherText={0:['Clear sky','☀'],1:['Mainly clear','🌤'],2:['Partly cloudy','⛅'],3:['Overcast','☁'],45:['Fog','🌫'],48:['Rime fog','🌫'],51:['Light drizzle','🌦'],53:['Drizzle','🌦'],55:['Dense drizzle','🌧'],61:['Light rain','🌦'],63:['Rain','🌧'],65:['Heavy rain','🌧'],71:['Light snow','🌨'],73:['Snow','🌨'],75:['Heavy snow','❄'],80:['Rain showers','🌦'],81:['Showers','🌧'],82:['Heavy showers','🌧'],95:['Thunderstorm','⛈'],96:['Thunderstorm + hail','⛈'],99:['Severe thunderstorm','⛈']};
+async function refreshLocalWeather(){
+ const temp=document.getElementById('weatherTemp'),desc=document.getElementById('weatherDesc'),icon=document.getElementById('weatherIcon'),wind=document.getElementById('weatherWind');
+ try{
+  const url='https://api.open-meteo.com/v1/forecast?latitude=42.5514&longitude=21.9000&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe%2FBelgrade';
+  const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('Weather service unavailable');
+  const data=await response.json();const current=data.current;if(!current)throw new Error('No current weather data');
+  const info=weatherText[current.weather_code]||['Current conditions','🌤'];
+  temp.textContent=Math.round(current.temperature_2m)+'°C';desc.textContent=info[0]+' · humidity '+Math.round(current.relative_humidity_2m)+'%';icon.textContent=info[1];wind.textContent='Wind '+Math.round(current.wind_speed_10m)+' km/h';
+ }catch(_){temp.textContent='—';desc.textContent='Weather temporarily unavailable';icon.textContent='☁';wind.textContent=''}
+}
+refreshLocalWeather();setInterval(refreshLocalWeather,15*60*1000);
 
 const search=document.getElementById('foodSearch'),cards=[...document.querySelectorAll('#foodResults article')];let filter='all';
 function filterFood(){const q=search.value.toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!((filter==='all'||c.dataset.category===filter)&&((c.dataset.search+' '+c.innerText).toLowerCase().includes(q)))))}
