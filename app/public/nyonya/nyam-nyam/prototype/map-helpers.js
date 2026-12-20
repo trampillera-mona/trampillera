@@ -96,7 +96,7 @@
   function resolvePmtilesManifestUrl(rawUrl, baseUrl) {
     if (typeof rawUrl !== 'string') return undefined;
     const trimmed = rawUrl.trim();
-    if (!trimmed || (!/^https:\/\//i.test(trimmed) && !trimmed.startsWith('/'))) return undefined;
+    if (!trimmed || (!/^https:\/\//i.test(trimmed) && (!trimmed.startsWith('/') || trimmed.startsWith('//')))) return undefined;
     try {
       const base = baseUrl || (typeof location !== 'undefined' ? location.origin : '');
       if (!base) return undefined;
@@ -160,6 +160,8 @@
     buildOsmSearchUrl: buildOsmSearchUrl,
     filterGeoJsonByCategories: filterGeoJsonByCategories,
     buildCategoryFilter: buildCategoryFilter,
-    resolveByteRange: resolveByteRange
+    resolveByteRange: resolveByteRange,
+    loadLatestPinsUrl: loadLatestPinsUrl,
+    resolvePmtilesManifestUrl: resolvePmtilesManifestUrl
   };
 });
