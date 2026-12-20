@@ -61,6 +61,17 @@ html[data-theme="dark"] .search-tabs button.active{background:var(--teal);color:
 html[data-theme="dark"] #developers .evgenia-photo{background:linear-gradient(135deg,#263c3d,#1c3034);border-color:#607f78;color:#b6d3c9}
 html[data-theme="dark"] #developers .evgenia-phone strong{color:var(--ink)}
 @media(max-width:760px){#developers .evgenia-card{width:100%;}#developers .evgenia-photo{height:145px;min-height:145px;flex-basis:145px}}
+
+/* Compact circular portrait placeholder anchored in the photo frame corner. */
+#developers .evgenia-photo{position:relative;display:block;height:150px;min-height:150px;flex:0 0 150px;padding:0;overflow:hidden;background:linear-gradient(135deg,#dce9e3,#f5f8f6)}
+#developers .evgenia-avatar{position:absolute;top:12px;left:12px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;background:linear-gradient(145deg,#b9d1c7,#e9f0ec);box-shadow:0 5px 16px #173d4828;display:grid;place-items:center;color:#58736d}
+#developers .evgenia-avatar span{font-size:27px;line-height:1}
+#developers .evgenia-photo-caption{position:absolute;right:13px;bottom:13px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;color:#58736d}
+#developers .evgenia-photo-caption strong{font-size:9px;letter-spacing:.12em;line-height:1.4}
+#developers .evgenia-photo-caption small{font-size:8px;line-height:1.4}
+html[data-theme="dark"] #developers .evgenia-photo{background:linear-gradient(135deg,#263c3d,#1c3034)}
+html[data-theme="dark"] #developers .evgenia-avatar{border-color:#dce9e3;background:linear-gradient(145deg,#587b70,#a6c5b8);color:#18332e}
+html[data-theme="dark"] #developers .evgenia-photo-caption{color:#c2d8ce}
 </style>
 </head>
 <body>
@@ -140,7 +151,7 @@ html[data-theme="dark"] #developers .evgenia-phone strong{color:var(--ink)}
  <div class="category-grid">
   <article class="category-card"><div class="cat-icon">▣</div><h3>Developer directory</h3><p>Company identity, official website, project portfolio and authorised sales channel.</p><span class="arrow">Directory framework · pending data</span></article>
   <article class="category-card"><div class="cat-icon">♙</div><h3>Real estate agencies</h3><p>Agency profile, licensing and professional details where applicable.</p><span class="arrow">Agency network · pending data</span></article>
-  <article class="category-card evgenia-card"><div class="evgenia-photo" role="img" aria-label="Photo space reserved for Evgenia; image pending"><div class="evgenia-photo-mark">＋</div><strong>PHOTO RESERVED</strong><small>Evgenia · image pending</small></div><div class="evgenia-details"><h3>Evgenia · Independent Realtor</h3><p>Provisional introduction for a potential Southeast Asia real-estate collaboration. Professional credentials and profile details are awaiting confirmation.</p><div class="evgenia-phone"><strong>Business phone</strong><a href="tel:+79811407019">+7 981 140-70-19</a></div><span class="evgenia-status">PARTNERSHIP DISCUSSION · UNVERIFIED</span></div></article>
+  <article class="category-card evgenia-card"><div class="evgenia-photo" role="img" aria-label="Photo space reserved for Evgenia; image pending"><div class="evgenia-avatar"><span>＋</span></div><div class="evgenia-photo-caption"><strong>PHOTO RESERVED</strong><small>Evgenia · image pending</small></div></div><div class="evgenia-details"><h3>Evgenia · Independent Realtor</h3><p>Provisional introduction for a potential Southeast Asia real-estate collaboration. Professional credentials and profile details are awaiting confirmation.</p><div class="evgenia-phone"><strong>Business phone</strong><a href="tel:+79811407019">+7 981 140-70-19</a></div><span class="evgenia-status">PARTNERSHIP DISCUSSION · UNVERIFIED</span></div></article>
   <article class="category-card"><div class="cat-icon">⌕</div><h3>Legal & due diligence</h3><p>Title verification, foreign buyer eligibility and transaction checks.</p><span class="arrow">Independent legal review required</span></article>
   <article class="category-card"><div class="cat-icon">⇄</div><h3>Partner enquiries</h3><p>Structured onboarding for agencies, developers and service providers.</p><span class="arrow">Start a conversation ↗</span></article>
  </div>
