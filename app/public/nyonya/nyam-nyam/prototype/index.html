@@ -144,7 +144,23 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,21,.93) 0%,rgba(17,46,30,.82) 45%,rgba(17,46,30,.24) 100%);z-index:-1}
 .hero-copy{max-width:700px;position:relative}
 .hero:after{content:none}
-.regional-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.2fr);gap:18px;align-items:center;padding:18px 20px;margin:18px 0;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.regional-network h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}.regional-network p{margin:0}.region-chips{display:flex;gap:7px;flex-wrap:wrap}.region-chips span{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;color:var(--muted);background:var(--bg)}.region-chips span:first-child{color:var(--green);border-color:var(--green2)}.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.regional-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.2fr);gap:18px;align-items:center;padding:18px 20px;margin:18px 0;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.regional-network h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}.regional-network p{margin:0}.region-chips{display:flex;gap:7px;flex-wrap:wrap}.region-chips span{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:9px;font-weight:800;color:var(--muted);background:var(--bg)}.region-chips span:first-child{color:var(--green);border-color:var(--green2)}.food-journeys{margin:22px 0 28px;padding:20px;border:1px solid #e5d9bd;border-radius:22px;background:linear-gradient(145deg,#fffaf0,#f5f0df);color:#263b2b;box-shadow:0 12px 32px #263b2b0b}
+.journeys-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:15px}
+.journeys-heading .eyebrow{color:#8a6b24}
+.journeys-heading h2{font-size:clamp(21px,3vw,30px);line-height:1.05;letter-spacing:-.045em;margin:5px 0 7px;color:#263b2b}
+.journeys-heading p{max-width:620px;margin:0;color:#687260;font-size:12px}
+.journeys-note{flex:none;border:1px solid #d7c99f;border-radius:99px;padding:7px 10px;color:#7a622b;font:800 9px ui-monospace,monospace;letter-spacing:.1em}
+.journeys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.journey-card{min-width:0;overflow:hidden;border:1px solid #e6ddc9;border-radius:16px;background:#fffdf7;box-shadow:0 5px 18px #273b2b0b}
+.journey-card>img{display:block;width:100%;height:158px;object-fit:cover;background:#e9e1cd}
+.journey-copy{padding:12px 13px 13px}
+.journey-kicker{font:800 8px ui-monospace,monospace;letter-spacing:.12em;color:#a36c22}
+.journey-copy h3{margin:5px 0 5px;color:#263b2b;font-size:16px;line-height:1.12;letter-spacing:-.025em}
+.journey-copy p{min-height:36px;margin:0 0 10px;color:#687260;font-size:11px;line-height:1.45}
+.journey-action{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;border:1px solid #d8e0cf;border-radius:10px;background:#edf3e7;color:#31543a;font-size:10px;font-weight:850;text-align:left}
+.journey-action span{font-size:16px;line-height:1}
+.journey-credit{display:block;margin-top:8px;color:#7b806f;font-size:8px;text-decoration:underline;text-underline-offset:2px}
+.photo-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
 .photo-ribbon figure{margin:0;position:relative;height:145px;border-radius:16px;overflow:hidden;background:#263a2b}
 .photo-ribbon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .photo-ribbon figure:hover img{transform:scale(1.04)}
@@ -155,6 +171,17 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
  .head-actions .prototype-flag{display:none}
  .head-actions{gap:4px}
  .header-select,.theme-toggle{padding:7px 8px;min-height:34px;font-size:9px}
+ .food-journeys{padding:13px;margin:16px 0 22px;border-radius:17px}
+ .journeys-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .journeys-heading p{font-size:11px}
+ .journeys-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .journey-card{border-radius:12px}
+ .journey-card>img{height:108px}
+ .journey-copy{padding:9px}
+ .journey-copy h3{font-size:13px}
+ .journey-copy p{font-size:10px;min-height:44px}
+ .journey-action{font-size:9px;padding:7px 8px}
+ .journey-credit{font-size:7px;line-height:1.35}
  .photo-ribbon{gap:7px;margin:10px 0 18px}
  .photo-ribbon figure{height:95px;border-radius:11px}
  .photo-ribbon figcaption{font-size:7px;padding:15px 6px 6px;letter-spacing:.06em}
@@ -169,7 +196,7 @@ html[data-theme="dark"] .toast{background:#e8efdf;color:#17231d}
  html[data-theme="dark"] .mobile-dock button.active{background:#294237;color:#e9f5e8}
  .toast{bottom:86px}
 }
-@media(max-width:390px){.brand{min-width:105px}.brand small{display:none}.brand strong{font-size:12px}.head-actions{margin-left:auto}.photo-ribbon figure{height:82px}}
+@media(max-width:390px){.journeys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-card>img{height:92px}.journey-copy h3{font-size:12px}.brand{min-width:105px}.brand small{display:none}.brand strong{font-size:12px}.head-actions{margin-left:auto}.photo-ribbon figure{height:82px}}
 
 
 /* NYAM-NYAM 0.5 — clean editorial, photo-first interface */
@@ -545,11 +572,38 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 <main>
 <section class="view active" id="discover">
 <div class="hero"><img referrerpolicy="no-referrer" class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?fit=crop&w=2200&q=88" alt="A colourful Southeast Asian meal served with fresh herbs and spices" fetchpriority="high"><div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">Auntie knows where the good food is</div><h1>Discover.<br><span>Order.</span><br>Experience.</h1><p data-i18n="heroDescription">Explore Southeast Asia through its food. Discover local places, find dishes, plan a table, connect with merchants and access food services — starting in Melaka.</p><div class="hero-actions"><button class="btn" data-go="menu">Explore the menu</button><button class="btn alt" data-go="map" data-i18n="findNearby">Find food nearby</button></div></div></div>
-<div class="photo-ribbon" aria-label="Food and dining photography">
-<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?fit=crop&w=900&q=88" alt="Shared Southeast Asian meal"><figcaption>SHARE THE TABLE</figcaption></figure>
-<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fit=crop&w=900&q=88" alt="Freshly grilled street food"><figcaption>STREET FOOD CULTURE</figcaption></figure>
-<figure><img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?fit=crop&w=900&q=88" alt="Welcoming restaurant dining room"><figcaption>PLACES & PEOPLE</figcaption></figure>
-</div>
+<section class="food-journeys" aria-labelledby="foodJourneysTitle">
+  <div class="journeys-heading">
+    <div><div class="eyebrow">AUNTIE'S LOCAL PICKS · MELAKA, MALAYSIA</div><h2 id="foodJourneysTitle">A taste of place. A story in every stop.</h2><p>Start with six hand-picked food journeys around Melaka. Photos link to their original sources; local listings and opening details should be checked before visiting.</p></div>
+    <span class="journeys-note">6 PHOTO STORIES</span>
+  </div>
+  <div class="journeys-grid">
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Nyonya_Laksa.jpg/1024px-Nyonya_Laksa.jpg" alt="A bowl of traditional Nyonya laksa with herbs and accompaniments">
+      <div class="journey-copy"><span class="journey-kicker">HERITAGE CUISINE</span><h3>Nyonya Cuisine Discovery</h3><p>Begin with laksa, aromatic herbs and the Baba Nyonya food tradition.</p><button class="journey-action" type="button" data-go="map">Find food nearby <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Nyonya_Laksa.jpg" target="_blank" rel="noopener">Photo: Giddy98 · CC BY-SA 4.0</a></div>
+    </article>
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Jonker_Street_Night_Market_in_Melaka%2C_Malaysia.jpg/1280px-Jonker_Street_Night_Market_in_Melaka%2C_Malaysia.jpg" alt="Jonker Street night market in Melaka">
+      <div class="journey-copy"><span class="journey-kicker">OLD TOWN WALK</span><h3>Melaka Heritage Food Walk</h3><p>Follow the lanes, shophouses and food stops around Jonker Street.</p><button class="journey-action" type="button" data-go="map">Explore the map <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Jonker_Street_Night_Market_in_Melaka,_Malaysia.jpg" target="_blank" rel="noopener">Photo: Philip Mallis · CC BY-SA 2.0</a></div>
+    </article>
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Melaka_Tropical_Fruit_Farm.jpg/1280px-Melaka_Tropical_Fruit_Farm.jpg" alt="Melaka Tropical Fruit Farm in Sungai Udang">
+      <div class="journey-copy"><span class="journey-kicker">FRESH FROM THE LAND</span><h3>Tropical Fruit Market Journey</h3><p>Discover seasonal tropical fruit and the orchards around Melaka.</p><button class="journey-action" type="button" data-go="map">Explore the map <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Melaka_Tropical_Fruit_Farm.jpg" target="_blank" rel="noopener">Photo: Chongkian · CC BY-SA 4.0</a></div>
+    </article>
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Melaka,_Malaysia_Portuguese_Settlement,_March_2023_-_Medan_selera_(food_court).jpg?width=1200" alt="Food court at Portuguese Settlement in Melaka">
+      <div class="journey-copy"><span class="journey-kicker">COASTAL FLAVOURS</span><h3>Seafood & Coastal Food Trail</h3><p>Head to Portuguese Settlement for the coastal food culture and seafood stops.</p><button class="journey-action" type="button" data-go="map">Explore the map <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Melaka,_Malaysia_Portuguese_Settlement,_March_2023_-_Medan_selera_(food_court).jpg" target="_blank" rel="noopener">Photo: Sharon Hahn Darlin · CC BY 2.0</a></div>
+    </article>
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Kopitiam_Toast.jpg/1024px-Kopitiam_Toast.jpg" alt="Kaya toast served at a traditional kopitiam">
+      <div class="journey-copy"><span class="journey-kicker">MORNING RITUALS</span><h3>Traditional Breakfast Tour</h3><p>Slow down over kaya toast, soft-boiled eggs, kopi and local breakfast counters.</p><button class="journey-action" type="button" data-go="map">Find breakfast <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Kopitiam_Toast.jpg" target="_blank" rel="noopener">Photo: Ron Diggity · CC BY 2.0</a></div>
+    </article>
+    <article class="journey-card">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fried_oyster_and_carrot_cake_stall_at_Jonker_Street_Night_Market_in_Melaka,_Malaysia.jpg?width=1200" alt="A fried oyster and carrot cake stall at Jonker Street night market">
+      <div class="journey-copy"><span class="journey-kicker">AFTER-DARK EATS</span><h3>Night Market Discovery</h3><p>Meet the sizzling stalls, local snacks and lively evening food scene.</p><button class="journey-action" type="button" data-go="map">Explore the map <span>→</span></button><a class="journey-credit" href="https://commons.wikimedia.org/wiki/File:Fried_oyster_and_carrot_cake_stall_at_Jonker_Street_Night_Market_in_Melaka,_Malaysia.jpg" target="_blank" rel="noopener">Photo: Philip Mallis · CC BY-SA 2.0</a></div>
+    </article>
+  </div>
+</section>
 <section class="regional-network" aria-label="Regional discovery coverage"><div><div class="eyebrow">REGIONAL DISCOVERY NETWORK</div><h2>Southeast Asia, one food journey at a time</h2><p class="muted">Melaka is the first content pilot. The platform is structured to expand across the region as local partners and verified data become available.</p></div><div class="region-chips"><span>Malaysia · Pilot</span><span>Indonesia</span><span>Thailand</span><span>Vietnam</span><span>Brunei</span><span>Philippines</span><span>Cambodia</span><span>Laos</span><span>Myanmar</span><span>Timor-Leste</span></div></section>
 <div class="section-head"><div><div class="eyebrow">Today at a glance</div><h2>Service pulse</h2></div><span class="prototype-flag">Illustrative data</span></div>
 <div class="grid four">
