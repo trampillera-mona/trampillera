@@ -179,11 +179,11 @@ test('NYAM-NYAM browser assets use a CDN permitted by the Render CSP and retain 
   const page = readFileSync(pagePath, 'utf8');
   const mapPath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/map.js');
   const map = readFileSync(mapPath, 'utf8');
-  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/maplibre-gl@6\\.23\\.0\\/dist\\/maplibre-gl\\.js/);
-  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/maplibre-gl@6\\.23\\.0\\/dist\\/maplibre-gl\\.css/);
-  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/pmtiles@4\\.3\\.0\\/dist\\/pmtiles\\.js/);
-  assert.doesNotMatch(page, /https:\\/\\/unpkg\\.com\\/(?:maplibre-gl|pmtiles)/);
+  assert.match(page, /cdn\.jsdelivr\.net\/npm\/maplibre-gl@6\.23\.0\/dist\/maplibre-gl\.js/);
+  assert.match(page, /cdn\.jsdelivr\.net\/npm\/maplibre-gl@6\.23\.0\/dist\/maplibre-gl\.css/);
+  assert.match(page, /cdn\.jsdelivr\.net\/npm\/pmtiles@4\.3\.0\/dist\/pmtiles\.js/);
+  assert.doesNotMatch(page, /https:\/\/unpkg\.com\/(?:maplibre-gl|pmtiles)/);
   assert.match(page, /id="mapFullscreenToggle"/);
   assert.match(map, /function toggleMapFullscreen\\(/);
-  assert.match(map, /map\\.on\\('error'/);
+  assert.match(map, /map\.on\\('error'/);
 });
