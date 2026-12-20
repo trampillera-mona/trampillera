@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
 require('../app/public/nyonya/nyam-nyam/prototype/map-helpers.js');
 // The app's nested package scope may treat browser .js files as ESM in Node.
 const {
@@ -169,4 +171,19 @@ test('manifest URL resolver rejects protocol-relative URLs and non-PMTiles paths
   assert.equal(resolvePmtilesManifestUrl('//cdn.example.net/pins.pmtiles', 'https://site.example'), undefined);
   assert.equal(resolvePmtilesManifestUrl('/tiles/pins.geojson', 'https://site.example'), undefined);
   assert.equal(resolvePmtilesManifestUrl('/tiles/pins.pmtiles', 'https://site.example'), 'https://site.example/tiles/pins.pmtiles');
+});
+
+
+test('NYAM-NYAM browser assets use a CDN permitted by the Render CSP and retain fullscreen controls', () => {
+  const pagePath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/index.html');
+  const page = readFileSync(pagePath, 'utf8');
+  const mapPath = path.join(__dirname, '../app/public/nyonya/nyam-nyam/prototype/map.js');
+  const map = readFileSync(mapPath, 'utf8');
+  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/maplibre-gl@6\\.23\\.0\\/dist\\/maplibre-gl\\.js/);
+  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/maplibre-gl@6\\.23\\.0\\/dist\\/maplibre-gl\\.css/);
+  assert.match(page, /cdn\\.jsdelivr\\.net\\/npm\\/pmtiles@4\\.3\\.0\\/dist\\/pmtiles\\.js/);
+  assert.doesNotMatch(page, /https:\\/\\/unpkg\\.com\\/(?:maplibre-gl|pmtiles)/);
+  assert.match(page, /id="mapFullscreenToggle"/);
+  assert.match(map, /function toggleMapFullscreen\\(/);
+  assert.match(map, /map\\.on\\('error'/);
 });
