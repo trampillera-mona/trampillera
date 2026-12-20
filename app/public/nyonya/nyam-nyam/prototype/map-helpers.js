@@ -92,6 +92,69 @@
     };
   }
 
+
+  function resolvePmtilesManifestUrl(rawUrl, baseUrl) {
+    if (typeof rawUrl !== 'string') return undefined;
+    const trimmed = rawUrl.trim();
+    if (!trimmed || (!/^https:\/\//i.test(trimmed) && !trimmed.startsWith('/'))) return undefined;
+    try {
+      const base = baseUrl || (typeof location !== 'undefined' ? location.origin : '');
+      if (!base) return undefined;
+      const resolved = new URL(trimmed, base);
+      if (resolved.protocol !== 'https:' && resolved.protocol !== 'http:') return undefined;
+      if (resolved.username || resolved.password) return undefined;
+      if (!resolved.pathname.toLowerCase().endsWith('.pmtiles')) return undefined;
+      return resolved.href;
+    } catch (_) {
+      return undefined;
+    }
+  }
+
+  async function loadLatestPinsUrl(options) {
+    const settings = options || {};
+    const manifestUrl = settings.manifestUrl || '/tiles/latest.json';
+    const baseUrl = settings.baseUrl || (typeof location !== 'undefined' ? location.origin : '');
+    const timeoutMs = Number.isFinite(settings.timeoutMs) && settings.timeoutMs > 0
+      ? settings.timeoutMs : 2500;
+    const fetchImpl = settings.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+    if (!fetchImpl || typeof AbortController === 'undefined') return undefined;
+
+    const controller = new AbortController();
+    let timer;
+    let timeoutReject;
+    const timeout = new Promise(function(_, reject) {
+      timeoutReject = reject;
+      timer = setTimeout(function() {
+        controller.abort();
+        reject(new Error('Manifest request timed out.'));
+      }, timeoutMs);
+    });
+
+    try {
+      const request = Promise.resolve().then(function() {
+        return fetchImpl(manifestUrl, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: controller.signal
+        });
+      }).then(async function(response) {
+        if (!response || !response.ok) return undefined;
+        const payload = await response.json();
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return undefined;
+        if (typeof payload.version !== 'string' || !payload.version.trim()) return undefined;
+        if (typeof payload.updatedAt !== 'string' || !Number.isFinite(Date.parse(payload.updatedAt))) return undefined;
+        return resolvePmtilesManifestUrl(payload.pinsUrl, baseUrl);
+      });
+      return await Promise.race([request, timeout]);
+    } catch (_) {
+      return undefined;
+    } finally {
+      clearTimeout(timer);
+      // Avoid an unhandled rejection if the timeout loses the race.
+      if (timeoutReject) timeoutReject = null;
+    }
+  }
+
   return {
     inferScopeFromZoom: inferScopeFromZoom,
     buildOsmSearchUrl: buildOsmSearchUrl,
