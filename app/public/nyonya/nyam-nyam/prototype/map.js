@@ -174,7 +174,7 @@ function toggleCategory(category){
 function syncFullscreenUi(){
  const wrap=document.querySelector('.map-canvas-wrap'),button=el('mapFullscreenToggle');
  if(!wrap||!button)return;
- const active=document.fullscreenElement===wrap||wrap.classList.contains('is-fullscreen-fallback');
+ const active=document.fullscreenElement===wrap||document.webkitFullscreenElement===wrap||wrap.classList.contains('is-fullscreen-fallback');
  button.setAttribute('aria-pressed',String(active));
  button.setAttribute('aria-label',active?'Exit full screen map':'Open map in full screen');
  button.innerHTML=active?'⤢ <span>Exit full screen</span>':'⛶ <span>Full screen</span>';
@@ -184,22 +184,25 @@ function syncFullscreenUi(){
 async function toggleMapFullscreen(){
  const wrap=document.querySelector('.map-canvas-wrap');
  if(!wrap)return;
- if(document.fullscreenElement===wrap){
-  try{await document.exitFullscreen()}catch(_){}
+ if(document.fullscreenElement===wrap||document.webkitFullscreenElement===wrap){
+  try{const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}catch(_){}
   return;
  }
  if(wrap.classList.contains('is-fullscreen-fallback')){
   wrap.classList.remove('is-fullscreen-fallback');syncFullscreenUi();return;
  }
- if(wrap.requestFullscreen){
-  try{await wrap.requestFullscreen({navigationUI:'hide'});return}catch(_){}
+ const request=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+ if(request){
+  try{
+   await request.call(wrap,{navigationUI:'hide'});
+   if(document.fullscreenElement===wrap||document.webkitFullscreenElement===wrap){syncFullscreenUi();return}
+  }catch(_){}
  }
  wrap.classList.add('is-fullscreen-fallback');syncFullscreenUi();
 }
 function bindControls(){
- const fullscreenButton=el('mapFullscreenToggle');
- if(fullscreenButton)fullscreenButton.addEventListener('click',toggleMapFullscreen);
  document.addEventListener('fullscreenchange',syncFullscreenUi);
+ document.addEventListener('webkitfullscreenchange',syncFullscreenUi);
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){const wrap=document.querySelector('.map-canvas-wrap');if(wrap&&wrap.classList.contains('is-fullscreen-fallback')){wrap.classList.remove('is-fullscreen-fallback');syncFullscreenUi()}}});
  document.querySelectorAll('[data-map-category]').forEach(button=>button.addEventListener('click',()=>toggleCategory(button.dataset.mapCategory)));
  const buildingToggle=el('mapBuildingsToggle'),clusterToggle=el('mapClustersToggle');
@@ -267,6 +270,11 @@ function setScope(id){
  map.flyTo({center:preset.center,zoom:preset.zoom,pitch:preset.pitch,bearing:preset.bearing,duration:1000,essential:true});
 }
 document.querySelectorAll('[data-map-scope]').forEach(button=>button.addEventListener('click',()=>setScope(button.dataset.mapScope)));
+// Bind fullscreen independently of map/data initialization so the control remains usable if map tiles or discovery data fail.
+const fullscreenButton=el('mapFullscreenToggle');
+if(fullscreenButton)fullscreenButton.addEventListener('click',toggleMapFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreenUi);
+document.addEventListener('webkitfullscreenchange',syncFullscreenUi);
 window.NYAMMap={init,resize,setScope,get map(){return map},scopes:SCOPES,categories:CATEGORIES,get mode(){return pinsMode},get activeCategories(){return Array.from(activeCategories)},setCategories:setActiveCategories};
 if(el('map')&&el('map').classList.contains('active'))init();
 })();
