@@ -478,6 +478,25 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 .feature-list{padding-left:17px;margin:12px 0;color:var(--muted);font-size:11px;line-height:1.9}
 .network-panel .card h3{margin:8px 0}
 @media(max-width:700px){.network-roles{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px}.network-tab{white-space:nowrap;flex:0 0 auto}.network-panel .grid.two,.network-panel .grid.three{grid-template-columns:1fr}}
+
+.auth-dialog{width:min(94vw,480px);max-width:480px;border:1px solid var(--line);border-radius:22px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #0005}
+.auth-dialog::backdrop{background:#101a15b8;backdrop-filter:blur(5px)}
+.auth-card{padding:22px;display:grid;gap:13px}
+.auth-card h2{margin:4px 0 0;font-size:25px;letter-spacing:-.04em}
+.auth-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:23px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.auth-tabs button,.google-auth{border:1px solid var(--line);border-radius:11px;padding:11px;background:transparent;color:var(--ink);font-weight:800;font-size:11px}
+.auth-tabs button.active{background:var(--green);border-color:var(--green);color:white}
+.auth-status{padding:10px 12px;border-radius:11px;background:var(--bg);color:var(--muted);font-size:10px;line-height:1.5}
+.google-auth{background:#fff;color:#27312b;border-color:#d8d8d8;font-size:12px}
+.auth-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em}
+.auth-or:before,.auth-or:after{content:"";height:1px;background:var(--line);flex:1}
+#authForm{display:grid;gap:10px}
+#authForm label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:800}
+#authForm .field{font-size:12px}
+.auth-submit,.auth-logout{width:100%}
+.auth-footnote{margin:0;color:var(--muted);font-size:9px;line-height:1.6}
+@media(max-width:520px){.auth-card{padding:17px}.auth-card h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -497,6 +516,7 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
       <button class="pill theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Night</button>
       <span class="prototype-flag">DEMO / NO LIVE ORDERS</span>
       <button class="pill mode" id="switchMode" type="button">Guest view</button>
+      <button class="pill" id="authOpen" type="button">Sign in / Register</button>
     </div>
   </div>
   <div class="header-bottom">
@@ -700,6 +720,24 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 <footer class="footer"><span>NYAM-NYAM · A TRAMPILLERA / NYONYA.NEWS INITIATIVE</span><span>Responsive prototype 0.3 · Sample data only · No live payment or ordering</span></footer>
 </div>
 <nav class="mobile-dock" aria-label="Quick navigation"><button data-view="discover" class="active"><span>⌂</span><small data-i18n="navDiscover">Discover</small></button><button data-view="menu"><span>🍜</span><small data-i18n="navFood">Food</small></button><button data-view="map"><span>⌖</span><small data-i18n="navMap">Map</small></button><button data-view="ai"><span>✦</span><small data-i18n="navAI">AI Desk</small></button><button data-view="orders"><span>▤</span><small data-i18n="navOrders">Orders</small></button></nav>
+<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="between"><div><div class="eyebrow">NYAM-NYAM MEMBER ACCESS</div><h2 id="authTitle">Your account</h2></div><button class="auth-close" id="authClose" type="button" aria-label="Close">×</button></div>
+    <div class="auth-tabs"><button type="button" class="active" data-auth-mode="login">Sign in</button><button type="button" data-auth-mode="register">Create account</button></div>
+    <div id="authStatus" class="auth-status" role="status" aria-live="polite">Sign in to manage your orders, membership and partner workspace.</div>
+    <button id="googleSignIn" class="google-auth" type="button">G&nbsp; Continue with Google</button>
+    <div class="auth-or"><span>or use email</span></div>
+    <form id="authForm">
+      <label id="authNameWrap" hidden>Full name<input id="authName" class="field" name="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+      <label>Email address<input id="authEmail" class="field" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+      <label>Password<input id="authPassword" class="field" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required placeholder="At least 12 characters"></label>
+      <label id="authRoleWrap" hidden>Account type<select id="authRole" class="field" name="role"><option value="CUSTOMER">Customer</option><option value="PARTNER">Food network partner</option><option value="BUSINESS_MANAGER">Business owner / manager</option><option value="COURIER">Courier</option></select></label>
+      <button class="btn auth-submit" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button id="authLogout" class="btn ghost auth-logout" type="button" hidden>Sign out</button>
+    <p class="auth-footnote">Partner, manager and courier registrations require network approval. Email/password accounts are not email-verified until an email verification service is configured. Google sign-in verifies the Google account email.</p>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <link id="maplibreStylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/6.23.0/maplibre-gl.min.css'">
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@4.3.0/dist/pmtiles.js" defer></script>
@@ -731,6 +769,68 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 (()=>{'use strict';
 const views=[...document.querySelectorAll('.view')],nav=[...document.querySelectorAll('[data-view]')],toast=document.getElementById('toast');let guest=true,orderNo=1049;
 function say(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>toast.style.display='none',2400)}
+const authDialog=document.getElementById('authDialog'),authForm=document.getElementById('authForm'),authStatus=document.getElementById('authStatus');
+let authMode='login',authMember=null;
+function setAuthMode(mode){
+ authMode=mode==='register'?'register':'login';
+ document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===authMode));
+ document.getElementById('authNameWrap').hidden=authMode!=='register';
+ document.getElementById('authRoleWrap').hidden=authMode!=='register';
+ document.getElementById('authPassword').autocomplete=authMode==='register'?'new-password':'current-password';
+ document.getElementById('authSubmit').textContent=authMode==='register'?'Create account':'Sign in';
+ authStatus.textContent=authMode==='register'?'Create a customer, food partner, business manager or courier account.':'Sign in to manage your orders, membership and partner workspace.';
+}
+document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
+document.getElementById('authOpen').addEventListener('click',async()=>{
+ authDialog.showModal();
+ try{
+  const [me,providers]=await Promise.all([fetch('/api/nyam-auth/me',{cache:'no-store'}),fetch('/api/nyam-auth/providers',{cache:'no-store'})]);
+  const profile=await me.json(),available=await providers.json();
+  authMember=profile.authenticated?profile.member:null;
+  if(authMember){
+   authStatus.textContent='Signed in as '+authMember.name+' · '+authMember.role.replaceAll('_',' ')+' · '+authMember.status+(authMember.emailVerified?' · email verified':' · email not verified');
+   document.getElementById('authLogout').hidden=false;
+   document.getElementById('authForm').hidden=true;
+   document.querySelector('.auth-tabs').hidden=true;
+   document.querySelector('.auth-or').hidden=true;
+   document.getElementById('googleSignIn').hidden=true;
+  }else{
+   document.getElementById('authLogout').hidden=true;
+   document.getElementById('authForm').hidden=false;
+   document.querySelector('.auth-tabs').hidden=false;
+   document.querySelector('.auth-or').hidden=false;
+   document.getElementById('googleSignIn').hidden=false;
+   document.getElementById('googleSignIn').disabled=!available.google?.enabled;
+   document.getElementById('googleSignIn').textContent=available.google?.enabled?'G  Continue with Google':'G  Google sign-in · setup required';
+  }
+ }catch(error){authStatus.textContent='Account service unavailable: '+(error.message||'connection error')}
+});
+document.getElementById('authClose').addEventListener('click',()=>authDialog.close());
+document.getElementById('googleSignIn').addEventListener('click',()=>{window.location.assign('/api/nyam-auth/google/start')});
+authForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const payload={email:document.getElementById('authEmail').value,password:document.getElementById('authPassword').value};
+ if(authMode==='register'){payload.name=document.getElementById('authName').value;payload.role=document.getElementById('authRole').value}
+ const submit=document.getElementById('authSubmit');submit.disabled=true;
+ try{
+  const response=await fetch('/api/nyam-auth/'+(authMode==='register'?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
+  authMember=result.member;
+  authStatus.textContent=(result.notice||'Account session created.')+' · '+authMember.name+' · '+authMember.role.replaceAll('_',' ')+' · '+authMember.status;
+  document.getElementById('authForm').hidden=true;
+  document.querySelector('.auth-tabs').hidden=true;
+  document.querySelector('.auth-or').hidden=true;
+  document.getElementById('googleSignIn').hidden=true;
+  document.getElementById('authLogout').hidden=false;
+  document.getElementById('authOpen').textContent='Account · '+authMember.name;
+ }catch(error){authStatus.textContent=error.message||'Authentication failed.'}
+ finally{submit.disabled=false}
+});
+document.getElementById('authLogout').addEventListener('click',async()=>{
+ try{await fetch('/api/nyam-auth/logout',{method:'POST'});authMember=null;authStatus.textContent='You have signed out.';document.getElementById('authLogout').hidden=true;document.getElementById('authForm').hidden=false;document.querySelector('.auth-tabs').hidden=false;document.querySelector('.auth-or').hidden=false;document.getElementById('googleSignIn').hidden=false;document.getElementById('authOpen').textContent='Sign in / Register';setAuthMode('login')}catch(error){authStatus.textContent='Sign-out request failed.'}
+});
+
 function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='map'&&window.NYAMMap){window.NYAMMap.init();requestAnimationFrame(()=>window.NYAMMap.resize())}window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id)}
 nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
