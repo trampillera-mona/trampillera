@@ -191,6 +191,9 @@ async function init(){
   allData=await response.json();
   if(!allData||allData.type!=='FeatureCollection'||!Array.isArray(allData.features))throw new Error('Discovery GeoJSON is not a valid FeatureCollection.');
   pmtilesUrl=resolvePmtilesUrl();
+  if(!pmtilesUrl&&container.dataset.manifestUrl){
+   pmtilesUrl=await H.loadLatestPinsUrl({manifestUrl:container.dataset.manifestUrl,baseUrl:container.dataset.pmtilesBaseUrl||window.location.origin,timeoutMs:2500});
+  }
   if(pmtilesUrl&&!ensurePmtilesProtocol()){setStatus('PMTiles library is unavailable; continuing with the GeoJSON discovery source.');pmtilesUrl=null}
   pinsMode=pmtilesUrl?'pmtiles':'geojson';
   if(el('mapClustersToggle')){el('mapClustersToggle').disabled=pinsMode==='pmtiles';if(pinsMode==='geojson')el('mapClustersToggle').parentElement.title='Cluster nearby GeoJSON discovery pins.'}
