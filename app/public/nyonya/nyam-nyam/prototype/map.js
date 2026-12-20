@@ -5,6 +5,10 @@
 (function(){
 'use strict';
 const STYLE_URLS={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
+const RASTER_STYLES={
+ topographic:{tiles:['https://a.tile.opentopomap.org/{z}/{x}/{y}.png','https://b.tile.opentopomap.org/{z}/{x}/{y}.png','https://c.tile.opentopomap.org/{z}/{x}/{y}.png'],attribution:'Map data © OpenStreetMap contributors · Topographic tiles © OpenTopoMap (CC-BY-SA)'},
+ satellite:{tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],attribution:'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'}
+};
 const BUILDING_SOURCE='nyam-openfreemap-buildings',BUILDING_LAYER='nyam-3d-buildings',PINS_SOURCE='nyam-discovery-pins';
 const CLUSTER_LAYER='nyam-discovery-clusters',CLUSTER_COUNT_LAYER='nyam-discovery-cluster-count',POINT_LAYER='nyam-discovery-unclustered-point';
 const PMTILES_SOURCE_LAYER='discovery_pins';
@@ -17,7 +21,7 @@ const SCOPES={
  sea:{label:'Southeast Asia',short:'ASEAN · SOUTHEAST ASIA',center:[106,6.5],zoom:4.1,pitch:0,bearing:0,description:'A regional gateway view for Southeast Asia. Country and city catalogs will be activated as they are verified.'}
 };
 const CATEGORIES=['street-food','market','dining','cafe','hub'];
-let map=null,initializing=false,allData=null,buildingsEnabled=true,clustersEnabled=true,activeCategories=new Set(CATEGORIES),activeScope='city',selectedFeature=null,pmtilesUrl=null,pinsMode='geojson';
+let map=null,initializing=false,allData=null,buildingsEnabled=true,clustersEnabled=true,activeCategories=new Set(CATEGORIES),activeScope='city',selectedFeature=null,pmtilesUrl=null,pinsMode='geojson',activeBasemap='standard';
 const el=id=>document.getElementById(id);
 const H=window.NYAMMapHelpers;
 if(!H)throw new Error('NYAM map helpers did not load.');
@@ -152,12 +156,30 @@ function attachStyleLayers(){
   addBuildings();addPinLayers();setBuildingVisibility();setClusterVisibility();refreshPinData();setStatus('');
  }catch(error){setStatus('Map layers could not be initialized: '+(error.message||'unknown error'))}
 }
+function rasterStyle(kind,theme){
+ const spec=RASTER_STYLES[kind];
+ return {version:8,sources:{'nyam-raster-base':{type:'raster',tiles:spec.tiles,tileSize:256,attribution:spec.attribution}},layers:[{id:'nyam-raster-background',type:'background',paint:{'background-color':theme==='dark'?'#101815':'#e9e4d8'}},{id:'nyam-raster-layer',type:'raster',source:'nyam-raster-base',paint:{'raster-opacity':1,'raster-brightness-min':theme==='dark'?.02:0,'raster-brightness-max':theme==='dark'?.62:1,'raster-saturation':theme==='dark'?.72:1}}]};
+}
+function currentStyle(theme){
+ return activeBasemap==='standard'?STYLE_URLS[theme==='dark'?'dark':'light']:rasterStyle(activeBasemap,theme);
+}
+function updateBasemapUi(){
+ document.querySelectorAll('[data-map-style]').forEach(button=>{const active=button.dataset.mapStyle===activeBasemap;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+ const dayNight=el('mapDayNightToggle');
+ if(dayNight){const dark=document.documentElement.dataset.theme==='dark';dayNight.setAttribute('aria-pressed',String(dark));dayNight.textContent=dark?'☀ Day mode':'☾ Night mode'}
+}
 function applyTheme(theme){
  if(!map)return;
- const url=STYLE_URLS[theme==='dark'?'dark':'light'];
- if(map.__nyamStyle===url)return;
- map.__nyamStyle=url;map.setStyle(url,{diff:false});
+ const style=currentStyle(theme),key=activeBasemap+':'+theme;
+ if(map.__nyamStyleKey===key)return;
+ map.__nyamStyleKey=key;map.setStyle(style,{diff:false});
  map.once('style.load',attachStyleLayers);
+ updateBasemapUi();
+}
+function setBasemap(kind){
+ if(!['standard','topographic','satellite'].includes(kind))return;
+ activeBasemap=kind;updateBasemapUi();
+ if(map){map.__nyamStyleKey=null;applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light')}
 }
 function setActiveCategories(next){
  activeCategories=new Set(next);
@@ -209,7 +231,10 @@ function bindControls(){
  if(buildingToggle)buildingToggle.addEventListener('change',()=>{buildingsEnabled=buildingToggle.checked;setBuildingVisibility()});
  if(clusterToggle)clusterToggle.addEventListener('change',()=>{clustersEnabled=clusterToggle.checked;setClusterVisibility()});
  if(el('mapPinClose'))el('mapPinClose').addEventListener('click',hideSelected);
- updateCategoryUi();
+ document.querySelectorAll('[data-map-style]').forEach(button=>button.addEventListener('click',()=>setBasemap(button.dataset.mapStyle)));
+ const dayNight=el('mapDayNightToggle');
+ if(dayNight)dayNight.addEventListener('click',()=>{const globalToggle=el('themeToggle');if(globalToggle)globalToggle.click()});
+ updateBasemapUi();updateCategoryUi();
 }
 async function init(){
  if(map||initializing)return;
@@ -229,8 +254,9 @@ async function init(){
   pinsMode=pmtilesUrl?'pmtiles':'geojson';
   if(el('mapClustersToggle')){el('mapClustersToggle').disabled=pinsMode==='pmtiles';if(pinsMode==='geojson')el('mapClustersToggle').parentElement.title='Cluster nearby GeoJSON discovery pins.'}
   const initialTheme=document.documentElement.dataset.theme==='dark'?'dark':'light';
-  map=new window.maplibregl.Map({container:container,style:STYLE_URLS[initialTheme],center:SCOPES.city.center,zoom:SCOPES.city.zoom,pitch:SCOPES.city.pitch,bearing:SCOPES.city.bearing,maxPitch:65,attributionControl:{compact:true},canvasContextAttributes:{antialias:true}});
-  map.__nyamStyle=STYLE_URLS[initialTheme];
+  const initialStyle=currentStyle(initialTheme);
+  map=new window.maplibregl.Map({container:container,style:initialStyle,center:SCOPES.city.center,zoom:SCOPES.city.zoom,pitch:SCOPES.city.pitch,bearing:SCOPES.city.bearing,maxPitch:65,attributionControl:{compact:true},canvasContextAttributes:{antialias:true}});
+  map.__nyamStyleKey=activeBasemap+':'+initialTheme;
   map.addControl(new window.maplibregl.NavigationControl({visualizePitch:true}),'top-right');
   map.addControl(new window.maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-right');
   map.on('load',attachStyleLayers);
