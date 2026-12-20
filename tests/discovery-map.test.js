@@ -202,5 +202,5 @@ test('NYAM-NYAM exposes customer, food partner, manager, courier and mobility wo
   assert.match(page, /No live departure times are shown/);
   assert.match(page, /Taxi booking unavailable/);
   assert.match(page, /No points or cashback are issued in this preview/);
-  assert.match(page, /No account has been created/);
+  assert.match(page, /no account has been created/i);
 });
