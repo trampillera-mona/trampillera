@@ -1,4 +1,4 @@
-const CACHE = "nyam-nyam-prototype-v3";
+const CACHE = "nyam-nyam-prototype-v4";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -21,18 +21,35 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== "GET" ||
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" ||
       url.origin !== self.location.origin ||
       !url.pathname.includes("/nyam-nyam/prototype/")) return;
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
+  // Always refresh the app document from the network first so new header
+  // styling is not hidden behind an older cached index.html.
+  const isDocument = request.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/prototype/");
+  if (isDocument) {
+    event.respondWith(
+      fetch(request).then(response => {
         if (response.ok && response.type === "basic") {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(response => {
+        if (response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(request, copy));
         }
         return response;
       }).catch(() => caches.match("./index.html"));
