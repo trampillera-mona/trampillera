@@ -213,6 +213,8 @@ test('MapLibre v6 loads as an ES module and never requests the removed classic b
   assert.match(page, /await import\(source\)/);
   assert.match(page, /window\.maplibregl=engine/);
   assert.match(page, /import\('\.\/map\.js'\)/);
+  assert.match(page, /document\.readyState==='loading'/);
+  assert.match(page, /else loadMap\(\)/);
   assert.match(page, /cdnjs\.cloudflare\.com\/ajax\/libs\/maplibre-gl/);
 });
 
