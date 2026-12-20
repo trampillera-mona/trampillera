@@ -402,8 +402,8 @@ html[data-theme="dark"] .hero .btn.alt{background:var(--paper)!important;color:v
 <span class="prototype-flag">DEMO / NO LIVE ORDERS</span><button class="pill mode" id="switchMode">Guest view</button></div>
 </div>
 <div class="header-tools" aria-label="Local time and weather">
-  <div class="local-widget"><span class="widget-icon">◷</span><span><small>LOCAL TIME · VRANJE</small><strong id="localClock">--:--:--</strong><em id="localDate">Loading local date…</em></span></div>
-  <div class="local-widget weather-widget"><span class="widget-icon" id="weatherIcon">☁</span><span><small>LIVE WEATHER · VRANJE</small><strong id="weatherTemp">Loading…</strong><em id="weatherDesc">Checking current conditions</em></span><span class="weather-wind" id="weatherWind"></span></div>
+  <div class="local-widget"><span class="widget-icon">◷</span><span><small>LOCAL TIME · MELAKA</small><strong id="localClock">--:--:--</strong><em id="localDate">Loading local date…</em></span></div>
+  <div class="local-widget weather-widget"><span class="widget-icon" id="weatherIcon">☁</span><span><small>LIVE WEATHER · MELAKA</small><strong id="weatherTemp">Loading…</strong><em id="weatherDesc">Checking current conditions</em></span><span class="weather-wind" id="weatherWind"></span></div>
 </div>
 <div class="mascot-stage" aria-label="NYAM-NYAM jungle mascots">
 <svg class="mascot" viewBox="0 0 220 140" role="img" aria-label="NAN, turquoise baby elephant dinosaur with a horn and coral dorsal spikes">
@@ -623,10 +623,10 @@ let savedLanguage='en';try{savedLanguage=localStorage.getItem('nyam-language')||
 applyLanguage(savedLanguage);
 
 
-/* Local Vranje clock + live Open-Meteo conditions (no API key required) */
+/* Local Melaka clock + live Open-Meteo conditions (no API key required) */
 const clockEl=document.getElementById('localClock');
 const dateEl=document.getElementById('localDate');
-const localZone='Europe/Belgrade';
+const localZone='Asia/Kuala_Lumpur';
 function updateLocalClock(){
  const now=new Date();
  clockEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:localZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
@@ -637,7 +637,7 @@ const weatherText={0:['Clear sky','☀'],1:['Mainly clear','🌤'],2:['Partly cl
 async function refreshLocalWeather(){
  const temp=document.getElementById('weatherTemp'),desc=document.getElementById('weatherDesc'),icon=document.getElementById('weatherIcon'),wind=document.getElementById('weatherWind');
  try{
-  const url='https://api.open-meteo.com/v1/forecast?latitude=42.5514&longitude=21.9000&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe%2FBelgrade';
+  const url='https://api.open-meteo.com/v1/forecast?latitude=2.1896&longitude=102.2501&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FKuala_Lumpur';
   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('Weather service unavailable');
   const data=await response.json();const current=data.current;if(!current)throw new Error('No current weather data');
   const info=weatherText[current.weather_code]||['Current conditions','🌤'];
