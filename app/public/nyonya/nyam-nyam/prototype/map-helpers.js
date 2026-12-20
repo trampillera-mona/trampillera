@@ -113,7 +113,10 @@
   async function loadLatestPinsUrl(options) {
     const settings = options || {};
     const manifestUrl = settings.manifestUrl || '/tiles/latest.json';
-    const baseUrl = settings.baseUrl || (typeof location !== 'undefined' ? location.origin : '');
+    let baseUrl = settings.baseUrl || '';
+    if (!baseUrl && typeof location !== 'undefined') {
+      try { baseUrl = new URL(manifestUrl, location.href).origin; } catch (_) { baseUrl = location.origin; }
+    }
     const timeoutMs = Number.isFinite(settings.timeoutMs) && settings.timeoutMs > 0
       ? settings.timeoutMs : 2500;
     const fetchImpl = settings.fetchImpl || (typeof fetch === 'function' ? fetch : null);
