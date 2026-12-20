@@ -63,3 +63,33 @@ not prove that the archive is structurally valid or that MapLibre can render it.
 - Do not add a React/Vite/TypeScript build pipeline solely for PMTiles hosting.
 - Do not label demo locations as verified merchants.
 - No scheduled rebuild or upload job is enabled by this preparation.
+
+## Automated PMTiles build and guarded R2 publication
+
+Workflow: `.github/workflows/publish-tiles.yml`.
+
+- Runs when the current prototype GeoJSON changes, weekly for a build check, or manually.
+- Uses the actual source path `app/public/nyonya/nyam-nyam/prototype/data/discovery-pins.geojson`.
+- Builds the vector layer named `discovery_pins`, runs `pmtiles verify`, and retains the verified archive and metadata as a GitHub Actions artifact for 14 days.
+- R2 upload is skipped unless all of the following are configured:
+  - repository secret `CLOUDFLARE_API_TOKEN`;
+  - repository secret `CLOUDFLARE_ACCOUNT_ID`;
+  - repository variable `CLOUDFLARE_R2_BUCKET`;
+  - repository variable `NYAM_PMTILES_PUBLISH_ENABLED=true`.
+- In addition, publication is blocked while any source feature is marked `demo: true` or is not explicitly `verified: true`. This protects the current sample pins from being published as a verified public catalog.
+- The versioned archive uses a one-year immutable cache policy; `tiles/latest.json` uses a five-minute cache policy.
+- No R2 bucket is created by the workflow. No credentials are stored in the repository.
+
+The workflow can therefore build and verify an artifact now, but it cannot publish the current demo catalog. The weekly schedule is a build/verification check; it is not a live data ingestion feed.
+
+### Post-publication HTTP check
+
+Use the stricter browser-facing check:
+
+```sh
+bash scripts/nyam-nyam/smoke-check-pmtiles.sh \
+  "https://YOUR-PUBLIC-HOST/tiles/sea-discovery-pins.YYYYMMDD-SHA.pmtiles" \
+  "https://trampillera.onrender.com"
+```
+
+It checks CORS preflight for `Range` and `If-Match`, a 127-byte range response (206), visible ETag, matching `If-Match` (206), and stale `If-Match` (412). A successful result confirms HTTP behavior, not MapLibre rendering.
