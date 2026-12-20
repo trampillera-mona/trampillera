@@ -7,6 +7,8 @@ on:
     paths:
       - 'app/public/nyonya/nyam-nyam/prototype/map-helpers.js'
       - 'app/public/nyonya/nyam-nyam/prototype/map.js'
+      - 'app/public/nyonya/nyam-nyam/prototype/index.html'
+      - 'app/public/nyonya/nyam-nyam/prototype/sw.js'
       - 'tests/discovery-map.test.js'
       - '.github/workflows/nyam-nyam-map-tests.yml'
   pull_request:
