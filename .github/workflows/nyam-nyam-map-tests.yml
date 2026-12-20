@@ -1,0 +1,26 @@
+name: NYAM-NYAM map tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/public/nyonya/nyam-nyam/prototype/map-helpers.js'
+      - 'app/public/nyonya/nyam-nyam/prototype/map.js'
+      - 'tests/discovery-map.test.js'
+      - '.github/workflows/nyam-nyam-map-tests.yml'
+  pull_request:
+    paths:
+      - 'app/public/nyonya/nyam-nyam/prototype/map-helpers.js'
+      - 'app/public/nyonya/nyam-nyam/prototype/map.js'
+      - 'tests/discovery-map.test.js'
+      - '.github/workflows/nyam-nyam-map-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/discovery-map.test.js
