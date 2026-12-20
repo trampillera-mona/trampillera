@@ -47,7 +47,7 @@ Requires `curl`:
 ```sh
 PMTILES_URL="https://YOUR-HOST/YOUR-PATH/region.pmtiles" \
 ORIGIN="https://trampillera.onrender.com" \
-./scripts/nyam-nyam/smoke-test-pmtiles.sh
+sh scripts/nyam-nyam/smoke-test-pmtiles.sh
 ```
 
 The script checks for HTTP 206 on a one-byte Range request, a matching
