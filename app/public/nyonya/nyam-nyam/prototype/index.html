@@ -552,6 +552,10 @@ html[data-theme="dark"] .header-top,html[data-theme="dark"] .header-bottom{backg
 .nyam-footer .footer-social svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important}
 .nyam-footer .footer-note{grid-column:1/-1!important;padding-top:10px!important;border-top:1px solid #ffffff2b!important}
 @media(max-width:700px){#discover .hero.hero-photo-stage{min-height:610px!important;padding:28px 20px!important;align-items:center!important}#discover .hero-gallery-bg{grid-template-columns:repeat(2,1fr)!important;grid-template-rows:repeat(3,1fr)!important}#discover .hero-photo-stage:before{background:linear-gradient(90deg,rgba(10,27,18,.82),rgba(10,27,18,.6)),linear-gradient(0deg,rgba(10,27,18,.6),rgba(10,27,18,.15))!important}#discover .hero-photo-stage .hero-copy{padding:0!important}#discover .hero-photo-stage h1{font-size:clamp(42px,12vw,64px)!important}.nyam-footer{grid-template-columns:1fr!important;justify-items:start!important}.nyam-footer .footer-social{flex-wrap:wrap}.nyam-footer .footer-note{grid-column:auto!important}}
+
+/* Photo clarity correction: lift the mosaic while keeping copy readable. */
+#discover .hero-photo-stage:before{background:linear-gradient(90deg,rgba(10,27,18,.68) 0%,rgba(12,31,21,.43) 43%,rgba(12,31,21,.10) 100%),linear-gradient(0deg,rgba(10,27,18,.16),transparent 58%)!important}
+@media(max-width:700px){#discover .hero-photo-stage:before{background:linear-gradient(90deg,rgba(10,27,18,.58),rgba(10,27,18,.30)),linear-gradient(0deg,rgba(10,27,18,.20),rgba(10,27,18,.05))!important}}
 </style>
 </head>
 <body>
