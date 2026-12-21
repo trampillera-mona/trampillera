@@ -55,7 +55,8 @@ test("WAN Fast requires API verification and consumes consent per upload", () =>
   assert.match(wan, /\$\("mvd-fast-consent"\)\.checked=false/);
   assert.match(wan, /disabled=!connected/);
   assert.match(wan, /CHECK WAN SPACE API/);
-  assert.match(wan, /window\.confirm\("WAN 2\.2 Fast runs on an external Hugging Face GPU/);\n  assert.match(wan, /\.mvd-fast-panel\{display:none!important\}/);
+  assert.match(wan, /window\.confirm\("WAN 2\.2 Fast runs on an external Hugging Face GPU/);
+  assert.match(wan, /\.mvd-fast-panel\{display:none!important\}/);
 });
 
 test("Model Center probes ComfyUI first and labels inference as unverified", () => {
