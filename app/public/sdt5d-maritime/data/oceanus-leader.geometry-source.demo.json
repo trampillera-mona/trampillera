@@ -1,0 +1,79 @@
+{
+  "manifestVersion": "0.1.0",
+  "manifestId": "OCEANUS-LEADER-GEOMETRY-MANIFEST-DEMO",
+  "assetRegistryId": "OCEANUS-LEADER-DEMO-REGISTRY",
+  "targetAssetId": "HULL-001",
+  "sources": [
+    {
+      "sourceId": "GEOM-SOURCE-001",
+      "format": "STEP",
+      "sourceStatus": "not-provided",
+      "originalFileName": null,
+      "sha256": null,
+      "mediaType": null,
+      "fileSizeBytes": null,
+      "sourceUnits": null,
+      "sourceCoordinateFrameId": null,
+      "targetCoordinateFrameId": "FRAME-DEMO-LOCAL",
+      "ingestionStages": {
+        "fileIntegrity": {
+          "status": "not-started",
+          "checkedAt": null,
+          "checkedBy": null,
+          "method": null,
+          "evidenceRef": null,
+          "notes": "No source file supplied; no digest exists."
+        },
+        "parser": {
+          "status": "not-started",
+          "checkedAt": null,
+          "checkedBy": null,
+          "method": null,
+          "evidenceRef": null,
+          "notes": "No STEP parser has run."
+        },
+        "geometryReconstruction": {
+          "status": "not-started",
+          "checkedAt": null,
+          "checkedBy": null,
+          "method": null,
+          "evidenceRef": null,
+          "notes": "No B-rep or tessellated geometry has been reconstructed."
+        },
+        "geometryValidation": {
+          "status": "not-started",
+          "checkedAt": null,
+          "checkedBy": null,
+          "method": null,
+          "evidenceRef": null,
+          "notes": "No topology, units, bounds or geometry checks have been performed."
+        },
+        "coordinateRegistration": {
+          "status": "blocked",
+          "checkedAt": null,
+          "checkedBy": null,
+          "method": null,
+          "evidenceRef": null,
+          "notes": "Blocked until source coordinates and an independently validated transform are available."
+        }
+      },
+      "provenance": {
+        "sourceSystem": null,
+        "receivedAt": null,
+        "receivedBy": null,
+        "sourceReference": null
+      }
+    }
+  ],
+  "pipelinePolicy": {
+    "parserMustNotRegisterCoordinates": true,
+    "geometryValidationRequiresExplicitChecks": true,
+    "registrationRequiresApprovedTransform": true
+  },
+  "provenance": {
+    "recordStatus": "synthetic-demo",
+    "createdBy": "SDT5D prototype fixture",
+    "createdAt": "2026-12-21T09:45:00Z",
+    "dataClassification": "synthetic"
+  }
+}
