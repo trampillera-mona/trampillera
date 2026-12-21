@@ -43,6 +43,8 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 - [MAGOLAMAQ — Consolidated Source Audit & Capability Register — 2026-12-21](MAGOLAMAQ_CONSOLIDATED_SOURCE_AUDIT_2026-12-21.md)
 - [MAGOLAMAQ Production Team — Training & Operating Playbook v1.0](MAGOLAMAQ_PRODUCTION_TEAM_TRAINING_PLAYBOOK_v1.0.md)
 - [MAGOLAMAQ Research Lab — Reproducible Character Extraction & Motion Benchmark v1.0](MAGOLAMAQ_RESEARCH_LAB_PROTOCOL_v1.0.md)
+- [MAGO-CHAR-TEST-001 — Character Extraction Test Source Record](research/MAGO_CHAR_TEST_001_SOURCE_RECORD.md)
+- [MAGOLAMAQ Provider & Runtime Selection Matrix — 2026-12-21](research/MAGOLAMAQ_PROVIDER_RUNTIME_MATRIX_2026-12-21.md)
 - [MAGOLAMAQ Hybrid Live Engine Audit v1.0](MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md)
 
 ## Domain architecture
