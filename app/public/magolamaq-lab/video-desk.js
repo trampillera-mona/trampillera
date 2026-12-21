@@ -32,15 +32,25 @@
         <div class="mvd-prompt-tools"><button type="button" id="mvd-example">INSERT CINEMATIC EXAMPLE</button><span id="mvd-prompt-count">0 characters</span></div>
         <label class="mvd-label" for="mvd-negative">NEGATIVE PROMPT / EXCLUSIONS</label><textarea id="mvd-negative" rows="3" placeholder="Flicker, distorted anatomy, identity drift, unwanted text…"></textarea>
         <div class="mvd-field-grid">
-          <label>MODEL PROFILE<select id="mvd-model"><option value="wan-2.2">Wan 2.2</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
-          <label>DURATION<select id="mvd-duration"><option>5</option><option selected>6</option><option>8</option><option>10</option><option>15</option></select></label>
+          <label>MODEL PROFILE<select id="mvd-model"><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (PRIMARY)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
+          <label>DURATION<select id="mvd-duration"><option selected>5</option><option>6</option><option>8</option><option>10</option><option>15</option></select></label>
           <label>ASPECT RATIO<select id="mvd-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></label>
-          <label>RESOLUTION<select id="mvd-resolution"><option>480p</option><option selected>720p</option><option>1080p</option></select></label>
-          <label>FRAME RATE<select id="mvd-fps"><option>24</option><option>25</option><option>30</option><option>50</option><option>60</option></select></label>
+          <label>RESOLUTION<select id="mvd-resolution"><option selected>480p</option><option>720p</option><option>1080p</option></select></label>
+          <label>FRAME RATE<select id="mvd-fps"><option selected>24</option><option>25</option><option>30</option><option>50</option><option>60</option></select></label>
           <label>SEED<input id="mvd-seed" type="number" min="0" max="2147483647" placeholder="Random"></label>
         </div>
       </section>
     </div>
+    <section class="mvd-panel mvd-wan-panel">
+      <div class="mvd-panel-head"><div><span class="section-kicker">WAN 2.2 · PRIMARY VIDEO MODEL</span><h3>Worker connection</h3></div><span class="mvd-mini-state" id="mvd-wan-state">NOT CONFIGURED</span></div>
+      <div class="mvd-wan-connect">
+        <label class="mvd-label" for="mvd-wan-endpoint">COMFYUI WORKER HTTPS ENDPOINT</label>
+        <input id="mvd-wan-endpoint" type="url" placeholder="https://your-comfyui-worker.example">
+        <div class="mvd-actions"><button class="secondary" id="mvd-wan-check" type="button">CHECK WORKER CONNECTION</button></div>
+        <p class="mvd-note">Connection check calls ComfyUI <code>/system_stats</code>. This verifies API reachability only — it does not prove WAN weights are installed or start video generation. HTTPS is required when this studio is opened over HTTPS. Endpoint is stored only in this browser; do not enter API secrets here.</p>
+        <div class="mvd-honesty" id="mvd-wan-detail">WAN 2.2 TI2V-5B SELECTED · GPU WORKER NOT CONNECTED · INFERENCE NOT VERIFIED</div>
+      </div>
+    </section>
     <section class="mvd-panel mvd-output-panel">
       <div class="mvd-panel-head"><div><span class="section-kicker">03 / RENDER MONITOR</span><h3>Preview & render output</h3></div><span class="mvd-mini-state" id="mvd-render-state">WAITING FOR WORKER</span></div>
       <div class="mvd-preview-grid">
@@ -107,6 +117,28 @@
   ["dragenter","dragover"].forEach(name => drop.addEventListener(name, e => { e.preventDefault(); drop.classList.add("dragging"); }));
   ["dragleave","drop"].forEach(name => drop.addEventListener(name, e => { e.preventDefault(); drop.classList.remove("dragging"); }));
   drop.addEventListener("drop", e => setSource(e.dataTransfer.files[0]));
+  const wanEndpoint = $("mvd-wan-endpoint"), wanState = $("mvd-wan-state"), wanDetail = $("mvd-wan-detail");
+  try { wanEndpoint.value = localStorage.getItem("magolamaq.wan.workerEndpoint") || ""; if (wanEndpoint.value) wanState.textContent = "ENDPOINT SAVED · UNVERIFIED"; } catch {}
+  wanEndpoint.addEventListener("change", () => { try { localStorage.setItem("magolamaq.wan.workerEndpoint", wanEndpoint.value.trim()); } catch {} wanState.textContent = wanEndpoint.value.trim() ? "ENDPOINT SAVED · UNVERIFIED" : "NOT CONFIGURED"; wanDetail.textContent = "Endpoint saved locally. Run the connection check; model availability remains unverified."; });
+  $("mvd-wan-check").addEventListener("click", async () => {
+    let endpoint;
+    try { endpoint = new URL(wanEndpoint.value.trim()); } catch { wanState.textContent = "INVALID ENDPOINT"; wanDetail.textContent = "Enter a valid worker base URL."; return; }
+    if (!["https:"].includes(endpoint.protocol) || endpoint.username || endpoint.password) { wanState.textContent = "HTTPS REQUIRED"; wanDetail.textContent = "Use an HTTPS worker URL without embedded credentials."; return; }
+    const base = endpoint.href.replace(/\\/+$/, "");
+    wanState.textContent = "CHECKING…"; wanDetail.textContent = "Requesting ComfyUI /system_stats. No image or prompt is uploaded.";
+    const check = $("mvd-wan-check"); check.disabled = true;
+    try {
+      const response = await fetch(base + "/system_stats", {method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      wanState.textContent = "API REACHABLE";
+      wanDetail.textContent = "ComfyUI responded successfully. WAN 2.2 weights, workflow compatibility and video inference are still UNVERIFIED.";
+      $("mvd-render-state").textContent = "WORKER API REACHABLE";
+    } catch (error) {
+      wanState.textContent = "CONNECTION FAILED";
+      wanDetail.textContent = "Worker not verified: " + (error?.message || "network/CORS error") + ". Check HTTPS, CORS and /system_stats access.";
+    } finally { check.disabled = false; }
+  });
   $("mvd-mode").addEventListener("change", updateMode);
   function updateMode() {
     const imageMode = $("mvd-mode").value === "image-to-video";
