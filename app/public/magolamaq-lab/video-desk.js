@@ -32,7 +32,7 @@
         <div class="mvd-prompt-tools"><button type="button" id="mvd-example">INSERT CINEMATIC EXAMPLE</button><span id="mvd-prompt-count">0 characters</span></div>
         <label class="mvd-label" for="mvd-negative">NEGATIVE PROMPT / EXCLUSIONS</label><textarea id="mvd-negative" rows="3" placeholder="Flicker, distorted anatomy, identity drift, unwanted text…"></textarea>
         <div class="mvd-field-grid">
-          <label>MODEL PROFILE<select id="mvd-model"><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (PRIMARY)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
+          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
           <label>DURATION<select id="mvd-duration"><option selected>5</option><option>6</option><option>8</option><option>10</option><option>15</option></select></label>
           <label>ASPECT RATIO<select id="mvd-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></label>
           <label>RESOLUTION<select id="mvd-resolution"><option selected>480p</option><option>720p</option><option>1080p</option></select></label>
@@ -140,10 +140,33 @@
     } finally { check.disabled = false; }
   });
   $("mvd-mode").addEventListener("change", updateMode);
+  $("mvd-model").addEventListener("change", updateMode);
   function updateMode() {
     const imageMode = $("mvd-mode").value === "image-to-video";
     $("mvd-source-state").textContent = sourceFile ? "IMAGE LOADED" : (imageMode ? "IMAGE REQUIRED" : "OPTIONAL IMAGE");
     $("mvd-status").textContent = imageMode ? "IMAGE-TO-VIDEO" : "TEXT-TO-VIDEO";
+    const model=$("mvd-model").value, action=$("mvd-generate-local");
+    const labels={
+      "local-2.5d":"▶ GENERATE VIDEO · LOCAL 2.5D",
+      "wan-2.2-fast":"▶ GENERATE VIDEO · WAN 2.2 FAST",
+      "wan-2.2-ti2v-5b":"CREATE JOB · WAN 2.2 TI2V-5B",
+      "ltx-video":"CREATE JOB · LTX-VIDEO",
+      "framepack":"CREATE JOB · FRAMEPACK",
+      "hunyuan-video-1.5":"CREATE JOB · HUNYUANVIDEO 1.5",
+      "cogvideox":"CREATE JOB · COGVIDEOX"
+    };
+    action.textContent=labels[model]||"CREATE VIDEO JOB";
+    action.dataset.engine=model;
+    const local=model==="local-2.5d";
+    const fast=model==="wan-2.2-fast";
+    $("mvd-wan-detail").textContent=fast
+      ? "WAN 2.2 FAST SELECTED · HOSTED GPU · CHECK SPACE API BEFORE GENERATION"
+      : model==="wan-2.2-ti2v-5b"
+        ? "WAN 2.2 TI2V-5B SELECTED · COMFYUI WORKER NOT CONNECTED · INFERENCE NOT VERIFIED"
+        : local ? "LOCAL 2.5D SELECTED · BROWSER RENDER · NO CLOUD UPLOAD"
+        : model.toUpperCase()+" SELECTED · PROFILE ONLY · WORKER / INFERENCE NOT VERIFIED";
+    $("mvd-generate-local").disabled=localRenderRunning;
+    $("mvd-generate-local").title=fast?"Runs WAN 2.2 Fast after API verification and one-shot upload consent":local?"Runs browser-local procedural 2.5D rendering":"Creates a job manifest only; this model profile has no connected inference worker";
   }
   $("mvd-prompt").addEventListener("input", () => $("mvd-prompt-count").textContent = $("mvd-prompt").value.length + " characters");
   $("mvd-example").addEventListener("click", () => {
@@ -170,6 +193,9 @@
   }
   let localRenderRunning=false;
   $("mvd-generate-local").addEventListener("click",()=>{
+    const selected=$("mvd-model").value;
+    if(selected==="wan-2.2-fast"){const wanButton=$("mvd-fast-generate");if(!wanButton){$("mvd-job-state").textContent="WAN ADAPTER NOT LOADED · NO GENERATION STARTED";return;}wanButton.click();return;}
+    if(selected!=="local-2.5d"){latestJob=buildJob();if(!latestJob)return;$("mvd-download-job").disabled=false;$("mvd-job-state").textContent="MANIFEST CREATED · "+latestJob.jobId+" · "+selected.toUpperCase()+" · NOT DISPATCHED · NO WORKER CONNECTED";$("mvd-progress-title").textContent="JOB MANIFEST READY · NOT RENDERED";$("mvd-progress-detail").textContent="No model inference was started.";return;}
     if(localRenderRunning){window.dispatchEvent(new CustomEvent("magolamaq:local-render-cancel"));$("mvd-generate-local").textContent="CANCELLING…";return;}
     if($("mvd-mode").value!=="image-to-video"){ $("mvd-job-state").textContent="LOCAL ENGINE NEEDS AN IMAGE · TEXT-TO-VIDEO AI IS NOT CONNECTED"; return; }
     if(!sourceFile){$("mvd-job-state").textContent="UPLOAD AN IMAGE BEFORE GENERATING";return;}
@@ -185,7 +211,7 @@
   window.addEventListener("magolamaq:local-render-status",event=>{
     const d=event.detail||{};
     if(d.status==="RENDERING"){localRenderRunning=true;$("mvd-render-state").textContent="RENDERING · LOCAL";$("mvd-status").textContent="LOCAL RENDERING";return;}
-    localRenderRunning=false;$("mvd-generate-local").textContent="▶ GENERATE VIDEO · LOCAL 2.5D";$("mvd-generate-local").classList.remove("is-rendering");
+    localRenderRunning=false;$("mvd-generate-local").classList.remove("is-rendering");updateMode();
     $("mvd-render-state").textContent=d.status==="COMPLETED"?"LOCAL OUTPUT READY":d.status;
     $("mvd-job-state").textContent=(d.status||"STATUS")+" · "+(d.message||"");
     if(d.status==="CANCELLED"||d.status==="FAILED"){$("mvd-progress-title").textContent=d.status;$("mvd-progress-detail").textContent=d.message||"No output created.";}
@@ -212,7 +238,7 @@
   });
   $("mvd-reset").addEventListener("click", () => {
     clearSource(); $("mvd-prompt").value=""; $("mvd-negative").value=""; $("mvd-prompt-count").textContent="0 characters";
-    $("mvd-mode").value="image-to-video"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
+    $("mvd-mode").value="image-to-video"; $("mvd-model").value="wan-2.2-ti2v-5b"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
   });
   updateMode();
 })();
