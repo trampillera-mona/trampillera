@@ -11,7 +11,7 @@
 
   const css = document.createElement("style");
   css.textContent = `
-    .mvd-fast-panel{border:1px solid #725d9c;background:linear-gradient(145deg,#211a31,#10151b);margin-top:16px}
+    .mvd-fast-panel{display:none!important}
     .mvd-fast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
     .mvd-fast-grid label{display:grid;gap:6px;color:#9daeb9;font:10px Inter,system-ui;letter-spacing:.08em}
     .mvd-fast-grid input,.mvd-fast-grid select{width:100%;min-width:0;padding:10px;border:1px solid #514568;border-radius:5px;background:#0b0e14;color:#edf1f5}
@@ -83,11 +83,13 @@
         const endpoint=endpoints["/generate_video"]||endpoints["generate_video"];
         if(!endpoint) throw new Error("Space is reachable, but /generate_video was not found in its live API schema.");
         connected=true;
+        desk.querySelector("#mvd-job-state").textContent="WAN 2.2 FAST API VERIFIED · PRESS GENERATE VIDEO AGAIN TO AUTHORIZE ONE UPLOAD";
         status($("mvd-fast-state"),"API VERIFIED","ok");
         status($("mvd-fast-detail"),"SPACE CONNECTED · /generate_video FOUND · "+(endpoint.parameters?.length||"API")+" INPUTS · NO IMAGE OR PROMPT SENT","ok");
         $("mvd-fast-generate").disabled=false;
       }catch(error){
         connected=false;
+        desk.querySelector("#mvd-job-state").textContent="WAN 2.2 FAST API NOT VERIFIED · NO IMAGE UPLOADED";
         status($("mvd-fast-state"),"API UNVERIFIED","error");
         status($("mvd-fast-detail"),"CONNECTION FAILED · "+(error?.message||String(error))+" · The Space may be asleep, rate-limited, or its API may have changed.","error");
         $("mvd-fast-generate").disabled=true;
@@ -96,14 +98,23 @@
 
     $("mvd-fast-generate").addEventListener("click",async()=>{
       if(busy)return;
-      if(!connected){status($("mvd-fast-detail"),"CHECK WAN SPACE API BEFORE GENERATION.","error");return;}
+      if(!connected){
+        status($("mvd-fast-detail"),"CHECKING WAN SPACE API · NO MEDIA UPLOAD…");
+        desk.querySelector("#mvd-job-state").textContent="WAN 2.2 FAST · CHECKING PROVIDER API · NO IMAGE UPLOADED";
+        $("mvd-fast-check").click();
+        return;
+      }
       const file=desk.querySelector("#mvd-file")?.files?.[0];
       const prompt=desk.querySelector("#mvd-prompt")?.value?.trim()||"";
       const mode=desk.querySelector("#mvd-mode")?.value;
       if(mode!=="image-to-video"){status($("mvd-fast-detail"),"WAN 2.2 FAST IS IMAGE-TO-VIDEO ONLY. Change Generation Mode to Image-to-Video.","error");return;}
       if(!file){status($("mvd-fast-detail"),"SELECT A SOURCE IMAGE IN THE SOURCE MEDIA PANEL FIRST.","error");return;}
       if(!prompt){status($("mvd-fast-detail"),"WRITE A SCENE PROMPT FIRST.","error");return;}
-      if(!$("mvd-fast-consent").checked){status($("mvd-fast-detail"),"EXTERNAL UPLOAD BLOCKED · CHECK THE CONSENT BOX TO AUTHORIZE THIS ONE GENERATION.","error");return;}
+      if(!window.confirm("WAN 2.2 Fast runs on an external Hugging Face GPU. Upload the selected image and scene prompt to that provider for this generation?")) {
+        status($("mvd-fast-detail"),"EXTERNAL UPLOAD NOT AUTHORIZED · NO MEDIA SENT.");
+        desk.querySelector("#mvd-job-state").textContent="WAN 2.2 FAST · CANCELLED · NO IMAGE UPLOADED";
+        return;
+      }
       if(file.size>8*1024*1024){status($("mvd-fast-detail"),"IMAGE TOO LARGE · MAXIMUM 8 MB FOR THIS STUDIO ROUTE.","error");return;}
       const duration=Number($("mvd-fast-duration").value);
       const steps=Number($("mvd-fast-steps").value);
