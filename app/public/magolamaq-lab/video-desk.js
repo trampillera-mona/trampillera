@@ -124,7 +124,7 @@
     let endpoint;
     try { endpoint = new URL(wanEndpoint.value.trim()); } catch { wanState.textContent = "INVALID ENDPOINT"; wanDetail.textContent = "Enter a valid worker base URL."; return; }
     if (!["https:"].includes(endpoint.protocol) || endpoint.username || endpoint.password) { wanState.textContent = "HTTPS REQUIRED"; wanDetail.textContent = "Use an HTTPS worker URL without embedded credentials."; return; }
-    const base = endpoint.href.replace(/\\/+$/, "");
+    const base = endpoint.href.replace(/\/+$/, "");
     wanState.textContent = "CHECKING…"; wanDetail.textContent = "Requesting ComfyUI /system_stats. No image or prompt is uploaded.";
     const check = $("mvd-wan-check"); check.disabled = true;
     try {
