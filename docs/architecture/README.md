@@ -33,7 +33,6 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 
 - [OLAMAQ SMART STATION — Ternary / Binary Computing Architecture Foundation v0.1](OLAMAQ_SMART_STATION_TERNARY_BINARY_COMPUTING_v0.1.md)
 - [OLAMAQ SMART STATION — Existing Virtual Station Audit v0.1](OLAMAQ_VIRTUAL_STATION_AUDIT_v0.1.md)
-
 - [JARVISER AI Provider Adapter Contract v0.1](JARVISER_AI_PROVIDER_ADAPTER_v0.1.md)
 - [JARVISER Core Intelligence, Parsing & Evidence Pipeline v0.1](JARVISER_CORE_INTELLIGENCE_PIPELINE_v0.1.md)
 - [Language & Voice Implementation Audit v1.0](i18n-voice/TRAMPILLERA_LANGUAGE_VOICE_IMPLEMENTATION_AUDIT_v1.0.md)
@@ -41,6 +40,9 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 ## Creative production architecture
 
 - [MAGOLAMAQ STUDIO — Master Architecture & Production Specification v1.0](MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md)
+- [MAGOLAMAQ — Consolidated Source Audit & Capability Register — 2026-12-21](MAGOLAMAQ_CONSOLIDATED_SOURCE_AUDIT_2026-12-21.md)
+- [MAGOLAMAQ Production Team — Training & Operating Playbook v1.0](MAGOLAMAQ_PRODUCTION_TEAM_TRAINING_PLAYBOOK_v1.0.md)
+- [MAGOLAMAQ Hybrid Live Engine Audit v1.0](MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md)
 
 ## Domain architecture
 
