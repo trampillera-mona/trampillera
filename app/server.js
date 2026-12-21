@@ -39,6 +39,7 @@ import { createRavenEyeNewsRouter } from "./raven-eye-news.js";
 import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
 import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
 import { createNyamAuthRouter } from "./nyam-auth.js";
+import { createMagolamaqProjectsRouter } from "./magolamaq-projects.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -351,6 +352,8 @@ async function requireAdmin(req,res,next) {
     return next(err);
   }
 }
+app.use("/api/magolamaq", createMagolamaqProjectsRouter({ express, pool, requireAdmin }));
+
 async function verifyEmployeeSession(req,res,next,allowPasswordChange=false) {
   if (req.session?.authenticated !== true || req.session?.role !== "employee" || !req.session?.employeeId) {
     return res.status(403).json({ error: "Employee session required." });
