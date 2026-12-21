@@ -50,7 +50,7 @@ The catalog contains a broad sample of current creative model families and tool 
 
 
 ## Master studio specification
-The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md`](../../../../docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md). It defines the public portal, workspace surfaces, 20 production departments, department page contract, JARVISER agent network, model gateway, asset provenance, workflow graph, 12 UI templates, seven themes, FUI/HUD layers, data model, governance, operational states and five-phase roadmap. This is a design and implementation baseline; the operational truth and limitations above remain controlling for the currently deployed prototype.
+The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md`](../../../docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md). It defines the public portal, workspace surfaces, 20 production departments, department page contract, JARVISER agent network, model gateway, asset provenance, workflow graph, 12 UI templates, seven themes, FUI/HUD layers, data model, governance, operational states and five-phase roadmap. This is a design and implementation baseline; the operational truth and limitations above remain controlling for the currently deployed prototype.
 
 
 ## MAGOLAMAQ Project Core v0.3.1
@@ -77,7 +77,7 @@ The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUD
 
 
 ## Hybrid Live Engine audit v1.0
-- Audit and integration contract: [MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md](../../../../docs/architecture/MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md).
+- Audit and integration contract: [MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md](../../../docs/architecture/MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md).
 - The standalone extracted HTML is not yet checked into the repository; its reported capabilities are recorded as user-supplied findings pending source-level verification.
 - The current repository `app.js` has a cancellation guard after MediaRecorder stop and before output Blob creation. Do not treat that as proof that the separate standalone HTML cancellation issue has been fixed.
 - Hybrid Live Engine and AI Video Engine remain separate execution paths; no AI inference or GPU worker is claimed.
