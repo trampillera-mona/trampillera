@@ -10,7 +10,7 @@ const read = (name) => readFileSync(resolve(lab, name), "utf8");
 const html = read("index.html");
 const files = [
   "app.js", "platform.js", "production.js", "model-center.js",
-  "video-desk.js", "wan-fast.js", "character-rig.js",
+  "video-desk.js", "wan-fast.js", "wan21.js", "character-rig.js",
   "puppet-composer.js", "character-extraction.js"
 ];
 const sources = Object.fromEntries(files.map(name => [name, read(name)]));
@@ -110,4 +110,19 @@ test("WAN Fast export is withheld until watermark transcoding succeeds", () => {
   assert.match(wan, /watermarkVideo\(videoUrl\)/);
   assert.match(wan, /DOWNLOAD WATERMARKED VIDEO/);
   assert.doesNotMatch(wan, /OPEN \/ SAVE GENERATED MP4/);
+});
+
+
+test("WAN 2.1 Fast profile routes to a dedicated I2V adapter", () => {
+  const desk = sources["video-desk.js"];
+  const wan = sources["wan21.js"];
+  assert.match(desk, /value="wan-2\\.1-fast"/);
+  assert.match(desk, /WAN 2\\.1 FAST · I2V/);
+  assert.match(desk, /selected==="wan-2\\.1-fast"[\\s\\S]*mvd-wan21-generate/);
+  assert.match(wan, /multimodalart\\/wan2-1-fast/);
+  assert.match(wan, /app\\.predict\\("\\/generate_video",\\s*payload\\)/);
+  assert.match(wan, /const payload\\s*=\\s*\\[\\s*imageRef,\\s*prompt,\\s*height,\\s*width,\\s*negative,\\s*duration/);
+  assert.match(wan, /I approve external processing for this generation/);
+  assert.match(wan, /TRAMPILLERA MEDIA/);
+  assert.match(wan, /DOWNLOAD WATERMARKED VIDEO/);
 });
