@@ -170,6 +170,8 @@
       panel.hidden=!visible;panel.style.display=visible?"block":"none";
     };
     modelSelect?.addEventListener("change",setVisible);
+    $("mvd-wan21-consent").addEventListener("change",()=>{$("mvd-wan21-generate").disabled=!(connected&&$("mvd-wan21-consent").checked);});
+    $("mvd-wan21-token").addEventListener("input",()=>{connected=false;hfToken="";$("mvd-wan21-generate").disabled=true;status($("mvd-wan21-state"),"TOKEN CHANGED · RECHECK REQUIRED");status($("mvd-wan21-detail"),"Token remains in memory only. Run API check again; no media is sent.");});
     setVisible();
 
     $("mvd-wan21-check").addEventListener("click",async()=>{
@@ -186,7 +188,7 @@
         status($("mvd-wan21-state"),"API VERIFIED","ok");
         status($("mvd-wan21-detail"),"WAN 2.1 SPACE API RESPONDS · /generate_video FOUND · "+(count??"INPUT COUNT NOT EXPOSED")+" INPUTS · NO IMAGE OR PROMPT SENT","ok");
         desk.querySelector("#mvd-job-state").textContent="WAN 2.1 FAST API VERIFIED · READY FOR ONE-TIME IMAGE UPLOAD CONSENT";
-        $("mvd-wan21-generate").disabled=false;
+        $("mvd-wan21-generate").disabled=!$("mvd-wan21-consent").checked;
       }catch(error){
         connected=false;
         status($("mvd-wan21-state"),"API UNVERIFIED","error");
@@ -199,6 +201,7 @@
     $("mvd-wan21-generate").addEventListener("click",async()=>{
       if(busy)return;
       if(!connected||!hfToken){status($("mvd-wan21-detail"),"CHECK THE WAN 2.1 API AND TOKEN FIRST · NO IMAGE UPLOADED","error");return;}
+      if(!$("mvd-wan21-consent").checked){status($("mvd-wan21-detail"),"CHECK THE EXTERNAL PROCESSING CONSENT BOX BEFORE GENERATION","error");return;}
       const file=desk.querySelector("#mvd-file")?.files?.[0];
       const prompt=desk.querySelector("#mvd-prompt")?.value?.trim()||"";
       const mode=desk.querySelector("#mvd-mode")?.value;
@@ -271,7 +274,7 @@
         status($("mvd-wan21-state"),"GENERATION FAILED","error");
         status($("mvd-wan21-detail"),"NO VERIFIED VIDEO OUTPUT · "+(error?.message||String(error)),"error");
         desk.querySelector("#mvd-job-state").textContent="WAN 2.1 GENERATION FAILED · NO VERIFIED OUTPUT";
-      }finally{busy=false;$("mvd-wan21-generate").disabled=!connected;}
+      }finally{busy=false;$("mvd-wan21-generate").disabled=!(connected&&$("mvd-wan21-consent").checked);}
     });
   }
 
