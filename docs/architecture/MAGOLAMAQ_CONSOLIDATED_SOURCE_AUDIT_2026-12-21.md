@@ -303,3 +303,45 @@ Allowed states:
 - VERIFIED
 
 Do not collapse these states into a single green “ready” badge.
+
+
+## 13. Current technology research update — 2026-12-21
+
+This section records current primary-source findings reviewed after the source audit. It is a shortlist for controlled evaluation, not a selection or integration approval.
+
+### Promptable object segmentation
+
+- **Meta SAM 2** supports click, box or mask prompts on images and video. Its video predictor uses session memory to track the selected object across frames and accepts correction prompts on later frames. This is a strong open research/runtime candidate for interactive object selection and video mask propagation. Official overview: https://ai.meta.com/SAM2/ ; official code and checkpoints: https://github.com/facebookresearch/sam2 .
+- **Meta SAM 3.1 via Meta Model API** is documented as supporting noun-phrase prompts as well as boxes, points and masks, returning boxes and masks and following objects through video. This is a hosted API path, not the same deployment model as self-hosting SAM 2. It must be evaluated for API access, pricing, data handling, latency and commercial terms before adoption. Official documentation: https://dev.meta.ai/docs/sam/overview .
+
+Decision: test SAM 2 as a self-hosted interactive segmentation candidate and SAM 3.1 as a separate managed-API candidate. Do not treat either as a character rigging or animation solution.
+
+### Image alpha matting / background removal
+
+- **BiRefNet v1** has an official implementation under MIT and is a relevant baseline for high-resolution dichotomous image segmentation/background removal. Repository: https://github.com/ZhengPeng7/BiRefNet .
+- **BiRefNet-V2** documents commercial use subject to both MIT and the embedded DINOv3 license. Its authors note that the currently released weights are benchmark-focused and that general-purpose background-removal weights are not yet the main ready-to-use release. Repository and licence explanation: https://github.com/ZhengPeng7/BiRefNet-V2 .
+- **BRIA RMBG 2.0** is a smaller/faster background-removal model; the Hugging Face model card labels the weights CC BY-NC 4.0 and says commercial use requires a separate agreement or appropriately licensed API route. Model card: https://huggingface.co/briaai/RMBG-2.0 .
+- **BRIA RMBG 3.0** is a newer, higher-quality candidate for difficult hair/fur/transparency edges, but its self-hosted weights are non-commercial absent a separate agreement. BRIA documentation states a 32 GB+ NVIDIA GPU requirement for self-hosting and distinguishes it from the smaller/faster RMBG 2.0. Official docs: https://docs.bria.ai/self-hosted/rmbg-3 ; model repository: https://github.com/Bria-AI/RMBG-3.0 .
+- **BRIA VRMBG 3.0** is a video matting candidate where temporal consistency matters, but the model card states commercial use requires a BRIA agreement and it is not currently described as open source. Model card: https://huggingface.co/briaai/VRMBG-3.0 .
+
+Decision: for the first still-image comparison, test BiRefNet v1 against a legally usable alternative on the same images. Evaluate RMBG 2.0/3.0 only after licence and hosting route are decided. For video matting, keep VRMBG 3.0 as a research candidate pending access and commercial terms. Do not silently use non-commercial weights in a commercial TRAMPILLERA product.
+
+### Motion-driven character animation
+
+- **Runway Act-Two** accepts a driving performance video plus a character image or video and transfers movement, speech and expression. With a character image it can transfer body/hand gestures and add environmental motion. The official page currently documents a web workflow, supported durations up to 30 seconds, 24 fps and plan/credit constraints. This is a hosted performance-transfer path, not an open local rigging component. Official guide: https://help.runwayml.com/hc/en-us/articles/42311337895827-Performance-Capture-with-Act-Two .
+
+Decision: include Act-Two in a hosted-service benchmark for character performance transfer, including a non-human mascot test. Review cost, data retention, plan access and rights before production use.
+
+### Controllable generative video
+
+- **ComfyUI Wan 2.2 Fun Control** can condition video generation on control streams such as Canny edges, depth, OpenPose, MLSD and trajectories. The official workflow documentation describes paired high-/low-noise 14B models and optional accelerated LoRAs; this is a full video-generation pipeline, not just a pose detector. Official guide: https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-control ; workflow: https://comfy.org/hub/workflows/wan-2-2-14b-fun-control-67a816af8a73/ .
+- **LTX-2.5 Image-to-Video** documentation describes a ComfyUI workflow that conditions generation on a source image and prompt, generates synchronized audio/video, then upscales and refines. The documented starting workflow uses 768×512 base dimensions, 97 frames at 24 fps (about four seconds), and warns that higher resolution and duration increase VRAM requirements. Official guide: https://docs.ltx.io/open-source-model/usage-guides/image-to-video/ .
+
+Decision: include Wan 2.2 Fun Control and LTX-2.5 I2V in the cinematic-generation benchmark. Do not assume they can run on the existing Render Free web service. Benchmark on a dedicated GPU worker or a hosted provider.
+
+### Research caveats
+
+- Vendor benchmark claims are vendor-reported and must be independently tested on MAGOLAMAQ's fixed reference set.
+- Licence statements must be rechecked at procurement/release time and matched to the exact weights, API endpoint and intended commercial use.
+- Model versions, API prices, plan availability, hardware requirements and terms can change.
+- A strong segmentation mask is still only one input to a character animation workflow; hidden geometry, anatomy, rigging, motion and compositing remain separate problems.
