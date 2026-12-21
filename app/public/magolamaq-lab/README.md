@@ -38,3 +38,12 @@ The catalog contains a broad sample of current creative model families and tool 
 - All JavaScript ID selectors resolve to unique IDs in index.html.
 - Navigation targets and view containers were checked for matching names.
 - Deployment success alone does not prove in-browser playback, audio or export. Test on the target browser/device.
+
+
+## Terra Trampillera Workspace shell
+- Account-style workspace shell with responsive sidebar navigation.
+- Home, Projects, Agents & Models, Workflows, Timeline Editor, Library, AI Videos, Downloads, Audio Studio, 3D & Worlds, Render Studio, Store, Subscription, Usage, Settings and FAQs.
+- Library accepts image, video and audio files in the current browser session, with category filters, search and local album labels.
+- Browser-local timeline exports are listed in AI Videos and Downloads for the current session.
+- Subscription, provider credits and cloud account services are informational placeholders; no billing, login, sync or provider execution is configured.
+- Workspace settings, album names, project records and workflow recipes use browser localStorage. Imported media and rendered outputs use temporary browser object URLs and are not persistent cloud storage.
