@@ -74,3 +74,10 @@ The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUD
 - The exported manifest is not an executable ComfyUI workflow. A worker adapter and real model runtime are still required.
 - No model weights, GPU worker, provider API, server-side queue or AI video rendering are installed or claimed by this milestone.
 - Existing browser-local Timeline Editor, Media Library, Production Desk and Project Core are preserved.
+
+
+## Hybrid Live Engine audit v1.0
+- Audit and integration contract: [MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md](../../../../docs/architecture/MAGOLAMAQ_HYBRID_LIVE_ENGINE_AUDIT_v1.0.md).
+- The standalone extracted HTML is not yet checked into the repository; its reported capabilities are recorded as user-supplied findings pending source-level verification.
+- The current repository `app.js` has a cancellation guard after MediaRecorder stop and before output Blob creation. Do not treat that as proof that the separate standalone HTML cancellation issue has been fixed.
+- Hybrid Live Engine and AI Video Engine remain separate execution paths; no AI inference or GPU worker is claimed.
