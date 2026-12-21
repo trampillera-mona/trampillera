@@ -106,6 +106,8 @@ test("WAN Fast export is withheld until watermark transcoding succeeds", () => {
   assert.match(wan, /async function watermarkVideo\(sourceUrl\)/);
   assert.match(wan, /TRAMPILLERA MEDIA/);
   assert.match(wan, /WATERMARK VERIFIED/);
+  assert.match(wan, /APPLY TRAMPILLERA MEDIA WATERMARK/);
+  assert.match(wan, /watermarkVideo\(videoUrl\)/);
   assert.match(wan, /DOWNLOAD WATERMARKED VIDEO/);
   assert.doesNotMatch(wan, /OPEN \/ SAVE GENERATED MP4/);
 });
