@@ -32,7 +32,7 @@
         <div class="mvd-prompt-tools"><button type="button" id="mvd-example">INSERT CINEMATIC EXAMPLE</button><span id="mvd-prompt-count">0 characters</span></div>
         <label class="mvd-label" for="mvd-negative">NEGATIVE PROMPT / EXCLUSIONS</label><textarea id="mvd-negative" rows="3" placeholder="Flicker, distorted anatomy, identity drift, unwanted text…"></textarea>
         <div class="mvd-field-grid">
-          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
+          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.1-fast">WAN 2.1 FAST · CAUSVID · 480P</option><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
           <label>DURATION<select id="mvd-duration"><option selected>5</option><option>6</option><option>8</option><option>10</option><option>15</option></select></label>
           <label>ASPECT RATIO<select id="mvd-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></label>
           <label>RESOLUTION<select id="mvd-resolution"><option selected>480p</option><option>720p</option><option>1080p</option></select></label>
@@ -149,6 +149,7 @@
     const labels={
       "local-2.5d":"▶ GENERATE VIDEO · LOCAL 2.5D",
       "wan-2.2-fast":"▶ GENERATE VIDEO · WAN 2.2 FAST",
+      "wan-2.1-fast":"▶ GENERATE VIDEO · WAN 2.1 FAST · I2V",
       "wan-2.2-ti2v-5b":"CREATE JOB · WAN 2.2 TI2V-5B",
       "ltx-video":"CREATE JOB · LTX-VIDEO",
       "framepack":"CREATE JOB · FRAMEPACK",
@@ -159,7 +160,10 @@
     action.dataset.engine=model;
     const local=model==="local-2.5d";
     const fast=model==="wan-2.2-fast";
-    $("mvd-wan-detail").textContent=fast
+    const wan21=model==="wan-2.1-fast";
+    $("mvd-wan-detail").textContent=wan21
+      ? "WAN 2.1 FAST SELECTED · MULTIMODALART ZERO GPU · API / TOKEN CHECK REQUIRED · I2V 480P"
+      : fast
       ? "WAN 2.2 FAST SELECTED · HOSTED GPU · CHECK SPACE API BEFORE GENERATION"
       : model==="wan-2.2-ti2v-5b"
         ? "WAN 2.2 TI2V-5B SELECTED · COMFYUI WORKER NOT CONNECTED · INFERENCE NOT VERIFIED"
@@ -194,7 +198,8 @@
   let localRenderRunning=false;
   $("mvd-generate-local").addEventListener("click",()=>{
     const selected=$("mvd-model").value;
-    if(selected==="wan-2.2-fast"){const wanButton=$("mvd-fast-generate");if(!wanButton){$("mvd-job-state").textContent="WAN ADAPTER NOT LOADED · NO GENERATION STARTED";return;}wanButton.click();return;}
+    if(selected==="wan-2.2-fast"){const wanButton=$("mvd-fast-generate");if(!wanButton){$("mvd-job-state").textContent="WAN 2.2 ADAPTER NOT LOADED · NO GENERATION STARTED";return;}wanButton.click();return;}
+    if(selected==="wan-2.1-fast"){const wan21Button=$("mvd-wan21-generate");if(!wan21Button){$("mvd-job-state").textContent="WAN 2.1 ADAPTER NOT LOADED · NO GENERATION STARTED";return;}wan21Button.click();return;}
     if(selected!=="local-2.5d"){latestJob=buildJob();if(!latestJob)return;$("mvd-download-job").disabled=false;$("mvd-job-state").textContent="MANIFEST CREATED · "+latestJob.jobId+" · "+selected.toUpperCase()+" · NOT DISPATCHED · NO WORKER CONNECTED";$("mvd-progress-title").textContent="JOB MANIFEST READY · NOT RENDERED";$("mvd-progress-detail").textContent="No model inference was started.";return;}
     if(localRenderRunning){window.dispatchEvent(new CustomEvent("magolamaq:local-render-cancel"));$("mvd-generate-local").textContent="CANCELLING…";return;}
     if($("mvd-mode").value!=="image-to-video"){ $("mvd-job-state").textContent="LOCAL ENGINE NEEDS AN IMAGE · TEXT-TO-VIDEO AI IS NOT CONNECTED"; return; }
