@@ -76,6 +76,7 @@
     window.scrollTo({top:0,behavior:"smooth"});
   }
   document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+  document.querySelector("[data-open-production-core]")?.addEventListener("click",()=>switchView("script"));
   document.querySelectorAll("[data-prod-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.prodTab)));
   function setTab(tab){document.querySelectorAll("[data-prod-tab]").forEach(b=>b.classList.toggle("active",b.dataset.prodTab===tab));document.querySelectorAll(".prod-panel").forEach(p=>p.classList.toggle("active",p.id==="prod-"+tab));$("prodTitle").textContent=({script:"Script & story",characters:"Character studio",locations:"Locations & environments",shots:"Shot list",board:"Production board"})[tab];}
   function card(item,kind){const title=kind==="script"?item.title:kind==="characters"?item.name:kind==="locations"?item.name:item.id+" · "+item.scene;const detail=kind==="script"?item.logline:kind==="characters"?[item.role,item.look,item.bio].filter(Boolean).join(" · "):kind==="locations"?[item.type,item.mood,item.desc].filter(Boolean).join(" · "):[item.size,item.move,item.lens,item.desc].filter(Boolean).join(" · ");return '<article class="prod-item"><div><b>'+esc(title)+'</b><p>'+esc(detail||"No description added.")+'</p><small>'+esc(item.date||"LOCAL RECORD")+'</small></div><button class="mini-btn" data-delete="'+kind+'" data-id="'+esc(item.id)+'">DELETE</button></article>';}
