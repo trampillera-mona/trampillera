@@ -17,6 +17,21 @@ function normalizeProductionData(value) {
   }
 }
 
+async function inTransaction(pool, operation) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await operation(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    try { await client.query("ROLLBACK"); } catch {}
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 function publicProject(row) {
   return {
     id: row.id,
@@ -31,7 +46,7 @@ function publicProject(row) {
 }
 
 export function createMagolamaqProjectsRouter({ express, pool, requireAdmin }) {
-  if (!express?.Router || !pool?.query || typeof requireAdmin !== "function") {
+  if (!express?.Router || !pool?.query || typeof pool?.connect !== "function" || typeof requireAdmin !== "function") {
     throw new TypeError("MAGOLAMAQ Project Core requires Express, PostgreSQL and the TRAMPILLERA admin session.");
   }
 
@@ -75,17 +90,21 @@ export function createMagolamaqProjectsRouter({ express, pool, requireAdmin }) {
     }
 
     const id = crypto.randomUUID();
-    const result = await pool.query(
-      `INSERT INTO magolamaq_projects(id,title,format,status,production_data,created_by)
-       VALUES($1,$2,$3,$4,$5::jsonb,$6)
-       RETURNING id,title,format,status,production_data,version,created_at,updated_at`,
-      [id, title, format, status, JSON.stringify(productionData), clean(req.session?.actor, 80) || "admin"]
-    );
-    await pool.query(
-      "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
-      ["MAGOLAMAQ_PROJECT_CREATED", "magolamaq_project", id, "title=" + title, clean(req.session?.actor, 80) || "admin"]
-    );
-    res.status(201).json({ item: publicProject(result.rows[0]) });
+    const actor = clean(req.session?.actor, 80) || "admin";
+    const row = await inTransaction(pool, async (client) => {
+      const result = await client.query(
+        `INSERT INTO magolamaq_projects(id,title,format,status,production_data,created_by)
+         VALUES($1,$2,$3,$4,$5::jsonb,$6)
+         RETURNING id,title,format,status,production_data,version,created_at,updated_at`,
+        [id, title, format, status, JSON.stringify(productionData), actor]
+      );
+      await client.query(
+        "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
+        ["MAGOLAMAQ_PROJECT_CREATED", "magolamaq_project", id, "title=" + title, actor]
+      );
+      return result.rows[0];
+    });
+    res.status(201).json({ item: publicProject(row) });
   }));
 
   router.get("/projects/:id", asyncRoute(async (req, res) => {
@@ -116,21 +135,31 @@ export function createMagolamaqProjectsRouter({ express, pool, requireAdmin }) {
       return res.status(400).json({ error: "No valid project changes were supplied." });
     }
 
-    const result = await pool.query(
-      `UPDATE magolamaq_projects SET
-         title=COALESCE($3,title),
-         format=COALESCE($4,format),
-         status=COALESCE($5,status),
-         production_data=COALESCE($6::jsonb,production_data),
-         version=version+1,
-         updated_at=NOW()
-       WHERE id=$1 AND version=$2
-       RETURNING id,title,format,status,production_data,version,created_at,updated_at`,
-      [req.params.id, expectedVersion, title ?? null, format ?? null, status ?? null,
-       productionData === undefined ? null : JSON.stringify(productionData)]
-    );
+    const actor = clean(req.session?.actor, 80) || "admin";
+    const updated = await inTransaction(pool, async (client) => {
+      const result = await client.query(
+        `UPDATE magolamaq_projects SET
+           title=COALESCE($3,title),
+           format=COALESCE($4,format),
+           status=COALESCE($5,status),
+           production_data=COALESCE($6::jsonb,production_data),
+           version=version+1,
+           updated_at=NOW()
+         WHERE id=$1 AND version=$2
+         RETURNING id,title,format,status,production_data,version,created_at,updated_at`,
+        [req.params.id, expectedVersion, title ?? null, format ?? null, status ?? null,
+         productionData === undefined ? null : JSON.stringify(productionData)]
+      );
+      if (!result.rowCount) return null;
+      await client.query(
+        "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
+        ["MAGOLAMAQ_PROJECT_UPDATED", "magolamaq_project", req.params.id,
+         "version=" + result.rows[0].version, actor]
+      );
+      return result.rows[0];
+    });
 
-    if (!result.rowCount) {
+    if (!updated) {
       const current = await pool.query("SELECT version FROM magolamaq_projects WHERE id=$1", [req.params.id]);
       if (!current.rowCount) return res.sendStatus(404);
       return res.status(409).json({
@@ -139,12 +168,7 @@ export function createMagolamaqProjectsRouter({ express, pool, requireAdmin }) {
       });
     }
 
-    await pool.query(
-      "INSERT INTO audit_events(action,entity_type,entity_key,details,actor) VALUES($1,$2,$3,$4,$5)",
-      ["MAGOLAMAQ_PROJECT_UPDATED", "magolamaq_project", req.params.id,
-       "version=" + result.rows[0].version, clean(req.session?.actor, 80) || "admin"]
-    );
-    res.json({ item: publicProject(result.rows[0]) });
+    res.json({ item: publicProject(updated) });
   }));
 
   return router;
