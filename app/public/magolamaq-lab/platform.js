@@ -97,7 +97,7 @@ $("addWorkflowStep").addEventListener("click",()=>{currentSteps.push($("workflow
 $("saveWorkflow").addEventListener("click",()=>{if(!currentSteps.length){$("workflowNote").textContent="Add at least one step before saving.";return;}workflows.unshift({name:currentName,steps:[...currentSteps],date:new Date().toLocaleDateString()});localStorage.setItem("magolamaq-workflows",JSON.stringify(workflows));$("workflowNote").textContent="Workflow saved locally. Execution remains unavailable until its tools are connected.";updateCounts();});
 $("mediaImport").addEventListener("click",()=>$("file").click());
 const originalLoad=window.loadMagolamaqMedia;
-$("file").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f||!f.type.startsWith("image/"))return;const url=URL.createObjectURL(f);mediaItems.unshift({name:f.name,url,size:f.size});renderMedia();updateCounts();});
+$("file").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f||!f.type.startsWith("image/"))return;const url=URL.createObjectURL(f);mediaItems.unshift({name:f.name,url,size:f.size,type:"image"});renderMedia();updateCounts();});
 function renderMedia(){$("mediaLibrary").innerHTML=mediaItems.length?mediaItems.map(m=>'<article class="library-item"><img src="'+m.url+'" alt=""><div>'+safe(m.name)+'<br>'+Math.round(m.size/1024)+' KB · SESSION ASSET</div></article>').join(""):'<div class="library-empty">No imported assets yet. Use IMPORT IMAGE or import from the Timeline Editor.</div>';}
 $("platformClock").textContent=new Date().toLocaleString();
 let libraryFilter="all",albums=JSON.parse(localStorage.getItem("magolamaq-albums")||"[]"),videoRecords=[],downloadRecords=[];
