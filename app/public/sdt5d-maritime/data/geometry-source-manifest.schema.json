@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trampillera.com/schemas/sdt5d/geometry-source-manifest-0.1.schema.json",
+  "title": "SDT5D Geometry Source Manifest",
+  "description": "Provenance and staged-validation contract for external CAD/IFC/STEP geometry sources. It does not certify geometric fitness or vessel registration.",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "manifestId",
+    "assetRegistryId",
+    "targetAssetId",
+    "sources",
+    "pipelinePolicy",
+    "provenance"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": "0.1.0"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assetRegistryId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetAssetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "format",
+          "sourceStatus",
+          "originalFileName",
+          "sha256",
+          "sourceUnits",
+          "sourceCoordinateFrameId",
+          "targetCoordinateFrameId",
+          "ingestionStages",
+          "provenance"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "STEP",
+              "IFC",
+              "IGES",
+              "OTHER"
+            ]
+          },
+          "sourceStatus": {
+            "enum": [
+              "not-provided",
+              "received",
+              "quarantined",
+              "accepted-for-processing",
+              "rejected"
+            ]
+          },
+          "originalFileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "mediaType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fileSizeBytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "sourceUnits": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceCoordinateFrameId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetCoordinateFrameId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ingestionStages": {
+            "type": "object",
+            "required": [
+              "fileIntegrity",
+              "parser",
+              "geometryReconstruction",
+              "geometryValidation",
+              "coordinateRegistration"
+            ],
+            "properties": {
+              "fileIntegrity": {
+                "$ref": "#/$defs/stage"
+              },
+              "parser": {
+                "$ref": "#/$defs/stage"
+              },
+              "geometryReconstruction": {
+                "$ref": "#/$defs/stage"
+              },
+              "geometryValidation": {
+                "$ref": "#/$defs/stage"
+              },
+              "coordinateRegistration": {
+                "$ref": "#/$defs/stage"
+              }
+            },
+            "additionalProperties": false
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "sourceSystem",
+              "receivedAt",
+              "receivedBy",
+              "sourceReference"
+            ],
+            "properties": {
+              "sourceSystem": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "receivedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "receivedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pipelinePolicy": {
+      "type": "object",
+      "required": [
+        "parserMustNotRegisterCoordinates",
+        "geometryValidationRequiresExplicitChecks",
+        "registrationRequiresApprovedTransform"
+      ],
+      "properties": {
+        "parserMustNotRegisterCoordinates": {
+          "const": true
+        },
+        "geometryValidationRequiresExplicitChecks": {
+          "const": true
+        },
+        "registrationRequiresApprovedTransform": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "recordStatus",
+        "createdBy",
+        "createdAt",
+        "dataClassification"
+      ],
+      "properties": {
+        "recordStatus": {
+          "enum": [
+            "synthetic-demo",
+            "provisional",
+            "source-backed",
+            "externally-verified"
+          ]
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dataClassification": {
+          "enum": [
+            "synthetic",
+            "unverified-source",
+            "controlled-source",
+            "externally-verified"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": [
+        "status",
+        "checkedAt",
+        "checkedBy",
+        "method",
+        "evidenceRef",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-started",
+            "blocked",
+            "passed",
+            "failed",
+            "not-applicable"
+          ]
+        },
+        "checkedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "checkedBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
