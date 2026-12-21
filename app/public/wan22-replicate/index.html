@@ -120,7 +120,7 @@ $("generate").addEventListener("click",async()=>{
   const started=await api("/api/replicate/wan22/predictions",{
    method:"POST",headers:{
     "Content-Type":sourceFile.type,
-    "X-Motion-Prompt":prompt,
+    "X-Motion-Prompt":btoa(Array.from(new TextEncoder().encode(prompt),byte=>String.fromCharCode(byte)).join("")),
     "X-Num-Frames":$("frames").value,
     "X-Resolution":$("resolution").value,
     "X-Aspect-Ratio":$("aspect").value
