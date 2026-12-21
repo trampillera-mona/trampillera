@@ -345,3 +345,16 @@ Decision: include Wan 2.2 Fun Control and LTX-2.5 I2V in the cinematic-generatio
 - Licence statements must be rechecked at procurement/release time and matched to the exact weights, API endpoint and intended commercial use.
 - Model versions, API prices, plan availability, hardware requirements and terms can change.
 - A strong segmentation mask is still only one input to a character animation workflow; hidden geometry, anatomy, rigging, motion and compositing remain separate problems.
+
+
+## 14. Repository CI result observed during this audit
+
+GitHub Actions run `50869451533` (workflow run #2090, push event for commit `91ffa9797382f4b7f4b92323dc4897576f33d579`) completed with **failure** in the repository-wide `Static checks and source preservation` step.
+
+The captured failing suite was `scripts/luximmo-platform-foundation.test.mjs`:
+- Eurostat adapter test expected a request for `geo=RS`, but the current adapter rejects RS with `EUROSTAT_GEO_NOT_ALLOWED` because RS is absent from its allowlist.
+- OSM adapter test mock provides `json()` only, while the implementation reads `response.text()`; the test then falls through the configured Overpass endpoints and reports `response.text is not a function`.
+
+Observed result in that test file: 16 tests, 14 passed, 2 failed. This is a repository-wide LUXIMMO test failure, not evidence of a MAGOLAMAQ-specific failure. It nevertheless blocks the overall CI workflow and should be resolved in a separate scoped change after confirming the intended Eurostat geography policy and updating the OSM test fixture to match the Fetch Response contract.
+
+The CI run stopped before later Compose/build/PostgreSQL integration steps, so those stages were skipped. Do not describe the full repository verification as passed.
