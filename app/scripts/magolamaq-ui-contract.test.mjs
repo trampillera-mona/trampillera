@@ -72,6 +72,16 @@ test("local render controls never label the browser renderer as neural inference
   assert.match(desk, /mvd-download-job/);
 });
 
+test("primary Generate Video action follows the selected model", () => {
+  const desk = sources["video-desk.js"];
+  assert.match(desk, /value="local-2\.5d"/);
+  assert.match(desk, /value="wan-2\.2-fast"/);
+  assert.match(desk, /mvd-model"\)\.addEventListener\("change", updateMode\)/);
+  assert.match(desk, /selected==="wan-2\.2-fast".*wanButton\.click\(\)/s);
+  assert.match(desk, /selected!=="local-2\.5d"/);
+  assert.match(sources["wan-fast.js"], /#mvd-fast-generate\{display:none\}/);
+});
+
 test("Camera and Stereo inspector tabs switch their own control panes", () => {
   const page = read("index.html");
   const app = sources["app.js"];
