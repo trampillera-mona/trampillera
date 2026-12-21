@@ -46,7 +46,7 @@ export function createReplicateWan22Router(express) {
     if (!token) return res.status(503).json({ error: "REPLICATE_NOT_CONFIGURED · Add REPLICATE_API_TOKEN in Render Environment." });
     const image = req.body;
     const mime = req.get("content-type")?.split(";")[0]?.trim().toLowerCase();
-    const prompt = String(req.get("x-motion-prompt") || "").trim().slice(0, 1800);
+    let prompt = "";\n    try { prompt = Buffer.from(String(req.get("x-motion-prompt") || ""), "base64").toString("utf8").trim().slice(0, 1800); }\n    catch { return res.status(400).json({ error: "Invalid motion prompt encoding." }); }
     const frames = Number(req.get("x-num-frames") || 81);
     const resolution = req.get("x-resolution") === "720p" ? "720p" : "480p";
     const aspect = ["16:9", "9:16"].includes(req.get("x-aspect-ratio")) ? req.get("x-aspect-ratio") : "16:9";
