@@ -12,7 +12,7 @@
       scripts: Array.isArray(base.scripts) ? base.scripts : [],
       characters: Array.isArray(base.characters) ? base.characters : [],
       locations: Array.isArray(base.locations) ? base.locations : [],
-      shots: Array.isArray(base.shots) ? base.shots : [],
+      shots: Array.isArray(base.shots) ? base.shots.map((shot, index) => ({ ...shot, recordId: shot.recordId || ("legacy-" + index + "-" + String(shot.id || "shot")) })) : [],
       checks: base.checks && typeof base.checks === "object" ? base.checks : {}
     };
   };
@@ -84,19 +84,19 @@
     $("scriptList").innerHTML=db.scripts.length?db.scripts.map(x=>card(x,"script")).join(""):'<div class="prod-empty">No story documents saved.</div>';
     $("characterList").innerHTML=db.characters.length?db.characters.map(x=>card(x,"characters")).join(""):'<div class="prod-empty">No characters registered.</div>';
     $("locationList").innerHTML=db.locations.length?db.locations.map(x=>card(x,"locations")).join(""):'<div class="prod-empty">No locations registered.</div>';
-    $("shotList").innerHTML=db.shots.length?'<table><thead><tr><th>SCENE / ID</th><th>SHOT</th><th>CAMERA</th><th>DESCRIPTION</th><th></th></tr></thead><tbody>'+db.shots.map(x=>'<tr><td>'+esc(x.scene)+'<br><b>'+esc(x.id)+'</b></td><td>'+esc(x.size)+'</td><td>'+esc(x.move)+'<br>'+esc(x.lens)+'</td><td>'+esc(x.desc)+'</td><td><button class="mini-btn" data-delete="shots" data-id="'+esc(x.id)+'">×</button></td></tr>').join("")+'</tbody></table>':'<div class="prod-empty">No shots in the list yet.</div>';
+    $("shotList").innerHTML=db.shots.length?'<table><thead><tr><th>SCENE / ID</th><th>SHOT</th><th>CAMERA</th><th>DESCRIPTION</th><th></th></tr></thead><tbody>'+db.shots.map(x=>'<tr><td>'+esc(x.scene)+'<br><b>'+esc(x.id)+'</b></td><td>'+esc(x.size)+'</td><td>'+esc(x.move)+'<br>'+esc(x.lens)+'</td><td>'+esc(x.desc)+'</td><td><button class="mini-btn" data-delete="shots" data-id="'+esc(x.recordId||x.id)+'">×</button></td></tr>').join("")+'</tbody></table>':'<div class="prod-empty">No shots in the list yet.</div>';
     $("prodMetrics").innerHTML=[["STORY DOCS",db.scripts.length],["CHARACTERS",db.characters.length],["LOCATIONS",db.locations.length],["SHOT RECORDS",db.shots.length]].map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join("");
     document.querySelectorAll("[data-check]").forEach(c=>c.checked=!!(db.checks||{})[c.dataset.check]);
     const total=db.scripts.length+db.characters.length+db.locations.length+db.shots.length;
     $("platformClock").textContent="PRODUCTION DESK · "+total+" RECORDS";
   }
-  const bind=(form,fields,target,make)=>$(form).addEventListener("submit",e=>{e.preventDefault();const v={};fields.forEach(id=>v[id]=$(id).value.trim());v.date=new Date().toLocaleDateString();v.id=make?make(v):Date.now().toString(36);db[target].unshift(v);$(form).reset();save();});
+  const bind=(form,fields,target,make)=>$(form).addEventListener("submit",e=>{e.preventDefault();const v={};fields.forEach(id=>v[id]=$(id).value.trim());v.date=new Date().toLocaleDateString();v.id=make?make(v):Date.now().toString(36);if(target==="shots")v.recordId=window.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);db[target].unshift(v);$(form).reset();save();});
   bind("scriptForm",["title","format","logline","body"],"scripts");
   bind("characterForm",["name","role","look","bio","continuity"],"characters");
   bind("locationForm",["name","type","mood","desc","rules"],"locations");
   bind("shotForm",["scene","id","size","move","lens","desc","audio"],"shots",v=>v.id||Date.now().toString(36));
-  desk.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const key=b.dataset.delete;db[key]=db[key].filter(x=>x.id!==b.dataset.id);save();});
-  desk.addEventListener("change",e=>{if(e.target.matches("[data-check]")){db.checks=db.checks||{};db.checks[e.target.dataset.check]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(db));}});
+  desk.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const key=b.dataset.delete;db[key]=db[key].filter(x=>(key==="shots"?(x.recordId||x.id):x.id)!==b.dataset.id);save();});
+  desk.addEventListener("change",e=>{if(e.target.matches("[data-check]")){db.checks=db.checks||{};db.checks[e.target.dataset.check]=e.target.checked;save();}});
   async function cloudRequest(path, options = {}) {
     const response = await fetch("/api/magolamaq" + path, {
       credentials: "same-origin",
