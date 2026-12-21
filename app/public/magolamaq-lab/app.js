@@ -13,6 +13,18 @@ function updateTime(){const fps=24,totalFrames=Math.round((state.phase/(Math.PI*
 function loop(now){if(!state.playing||state.exporting)return;const dt=now-(state.last||now);state.last=now;state.phase=(state.phase+dt*.0022*state.speed)%(Math.PI*2);render();$("fps").textContent=dt?"~"+Math.min(60,Math.round(1000/dt))+" FPS":"— FPS";state.raf=requestAnimationFrame(loop);}
 function play(on){state.playing=on;if(!on){cancelAnimationFrame(state.raf);state.raf=0;}$("pause").textContent=on?"Ⅱ":"▶";$("monitorState").textContent=on?"PLAYING":"PAUSED";if(on){state.last=performance.now();if(!state.raf)state.raf=requestAnimationFrame(loop);}else{cancelAnimationFrame(state.raf);state.raf=0;render();}}
 function setMode(m){state.mode=m;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));render();}
+document.querySelectorAll("[data-inspector-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+  const selected=tab.dataset.inspectorTab;
+  document.querySelectorAll("[data-inspector-tab]").forEach(item=>{
+    const active=item===tab;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-selected",active?"true":"false");
+  });
+  document.querySelectorAll("[data-inspector-pane]").forEach(pane=>{
+    pane.hidden=pane.dataset.inspectorPane!==selected;
+  });
+  log("Inspector panel: "+selected.toUpperCase());
+}));
 function load(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)){log("Unsupported image. Use JPG, PNG or WebP.");return;}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{state.image=img;state.name=file.name.slice(0,28);$("projectName").textContent=state.name.toUpperCase();$("projectState").textContent="IMAGE IMPORTED · LOCAL";$("demoAsset").classList.remove("selected");$("importAsset").classList.add("selected");build();render();URL.revokeObjectURL(url);log("Image imported: "+file.name+" · "+img.naturalWidth+"×"+img.naturalHeight);};img.onerror=()=>{URL.revokeObjectURL(url);log("Image decode failed.");};img.src=url;}
 function audioStart(style,volume){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio API is unavailable.");const ac=new AC(),dest=ac.createMediaStreamDestination(),gain=ac.createGain();gain.gain.value=Math.max(0,Math.min(1,volume/100))*.23;gain.connect(dest);gain.connect(ac.destination);const nodes=[],freqs=style==="pulse"?[55,82.41,110]:style==="drone"?[36.71,55,73.42]:[110,164.81,220];freqs.forEach((f,i)=>{const osc=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter(),pan=ac.createStereoPanner();pan.pan.value=[-.65,0,.65][i];osc.type=i===0?"sine":"triangle";osc.frequency.value=f;g.gain.value=i===0?.42:.16;filter.type="lowpass";filter.frequency.value=style==="pulse"?700:420;osc.connect(filter);filter.connect(g);g.connect(pan);pan.connect(gain);osc.start();nodes.push(osc,g,filter,pan);});if(style==="pulse"){const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=2;lg.gain.value=.09;lfo.connect(lg);lg.connect(gain.gain);lfo.start();nodes.push(lfo,lg);}return{ac,dest,nodes,gain,stop(){nodes.forEach(n=>{try{if(n.stop)n.stop();}catch{}});ac.close();}};}
 function stopAudioPreview(){if(state.previewAudio){state.previewAudio.stop();state.previewAudio=null;}$("audioPlay").textContent="▶";$("audioStatus").textContent="SYNTH READY";$("audioAsset").textContent="READY";}
