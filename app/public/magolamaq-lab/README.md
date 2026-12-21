@@ -63,3 +63,14 @@ The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUD
 - Project data is stored in PostgreSQL; browser-local copies remain as a convenience and are not treated as proof of a successful cloud save.
 - Media binaries, AI model execution, job queues, rendering workers and cross-user collaboration are not part of this milestone.
 - The API writes project create/update audit events to the existing audit log.
+
+
+## MAGOLAMAQ Model Center v1.0
+- Adds a dedicated Video Model Center to the existing Generative Models workspace.
+- Initial backend profiles: Wan 2.2, LTX-Video, FramePack, HunyuanVideo 1.5 and CogVideoX.
+- Worker base URL and fallback preference are saved in this browser only.
+- The endpoint check requests `/health`; a successful response confirms endpoint reachability only, not model loading or inference.
+- Creates and exports a portable `magolamaq.video-job/v1` JSON manifest with prompt, model profile, duration, aspect ratio, resolution, FPS, seed and dispatch state.
+- The exported manifest is not an executable ComfyUI workflow. A worker adapter and real model runtime are still required.
+- No model weights, GPU worker, provider API, server-side queue or AI video rendering are installed or claimed by this milestone.
+- Existing browser-local Timeline Editor, Media Library, Production Desk and Project Core are preserved.
