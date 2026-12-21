@@ -96,6 +96,7 @@
 
     $("mvd-fast-generate").addEventListener("click",async()=>{
       if(busy)return;
+      if(!connected){status($("mvd-fast-detail"),"CHECK WAN SPACE API BEFORE GENERATION.","error");return;}
       const file=desk.querySelector("#mvd-file")?.files?.[0];
       const prompt=desk.querySelector("#mvd-prompt")?.value?.trim()||"";
       const mode=desk.querySelector("#mvd-mode")?.value;
