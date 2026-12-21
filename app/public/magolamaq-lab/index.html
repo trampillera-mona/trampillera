@@ -116,15 +116,18 @@
  <aside class="window inspector-window">
   <div class="windowbar"><div><i></i><i></i><i></i><b>04 / SCENE INSPECTOR</b></div><span>PROPERTIES</span></div>
   <div class="windowbody">
-   <div class="inspector-tabs"><button class="active">CAMERA</button><button id="stereoTab">STEREO</button></div>
-   <label>Camera trajectory<select id="trajectory"><option value="orbit">Orbit 3D</option><option value="dolly">Dolly zoom</option><option value="pendulum">Pendulum / pan</option><option value="breath">Ambient breath</option></select></label>
-   <label>Motion amplitude <b id="ampVal">65%</b><input id="amplitude" type="range" min="10" max="100" value="65"></label>
-   <label>Motion speed <b id="speedVal">1.0×</b><input id="speed" type="range" min=".25" max="2.5" step=".25" value="1"></label>
-   <div class="inspector-divider"></div>
-   <div class="section-kicker">DEPTH & PARALLAX</div>
-   <label>Parallax strength <b id="parallaxVal">12 px</b><input id="parallax" type="range" min="0" max="28" value="12"></label>
-   <label>Focus plane <b id="focusVal">0</b><input id="focus" type="range" min="-10" max="10" value="0"></label>
-   <label>Render quality <b id="scaleVal">75%</b><input id="scale" type="range" min=".5" max="1" step=".25" value=".75"></label>
+   <div class="inspector-tabs"><button class="active" id="cameraTab" type="button" data-inspector-tab="camera" aria-selected="true">CAMERA</button><button id="stereoTab" type="button" data-inspector-tab="stereo" aria-selected="false">STEREO</button></div>
+   <div data-inspector-pane="camera">
+    <label>Camera trajectory<select id="trajectory"><option value="orbit">Orbit 3D</option><option value="dolly">Dolly zoom</option><option value="pendulum">Pendulum / pan</option><option value="breath">Ambient breath</option></select></label>
+    <label>Motion amplitude <b id="ampVal">65%</b><input id="amplitude" type="range" min="10" max="100" value="65"></label>
+    <label>Motion speed <b id="speedVal">1.0×</b><input id="speed" type="range" min=".25" max="2.5" step=".25" value="1"></label>
+   </div>
+   <div data-inspector-pane="stereo" hidden>
+    <div class="section-kicker">DEPTH & PARALLAX</div>
+    <label>Parallax strength <b id="parallaxVal">12 px</b><input id="parallax" type="range" min="0" max="28" value="12"></label>
+    <label>Focus plane <b id="focusVal">0</b><input id="focus" type="range" min="-10" max="10" value="0"></label>
+    <label>Render quality <b id="scaleVal">75%</b><input id="scale" type="range" min=".5" max="1" step=".25" value=".75"></label>
+   </div>
    <button class="wide primary" id="rebuild">REBUILD DEPTH & FRAME ↗</button>
    <div class="inspector-divider"></div><div class="section-kicker">ENGINE STATUS</div>
    <div class="statrow"><span>Depth pass</span><b id="depthMs">—</b></div><div class="statrow"><span>Frame render</span><b id="renderMs">—</b></div><div class="statrow"><span>Active mode</span><b id="metricMode">Anaglyph</b></div>
@@ -156,6 +159,6 @@
 </div></section>
 </div></div><footer><span>MAGOLAMAQ STUDIO · EXPERIMENTAL LOCAL PRODUCTION WORKSPACE</span><span>NO AI / GPU RENDERING CLAIM · BROWSER-LOCAL ENGINE</span></footer>
 </main>
-<script type="module" src="./app.js?v=20261221-670d285"></script>
-<script type="module" src="./platform.js"></script><script defer src="./production.js"></script><script defer src="./model-center.js"></script><script defer src="./video-desk.js?v=20261221-670d285"></script><script type="module" src="./wan-fast.js?v=20261221-wanfast01"></script><script defer src="./character-rig.js?v=20261221-rig01"></script><script defer src="./puppet-composer.js?v=20261221-puppet01"></script><script defer src="./character-extraction.js?v=20261221-extract01"></script>
+<script type="module" src="./app.js?v=20261221-uiqa01"></script>
+<script type="module" src="./platform.js"></script><script defer src="./production.js"></script><script defer src="./model-center.js?v=20261221-mc02"></script><script defer src="./video-desk.js?v=20261221-670d285"></script><script type="module" src="./wan-fast.js?v=20261221-wanfast02"></script><script defer src="./character-rig.js?v=20261221-rig01"></script><script defer src="./puppet-composer.js?v=20261221-puppet01"></script><script defer src="./character-extraction.js?v=20261221-extract01"></script>
 </body></html>
