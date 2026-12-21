@@ -38,6 +38,10 @@ This directory is the canonical technical documentation index for the TRAMPILLER
 - [JARVISER Core Intelligence, Parsing & Evidence Pipeline v0.1](JARVISER_CORE_INTELLIGENCE_PIPELINE_v0.1.md)
 - [Language & Voice Implementation Audit v1.0](i18n-voice/TRAMPILLERA_LANGUAGE_VOICE_IMPLEMENTATION_AUDIT_v1.0.md)
 
+## Creative production architecture
+
+- [MAGOLAMAQ STUDIO — Master Architecture & Production Specification v1.0](MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md)
+
 ## Domain architecture
 
 - [Identity & Duties Foundation Specification v0.1](identity/TRAMPILLERA_IDENTITY_AND_DUTIES_FOUNDATION_v0.1.md)
