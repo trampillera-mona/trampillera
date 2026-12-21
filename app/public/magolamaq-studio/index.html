@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="MAGOLAMAQ Studio — cinematic production workspace by TRAMPILLERA.">
+  <title>MAGOLAMAQ Studio — Film & Digital Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="./" aria-label="MAGOLAMAQ Studio home">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span><b>MAGOLAMAQ</b><small>FILM STUDIO</small></span>
+    </a>
+    <div class="workspace-switch"><span class="workspace-avatar">T</span><span><b>TRAMPILLERA</b><small>Production workspace</small></span><span class="chevron">⌄</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="create"><span class="nav-icon">✳</span> Create <kbd>1</kbd></button>
+      <button class="nav-item" data-view="projects"><span class="nav-icon">▦</span> My projects <kbd>2</kbd></button>
+      <button class="nav-item" data-view="storyboard"><span class="nav-icon">▤</span> Storyboard</button>
+      <button class="nav-item" data-view="worlds"><span class="nav-icon">◈</span> Digital worlds</button>
+    </nav>
+    <div class="nav-label tools-label">PRODUCTION TOOLS</div>
+    <nav class="main-nav">
+      <a class="nav-item" href="../magolamaq-lab/"><span class="nav-icon">◉</span> Cinema engine <span class="external">↗</span></a>
+      <button class="nav-item" data-view="sound"><span class="nav-icon">♫</span> Sound & stereo</button>
+      <button class="nav-item" data-view="camera"><span class="nav-icon">◎</span> Virtual camera</button>
+      <button class="nav-item" data-view="post"><span class="nav-icon">▥</span> Post-production</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="engine-status"><span class="status-dot"></span><span><b>LOCAL ENGINE</b><small>Browser prototype · available</small></span></div>
+      <div class="profile"><div class="profile-avatar">M</div><span><b>Studio operator</b><small>TRAMPILLERA</small></span><span class="more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="crumb"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><span>Studio</span><span class="slash">/</span><b id="crumbCurrent">Create</b></div>
+      <div class="top-actions"><span class="plan-label"><span class="status-dot"></span> EXPERIMENTAL WORKSPACE</span><button class="icon-btn" id="helpBtn" title="About this prototype">?</button><div class="top-avatar">M</div></div>
+    </header>
+
+    <section class="view active-view" id="view-create">
+      <div class="welcome-row">
+        <div><div class="eyebrow">THE CREATIVE PRODUCTION ENVIRONMENT</div><h1>Make something<br><em>extraordinary.</em></h1><p class="intro">From a first idea to a cinematic world. Shape the story, direct the scene and bring every element together.</p></div>
+        <div class="welcome-meta"><span class="meta-kicker">STUDIO SESSION</span><b id="sessionDate">—</b><small>Independent creative workspace</small></div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-art">
+          <div class="hero-image"></div><div class="hero-vignette"></div>
+          <div class="hero-topline"><span class="tag-live"><i></i> DIRECTOR'S DESK</span><span class="mono">MAGOLAMAQ / 001</span></div>
+          <div class="hero-copy"><span class="hero-kicker">YOUR NEXT PRODUCTION STARTS HERE</span><h2>Every world begins<br>with a <i>vision.</i></h2><p>Build a scene. Explore a look. Find the frame that tells your story.</p><button class="light-button" id="startProject">＋ Start a project <span>→</span></button></div>
+          <div class="hero-foot"><span>01 — CREATIVE DEVELOPMENT</span><span>IMAGE · MOTION · SOUND · WORLD</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR WORKFLOW</span><h2>What are we creating today?</h2></div><span class="section-note">SELECT A STARTING POINT</span></div>
+      <div class="workflow-grid">
+        <button class="workflow-card featured" data-view="storyboard"><span class="workflow-art art-story"><i class="frame f1"></i><i class="frame f2"></i><i class="frame f3"></i></span><span class="workflow-meta"><b>Film & storyboard</b><small>Shape a story, sequence and scenes.</small><span class="workflow-arrow">↗</span></span></button>
+        <button class="workflow-card" data-view="worlds"><span class="workflow-art art-world"><span class="planet"></span><span class="horizon"></span></span><span class="workflow-meta"><b>Digital worlds</b><small>Explore places, spaces and atmosphere.</small><span class="workflow-arrow">↗</span></span></button>
+        <button class="workflow-card" data-view="camera"><span class="workflow-art art-camera"><span class="camera-ring"></span><span class="camera-cross">＋</span></span><span class="workflow-meta"><b>Camera & motion</b><small>Compose a shot and its movement.</small><span class="workflow-arrow">↗</span></span></button>
+        <button class="workflow-card" data-view="sound"><span class="workflow-art art-sound"><span class="wave"></span><span class="wave"></span><span class="wave"></span></span><span class="workflow-meta"><b>Sound & stereo</b><small>Build the sonic identity of a scene.</small><span class="workflow-arrow">↗</span></span></button>
+      </div>
+
+      <div class="section-heading recent-heading"><div><span class="eyebrow">YOUR CREATIVE SPACE</span><h2>Recent projects</h2></div><button class="text-link" data-view="projects">View all projects ↗</button></div>
+      <div class="project-grid" id="recentProjects"><div class="empty-project"><span>✳</span><b>Your next film lives here.</b><small>Create a project to start building your production.</small></div></div>
+      <footer class="page-footer"><span>MAGOLAMAQ STUDIO <b>·</b> A TRAMPILLERA CREATIVE TECHNOLOGY PROJECT</span><span>CONCEPT / PROTOTYPE — NOT AN AI VIDEO GENERATOR</span></footer>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="page-title"><div><span class="eyebrow">PRODUCTION LIBRARY</span><h1>My projects</h1><p>Keep your ideas, scenes and production notes in one place.</p></div><button class="dark-button" id="newProject">＋ New project</button></div>
+      <div class="library-toolbar"><span id="projectCount">0 PROJECTS</span><span>LOCAL SESSION STORAGE</span></div>
+      <div class="project-grid library-grid" id="allProjects"></div>
+    </section>
+
+    <section class="view" id="view-storyboard">
+      <div class="page-title"><div><span class="eyebrow">PRE-PRODUCTION</span><h1>Storyboard</h1><p>Turn an idea into a sequence of visual moments.</p></div><button class="dark-button" id="addShot">＋ Add shot</button></div>
+      <div class="story-layout"><div class="story-main"><div class="story-toolbar"><span>SEQUENCE / <b id="shotCount">03 SHOTS</b></span><span>SHOT LIST</span></div><div class="shot-list" id="shotList"></div></div><aside class="inspector"><span class="eyebrow">DIRECTOR'S NOTES</span><h3>Build the sequence</h3><p>Each shot is a planning card. Add a visual description, camera intention and duration before moving into the rendering engine.</p><div class="inspector-note"><b>PRODUCTION NOTE</b><span>Storyboard cards are planning data, not generated video frames.</span></div><a class="outline-link" href="../magolamaq-lab/">Open Cinema Engine ↗</a></aside></div>
+    </section>
+
+    <section class="view" id="view-worlds">
+      <div class="page-title"><div><span class="eyebrow">ENVIRONMENT DESIGN</span><h1>Digital worlds</h1><p>Define the visual language of a place before the camera rolls.</p></div><span class="coming-label">WORLD BUILDER · CONCEPT</span></div>
+      <div class="world-feature"><div class="world-visual"></div><div class="world-caption"><span class="eyebrow">WORLD STUDY / 001</span><h2>Places with a pulse.</h2><p>Architecture, landscape, light, weather and atmosphere. The world builder is a planned workspace; scene references and descriptive notes can be developed here before connecting a 3D or AI environment engine.</p><button class="dark-button" data-view="storyboard">Plan a scene →</button></div></div>
+    </section>
+
+    <section class="view" id="view-camera">
+      <div class="page-title"><div><span class="eyebrow">CINEMATOGRAPHY</span><h1>Virtual camera</h1><p>Think like a cinematographer. Plan the frame before rendering.</p></div><span class="coming-label">CAMERA DESIGN · PROTOTYPE</span></div>
+      <div class="camera-workspace"><div class="camera-preview"><div class="camera-scene"><span class="safe-frame"></span><span class="crosshair">＋</span><span class="camera-label">VIEWFINDER / 16:9</span></div></div><div class="camera-controls"><span class="eyebrow">SHOT SETUP</span><label>Shot size<select id="shotSize"><option>Wide establishing</option><option>Medium shot</option><option>Close-up</option><option>Extreme close-up</option></select></label><label>Camera movement<select id="cameraMove"><option>Slow dolly in</option><option>Pan left / right</option><option>Orbit</option><option>Static locked frame</option><option>Handheld drift</option></select></label><label>Lens character<select id="lens"><option>35 mm · cinematic natural</option><option>24 mm · wide perspective</option><option>50 mm · neutral portrait</option><option>85 mm · compressed portrait</option></select></label><label>Frame rate<select><option>24 fps · cinema</option><option>30 fps</option><option>60 fps · slow motion source</option></select></label><button class="dark-button" id="saveCamera">Save camera notes</button><p class="fine-print">Camera settings are saved as project notes. A true 3D virtual camera is not yet connected.</p></div></div>
+    </section>
+
+    <section class="view" id="view-sound">
+      <div class="page-title"><div><span class="eyebrow">AUDIO DIRECTION</span><h1>Sound & stereo</h1><p>Give the scene a sonic identity, from atmosphere to spatial movement.</p></div><span class="coming-label">WEB AUDIO · LOCAL ENGINE</span></div>
+      <div class="sound-feature"><div class="sound-art"><div class="sound-orb"></div><div class="sound-lines"></div><span>STEREO / SOUND SPACE</span></div><div class="sound-info"><h2>Sound is part of the story.</h2><p>The current Cinema Engine can synthesize a simple original stereo sound bed in the browser and include it in a supported audiovisual export.</p><div class="sound-facts"><span><b>01</b> Procedural tones</span><span><b>02</b> Stereo panning</span><span><b>03</b> WebM / browser export</span></div><a class="dark-button inline-button" href="../magolamaq-lab/">Open Sound & Cinema Engine ↗</a></div></div>
+    </section>
+
+    <section class="view" id="view-post">
+      <div class="page-title"><div><span class="eyebrow">FINISHING & DELIVERY</span><h1>Post-production</h1><p>Review the output, prepare a delivery and keep the production record.</p></div><span class="coming-label">WORKFLOW · PLANNED</span></div>
+      <div class="post-grid"><div><span class="post-number">01</span><h3>Review</h3><p>Check the picture, sound, duration and export format in the Cinema Engine.</p></div><div><span class="post-number">02</span><h3>Refine</h3><p>Plan edits, transitions and colour direction. A dedicated timeline editor is not connected yet.</p></div><div><span class="post-number">03</span><h3>Deliver</h3><p>Export a browser-supported audiovisual file and retain the production notes.</p></div></div><a class="dark-button inline-button" href="../magolamaq-lab/">Go to current export engine ↗</a>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</div>
+<dialog id="projectDialog" class="project-dialog"><form method="dialog" id="projectForm"><button class="dialog-close" aria-label="Close">×</button><span class="eyebrow">NEW PRODUCTION</span><h2>Give your idea a name.</h2><p>Start with a title. You can develop the creative brief and storyboard next.</p><label>PROJECT TITLE<input id="projectTitle" maxlength="70" placeholder="e.g. The Last Light of Melaka" required></label><label>FORMAT<select id="projectFormat"><option>Short film</option><option>Feature film</option><option>Digital world</option><option>Commercial</option><option>Music video</option><option>Visual experiment</option></select></label><div class="dialog-actions"><button class="cancel-button" value="cancel">Cancel</button><button class="dark-button" id="createProject" value="default">Create project →</button></div></form></dialog>
+<dialog id="aboutDialog" class="project-dialog about-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><span class="eyebrow">ABOUT THE STUDIO</span><h2>A creative front-end.<br><i>An honest engine.</i></h2><p>MAGOLAMAQ Studio is a production workspace prototype. It organizes project ideas, storyboard cards and camera notes. Its current connected renderer is the separate browser-based Cinema & Stereo Engine.</p><p>AI image generation, AI video generation, 3D rendering and a full editing timeline are not yet connected. The interface does not claim otherwise.</p><button class="dark-button">Understood</button></form></dialog>
+<script src="./studio.js"></script>
+</body>
+</html>
