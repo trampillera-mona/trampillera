@@ -2546,7 +2546,12 @@ app.use("/api/raven-eye/tracking", createRavenEyeTrackingRouter());
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
-app.get(["/wan22-fast","/wan22-fast/","/wan22-fast/index.html"],(_req,res,next)=>{\n  res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");\n  res.sendFile(path.join(PUBLIC_DIR,"wan22-fast","index.html"),err=>{if(err)next(err);});\n});\n\napp.use((req,res)=>res.status(404).json({error:"Route not found."}));
+app.get(["/wan22-fast","/wan22-fast/","/wan22-fast/index.html"],(_req,res,next)=>{
+  res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.sendFile(path.join(PUBLIC_DIR,"wan22-fast","index.html"),err=>{if(err)next(err);});
+});
+
+app.use((req,res)=>res.status(404).json({error:"Route not found."}));
 app.use((err,_req,res,_next)=>{
   console.error(JSON.stringify({level:"error",message:err.message,stack:NODE_ENV==="development"?err.stack:undefined}));
   res.status(500).json({error:NODE_ENV==="development"?err.message:"Internal server error."});
