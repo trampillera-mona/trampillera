@@ -31,7 +31,7 @@ main{max-width:1100px;margin:auto;padding:22px 16px 48px}.eyebrow{font:11px ui-m
   </section>
 
   <section class="panel">
-    <div class="row spread"><h2>02 / SOURCE IMAGE</h2><span class="status" id="imageStatus">NO IMAGE</span></div>
+    <div class="row spread"><h2>02 / SOURCE IMAGE</h2><span class="status" id="imageStatus">HTML REVISION · JS TEST PENDING</span></div>
     <div class="row">
       <input id="imageFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp">
       <button class="primary" id="run" disabled>ВЫДЕЛИТЬ ПЕРЕДНИЙ ПЛАН</button>
@@ -68,6 +68,18 @@ main{max-width:1100px;margin:auto;padding:22px 16px 48px}.eyebrow{font:11px ui-m
 </main>
 <script>
 (() => {
+  const bootStatus=document.getElementById('imageStatus');
+  if(bootStatus)bootStatus.textContent='JS BOOT OK · INITIALIZING';
+  window.addEventListener('error',e=>{
+    if(bootStatus)bootStatus.textContent='JS ERROR · '+(e.message||'UNKNOWN');
+    const rs=document.getElementById('runStatus');
+    if(rs)rs.textContent='SCRIPT ERROR · '+(e.message||'UNKNOWN');
+  });
+  window.addEventListener('unhandledrejection',e=>{
+    if(bootStatus)bootStatus.textContent='JS PROMISE ERROR';
+    const rs=document.getElementById('runStatus');
+    if(rs)rs.textContent='PROMISE ERROR · '+(e.reason&&e.reason.message||String(e.reason||'UNKNOWN'));
+  });
   const $ = id => document.getElementById(id);
   const MODEL_URL = 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx';
   const DB_NAME = 'magolamaq-local-models-v1';
