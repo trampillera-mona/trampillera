@@ -40,6 +40,7 @@ import { createRavenEyeTrackingRouter } from "./raven-eye-tracking.js";
 import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
 import { createNyamAuthRouter } from "./nyam-auth.js";
 import { createMagolamaqProjectsRouter } from "./magolamaq-projects.js";
+import { createReplicateWan22Router } from "./replicate-wan22.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
