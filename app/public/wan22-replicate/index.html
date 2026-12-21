@@ -130,15 +130,16 @@ $("generate").addEventListener("click",async()=>{
   say("Prediction created · "+started.id+". Waiting for WAN 2.2…");
   await waitForPrediction(started.id);
   const videoUrl="/api/replicate/wan22/predictions/"+encodeURIComponent(started.id)+"/video";
-  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=videoUrl;
-  const download=document.createElement("a");download.className="download";download.href=videoUrl+"?download=1";download.textContent="DOWNLOAD GENERATED VIDEO";
+  say("Prediction succeeded. Retrieving and validating the actual video file…");
+  const response=await fetch(videoUrl);
+  if(!response.ok)throw new Error("Video retrieval failed · HTTP "+response.status);
+  const blob=await response.blob();
+  if(!blob.size||!blob.type.startsWith("video/"))throw new Error("Replicate prediction completed, but the returned file is empty or is not a video.");
+  const localUrl=URL.createObjectURL(blob);
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=localUrl;
+  const download=document.createElement("a");download.className="download";download.href=localUrl;download.download="TRAMPILLERA-MEDIA-WAN22-REPLICATE.mp4";download.textContent="DOWNLOAD GENERATED VIDEO";
   $("result").replaceChildren(video,download);
-  video.addEventListener("loadedmetadata",()=>say("VIDEO RECEIVED · "+(Number.isFinite(video.duration)?video.duration.toFixed(1)+" seconds":"ready")+". Review and download it below."),{once:true});
-  video.addEventListener("error",()=>say("PREDICTION SUCCEEDED · but the video stream could not be verified in this browser."),{once:true});
-  say("Prediction succeeded. Verifying the generated video stream…");
-  const head=await fetch(videoUrl,{method:"GET",headers:{Range:"bytes=0-1023"}});
-  if(!head.ok||!head.headers.get("content-type")?.startsWith("video/"))throw new Error("Replicate prediction completed, but a valid video file could not be retrieved.");
-  say("VIDEO RECEIVED · The generated video is ready for preview and download.");
+  say("VIDEO RECEIVED · "+(blob.size/1024/1024).toFixed(2)+" MB. Review and download it below.");
  }catch(error){
   say("GENERATION NOT COMPLETED · "+(error?.message||String(error))+". No video is claimed unless a valid video file is received.");
  }finally{busy=false;$("generate").disabled=false;}
