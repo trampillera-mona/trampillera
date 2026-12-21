@@ -12,7 +12,10 @@ function harness({ query }) {
   };
   createMagolamaqProjectsRouter({
     express: { Router: () => router },
-    pool: { query },
+    pool: {
+      query,
+      async connect() { return { query, release() {} }; }
+    },
     requireAdmin(_req, _res, next) { next(); }
   });
   return routes;
@@ -73,7 +76,7 @@ test("MAGOLAMAQ project creation persists a versioned project and returns it", a
   assert.equal(res.code, 201);
   assert.equal(res.body.item.title, "Wellamatores Seeds");
   assert.equal(res.body.item.version, 1);
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 4);
 });
 
 test("MAGOLAMAQ project update requires optimistic concurrency version", async () => {
