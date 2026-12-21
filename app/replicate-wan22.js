@@ -49,7 +49,7 @@ export function createReplicateWan22Router(express) {
     const prompt = String(req.get("x-motion-prompt") || "").trim().slice(0, 1800);
     const frames = Number(req.get("x-num-frames") || 81);
     const resolution = req.get("x-resolution") === "720p" ? "720p" : "480p";
-    const aspect = ["16:9", "9:16", "1:1"].includes(req.get("x-aspect-ratio")) ? req.get("x-aspect-ratio") : "16:9";
+    const aspect = ["16:9", "9:16"].includes(req.get("x-aspect-ratio")) ? req.get("x-aspect-ratio") : "16:9";
 
     if (!Buffer.isBuffer(image) || !image.length) return res.status(400).json({ error: "Select an image before generating." });
     if (!IMAGE_TYPES.has(mime)) return res.status(415).json({ error: "Only JPEG, PNG and WebP images are supported." });
