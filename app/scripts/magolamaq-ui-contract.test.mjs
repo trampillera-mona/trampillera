@@ -51,10 +51,10 @@ test("WAN Fast call uses the live Space's nine-input I2V contract", () => {
 
 test("WAN Fast requires API verification and consumes consent per upload", () => {
   const wan = sources["wan-fast.js"];
-  assert.match(wan, /if\(!connected\).*CHECK WAN SPACE API BEFORE GENERATION/);
+  assert.match(wan, /if\(!connected\)[\s\S]*mvd-fast-check["\)\]]*\.click\(\)/);
   assert.match(wan, /\$\("mvd-fast-consent"\)\.checked=false/);
   assert.match(wan, /disabled=!connected/);
-  assert.match(wan, /CHECK WAN SPACE API/);
+  assert.match(wan, /CHECK WAN SPACE API/);\n  assert.match(wan, /window\.confirm\("WAN 2\.2 Fast runs on an external Hugging Face GPU/);\n  assert.match(wan, /\.mvd-fast-panel\{display:none!important\}/);
 });
 
 test("Model Center probes ComfyUI first and labels inference as unverified", () => {
