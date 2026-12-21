@@ -141,7 +141,7 @@ async function pollComfyHistory(base,promptId){
 }
 $('lanSubmit').onclick=async()=>{
  if(!lanWorkflow)return;
- const u=$('lanUrl').value.trim().replace(/\\/$/,'');
+ const u=$('lanUrl').value.trim().replace(/\/$/,'');
  $('lanSubmit').disabled=true;$('lanStatus').textContent='SUBMITTING WORKFLOW · NO INPUT IMAGE UPLOAD IS PERFORMED';
  try{
   const prompt=await fetch(u+'/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:structuredClone(lanWorkflow)})});
