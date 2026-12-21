@@ -71,3 +71,14 @@ test("local render controls never label the browser renderer as neural inference
   assert.match(desk, /mvd-prepare/);
   assert.match(desk, /mvd-download-job/);
 });
+
+test("Camera and Stereo inspector tabs switch their own control panes", () => {
+  const page = read("index.html");
+  const app = sources["app.js"];
+  assert.match(page, /id="cameraTab"[^>]*data-inspector-tab="camera"/);
+  assert.match(page, /id="stereoTab"[^>]*data-inspector-tab="stereo"/);
+  assert.match(page, /data-inspector-pane="camera"/);
+  assert.match(page, /data-inspector-pane="stereo" hidden/);
+  assert.match(app, /querySelectorAll\("\[data-inspector-tab\]"\)/);
+  assert.match(app, /pane\.hidden=pane\.dataset\.inspectorPane!==selected/);
+});
