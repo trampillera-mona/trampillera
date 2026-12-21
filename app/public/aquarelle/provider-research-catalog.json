@@ -1,15 +1,33 @@
 {
   "schema": "aquarelle.provider-research-catalog.v1",
-  "researchedAt": "2026-12-07",
+  "researchedAt": "2026-12-21",
   "policy": {
-    "huggingFace": "EXCLUDED_BY_USER",
+    "huggingFace": "EXPLICITLY_ALLOWED_FOR_WAN22_FAST_PUBLIC_SPACE_ONLY_BY_USER_ON_2026-12-21",
     "paidProviders": "DISABLED_UNLESS_EXPLICIT_APPROVAL",
     "externalJobs": "NOT_DISPATCHED",
-    "externalUploads": "NOT_ALLOWED_WITHOUT_EXPLICIT_APPROVAL",
-    "providerStatus": "RESEARCH_ONLY_UNTIL_LIVE_PROBE_AND_ARTIFACT_VERIFICATION",
+    "externalUploads": "PER_JOB_EXPLICIT_CONFIRMATION_REQUIRED; USER_AUTHORIZATION_DOES_NOT_ENABLE_AUTOMATIC_UPLOADS",
+    "providerStatus": "RESEARCH_ONLY_UNTIL_LIVE_API_PROBE_AND_WATERMARKED_ARTIFACT_VERIFICATION",
     "freeMeans": "No guaranteed unlimited capacity; quotas, queues, account checks and changing availability must be represented."
   },
   "candidates": [
+    {
+      "id": "wan22-fast-public-space",
+      "type": "hosted_video_inference",
+      "provider": "zerogpu-aoti Hugging Face Space",
+      "endpoint": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+      "modality": [
+        "image_to_video"
+      ],
+      "weightsSource": "Provider-hosted model; no model weights downloaded to TRAMPILLERA infrastructure",
+      "minVramGB": null,
+      "output": "16 fps; approximately 0.5–5 seconds; provider Space schema and output must be checked live",
+      "license": "Review provider model and output terms before commercial distribution; public Space availability is not a license grant",
+      "cost": "PUBLIC_ZEROGPU_CAPACITY_SUBJECT_TO_PROVIDER_QUOTA_AND_AVAILABILITY",
+      "externalUpload": "Source image and prompt leave the browser only after a per-generation confirmation",
+      "status": "USER_AUTHORIZED_INTEGRATION_API_AND_ARTIFACT_TEST_PENDING",
+      "priority": 1,
+      "notes": "Narrow user-approved exception to the prior Hugging Face exclusion. Applies only to this named WAN 2.2 Fast Space; does not authorize other HF models, weight downloads, or unattended uploads. Watermarked WebM export is required."
+    },
     {
       "id": "wan22-ti2v-5b",
       "type": "open_weights_video_model",
