@@ -10,3 +10,8 @@
 #mvd-generate-local.is-rendering{background:#7a3d22;border-color:#e59a53}
 .mvd-generated-video{display:block;width:100%;max-height:420px;background:#05080b;object-fit:contain}
 .mvd-download-output{display:inline-flex;margin:12px;padding:10px 14px;border:1px solid #2aa8b8;border-radius:8px;color:#b9f7ff;text-decoration:none;font-weight:700}
+
+/* WAN 2.2 worker connection panel */
+.mvd-wan-panel{border-color:#365b64;background:linear-gradient(145deg,#14252a,#0b1216)}
+.mvd-wan-connect{max-width:760px}.mvd-wan-connect>input{width:100%;min-width:0;border:1px solid #45616a;border-radius:5px;background:#080e12;color:#e6edf1;padding:11px;font:11px Inter,system-ui}
+#mvd-wan-check:disabled{opacity:.55;cursor:wait}
