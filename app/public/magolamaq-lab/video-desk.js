@@ -55,7 +55,7 @@
           <label>QUALITY<select id="mvd-quality"><option>Standard</option><option selected>High</option><option>Maximum</option></select></label>
           <label>OUTPUT AUDIO<select id="mvd-audio"><option value="include">Include audio</option><option value="silent">Silent video</option><option value="separate">Separate audio track</option></select></label>
         </div>
-        <div class="mvd-actions"><button class="primary" id="mvd-prepare">CREATE VIDEO JOB MANIFEST</button><button class="secondary" id="mvd-download-job" disabled>DOWNLOAD JOB JSON</button><button class="secondary" id="mvd-reset">RESET FORM</button></div>
+        <div class="mvd-actions"><button class="primary" id="mvd-generate-local">▶ GENERATE VIDEO · LOCAL 2.5D</button><button class="secondary" id="mvd-prepare">CREATE VIDEO JOB MANIFEST</button><button class="secondary" id="mvd-download-job" disabled>DOWNLOAD JOB JSON</button><button class="secondary" id="mvd-reset">RESET FORM</button></div>
         <div class="mvd-honesty" id="mvd-job-state">READY TO PREPARE · AI GENERATION BACKEND NOT CONNECTED</div>
         <div class="mvd-note">The manifest records the requested source filename and settings; it does not contain or upload the image. MP4 / WebM / MOV / GIF are delivery targets, not proof that those encoders are available. A GPU worker and storage adapter are required for actual AI rendering and downloadable output.</div>
       </div>
@@ -136,6 +136,37 @@
       limitations:["Source image remains in the browser and is not embedded in this JSON.","This manifest does not execute a model or start rendering.","A GPU worker, model runtime, job queue and artifact storage adapter are required."]
     };
   }
+  let localRenderRunning=false;
+  $("mvd-generate-local").addEventListener("click",()=>{
+    if(localRenderRunning){window.dispatchEvent(new CustomEvent("magolamaq:local-render-cancel"));$("mvd-generate-local").textContent="CANCELLING…";return;}
+    if($("mvd-mode").value!=="image-to-video"){ $("mvd-job-state").textContent="LOCAL ENGINE NEEDS AN IMAGE · TEXT-TO-VIDEO AI IS NOT CONNECTED"; return; }
+    if(!sourceFile){$("mvd-job-state").textContent="UPLOAD AN IMAGE BEFORE GENERATING";return;}
+    if(!$("mvd-prompt").value.trim()){$("mvd-job-state").textContent="WRITE A SCENE PROMPT BEFORE GENERATING";return;}
+    localRenderRunning=true;$("mvd-generate-local").textContent="CANCEL LOCAL RENDER";$("mvd-generate-local").classList.add("is-rendering");
+    $("mvd-job-state").textContent="RENDERING · BROWSER-LOCAL PROCEDURAL 2.5D · NOT AI INFERENCE";
+    $("mvd-progress-title").textContent="LOCAL RENDER: STARTING";$("mvd-progress-detail").textContent="Waiting for the browser video engine…";
+    window.dispatchEvent(new CustomEvent("magolamaq:local-render-request",{detail:{file:sourceFile,duration:Number($("mvd-duration").value),fps:Number($("mvd-fps").value),audio:$("mvd-audio").value}}));
+  });
+  window.addEventListener("magolamaq:local-render-progress",event=>{
+    const d=event.detail||{};$("mvd-progress-title").textContent="LOCAL RENDER: "+Math.round(d.progress||0)+"%";$("mvd-progress-detail").textContent="Frame "+(d.frame||0)+" / "+(d.total||0)+" · browser-local render";
+  });
+  window.addEventListener("magolamaq:local-render-status",event=>{
+    const d=event.detail||{};
+    if(d.status==="RENDERING"){localRenderRunning=true;$("mvd-render-state").textContent="RENDERING · LOCAL";$("mvd-status").textContent="LOCAL RENDERING";return;}
+    localRenderRunning=false;$("mvd-generate-local").textContent="▶ GENERATE VIDEO · LOCAL 2.5D";$("mvd-generate-local").classList.remove("is-rendering");
+    $("mvd-render-state").textContent=d.status==="COMPLETED"?"LOCAL OUTPUT READY":d.status;
+    $("mvd-job-state").textContent=(d.status||"STATUS")+" · "+(d.message||"");
+    if(d.status==="CANCELLED"||d.status==="FAILED"){$("mvd-progress-title").textContent=d.status;$("mvd-progress-detail").textContent=d.message||"No output created.";}
+  });
+  window.addEventListener("magolamaq:export",event=>{
+    const d=event.detail||{};if(!d.blob)return;
+    const url=URL.createObjectURL(d.blob),video=document.createElement("video");
+    video.controls=true;video.playsInline=true;video.src=url;video.className="mvd-generated-video";
+    const link=document.createElement("a");link.href=url;link.download=d.name||"magolamaq-local-render.webm";link.textContent="↓ DOWNLOAD RENDERED VIDEO";link.className="mvd-download-output";
+    const monitor=$("mvd-output-monitor");monitor.replaceChildren(video,link);
+    $("mvd-progress-title").textContent="RENDER COMPLETE · FILE READY";$("mvd-progress-detail").textContent=(d.meta||"Local browser export")+" · downloadable";
+    $("mvd-render-state").textContent="OUTPUT READY";$("mvd-job-state").textContent="COMPLETED · LOCAL VIDEO FILE CREATED";
+  });
   $("mvd-prepare").addEventListener("click", () => {
     latestJob = buildJob(); if (!latestJob) return;
     $("mvd-download-job").disabled = false;
