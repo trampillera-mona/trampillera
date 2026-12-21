@@ -113,16 +113,17 @@ test("WAN Fast export is withheld until watermark transcoding succeeds", () => {
 });
 
 
-test("WAN 2.1 Fast profile routes to a dedicated I2V adapter", () => {
+test("WAN 2.1 Fast uses the public no-token manual handoff", () => {
   const desk = sources["video-desk.js"];
   const wan = sources["wan21.js"];
   assert.match(desk, /value="wan-2\.1-fast"/);
-  assert.match(desk, /WAN 2\.1 FAST · I2V/);
-  assert.match(desk, /selected==="wan-2\.1-fast"[\s\S]*mvd-wan21-generate/);
-  assert.match(wan, /const SPACE = "multimodalart\/wan2-1-fast"/);
-  assert.match(wan, /app\.predict\("\/generate_video",payload\)/);
-  assert.match(wan, /handle\(file\),prompt,height,width/);
-  assert.match(wan, /I approve external processing for this generation/);
-  assert.match(wan, /TRAMPILLERA MEDIA/);
-  assert.match(wan, /DOWNLOAD WATERMARKED VIDEO/);
+  assert.match(desk, /WAN 2\.1 FAST · CAUSVID · 480P/);
+  assert.match(desk, /selected==="wan-2\.1-fast"[\s\S]*multimodalart\/wan2-1-fast/);
+  assert.match(wan, /https:\/\/huggingface\.co\/spaces\/multimodalart\/wan2-1-fast/);
+  assert.match(wan, /OPEN PUBLIC WAN 2\.1 GENERATOR/);
+  assert.match(wan, /DOWNLOAD SELECTED IMAGE/);
+  assert.match(wan, /COPY SCENE PROMPT/);
+  assert.match(wan, /NO API TOKEN/);
+  assert.match(wan, /NO AUTOMATIC TRANSFER/);
+  assert.doesNotMatch(wan, /hf_token|app\.predict|HUGGING FACE ACCESS TOKEN/);
 });
