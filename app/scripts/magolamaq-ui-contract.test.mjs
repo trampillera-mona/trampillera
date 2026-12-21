@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const lab = resolve(here, "../public/magolamaq-lab");
+const read = (name) => readFileSync(resolve(lab, name), "utf8");
+const html = read("index.html");
+const files = [
+  "app.js", "platform.js", "production.js", "model-center.js",
+  "video-desk.js", "wan-fast.js", "character-rig.js",
+  "puppet-composer.js", "character-extraction.js"
+];
+const sources = Object.fromEntries(files.map(name => [name, read(name)]));
+const allSource = Object.values(sources).join("\n");
+
+test("main studio loads Video Desk before the WAN Fast adapter", () => {
+  const desk = html.indexOf('src="./video-desk.js');
+  const wan = html.indexOf('src="./wan-fast.js');
+  assert.ok(desk >= 0, "Video Desk script is included");
+  assert.ok(wan > desk, "WAN Fast adapter follows Video Desk");
+  assert.match(html, /type="module" src="\.\/wan-fast\.js/);
+});
+
+test("all literal DOM id references resolve to an HTML or generated id", () => {
+  const ids = new Set();
+  for (const source of [html, ...Object.values(sources)]) {
+    for (const match of source.matchAll(/\bid=["']([A-Za-z][\w-]*)["']/g)) ids.add(match[1]);
+    for (const match of source.matchAll(/\.id\s*=\s*["']([A-Za-z][\w-]*)["']/g)) ids.add(match[1]);
+  }
+  const missing = new Set();
+  for (const [file, source] of Object.entries(sources)) {
+    const refs = [
+      ...source.matchAll(/\$\(["']([A-Za-z][\w-]*)["']\)/g),
+      ...source.matchAll(/getElementById\(["']([A-Za-z][\w-]*)["']\)/g),
+      ...source.matchAll(/querySelector\(["']#([A-Za-z][\w-]*)/g)
+    ];
+    for (const ref of refs) if (!ids.has(ref[1])) missing.add(file + " -> #" + ref[1]);
+  }
+  assert.deepEqual([...missing], []);
+});
+
+test("WAN Fast call uses the live Space's nine-input I2V contract", () => {
+  const wan = sources["wan-fast.js"];
+  assert.match(wan, /app\.predict\("\/generate_video",\s*payload\)/);
+  assert.match(wan, /const payload\s*=\s*\[\s*imageRef,\s*prompt,\s*steps,\s*desk\.querySelector\("#mvd-negative"\)/);
+  assert.match(wan, /duration,\s*Number\(\$\("mvd-fast-guidance"\)\.value\),\s*Number\(\$\("mvd-fast-guidance2"\)\.value\),\s*seed,/);
+});
+
+test("WAN Fast requires API verification and consumes consent per upload", () => {
+  const wan = sources["wan-fast.js"];
+  assert.match(wan, /if\(!connected\).*CHECK WAN SPACE API BEFORE GENERATION/);
+  assert.match(wan, /\$\("mvd-fast-consent"\)\.checked=false/);
+  assert.match(wan, /disabled=!connected/);
+  assert.match(wan, /CHECK WAN SPACE API/);
+});
+
+test("Model Center probes ComfyUI first and labels inference as unverified", () => {
+  const model = sources["model-center.js"];
+  assert.match(model, /CHECK COMFYUI \/system_stats/);
+  assert.match(model, /\["\/system_stats",\s*"\/health"\]/);
+  assert.match(model, /MODEL WEIGHTS \/ WORKFLOW \/ INFERENCE NOT VERIFIED/);
+});
+
+test("local render controls never label the browser renderer as neural inference", () => {
+  const desk = sources["video-desk.js"];
+  assert.match(desk, /GENERATE VIDEO · LOCAL 2\.5D/);
+  assert.match(desk, /NOT AI INFERENCE/);
+  assert.match(desk, /mvd-prepare/);
+  assert.match(desk, /mvd-download-job/);
+});
