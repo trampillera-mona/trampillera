@@ -2547,6 +2547,7 @@ app.use("/api/raven-eye/tracking", createRavenEyeTrackingRouter());
 app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requireAdmin));
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
+app.use("/api/replicate/wan22", createReplicateWan22Router(express));
 app.get(["/wan22-fast","/wan22-fast/","/wan22-fast/index.html"],(_req,res,next)=>{
   res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
   res.sendFile(path.join(PUBLIC_DIR,"wan22-fast","index.html"),err=>{if(err)next(err);});
