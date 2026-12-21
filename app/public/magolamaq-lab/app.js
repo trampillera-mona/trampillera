@@ -57,6 +57,7 @@ window.addEventListener("magolamaq:local-render-request",async event=>{
     $("soundOn").checked=detail.audio==="include";
     state.trajectory="dolly";state.amplitude=35;state.speed=1;
     log("AI Video Desk handoff: "+file.name+" · local procedural 2.5D mode.");
+    if(!window.MediaRecorder||!canvas.captureStream||!supportedMime()){window.dispatchEvent(new CustomEvent("magolamaq:local-render-status",{detail:{status:"FAILED",message:"This browser does not support the required local video recording APIs."}}));return;}
     exportAV();
   }catch(error){
     window.dispatchEvent(new CustomEvent("magolamaq:local-render-status",{detail:{status:"FAILED",message:error.message}}));
