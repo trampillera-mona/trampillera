@@ -1,32 +1,32 @@
-# MAGOLAMAQ HYBRID LAB v0.1
+# MAGOLAMAQ Hybrid Computing Lab v0.2 — Cinema & Stereo
 
-Browser-local research prototype for Binary + Ternary + Intelligent Redistribution.
+Browser-local experimental image, stereo, video and procedural audio prototype.
 
 ## Implemented
-- Binary reference arithmetic using native JavaScript safe integers.
-- SETUN-inspired balanced ternary representation with digits -1, 0, +1.
-- Balanced ternary conversion, addition and multiplication.
-- Three-valued logic with a documented min/max interpretation and explicit unknown state.
-- Deterministic arithmetic, logic and scenario workloads.
-- Five-sample median timing and checksum equivalence checks.
-- Four routing policies: Binary Priority, Ternary Priority, Parallel Hybrid and Intelligent Auto.
-- Visible routing ledger and experiment log.
+- Local image import (JPG, PNG, WebP) and procedural demo scene.
+- Classic 2D, red/cyan anaglyph, side-by-side and heuristic depth visualization.
+- 2.5D camera motion: orbit, dolly, pendulum and ambient breath.
+- Adjustable parallax, focus, motion, speed and render scale.
+- Canvas frame capture through MediaRecorder where supported.
+- Original procedural stereo audio bed using Web Audio oscillators (ambient, pulse, drone).
+- Combined canvas video and generated audio tracks in one MediaRecorder stream.
+- 10-second minimum export option at 24 or 30 fps; 12 and 15 second options.
+- Browser-local audit log and export metadata.
 
-## Not implemented
-- Not an emulator of original Soviet SETUN hardware.
-- No physical ternary processor or ternary GPU.
-- No neural-network, image-generation, video-rendering or 3D acceleration.
-- Browser timings measure JavaScript on the current device only.
-- Dispatcher is deterministic rule-based software, not a trained AI model.
-- Rendering appears as a planned adapter task and is not executed here.
+## Important limitations
+- Depth is a heuristic based on luminance, local contrast and radial position. It is NOT AI depth estimation and can produce incorrect geometry.
+- 2.5D is image warping/parallax, not full 3D reconstruction.
+- Audio is synthesized tonal ambience, not speech, Foley, licensed music or a full multitrack DAW.
+- Export depends on browser support for MediaRecorder, canvas.captureStream, Web Audio and combined MediaStream tracks. Android browsers vary. MP4 is selected only if natively supported; otherwise WebM is expected.
+- The export runs in real time. A slow device may render longer than the nominal clip duration or drop frames.
+- No server-side rendering, GPU compute claim, neural model, ProRes, OpenEXR or DCP encoder is included.
+- Device profile values are browser hints, not a full hardware benchmark.
+- Not an emulator of original SETUN hardware.
 
-## Run locally
-Serve the repository with any static HTTP server and open app/public/magolamaq-lab/.
-For example, from the repository root run: python3 -m http.server 8080
-Then open http://localhost:8080/app/public/magolamaq-lab/.
-
-## Interpretation
-Use identical workloads and iteration counts. Compare median timing, repeat on the same device/browser, and treat tiny differences as noise. Checksum equality validates only the tested outputs. Browser timing is not a GPU, video-rendering or production benchmark.
+## Verification
+Static JavaScript syntax checks and repository-level smoke tests should be performed before deployment. A real audiovisual export must be tested in the target browser: open the page, load demo, keep generated sound enabled, export 10 seconds, play the result and confirm both duration and audible track. A successful deployment alone does not prove successful media export.
 
 ## Architecture
-MAGOLAMAQ MASTER ORCHESTRATOR -> workload analysis -> BINARY ENGINE + SETUN-INSPIRED TERNARY ENGINE -> INTELLIGENT REDISTRIBUTION -> routing ledger and audit.
+Browser Canvas 2D -> heuristic depth buffer -> camera/parallax compositor -> canvas capture stream.
+Web Audio API -> generated oscillators -> audio MediaStream track.
+Combined audio/video tracks -> MediaRecorder -> downloadable WebM/MP4 where supported.
