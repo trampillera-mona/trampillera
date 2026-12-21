@@ -110,6 +110,7 @@
       if(!Number.isFinite(duration)||duration<0.5||duration>5){status($("mvd-fast-detail"),"DURATION MUST BE BETWEEN 0.5 AND 5 SECONDS.","error");return;}
       if(!Number.isInteger(seed)||seed<0||seed>2147483647){status($("mvd-fast-detail"),"SEED MUST BE AN INTEGER FROM 0 TO 2147483647.","error");return;}
       busy=true;$("mvd-fast-generate").disabled=true;
+      $("mvd-fast-consent").checked=false;
       $("mvd-fast-state").textContent="SUBMITTING";
       status($("mvd-fast-detail"),"EXTERNAL PROCESSING AUTHORIZED · UPLOADING IMAGE TO HUGGING FACE…");
       try{
@@ -146,7 +147,7 @@
       }catch(error){
         status($("mvd-fast-state"),"GENERATION FAILED","error");
         status($("mvd-fast-detail"),"NO VERIFIED VIDEO OUTPUT · "+(error?.message||String(error)),"error");
-      }finally{busy=false;$("mvd-fast-generate").disabled=false;}
+      }finally{busy=false;$("mvd-fast-generate").disabled=!connected;}
     });
   }
 
