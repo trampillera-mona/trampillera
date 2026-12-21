@@ -163,7 +163,7 @@ async function pollCloudJob(endpoint,jobId,token){
  const deadline=Date.now()+180000;
  while(Date.now()<deadline){
   await new Promise(r=>setTimeout(r,2500));
-  const r=await fetch(endpoint.replace(/\\/$/,'')+'/'+encodeURIComponent(jobId),{headers:token?{Authorization:'Bearer '+token}:{}});
+  const r=await fetch(endpoint.replace(/\/$/,'')+'/'+encodeURIComponent(jobId),{headers:token?{Authorization:'Bearer '+token}:{}});
   if(!r.ok)throw Error('GET job status HTTP '+r.status);
   const j=await r.json(),status=String(j.status||j.state||'').toLowerCase();
   $('cloudStatus').textContent='JOB '+jobId+' · '+(status||'STATUS RECEIVED');
