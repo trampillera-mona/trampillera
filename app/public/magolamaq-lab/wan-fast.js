@@ -48,6 +48,8 @@
 
     const panel=document.createElement("section");
     panel.className="mvd-panel mvd-fast-panel";
+    panel.hidden=true;
+    panel.style.setProperty("display","none","important");
     panel.innerHTML=`
       <div class="mvd-panel-head"><div><span class="section-kicker">HOSTED GPU · HUGGING FACE ZERO</span><h3>WAN 2.2 Fast · 14B Image-to-Video</h3></div><span class="mvd-mini-state" id="mvd-fast-state">NOT CHECKED</span></div>
       <p class="mvd-note">AQUARELLE Scene Generation Studio provider recovered from the legacy branch. Runs on the provider's GPU, not on this phone or Render. Supports image-to-video only; 16 fps, approximately 0.5–5 seconds. Public ZeroGPU capacity, queue and quotas are controlled by the provider.</p>
