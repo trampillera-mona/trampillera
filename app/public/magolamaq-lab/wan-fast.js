@@ -191,21 +191,41 @@
         const output=result?.data?.[0];
         const videoUrl=output?.url||(output?.path?("https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/gradio_api/file="+encodeURIComponent(output.path)):"");
         if(!videoUrl) throw new Error("Provider returned no video URL. Raw response: "+JSON.stringify(result?.data||result).slice(0,700));
-        status($("mvd-fast-detail"),"VIDEO RETURNED · EMBEDDING TRAMPILLERA MEDIA WATERMARK…");
-        const watermarked=await watermarkVideo(videoUrl);
-        const outputUrl=URL.createObjectURL(watermarked.blob);
-        const video=document.createElement("video");
-        video.className="mvd-fast-output";video.controls=true;video.playsInline=true;video.preload="metadata";video.src=outputUrl;
-        const link=document.createElement("a");link.href=outputUrl;link.download="trampillera-media-wan22-watermarked.webm";link.className="mvd-fast-link";link.textContent="↓ DOWNLOAD WATERMARKED VIDEO · WEBM";
-        const resultHost=$("mvd-fast-result");resultHost.replaceChildren(video,link);
-        status($("mvd-fast-state"),"VIDEO RETURNED · WATERMARK VERIFIED","ok");
-        status($("mvd-fast-detail"),"TRAMPILLERA MEDIA WATERMARK EMBEDDED IN EXPORTED VIDEO · "+(watermarked.blob.size/1048576).toFixed(2)+" MB · SOURCE PROVIDER FILE RETAINED SEPARATELY","ok");
+        const sourcePreview=document.createElement("video");
+        sourcePreview.className="mvd-fast-output";sourcePreview.controls=true;sourcePreview.playsInline=true;sourcePreview.preload="metadata";sourcePreview.src=videoUrl;
+        const apply=document.createElement("button");apply.type="button";apply.className="secondary";apply.textContent="APPLY TRAMPILLERA MEDIA WATERMARK";
         const mainMonitor=desk.querySelector("#mvd-output-monitor");
-        if(mainMonitor){const clone=video.cloneNode();clone.src=outputUrl;mainMonitor.replaceChildren(clone,link.cloneNode(true));}
-        desk.querySelector("#mvd-render-state").textContent="WAN 2.2 FAST · WATERMARKED OUTPUT READY";
-        desk.querySelector("#mvd-job-state").textContent="COMPLETED · WATERMARK EMBEDDED · TRAMPILLERA MEDIA";
-        desk.querySelector("#mvd-progress-title").textContent="WAN 2.2 FAST · WATERMARKED VIDEO READY";
-        desk.querySelector("#mvd-progress-detail").textContent="Provider MP4 transcoded to watermarked WebM. The unwatermarked provider URL is not offered as the studio export.";
+        if(!mainMonitor)throw new Error("The Video Desk output monitor is unavailable.");
+        mainMonitor.replaceChildren(sourcePreview,apply);
+        apply.addEventListener("click",async()=>{
+          apply.disabled=true;apply.textContent="EMBEDDING WATERMARK…";
+          desk.querySelector("#mvd-job-state").textContent="WATERMARKING · SOURCE VIDEO IS NOT EXPORTABLE YET";
+          try{
+            const watermarked=await watermarkVideo(videoUrl);
+            const outputUrl=URL.createObjectURL(watermarked.blob);
+            const finalVideo=document.createElement("video");finalVideo.className="mvd-fast-output";finalVideo.controls=true;finalVideo.playsInline=true;finalVideo.preload="metadata";finalVideo.src=outputUrl;
+            const link=document.createElement("a");link.href=outputUrl;link.download="trampillera-media-wan22-watermarked.webm";link.className="mvd-fast-link";link.textContent="↓ DOWNLOAD WATERMARKED VIDEO · WEBM";
+            mainMonitor.replaceChildren(finalVideo,link);
+            const resultHost=$("mvd-fast-result");resultHost.replaceChildren(finalVideo.cloneNode(),link.cloneNode(true));
+            status($("mvd-fast-state"),"WATERMARK VERIFIED","ok");
+            status($("mvd-fast-detail"),"TRAMPILLERA MEDIA WATERMARK EMBEDDED IN EXPORTED VIDEO · "+(watermarked.blob.size/1048576).toFixed(2)+" MB · SOURCE PROVIDER FILE RETAINED SEPARATELY","ok");
+            desk.querySelector("#mvd-render-state").textContent="WAN 2.2 FAST · WATERMARKED OUTPUT READY";
+            desk.querySelector("#mvd-job-state").textContent="COMPLETED · WATERMARK EMBEDDED · TRAMPILLERA MEDIA";
+            desk.querySelector("#mvd-progress-title").textContent="WAN 2.2 FAST · WATERMARKED VIDEO READY";
+            desk.querySelector("#mvd-progress-detail").textContent="Provider video transcoded to watermarked WebM. The unwatermarked provider URL is not offered as the studio export.";
+          }catch(error){
+            apply.disabled=false;apply.textContent="RETRY WATERMARK";
+            status($("mvd-fast-state"),"WATERMARK FAILED","error");
+            status($("mvd-fast-detail"),"NO WATERMARKED EXPORT · "+(error?.message||String(error)),"error");
+            desk.querySelector("#mvd-job-state").textContent="WATERMARK FAILED · ORIGINAL PROVIDER FILE NOT OFFERED FOR DOWNLOAD";
+          }
+        });
+        status($("mvd-fast-state"),"VIDEO RETURNED · WATERMARK PENDING");
+        status($("mvd-fast-detail"),"Provider returned a video. Tap APPLY TRAMPILLERA MEDIA WATERMARK to create the downloadable, watermarked WebM.");
+        desk.querySelector("#mvd-render-state").textContent="WAN 2.2 FAST · WATERMARK PENDING";
+        desk.querySelector("#mvd-job-state").textContent="VIDEO RETURNED · WATERMARK REQUIRED BEFORE EXPORT";
+        desk.querySelector("#mvd-progress-title").textContent="WAN 2.2 FAST · VIDEO RETURNED";
+        desk.querySelector("#mvd-progress-detail").textContent="Watermark export is a separate user-triggered step to preserve browser media permissions.";
       }catch(error){
         status($("mvd-fast-state"),"GENERATION FAILED","error");
         status($("mvd-fast-detail"),"NO VERIFIED VIDEO OUTPUT · "+(error?.message||String(error)),"error");
