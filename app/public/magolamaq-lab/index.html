@@ -1,38 +1,102 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d0e">
-<title>MAGOLAMAQ Hybrid Computing Lab — v0.2 Cinema & Stereo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090c0f">
+<title>MAGOLAMAQ — AI Film & Digital World Production Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body><main class="shell">
-<header class="header"><div><div class="eyebrow"><span>SETUN INSIDE · STALIN EDITION</span><span class="version">v0.2 CINEMA & STEREO</span><span class="live">LOCAL BROWSER ENGINE</span></div><h1>MAGOLAMAQ <small>/ HYBRID COMPUTING LAB</small></h1><p>Local 2.5D image, stereo and audiovisual rendering prototype. Import an image, animate a camera, synthesize an original sound bed and export a short video.</p></div><aside class="hardware"><b>DEVICE PROFILE</b><span id="hw">Detecting browser capabilities…</span><span>Canvas 2D · Web Audio · MediaRecorder</span></aside></header>
-<div class="layout"><section class="maincol">
-<nav class="modes" aria-label="Render mode"><button data-mode="classic">01 · CLASSIC 2D</button><button data-mode="anaglyph" class="active">02 · ANAGLYPH</button><button data-mode="sbs">03 · SIDE-BY-SIDE</button><button data-mode="depth">04 · DEPTH MAP</button></nav>
-<section class="monitor"><div class="monitorbar"><span>● ● ● &nbsp; OUTPUT MONITOR · <b id="sceneName">DEMO SCENE</b></span><span id="resolution">—</span></div><div class="viewport" id="dropzone"><canvas id="view" aria-label="Rendered preview"></canvas><div id="dropHint">DROP AN IMAGE HERE</div></div><div class="monitorfoot"><span id="modeHint">Red/cyan glasses recommended for anaglyph.</span><span>JPG · PNG · WEBP</span></div></section>
-<div class="metrics"><div><small>ACTIVE MODE</small><b id="metricMode">Anaglyph</b></div><div><small>DEPTH PASS</small><b id="depthMs">—</b></div><div><small>FRAME RENDER</small><b id="renderMs">—</b></div><div><small>PREVIEW RATE</small><b id="fps">—</b></div></div>
-<section class="panel export"><div class="panelhead"><h2>06 · AUDIOVISUAL EXPORT</h2><span id="exportStatus" class="pill">READY</span></div>
-<div class="exportgrid"><label>Duration<select id="duration"><option value="10" selected>10 seconds · minimum test</option><option value="12">12 seconds</option><option value="15">15 seconds</option></select></label><label>Frame rate<select id="rate"><option value="24" selected>24 fps · cinema</option><option value="30">30 fps</option></select></label><label>Container<select id="format"><option value="auto" selected>Browser-supported WebM / MP4</option></select></label></div>
-<div class="soundrow"><label class="check"><input id="soundOn" type="checkbox" checked> Include generated stereo soundtrack</label><label>Sound style<select id="soundStyle"><option value="ambient">Ambient cinematic</option><option value="pulse">Analog pulse</option><option value="drone">Deep drone</option></select></label><label>Volume<input id="volume" type="range" min="0" max="100" value="24"></label></div>
-<p class="note">Audio is synthesized locally using Web Audio oscillators (original generated sound, not a music library). Recording requires a browser that supports MediaRecorder and canvas/audio capture.</p>
-<div class="actions"><button id="startExport" class="primary">● RENDER 10-SECOND VIDEO + SOUND</button><button id="cancelExport" class="danger" hidden>CANCEL</button></div>
-<div id="progressWrap" hidden><div class="progressmeta"><b id="progressText">Preparing…</b><span id="progressCount">0 / 240 frames</span></div><div class="track"><i id="progress"></i></div></div>
-<div id="result" hidden><h3 id="resultTitle">RENDER COMPLETE</h3><video id="player" controls playsinline></video><p id="resultMeta"></p><a id="download" class="download" download>DOWNLOAD AUDIOVISUAL FILE</a></div>
-</section></section>
-<aside class="sidecol">
-<section class="panel"><div class="panelhead"><h2>01 · SCENE SOURCE</h2><span>LOCAL INPUT</span></div><label class="upload">UPLOAD IMAGE<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="demo" class="secondary">↻ LOAD DEMO SCENE</button></section>
-<section class="panel"><div class="panelhead"><h2>02 · MOTION & STEREO</h2><span id="stateBadge" class="pill">LIVE 2.5D</span></div>
-<label>Camera trajectory<select id="trajectory"><option value="orbit">Orbit 3D</option><option value="dolly">Dolly zoom</option><option value="pendulum">Pendulum / pan</option><option value="breath">Ambient breath</option></select></label>
-<label>Motion amplitude <b id="ampVal">65%</b><input id="amplitude" type="range" min="10" max="100" value="65"></label>
-<label>Motion speed <b id="speedVal">1.0×</b><input id="speed" type="range" min=".25" max="2.5" step=".25" value="1"></label>
-<button id="pause" class="secondary">Ⅱ PAUSE PREVIEW</button><hr>
-<label>Parallax / 3D strength <b id="parallaxVal">12 px</b><input id="parallax" type="range" min="0" max="28" value="12"></label>
-<label>Focus / zero plane <b id="focusVal">0</b><input id="focus" type="range" min="-10" max="10" value="0"></label>
-<label>Render scale <b id="scaleVal">75%</b><input id="scale" type="range" min=".5" max="1" step=".25" value=".75"></label>
-<button id="rebuild" class="primary">REBUILD DEPTH & FRAME ↗</button></section>
-<section class="panel"><div class="panelhead"><h2>03 · ROUTING LEDGER</h2><span>RULE-BASED</span></div><div class="ledger"><p>Pixel compositing <b>BINARY</b></p><p>Depth estimation <b>HEURISTIC</b></p><p>Stereo pair <b>HYBRID</b></p><p>Audio synthesis <b>WEB AUDIO</b></p><p>Video encoding <b>MEDIARECORDER</b></p></div></section>
-<section class="panel"><div class="panelhead"><h2>04 · AUDIT TRAIL</h2><button id="clearLog" class="textbtn">CLEAR</button></div><ol id="log" class="log"><li>Engine initialized. Awaiting scene input.</li></ol></section>
-</aside></div>
-<footer>MAGOLAMAQ · STALIN EDITION · SETUN INSIDE — Experimental browser software prototype. Not original SETUN hardware; no AI depth model or GPU renderer is claimed.</footer>
-</main><script type="module" src="./app.js"></script></body></html>
+<body>
+<main class="studio">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">M</div><div><div class="eyebrow">TRAMPILLERA · CREATIVE COMPUTE</div><h1>MAGOLAMAQ <span>STUDIO</span></h1></div></div>
+ <div class="project"><span class="dot"></span><div><b id="projectName">UNTITLED FILM PROJECT</b><small id="projectState">LOCAL SESSION · UNSAVED</small></div></div>
+ <div class="top-actions"><button class="toolbtn" id="newProject">＋ NEW</button><button class="toolbtn" id="importTop">＋ IMPORT MEDIA</button><button class="toolbtn accent" id="renderTop">▶ RENDER</button></div>
+</header>
+<nav class="menubar"><span>FILE</span><span>EDIT</span><span>SCENE</span><span>CAMERA</span><span>AUDIO</span><span>RENDER</span><span class="menu-right">WORKSPACE: EDIT / LOCAL ENGINE</span></nav>
+<div class="workspace">
+ <aside class="window media-window">
+  <div class="windowbar"><div><i></i><i></i><i></i><b>01 / MEDIA BIN</b></div><span>ASSETS</span></div>
+  <div class="windowbody">
+   <div class="section-kicker">PROJECT MEDIA</div>
+   <div class="media-card selected" id="demoAsset"><div class="thumb"><span>✦</span></div><div><b>Demo Scene</b><small>GENERATED · 16:9</small></div><span class="asset-tag">SCENE</span></div>
+   <div class="media-card" id="importAsset"><div class="thumb image-thumb">＋</div><div><b>Import image</b><small>JPG · PNG · WEBP</small></div><span class="asset-tag">IMAGE</span></div>
+   <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <div class="section-kicker spacer-top">SCENE ELEMENTS</div>
+   <div class="asset-line"><span>▧</span> Background plate <em>ACTIVE</em></div>
+   <div class="asset-line"><span>◉</span> Depth layer <em id="depthAsset">READY</em></div>
+   <div class="asset-line"><span>♫</span> Generated soundtrack <em id="audioAsset">READY</em></div>
+   <button class="wide secondary" id="loadDemo">↻ LOAD DEMO SCENE</button>
+   <div class="tip">Drop an image onto the Scene Monitor or use IMPORT MEDIA.</div>
+  </div>
+ </aside>
+ <section class="center-column">
+  <section class="window monitor-window">
+   <div class="windowbar"><div><i></i><i></i><i></i><b>02 / SCENE MONITOR</b></div><span id="monitorState">LIVE PREVIEW</span></div>
+   <div class="monitor-toolbar"><div class="mode-tabs"><button data-mode="classic">2D</button><button data-mode="anaglyph" class="active">ANAGLYPH</button><button data-mode="sbs">STEREO</button><button data-mode="depth">DEPTH</button></div><div class="monitor-meta"><span id="resolution">—</span><span id="fps">— FPS</span></div></div>
+   <div class="viewport" id="dropzone"><canvas id="view" aria-label="Live scene preview"></canvas><div id="dropHint">DROP IMAGE TO IMPORT</div><div class="safe-title">MAGOLAMAQ · PROGRAM VIEW</div></div>
+   <div class="transport">
+    <div class="transport-left"><button class="iconbtn" id="toStart" title="Go to start">|◀</button><button class="iconbtn" id="frameBack" title="Previous frame">◀</button><button class="playbtn" id="pause" title="Play / pause">Ⅱ</button><button class="iconbtn" id="frameNext" title="Next frame">▶|</button><button class="iconbtn" id="stopPreview" title="Stop">■</button></div>
+    <div class="timecode"><b id="timecode">00:00:00:00</b><span>24 FPS TIMELINE</span></div>
+    <div class="transport-right"><button class="iconbtn" id="fullscreen" title="Fullscreen monitor">⛶</button><span class="live-label">● LIVE</span></div>
+   </div>
+  </section>
+  <section class="window timeline-window">
+   <div class="windowbar"><div><i></i><i></i><i></i><b>03 / EDIT TIMELINE</b></div><span>SEQUENCE 01 · 00:10:00</span></div>
+   <div class="timeline-tools"><span>00:00:00:00</span><span>00:00:05:00</span><span>00:00:10:00</span><button id="fitTimeline" class="mini-btn">FIT</button></div>
+   <div class="tracks">
+    <div class="track-labels"><b>V1</b><small>VIDEO</small><b>A1</b><small>AUDIO</small></div>
+    <div class="track-lanes"><div class="ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span></div>
+     <div class="clip video-clip"><span>▣ &nbsp; SCENE / 2.5D CAMERA</span></div>
+     <div class="clip audio-clip"><span>♫ &nbsp; PROCEDURAL STEREO SCORE</span><div class="wave"></div></div>
+     <input id="timelineSeek" type="range" min="0" max="1000" value="0" aria-label="Timeline position">
+    </div>
+   </div>
+   <div class="timeline-foot"><span id="timelineStatus">ONE SCENE · ONE AUDIO LAYER</span><span>DRAG PLAYHEAD TO SCRUB</span></div>
+  </section>
+ </section>
+ <aside class="window inspector-window">
+  <div class="windowbar"><div><i></i><i></i><i></i><b>04 / SCENE INSPECTOR</b></div><span>PROPERTIES</span></div>
+  <div class="windowbody">
+   <div class="inspector-tabs"><button class="active">CAMERA</button><button id="stereoTab">STEREO</button></div>
+   <label>Camera trajectory<select id="trajectory"><option value="orbit">Orbit 3D</option><option value="dolly">Dolly zoom</option><option value="pendulum">Pendulum / pan</option><option value="breath">Ambient breath</option></select></label>
+   <label>Motion amplitude <b id="ampVal">65%</b><input id="amplitude" type="range" min="10" max="100" value="65"></label>
+   <label>Motion speed <b id="speedVal">1.0×</b><input id="speed" type="range" min=".25" max="2.5" step=".25" value="1"></label>
+   <div class="inspector-divider"></div>
+   <div class="section-kicker">DEPTH & PARALLAX</div>
+   <label>Parallax strength <b id="parallaxVal">12 px</b><input id="parallax" type="range" min="0" max="28" value="12"></label>
+   <label>Focus plane <b id="focusVal">0</b><input id="focus" type="range" min="-10" max="10" value="0"></label>
+   <label>Render quality <b id="scaleVal">75%</b><input id="scale" type="range" min=".5" max="1" step=".25" value=".75"></label>
+   <button class="wide primary" id="rebuild">REBUILD DEPTH & FRAME ↗</button>
+   <div class="inspector-divider"></div><div class="section-kicker">ENGINE STATUS</div>
+   <div class="statrow"><span>Depth pass</span><b id="depthMs">—</b></div><div class="statrow"><span>Frame render</span><b id="renderMs">—</b></div><div class="statrow"><span>Active mode</span><b id="metricMode">Anaglyph</b></div>
+   <div class="disclaimer">Depth estimation is heuristic. 2.5D image projection, not full 3D reconstruction.</div>
+  </div>
+ </aside>
+ <section class="window audio-window">
+  <div class="windowbar"><div><i></i><i></i><i></i><b>05 / AUDIO DECK</b></div><span id="audioStatus">SYNTH READY</span></div>
+  <div class="audio-body">
+   <div class="audio-controls"><div class="audio-buttons"><button class="playbtn audio-play" id="audioPlay">▶</button><button class="iconbtn" id="audioStop">■</button></div><div class="audio-title"><b>PROCEDURAL STEREO SCORE</b><small>GENERATED LOCALLY · WEB AUDIO</small></div><div class="stereo-meter"><span>L</span><i></i><i></i><i></i><i></i><i></i><span>R</span></div></div>
+   <div class="audio-settings"><label>Sound design<select id="soundStyle"><option value="ambient">Ambient cinematic</option><option value="pulse">Analog pulse</option><option value="drone">Deep drone</option></select></label><label>Master volume <b id="volumeVal">24%</b><input id="volume" type="range" min="0" max="100" value="24"></label><label class="check"><input id="soundOn" type="checkbox" checked> Include in render</label></div>
+   <div class="waveform"><div class="waveform-bars"></div><span>STEREO OUTPUT · L / R</span></div>
+  </div>
+ </section>
+ <section class="window output-window">
+  <div class="windowbar"><div><i></i><i></i><i></i><b>06 / RENDER & PLAYBACK</b></div><span id="exportStatus">READY</span></div>
+  <div class="output-body">
+   <div class="render-settings"><label>Duration<select id="duration"><option value="10">10 seconds</option><option value="12">12 seconds</option><option value="15">15 seconds</option></select></label><label>Frame rate<select id="rate"><option value="24">24 fps</option><option value="30">30 fps</option></select></label><label>Format<select id="format"><option value="auto">Auto · WebM / MP4</option></select></label></div>
+   <div class="render-actions"><button class="primary" id="startExport">▶ RENDER VIDEO + AUDIO</button><button class="danger" id="cancelExport" hidden>CANCEL</button></div>
+   <div id="progressWrap" hidden><div class="progress-meta"><b id="progressText">Preparing render…</b><span id="progressCount">0 / 240</span></div><div class="progress-track"><i id="progress"></i></div></div>
+   <div id="result" hidden><div class="result-head"><b id="resultTitle">RENDER COMPLETE</b><a id="download" class="download" download>↓ DOWNLOAD</a></div><video id="player" controls playsinline preload="metadata"></video><div class="player-controls"><button id="playOutput" class="mini-btn">▶ PLAY OUTPUT</button><button id="pauseOutput" class="mini-btn">Ⅱ PAUSE</button><span id="resultMeta"></span></div></div>
+   <div class="output-empty" id="outputEmpty"><span>▶</span><b>NO RENDERED OUTPUT YET</b><small>Your finished video will appear here with a playback window.</small></div>
+  </div>
+ </section>
+ <section class="window log-window">
+  <div class="windowbar"><div><i></i><i></i><i></i><b>07 / PRODUCTION LOG</b></div><button id="clearLog" class="mini-btn">CLEAR LOG</button></div>
+  <ol id="log"><li>Studio initialized. Load a scene to begin.</li></ol>
+ </section>
+</div>
+<footer><span>MAGOLAMAQ STUDIO · EXPERIMENTAL LOCAL PRODUCTION WORKSPACE</span><span>NO AI / GPU RENDERING CLAIM · BROWSER-LOCAL ENGINE</span></footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
