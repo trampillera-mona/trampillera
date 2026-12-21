@@ -47,3 +47,7 @@ The catalog contains a broad sample of current creative model families and tool 
 - Browser-local timeline exports are listed in AI Videos and Downloads for the current session.
 - Subscription, provider credits and cloud account services are informational placeholders; no billing, login, sync or provider execution is configured.
 - Workspace settings, album names, project records and workflow recipes use browser localStorage. Imported media and rendered outputs use temporary browser object URLs and are not persistent cloud storage.
+
+
+## Master studio specification
+The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md`](../../../../docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md). It defines the public portal, workspace surfaces, 20 production departments, department page contract, JARVISER agent network, model gateway, asset provenance, workflow graph, 12 UI templates, seven themes, FUI/HUD layers, data model, governance, operational states and five-phase roadmap. This is a design and implementation baseline; the operational truth and limitations above remain controlling for the currently deployed prototype.
