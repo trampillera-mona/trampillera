@@ -66,9 +66,27 @@ Confirmed repository behavior:
 - Model Center's portable JSON is a job manifest, not an executable ComfyUI workflow.
 - The production planning layer and model/job UI are separate browser-local components; there is no demonstrated end-to-end asset/job pipeline connecting them yet.
 
-### Cancellation discrepancy
+### Confirmed cancellation defect in the standalone v1.0 source
 
-The extracted standalone HTML report describes a cancellation/finalization bug. The currently committed `app.js` contains a post-recorder cancellation guard before Blob creation and success UI. These are not proven to be the same source revision or implementation. Do not claim the standalone HTML bug is fixed until that exact file is reintroduced, patched and tested. The repository guard should be retained and covered by a browser test.
+The complete uploaded HTML was retrieved and inspected (78,121 bytes; 1,497 lines). The defect is confirmed in `renderVideoLocally(jobId)`:
+
+- Cancellation breaks the frame loop and then breaks the segment loop.
+- After the loops, execution unconditionally creates a Blob from whatever chunks were collected.
+- It unconditionally creates an object URL and writes queue status `Готово`, progress 100%, and the success toast.
+- There is no final cancellation gate between recorder completion and Blob creation.
+
+Therefore a cancelled render can be reported as completed and can expose a partial or empty output. This is a real source-level defect, not merely a reported possibility.
+
+The current repository's separate `app.js` implementation contains a cancellation guard after recorder stop and before Blob creation. That guard does not fix the standalone HTML source. The two implementations must not be conflated.
+
+Additional source-level reliability risks to address during the port:
+- The recorder completion promise listens for `onstop` but not `onerror`; an encoder/recorder error may leave the render awaiting completion indefinitely.
+- A cancellation during one segment may still collect partial chunks before finalization.
+- The renderer creates a new MediaRecorder per segment and concatenates chunks from separate recorder sessions into one Blob; container compatibility must be verified in actual browser tests rather than assumed.
+- The selected extension is inferred from the active MIME string. The final Blob MIME, non-zero size, and playable media metadata should be checked before declaring success.
+- Credits are deducted before rendering starts; cancellation and failure handling need an explicit refund/charge policy.
+
+**Required correction:** use a single terminal-state decision after every recorder has stopped. If cancellation was requested, discard all chunks, revoke any temporary output URL, set the job to `CANCELLED`, preserve progress below 100%, and never display a success message. Only a non-cancelled, non-empty, verified output may transition to `COMPLETED`.
 
 ## Integration contract
 
