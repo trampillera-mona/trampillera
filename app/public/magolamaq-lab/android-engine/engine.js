@@ -36,7 +36,7 @@
     $('runStatus').textContent='FILE EVENT: '+e.type.toUpperCase()+' · '+f.name;
     try{
       if(sourceBitmap)sourceBitmap.close?.();
-      sourceName=f.name.replace(/\\.[^.]+$/,'')||'image';
+      sourceName=f.name.replace(/\.[^.]+$/,'')||'image';
       let decoded=null;
       if(typeof createImageBitmap==='function'){try{decoded=await createImageBitmap(f);}catch(err){$('runStatus').textContent='BITMAP DECODE FALLBACK · '+err.message;}}
       if(!decoded){
@@ -78,7 +78,8 @@
     }
   }
   const imageInput=$('imageFile');
-  imageInput.addEventListener('input',handleImageSelection);
+  // Android Chrome dispatches both input and change for file selection.
+  // Use change only to prevent duplicate decode/render runs.
   imageInput.addEventListener('change',handleImageSelection);
   setStatus('imageStatus','SCRIPT READY · WAITING FILE',true);
   window.addEventListener('error',e=>{
