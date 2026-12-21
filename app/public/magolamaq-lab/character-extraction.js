@@ -42,9 +42,9 @@ task = foreground
 
 foreground must be a transparent PNG. background is optional and must be an inpainted/reconstructed plate, not simply the original image.</pre></details>
     <p class="mvd-note">A healthy endpoint is not proof of successful extraction. The model must be loaded, the segmentation request must return real image artifacts, and the browser must decode them before this module reports extraction complete. Background reconstruction is a separate model capability and may be absent.</p>`;
-  const puppet=desk.querySelector("#mcr-panel")||desk.querySelector(".mvd-output-panel");
-  const composer=desk.querySelector("#mcp-panel");
-  (composer||puppet||desk.querySelector(".mvd-output-panel")).after(panel);
+  const composer=desk.querySelector("#mpc-panel");
+  const rig=desk.querySelector("#mcr-panel");
+  (composer||rig||desk.querySelector(".mvd-output-panel")).after(panel);
   const $=id=>panel.querySelector("#"+id);
   let sourceFile=null, modelReady=false, busy=false;
   const dataSource=()=>desk.querySelector("#mvd-file")?.files?.[0]||null;
