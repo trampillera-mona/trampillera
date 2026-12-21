@@ -3,9 +3,33 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY = "magolamaq-production-v02";
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || { scripts: [], characters: [], locations: [], shots: [] }; } catch { return { scripts: [], characters: [], locations: [], shots: [] }; } };
+  const emptyDb = () => ({ scripts: [], characters: [], locations: [], shots: [], checks: {} });
+  const normalizeDb = (value) => {
+    const base = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    const empty = emptyDb();
+    return {
+      ...empty, ...base,
+      scripts: Array.isArray(base.scripts) ? base.scripts : [],
+      characters: Array.isArray(base.characters) ? base.characters : [],
+      locations: Array.isArray(base.locations) ? base.locations : [],
+      shots: Array.isArray(base.shots) ? base.shots : [],
+      checks: base.checks && typeof base.checks === "object" ? base.checks : {}
+    };
+  };
+  const read = () => { try { return normalizeDb(JSON.parse(localStorage.getItem(KEY))); } catch { return emptyDb(); } };
   let db = read();
-  const save = () => { localStorage.setItem(KEY, JSON.stringify(db)); render(); };
+  let cloudReady = false;
+  let cloudQueue = Promise.resolve();
+  const cloudVersions = new Map();
+  const saveLocal = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+    catch { setCloudState("LOCAL STORAGE FULL OR BLOCKED", "warning"); return false; }
+  };
+  const save = () => {
+    saveLocal();
+    render();
+    if (db.cloudProjectId && cloudReady) syncCloudProject();
+  };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const nav = document.querySelector(".platform-nav");
   if (!nav || $("productionDesk")) return;
@@ -21,6 +45,17 @@
   const desk = document.createElement("section"); desk.id="productionDesk"; desk.className="app-view production-desk";
   desk.innerHTML = `
     <div class="view-heading"><div><div class="section-kicker">MAGOLAMAQ · PRODUCTION DEVELOPMENT</div><h2 id="prodTitle">Production desk</h2><p>Build the creative foundation of a film or digital-world project before generation and shooting.</p></div><span class="status-chip">LOCAL PROJECT DATA</span></div>
+    <div class="prod-cloud-panel">
+      <div class="prod-cloud-heading"><b>PROJECT CORE · v0.3.1</b><span id="prodCloudState">CHECKING DATABASE SESSION…</span></div>
+      <div class="prod-cloud-controls">
+        <select id="prodCloudProjects" aria-label="Open cloud project"><option value="">Select a PostgreSQL project…</option></select>
+        <input id="prodCloudTitle" maxlength="160" placeholder="New cloud project title">
+        <button type="button" class="primary" id="prodCloudCreate">CREATE CLOUD PROJECT</button>
+        <button type="button" class="mini-btn" id="prodCloudSave">SAVE TO CLOUD</button>
+        <a id="prodCloudLogin" href="/control/">ADMIN SIGN IN</a>
+      </div>
+      <p id="prodCloudNote">Local browser records remain available. Cloud sync is enabled only after an authenticated TRAMPILLERA admin session is verified.</p>
+    </div>
     <div class="prod-tabs" role="tablist"><button class="active" data-prod-tab="script">SCRIPT</button><button data-prod-tab="characters">CHARACTERS</button><button data-prod-tab="locations">LOCATIONS</button><button data-prod-tab="shots">SHOT LIST</button><button data-prod-tab="board">BOARD</button></div>
     <div class="prod-panel active" id="prod-script">
       <div class="prod-columns"><div class="prod-card"><div class="prod-card-head"><div><span class="section-kicker">01 / STORY DEVELOPMENT</span><h3>Script & story</h3></div><span class="status-chip">DRAFTING</span></div>
@@ -61,5 +96,144 @@
   bind("shotForm",["scene","id","size","move","lens","desc","audio"],"shots",v=>v.id||Date.now().toString(36));
   desk.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const key=b.dataset.delete;db[key]=db[key].filter(x=>x.id!==b.dataset.id);save();});
   desk.addEventListener("change",e=>{if(e.target.matches("[data-check]")){db.checks=db.checks||{};db.checks[e.target.dataset.check]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(db));}});
+  async function cloudRequest(path, options = {}) {
+    const response = await fetch("/api/magolamaq" + path, {
+      credentials: "same-origin",
+      cache: "no-store",
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+    let body = {};
+    try { body = await response.json(); } catch {}
+    if (!response.ok) {
+      const error = new Error(body.error || ("Cloud request failed (" + response.status + ")."));
+      error.status = response.status;
+      error.currentVersion = body.currentVersion;
+      throw error;
+    }
+    return body;
+  }
+  function setCloudState(message, tone = "neutral") {
+    const el = $("prodCloudState");
+    if (el) { el.textContent = message; el.dataset.tone = tone; }
+  }
+  function cloudPayload(source = db) {
+    const value = normalizeDb(source);
+    delete value.cloudProjectId;
+    delete value.cloudVersion;
+    return value;
+  }
+  function syncCloudProject() {
+    const projectId = db.cloudProjectId;
+    if (!projectId || !cloudReady) return Promise.resolve();
+    const snapshot = cloudPayload(JSON.parse(JSON.stringify(db)));
+    cloudQueue = cloudQueue.then(async () => {
+      const expectedVersion = cloudVersions.get(projectId) || Number(db.cloudVersion) || 1;
+      try {
+        const result = await cloudRequest("/projects/" + encodeURIComponent(projectId), {
+          method: "PATCH",
+          body: JSON.stringify({ expectedVersion, productionData: snapshot })
+        });
+        cloudVersions.set(projectId, result.item.version);
+        if (db.cloudProjectId === projectId) {
+          db.cloudVersion = result.item.version;
+          saveLocal();
+        }
+        setCloudState("SAVED · POSTGRESQL · v" + result.item.version, "success");
+      } catch (error) {
+        if (error.status === 409) {
+          setCloudState("SYNC CONFLICT · RELOAD PROJECT BEFORE SAVING", "warning");
+        } else if (error.status === 401) {
+          cloudReady = false;
+          setCloudState("SESSION EXPIRED · SIGN IN AGAIN", "warning");
+        } else {
+          setCloudState("CLOUD SAVE FAILED · LOCAL COPY RETAINED", "warning");
+        }
+        const note = $("prodCloudNote");
+        if (note) note.textContent = error.message;
+      }
+    });
+    return cloudQueue;
+  }
+  async function refreshCloudProjects() {
+    const result = await cloudRequest("/projects");
+    const select = $("prodCloudProjects");
+    const active = db.cloudProjectId || "";
+    select.innerHTML = '<option value="">Select a PostgreSQL project…</option>' +
+      result.items.map(item => '<option value="' + esc(item.id) + '">' + esc(item.title) + ' · ' + esc(item.format) + '</option>').join("");
+    select.value = active;
+    return result.items;
+  }
+  async function loadCloudProject(projectId) {
+    if (!projectId) return;
+    try {
+      const result = await cloudRequest("/projects/" + encodeURIComponent(projectId));
+      const item = result.item;
+      db = normalizeDb(item.productionData);
+      db.cloudProjectId = item.id;
+      db.cloudVersion = item.version;
+      cloudVersions.set(item.id, item.version);
+      saveLocal();
+      render();
+      $("projectName").textContent = item.title;
+      $("projectState").textContent = "POSTGRESQL PROJECT · v" + item.version;
+      setCloudState("OPEN · POSTGRESQL · v" + item.version, "success");
+      if ($("prodCloudTitle")) $("prodCloudTitle").value = item.title;
+    } catch (error) {
+      setCloudState(error.status === 401 ? "SESSION EXPIRED" : "PROJECT LOAD FAILED", "warning");
+    }
+  }
+  async function createCloudProject() {
+    const title = $("prodCloudTitle").value.trim();
+    if (!title) { setCloudState("ENTER A PROJECT TITLE", "warning"); $("prodCloudTitle").focus(); return; }
+    try {
+      const result = await cloudRequest("/projects", {
+        method: "POST",
+        body: JSON.stringify({ title, format: "Feature Film", productionData: cloudPayload() })
+      });
+      const item = result.item;
+      db.cloudProjectId = item.id;
+      db.cloudVersion = item.version;
+      cloudVersions.set(item.id, item.version);
+      saveLocal();
+      await refreshCloudProjects();
+      $("prodCloudProjects").value = item.id;
+      $("projectName").textContent = item.title;
+      $("projectState").textContent = "POSTGRESQL PROJECT · v" + item.version;
+      setCloudState("CREATED · POSTGRESQL · v" + item.version, "success");
+    } catch (error) {
+      setCloudState(error.status === 401 ? "SIGN IN REQUIRED" : "PROJECT CREATE FAILED", "warning");
+    }
+  }
+  async function initializeCloud() {
+    try {
+      const status = await cloudRequest("/status");
+      cloudReady = status.persistence === "POSTGRESQL";
+      await refreshCloudProjects();
+      setCloudState("CONNECTED · POSTGRESQL · ADMIN SESSION", "success");
+      $("prodCloudNote").textContent = "Cloud project data is stored in TRAMPILLERA PostgreSQL. Media files and AI provider execution are not connected by this project core.";
+      $("prodCloudLogin").hidden = true;
+      if (db.cloudProjectId) await loadCloudProject(db.cloudProjectId);
+    } catch (error) {
+      cloudReady = false;
+      if (error.status === 401) {
+        setCloudState("SIGN IN REQUIRED · CLOUD LOCKED", "warning");
+        $("prodCloudNote").textContent = "Sign in to the TRAMPILLERA Control Room, then return here. Local browser records are not uploaded until you create or select a cloud project.";
+      } else {
+        setCloudState("DATABASE STATUS UNAVAILABLE", "warning");
+        $("prodCloudNote").textContent = error.message + " Local browser records remain available.";
+      }
+      $("prodCloudLogin").hidden = false;
+    }
+  }
+  $("prodCloudCreate").addEventListener("click", createCloudProject);
+  $("prodCloudSave").addEventListener("click", async () => {
+    if (!cloudReady) { setCloudState("SIGN IN TO ENABLE CLOUD SAVE", "warning"); return; }
+    if (!db.cloudProjectId) { setCloudState("CREATE OR SELECT A CLOUD PROJECT FIRST", "warning"); return; }
+    await syncCloudProject();
+  });
+  $("prodCloudProjects").addEventListener("change", event => loadCloudProject(event.target.value));
+  initializeCloud();
+
   render();
 })();
