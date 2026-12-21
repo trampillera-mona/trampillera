@@ -91,11 +91,11 @@ test("MAGOLAMAQ project update requires optimistic concurrency version", async (
 test("MAGOLAMAQ project update reports concurrent edits instead of overwriting", async () => {
   let calls = 0;
   const routes = harness({
-    query: async () => {
+    query: async (sql) => {
       calls++;
-      return calls === 1
-        ? { rows: [], rowCount: 0 }
-        : { rows: [{ version: 2 }], rowCount: 1 };
+      if (String(sql).includes("UPDATE magolamaq_projects")) return { rows: [], rowCount: 0 };
+      if (String(sql).includes("SELECT version FROM magolamaq_projects")) return { rows: [{ version: 2 }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
     }
   });
   const res = response();
