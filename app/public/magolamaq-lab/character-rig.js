@@ -54,10 +54,16 @@
     points.forEach(p=>{
       const g=document.createElementNS(ns,"g");g.setAttribute("class","mcr-handle");g.setAttribute("transform",`translate(${p.x*10} ${p.y*5.62})`);g.dataset.id=p.id;
       const c=document.createElementNS(ns,"circle");c.setAttribute("r","11");const t=document.createElementNS(ns,"text");t.setAttribute("y","-16");t.textContent=p.label;g.append(c,t);svg.append(g);
-      g.addEventListener("pointerdown",e=>{e.preventDefault();g.setPointerCapture(e.pointerId);const move=ev=>{const rect=svg.getBoundingClientRect();p.x=Math.max(0,Math.min(100,(ev.clientX-rect.left)/rect.width*100));p.y=Math.max(0,Math.min(100,(ev.clientY-rect.top)/rect.height*100));draw();};const end=()=>{g.removeEventListener("pointermove",move);g.removeEventListener("pointerup",end);g.removeEventListener("pointercancel",end);$("mcr-state").textContent="LANDMARKS EDITED · EXPORT RIG JSON TO SAVE";};g.addEventListener("pointermove",move);g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);});
+
     });
     $("mcr-joint-list").innerHTML=points.map(p=>`<div><span>${p.label}</span><code>${p.x.toFixed(1)}%, ${p.y.toFixed(1)}%</code></div>`).join("");
   }
+  let activePoint=null;
+  const svg=$("mcr-svg");
+  svg.addEventListener("pointerdown",e=>{const handle=e.target.closest(".mcr-handle");if(!handle)return;activePoint=points.find(p=>p.id===handle.dataset.id);if(activePoint){svg.setPointerCapture(e.pointerId);e.preventDefault();}});
+  svg.addEventListener("pointermove",e=>{if(!activePoint)return;const rect=svg.getBoundingClientRect();activePoint.x=Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100));activePoint.y=Math.max(0,Math.min(100,(e.clientY-rect.top)/rect.height*100));draw();});
+  const stopDrag=()=>{if(activePoint)$("mcr-state").textContent="LANDMARKS EDITED · EXPORT RIG JSON TO SAVE";activePoint=null;};
+  svg.addEventListener("pointerup",stopDrag);svg.addEventListener("pointercancel",stopDrag);
   $("mcr-preset").addEventListener("change",reset);
   $("mcr-reset").addEventListener("click",reset);
   $("mcr-export").addEventListener("click",()=>{
