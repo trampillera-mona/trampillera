@@ -21,7 +21,7 @@ The catalog contains a broad sample of current creative model families and tool 
 - No external AI provider API is configured by this module.
 - The model detail panel is informational. Its generation action remains disabled.
 - Workflow recipes are saved locally and are not executed.
-- Project metadata uses browser localStorage; it is not synced to a server or account.
+- The general workspace Projects list remains browser-local. Production Desk projects use the MAGOLAMAQ Project Core API and PostgreSQL after an authenticated TRAMPILLERA admin sign-in.
 - Imported media is session-local and is not uploaded to Render or persisted remotely.
 - The Timeline Editor retains its browser-local Canvas/Web Audio/MediaRecorder experimental engine.
 - No server-side rendering, GPU inference, full 3D reconstruction, or production AI generation is claimed.
@@ -45,9 +45,21 @@ The catalog contains a broad sample of current creative model families and tool 
 - Home, Projects, Agents & Models, Workflows, Timeline Editor, Library, AI Videos, Downloads, Audio Studio, 3D & Worlds, Render Studio, Store, Subscription, Usage, Settings and FAQs.
 - Library accepts image, video and audio files in the current browser session, with category filters, search and local album labels.
 - Browser-local timeline exports are listed in AI Videos and Downloads for the current session.
-- Subscription, provider credits and cloud account services are informational placeholders; no billing, login, sync or provider execution is configured.
+- Subscription, provider credits and billing remain informational placeholders. The Production Desk Project Core reuses the existing TRAMPILLERA admin session; it does not create a separate MAGOLAMAQ identity system.
 - Workspace settings, album names, project records and workflow recipes use browser localStorage. Imported media and rendered outputs use temporary browser object URLs and are not persistent cloud storage.
 
 
 ## Master studio specification
 The full target architecture is documented in [`docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md`](../../../../docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md). It defines the public portal, workspace surfaces, 20 production departments, department page contract, JARVISER agent network, model gateway, asset provenance, workflow graph, 12 UI templates, seven themes, FUI/HUD layers, data model, governance, operational states and five-phase roadmap. This is a design and implementation baseline; the operational truth and limitations above remain controlling for the currently deployed prototype.
+
+
+## MAGOLAMAQ Project Core v0.3.1
+- PostgreSQL migration: `0032_magolamaq_project_core.sql`.
+- API: `/api/magolamaq/status`, `/api/magolamaq/projects`, and `/api/magolamaq/projects/:id`.
+- All project API routes require the existing TRAMPILLERA administrator session. Sign in through `/control/` and return to the Production Desk.
+- Project records contain a title, format, lifecycle status, JSON production document, version and timestamps.
+- Updates use optimistic version checks. A concurrent edit returns HTTP 409 rather than silently overwriting another session.
+- The Production Desk can create, list, open and save shared project documents. Script, character, location, shot and checklist records are included in the project document.
+- Project data is stored in PostgreSQL; browser-local copies remain as a convenience and are not treated as proof of a successful cloud save.
+- Media binaries, AI model execution, job queues, rendering workers and cross-user collaboration are not part of this milestone.
+- The API writes project create/update audit events to the existing audit log.
