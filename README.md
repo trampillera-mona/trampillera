@@ -9,6 +9,7 @@ A single deployable application that serves the full TRAMPILLERA platform interf
 - `/city/` — ITY CITY module launcher and employee digital environment.
 - `/moon-bay/` — MOON BAY FINANCIAL CENTRE and the Daisy City lunar-settlement concept explorer gateway.
 - `/commerce/` — MBFC Commerce Desk catalogue preview linking existing TRAMPILLERA worlds and the isolated PAY LAB test service.
+- `/magolamaq/` — MAGOLAMAQ STUDIO AI Film & Digital World Production workspace prototype.
 - `/city/workspace/` — preserved employee workspace prototype.
 - `/city/campus/` — Corporate Campus source application.
 - `/city/multiverse/` — Corporate Multiverse source application.
@@ -130,7 +131,7 @@ Run `sh scripts/check.sh` for JavaScript syntax checks, AI provider adapter unit
 
 ## Architecture, research portfolio and release records
 
-The canonical technical documentation index is [docs/architecture/README.md](docs/architecture/README.md). It links the platform architecture, federated-module specification, source-based module inventory, JARVISER provider contract, language/voice audit, and Audience Intelligence & Growth design.
+The canonical technical documentation index is [docs/architecture/README.md](docs/architecture/README.md). The MAGOLAMAQ STUDIO master architecture is documented in [MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md](docs/architecture/MAGOLAMAQ_STUDIO_MASTER_SPECIFICATION_v1.0.md). It links the platform architecture, federated-module specification, source-based module inventory, JARVISER provider contract, language/voice audit, and Audience Intelligence & Growth design.
 
 The wider project portfolio and implementation boundaries are recorded in [TRAMPILLERA Ecosystem Portfolio — 2026-11-25](docs/architecture/TRAMPILLERA_ECOSYSTEM_PORTFOLIO_2026-11-25.md). Separate prototypes and research initiatives are not automatically modules of this deployed application.
 
