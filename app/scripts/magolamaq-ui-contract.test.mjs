@@ -94,3 +94,18 @@ test("Camera and Stereo inspector tabs switch their own control panes", () => {
   assert.match(app, /querySelectorAll\("\[data-inspector-tab\]"\)/);
   assert.match(app, /pane\.hidden=pane\.dataset\.inspectorPane!==selected/);
 });
+
+test("TRAMPILLERA MEDIA watermark is burned into local render frames", () => {
+  assert.match(sources["app.js"], /TRAMPILLERA MEDIA/);
+  assert.match(sources["app.js"], /ctx\.fillRect\(markX,markY/);
+  assert.match(sources["app.js"], /ctx\.fillText\(markText/);
+});
+
+test("WAN Fast export is withheld until watermark transcoding succeeds", () => {
+  const wan = sources["wan-fast.js"];
+  assert.match(wan, /async function watermarkVideo\(sourceUrl\)/);
+  assert.match(wan, /TRAMPILLERA MEDIA/);
+  assert.match(wan, /WATERMARK VERIFIED/);
+  assert.match(wan, /DOWNLOAD WATERMARKED VIDEO/);
+  assert.doesNotMatch(wan, /OPEN \/ SAVE GENERATED MP4/);
+});
