@@ -34,8 +34,8 @@
         <div class="mc-model-meta" id="mc-model-meta"></div>
         <label for="mc-endpoint">WORKER BASE URL</label>
         <input id="mc-endpoint" type="url" inputmode="url" placeholder="http://127.0.0.1:8188">
-        <div class="mc-inline"><button type="button" class="secondary" id="mc-save">SAVE PROFILE</button><button type="button" class="secondary" id="mc-check">CHECK /health</button></div>
-        <p class="mc-note">Endpoint is stored in this browser only. A health response confirms endpoint reachability, not model weights or successful inference. Browser CORS may block local checks.</p>
+        <div class="mc-inline"><button type="button" class="secondary" id="mc-save">SAVE PROFILE</button><button type="button" class="secondary" id="mc-check">CHECK COMFYUI /system_stats</button></div>
+        <p class="mc-note">Endpoint is stored in this browser only. Checks ComfyUI /system_stats first, then /health as a fallback. API reachability does not prove model weights or inference. Browser CORS may block local checks.</p>
         <div class="mc-result" id="mc-endpoint-result">Endpoint: NOT CONFIGURED · Model: NOT CONNECTED</div>
       </div>
       <div class="mc-card">
@@ -90,16 +90,27 @@
     if (!endpoint) { result.textContent = "CHECK BLOCKED · ENTER A WORKER BASE URL FIRST"; return; }
     endpointResponds = false;
     panel.querySelector("#mc-state").textContent = "CHECKING ENDPOINT…";
-    result.textContent = "REQUESTING " + endpoint + "/health";
+    result.textContent = "REQUESTING " + endpoint + "/system_stats (ComfyUI), then /health fallback";
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
+    const timeout = setTimeout(() => controller.abort(), 7000);
     try {
-      const response = await fetch(endpoint + "/health", { method:"GET", signal:controller.signal, headers:{ "Accept":"application/json" } });
-      endpointResponds = response.ok;
-      result.textContent = response.ok
-        ? "ENDPOINT RESPONDS · HTTP " + response.status + " · MODEL LOAD / INFERENCE NOT VERIFIED"
-        : "ENDPOINT REPLIED · HTTP " + response.status + " · MODEL NOT VERIFIED";
+      let response = null, route = "";
+      for (const candidate of ["/system_stats", "/health"]) {
+        try {
+          const attempt = await fetch(endpoint + candidate, { method:"GET", signal:controller.signal, headers:{ "Accept":"application/json" }, cache:"no-store" });
+          if (attempt.ok) { response = attempt; route = candidate; break; }
+          result.textContent = "ROUTE " + candidate + " REPLIED · HTTP " + attempt.status + " · TRYING FALLBACK";
+        } catch (error) {
+          if (error.name === "AbortError") throw error;
+          result.textContent = "ROUTE " + candidate + " FAILED · TRYING FALLBACK";
+        }
+      }
+      endpointResponds = !!response;
+      result.textContent = response
+        ? "API RESPONDS · " + route + " · HTTP " + response.status + " · MODEL WEIGHTS / WORKFLOW / INFERENCE NOT VERIFIED"
+        : "NO SUPPORTED HEALTH ROUTE RESPONDED · COMFYUI /system_stats AND /health UNVERIFIED";
     } catch (error) {
+      endpointResponds = false;
       result.textContent = error.name === "AbortError"
         ? "CHECK TIMEOUT · ENDPOINT UNVERIFIED"
         : "CHECK FAILED · CORS / NETWORK / WORKER UNAVAILABLE";
