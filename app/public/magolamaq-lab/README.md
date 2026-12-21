@@ -1,35 +1,40 @@
-# MAGOLAMAQ Studio — Windowed Production Workspace
+# MAGOLAMAQ — AI Film & Digital World Production Studio
 
-Browser-local experimental film and digital-world production workspace.
+A multi-workspace production platform shell hosted as an isolated static module inside TRAMPILLERA.
 
-## Workspace windows
-- Media Bin: import JPG, PNG and WebP images, switch back to the procedural demo scene.
-- Scene Monitor: live canvas preview with Classic 2D, Anaglyph, Side-by-Side and heuristic Depth modes.
-- Transport: play, pause, stop, return to start, frame-step, fullscreen monitor and timecode.
-- Edit Timeline: 10-second sequence with video and procedural-audio lanes; scrub by moving the timeline control.
-- Scene Inspector: camera path, motion amplitude/speed, parallax, focus plane and render quality.
-- Audio Deck: independently play/stop generated stereo ambience; choose ambient, pulse or drone and adjust master level.
-- Render & Playback: render a 10/12/15-second clip at 24/30 fps, monitor progress, play the output and download the file.
-- Production Log: local operational events and render outcomes.
+## Platform workspaces
+- Home — production control room and department shortcuts.
+- Models — searchable/filterable catalog of image, video, audio, editing and 3D tools. Each model profile states that provider execution is not connected.
+- Projects — create, open and delete local project records using browser localStorage.
+- Workflows — choose a production template, add/remove steps and save workflow recipes locally. This is planning only; it does not execute provider jobs.
+- Timeline Editor — existing browser-local experimental scene monitor, 2.5D camera, stereo preview, timeline and MediaRecorder export.
+- Media Library — session-level image import and visual asset listing.
+- Audio Studio — entry point to the existing procedural audio deck.
+- 3D & Digital Worlds — department workspace with explicit integration status.
+- Render Studio — export information and direct access to the existing local render/player.
+- Store — provider and extension connection directory placeholder.
 
-## Current engine
-- Browser Canvas 2D compositing and heuristic depth buffer.
-- 2.5D camera motion: orbit, dolly, pendulum and ambient breath.
-- Procedural stereo audio generated through Web Audio oscillators.
-- Canvas capture + Web Audio MediaStream + MediaRecorder export where browser APIs support it.
-- No backend media processing is required; Render serves the static studio files.
+## Model catalog
+The catalog contains a broad sample of current creative model families and tool categories, including video generation, image generation, speech/music/audio, video editing, upscaling, segmentation, camera control and 3D asset generation. Catalog entries are not proof of provider availability, licensing, API access, pricing or model version. All entries are marked NOT CONNECTED in this prototype.
 
-## Limitations — stated explicitly
-- Depth is a heuristic based on luminance, local contrast and radial position. It is NOT AI depth estimation.
-- 2.5D is image warping/parallax, not full 3D reconstruction.
-- Audio is synthesized tonal ambience, not speech, Foley, licensed music or a full multitrack DAW.
-- Export depends on MediaRecorder, canvas.captureStream, Web Audio and combined MediaStream track support. Android browser support varies.
-- Export is performed in real time. A slower device can take longer or drop frames.
-- No server-side rendering, neural model, GPU compute claim, ProRes, OpenEXR or DCP encoder is included.
-- Device profile values are browser hints, not a full hardware benchmark.
-- This is not an emulator of original SETUN hardware.
+## Operational truth
+- No external AI provider API is configured by this module.
+- The model detail panel is informational. Its generation action remains disabled.
+- Workflow recipes are saved locally and are not executed.
+- Project metadata uses browser localStorage; it is not synced to a server or account.
+- Imported media is session-local and is not uploaded to Render or persisted remotely.
+- The Timeline Editor retains its browser-local Canvas/Web Audio/MediaRecorder experimental engine.
+- No server-side rendering, GPU inference, full 3D reconstruction, or production AI generation is claimed.
+
+## Existing local engine limitations
+- Depth is heuristic, not AI depth estimation.
+- 2.5D image projection is not full 3D reconstruction.
+- Audio is procedural tonal ambience, not a full DAW, voice model or licensed music library.
+- Export depends on browser MediaRecorder, canvas.captureStream, Web Audio and combined MediaStream support. Browser/device compatibility must be tested.
+- Export is performed in real time and may be slow on low-powered devices.
 
 ## Verification
-- JavaScript syntax is checked before deployment.
-- HTML IDs are checked against JavaScript selectors.
-- A successful deployment does NOT prove browser playback or media export. Test in the target browser: load a scene, play the audio deck, render a 10-second clip, play the output, and confirm that video and sound are present.
+- JavaScript syntax checked for both platform.js and app.js.
+- All JavaScript ID selectors resolve to unique IDs in index.html.
+- Navigation targets and view containers were checked for matching names.
+- Deployment success alone does not prove in-browser playback, audio or export. Test on the target browser/device.
