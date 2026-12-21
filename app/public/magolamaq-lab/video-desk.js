@@ -32,7 +32,7 @@
         <div class="mvd-prompt-tools"><button type="button" id="mvd-example">INSERT CINEMATIC EXAMPLE</button><span id="mvd-prompt-count">0 characters</span></div>
         <label class="mvd-label" for="mvd-negative">NEGATIVE PROMPT / EXCLUSIONS</label><textarea id="mvd-negative" rows="3" placeholder="Flicker, distorted anatomy, identity drift, unwanted text…"></textarea>
         <div class="mvd-field-grid">
-          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.1-fast">WAN 2.1 FAST · CAUSVID · 480P</option><option value="wan-2.2-ti2v-5b" selected>WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
+          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.1-fast" selected>WAN 2.1 FAST · CAUSVID · 480P · PUBLIC DEMO</option><option value="wan-2.2-ti2v-5b">WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
           <label>DURATION<select id="mvd-duration"><option selected>5</option><option>6</option><option>8</option><option>10</option><option>15</option></select></label>
           <label>ASPECT RATIO<select id="mvd-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></label>
           <label>RESOLUTION<select id="mvd-resolution"><option selected>480p</option><option>720p</option><option>1080p</option></select></label>
@@ -243,7 +243,7 @@
   });
   $("mvd-reset").addEventListener("click", () => {
     clearSource(); $("mvd-prompt").value=""; $("mvd-negative").value=""; $("mvd-prompt-count").textContent="0 characters";
-    $("mvd-mode").value="image-to-video"; $("mvd-model").value="wan-2.2-ti2v-5b"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
+    $("mvd-mode").value="image-to-video"; $("mvd-model").value="wan-2.1-fast"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
   });
   updateMode();
 })();
