@@ -123,7 +123,7 @@ test("WAN 2.1 Fast uses the public no-token manual handoff", () => {
   assert.match(wan, /OPEN PUBLIC WAN 2\.1 GENERATOR/);
   assert.match(wan, /DOWNLOAD SELECTED IMAGE/);
   assert.match(wan, /COPY SCENE PROMPT/);
-  assert.match(wan, /NO API TOKEN/);
-  assert.match(wan, /NO AUTOMATIC TRANSFER/);
+  assert.match(wan, /No Hugging Face API token is requested or stored/i);
+  assert.match(wan, /does not upload files automatically/i);
   assert.doesNotMatch(wan, /hf_token|app\.predict|HUGGING FACE ACCESS TOKEN/);
 });
