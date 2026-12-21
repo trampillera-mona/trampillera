@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Standalone image-to-video generation with Wan 2.2 Fast.">
+<title>TRAMPILLERA MEDIA · WAN 2.2 FAST</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#101820;color:#eaf3f6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#24404b 0,transparent 55%),#101820}
+main{width:min(760px,100%);margin:auto;padding:clamp(18px,4vw,38px)}
+header{padding:12px 0 24px;border-bottom:1px solid #31444b;margin-bottom:24px}
+.brand{font-size:11px;letter-spacing:.2em;color:#85d9e4;font-weight:800}
+h1{font-size:clamp(27px,6vw,42px);letter-spacing:-.04em;margin:15px 0 7px}
+.sub{color:#a9bbc1;font-size:13px;line-height:1.6;margin:0}
+.model{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:9px 12px;border:1px solid #42616a;border-radius:8px;color:#b9eaf0;font-size:11px;letter-spacing:.08em}
+.dot{width:7px;height:7px;border-radius:50%;background:#70d6a2;box-shadow:0 0 12px #70d6a2}
+.panel{background:#17232a;border:1px solid #31444b;border-radius:16px;padding:clamp(16px,3vw,24px);box-shadow:0 20px 70px #0003}
+.field{display:grid;gap:9px;margin:0 0 19px}
+label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b6cbd1}
+input[type=file],textarea,select{width:100%;border:1px solid #3a515a;border-radius:10px;background:#0f191f;color:#edf7f9;padding:13px;font:inherit;font-size:13px}
+textarea{min-height:145px;resize:vertical;line-height:1.55}
+.preview{display:none;margin-top:10px;max-height:310px;max-width:100%;object-fit:contain;border:1px solid #3a515a;border-radius:10px;background:#0b1216}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.5;color:#bdcdd1;margin:8px 0 18px}
+.consent input{margin-top:3px;accent-color:#70d6e2}
+button{width:100%;border:0;border-radius:10px;padding:15px 18px;background:linear-gradient(110deg,#8be3e8,#4caebc);color:#0c1a20;font-weight:800;letter-spacing:.08em;font-size:12px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-top:16px;padding:12px 14px;border-radius:9px;background:#101a20;border:1px solid #31444b;color:#a9c0c7;font-size:12px;line-height:1.5;white-space:pre-wrap}
+.result{margin-top:18px;display:grid;gap:12px}
+video{width:100%;max-height:460px;background:#05090b;border-radius:10px}
+.download{display:block;text-align:center;text-decoration:none;border:1px solid #52717a;border-radius:9px;padding:12px;color:#c8f2f5;font-size:12px;font-weight:700}
+.foot{font-size:11px;line-height:1.6;color:#82969d;margin:18px 2px 0}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">TRAMPILLERA MEDIA</div>
+ <h1>WAN 2.2 FAST</h1>
+ <p class="sub">Image to video · Upload one image, describe the motion, receive your generated clip.</p>
+ <div class="model"><span class="dot"></span> WAN-AI / WAN2.2-I2V-A14B · LIGHTNING LoRA</div>
+</header>
+<section class="panel" aria-label="Video generation">
+ <div class="field">
+  <label for="image">Starting image · PNG / JPG / WebP · max 8 MB</label>
+  <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+  <img id="preview" class="preview" alt="Selected starting image preview">
+ </div>
+ <div class="field">
+  <label for="prompt">Motion prompt</label>
+  <textarea id="prompt" maxlength="1800" placeholder="Describe what moves, what stays consistent, camera movement, lighting and atmosphere…"></textarea>
+ </div>
+ <div class="row">
+  <div class="field">
+   <label for="duration">Clip duration</label>
+   <select id="duration"><option value="3.5">3.5 seconds</option><option value="4">4 seconds</option><option value="4.5">4.5 seconds</option></select>
+  </div>
+  <div class="field">
+   <label for="steps">Inference steps</label>
+   <select id="steps"><option value="4">4 · Fast</option><option value="6" selected>6 · Balanced</option><option value="8">8 · More detail</option></select>
+  </div>
+ </div>
+ <label class="consent"><input id="consent" type="checkbox"><span>I approve sending this image and prompt to the public Hugging Face GPU Space for generation. Do not upload private or sensitive images.</span></label>
+ <button id="generate" type="button">GENERATE VIDEO</button>
+ <div id="status" class="status" role="status" aria-live="polite">Ready. Select an image and describe its motion.</div>
+ <div id="result" class="result"></div>
+</section>
+<p class="foot">Public community GPU service. Availability, queue time and free quota are controlled by Hugging Face and may change. No API token is requested or stored. The image is sent only after you confirm above. Generated files are retrieved into this browser and are not automatically published or added to another studio.</p>
+</main>
+<script type="module">
+const SPACE = "zerogpu-aoti/wan2-2-fp8da-aoti-faster";
+const MAX_IMAGE = 8 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+let sourceFile = null, previewUrl = "", busy = false, resultUrl = "";
+const say = message => { $("status").textContent = message; };
+$("image").addEventListener("change", () => {
+  sourceFile = $("image").files?.[0] || null;
+  $("result").replaceChildren();
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = "";
+  if (!sourceFile) { $("preview").style.display = "none"; return; }
+  if (!["image/png","image/jpeg","image/webp"].includes(sourceFile.type) || sourceFile.size > MAX_IMAGE) {
+    sourceFile = null; $("image").value = ""; $("preview").style.display = "none";
+    say("Choose a PNG, JPEG or WebP image up to 8 MB."); return;
+  }
+  previewUrl = URL.createObjectURL(sourceFile);
+  $("preview").src = previewUrl; $("preview").style.display = "block";
+  say("Image selected. It stays in this browser until you approve generation.");
+});
+function resultFile(data) {
+  if (typeof data === "string") return data;
+  if (data && typeof data === "object") return data.url || data.path || data.video?.url || data.video?.path || "";
+  return "";
+}
+$("generate").addEventListener("click", async () => {
+  if (busy) return;
+  const prompt = $("prompt").value.trim();
+  if (!sourceFile) return say("Select a starting image first.");
+  if (prompt.length < 12) return say("Write a motion prompt of at least 12 characters.");
+  if (!$("consent").checked) return say("Confirm external image and prompt submission before generating.");
+  busy = true; $("generate").disabled = true; $("result").replaceChildren();
+  try {
+    say("Loading the public Gradio client…");
+    const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@2.8.0/dist/index.min.js");
+    say("Connecting to Wan 2.2 Fast. The public GPU may need to wake up.");
+    const client = await Client.connect(SPACE);
+    say("Submitting image and prompt to the Hugging Face queue…");
+    const job = client.submit("/generate_video", [
+      handle_file(sourceFile),
+      prompt,
+      Number($("steps").value),
+      "blurry, distorted face, extra limbs, duplicate subject, flicker, text, watermark",
+      Number($("duration").value),
+      1,
+      1,
+      42,
+      true
+    ]);
+    for await (const message of job) {
+      if (message?.type === "status") {
+        const stage = message.stage || message.status || "processing";
+        const position = message.position != null ? " · queue position " + message.position : "";
+        say("Wan 2.2 · " + stage + position);
+      }
+    }
+    say("Generation job finished. Retrieving the video file…");
+    const responseData = await job.result();
+    const fileRef = resultFile(responseData?.data?.[0]);
+    if (!fileRef) throw new Error("The Space finished without returning a video file.");
+    const response = await fetch(fileRef);
+    if (!response.ok) throw new Error("Video retrieval failed: HTTP " + response.status);
+    const blob = await response.blob();
+    if (!blob.size || !blob.type.startsWith("video/")) throw new Error("The returned file is empty or is not a video.");
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    resultUrl = URL.createObjectURL(blob);
+    const video = document.createElement("video");
+    video.controls = true; video.playsInline = true; video.preload = "metadata"; video.src = resultUrl;
+    const download = document.createElement("a");
+    download.className = "download"; download.href = resultUrl; download.download = "TRAMPILLERA-MEDIA-WAN22-" + Date.now() + ".mp4";
+    download.textContent = "DOWNLOAD GENERATED VIDEO";
+    $("result").replaceChildren(video, download);
+    say("VIDEO RECEIVED · " + (blob.size / 1024 / 1024).toFixed(2) + " MB. Review and download it below.");
+  } catch (error) {
+    say("GENERATION NOT COMPLETED · " + (error?.message || String(error)) + ". The public Space may be busy, sleeping or out of free GPU quota. No video is claimed unless a valid video file is received.");
+  } finally {
+    busy = false; $("generate").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
