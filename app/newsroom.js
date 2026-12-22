@@ -12,7 +12,7 @@ export const NEWS_REGIONS = Object.freeze([
   "southern-serbia", "kosovo-metohija", "western-balkans", "serbia", "regional",
   "bosnia-and-herzegovina", "montenegro", "croatia", "albania", "north-macedonia",
   "slovenia", "bulgaria", "romania", "greece", "turkey",
-  "malaysia", "melaka", "singapore", "indonesia", "brunei", "thailand",
+  "poland", "dolnoslaskie", "kujawsko-pomorskie", "lubelskie", "lubuskie", "lodzkie", "malopolskie", "mazowieckie", "opolskie", "podkarpackie", "podlaskie", "pomorskie", "slaskie", "swietokrzyskie", "warminsko-mazurskie", "wielkopolskie", "zachodniopomorskie",\n  "malaysia", "melaka", "singapore", "indonesia", "brunei", "thailand",
   "vietnam", "philippines", "cambodia", "laos", "myanmar", "nusantara", "southeast-asia"
 ]);
 
@@ -45,7 +45,7 @@ function inferPolishRegion(text) {
     ["zachodniopomorskie", /zachodniopomorsk|west pomeranian|szczecin|koszalin|swinoujscie/]
   ];
   const matches = regions.filter(([,pattern]) => pattern.test(text));
-  return matches.length === 1 ? matches[0][0] : "Poland";
+  return matches.length === 1 ? matches[0][0] : "poland";
 }
 
 export function inferNewsRegion(countryCode, value = "") {
