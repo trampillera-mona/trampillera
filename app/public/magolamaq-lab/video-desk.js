@@ -139,8 +139,10 @@
       wanDetail.textContent = "Worker not verified: " + (error?.message || "network/CORS error") + ". Check HTTPS, CORS and /system_stats access.";
     } finally { check.disabled = false; }
   });
-  $("mvd-mode").value="image-to-video"; $("mvd-mode").disabled=true;\n  $("mvd-mode").addEventListener("change", updateMode);
-  $("mvd-model").value="magolamaq-wan22-i2v"; $("mvd-model").disabled=true;\n  $("mvd-model").addEventListener("change", updateMode);
+  $("mvd-mode").value="image-to-video"; $("mvd-mode").disabled=true;
+  $("mvd-mode").addEventListener("change", updateMode);
+  $("mvd-model").value="magolamaq-wan22-i2v"; $("mvd-model").disabled=true;
+  $("mvd-model").addEventListener("change", updateMode);
   function updateMode() {
     const imageMode = $("mvd-mode").value === "image-to-video";
     $("mvd-source-state").textContent = sourceFile ? "IMAGE LOADED" : (imageMode ? "IMAGE REQUIRED" : "OPTIONAL IMAGE");
