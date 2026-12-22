@@ -880,7 +880,7 @@ app.post("/api/internal/newsroom/ingest", requireNewsroomIngestToken, asyncRoute
       const countryCode=NEWS_COUNTRIES.includes(String(item?.countryCode||"").toUpperCase()) ? String(item.countryCode).toUpperCase() : src.country_code;
       const audienceMode=normalizeLocalAudience(countryCode);
       const category=NEWS_CATEGORIES.includes(item?.category) ? item.category : "international-events";
-      const regionTags=Array.isArray(item?.regionTags)?item.regionTags.filter(x=>NEWS_REGIONS.includes(x)).slice(0,5):[countryCode==="WB"?"western-balkans":countryCode.toLowerCase()];
+      const regionTags=Array.isArray(item?.regionTags)?item.regionTags.filter(x=>NEWS_REGIONS.includes(x)).slice(0,5):[countryCode==="WB"?"western-balkans":countryCode==="PL"?"poland":countryCode.toLowerCase()];
       const snapshot=JSON.stringify({intake:"RSS_ATOM",sourceKey,originalLanguage:src.language_code,ingestedAt:new Date().toISOString()});
       const existing=await client.query("SELECT id,image_url FROM news_items WHERE original_url=$1 AND publication_status<>'ARCHIVED' FOR UPDATE",[originalUrl]);
       if(existing.rowCount) {
