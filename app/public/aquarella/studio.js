@@ -17,6 +17,7 @@
     resultUrl: "",
     resultBlob: null,
     recorder: null,
+    localCancelled: false,
     animationFrame: 0
   };
 
@@ -49,11 +50,10 @@
     nodes.forEach(node => {
       node.classList.remove("active","done","fail");
       const name = node.dataset.stage;
-      if (name === stage) node.classList.add(stage === "failed" ? "fail" : "active");
+      if (name === stage) node.classList.add(stage === "failed" || stage === "cancelled" ? "fail" : stage === "completed" ? "done" : "active");
       else if (stage === "failed" && stageOrder.indexOf(name) >= 0 && stageOrder.indexOf(name) < currentIndex) node.classList.add("done");
       else if (stage === "cancelled" && stageOrder.indexOf(name) >= 0 && stageOrder.indexOf(name) < currentIndex) node.classList.add("done");
       else if (currentIndex >= 0 && stageOrder.indexOf(name) >= 0 && stageOrder.indexOf(name) < currentIndex) node.classList.add("done");
-      else if (stage === "completed" && name === "completed") node.classList.add("done");
     });
     if (stage === "cancelled") $("pipeline").querySelector('[data-stage="cancelled"]').classList.add("fail");
     if (message) setMessage(message, stage === "failed" || stage === "cancelled" ? "bad" : stage === "completed" ? "good" : "");
@@ -234,6 +234,7 @@
   }
 
   function safeProviderUrl(raw) {
+    if (!raw) throw new Error("The provider completed without returning a video URL.");
     const url = new URL(raw,SPACE);
     const allowed = url.protocol === "https:" &&
       (url.hostname === new URL(SPACE).hostname || url.hostname.endsWith(".hf.space") || url.hostname === "huggingface.co");
@@ -352,6 +353,7 @@
   }
 
   async function runLocalPreview() {
+    state.localCancelled = false;
     if (!state.image) throw new Error("Select a source image first.");
     const canvas = $("previewCanvas");
     const size = canvasSize();
@@ -388,6 +390,7 @@
     const blob = await finished;
     stream.getTracks().forEach(track => track.stop());
     state.recorder = null;
+    if (state.localCancelled) throw new DOMException("Local preview cancelled","AbortError");
     if (!blob.size) throw new Error("The browser returned an empty local preview file.");
     showVideo(blob,"LOCAL CANVAS PREVIEW · NOT AI");
     setStage("completed","LOCAL CANVAS PREVIEW COMPLETED · Browser-generated camera motion only. This is not WAN 2.2 inference.");
@@ -425,6 +428,7 @@
 
   function cancel() {
     if (state.controller) state.controller.abort();
+    if (state.recorder) state.localCancelled = true;
     if (state.recorder && state.recorder.state !== "inactive") state.recorder.stop();
     cancelAnimationFrame(state.animationFrame);
   }
