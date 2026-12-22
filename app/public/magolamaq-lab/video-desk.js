@@ -245,7 +245,8 @@
   });
   $("mvd-reset").addEventListener("click", () => {
     clearSource(); $("mvd-prompt").value=""; $("mvd-negative").value=""; $("mvd-prompt-count").textContent="0 characters";
-    $("mvd-mode").value="image-to-video"; $("mvd-model").value="wan-2.1-fast"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
+    $("mvd-mode").value="image-to-video"; $("mvd-model").value="magolamaq-wan22-i2v"; $("mvd-job-state").textContent="FORM RESET · NO JOB CREATED"; updateMode();
   });
   updateMode();
+  setView();
 })();
