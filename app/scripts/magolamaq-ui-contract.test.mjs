@@ -10,7 +10,7 @@ const read = (name) => readFileSync(resolve(lab, name), "utf8");
 const html = read("index.html");
 const files = [
   "app.js", "platform.js", "production.js", "model-center.js",
-  "video-desk.js", "wan-fast.js", "wan21.js", "character-rig.js",
+  "video-desk.js", "wan-fast.js", "wan21.js", "niftyvid.js", "character-rig.js",
   "puppet-composer.js", "character-extraction.js"
 ];
 const sources = Object.fromEntries(files.map(name => [name, read(name)]));
@@ -126,4 +126,30 @@ test("WAN 2.1 Fast uses the public no-token manual handoff", () => {
   assert.match(wan, /No Hugging Face API token is requested or stored/i);
   assert.match(wan, /does not upload files automatically/i);
   assert.doesNotMatch(wan, /hf_token|app\.predict|HUGGING FACE ACCESS TOKEN/);
+});
+
+
+test("NiftyVid runs inside MAGOLAMAQ through a same-origin WAN 2.2 proxy", () => {
+  const page = read("index.html");
+  const adapter = sources["niftyvid.js"];
+  assert.match(page, /src="\.\/niftyvid\.js\?v=/);
+  assert.match(adapter, /nifty-vid-wan22/);
+  assert.match(adapter, /\/api\/magolamaq\/niftyvid\/generate/);
+  assert.match(adapter, /mvd-nifty-consent/);
+  assert.match(adapter, /consumeSse/);
+  assert.match(adapter, /DOWNLOAD WAN 2\.2 MP4/);
+  assert.match(adapter, /NO OUTPUT CLAIMED/);
+  assert.doesNotMatch(adapter, /hf_token|HUGGING FACE ACCESS TOKEN/);
+});
+
+test("NiftyVid server proxy uses the documented public Space contract and validates uploads", () => {
+  const router = readFileSync(resolve(here, "../niftyvid-router.js"), "utf8");
+  assert.match(router, /cbensimon-wan2-2-fp8da-aoti-preview2\.hf\.space/);
+  assert.match(router, /gradio_api\/upload/);
+  assert.match(router, /gradio_api\/call\/" \+ HF_FN_NAME/);
+  assert.match(router, /express\.raw/);
+  assert.match(router, /8mb/);
+  assert.match(router, /text\/event-stream/);
+  assert.match(router, /duration_seconds/);
+  assert.match(router, /DEFAULT_NEGATIVE_PROMPT/);
 });
