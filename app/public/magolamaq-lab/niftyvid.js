@@ -10,7 +10,7 @@
 
   const css = document.createElement("style");
   css.textContent =
-    ".mvd-nifty-panel{display:none}" +
+    ".mvd-nifty-panel{display:block!important;visibility:visible!important;opacity:1!important}" +
     ".mvd-nifty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}" +
     ".mvd-nifty-grid label{display:grid;gap:6px;color:#aab8c2;font:10px Inter,system-ui;letter-spacing:.08em}" +
     ".mvd-nifty-grid input{width:100%;min-width:0;padding:10px;border:1px solid #4b6470;border-radius:5px;background:#0b1118;color:#edf4f7}" +
@@ -33,12 +33,11 @@
     const desk = document.getElementById("magolamaq-video-desk");
     if (!desk || desk.dataset.magolamaqWan22Ready === "true") return;
     const model = desk.querySelector("#mvd-model");
-    const anchor = desk.querySelector(".mvd-wan-panel");
-    const mainButton = desk.querySelector("#mvd-generate-local");
-    if (!model || !anchor || !mainButton) return;
+    const anchor = desk.querySelector("#mvd-prompt")?.closest(".mvd-panel") || desk.querySelector(".mvd-wan-panel");
+    if (!anchor) return;
     desk.dataset.magolamaqWan22Ready = "true";
 
-    if (!model.querySelector('option[value="' + MODEL_ID + '"]')) {
+    if (model && !model.querySelector('option[value="' + MODEL_ID + '"]')) {
       const option = document.createElement("option");
       option.value = MODEL_ID;
       option.textContent = "NIFTYVID · WAN 2.2 I2V";
@@ -47,7 +46,7 @@
 
     const panel = document.createElement("section");
     panel.className = "mvd-panel mvd-nifty-panel";
-    panel.hidden = true;
+    panel.hidden = false;
     panel.innerHTML =
       '<div class="mvd-panel-head"><div><span class="section-kicker">IN-STUDIO ADAPTER · WAN 2.2</span><h3>NIFTYVID · WAN 2.2 Image-to-Video</h3></div><span class="mvd-mini-state">PUBLIC GPU · NO API KEY</span></div>' +
       '<p class="mvd-note">NiftyVid public GPU adapter: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
@@ -56,20 +55,18 @@
       '<button class="mvd-nifty-generate" id="mvd-nifty-generate" type="button">▶ GENERATE VIDEO · NIFTYVID WAN 2.2</button>' +
       '<div class="mvd-nifty-status" id="mvd-nifty-status">READY · NO IMAGE OR PROMPT HAS BEEN UPLOADED.</div>' +
       '<div class="mvd-nifty-result" id="mvd-nifty-result"></div>';
+    panel.style.display = "block";
     anchor.insertAdjacentElement("afterend", panel);
 
     const $ = id => panel.querySelector("#" + id);
     const generateButton = panel.querySelector("#mvd-nifty-generate");
     const show = () => {
-      const active = model.value === MODEL_ID;
-      panel.hidden = !active;
-      panel.style.display = active ? "block" : "none";
-      if (active) {
-
-        desk.querySelector("#mvd-wan-detail").textContent = "MAGOLAMAQ WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
-      }
+      panel.hidden = false;
+      panel.style.display = "block";
+      if (model) model.value = MODEL_ID;
+      const detail = desk.querySelector("#mvd-wan-detail");
+      if (detail) detail.textContent = "MAGOLAMAQ WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
     };
-    model.addEventListener("change", show);
 
     generateButton.addEventListener("click", generate);
 
