@@ -53,29 +53,25 @@
       '<p class="mvd-note">NiftyVid public GPU adapter: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
       '<div class="mvd-nifty-grid"><label>VIDEO LENGTH · SECONDS<input id="mvd-nifty-duration" type="number" min="0.5" max="4.5" step="0.1" value="3.5"></label><label>INFERENCE STEPS<input id="mvd-nifty-steps" type="number" min="1" max="12" step="1" value="6"></label></div>' +
       '<label class="mvd-nifty-consent"><input id="mvd-nifty-consent" type="checkbox"><span><b>Approve external processing for this generation.</b><br>The selected image and motion prompt will be uploaded to the public WAN 2.2 Space. Consent resets after each attempt. Do not send confidential or sensitive images.</span></label>' +
+      '<button class="mvd-nifty-generate" id="mvd-nifty-generate" type="button">▶ GENERATE VIDEO · NIFTYVID WAN 2.2</button>' +
       '<div class="mvd-nifty-status" id="mvd-nifty-status">READY · NO IMAGE OR PROMPT HAS BEEN UPLOADED.</div>' +
       '<div class="mvd-nifty-result" id="mvd-nifty-result"></div>';
     anchor.insertAdjacentElement("afterend", panel);
 
     const $ = id => panel.querySelector("#" + id);
+    const generateButton = panel.querySelector("#mvd-nifty-generate");
     const show = () => {
       const active = model.value === MODEL_ID;
       panel.hidden = !active;
       panel.style.display = active ? "block" : "none";
       if (active) {
-        mainButton.textContent = "▶ GENERATE VIDEO · NIFTYVID WAN 2.2";
-        mainButton.title = "Submit one image and motion prompt to the public WAN 2.2 GPU after consent.";
+
         desk.querySelector("#mvd-wan-detail").textContent = "MAGOLAMAQ WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
       }
     };
     model.addEventListener("change", show);
 
-    mainButton.addEventListener("click", event => {
-      if (model.value !== MODEL_ID) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      generate();
-    }, true);
+    generateButton.addEventListener("click", generate);
 
     async function generate() {
       if (busy) return;
@@ -102,8 +98,8 @@
       const steps = Math.max(1, Math.min(12, Math.round(Number($("mvd-nifty-steps").value) || 6)));
       $("mvd-nifty-consent").checked = false;
       busy = true;
-      mainButton.disabled = true;
-      mainButton.textContent = "GENERATING · MAGOLAMAQ WAN 2.2…";
+      generateButton.disabled = true;
+      generateButton.textContent = "GENERATING · MAGOLAMAQ WAN 2.2…";
       $("mvd-render-state").textContent = "WAN 2.2 · JOB SUBMITTED";
       $("mvd-progress-title").textContent = "NIFTYVID · CONNECTING TO PUBLIC GPU";
       $("mvd-progress-detail").textContent = "Image upload and queue submission started after consent.";
@@ -174,8 +170,8 @@
       } finally {
         window.clearInterval(timer);
         busy = false;
-        mainButton.disabled = false;
-        mainButton.textContent = model.value === MODEL_ID ? "▶ GENERATE VIDEO · MAGOLAMAQ WAN 2.2" : "▶ GENERATE VIDEO";
+        generateButton.disabled = false;
+        generateButton.textContent = "▶ GENERATE VIDEO · NIFTYVID WAN 2.2";
       }
     }
 
