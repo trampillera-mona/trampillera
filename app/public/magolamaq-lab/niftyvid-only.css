@@ -1,0 +1,39 @@
+/* Dedicated NiftyVid WAN 2.2 workspace */
+body{background:#070b10!important}
+.topbar{min-height:76px;padding:14px 22px!important}
+.topbar .project,.topbar .top-actions,.menubar,.workspace-sidebar,.platform-status{display:none!important}
+.brand h1{font-size:20px!important;letter-spacing:.08em}
+.brand h1 span{display:none!important}
+.brand-subtitle{color:#8fd8e5!important}
+.workspace-shell{display:block!important;min-height:calc(100vh - 76px)}
+.workspace-main{width:100%!important;max-width:1240px;margin:0 auto;padding:24px!important}
+.app-view:not(#magolamaq-video-desk){display:none!important}
+#magolamaq-video-desk{display:block!important;max-width:1120px;margin:0 auto}
+#magolamaq-video-desk>.view-heading{margin-bottom:22px}
+#magolamaq-video-desk>.view-heading h2{font-size:clamp(25px,4vw,38px)}
+#magolamaq-video-desk>.view-heading p{max-width:700px}
+#magolamaq-video-desk .mvd-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#magolamaq-video-desk .mvd-wan-panel,
+#magolamaq-video-desk .mvd-field-grid,
+#magolamaq-video-desk .mvd-delivery,
+#magolamaq-video-desk #mvd-prepare,
+#magolamaq-video-desk #mvd-download-job,
+#magolamaq-video-desk #mvd-reset,
+#magolamaq-video-desk label[for="mvd-mode"],
+#magolamaq-video-desk label[for="mvd-negative"]{display:none!important}
+#magolamaq-video-desk #mvd-mode,
+#magolamaq-video-desk #mvd-negative{display:none!important}
+#magolamaq-video-desk .mvd-nifty-panel{margin:16px 0!important}
+#magolamaq-video-desk .mvd-nifty-panel[hidden]{display:none!important}
+#magolamaq-video-desk .mvd-output-panel{margin-top:16px}
+#magolamaq-video-desk .mvd-actions{display:flex;gap:10px;flex-wrap:wrap}
+#magolamaq-video-desk #mvd-generate-local{min-height:48px;padding:14px 22px;font-weight:800}
+#magolamaq-video-desk .mvd-note{line-height:1.6}
+@media(max-width:760px){
+ .topbar{padding:12px 14px!important}
+ .workspace-main{padding:14px!important}
+ #magolamaq-video-desk .mvd-grid{grid-template-columns:1fr}
+ #magolamaq-video-desk .mvd-preview-grid{grid-template-columns:1fr}
+ #magolamaq-video-desk .mvd-nifty-grid{grid-template-columns:1fr}
+ #magolamaq-video-desk .mvd-actions>*{width:100%}
+}
