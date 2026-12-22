@@ -34,372 +34,1255 @@
 .news-feed-card p{font-size:12px;color:var(--muted);margin:5px 0}
 .news-feed-card a{color:var(--red);font-size:11px;font-weight:800}
 .news-feed-meta{font-size:10px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
-.news-feed-empty{grid-column:1/-1;padding:18px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
-@media(max-width:650px){.news-feed-list{grid-template-columns:1fr}.news-feed-card{grid-template-columns:88px minmax(0,1fr)}.news-feed-card img{width:88px;height:92px}}
+.news-feed-empty{grid-column:1/-1;padding:18px;border:1px dashe<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regionalne Wydawnictwo i Platforma Kulturalno-Informacyjna</title>
+  <meta name="description" content="O regionie. Dla ludzi. Z kulturą i wiedzą. Nowoczesna polska platforma medialna, agencja informacyjna, agregator wiadomości, cyfrowe archiwum historyczne i mapa GIS Polski." />
 
+  <!-- Zapobieganie migotaniu (FOUC) dla trybu DAY / NIGHT przed wyrenderowaniem body -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('rw-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-/* Classic newspaper homepage — 22 Dec 2026 */
-.utility-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.utility-tools .tool{padding:5px 8px;font-size:10px;border-color:#ffffff45;background:#ffffff0b;color:#fff}
-.utility-tools select.tool{background:#182f46;color:#fff}
-.utility-tools .subscribe-tool{background:#e4bd58;color:#17283a;border-color:#e4bd58;font-weight:900}
-.searchbar{background:var(--panel);border-bottom:1px solid var(--line);padding:11px 0}
-.searchbar .search{display:flex;gap:7px;width:100%}
-.searchbar .search input{flex:1;width:100%;padding:11px 13px;font-size:14px}
-.searchbar .search button{min-width:105px}
-.ticker{overflow:hidden;background:#10243b;color:#fff;border-bottom:3px solid var(--red);min-height:44px}
-.ticker-track{display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:thin}
-.ticker-item{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 14px;border-right:1px solid #ffffff25;color:#e6edf2;font-size:11px}
-.ticker-item b{color:#e5c98e;letter-spacing:.08em;font-size:10px}
-.ticker-item .ticker-urgent{background:#b52e3b;color:#fff;padding:7px 10px;margin:-8px 0 -8px -14px}
-.ticker-item .ticker-live{color:#ff9b9b}
-.ticker-item em{font-style:normal;color:#e8c878;font-size:9px;font-weight:800}
-.frontpage-lead{margin-top:24px}
-.frontpage-lead-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:16px}
-.front-lead-card,.front-story,.front-topic{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
-.front-lead-photo{display:block;min-height:330px;background-image:linear-gradient(0deg,#07121d55,transparent 52%),url('https://upload.wikimedia.org/wikipedia/commons/3/30/Palace_of_Culture_and_Science_in_central_Warsaw%2C_Poland%2C_at_night.jpg');background-size:cover;background-position:center 43%}
-.front-photo-credit{background:#10243b;color:#d9e2e9;padding:6px 12px;font-size:9px;letter-spacing:.07em}
-.front-lead-copy{padding:18px 20px 20px}
-.front-tags,.front-story-meta,.front-topic-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.front-tag{font-size:9px;font-weight:900;letter-spacing:.09em;color:var(--red);text-transform:uppercase}
-.front-tag-red{background:#b52e3b;color:white;padding:4px 7px}
-.front-lead-copy .meta{margin-top:10px}
-.front-lead-copy h2{font-size:clamp(22px,2.6vw,31px);line-height:1.28;margin:11px 0}
-.front-lead-copy>p{font-size:14px;color:var(--muted);max-width:850px}
-.front-lead-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
-.front-lead-foot a{font-size:10px;font-weight:900;color:var(--red);letter-spacing:.08em}
-.front-side-stories{display:grid;gap:10px;align-content:start}
-.front-story{padding:14px 15px;border-left:3px solid var(--gold)}
-.front-story-meta{font-size:9px;color:var(--muted);letter-spacing:.06em}
-.front-story-meta time{margin-left:auto;font-variant-numeric:tabular-nums}
-.front-story h3{font:700 15px/1.35 'Libre Baskerville',Georgia,serif;margin:9px 0 7px}
-.front-story p{font-size:11px;color:var(--muted);margin:0}
-.front-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.front-topic{padding:15px 17px;border-top:3px solid var(--navy)}
-.front-topic-head{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
-.front-topic h3{font:700 16px/1.35 'Libre Baskerville',Georgia,serif;margin:9px 0}
-.front-topic p{font-size:11px;color:var(--muted);margin:0}
-.frontpage-polish{margin-top:24px}
-@media(max-width:850px){.topline .container{align-items:flex-start;padding:7px 0}.utility-tools{width:100%;justify-content:flex-start}.frontpage-lead-grid{grid-template-columns:1fr}.front-lead-photo{min-height:280px}.front-side-stories{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.utility-tools .tool{font-size:9px;padding:5px 6px}.searchbar .search button{min-width:78px;padding:8px}.front-lead-photo{min-height:225px}.front-lead-copy{padding:14px}.front-side-stories,.front-topic-grid{grid-template-columns:1fr}.front-story{padding:12px}.front-topic{padding:14px}}
-/* Full portal specification expansion */
-.brand-kicker{font-size:9px;letter-spacing:.13em;font-weight:900;color:var(--red);margin-bottom:6px}.archive-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.archive-tools input{flex:1;min-width:180px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:9px}.archive-tools select{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:9px}.front-topic{min-height:126px}.mapcontrols select{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px}
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-.culture-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.culture-photo{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}.culture-photo img{display:block;width:100%;height:155px;object-fit:cover}.culture-photo div{padding:12px}.culture-photo h4{font:700 15px/1.35 'Libre Baskerville',Georgia,serif;margin:5px 0}.culture-photo p{font-size:11px;color:var(--muted);margin:0}@media(max-width:650px){.culture-photo-grid{grid-template-columns:1fr 1fr}.culture-photo:last-child{grid-column:1/-1}}@media(max-width:430px){.culture-photo-grid{grid-template-columns:1fr}.culture-photo:last-child{grid-column:auto}}
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
-/* Media console and dimensional newsroom accents */
-.media-console{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:14px;background:var(--navy);padding:14px;color:#eef4f8;border:1px solid #40566b;box-shadow:0 14px 34px #07121d25}
-.media-screen-wrap{min-width:0}.media-screen-head,.playlist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;font-weight:900;letter-spacing:.1em;margin-bottom:9px}.media-screen-head .status,.playlist-head .status{color:#f1d18a;border-color:#9a7b45}.media-screen-wrap video{display:block;width:100%;aspect-ratio:16/9;background:#05090e;object-fit:contain;border:1px solid #52687a}.media-now{display:grid;gap:3px;padding:10px 2px;color:#fff}.media-now strong{font:700 14px 'Libre Baskerville',Georgia,serif}.media-now span{font-size:11px;color:#b9c8d3}.media-upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.media-upload-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.media-upload-row .btn{cursor:pointer}.media-playlist{background:#142b40;border:1px solid #3b5368;padding:13px;min-width:0}.playlist-head h4{font:700 17px 'Libre Baskerville',Georgia,serif;margin:5px 0;color:#fff}.playlist-items{display:grid;gap:6px;max-height:300px;overflow:auto}.playlist-items .placeholder{background:#0c1c2b;border-color:#536779;color:#bdcbd6}.playlist-item{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:9px;background:#0c1c2b;border:1px solid #3b5368;color:#e8edf2;cursor:pointer;font-size:11px}.playlist-item.active{border-color:#e4bd58;background:#203b52}.playlist-item span{min-width:0;overflow-wrap:anywhere}.playlist-item small{display:block;color:#9fb0bd;font-size:9px}.media-playlist>.note{color:#aebdca;margin-top:10px}.media-services{margin-top:12px}.front-story,.front-topic{position:relative;transform-style:preserve-3d}.front-story:after,.front-topic:after{content:'✦';position:absolute;right:13px;top:12px;color:var(--gold);font-size:18px;text-shadow:1px 2px 0 #775d2e,2px 4px 7px #0005;transform:translateZ(12px) rotateY(-18deg)}
-.mapbox{overflow:hidden}.mapbox .map{border:1px solid var(--line);box-shadow:0 12px 25px #0a1a2a22;transform:perspective(1400px) rotateX(1.2deg);transform-origin:center top}.map3d-label{background:linear-gradient(145deg,#e6c979,#8e6c2f);border:1px solid #fff;color:#10243b;padding:5px 8px;border-radius:4px;font:900 10px 'Source Sans 3',sans-serif;box-shadow:2px 4px 0 #152b3d,4px 7px 12px #0006;white-space:nowrap}
-@media(max-width:760px){.media-console{grid-template-columns:1fr;padding:10px}.media-playlist{padding:10px}.mapbox .map{transform:none}}
-</style></head>
-<body>
-<div class="topline"><div class="container"><span class="top-country"><strong>POLSKA</strong></span><span id="dateLine" class="top-datetime">Ładowanie czasu…</span><nav id="cityWeather" class="city-weather" aria-label="Wybierz miasto"><button type="button" data-city="Warszawa">Warszawa</button><button type="button" data-city="Kraków">Kraków</button><button type="button" data-city="Gdańsk">Gdańsk</button><button type="button" data-city="Wrocław">Wrocław</button><button type="button" data-city="Poznań">Poznań</button><button type="button" data-city="Lublin">Lublin</button><button type="button" data-city="Szczecin">Szczecin</button><button type="button" data-city="Rzeszów">Rzeszów</button><button type="button" data-city="Białystok">Białystok</button></nav><div class="utility-tools"><button class="tool" id="themeToggle">NIGHT</button><select class="tool" id="language" aria-label="Język interfejsu"><option value="PL">PL</option><option value="EN">EN · ENGLISH</option><option value="UA">UA · УКРАЇНСЬКА</option><option value="DE">DE · DEUTSCH</option><option value="ZH">ZH · 中文</option></select><a class="tool" href="#newsletter">NEWSLETTER</a><button class="tool" id="account">LOGOWANIE</button><button class="tool subscribe-tool" id="subscribe">SUBSKRYPCJA</button></div></div></div>
-<header class="masthead"><div class="container mast">
-<a class="brand" href="?section=home"><span class="brandmark"><svg viewBox="0 0 64 64" fill="none"><path d="M7 17c10-5 18-3 25 3v34C23 48 15 47 7 51V17Zm50 0c-10-5-18-3-25 3v34c9-6 17-7 25-3V17Z" stroke="currentColor" stroke-width="2"/><path d="M12 24c6-2 11-1 16 2m-16 5c6-2 11-1 16 2m24-9c-6-2-11-1-16 2m16 5c-6-2-11-1-16 2" stroke="currentColor"/><path d="m18 15 5-8 4 8m10 0 4-8 5 8" stroke="#d4b77a" stroke-width="1.5"/></svg></span><span><div class="brand-kicker">NIEZALEŻNA AGENCJA INFORMACYJNA · PLATFORMA MEDIALNA I CYFROWE ARCHIWUM</div><h1>REGIONALNE WYDAWNICTWO<br>I PLATFORMA KULTURALNO-INFORMACYJNA</h1><p>„O regionie. Dla ludzi. Z kulturą i wiedzą.”</p></span></a>
-<div class="tools"><span class="national"><span class="flag" aria-label="Flaga Polski"><i></i><i></i></span><img class="eagle" src="https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Poland-official.svg" alt="Godło Rzeczypospolitej Polskiej"></span><div class="weather-mini"><span id="weatherIcon">☁</span><span><b id="weatherTemp">—°</b><br><span id="weatherPlace">Warszawa · pogoda</span></span></div></div>
-</div></header>
-<div class="searchbar"><div class="container"><form class="search" id="siteSearch" role="search"><input id="searchInput" type="search" placeholder="Szukaj artykułów, kategorii, miast..." aria-label="Szukaj artykułów, kategorii, miast"><button class="btn red" type="submit">SZUKAJ</button></form></div></div>
-<div class="mobilebar"><div class="container"><button class="hamb" id="menuToggle">☰ &nbsp; MENU GŁÓWNE</button></div></div>
-<nav class="mainnav" id="mainNav" aria-label="Menu główne"><div class="container navinner" id="nav">
-<a data-section="home" href="?section=home" target="_blank" rel="noopener">STRONA GŁÓWNA</a><a data-section="aktualnosci" href="?section=aktualnosci" target="_blank" rel="noopener">AKTUALNOŚCI</a><a data-section="polska" href="?section=polska" target="_blank" rel="noopener">POLSKA</a><a data-section="swiat" href="?section=swiat" target="_blank" rel="noopener">ŚWIAT</a><a data-section="regiony" href="?section=regiony" target="_blank" rel="noopener">REGIONY</a><a data-section="polityka" href="?section=polityka" target="_blank" rel="noopener">POLITYKA</a><a data-section="gospodarka" href="?section=gospodarka" target="_blank" rel="noopener">GOSPODARKA</a><a data-section="biznes" href="?section=biznes" target="_blank" rel="noopener">BIZNES</a><a data-section="technologia" href="?section=technologia" target="_blank" rel="noopener">TECHNOLOGIA</a><a data-section="nauka" href="?section=nauka" target="_blank" rel="noopener">NAUKA</a><a data-section="kultura" href="?section=kultura" target="_blank" rel="noopener">KULTURA</a><a data-section="historia" href="?section=historia" target="_blank" rel="noopener">HISTORIA</a><a data-section="spoleczenstwo" href="?section=spoleczenstwo" target="_blank" rel="noopener">SPOŁECZEŃSTWO</a><a data-section="turystyka" href="?section=turystyka" target="_blank" rel="noopener">TURYSTYKA</a><a data-section="sport" href="?section=sport" target="_blank" rel="noopener">SPORT</a><a data-section="multimedia" href="?section=multimedia" target="_blank" rel="noopener">MULTIMEDIA</a><a data-section="archiwum" href="?section=archiwum" target="_blank" rel="noopener">ARCHIWUM</a><a data-section="wydawnictwo" href="?section=wydawnictwo" target="_blank" rel="noopener">WYDAWNICTWO</a>
-</div></nav>
-<div class="ticker"><div class="ticker-track"><span class="ticker-item"><b class="ticker-urgent">PILNE</b><strong>DEMO</strong> · Brak potwierdzonych komunikatów pilnych.</span><span class="ticker-item"><b>ANALIZA</b> News Intelligence Hub · porównanie perspektyw źródeł własnych, agencyjnych i partnerskich <em>DEMO</em></span><span class="ticker-item"><b>KOMENTARZ</b> Dziedzictwo Rzeczypospolitej i Solidarności w edukacji obywatelskiej <em>DEMO</em></span><span class="ticker-item"><b class="ticker-live">NA ŻYWO</b> Debata samorządowa o modernizacji kolei regionalnych 2027–2032 <em>DEMO · STREAM NIEPODŁĄCZONY</em></span><span class="ticker-item"><b>AKTUALIZACJA</b> Open-Meteo · bieżące dane pogodowe dla 9 miast Polski <em>API STATUS W WIDŻECIE</em></span></div></div>
-<main class="container" id="app"></main>
-<footer class="footer"><div class="container"><div class="footgrid">
-<div><h3>REGIONALNE WYDAWNICTWO</h3><p>„O regionie. Dla ludzi. Z kulturą i wiedzą.”</p><p>Polska platforma informacji, kultury, historii i dziedzictwa regionalnego.</p><p>Redakcja niezależna. Źródła jawne. Odpowiedzialność za publikację.</p><p><span class="flag"><i></i><i></i></span></p><p>Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.</p></div>
-<div><h3>O WYDAWNICTWIE</h3><a href="?section=historia">Historia i misja</a><a href="?section=wydawnictwo">Redakcja i niezależność</a><a href="?section=spoleczenstwo">Odpowiedzialność społeczna</a><a href="?section=archiwum">Dziedzictwo</a></div>
-<div><h3>INFORMACJE</h3><a href="?section=wydawnictwo">Kontakt z redakcją · dane do publikacji</a><a href="?section=wydawnictwo">Współpraca · formularz w przygotowaniu</a><a href="?section=wydawnictwo">Reklama i partnerzy</a><a href="?section=wydawnictwo">Regulamin i prywatność · do publikacji</a></div>
-<div><h3>WYDAWNICTWO I MEDIA</h3><a href="?section=wydawnictwo">Publikacje</a><a href="?section=archiwum">Archiwum</a><a href="#newsletter">Newsletter</a><a href="?section=multimedia">Multimedia</a><h3 style="margin-top:14px">MEDIA SPOŁECZNOŚCIOWE</h3><div class="socials"><span>Facebook · niepodłączono</span><span>Instagram · niepodłączono</span><span>YouTube · niepodłączono</span><span>X · niepodłączono</span><span>TikTok · niepodłączono</span><span>LinkedIn · niepodłączono</span></div></div>
-</div><div class="copy"><span>© <span id="year"></span> REGIONALNE WYDAWNICTWO · POLSKA</span><span>Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.</span><span>Realizacja techniczna: TRAMPILLERA MEDIA</span></div></div></footer>
-<div class="toast" id="toast" hidden role="status"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-(function(){
-'use strict';
-var S={
-home:['O regionie. Dla ludzi.','Wydanie główne · Polska','Niezależna platforma informacyjna i kulturalna — od wiadomości krajowych i regionalnych po historię, naukę, turystykę i cyfrowe archiwum.',['Polska','Świat','Regiony','Polityka','Gospodarka','Biznes','Technologia','Nauka','Kultura','Historia','Społeczeństwo','Turystyka']],
-aktualnosci:['Aktualności','Serwis informacyjny','Bieżące informacje z Polski, regionów i świata. Materiały własne, agencyjne, partnerskie i agregowane będą oznaczane oddzielnie.',['Najnowsze wiadomości','Wiadomości krajowe','Wiadomości regionalne','Serwis międzynarodowy','Analizy i komentarze']],
-polska:['Polska','Kraj · Państwo · Społeczeństwo','Administracja publiczna, parlament, bezpieczeństwo, edukacja, samorządy i życie społeczne.',['Państwo i administracja','Parlament i prawo','Bezpieczeństwo publiczne','Edukacja i nauka','Samorządy i regiony']],
-swiat:['Świat','Międzynarodowy serwis informacyjny','Europa, Ameryka Północna, Azja, Afryka i pozostałe regiony świata — z rozróżnieniem źródeł i perspektyw.',['Europa','Ameryka Północna i Południowa','Azja i Pacyfik','Afryka i Bliski Wschód','Organizacje międzynarodowe']],
-regiony:['Regiony','Polska lokalna','Województwa, miasta, społeczności, samorządy, inicjatywy lokalne i wydarzenia regionalne.',['Województwa','Miasta i gminy','Społeczności lokalne','Inicjatywy regionalne','Mapa regionalna']],
-polityka:['Polityka','Państwo i instytucje','Polityka krajowa i europejska, instytucje publiczne, proces legislacyjny i życie obywatelskie.',['Parlament','Rząd i administracja','Samorząd','Polityka europejska','Prawo i instytucje']],
-gospodarka:['Gospodarka','Finanse · Rynki · Inwestycje','Gospodarka Polski i Europy, finanse publiczne, rynek pracy, inwestycje i nieruchomości.',['Gospodarka Polski','Finanse i rynki','Rynek pracy','Inwestycje i nieruchomości','Handel i transport']],
-biznes:['Biznes','Przedsiębiorczość i innowacje','Firmy, przedsiębiorcy, inwestycje, handel, lokalna gospodarka i rozwój biznesu.',['Przedsiębiorczość','Małe i średnie firmy','Inwestycje','Handel i eksport','Innowacje biznesowe']],
-technologia:['Technologia','Cyfryzacja · AI · Innowacje','Technologie cyfrowe, sztuczna inteligencja, infrastruktura, cyberbezpieczeństwo i transformacja.',['Sztuczna inteligencja','Cyfryzacja','Cyberbezpieczeństwo','Infrastruktura i telekomunikacja','Nowe technologie']],
-nauka:['Nauka','Badania · Wiedza · Edukacja','Badania naukowe, uczelnie, odkrycia, edukacja i transfer wiedzy.',['Badania i odkrycia','Uczelnie i instytuty','Nauki przyrodnicze','Nauki społeczne','Edukacja']],
-kultura:['Kultura','Literatura · Sztuka · Dziedzictwo','Literatura, muzyka, teatr, kino, sztuki wizualne, muzea i wydarzenia kulturalne.',['Literatura i książki','Muzyka i teatr','Film i kino','Muzea i galerie','Wydarzenia kulturalne']],
-historia:['Historia','Pamięć · Dziedzictwo · Archiwa','Historia Polski, Rzeczypospolitej Obojga Narodów, miast, Solidarności i historii społecznej.',['Historia Polski','Rzeczpospolita Obojga Narodów','Dziedzictwo miast','Solidarność i wolność','Historia społeczna']],
-spoleczenstwo:['Społeczeństwo','Ludzie · Wspólnoty · Odpowiedzialność','Organizacje społeczne, inicjatywy obywatelskie, edukacja, dostępność i lokalne wspólnoty.',['Organizacje społeczne','Inicjatywy obywatelskie','Edukacja i dostępność','Społeczności lokalne','Problemy społeczne']],
-turystyka:['Turystyka','Odkrywaj Polskę','Miejsca, zabytki, trasy, szlaki historyczne, gastronomia i atrakcje regionalne.',['Miejsca i zabytki','Szlaki historyczne','Turystyka przyrodnicza','Gastronomia regionalna','Planowanie podróży']],
-sport:['Sport','Sport · Wydarzenia · Aktywność','Sport zawodowy i amatorski, wydarzenia, kluby i aktywność lokalnych społeczności.',['Sport krajowy','Sport regionalny','Piłka nożna','Dyscypliny olimpijskie','Aktywność i rekreacja']],
-multimedia:['Multimedia','Wideo · Audio · Reportaż','Centrum multimedialne dla reportaży, wywiadów, podcastów, galerii i transmisji wydarzeń.',['LIVE NEWS','Reportaże i wywiady','Podcasty','Galerie fotograficzne','Archiwum wideo']],
-archiwum:['Archiwum','Cyfrowa pamięć regionów','Katalog artykułów, fotografii, dokumentów, publikacji i materiałów historycznych.',['Artykuły archiwalne','Dokumenty i źródła','Fotografie','Publikacje historyczne','Zbiory regionalne']],
-wydawnictwo:['Wydawnictwo','Publikacje · Prenumerata · Redakcja','Gazety, czasopisma, książki, e-booki, raporty i publikacje regionalne. Niezależność redakcyjna i przejrzyste standardy.',['Gazety i czasopisma','Książki i e-booki','Raporty i opracowania','Prenumerata','Redakcja i standardy']]
-};
-var navNames={home:'STRONA GŁÓWNA',aktualnosci:'AKTUALNOŚCI',polska:'POLSKA',swiat:'ŚWIAT',regiony:'REGIONY',polityka:'POLITYKA',gospodarka:'GOSPODARKA',biznes:'BIZNES',technologia:'TECHNOLOGIA',nauka:'NAUKA',kultura:'KULTURA',historia:'HISTORIA',spoleczenstwo:'SPOŁECZEŃSTWO',turystyka:'TURYSTYKA',sport:'SPORT',multimedia:'MULTIMEDIA',archiwum:'ARCHIWUM',wydawnictwo:'WYDAWNICTWO'};
-var current=new URLSearchParams(location.search).get('section')||'home';if(!S[current])current='home';
-var app=document.getElementById('app'),toastTimer;
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function toast(s){var t=document.getElementById('toast');t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},3600)}
-function cards(arr){return '<div class="cards">'+arr.map(function(x){var key=Object.keys(S).filter(function(k){return S[k][0].toLowerCase()===String(x).toLowerCase()})[0];var body='<span class="tag">DZIAŁ TEMATYCZNY</span><h4>'+esc(x)+'</h4><p>Oczekuje na zweryfikowane materiały redakcyjne i źródła danych.</p>';return '<article class="smallcard">'+(key?'<a href="?section='+key+'" target="_blank" rel="noopener">'+body+'</a>':body)+'</article>'}).join('')+'</div>'}
-function mapHTML(){return '<section class="mapbox"><div class="section-title"><h3>Interaktywna mapa Polski, Europy i Regionów</h3><span>GIS · WGS84 · LEAFLET</span></div><div class="mapcontrols"><select id="mapView" aria-label="Widok mapy"><option value="pl">Mapa Polski</option><option value="eu">Mapa Europy</option><option value="warsaw">Warszawa · podgląd lokalny</option></select><select id="regionSelect" aria-label="Województwo"><option value="">Wszystkie województwa</option><option>dolnośląskie</option><option>kujawsko-pomorskie</option><option>lubelskie</option><option>lubuskie</option><option>łódzkie</option><option>małopolskie</option><option>mazowieckie</option><option>opolskie</option><option>podkarpackie</option><option>podlaskie</option><option>pomorskie</option><option>śląskie</option><option>świętokrzyskie</option><option>warmińsko-mazurskie</option><option>wielkopolskie</option><option>zachodniopomorskie</option></select><button class="btn outline" id="mapReset" type="button">Resetuj widok</button></div><div class="layers"><label><input type="checkbox" id="cities" checked> Miasta wojewódzkie</label><label><input type="checkbox" id="borders" checked> Granice województw</label><label><input type="checkbox" id="mapNews" checked> Wiadomości regionalne · DEMO</label><label><input type="checkbox" id="mapEvents" checked> Wydarzenia · DEMO</label><label><input type="checkbox" id="mapHeritage" checked> Zabytki · DEMO</label><label><input type="checkbox" id="mapTourism" checked> Turystyka · DEMO</label></div><div class="map" id="map" aria-label="Interaktywna mapa Polski i Europy"></div><div class="mapstatus" id="mapStatus">Ładowanie granic administracyjnych i podkładu mapowego…</div><p class="note">Współrzędne miast i granice administracyjne są warstwami geograficznymi. Przykładowe wiadomości, wydarzenia i atrakcje są oznaczone DEMO i nie stanowią potwierdzonych rekordów redakcyjnych.</p></section>'}
-function sidebar(){return '<aside class="sidebar"><section class="sidebox"><h3>LIVE INFORMATION DESK</h3><div class="sideitem"><small>NAJNOWSZE</small><div id="sidebarNewsStatus" class="note">API: ŁĄCZENIE</div><div id="sidebarNewsItems"></div></div><div class="sideitem"><small>NAJCZĘŚCIEJ CZYTANE</small>Ranking nieaktywny<div class="note">Wymaga danych analitycznych.</div></div><div class="sideitem"><small>TRENDY</small>Brak danych o popularnych tematach.</div></section><section class="sidebox"><h3>POGODA · LOKALIZACJA</h3><select id="weatherLocation" aria-label="Wybierz lokalizację pogody" style="width:100%;margin-bottom:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px"><option>Warszawa</option><option>Kraków</option><option>Gdańsk</option><option>Wrocław</option><option>Poznań</option><option>Lublin</option><option>Szczecin</option><option>Rzeszów</option><option>Białystok</option></select><div class="weatherbig" id="weatherBig">—°</div><div id="weatherDesc" class="note">Oczekiwanie na API</div><div class="note" id="weatherUpdated">Źródło: Open-Meteo</div></section><section class="sidebox"><h3>KURSY WALUT · NBP</h3><div id="rates" class="note">Pobieranie kursów z api.nbp.pl…</div><p class="note">Tabela A · kursy średnie EUR/PLN, USD/PLN, CHF/PLN.</p></section><section class="sidebox"><h3>WYDARZENIA DNIA</h3><div class="placeholder"><b>Kalendarz niepodłączony</b>Nie prezentujemy fikcyjnych wydarzeń.</div></section><section class="sidebox" id="newsletter"><h3>NEWSLETTER</h3><form class="newsletter" id="newsletterForm"><label class="note" for="email">Adres e-mail</label><input type="email" id="email" placeholder="adres@domena.pl" required><button class="btn red">ZAPISZ SIĘ</button><span class="note">Dostawca wysyłki i zgody RODO nie są podłączone. Formularz nie wysyła danych.</span></form></section></aside>'}
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-function newsDeskHTML(section){return '<section class="news-desk"><div class="news-desk-head"><div><div class="kicker">ZWERYFIKOWANY SERWIS WYDAWNICZY</div><h3>Publikacje centralnego newsroomu</h3><p class="note">Tylko materiały VERIFIED + PUBLISHED ze źródeł APPROVED + ENABLED. Każda publikacja zachowuje link do pierwotnego wydawcy. Zakres geograficzny zależy od zatwierdzonych źródeł w centralnym API.</p></div><div id="newsFeedStatus" class="news-desk-status">ŁĄCZENIE Z CENTRALNYM NEWSROOMEM…</div></div><div id="newsFeedList" class="news-feed-list"><div class="news-feed-empty">Oczekiwanie na odpowiedź API.</div></div></section>'}
+  <!-- Leaflet.js GIS CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-function home(){return `
-<section class="frontpage-lead block">
-  <div class="section-title"><h3>Główne wiadomości dnia</h3><span>WYDANIE GŁÓWNE · MATERIAŁY DEMONSTRACYJNE</span></div>
-  <div class="frontpage-lead-grid">
-    <article class="front-lead-card">
-      <a class="front-lead-photo" href="https://commons.wikimedia.org/wiki/File:Palace_of_Culture_and_Science_in_central_Warsaw,_Poland,_at_night.jpg" target="_blank" rel="noopener" aria-label="Pałac Kultury i Nauki w Warszawie — fotografia"></a>
-      <div class="front-photo-credit">WARSZAWA · PAŁAC KULTURY I NAUKI · FOT. HAYDEN SOLOVIEV / WIKIMEDIA COMMONS · CC BY 4.0</div>
-      <div class="front-lead-copy">
-        <div class="front-tags"><span class="front-tag front-tag-red">DEMO</span><span class="front-tag">WŁASNE · RAPORT</span></div>
-        <div class="meta"><span>22.12.2026 · 06:40</span><span>REDAKCJA RW · PRZYKŁAD UKŁADU</span></div>
-        <h2 class="serif">Nowy program inwestycji kolejowych i kulturalnych dla polskich województw na lata 2027–2032</h2>
-        <p>Przykładowy materiał prezentujący sposób ekspozycji najważniejszej informacji dnia. Publikacja nie jest potwierdzonym komunikatem ani rzeczywistym raportem redakcyjnym.</p>
-        <div class="front-lead-foot"><span class="status">DEMO · NIEZWERYFIKOWANE</span><a href="?section=polska" target="_blank" rel="noopener">WIĘCEJ Z POLSKI ↗</a></div>
-      </div>
-    </article>
-    <div class="front-side-stories" aria-label="Zapowiedzi artykułów demonstracyjnych">
-      <article class="front-story"><div class="front-story-meta"><span class="front-tag front-tag-red">DEMO</span><span>AGENCYJNE · GOSPODARKA</span><time>08:15</time></div><h3>Rynki europejskie reagują na prognozy inflacyjne w regionie</h3><p>Źródło docelowe: PAP / Reuters · połączenie niepotwierdzone.</p></article>
-      <article class="front-story"><div class="front-story-meta"><span class="front-tag front-tag-red">DEMO</span><span>ANALIZA · DZIEDZICTWO</span><time>07:50</time></div><h3>Archiwa cyfrowe jako fundament współczesnej pamięci regionalnej</h3><p>Materiał przykładowy · Redakcja RW.</p></article>
-      <article class="front-story"><div class="front-story-meta"><span class="front-tag front-tag-red">DEMO</span><span>AGREGOWANE · NAUKA</span><time>07:20</time></div><h3>Polskie ośrodki badawcze łączą siły w europejskim projekcie AI</h3><p>Źródło docelowe: partnerzy naukowi · feed niepodłączony.</p></article>
-      <article class="front-story"><div class="front-story-meta"><span class="front-tag front-tag-red">DEMO</span><span>KOMENTARZ · SPOŁECZEŃSTWO</span><time>06:55</time></div><h3>Rola niezależnych mediów lokalnych w budowaniu dialogu obywatelskiego</h3><p>Materiał przykładowy · Opinie RW.</p></article>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1E',
+              900: '#0B1D3A',
+              800: '#132A4F',
+              700: '#1E3A6D',
+              600: '#2A4E8C'
+            },
+            crimson: {
+              700: '#7E1523',
+              600: '#9B1C2E',
+              500: '#B02035',
+              100: '#FBECEE'
+            },
+            gold: {
+              600: '#9A7D2F',
+              500: '#B8973E',
+              400: '#D4AF37',
+              100: '#FBF6E8'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       SYSTEM ZMIENNYCH CSS: DAY MODE / NIGHT MODE
+    ========================================================== */
+    :root {
+      --bg-page: #F4F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F8F9FB;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-color: #E2E8F0;
+      --accent-navy: #0B1D3A;
+      --accent-crimson: #9B1C2E;
+      --accent-gold: #B8973E;
+      --shadow-card: 0 1px 3px rgba(11, 29, 58, 0.06);
+    }
+
+    html.dark {
+      --bg-page: #070E1A;
+      --bg-surface: #0F1B2E;
+      --bg-surface-alt: #16243B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --border-color: #243652;
+      --accent-navy: #E2E8F0;
+      --accent-crimson: #E04A5E;
+      --accent-gold: #D4AF37;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .rw-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .rw-surface-alt {
+      background-color: var(--bg-surface-alt);
+      border-color: var(--border-color);
+    }
+
+    .rw-border {
+      border-color: var(--border-color);
+    }
+
+    .rw-text-muted {
+      color: var(--text-secondary);
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Animowany Ticker Breaking News */
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 52s linear infinite;
+    }
+    .ticker-container:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Pulsująca kropka LIVE */
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulse-red 1.4s ease-in-out infinite;
+    }
+
+    /* Tekstura dla sekcji historycznej */
+    .heritage-pattern {
+      background-color: #0B1D3A;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(184, 151, 62, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(155, 28, 46, 0.15) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Dekoracyjna złota linia */
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, #B8973E 0%, #D4AF37 50%, rgba(184,151,62,0.12) 100%);
+    }
+
+    /* Ukrycie paska przewijania dla menu poziomego */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Karty redakcyjne */
+    .editorial-card img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-card:hover img {
+      transform: scale(1.03);
+    }
+    .editorial-card:hover .card-title {
+      color: var(--accent-crimson);
+    }
+
+    /* Okładki książek 3D */
+    .book-cover {
+      box-shadow: -6px 8px 18px rgba(7, 19, 38, 0.25), inset 4px 0 6px rgba(255,255,255,0.18);
+      transition: transform 0.3s ease;
+    }
+    .book-cover:hover {
+      transform: translateY(-4px) rotateY(-4deg);
+    }
+
+    /* Mapa Leaflet dopasowana do z-index i motywu */
+    #leaflet-map {
+      z-index: 10;
+      min-height: 430px;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+    html.dark .leaflet-popup-content-wrapper,
+    html.dark .leaflet-popup-tip {
+      background: #0F1B2E;
+      color: #F1F5F9;
+      border: 1px solid #243652;
+    }
+
+    /* Dropdown menu */
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: all 0.18s ease;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- =========================================================
+       SYSTEM POWIADOMIEŃ TOAST (zamiast alert())
+  ========================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       MODALE (KONTO UŻYTKOWNIKA / SUBSKRYPCJA)
+  ========================================================== -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-[110] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="rw-surface border rounded-lg max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-3 right-3 p-1.5 rounded hover:bg-gray-200 dark:hover:bg-navy-800 transition" aria-label="Zamknij">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-content"></div>
     </div>
   </div>
-</section>
-<section class="block frontpage-polish">
-  <div class="section-title"><h3>Polska, Polityka i Samorządy</h3><span>PAŃSTWO · REGIONY · SPOŁECZEŃSTWO</span></div>
-  <div class="front-topic-grid">
-    <article class="front-topic"><div class="front-topic-head"><span class="front-tag front-tag-red">DEMO</span><span>PARLAMENT</span></div><h3>Komisje sejmowe debatują nad finansowaniem transportu powiatowego</h3><p>Przykładowa zapowiedź tematu parlamentarnego. Brak potwierdzonej publikacji.</p></article>
-    <article class="front-topic"><div class="front-topic-head"><span class="front-tag front-tag-red">DEMO</span><span>SAMORZĄDY</span></div><h3>Cyfryzacja urzędów gmin i otwarte bazy dokumentów lokalnych</h3><p>Przykładowa zapowiedź tematu samorządowego. Brak potwierdzonej publikacji.</p></article>
-    <article class="front-topic"><div class="front-topic-head"><span class="front-tag front-tag-red">DEMO</span><span>BEZPIECZEŃSTWO</span></div><h3>Wspólne ćwiczenia służb ratowniczych w warunkach zimowych</h3><p>Przykładowa zapowiedź tematu bezpieczeństwa. Brak potwierdzonej publikacji.</p></article>
-    <article class="front-topic"><div class="front-topic-head"><span class="front-tag front-tag-red">DEMO</span><span>SPORT</span></div><h3>Zimowy sezon sportowy: polskie ośrodki gotowe na zawody międzynarodowe</h3><p>Przykładowa zapowiedź tematu sportowego. Brak potwierdzonej publikacji.</p></article>
+
+  <!-- =========================================================
+       GÓRNY PASEK NARZĘDZIOWY (UTILITY BAR)
+  ========================================================== -->
+  <div class="bg-navy-900 text-gray-200 text-xs border-b border-navy-700/80">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 min-h-[42px] py-1 flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Lewa strona: Flaga + Godło RP + Data/Zegar + Pogoda Open-Meteo -->
+      <div class="flex items-center gap-3 md:gap-4 flex-wrap">
+        <!-- Oficjalna flaga RP (proporcje 5:8) i staranne godło RP -->
+        <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-navy-700" title="Rzeczpospolita Polska">
+          <svg width="24" height="15" viewBox="0 0 8 5" class="rounded-[1px] shadow-sm border border-white/25" aria-label="Flaga Polski">
+            <rect width="8" height="2.5" y="0" fill="#FFFFFF"/>
+            <rect width="8" height="2.5" y="2.5" fill="#DC143C"/>
+          </svg>
+          <svg width="19" height="22" viewBox="0 0 36 42" class="shrink-0" aria-label="Godło Rzeczypospolitej Polskiej">
+            <path d="M2 2 H34 V24 C34 33 18 40 18 40 C18 40 2 33 2 24 Z" fill="#C8102E" stroke="#D4AF37" stroke-width="1.3"/>
+            <path d="M12.5 8 L14 11.2 L18 7.5 L22 11.2 L23.5 8 L22.8 12.8 H13.2 Z" fill="#D4AF37"/>
+            <path d="M18 13.5 C16.2 13.5 15.2 15 15.7 16.5 C12.2 16 9.2 13.2 7.5 10.5 C7 14.2 9.2 17.8 12.2 19.3 C9.6 19.3 7.6 18.2 6.4 16.7 C7 20.5 9.6 23.2 13.6 23.7 L12.5 28.5 L15.6 26.5 L16 32 L18 29.8 L20 32 L20.4 26.5 L23.5 28.5 L22.4 23.7 C26.4 23.2 29 20.5 29.6 16.7 C28.4 18.2 26.4 19.3 23.8 19.3 C26.8 17.8 29 14.2 28.5 10.5 C26.8 13.2 23.8 16 20.3 16.5 C20.8 15 19.8 13.5 18 13.5 Z" fill="#FFFFFF"/>
+            <path d="M17 14.6 L15.3 15.4 L17.2 15.8 Z" fill="#D4AF37"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] font-semibold tracking-widest text-gray-200 uppercase">Polska</span>
+        </div>
+
+        <!-- Data, dzień tygodnia i żywy zegar -->
+        <div class="flex items-center gap-1.5 text-gray-200 shrink-0">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span id="live-date" class="hidden md:inline">—</span>
+          <span class="hidden md:inline text-navy-600">|</span>
+          <span id="live-clock" class="font-mono text-white font-semibold tracking-wide">--:--:--</span>
+          <span class="text-[10px] text-gray-400">CET</span>
+        </div>
+
+        <!-- Widżet Pogody Open-Meteo (RZECZYWISTE API) -->
+        <div class="flex items-center gap-2 pl-2 border-l border-navy-700">
+          <select id="weather-city-select" onchange="fetchWeather(this.value)" class="bg-navy-950 text-white text-[11px] px-1.5 py-0.5 rounded border border-navy-700 focus:outline-none focus:border-gold-400">
+            <option value="Warszawa">Warszawa</option>
+            <option value="Kraków">Kraków</option>
+            <option value="Gdańsk">Gdańsk</option>
+            <option value="Wrocław">Wrocław</option>
+            <option value="Poznań">Poznań</option>
+            <option value="Lublin">Lublin</option>
+            <option value="Szczecin">Szczecin</option>
+            <option value="Rzeszów">Rzeszów</option>
+            <option value="Białystok">Białystok</option>
+          </select>
+          <span id="header-weather" class="flex items-center gap-1 text-[11px] text-gold-100 whitespace-nowrap">
+            <i data-lucide="cloud" class="w-3.5 h-3.5 text-blue-200"></i> Ładowanie pogody...
+          </span>
+        </div>
+      </div>
+
+      <!-- Prawa strona: Day/Night + Języki + Newsletter + Konto + Subskrypcja -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Przełącznik DAY / NIGHT -->
+        <button id="theme-toggle" onclick="toggleTheme()" class="flex items-center gap-1.5 bg-navy-950 hover:bg-navy-800 border border-gold-500/40 text-gold-400 px-2.5 py-1 rounded text-[11px] font-bold tracking-wider transition" title="Przełącz tryb dzienny / nocny">
+          <i id="theme-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+          <span id="theme-label">NIGHT</span>
+        </button>
+
+        <!-- Języki -->
+        <div class="flex items-center bg-navy-950/70 rounded px-1 py-0.5 border border-navy-700" id="lang-switcher">
+          <button data-lang="PL" class="lang-btn px-1.5 py-0.5 rounded text-[10px] font-bold bg-gold-500 text-navy-950 transition">PL</button>
+          <button data-lang="EN" class="lang-btn px-1.5 py-0.5 rounded text-[10px] font-medium text-gray-300 hover:text-white transition">EN</button>
+          <button data-lang="UA" class="lang-btn px-1.5 py-0.5 rounded text-[10px] font-medium text-gray-300 hover:text-white transition">UA</button>
+          <button data-lang="DE" class="lang-btn px-1.5 py-0.5 rounded text-[10px] font-medium text-gray-300 hover:text-white transition">DE</button>
+        </div>
+
+        <a href="#newsletter-box" class="hidden sm:flex items-center gap-1 text-gray-200 hover:text-gold-400 transition">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span data-i18n="newsletter">Newsletter</span>
+        </a>
+
+        <button onclick="openAccountModal()" class="hidden md:flex items-center gap-1 text-gray-200 hover:text-white transition pl-2 border-l border-navy-700">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+          <span data-i18n="account">Konto</span>
+        </button>
+
+        <button onclick="openSubscriptionModal()" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-2.5 py-1 rounded text-[11px] uppercase tracking-wider transition flex items-center gap-1">
+          <i data-lucide="award" class="w-3 h-3"></i>
+          <span data-i18n="subscribe">Subskrypcja</span>
+        </button>
+      </div>
+    </div>
   </div>
-</section>
-``+newsDeskHTML('home')+'<section class="block"><div class="section-title"><h3>Polska, polityka i samorządy</h3><span>PAŃSTWO · REGIONY · SPOŁECZEŃSTWO</span></div><div class="cards"><article class="smallcard"><span class="tag">PARLAMENT</span><h4>Parlament i proces legislacyjny</h4><p>Komisje, ustawy, administracja publiczna i jawność życia państwowego.</p></article><article class="smallcard"><span class="tag">SAMORZĄDY</span><h4>Województwa, miasta i gminy</h4><p>Decyzje lokalne, konsultacje społeczne, inwestycje i usługi publiczne.</p></article><article class="smallcard"><span class="tag">BEZPIECZEŃSTWO</span><h4>Bezpieczeństwo publiczne</h4><p>Odpowiedzialne informowanie o działaniach służb i ochronie ludności.</p></article><article class="smallcard"><span class="tag">EDUKACJA</span><h4>Edukacja i dostęp do wiedzy</h4><p>Szkoły, uczelnie, biblioteki, badania i inicjatywy edukacyjne.</p></article><article class="smallcard"><span class="tag">SPORT</span><h4>Sport i aktywność regionalna</h4><p>Kluby, wydarzenia, sport powszechny i infrastruktura.</p></article><article class="smallcard"><span class="tag">REGIONY</span><h4>Głos społeczności lokalnych</h4><p>Tematy mieszkańców, organizacji społecznych i lokalnych instytucji.</p></article></div></section><section class="block"><div class="section-title"><h3>Świat · Serwis międzynarodowy</h3><span>EUROPA · AMERYKA · AZJA · AFRYKA</span></div><div class="modulegrid"><article class="module"><h4>Europa</h4><p>Instytucje europejskie, współpraca transgraniczna, gospodarka, bezpieczeństwo i kultura.</p></article><article class="module"><h4>Ameryka Północna i Południowa</h4><p>Polityka, społeczeństwo, gospodarka i relacje międzynarodowe.</p></article><article class="module"><h4>Azja i Pacyfik</h4><p>Regiony, technologie, handel, nauka i przemiany społeczne.</p></article><article class="module"><h4>Afryka i Bliski Wschód</h4><p>Wydarzenia, kontekst regionalny i perspektywy lokalnych źródeł.</p></article></div><p class="note">Serwis międzynarodowy nie publikuje przykładowych nagłówków jako aktualnych wiadomości. Materiały pojawiają się po podłączeniu i zatwierdzeniu źródeł.</p></section>'+mapHTML()+'<section class="block"><div class="section-title"><h3>News Intelligence Hub</h3><span>RSS · API · PORÓWNANIE ŹRÓDEŁ</span></div><div class="modulegrid"><article class="module"><h4>Klaster demonstracyjny · Transformacja energetyczna</h4><p>DEMO · Łączy przykładową depeszę agencyjną PAP / EURACTIV, analizę wpływu inwestycji na MŚP oraz komentarz partnera. Nie są to pobrane ani zweryfikowane publikacje.</p></article><article class="module"><h4>Porównanie perspektyw</h4><p>Oddzielne prezentowanie źródeł własnych, agencyjnych, partnerskich i agregowanych.</p></article><article class="module"><h4>Pochodzenie i czas</h4><p>Oryginalny wydawca, link źródłowy, data publikacji i czas aktualizacji, jeśli są dostępne.</p></article><article class="module"><h4>Kontrola redakcyjna</h4><p>Weryfikacja źródeł i praw do materiałów. Ostateczną decyzję o publikacji podejmuje redaktor.</p></article></div><div class="placeholder"><b>STATUS: READ-ONLY API · ZAKRES OGRANICZONY</b>Centralny endpoint udostępnia zatwierdzone materiały. Polska taksonomia PL nie jest jeszcze obsługiwana przez backend; nie klasyfikujemy materiałów zagranicznych jako polskich.</div></section><section class="block"><div class="section-title"><h3>Gospodarka, Biznes i Rynki</h3><span>FINANSE · INWESTYCJE · PRZEDSIĘBIORCZOŚĆ</span></div><div class="modulegrid"><article class="module"><h4>NBP · EUR/PLN · USD/PLN · CHF/PLN</h4><p>Oficjalne kursy średnie tabeli A Narodowego Banku Polskiego.</p><div class="note">LIVE API · wartości i data publikacji pobierane z api.nbp.pl.</div></article><article class="module"><h4>GPW · WIG20</h4><p>Indeks i notowania wymagają licencjonowanego kanału danych giełdowych.</p><span class="status">LIVE MARKET DATA · NIEPODŁĄCZONE</span></article><article class="module"><h4>Biznes i MŚP</h4><p>Przedsiębiorczość, handel, eksport, inwestycje i rozwój lokalnych firm.</p></article><article class="module"><h4>Transport i infrastruktura</h4><p>Kolej, drogi, logistyka, energetyka i inwestycje regionalne.</p></article></div></section><section class="block"><div class="section-title"><h3>Technologia i nauka</h3><span>AI · CYFRYZACJA · BADANIA</span></div><div class="cards"><article class="smallcard"><span class="tag">AI I CYFRYZACJA</span><h4>Sztuczna inteligencja i usługi cyfrowe</h4><p>Badania, wdrożenia, infrastruktura obliczeniowa i odpowiedzialne wykorzystanie AI.</p></article><article class="smallcard"><span class="tag">INNOWACJE</span><h4>Technologie satelitarne i środowisko</h4><p>Obserwacja Ziemi, telekomunikacja i monitoring środowiskowy.</p></article><article class="smallcard"><span class="tag">NAUKA</span><h4>Uczelnie i ośrodki badawcze</h4><p>Publikacje naukowe, granty, laboratoria i współpraca międzynarodowa.</p></article></div></section><section class="block"><div class="section-title"><h3>Kultura i dziedzictwo artystyczne</h3><span>LITERATURA · TEATR · MUZYKA · MUZEA</span></div><div class="culture-photo-grid"><article class="culture-photo"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="Wnętrze biblioteki z regałami książek" loading="lazy"><div><span class="tag">LITERATURA</span><h4>Literatura i książki</h4><p>Autorzy, wydawnictwa, biblioteki i regionalne piśmiennictwo.</p></div></article><article class="culture-photo"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=80" alt="Scena teatralna i oświetlenie" loading="lazy"><div><span class="tag">TEATR · MUZYKA · KINO</span><h4>Scena i ekran</h4><p>Filharmonie, repertuar teatrów, kino i twórcy.</p></div></article><article class="culture-photo"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=80" alt="Wystawa malarstwa w galerii sztuki" loading="lazy"><div><span class="tag">MUZEA · GALERIE</span><h4>Muzea i dziedzictwo artystyczne</h4><p>Wystawy, kolekcje, konserwacja i dostępność zbiorów.</p></div></article></div><div class="modulegrid"><article class="module"><h4>Literatura i książki</h4><p>Autorzy, wydawnictwa, biblioteki, krytyka i regionalne piśmiennictwo.</p></article><article class="module"><h4>Muzyka, teatr i kino</h4><p>Sezony filharmoniczne, repertuar teatrów, kino i twórcy. Wydarzenia wymagają potwierdzonego kalendarza.</p></article><article class="module"><h4>Muzea i galerie</h4><p>Wystawy, kolekcje, konserwacja i dostępność zbiorów.</p></article><article class="module"><h4>Dziedzictwo narodowe</h4><p>Ochrona zabytków, pamięć miejsc i historia lokalnych społeczności.</p></article></div></section><section class="block"><div class="section-title"><h3>Historia Rzeczypospolitej</h3><span>PAMIĘĆ · WOLNOŚĆ · ARCHIWA</span></div><div class="modulegrid"><article class="module"><h4>Rzeczpospolita Obojga Narodów</h4><p>Wspólne dziedzictwo historyczne, parlamentaryzm, tradycja prawna i współpraca kulturowa.</p></article><article class="module"><h4>Dziedzictwo Solidarności</h4><p>Wolność, niezależność, odpowiedzialność obywatelska i historia wolnego słowa.</p></article><article class="module"><h4>Archiwa i zabytki miast</h4><p>Mapy, kroniki, fotografie, dokumenty i historia architektury regionów.</p></article><article class="module"><h4>Historia społeczna</h4><p>Losy mieszkańców, przemiany miast i pamięć międzypokoleniowa.</p></article></div></section><section class="block"><div class="section-title"><h3>Społeczeństwo i inicjatywy obywatelskie</h3><span>NGO · EDUKACJA · WOLONTARIAT</span></div><div class="placeholder"><b>Przestrzeń dla społeczności lokalnych</b>Organizacje społeczne, budżety obywatelskie, wolontariat, edukacja międzypokoleniowa, dostępność i dialog publiczny.</div></section><section class="block" id="multimedia-center"><div class="section-title"><h3>Multimedia, LIVE NEWS i podcasty</h3><span>WIDEO · AUDIO · REPORTAŻE</span></div>
-<div class="media-console">
- <div class="media-screen-wrap">
-  <div class="media-screen-head"><span>RW MEDIA PLAYER</span><span id="mediaPlayerState" class="status">GOTOWY · OCZEKUJE NA PLIK</span></div>
-  <video id="rwVideoPlayer" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1400&q=80"></video>
-  <div class="media-now"><strong id="mediaNowTitle">Studio Regionalne · ekran główny</strong><span id="mediaNowMeta">Wybierz plik wideo, aby rozpocząć odtwarzanie.</span></div>
-  <div class="media-upload-row"><label class="btn red" for="mediaFiles">＋ DODAJ PLIKI DO PLAYLISTY</label><input id="mediaFiles" type="file" accept="video/*,audio/*" multiple><button class="btn outline" id="mediaClear" type="button">WYCZYŚĆ KOLEJKĘ</button></div>
- </div>
- <aside class="media-playlist"><div class="playlist-head"><div><span class="kicker">KOLEJKA ODTWARZANIA</span><h4>Twoja playlista</h4></div><span id="playlistCount" class="status">0 POZYCJI</span></div><div id="mediaPlaylistItems" class="playlist-items"><div class="placeholder">Dodaj lokalne pliki audio lub wideo. Pliki pozostają na Twoim urządzeniu — nie są wysyłane na serwer.</div></div><p class="note">Odtwarzanie lokalne w przeglądarce. Transmisje redakcyjne LIVE i podcasty sieciowe zostaną oznaczone jako aktywne dopiero po podłączeniu rzeczywistego źródła.</p></aside>
-</div>
-<div class="modulegrid media-services"><article class="module"><h4>Studio redakcyjne LIVE</h4><p>Transmisje debat, konferencji i wydarzeń po podłączeniu rzeczywistego źródła wideo.</p><span class="status">STREAM NIEPODŁĄCZONY</span></article><article class="module"><h4>Podcast „Rozmowy o Rzeczypospolitej”</h4><p>Odcinek demonstracyjny: samorządność i niezależne dziennikarstwo · planowany czas 38:20.</p><span class="status">DEMO · AUDIO NIEPODŁĄCZONE</span></article></div></section><section class="block"><div class="section-title"><h3>Wydawnictwo · Książki, raporty i czasopisma</h3><span>DRUK · WYDANIA CYFROWE</span></div><div class="cards"><article class="smallcard"><span class="tag">ATLAS</span><h4>Atlas Regionów Polski 2026</h4><p>Raport · przykładowy rekord katalogowy, nie oferta sprzedaży.</p></article><article class="smallcard"><span class="tag">MONOGRAFIA</span><h4>Dzieje Parlamentaryzmu</h4><p>Monografia · przykładowy rekord katalogowy.</p></article><article class="smallcard"><span class="tag">KWARTALNIK</span><h4>Kultura i Pamięć #18</h4><p>Kwartalnik · przykładowy rekord katalogowy.</p></article></div><article class="smallcard"><span class="tag">ARCHIWUM · DEMO</span><h4>Słowo Wolne 1980–89</h4><p>Przykładowa pozycja archiwalna · prawa i rekord do weryfikacji.</p></article><div class="note">Katalog nie prowadzi obecnie sprzedaży ani obsługi prenumeraty.</div></section><section class="block"><div class="section-title"><h3>Archiwum cyfrowe i baza wiedzy</h3><span>DOKUMENTY · FOTOGRAFIE · NAGRANIA</span></div><div class="archive-tools"><input id="archiveSearch" type="search" placeholder="Szukaj w archiwum..." aria-label="Szukaj w archiwum"><select id="archiveType" aria-label="Typ materiału"><option value="all">Wszystkie typy</option><option>Dokument</option><option>Fotografia</option><option>Artykuł</option><option>Nagranie</option></select><button class="btn outline" id="archiveSearchButton" type="button">SZUKAJ</button></div><div id="archiveResults" class="placeholder"><b>ARCHIWUM · KATALOG NIEPODŁĄCZONY</b>Filtry i pole wyszukiwania są przygotowane. Brak rzeczywistych rekordów archiwalnych do przeszukania.</div></section><div class="block"><div class="section-title"><h3>Przegląd 18 działów</h3><span>WSPÓLNA NAWIGACJA</span></div>'+cards(['Aktualności','Polska','Świat','Regiony','Polityka','Gospodarka','Biznes','Technologia','Nauka','Kultura','Historia','Społeczeństwo','Turystyka','Sport','Multimedia','Archiwum','Wydawnictwo'])+'</div><section class="block"><div class="section-title"><h3>Niezależność i standard redakcyjny</h3><span>ODPOWIEDZIALNOŚĆ · WERYFIKACJA</span></div><div class="modulegrid"><article class="module"><h4>RIMA · Research Desk</h4><p>Docelowa warstwa badawcza do sprawdzania źródeł, dokumentów i kontekstu. Nie zastępuje redaktora.</p></article><article class="module"><h4>JARVISER Core · Workflow</h4><p>Docelowa koordynacja wersji, zadań, tłumaczeń i akceptacji. Publikacja pozostaje decyzją redakcji.</p></article><article class="module"><h4>C2PA · Pochodzenie mediów</h4><p>Weryfikacja pochodzenia i historii edycji mediów, gdy pliki zawierają obsługiwane poświadczenia.</p></article><article class="module"><h4>TOOGLE · LOUIS · OLAMAQ</h4><p>Możliwe warstwy odkrywania źródeł, obsługi języków i prywatnego przetwarzania — obecnie niepodłączone.</p></article></div></section></div>'+sidebar()+'</div>'}
-function category(key){var s=S[key],extra=(key==='regiony'||key==='turystyka')?mapHTML():'';return '<div class="pagehead"><div class="note"><a href="?section=home">STRONA GŁÓWNA</a> / '+esc(navNames[key])+'</div><div class="kicker">'+esc(s[1])+'</div><h2>'+esc(s[0])+'</h2><p>'+esc(s[2])+'</p></div><div class="layout"><div class="maincol">'+newsDeskHTML(key)+'<section class="empty"><span class="status">MODUŁ REDAKCYJNY · PROTOTYPE</span><h3>Centrum działu: '+esc(s[0])+'</h3><p>'+esc(s[2])+'</p><p>Ten widok ma własny adres URL i wspólny system nawigacji. Publikacje pojawią się po podłączeniu i weryfikacji źródeł. Obecnie brak aktywnego feedu dla tego działu.</p></section><div class="block"><div class="section-title"><h3>Podkategorie</h3><span>'+esc(navNames[key])+'</span></div>'+cards(s[3])+'</div>'+extra+'<div class="block"><div class="section-title"><h3>Standard publikacji i źródła</h3><span>TRANSPARENTNOŚĆ</span></div><div class="placeholder"><b>Brak podłączonych materiałów</b>Każdy materiał otrzyma oznaczenie pochodzenia: własny, agencyjny, partnerski, agregowany, analiza lub komentarz. Oryginalne źródło i czas publikacji będą widoczne.</div></div></div>'+sidebar()+'</div>'}
 
-var NEWS_API_URL='https://trampillera.onrender.com/api/v1/news';
-var newsItemsCache=[],newsApiState='NOT_STARTED',newsApiError='';
-var NEWS_SECTION_COUNTRIES={polska:'PL',regiony:'PL'};
-var NEWS_SECTION_CATEGORIES={
-  aktualnosci:null,
-  polska:['local-news','community','education-science','transport-infrastructure'],
-  swiat:['international-events','strategy-analysis'],
-  regiony:['local-news','community','tourism-travel','transport-infrastructure'],
-  polityka:['strategy-analysis','international-events','community'],
-  gospodarka:['business-economy','defence-markets-economics','energy-infrastructure','supply-chains'],
-  biznes:['business-economy','defence-markets-economics','supply-chains'],
-  technologia:['defence-technology','electronics-robotics','research-innovation'],
-  nauka:['research-innovation','education-science','environment-weather'],
-  kultura:['culture-heritage','food-lifestyle','events-entertainment'],
-  historia:['culture-heritage'],
-  spoleczenstwo:['community','local-news','education-science'],
-  turystyka:['tourism-travel','food-lifestyle','environment-weather'],
-  sport:['events-entertainment'],
-  multimedia:null,
-  archiwum:['culture-heritage'],
-  wydawnictwo:null
-};
-function safeNewsUrl(value){try{var u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
-function newsDate(value){if(!value)return 'Data publikacji niepodana';var d=new Date(value);return Number.isNaN(d.getTime())?'Data publikacji niepodana':new Intl.DateTimeFormat('pl-PL',{dateStyle:'medium',timeStyle:'short'}).format(d)}
-function newsForSection(section){
-  if(NEWS_SECTION_COUNTRIES[section])return newsItemsCache.filter(function(item){return String(item.country_code||'').toUpperCase()===NEWS_SECTION_COUNTRIES[section]});
-  var allowed=NEWS_SECTION_CATEGORIES[section];
-  if(!allowed)return newsItemsCache.slice();
-  return newsItemsCache.filter(function(item){return allowed.includes(String(item.category||''))});
-}
-function renderNewsCards(host,items,emptyMessage){
-  if(!host)return;
-  host.replaceChildren();
-  if(!items.length){var empty=document.createElement('div');empty.className='news-feed-empty';empty.textContent=emptyMessage||'Brak opublikowanych materiałów spełniających kryteria publikacji.';host.append(empty);return}
-  items.forEach(function(item){
-    var card=document.createElement('article');card.className='news-feed-card';
-    var imageUrl=safeNewsUrl(item.image_url);
-    if(imageUrl){var image=document.createElement('img');image.src=imageUrl;image.alt=item.title||'Ilustracja redakcyjna';image.loading='lazy';image.referrerPolicy='no-referrer';card.append(image)}
-    var body=document.createElement('div');
-    var meta=document.createElement('div');meta.className='news-feed-meta';
-    var source=document.createElement('span');source.textContent=item.source_name||'Źródło zatwierdzone';meta.append(source);
-    var region=document.createElement('span');region.textContent=[item.region_name,item.country_code].filter(Boolean).join(' · ');if(region.textContent)meta.append(region);
-    var title=document.createElement('h4');title.textContent=item.title||'Publikacja bez tytułu';
-    var summary=document.createElement('p');summary.textContent=item.summary||'Opis materiału nie został udostępniony.';
-    var details=document.createElement('div');details.className='news-feed-meta';details.textContent=newsDate(item.published_at)+' · '+String(item.category||'').replaceAll('-',' ');
-    body.append(meta,title,summary,details);
-    var linkUrl=safeNewsUrl(item.original_url);
-    if(linkUrl){var link=document.createElement('a');link.href=linkUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Otwórz u wydawcy →';body.append(link)}
-    if(item.image_origin==='GENERATED_EDITORIAL_ILLUSTRATION'){var caption=document.createElement('div');caption.className='news-feed-meta';caption.textContent='Ilustracja redakcyjna wygenerowana · nie fotografia dokumentalna';body.append(caption)}
-    card.append(body);host.append(card);
-  });
-}
-function refreshNewsViews(){
-  var feed=document.getElementById('newsFeedList'),status=document.getElementById('newsFeedStatus');
-  var items=newsForSection(current);
-  renderNewsCards(feed,items,(current==='polska'||current==='regiony')?'Centralny backend nie obsługuje jeszcze polskiej taksonomii PL. Nie pokazujemy materiałów z innych krajów jako polskich.':(newsApiState==='CONNECTED'?'Połączenie aktywne. W tym dziale obecnie brak zatwierdzonych publikacji.':'Materiały nie są dostępne, ponieważ centralny newsroom nie odpowiedział.'));
-  if(status){
-    if(newsApiState==='CONNECTED'&&(current==='polska'||current==='regiony'))status.textContent='PL TAXONOMY NOT ENABLED IN CENTRAL BACKEND';
-    else if(newsApiState==='CONNECTED')status.textContent='CENTRAL NEWSROOM · VERIFIED + PUBLISHED · '+items.length+' MATERIAL(S)';
-    else if(newsApiState==='ERROR')status.textContent='API UNAVAILABLE · '+newsApiError;
-    else status.textContent='ŁĄCZENIE Z CENTRALNYM NEWSROOMEM…';
-  }
-  var side=document.getElementById('sidebarNewsItems'),sideStatus=document.getElementById('sidebarNewsStatus');
-  if(side){
-    side.replaceChildren();
-    newsItemsCache.slice(0,4).forEach(function(item){
-      var row=document.createElement('div');row.className='sideitem';
-      var small=document.createElement('small');small.textContent=item.source_name||'ZWERYFIKOWANE ŹRÓDŁO';
-      var title=document.createElement('div');title.textContent=item.title||'Publikacja';
-      row.append(small,title);
-      var url=safeNewsUrl(item.original_url);
-      if(url){var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Otwórz źródło →';a.style.color='var(--red)';row.append(a)}
-      side.append(row);
+  <!-- =========================================================
+       GŁÓWNY NAGŁÓWEK REDAKCYJNY (MASTHEAD)
+  ========================================================== -->
+  <header class="rw-surface border-b rw-border">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+
+      <!-- Eleganckie Logo SVG (otwarta książka + sylwetka miasta + złoto) + Nazwa -->
+      <a href="?page=home#home" class="flex items-center gap-4 group">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-md bg-navy-900 border-2 border-gold-500 flex items-center justify-center shadow-md shrink-0">
+          <svg viewBox="0 0 64 64" class="w-11 h-11" aria-label="Logo Regionalnego Wydawnictwa">
+            <!-- Sylwetka historycznego miasta i wież -->
+            <path d="M12 34 V24 L17 18 L22 24 V34 M26 34 V14 L32 8 L38 14 V34 M42 34 V22 L47 17 L52 22 V34" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="32" cy="18" r="2" fill="#D4AF37"/>
+            <!-- Otwarta książka -->
+            <path d="M10 38 C20 34 28 36 32 42 C36 36 44 34 54 38 V52 C44 48 36 50 32 55 C28 50 20 48 10 52 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5"/>
+            <line x1="32" y1="42" x2="32" y2="55" stroke="#9B1C2E" stroke-width="2"/>
+            <!-- Subtelny czerwony akcent -->
+            <rect x="16" y="42" width="10" height="1.5" rx="0.7" fill="#0B1D3A" opacity="0.6"/>
+            <rect x="38" y="42" width="10" height="1.5" rx="0.7" fill="#0B1D3A" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-600 dark:text-red-400">Niezależna Agencja Informacyjna</span>
+            <span class="hidden sm:inline w-1 h-1 rounded-full bg-gold-500"></span>
+            <span class="hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.14em] rw-text-muted">Platforma Medialna i Cyfrowe Archiwum</span>
+          </div>
+          <h1 class="font-serif text-lg sm:text-2xl lg:text-[26px] font-bold leading-tight tracking-tight text-navy-900 dark:text-white group-hover:text-crimson-600 dark:group-hover:text-gold-400 transition">
+            REGIONALNE WYDAWNICTWO<br class="hidden sm:block" />
+            <span class="font-semibold">I PLATFORMA KULTURALNO-INFORMACYJNA</span>
+          </h1>
+          <p class="text-xs sm:text-sm rw-text-muted font-serif italic mt-0.5 flex items-center gap-2">
+            <span class="inline-block w-5 h-[1.5px] bg-gold-500"></span>
+            „O regionie. Dla ludzi. Z kulturą i wiedzą.”
+          </p>
+        </div>
+      </a>
+
+      <!-- Wyszukiwarka globalna + Hamburger mobile -->
+      <div class="w-full lg:w-auto flex items-center gap-2.5">
+        <form onsubmit="handleGlobalSearch(event)" class="relative flex-1 sm:w-80">
+          <input
+            id="global-search-input"
+            type="search"
+            placeholder="Szukaj artykułów, kategorii, miast..."
+            class="w-full pl-9 pr-4 py-2 text-sm rw-surface-alt border rw-border rounded-md focus:outline-none focus:border-gold-500 transition"
+          />
+          <i data-lucide="search" class="w-4 h-4 rw-text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+        </form>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-md rw-surface-alt border rw-border" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STICKY MENU GŁÓWNE — 18 POZYCJI (OTWIERANE W NOWEJ KARCIE)
+  ========================================================== -->
+  <nav class="sticky top-0 z-50 rw-surface border-b-2 border-navy-900 dark:border-gold-500/70 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 flex items-center justify-between">
+      <!-- Desktop Menu (18 pozycji) -->
+      <ul class="hidden lg:flex items-center flex-wrap py-1.5 gap-x-0.5 gap-y-1 text-[11px] font-bold tracking-wider uppercase" id="main-nav-list">
+        <!-- Wypełniane dynamicznie przez JS dla spójności linków target="_blank" i dropdownów -->
+      </ul>
+      <div class="hidden xl:flex items-center gap-1.5 text-[11px] font-bold text-crimson-600 dark:text-red-400 uppercase tracking-wider shrink-0 pl-3 border-l rw-border">
+        <span class="w-2 h-2 rounded-full bg-crimson-600 live-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden rw-surface border-t rw-border px-4 py-3 max-h-[65vh] overflow-y-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold uppercase" id="mobile-nav-list"></div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       PASEK BREAKING NEWS (TICKER)
+  ========================================================== -->
+  <section class="bg-navy-950 text-white border-b border-gold-500/40 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto flex items-stretch">
+      <div class="bg-crimson-600 px-3 sm:px-4 py-2 flex items-center gap-2 shrink-0 z-10 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest">Pilne</span>
+      </div>
+      <div class="ticker-container flex-1 overflow-hidden flex items-center py-2 text-xs sm:text-[13px]">
+        <div class="ticker-track flex items-center gap-10 pr-10">
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-crimson-600">Na żywo</span><span>Debata samorządowa na temat modernizacji kolei regionalnych i dostępności transportowej na lata 2027–2032</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-500 text-navy-950">Aktualizacja</span><span>Portal integruje rzeczywiste dane pogodowe Open-Meteo dla 9 największych miast Polski</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-navy-700 text-gold-400 border border-gold-500/40">Analiza</span><span>News Intelligence Hub: porównanie perspektyw źródeł własnych, agencyjnych i partnerskich</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-white/15">Komentarz</span><span>Dziedzictwo Rzeczypospolitej i Solidarności w nowoczesnej edukacji obywatelskiej</span></div>
+          <!-- Duplikat dla płynnej pętli -->
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-crimson-600">Na żywo</span><span>Debata samorządowa na temat modernizacji kolei regionalnych i dostępności transportowej na lata 2027–2032</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-500 text-navy-950">Aktualizacja</span><span>Portal integruje rzeczywiste dane pogodowe Open-Meteo dla 9 największych miast Polski</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-navy-700 text-gold-400 border border-gold-500/40">Analiza</span><span>News Intelligence Hub: porównanie perspektyw źródeł własnych, agencyjnych i partnerskich</span></div>
+          <div class="flex items-center gap-2"><span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-white/15">Komentarz</span><span>Dziedzictwo Rzeczypospolitej i Solidarności w nowoczesnej edukacji obywatelskiej</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANER AKTYWNEJ PODSTRONY (widoczny gdy ?page= inny niż home) -->
+  <div id="subpage-banner" class="hidden max-w-[1440px] mx-auto px-4 lg:px-6 pt-6">
+    <div class="rw-surface border-l-4 border-gold-500 rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-600 dark:text-gold-400 mb-1">Dedykowany widok działu</div>
+        <h2 id="subpage-title" class="font-serif text-2xl sm:text-3xl font-bold">—</h2>
+        <p id="subpage-desc" class="text-sm rw-text-muted mt-1">—</p>
+      </div>
+      <a href="?page=home#home" class="px-4 py-2 rounded bg-navy-900 text-white hover:bg-navy-800 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Powrót na Stronę Główną
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GŁÓWNY UKŁAD 2-KOLUMNOWY (LEWA 75% / PRAWA LIVE SIDEBAR 25%)
+  ========================================================== -->
+  <main class="max-w-[1440px] mx-auto px-4 lg:px-6 py-7 lg:py-9">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- =====================================================
+           LEWA KOLUMNA (SEKCJE A–M + AGREGATOR)
+      ====================================================== -->
+      <div class="lg:col-span-9 space-y-10 min-w-0" id="main-sections-container">
+
+        <!-- SEKCJA A — GŁÓWNE WIADOMOŚCI (STYL REUTERS) -->
+        <section id="sec-home" data-page="home,aktualnosci" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-crimson-600 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Główne wiadomości dnia</h2>
+            </div>
+            <span class="text-xs rw-text-muted">Styl redakcyjny • Aktualizacja ciągła</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Dominujący artykuł -->
+            <article class="md:col-span-8 editorial-card cursor-pointer" onclick="showToast('Otwarto pełną treść głównego materiału dnia (w tej samej karcie).', 'info')">
+              <div class="overflow-hidden rounded-md aspect-[16/9] mb-3.5 relative">
+                <img src="https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=1000&q=80" alt="Panorama Warszawy" onerror="this.src='https://placehold.co/1000x562/0B1D3A/FFFFFF?text=Glowny+Material+Dnia'" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded bg-navy-900 text-gold-400">Własne • Raport</span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-bold uppercase text-crimson-600 dark:text-red-400 mb-1">
+                <span>Polska i Regiony</span><span class="rw-text-muted font-normal">• 22.12.2026, 06:40 • Redakcja RW</span>
+              </div>
+              <h3 class="card-title font-serif text-2xl sm:text-3xl font-bold leading-tight mb-2 transition">
+                Nowy program inwestycji kolejowych i kulturalnych dla polskich województw na lata 2027–2032
+              </h3>
+              <p class="text-sm rw-text-muted leading-relaxed">
+                Przedstawiciele samorządów, instytucji kultury oraz przewoźników kolejowych omawiają założenia wieloletniego planu łączącego modernizację linii lokalnych z ochroną zabytkowych dworców i rozwojem regionalnych centrów wiedzy.
+              </p>
+            </article>
+
+            <!-- Boczne wiadomości -->
+            <div class="md:col-span-4 flex flex-col divide-y rw-border border-t md:border-t-0 md:border-l rw-border md:pl-5">
+              <article class="pb-3.5 pt-3 md:pt-0 editorial-card cursor-pointer">
+                <span class="text-[10px] font-bold uppercase text-gold-600 dark:text-gold-400">Agencyjne • Gospodarka</span>
+                <h3 class="card-title font-serif font-bold text-base leading-snug mt-0.5 mb-1 transition">Rynki europejskie reagują na nowe prognozy inflacyjne w regionie</h3>
+                <div class="text-[11px] rw-text-muted">Źródło: PAP / Reuters • 06:15</div>
+              </article>
+              <article class="py-3.5 editorial-card cursor-pointer">
+                <span class="text-[10px] font-bold uppercase text-crimson-600 dark:text-red-400">Analiza • Dziedzictwo</span>
+                <h3 class="card-title font-serif font-bold text-base leading-snug mt-0.5 mb-1 transition">Archiwa cyfrowe jako fundament współczesnej pamięci regionalnej</h3>
+                <div class="text-[11px] rw-text-muted">Źródło: Redakcja RW • 05:50</div>
+              </article>
+              <article class="py-3.5 editorial-card cursor-pointer">
+                <span class="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Agregowane • Nauka</span>
+                <h3 class="card-title font-serif font-bold text-base leading-snug mt-0.5 mb-1 transition">Polskie ośrodki badawcze łączą siły w europejskim projekcie AI</h3>
+                <div class="text-[11px] rw-text-muted">Źródło: Partnerzy naukowi • 05:10</div>
+              </article>
+              <article class="pt-3.5 editorial-card cursor-pointer">
+                <span class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Komentarz • Społeczeństwo</span>
+                <h3 class="card-title font-serif font-bold text-base leading-snug mt-0.5 mb-1 transition">Rola niezależnych mediów lokalnych w budowaniu dialogu obywatelskiego</h3>
+                <div class="text-[11px] rw-text-muted">Źródło: Opinie RW • 04:30</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKCJA B — POLSKA & POLITYKA -->
+        <section id="sec-polska" data-page="home,polska,polityka,sport" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-navy-900 dark:bg-gold-500 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Polska, Polityka i Samorządy</h2>
+            </div>
+            <span class="text-xs rw-text-muted">Parlament • Administracja • Bezpieczeństwo • Edukacja • Sport</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="editorial-card border-t-2 border-crimson-600 pt-2.5 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase text-crimson-600 dark:text-red-400">Parlament</span>
+              <h3 class="card-title font-serif font-bold text-sm mt-1 mb-1 transition">Komisje sejmowe debatują nad finansowaniem transportu powiatowego</h3>
+              <p class="text-xs rw-text-muted">Nowe rozwiązania mają zwiększyć siatkę połączeń autobusowych i kolejowych.</p>
+            </article>
+            <article class="editorial-card border-t-2 border-navy-900 dark:border-gold-400 pt-2.5 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase rw-text-muted">Samorządy</span>
+              <h3 class="card-title font-serif font-bold text-sm mt-1 mb-1 transition">Cyfryzacja urzędów gmin i otwarte bazy dokumentów lokalnych</h3>
+              <p class="text-xs rw-text-muted">Mieszkańcy zyskują szybszy dostęp do uchwał, map i konsultacji.</p>
+            </article>
+            <article class="editorial-card border-t-2 border-navy-700 dark:border-blue-400 pt-2.5 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase rw-text-muted">Bezpieczeństwo</span>
+              <h3 class="card-title font-serif font-bold text-sm mt-1 mb-1 transition">Wspólne ćwiczenia służb ratowniczych w warunkach zimowych</h3>
+              <p class="text-xs rw-text-muted">Koordynacja działań między województwami i ochotniczymi strażami.</p>
+            </article>
+            <article class="editorial-card border-t-2 border-gold-500 pt-2.5 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase text-gold-600 dark:text-gold-400">Sport</span>
+              <h3 class="card-title font-serif font-bold text-sm mt-1 mb-1 transition">Zimowy sezon sportowy: polskie ośrodki gotowe na zawody międzynarodowe</h3>
+              <p class="text-xs rw-text-muted">Modernizacja tras i obiektów w Tatrach, Beskidach oraz Karkonoszach.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SEKCJA C — ŚWIAT -->
+        <section id="sec-swiat" data-page="home,swiat" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-navy-700 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Świat — Serwis Międzynarodowy</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs" id="world-tabs">
+              <button data-tab="europa" class="world-tab px-3 py-1 rounded font-semibold bg-navy-900 text-white">Europa</button>
+              <button data-tab="ameryka" class="world-tab px-3 py-1 rounded font-medium rw-surface-alt border rw-border">Ameryka Płn.</button>
+              <button data-tab="azja" class="world-tab px-3 py-1 rounded font-medium rw-surface-alt border rw-border">Azja</button>
+              <button data-tab="afryka" class="world-tab px-3 py-1 rounded font-medium rw-surface-alt border rw-border">Afryka</button>
+            </div>
+          </div>
+          <div id="world-content" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- SEKCJA D — REGIONY + RZECZYWISTA MAPA GIS (LEAFLET.JS) -->
+        <section id="sec-regiony" data-page="home,regiony,turystyka" class="rw-surface border-2 border-navy-900/15 dark:border-gold-500/30 rounded-md p-5 sm:p-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 gold-rule"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b rw-border pb-3 mb-4">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-600 dark:text-gold-400">Regional GIS • Leaflet.js • Rzeczywiste współrzędne</div>
+              <h2 class="text-xl sm:text-2xl font-bold">Interaktywna Mapa Polski, Europy i Regionów</h2>
+            </div>
+            <!-- Widoki mapy -->
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <button onclick="setMapView('poland')" class="px-2.5 py-1 rounded bg-navy-900 text-white hover:bg-navy-800 transition">Mapa Polski</button>
+              <button onclick="setMapView('europe')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Mapa Europy</button>
+              <button onclick="setMapView('regions')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Województwa</button>
+              <button onclick="setMapView('tourism')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Atrakcje</button>
+            </div>
+          </div>
+
+          <!-- Przełączniki warstw -->
+          <div class="flex flex-wrap items-center gap-3 mb-3 text-xs">
+            <span class="font-bold rw-text-muted uppercase text-[10px] tracking-wider">Warstwy GIS:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('news', this.checked)" class="accent-crimson-600"> Wiadomości regionalne</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('events', this.checked)" class="accent-gold-500"> Wydarzenia</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('monuments', this.checked)" class="accent-navy-700"> Zabytki</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('tourism', this.checked)" class="accent-emerald-600"> Turystyka</label>
+          </div>
+
+          <!-- Mapa Leaflet + Panel Regionu -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div class="lg:col-span-8 rounded-md overflow-hidden border rw-border relative">
+              <div id="leaflet-map" class="w-full h-[430px]"></div>
+            </div>
+            <div class="lg:col-span-4 rw-surface-alt border rw-border rounded-md p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-crimson-600 dark:text-gold-400 mb-1" id="gis-badge">Wybrane miasto / województwo</div>
+                <h3 class="font-serif text-xl font-bold mb-1" id="gis-city">Warszawa</h3>
+                <p class="text-[11px] rw-text-muted mb-3" id="gis-voiv">Województwo mazowieckie • 52.2297° N, 21.0122° E</p>
+                <div class="space-y-2.5 text-xs">
+                  <div class="p-2.5 rounded rw-surface border rw-border">
+                    <div class="font-bold text-[10px] uppercase text-crimson-600 dark:text-red-400">Wiadomość regionalna</div>
+                    <div id="gis-news">Rozbudowa węzłów przesiadkowych kolei aglomeracyjnej oraz program ochrony zabytków stolicy.</div>
+                  </div>
+                  <div class="p-2.5 rounded rw-surface border rw-border">
+                    <div class="font-bold text-[10px] uppercase text-gold-600 dark:text-gold-400">Wydarzenie i Publikacja</div>
+                    <div id="gis-event">Koncert kolęd historycznych na Zamku Królewskim • Kwartalnik RW #18</div>
+                  </div>
+                  <div class="p-2.5 rounded rw-surface border rw-border">
+                    <div class="font-bold text-[10px] uppercase text-emerald-600 dark:text-emerald-400">Turystyka i Historia</div>
+                    <div id="gis-heritage">Stare Miasto (UNESCO), Zamek Królewski, Trakt Królewski oraz Muzeum Historii Polski.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2 border-t rw-border text-[10px] rw-text-muted flex justify-between">
+                <span>Kafelki: CartoDB (Day/Night)</span>
+                <span>Dane geograficzne: realne</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEWS INTELLIGENCE HUB — AGREGATOR WIADOMOŚCI -->
+        <section id="sec-agregator" data-page="home,aktualnosci" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-4">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-navy-700 dark:text-gold-400">News Intelligence Hub • RSS / API Ready</div>
+              <h2 class="text-xl sm:text-2xl font-bold">Agregator Wiadomości i Różne Perspektywy</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[9px] font-bold uppercase">
+              <span class="px-2 py-0.5 rounded bg-navy-900 text-white">Własne</span>
+              <span class="px-2 py-0.5 rounded bg-blue-700 text-white">Agencyjne</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white">Partnerzy</span>
+              <span class="px-2 py-0.5 rounded bg-gray-600 text-white">Agregowane</span>
+              <span class="px-2 py-0.5 rounded bg-gold-500 text-navy-950">Analiza</span>
+              <span class="px-2 py-0.5 rounded bg-crimson-600 text-white">Komentarz</span>
+            </div>
+          </div>
+          <div class="border rw-border rounded-md overflow-hidden">
+            <div class="rw-surface-alt px-4 py-2.5 border-b rw-border flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span>Klaster: Transformacja energetyczna i rozwój infrastruktury regionalnej</span>
+              <span class="rw-text-muted font-normal">Status integracji RSS: gotowy endpoint API • Aktualizacja: 22.12.2026</span>
+            </div>
+            <div class="divide-y rw-border text-xs">
+              <div class="p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5"><span class="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[9px] font-bold uppercase">Agencyjne</span><span><strong>Komisja Europejska</strong> zatwierdza ramy wsparcia dla regionalnych magazynów energii</span></div>
+                <span class="rw-text-muted">Źródło: PAP / EURACTIV</span>
+              </div>
+              <div class="p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5"><span class="px-1.5 py-0.5 rounded bg-gold-500 text-navy-950 text-[9px] font-bold uppercase">Analiza</span><span>Wpływ nowych inwestycji sieciowych na konkurencyjność MŚP w Polsce</span></div>
+                <span class="rw-text-muted">Źródło: Dział Analiz RW</span>
+              </div>
+              <div class="p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5"><span class="px-1.5 py-0.5 rounded bg-crimson-600 text-white text-[9px] font-bold uppercase">Komentarz</span><span>Współpraca ponad podziałami kluczem do bezpieczeństwa energetycznego regionów</span></div>
+                <span class="rw-text-muted">Źródło: Opinia Partnera</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKCJA E — GOSPODARKA I RYNKI -->
+        <section id="sec-gospodarka" data-page="home,gospodarka,biznes" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-gold-500 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Gospodarka, Biznes i Rynki</h2>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded rw-surface-alt border rw-border rw-text-muted">Integracja API NBP: gotowa</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 text-xs">
+            <div class="p-3 rounded rw-surface-alt border rw-border"><div class="rw-text-muted">EUR / PLN</div><div class="font-bold text-base">Do pobrania (API)</div><div class="text-[10px] text-gold-600 dark:text-gold-400">api.nbp.pl</div></div>
+            <div class="p-3 rounded rw-surface-alt border rw-border"><div class="rw-text-muted">USD / PLN</div><div class="font-bold text-base">Do pobrania (API)</div><div class="text-[10px] text-gold-600 dark:text-gold-400">api.nbp.pl</div></div>
+            <div class="p-3 rounded rw-surface-alt border rw-border"><div class="rw-text-muted">CHF / PLN</div><div class="font-bold text-base">Do pobrania (API)</div><div class="text-[10px] text-gold-600 dark:text-gold-400">api.nbp.pl</div></div>
+            <div class="p-3 rounded rw-surface-alt border rw-border"><div class="rw-text-muted">GPW / WIG20</div><div class="font-bold text-base">Kanał rynkowy</div><div class="text-[10px] text-emerald-600 dark:text-emerald-400">Moduł gotowy</div></div>
+          </div>
+          <svg viewBox="0 0 600 95" class="w-full h-24 rounded rw-surface-alt border rw-border p-2">
+            <polyline points="0,78 60,68 120,72 180,55 240,60 300,40 360,46 420,30 480,35 540,20 600,14" fill="none" stroke="#B8973E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </section>
+
+        <!-- SEKCJA F — TECHNOLOGIA I NAUKA -->
+        <section id="sec-technologia" data-page="home,technologia,nauka" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-blue-600 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Technologia i Nauka</h2>
+            </div>
+            <span class="text-xs rw-text-muted">AI • Cyfryzacja • Badania • Innowacje</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded rw-surface-alt border rw-border"><span class="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">AI i Cyfryzacja</span><h3 class="font-serif font-bold mt-1">Rozwój suwerennych centrów obliczeniowych na polskich uczelniach</h3></div>
+            <div class="p-4 rounded rw-surface-alt border rw-border"><span class="text-[10px] font-bold uppercase text-gold-600 dark:text-gold-400">Innowacje</span><h3 class="font-serif font-bold mt-1">Nowe zastosowania technologii satelitarnych w monitorowaniu środowiska</h3></div>
+            <div class="p-4 rounded rw-surface-alt border rw-border"><span class="text-[10px] font-bold uppercase text-crimson-600 dark:text-red-400">Nauka</span><h3 class="font-serif font-bold mt-1">Granty europejskie dla zespołów badawczych z Krakowa, Warszawy i Wrocławia</h3></div>
+          </div>
+        </section>
+
+        <!-- SEKCJA G — KULTURA -->
+        <section id="sec-kultura" data-page="home,kultura" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-crimson-600 rounded-sm"></span>
+              <h2 class="text-xl sm:text-2xl font-bold">Kultura i Dziedzictwo Artystyczne</h2>
+            </div>
+            <span class="text-xs rw-text-muted">Literatura • Teatr • Muzyka • Kino • Muzea</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="editorial-card cursor-pointer"><div class="h-36 rounded overflow-hidden mb-2"><img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=600&q=75" onerror="this.src='https://placehold.co/600x360/0B1D3A/D4AF37?text=Muzyka'" class="w-full h-full object-cover" alt="Muzyka"/></div><h3 class="card-title font-serif font-bold text-base">Sezon koncertowy w filharmoniach regionalnych Polski</h3></article>
+            <article class="editorial-card cursor-pointer"><div class="h-36 rounded overflow-hidden mb-2"><img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=600&q=75" onerror="this.src='https://placehold.co/600x360/132A4F/FFFFFF?text=Muzea'" class="w-full h-full object-cover" alt="Muzea"/></div><h3 class="card-title font-serif font-bold text-base">Wystawy malarstwa polskiego XIX i XX wieku w muzeach narodowych</h3></article>
+            <article class="editorial-card cursor-pointer"><div class="h-36 rounded overflow-hidden mb-2"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=600&q=75" onerror="this.src='https://placehold.co/600x360/0B1D3A/FFFFFF?text=Literatura'" class="w-full h-full object-cover" alt="Literatura"/></div><h3 class="card-title font-serif font-bold text-base">Nagrody literackie dla autorów opracowań regionalnych</h3></article>
+          </div>
+        </section>
+
+        <!-- SEKCJA H — HISTORIA RZECZYPOSPOLITEJ -->
+        <section id="sec-historia" data-page="home,historia" class="heritage-pattern text-white rounded-md p-6 sm:p-8 shadow-md border border-gold-500/40">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/30 pb-4 mb-6">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-400 mb-1">Dziedzictwo Narodowe i Pamięć</div>
+              <h2 class="text-2xl sm:text-3xl font-bold">Historia Rzeczypospolitej</h2>
+            </div>
+            <span class="text-xs font-serif italic text-gold-100">Rzeczpospolita Obojga Narodów • Solidarność • Wolne Słowo</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs leading-relaxed">
+            <div class="bg-navy-950/65 border border-gold-500/30 rounded p-5">
+              <h3 class="font-serif text-lg font-bold text-gold-400 mb-2">Rzeczpospolita Obojga Narodów</h3>
+              <p class="text-gray-200">Wspólne dziedzictwo historyczne, tradycja parlamentaryzmu, tolerancji oraz europejskiej współpracy kulturowej i naukowej.</p>
+            </div>
+            <div class="bg-navy-950/65 border border-crimson-500/40 rounded p-5">
+              <h3 class="font-serif text-lg font-bold text-white mb-2">Dziedzictwo „Solidarności”</h3>
+              <p class="text-gray-200">Symbol wolności, niezależności, odpowiedzialności obywatelskiej i pokojowej walki o prawo do wolnego słowa.</p>
+            </div>
+            <div class="bg-navy-950/65 border border-white/20 rounded p-5">
+              <h3 class="font-serif text-lg font-bold text-white mb-2">Archiwa i Zabytki Miast</h3>
+              <p class="text-gray-200">Zdigitalizowane mapy, kroniki miejskie oraz historia architektury kształtującej krajobraz polskich regionów.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKCJA I — SPOŁECZEŃSTWO -->
+        <section id="sec-spoleczenstwo" data-page="home,spoleczenstwo" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold">Społeczeństwo i Inicjatywy Obywatelskie</h2>
+            <span class="text-xs rw-text-muted">NGO • Edukacja • Wolontariat</span>
+          </div>
+          <p class="text-sm rw-text-muted">Przestrzeń dla lokalnych społeczności, budżetów obywatelskich, edukacji międzypokoleniowej oraz debat o rozwoju regionów.</p>
+        </section>
+
+        <!-- SEKCJA K — MULTIMEDIA & PODCAST -->
+        <section id="sec-multimedia" data-page="home,multimedia" class="bg-navy-950 text-white rounded-md p-5 sm:p-6 border border-navy-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-700 pb-3 mb-5">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-crimson-500 live-dot"></span><h2 class="text-xl sm:text-2xl font-bold">Multimedia, LIVE NEWS i Podcasty</h2></div>
+            <span class="text-xs text-gray-400">Wideo • Reportaże • Wywiady • Galerie</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7 bg-black/50 rounded border border-navy-700 aspect-video flex flex-col items-center justify-center p-6 text-center">
+              <button onclick="showToast('Kanał transmisji LIVE gotowy do podłączenia strumienia HLS.', 'info')" class="w-14 h-14 rounded-full bg-crimson-600 hover:bg-crimson-500 flex items-center justify-center mb-3 transition"><i data-lucide="play" class="w-6 h-6 ml-0.5"></i></button>
+              <div class="font-serif font-bold text-lg">Studio Redakcyjne LIVE</div>
+              <div class="text-xs text-gray-300 mt-1">Transmisje wydarzeń, debat i podsumowań dnia</div>
+            </div>
+            <div class="md:col-span-5 bg-navy-900 border border-navy-700 rounded p-4">
+              <div class="text-[10px] font-bold uppercase text-gold-400 mb-1">Podcast Redakcyjny</div>
+              <h3 class="font-serif font-bold text-base mb-1">„Rozmowy o Rzeczypospolitej”</h3>
+              <p class="text-xs text-gray-300 mb-3">Samorządność, kultura i niezależne dziennikarstwo w Polsce.</p>
+              <div class="flex items-center gap-3">
+                <button onclick="togglePodcast()" class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shrink-0"><i id="podcast-icon" data-lucide="play" class="w-4 h-4 ml-0.5"></i></button>
+                <div class="flex-1">
+                  <div class="h-1.5 bg-navy-700 rounded-full overflow-hidden"><div id="podcast-progress" class="h-full bg-gold-400 w-1/4 transition-all duration-500"></div></div>
+                  <div class="flex justify-between text-[10px] text-gray-400 mt-1"><span id="podcast-status">Gotowy</span><span>38:20</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKCJA L — WYDAWNICTWO -->
+        <section id="sec-wydawnictwo" data-page="home,wydawnictwo" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-5">
+            <h2 class="text-xl sm:text-2xl font-bold">Wydawnictwo — Książki, Raporty i Czasopisma</h2>
+            <span class="text-xs rw-text-muted">Druk i edycje cyfrowe</span>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div class="flex flex-col items-center"><div class="book-cover w-full max-w-[140px] h-44 rounded-r bg-navy-900 border-l-4 border-gold-500 p-3 flex flex-col justify-between text-left text-white"><span class="text-[9px] text-gold-400 font-bold uppercase">Raport</span><div class="font-serif font-bold text-sm">Atlas Regionów Polski 2026</div><span class="text-[8px] text-gray-300">RW</span></div></div>
+            <div class="flex flex-col items-center"><div class="book-cover w-full max-w-[140px] h-44 rounded-r bg-crimson-700 border-l-4 border-white/60 p-3 flex flex-col justify-between text-left text-white"><span class="text-[9px] text-gold-100 font-bold uppercase">Monografia</span><div class="font-serif font-bold text-sm">Dzieje Parlamentaryzmu</div><span class="text-[8px] text-gray-200">RW</span></div></div>
+            <div class="flex flex-col items-center"><div class="book-cover w-full max-w-[140px] h-44 rounded-r bg-paper-100 border border-gray-300 border-l-4 border-navy-900 p-3 flex flex-col justify-between text-left text-navy-900"><span class="text-[9px] text-crimson-600 font-bold uppercase">Kwartalnik</span><div class="font-serif font-bold text-sm">Kultura i Pamięć #18</div><span class="text-[8px] text-gray-500">RW</span></div></div>
+            <div class="flex flex-col items-center"><div class="book-cover w-full max-w-[140px] h-44 rounded-r bg-navy-800 border-l-4 border-crimson-500 p-3 flex flex-col justify-between text-left text-white"><span class="text-[9px] text-gold-400 font-bold uppercase">Archiwum</span><div class="font-serif font-bold text-sm">Słowo Wolne 1980–89</div><span class="text-[8px] text-gray-300">RW</span></div></div>
+          </div>
+        </section>
+
+        <!-- SEKCJA M — ARCHIWUM CYFROWE -->
+        <section id="sec-archiwum" data-page="home,archiwum" class="rw-surface border rounded-md p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b rw-border pb-3 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold">Archiwum Cyfrowe i Baza Wiedzy</h2>
+            <span class="text-xs rw-text-muted">Wyszukiwarka dokumentów, fotografii i nagrań</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input id="archive-query" type="text" placeholder="Szukaj w archiwum (np. 1569, Gdańsk, prasa)..." oninput="filterArchive()" class="flex-1 px-3 py-2 text-sm rw-surface-alt border rw-border rounded focus:outline-none focus:border-gold-500" />
+            <select id="archive-type" onchange="filterArchive()" class="px-3 py-2 text-sm rw-surface-alt border rw-border rounded focus:outline-none">
+              <option value="all">Wszystkie typy</option>
+              <option value="Dokument">Dokument</option>
+              <option value="Fotografia">Fotografia</option>
+              <option value="Artykuł">Artykuł</option>
+              <option value="Nagranie">Nagranie</option>
+            </select>
+          </div>
+          <div id="archive-results" class="divide-y rw-border border rw-border rounded"></div>
+        </section>
+
+      </div>
+
+      <!-- =====================================================
+           PRAWA KOLUMNA — LIVE INFORMATION SIDEBAR
+      ====================================================== -->
+      <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-16">
+        <div class="rw-surface border rounded-md p-4">
+          <h3 class="font-serif font-bold text-base border-b rw-border pb-2 mb-3 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-crimson-600 live-dot"></span> Najnowsze
+          </h3>
+          <ul class="space-y-2.5 text-xs border-l-2 border-gray-300 dark:border-navy-700 pl-3 ml-1">
+            <li><span class="font-mono font-bold text-crimson-600 dark:text-red-400">06:40</span><p class="mt-0.5">Konsultacje w sprawie modernizacji linii kolejowych w regionach.</p></li>
+            <li><span class="font-mono font-bold text-gold-600 dark:text-gold-400">06:15</span><p class="mt-0.5">Aktualizacja danych pogodowych Open-Meteo dla 9 miast Polski.</p></li>
+            <li><span class="font-mono font-bold rw-text-muted">05:50</span><p class="mt-0.5">Nowe materiały źródłowe w dziale Historia Rzeczypospolitej.</p></li>
+          </ul>
+        </div>
+
+        <div class="rw-surface border rounded-md p-4">
+          <h3 class="font-serif font-bold text-base border-b rw-border pb-2 mb-3">Najczęściej czytane</h3>
+          <ol class="space-y-2.5 text-xs">
+            <li class="flex gap-2"><span class="font-serif font-bold text-gold-500">1.</span><span>Plan rozwoju kolei regionalnych i instytucji kultury 2027–2032</span></li>
+            <li class="flex gap-2"><span class="font-serif font-bold">2.</span><span>Interaktywna mapa GIS Polski — wszystkie województwa i miasta</span></li>
+            <li class="flex gap-2"><span class="font-serif font-bold">3.</span><span>Dziedzictwo Rzeczypospolitej Obojga Narodów i Solidarności</span></li>
+          </ol>
+        </div>
+
+        <div class="bg-navy-900 text-white rounded-md p-4 border border-gold-500/30">
+          <h3 class="font-serif font-bold text-base text-gold-400 border-b border-navy-700 pb-2 mb-2.5">Pogoda (Live API)</h3>
+          <div id="sidebar-weather" class="text-xs text-gray-200">Ładowanie danych z Open-Meteo...</div>
+        </div>
+
+        <div id="newsletter-box" class="bg-navy-950 text-white rounded-md p-5 border-t-4 border-gold-500">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-gold-400 mb-1">Biuletyn</div>
+          <h3 class="font-serif font-bold text-lg mb-1">Poranny Przegląd RW</h3>
+          <p class="text-xs text-gray-300 mb-3">Codzienne zestawienie informacji z Polski, regionów i świata.</p>
+          <form onsubmit="handleNewsletter(event)" class="space-y-2">
+            <input id="newsletter-email" type="email" required placeholder="Twój e-mail..." class="w-full px-3 py-2 text-xs rounded bg-navy-900 border border-navy-700 text-white focus:outline-none focus:border-gold-400" />
+            <button type="submit" class="w-full py-2 rounded bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase">Zapisz się</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       ROZBUDOWANA STOPKA (FOOTER) + SOCIAL MEDIA
+  ========================================================== -->
+  <footer class="bg-navy-950 text-gray-300 border-t-4 border-gold-500 mt-10">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-navy-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <svg width="24" height="15" viewBox="0 0 8 5" class="rounded-[1px] border border-white/25"><rect width="8" height="2.5" fill="#FFFFFF"/><rect width="8" height="2.5" y="2.5" fill="#DC143C"/></svg>
+            <div class="font-serif text-sm font-bold text-white">Regionalne Wydawnictwo i Platforma Kulturalno-Informacyjna</div>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">Niezależna polska platforma medialna łącząca agencję informacyjną, agregator wiadomości, cyfrowe archiwum historyczne i mapę GIS Polski.</p>
+          <p class="text-xs font-serif italic text-gold-400">„O regionie. Dla ludzi. Z kulturą i wiedzą.”</p>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">O wydawnictwie</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="?page=historia#historia" target="_blank" class="hover:text-gold-400">Historia i tradycja</a></li>
+            <li><a href="?page=home#home" class="hover:text-gold-400">Misja redakcyjna</a></li>
+            <li><a href="?page=home#home" class="hover:text-gold-400">Redakcja i niezależność</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Informacje i Publikacje</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="?page=wydawnictwo#wydawnictwo" target="_blank" class="hover:text-gold-400">Katalog wydawniczy</a></li>
+            <li><a href="?page=archiwum#archiwum" target="_blank" class="hover:text-gold-400">Archiwum cyfrowe</a></li>
+            <li><a href="#newsletter-box" class="hover:text-gold-400">Newsletter i prenumerata</a></li>
+            <li><a href="#" onclick="showToast('Regulamin i polityka prywatności (RODO) — miejsce na dokumenty prawne.', 'info'); return false;" class="hover:text-gold-400">Regulamin i prywatność</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-sm font-bold text-white uppercase tracking-wider mb-3">Media społecznościowe</h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="#" aria-label="Facebook" onclick="showToast('Profil Facebook — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white font-bold text-xs">f</a>
+            <a href="#" aria-label="Instagram" onclick="showToast('Profil Instagram — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" aria-label="YouTube" onclick="showToast('Kanał YouTube — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            <a href="#" aria-label="X" onclick="showToast('Profil X — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white font-bold text-xs">𝕏</a>
+            <a href="#" aria-label="TikTok" onclick="showToast('Profil TikTok — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white font-bold text-[10px]">TT</a>
+            <a href="#" aria-label="LinkedIn" onclick="showToast('Profil LinkedIn — placeholder do konfiguracji.', 'info'); return false;" class="w-9 h-9 rounded bg-navy-900 border border-navy-700 hover:border-gold-500 flex items-center justify-center text-white font-bold text-xs">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div class="font-serif text-base text-gold-400 font-semibold">„Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.”</div>
+        <div class="text-[11px] text-gray-500">© 2026 Regionalne Wydawnictwo i Platforma Kulturalno-Informacyjna.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT — NAWIGACJA, DAY/NIGHT, API POGODY, LEAFLET GIS
+  ========================================================== -->
+  <script>
+    lucide.createIcons();
+
+    // ---------------------------------------------------------
+    // 1. MENU 18 POZYCJI (target="_blank" + własny URL ?page=...)
+    // ---------------------------------------------------------
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Strona główna', subs: ['Wiadomości dnia', 'Najnowsze', 'Wydanie poranne'] },
+      { id: 'aktualnosci', label: 'Aktualności', subs: ['Pilne', 'Na żywo', 'Przegląd prasy'] },
+      { id: 'polska', label: 'Polska', subs: ['Parlament', 'Samorządy', 'Bezpieczeństwo', 'Edukacja'] },
+      { id: 'swiat', label: 'Świat', subs: ['Europa', 'Ameryka Płn.', 'Azja', 'Afryka'] },
+      { id: 'regiony', label: 'Regiony', subs: ['Mapa GIS Polski', 'Województwa', 'Miasta'] },
+      { id: 'polityka', label: 'Polityka', subs: ['Kraj', 'Unia Europejska', 'Analizy'] },
+      { id: 'gospodarka', label: 'Gospodarka', subs: ['Makroekonomia', 'Inflacja', 'Energetyka'] },
+      { id: 'biznes', label: 'Biznes', subs: ['Firmy', 'Inwestycje', 'Nieruchomości'] },
+      { id: 'technologia', label: 'Technologia', subs: ['AI', 'Cyfryzacja', 'Cyberbezpieczeństwo'] },
+      { id: 'nauka', label: 'Nauka', subs: ['Badania', 'Uczelnie', 'Kosmos'] },
+      { id: 'kultura', label: 'Kultura', subs: ['Literatura', 'Muzyka', 'Teatr', 'Muzea'] },
+      { id: 'historia', label: 'Historia', subs: ['Rzeczpospolita', 'Solidarność', 'Zabytki'] },
+      { id: 'spoleczenstwo', label: 'Społeczeństwo', subs: ['Inicjatywy', 'NGO', 'Debaty'] },
+      { id: 'turystyka', label: 'Turystyka', subs: ['Szlaki', 'Zabytki', 'Gastronomia'] },
+      { id: 'sport', label: 'Sport', subs: ['Rozgrywki', 'Sporty zimowe', 'Lokalny sport'] },
+      { id: 'multimedia', label: 'Multimedia', subs: ['LIVE NEWS', 'Podcasty', 'Galerie'] },
+      { id: 'archiwum', label: 'Archiwum', subs: ['Dokumenty', 'Fotografie', 'Prasa'] },
+      { id: 'wydawnictwo', label: 'Wydawnictwo', subs: ['Książki', 'Kwartalnik', 'Raporty'] }
+    ];
+
+    function buildNavigation() {
+      const desktop = document.getElementById('main-nav-list');
+      const mobile = document.getElementById('mobile-nav-list');
+      desktop.innerHTML = NAV_ITEMS.map(item => `
+        <li class="nav-item relative">
+          <a href="?page=${item.id}#${item.id}" target="_blank" rel="noopener noreferrer"
+             class="px-2 py-1.5 rounded hover:bg-navy-900 hover:text-gold-400 transition block whitespace-nowrap">
+            ${item.label}
+          </a>
+          <div class="nav-dropdown absolute left-0 top-full mt-0.5 w-44 rw-surface border rw-border rounded shadow-lg py-1.5 z-50">
+            ${item.subs.map(s => `<a href="?page=${item.id}#${item.id}" target="_blank" class="block px-3 py-1 text-[11px] font-medium normal-case hover:bg-gold-500/15">${s}</a>`).join('')}
+          </div>
+        </li>
+      `).join('');
+      mobile.innerHTML = NAV_ITEMS.map(item => `
+        <a href="?page=${item.id}#${item.id}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded rw-surface-alt border rw-border hover:border-gold-500">${item.label}</a>
+      `).join('');
+    }
+    buildNavigation();
+
+    // Obsługa routingu ?page= (dedykowany widok podstrony po otwarciu w nowej karcie)
+    function applyRoute() {
+      const params = new URLSearchParams(window.location.search);
+      const page = (params.get('page') || window.location.hash.replace('#', '') || 'home').toLowerCase();
+      const banner = document.getElementById('subpage-banner');
+      if (page !== 'home') {
+        const meta = NAV_ITEMS.find(i => i.id === page) || { label: page.toUpperCase() };
+        document.getElementById('subpage-title').textContent = meta.label;
+        document.getElementById('subpage-desc').textContent = `Dedykowany widok działu „${meta.label}” otwarty w nowej karcie — spójna identyfikacja, motyw Day/Night i wspólna stopka.`;
+        banner.classList.remove('hidden');
+        document.querySelectorAll('#main-sections-container > section').forEach(sec => {
+          const pages = (sec.dataset.page || '').split(',');
+          if (pages.includes(page)) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+    applyRoute();
+
+    // ---------------------------------------------------------
+    // 2. DAY / NIGHT MODE + ZMIANA KAFELKÓW MAPY
+    // ---------------------------------------------------------
+    let tileLayer = null;
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (isDark) {
+        icon.setAttribute('data-lucide', 'sun');
+        label.textContent = 'DAY';
+      } else {
+        icon.setAttribute('data-lucide', 'moon');
+        label.textContent = 'NIGHT';
+      }
+      lucide.createIcons();
+      if (window.leafletMap && tileLayer) {
+        window.leafletMap.removeLayer(tileLayer);
+        const url = isDark
+          ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        tileLayer = L.tileLayer(url, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }).addTo(window.leafletMap);
+      }
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('rw-theme', isDark ? 'dark' : 'light');
+      updateThemeUI();
+      showToast(isDark ? 'Włączono tryb nocny (Night Mode).' : 'Włączono tryb dzienny (Day Mode).', 'info');
+    }
+
+    // ---------------------------------------------------------
+    // 3. ZEGAR I DATA PO POLSKU
+    // ---------------------------------------------------------
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const d = now.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('live-date').textContent = d.charAt(0).toUpperCase() + d.slice(1);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ---------------------------------------------------------
+    // 4. RZECZYWISTE API POGODOWE — OPEN-METEO
+    // ---------------------------------------------------------
+    const CITY_COORDS = {
+      'Warszawa': [52.2297, 21.0122],
+      'Kraków': [50.0647, 19.9450],
+      'Gdańsk': [54.3520, 18.6466],
+      'Wrocław': [51.1079, 17.0385],
+      'Poznań': [52.4064, 16.9252],
+      'Lublin': [51.2465, 22.5684],
+      'Szczecin': [53.4285, 14.5528],
+      'Rzeszów': [50.0412, 21.9991],
+      'Białystok': [53.1325, 23.1688]
+    };
+
+    function wmoDescription(code) {
+      if (code === 0) return 'Bezchmurnie';
+      if (code <= 3) return 'Częściowe zachmurzenie';
+      if (code <= 48) return 'Mgła';
+      if (code <= 67) return 'Opady deszczu';
+      if (code <= 77) return 'Opady śniegu';
+      return 'Przelotne opady';
+    }
+
+    async function fetchWeather(cityName) {
+      const coords = CITY_COORDS[cityName] || CITY_COORDS['Warszawa'];
+      const headerEl = document.getElementById('header-weather');
+      const sideEl = document.getElementById('sidebar-weather');
+      headerEl.textContent = 'Pobieranie...';
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&current_weather=true`);
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        const w = data.current_weather;
+        const desc = wmoDescription(w.weathercode);
+        headerEl.innerHTML = `<i data-lucide="thermometer" class="w-3.5 h-3.5 text-gold-400"></i> <strong>${w.temperature}°C</strong> • ${desc}`;
+        sideEl.innerHTML = `<div class="text-sm font-bold text-white mb-1">${cityName}: ${w.temperature}°C</div><div>${desc} • Wiatr: ${w.windspeed} km/h</div><div class="text-[10px] text-gray-400 mt-1">Źródło: Open-Meteo API</div>`;
+        lucide.createIcons();
+      } catch (e) {
+        headerEl.textContent = 'Brak danych API';
+        sideEl.textContent = 'Nie udało się pobrać aktualnych danych z Open-Meteo API.';
+      }
+    }
+    fetchWeather('Warszawa');
+
+    // ---------------------------------------------------------
+    // 5. RZECZYWISTA MAPA GIS POLSKI (LEAFLET.JS)
+    // ---------------------------------------------------------
+    const POLAND_CITIES = [
+      { name: 'Warszawa', voiv: 'mazowieckie', lat: 52.2297, lng: 21.0122, type: 'news', news: 'Rozbudowa węzłów przesiadkowych kolei aglomeracyjnej.', event: 'Koncert kolęd na Zamku Królewskim', heritage: 'Stare Miasto (UNESCO), Zamek Królewski, Trakt Królewski.' },
+      { name: 'Kraków', voiv: 'małopolskie', lat: 50.0647, lng: 19.9450, type: 'monuments', news: 'Digitalizacja rękopisów z XVI i XVII wieku w archiwach.', event: 'Wystawa Szopek Krakowskich na Rynku Głównym', heritage: 'Wawel, Rynek Główny, Kopalnia Soli w Wieliczce.' },
+      { name: 'Gdańsk', voiv: 'pomorskie', lat: 54.3520, lng: 18.6466, type: 'events', news: 'Wzrost przeładunków kontenerowych w porcie.', event: 'Debata w Europejskim Centrum Solidarności', heritage: 'Długi Targ, Żuraw, Dziedzictwo Sierpnia ’80.' },
+      { name: 'Wrocław', voiv: 'dolnośląskie', lat: 51.1079, lng: 17.0385, type: 'news', news: 'Nowe centra badawczo-rozwojowe w parkach technologicznych.', event: 'Wernisaż modernizmu w Hali Stulecia', heritage: 'Ostrów Tumski, Hala Stulecia (UNESCO).' },
+      { name: 'Poznań', voiv: 'wielkopolskie', lat: 52.4064, lng: 16.9252, type: 'monuments', news: 'Wzrost eksportu wielkopolskiego przemysłu spożywczego.', event: 'Obchody rocznicy Powstania Wielkopolskiego', heritage: 'Ostrów Tumski, Stary Rynek, Szlak Piastowski.' },
+      { name: 'Lublin', voiv: 'lubelskie', lat: 51.2465, lng: 22.5684, type: 'tourism', news: 'Szlak Unii Lubelskiej łączy instytucje z Polski i Litwy.', event: 'Wykład o Rzeczypospolitej Obojga Narodów', heritage: 'Zamek Lubelski, Stare Miasto, Zamość.' },
+      { name: 'Szczecin', voiv: 'zachodniopomorskie', lat: 53.4285, lng: 14.5528, type: 'tourism', news: 'Modernizacja infrastruktury portowej i kolejowej.', event: 'Koncert w Filharmonii im. M. Karłowicza', heritage: 'Wały Chrobrego, Zamek Książąt Pomorskich.' },
+      { name: 'Łódź', voiv: 'łódzkie', lat: 51.7592, lng: 19.4560, type: 'events', news: 'Rewitalizacja zabytkowych kompleksów fabrycznych.', event: 'Festiwal filmu i architektury przemysłowej', heritage: 'ul. Piotrkowska, Księży Młyn, EC1.' },
+      { name: 'Katowice', voiv: 'śląskie', lat: 50.2649, lng: 19.0238, type: 'news', news: 'Fundusze na transformację i centra nauki na Śląsku.', event: 'Koncert symfoniczny w NOSPR', heritage: 'Nikiszowiec, Szlak Zabytków Techniki.' },
+      { name: 'Białystok', voiv: 'podlaskie', lat: 53.1325, lng: 23.1688, type: 'tourism', news: 'Program ochrony bioróżnorodności w parkach narodowych.', event: 'Spotkanie wielokulturowe na Podlasiu', heritage: 'Pałac Branickich, Puszcza Białowieska.' },
+      { name: 'Rzeszów', voiv: 'podkarpackie', lat: 50.0412, lng: 21.9991, type: 'events', news: 'Inwestycje Doliny Lotniczej i infrastruktury drogowej.', event: 'Forum innowacji i przedsiębiorczości', heritage: 'Podziemna Trasa Turystyczna, Zamek w Łańcucie.' },
+      { name: 'Toruń', voiv: 'kujawsko-pomorskie', lat: 53.0138, lng: 18.5984, type: 'monuments', news: 'Nowe projekty edukacyjne w instytucjach kultury.', event: 'Pokaz astronomiczny w Planetarium', heritage: 'Gotyckie Stare Miasto (UNESCO), Dom Kopernika.' },
+      { name: 'Olsztyn', voiv: 'warmińsko-mazurskie', lat: 53.7784, lng: 20.4801, type: 'tourism', news: 'Rozwój turystyki całorocznej na Warmii i Mazurach.', event: 'Wystawa poświęcona Mikołajowi Kopernikowi', heritage: 'Zamek Kapituły Warmińskiej, Jeziora.' },
+      { name: 'Kielce', voiv: 'świętokrzyskie', lat: 50.8661, lng: 20.6286, type: 'monuments', news: 'Modernizacja szlaków w Górach Świętokrzyskich.', event: 'Targi dziedzictwa i rzemiosła', heritage: 'Pałac Biskupów Krakowskich, Kadzielnia.' },
+      { name: 'Opole', voiv: 'opolskie', lat: 50.6751, lng: 17.9213, type: 'events', news: 'Wspólne projekty kulturalne samorządów regionu.', event: 'Koncerty w Narodowym Centrum Polskiej Piosenki', heritage: 'Wieża Piastowska, Wyspa Pasieka.' },
+      { name: 'Zielona Góra', voiv: 'lubuskie', lat: 51.9356, lng: 15.5062, type: 'tourism', news: 'Rozwój szlaków winiarskich i rowerowych.', event: 'Zimowe spotkania z tradycją regionu', heritage: 'Palmiarnia, Stare Miasto, winnice.' }
+    ];
+
+    const layerGroups = {};
+    function initLeafletMap() {
+      const mapEl = document.getElementById('leaflet-map');
+      if (!mapEl || typeof L === 'undefined') return;
+      const map = L.map('leaflet-map').setView([52.0693, 19.4803], 6);
+      window.leafletMap = map;
+      const isDark = document.documentElement.classList.contains('dark');
+      const url = isDark
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+      tileLayer = L.tileLayer(url, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }).addTo(map);
+
+      ['news', 'events', 'monuments', 'tourism'].forEach(k => layerGroups[k] = L.layerGroup().addTo(map));
+
+      POLAND_CITIES.forEach(c => {
+        const color = c.type === 'news' ? '#9B1C2E' : c.type === 'events' ? '#B8973E' : c.type === 'monuments' ? '#1E3A6D' : '#059669';
+        const marker = L.circleMarker([c.lat, c.lng], {
+          radius: 7, fillColor: color, color: '#FFFFFF', weight: 2, opacity: 1, fillOpacity: 0.9
+        });
+        marker.bindPopup(`<strong>${c.name}</strong><br/><span style="font-size:11px">woj. ${c.voiv}</span><br/><span style="font-size:11px">${c.news}</span>`);
+        marker.on('click', () => {
+          document.getElementById('gis-city').textContent = c.name;
+          document.getElementById('gis-voiv').textContent = `Województwo ${c.voiv} • ${c.lat.toFixed(4)}° N, ${c.lng.toFixed(4)}° E`;
+          document.getElementById('gis-news').textContent = c.news;
+          document.getElementById('gis-event').textContent = c.event;
+          document.getElementById('gis-heritage').textContent = c.heritage;
+        });
+        marker.addTo(layerGroups[c.type]);
+      });
+    }
+    window.addEventListener('load', () => { initLeafletMap(); updateThemeUI(); });
+
+    function setMapView(view) {
+      if (!window.leafletMap) return;
+      if (view === 'poland') window.leafletMap.flyTo([52.0693, 19.4803], 6);
+      else if (view === 'europe') window.leafletMap.flyTo([50.5, 14.0], 4);
+      else if (view === 'regions') window.leafletMap.flyTo([52.23, 21.01], 7);
+      else if (view === 'tourism') window.leafletMap.flyTo([50.06, 19.95], 7);
+    }
+
+    function toggleLayer(name, visible) {
+      if (!window.leafletMap || !layerGroups[name]) return;
+      if (visible) layerGroups[name].addTo(window.leafletMap);
+      else window.leafletMap.removeLayer(layerGroups[name]);
+    }
+
+    // ---------------------------------------------------------
+    // 6. ZAKŁADKI ŚWIAT, ARCHIWUM, PODCAST, MODALE, TOAST
+    // ---------------------------------------------------------
+    const worldData = {
+      europa: [
+        { r: 'Bruksela', t: 'Nowa strategia połączeń kolejowych dla Europy Środkowej' },
+        { r: 'Wilno', t: 'Polsko-litewskie projekty archiwalne i kulturalne' },
+        { r: 'Berlin', t: 'Debata o przyszłości przemysłu europejskiego' }
+      ],
+      ameryka: [
+        { r: 'Waszyngton', t: 'Współpraca technologiczna i bezpieczeństwo w NATO' },
+        { r: 'Ottawa', t: 'Eksport surowców krytycznych dla partnerów z UE' },
+        { r: 'Nowy Jork', t: 'Analiza trendów na rynkach finansowych' }
+      ],
+      azja: [
+        { r: 'Tokio', t: 'Badania nad nowoczesnymi materiałami z UE' },
+        { r: 'Seul', t: 'Nowe centra serwisowe i współpraca przemysłowa' },
+        { r: 'Singapur', t: 'Prognozy handlu morskiego Azja–Europa' }
+      ],
+      afryka: [
+        { r: 'Kair', t: 'Szczyt energetyczny Afryki Północnej i Europy' },
+        { r: 'Nairobi', t: 'Inwestycje w odnawialne źródła energii' },
+        { r: 'Casablanca', t: 'Rozbudowa szlaków logistycznych do portów UE' }
+      ]
+    };
+
+    function renderWorld(tab) {
+      document.getElementById('world-content').innerHTML = (worldData[tab] || worldData.europa).map(i => `
+        <article class="border-t-2 border-navy-900 dark:border-gold-500 pt-3 editorial-card cursor-pointer">
+          <div class="text-[10px] font-bold uppercase text-crimson-600 dark:text-red-400 mb-1">${i.r}</div>
+          <h3 class="card-title font-serif font-bold text-base leading-snug">${i.t}</h3>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('.world-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.world-tab').forEach(b => b.className = 'world-tab px-3 py-1 rounded font-medium rw-surface-alt border rw-border');
+        btn.className = 'world-tab px-3 py-1 rounded font-semibold bg-navy-900 text-white';
+        renderWorld(btn.dataset.tab);
+      });
     });
-    if(!newsItemsCache.length){var empty=document.createElement('div');empty.className='note';empty.textContent='Brak zatwierdzonych publikacji w API.';side.append(empty)}
-  }
-  if(sideStatus)sideStatus.textContent=newsApiState==='CONNECTED'?'API POŁĄCZONE · '+newsItemsCache.length+' PUBLISHED':'API: '+(newsApiState==='ERROR'?'NIEDOSTĘPNE':'ŁĄCZENIE');
-}
-async function loadEditorialNews(){
-  if(newsApiState==='LOADING'||newsApiState==='CONNECTED')return;
-  newsApiState='LOADING';refreshNewsViews();
-  try{
-    var response=await fetch(NEWS_API_URL+'?limit=50',{headers:{Accept:'application/json'},credentials:'omit',cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    var payload=await response.json();
-    if(payload.editorialGate!=='VERIFIED_AND_PUBLISHED'||payload.sourceRightsGate!=='APPROVED_AND_ENABLED'||!Array.isArray(payload.items))throw new Error('Nieprawidłowy kontrakt API lub brak bramki redakcyjnej.');
-    newsItemsCache=payload.items;
-    newsApiState='CONNECTED';newsApiError='';
-  }catch(error){newsApiState='ERROR';newsApiError=String(error&&error.message||error).slice(0,120);newsItemsCache=[]}
-  refreshNewsViews();
-}
-function showNewsSearchResults(query){
-  var q=String(query||'').trim().toLocaleLowerCase('pl');
-  var hits=newsItemsCache.filter(function(item){return [item.title,item.summary,item.source_name,item.region_name,item.country_code,item.category].join(' ').toLocaleLowerCase('pl').includes(q)});
-  var host=document.getElementById('newsFeedList'),status=document.getElementById('newsFeedStatus');
-  if(host)renderNewsCards(host,hits,'Brak dopasowań w 50 ostatnich zatwierdzonych publikacjach pobranych z API.');
-  if(status)status.textContent='WYNIKI W ZAŁADOWANYCH PUBLIKACJACH · '+hits.length;
-  if(!hits.length)toast('Brak dopasowań w ostatnich publikacjach centralnego newsroomu.');
-}
+    renderWorld('europa');
 
-function initArchiveSearch(){var button=document.getElementById('archiveSearchButton');if(!button)return;button.addEventListener('click',function(){var query=(document.getElementById('archiveSearch').value||'').trim(),type=document.getElementById('archiveType').value,host=document.getElementById('archiveResults');host.replaceChildren();var title=document.createElement('b');title.textContent='ARCHIWUM · BRAK PODŁĄCZONEGO KATALOGU';var message=document.createElement('span');message.textContent=' Nie można wykonać wyszukiwania, ponieważ baza rzeczywistych rekordów nie jest jeszcze podłączona.'+(query?' Zapytanie: „'+query+'”.':'')+(type!=='all'?' Typ: '+type+'.':'');host.append(title,message)})}
+    const archiveItems = [
+      { year: '1569', type: 'Dokument', title: 'Akt Unii Lubelskiej — skan archiwalny', desc: 'Rzeczpospolita Obojga Narodów • Lublin' },
+      { year: '1980', type: 'Fotografia', title: 'Fotografie z Sierpnia ’80 w Stoczni Gdańskiej', desc: 'Dziedzictwo Solidarności • Gdańsk' },
+      { year: '1989', type: 'Artykuł', title: 'Pierwsze wydania prasy niezależnej', desc: 'Wolne słowo • Warszawa / Kraków' },
+      { year: '2018', type: 'Nagranie', title: 'Wywiady audio ze świadkami historii', desc: 'Archiwum dźwiękowe RW' }
+    ];
+    function filterArchive() {
+      const q = (document.getElementById('archive-query').value || '').toLowerCase();
+      const t = document.getElementById('archive-type').value;
+      const list = archiveItems.filter(i => (t === 'all' || i.type === t) && (!q || i.title.toLowerCase().includes(q) || i.year.includes(q) || i.desc.toLowerCase().includes(q)));
+      document.getElementById('archive-results').innerHTML = list.length ? list.map(i => `
+        <div class="p-3 flex justify-between items-center gap-2 text-xs">
+          <div><span class="font-mono font-bold bg-gold-100 text-navy-900 px-1.5 py-0.5 rounded mr-2">${i.year}</span><span class="font-bold">${i.title}</span><div class="rw-text-muted mt-0.5">${i.type} • ${i.desc}</div></div>
+          <button onclick="showToast('Podgląd dokumentu z ${i.year} r.', 'info')" class="text-crimson-600 dark:text-gold-400 font-bold">Otwórz →</button>
+        </div>
+      `).join('') : '<div class="p-4 text-xs text-center rw-text-muted">Brak wyników.</div>';
+    }
+    filterArchive();
 
-/* Real interface localization: PL / EN / UA / DE / ZH */
-var RW_LOCALES={
-EN:{
-'STRONA GŁÓWNA':'HOME','AKTUALNOŚCI':'NEWS','POLSKA':'POLAND','ŚWIAT':'WORLD','REGIONY':'REGIONS','POLITYKA':'POLITICS','GOSPODARKA':'ECONOMY','BIZNES':'BUSINESS','TECHNOLOGIA':'TECHNOLOGY','NAUKA':'SCIENCE','KULTURA':'CULTURE','HISTORIA':'HISTORY','SPOŁECZEŃSTWO':'SOCIETY','TURYSTYKA':'TRAVEL','SPORT':'SPORT','MULTIMEDIA':'MEDIA','ARCHIWUM':'ARCHIVE','WYDAWNICTWO':'PUBLISHING',
-'NIEZALEŻNA AGENCJA INFORMACYJNA · PLATFORMA MEDIALNA I CYFROWE ARCHIWUM':'INDEPENDENT NEWS AGENCY · MEDIA PLATFORM & DIGITAL ARCHIVE','I PLATFORMA KULTURALNO-INFORMACYJNA':'& CULTURAL INFORMATION PLATFORM','O regionie. Dla ludzi. Z kulturą i wiedzą.':'About the region. For people. With culture and knowledge.','O regionie. Dla ludzi.':'About the region. For people.','Wydanie główne · Polska':'Main edition · Poland','Główne wiadomości dnia':'Top stories today','WYDANIE GŁÓWNE · MATERIAŁY DEMONSTRACYJNE':'MAIN EDITION · DEMONSTRATION CONTENT','WŁASNE · RAPORT':'IN-HOUSE · REPORT','REDAKCJA RW · PRZYKŁAD UKŁADU':'RW EDITORIAL TEAM · LAYOUT EXAMPLE','DEMO · NIEZWERYFIKOWANE':'DEMO · UNVERIFIED','WIĘCEJ Z POLSKI ↗':'MORE FROM POLAND ↗','Polska, Polityka i Samorządy':'Poland, Politics & Local Government','Świat · Serwis międzynarodowy':'World · International Desk','Gospodarka, Biznes i Rynki':'Economy, Business & Markets','Technologia i nauka':'Technology & Science','Kultura i dziedzictwo artystyczne':'Culture & Artistic Heritage','Historia Rzeczypospolitej':'History of the Commonwealth','Społeczeństwo i inicjatywy obywatelskie':'Society & Civic Initiatives','Multimedia, LIVE NEWS i podcasty':'Multimedia, Live News & Podcasts','Wydawnictwo · Książki, raporty i czasopisma':'Publishing · Books, Reports & Journals','Archiwum cyfrowe i baza wiedzy':'Digital Archive & Knowledge Base','Przegląd 18 działów':'Explore all 18 sections','Niezależność i standard redakcyjny':'Editorial Independence & Standards','Podkategorie':'Subcategories','Standard publikacji i źródła':'Publication & Source Standards','Interaktywna mapa Polski, Europy i Regionów':'Interactive Map of Poland, Europe & Regions','Mapa Polski':'Map of Poland','Mapa Europy':'Map of Europe','Warszawa · podgląd lokalny':'Warsaw · local view','Wszystkie województwa':'All voivodeships','Resetuj widok':'Reset map','Miasta wojewódzkie':'Regional capitals','Granice województw':'Voivodeship borders','Wiadomości regionalne':'Regional news','Wydarzenia':'Events','Zabytki':'Heritage sites','Pogoda · lokalizacja':'Weather · location','Kursy walut · NBP':'Exchange rates · NBP','Wydarzenia dnia':'Today’s events','Newsletter':'Newsletter','Adres e-mail':'Email address','ZAPISZ SIĘ':'SUBSCRIBE','LIVE INFORMATION DESK':'LIVE INFORMATION DESK','NAJNOWSZE':'LATEST','NAJCZĘŚCIEJ CZYTANE':'MOST READ','TRENDY':'TRENDING','NEWSLETTER':'NEWSLETTER','LOGOWANIE':'SIGN IN','SUBSKRYPCJA':'SUBSCRIBE','NIGHT':'NIGHT','DAY':'DAY','Szukaj w archiwum...':'Search the archive...','Wszystkie typy':'All types','SZUKAJ':'SEARCH','REGIONALNE WYDAWNICTWO':'REGIONAL PUBLISHER','O WYDAWNICTWIE':'ABOUT THE PUBLISHER','INFORMACJE':'INFORMATION','WYDAWNICTWO I MEDIA':'PUBLISHING & MEDIA','MEDIA SPOŁECZNOŚCIOWE':'SOCIAL MEDIA','Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.':'Knowledge. Freedom. Responsibility. Heritage.','Polska platforma informacji, kultury, historii i dziedzictwa regionalnego.':'A Polish platform for news, culture, history and regional heritage.','Redakcja niezależna. Źródła jawne. Odpowiedzialność za publikację.':'Independent editorial team. Transparent sources. Accountability for publication.','Historia i misja':'History & mission','Redakcja i niezależność':'Editorial team & independence','Odpowiedzialność społeczna':'Social responsibility','Dziedzictwo':'Heritage','Publikacje':'Publications','Archiwum':'Archive','Multimedia':'Multimedia','Oczekiwanie na API':'Waiting for API','Dane pogodowe chwilowo niedostępne':'Weather data temporarily unavailable','Kalendarz niepodłączony':'Calendar not connected','Nie prezentujemy fikcyjnych wydarzeń.':'We do not display fictional events.','Brak podłączonych materiałów':'No connected materials','Ładowanie czasu…':'Loading time…'
-},
-UA:{
-'STRONA GŁÓWNA':'ГОЛОВНА','AKTUALNOŚCI':'НОВИНИ','POLSKA':'ПОЛЬЩА','ŚWIAT':'СВІТ','REGIONY':'РЕГІОНИ','POLITYKA':'ПОЛІТИКА','GOSPODARKA':'ЕКОНОМІКА','BIZNES':'БІЗНЕС','TECHNOLOGIA':'ТЕХНОЛОГІЇ','NAUKA':'НАУКА','KULTURA':'КУЛЬТУРА','HISTORIA':'ІСТОРІЯ','SPOŁECZEŃSTWO':'СУСПІЛЬСТВО','TURYSTYKA':'ТУРИЗМ','SPORT':'СПОРТ','MULTIMEDIA':'МУЛЬТИМЕДІА','ARCHIWUM':'АРХІВ','WYDAWNICTWO':'ВИДАВНИЦТВО',
-'NIEZALEŻNA AGENCJA INFORMACYJNA · PLATFORMA MEDIALNA I CYFROWE ARCHIWUM':'НЕЗАЛЕЖНА ІНФОРМАЦІЙНА АГЕНЦІЯ · МЕДІАПЛАТФОРМА ТА ЦИФРОВИЙ АРХІВ','I PLATFORMA KULTURALNO-INFORMACYJNA':'ТА КУЛЬТУРНО-ІНФОРМАЦІЙНА ПЛАТФОРМА','O regionie. Dla ludzi. Z kulturą i wiedzą.':'Про регіон. Для людей. З культурою та знаннями.','O regionie. Dla ludzi.':'Про регіон. Для людей.','Wydanie główne · Polska':'Головний випуск · Польща','Główne wiadomości dnia':'Головні новини дня','WYDANIE GŁÓWNE · MATERIAŁY DEMONSTRACYJNE':'ГОЛОВНИЙ ВИПУСК · ДЕМОНСТРАЦІЙНІ МАТЕРІАЛИ','WŁASNE · RAPORT':'ВЛАСНИЙ МАТЕРІАЛ · ЗВІТ','REDAKCJA RW · PRZYKŁAD UKŁADU':'РЕДАКЦІЯ RW · ПРИКЛАД МАКЕТУ','DEMO · NIEZWERYFIKOWANE':'ДЕМО · НЕ ПЕРЕВІРЕНО','WIĘCEJ Z POLSKI ↗':'БІЛЬШЕ ПРО ПОЛЬЩУ ↗','Polska, Polityka i Samorządy':'Польща, політика та місцеве самоврядування','Świat · Serwis międzynarodowy':'Світ · Міжнародна редакція','Gospodarka, Biznes i Rynki':'Економіка, бізнес і ринки','Technologia i nauka':'Технології та наука','Kultura i dziedzictwo artystyczne':'Культура та мистецька спадщина','Historia Rzeczypospolitej':'Історія Речі Посполитої','Społeczeństwo i inicjatywy obywatelskie':'Суспільство та громадські ініціативи','Multimedia, LIVE NEWS i podcasty':'Мультимедіа, новини наживо та подкасти','Wydawnictwo · Książki, raporty i czasopisma':'Видавництво · Книги, звіти та журнали','Archiwum cyfrowe i baza wiedzy':'Цифровий архів і база знань','Przegląd 18 działów':'Усі 18 розділів','Niezależność i standard redakcyjny':'Редакційна незалежність і стандарти','Podkategorie':'Підкатегорії','Standard publikacji i źródła':'Стандарти публікацій і джерел','Interaktywna mapa Polski, Europy i Regionów':'Інтерактивна мапа Польщі, Європи та регіонів','Mapa Polski':'Мапа Польщі','Mapa Europy':'Мапа Європи','Warszawa · podgląd lokalny':'Варшава · локальний перегляд','Wszystkie województwa':'Усі воєводства','Resetuj widok':'Скинути мапу','Miasta wojewódzkie':'Столиці воєводств','Granice województw':'Межі воєводств','Wiadomości regionalne':'Регіональні новини','Wydarzenia':'Події','Zabytki':'Пам’ятки','Pogoda · lokalizacja':'Погода · місце','Kursy walut · NBP':'Курси валют · NBP','Wydarzenia dnia':'Події дня','Newsletter':'Розсилка','Adres e-mail':'Електронна пошта','ZAPISZ SIĘ':'ПІДПИСАТИСЯ','LIVE INFORMATION DESK':'ІНФОРМАЦІЙНИЙ ЦЕНТР','NAJNOWSZE':'ОСТАННІ','NAJCZĘŚCIEJ CZYTANE':'НАЙЧИТАНІШЕ','TRENDY':'ТРЕНДИ','LOGOWANIE':'ВХІД','SUBSKRYPCJA':'ПЕРЕДПЛАТА','Szukaj w archiwum...':'Пошук в архіві...','Wszystkie typy':'Усі типи','SZUKAJ':'ШУКАТИ','REGIONALNE WYDAWNICTWO':'РЕГІОНАЛЬНЕ ВИДАВНИЦТВО','O WYDAWNICTWIE':'ПРО ВИДАВНИЦТВО','INFORMACJE':'ІНФОРМАЦІЯ','WYDAWNICTWO I MEDIA':'ВИДАВНИЦТВО ТА МЕДІА','MEDIA SPOŁECZNOŚCIOWE':'СОЦІАЛЬНІ МЕРЕЖІ','Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.':'Знання. Свобода. Відповідальність. Спадщина.','Polska platforma informacji, kultury, historii i dziedzictwa regionalnego.':'Польська платформа новин, культури, історії та регіональної спадщини.','Redakcja niezależna. Źródła jawne. Odpowiedzialność za publikację.':'Незалежна редакція. Відкриті джерела. Відповідальність за публікацію.','Historia i misja':'Історія та місія','Redakcja i niezależność':'Редакція та незалежність','Odpowiedzialność społeczna':'Соціальна відповідальність','Dziedzictwo':'Спадщина','Publikacje':'Публікації','Archiwum':'Архів','Multimedia':'Мультимедіа','Oczekiwanie na API':'Очікування API','Dane pogodowe chwilowo niedostępne':'Дані про погоду тимчасово недоступні','Kalendarz niepodłączony':'Календар не підключено','Nie prezentujemy fikcyjnych wydarzeń.':'Ми не показуємо вигадані події.','Brak podłączonych materiałów':'Немає підключених матеріалів','Ładowanie czasu…':'Завантаження часу…'
-},
-DE:{
-'STRONA GŁÓWNA':'STARTSEITE','AKTUALNOŚCI':'NACHRICHTEN','POLSKA':'POLEN','ŚWIAT':'WELT','REGIONY':'REGIONEN','POLITYKA':'POLITIK','GOSPODARKA':'WIRTSCHAFT','BIZNES':'BUSINESS','TECHNOLOGIA':'TECHNOLOGIE','NAUKA':'WISSENSCHAFT','KULTURA':'KULTUR','HISTORIA':'GESCHICHTE','SPOŁECZEŃSTWO':'GESELLSCHAFT','TURYSTYKA':'REISEN','SPORT':'SPORT','MULTIMEDIA':'MEDIEN','ARCHIWUM':'ARCHIV','WYDAWNICTWO':'VERLAG',
-'NIEZALEŻNA AGENCJA INFORMACYJNA · PLATFORMA MEDIALNA I CYFROWE ARCHIWUM':'UNABHÄNGIGE NACHRICHTENAGENTUR · MEDIENPLATTFORM & DIGITALES ARCHIV','I PLATFORMA KULTURALNO-INFORMACYJNA':'UND KULTUR- UND INFORMATIONSPLATTFORM','O regionie. Dla ludzi. Z kulturą i wiedzą.':'Über die Region. Für Menschen. Mit Kultur und Wissen.','O regionie. Dla ludzi.':'Über die Region. Für Menschen.','Wydanie główne · Polska':'Hauptausgabe · Polen','Główne wiadomości dnia':'Die wichtigsten Nachrichten des Tages','WYDANIE GŁÓWNE · MATERIAŁY DEMONSTRACYJNE':'HAUPTAUSGABE · DEMONSTRATIONSMATERIAL','WŁASNE · RAPORT':'EIGENBERICHT · REPORT','REDAKCJA RW · PRZYKŁAD UKŁADU':'RW-REDAKTION · LAYOUTBEISPIEL','DEMO · NIEZWERYFIKOWANE':'DEMO · NICHT VERIFIZIERT','WIĘCEJ Z POLSKI ↗':'MEHR AUS POLEN ↗','Polska, Polityka i Samorządy':'Polen, Politik und Kommunalverwaltung','Świat · Serwis międzynarodowy':'Welt · Internationaler Nachrichtendienst','Gospodarka, Biznes i Rynki':'Wirtschaft, Business und Märkte','Technologia i nauka':'Technologie und Wissenschaft','Kultura i dziedzictwo artystyczne':'Kultur und künstlerisches Erbe','Historia Rzeczypospolitej':'Geschichte der Republik','Społeczeństwo i inicjatywy obywatelskie':'Gesellschaft und Bürgerinitiativen','Multimedia, LIVE NEWS i podcasty':'Multimedia, Live-Nachrichten und Podcasts','Wydawnictwo · Książki, raporty i czasopisma':'Verlag · Bücher, Berichte und Zeitschriften','Archiwum cyfrowe i baza wiedzy':'Digitales Archiv und Wissensdatenbank','Przegląd 18 działów':'Alle 18 Rubriken','Niezależność i standard redakcyjny':'Redaktionelle Unabhängigkeit und Standards','Podkategorie':'Unterkategorien','Standard publikacji i źródła':'Publikations- und Quellenstandards','Interaktywna mapa Polski, Europy i Regionów':'Interaktive Karte von Polen, Europa und den Regionen','Mapa Polski':'Karte von Polen','Mapa Europy':'Karte von Europa','Warszawa · podgląd lokalny':'Warschau · lokale Ansicht','Wszystkie województwa':'Alle Woiwodschaften','Resetuj widok':'Ansicht zurücksetzen','Miasta wojewódzkie':'Woiwodschaftshauptstädte','Granice województw':'Grenzen der Woiwodschaften','Wiadomości regionalne':'Regionalnachrichten','Wydarzenia':'Veranstaltungen','Zabytki':'Denkmäler','Pogoda · lokalizacja':'Wetter · Standort','Kursy walut · NBP':'Wechselkurse · NBP','Wydarzenia dnia':'Veranstaltungen heute','Newsletter':'Newsletter','Adres e-mail':'E-Mail-Adresse','ZAPISZ SIĘ':'ANMELDEN','LIVE INFORMATION DESK':'LIVE-INFORMATIONSZENTRUM','NAJNOWSZE':'NEUESTE','NAJCZĘŚCIEJ CZYTANE':'MEISTGELESEN','TRENDY':'TRENDS','LOGOWANIE':'ANMELDEN','SUBSKRYPCJA':'ABONNEMENT','Szukaj w archiwum...':'Im Archiv suchen...','Wszystkie typy':'Alle Typen','SZUKAJ':'SUCHEN','REGIONALNE WYDAWNICTWO':'REGIONALVERLAG','O WYDAWNICTWIE':'ÜBER DEN VERLAG','INFORMACJE':'INFORMATIONEN','WYDAWNICTWO I MEDIA':'VERLAG UND MEDIEN','MEDIA SPOŁECZNOŚCIOWE':'SOZIALE MEDIEN','Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.':'Wissen. Freiheit. Verantwortung. Erbe.','Polska platforma informacji, kultury, historii i dziedzictwa regionalnego.':'Eine polnische Plattform für Nachrichten, Kultur, Geschichte und regionales Erbe.','Redakcja niezależna. Źródła jawne. Odpowiedzialność za publikację.':'Unabhängige Redaktion. Offene Quellen. Verantwortung für Veröffentlichungen.','Historia i misja':'Geschichte und Auftrag','Redakcja i niezależność':'Redaktion und Unabhängigkeit','Odpowiedzialność społeczna':'Soziale Verantwortung','Dziedzictwo':'Kulturerbe','Publikacje':'Publikationen','Archiwum':'Archiv','Multimedia':'Multimedia','Oczekiwanie na API':'Warten auf API','Dane pogodowe chwilowo niedostępne':'Wetterdaten vorübergehend nicht verfügbar','Kalendarz niepodłączony':'Kalender nicht verbunden','Nie prezentujemy fikcyjnych wydarzeń.':'Wir zeigen keine erfundenen Veranstaltungen.','Brak podłączonych materiałów':'Keine verbundenen Inhalte','Ładowanie czasu…':'Uhrzeit wird geladen…'
-},
-ZH:{
-'STRONA GŁÓWNA':'首页','AKTUALNOŚCI':'新闻','POLSKA':'波兰','ŚWIAT':'世界','REGIONY':'地区','POLITYKA':'政治','GOSPODARKA':'经济','BIZNES':'商业','TECHNOLOGIA':'科技','NAUKA':'科学','KULTURA':'文化','HISTORIA':'历史','SPOŁECZEŃSTWO':'社会','TURYSTYKA':'旅游','SPORT':'体育','MULTIMEDIA':'多媒体','ARCHIWUM':'档案','WYDAWNICTWO':'出版',
-'NIEZALEŻNA AGENCJA INFORMACYJNA · PLATFORMA MEDIALNA I CYFROWE ARCHIWUM':'独立新闻机构 · 媒体平台与数字档案','I PLATFORMA KULTURALNO-INFORMACYJNA':'与文化信息平台','O regionie. Dla ludzi. Z kulturą i wiedzą.':'关注地区，服务大众，以文化与知识连接彼此。','O regionie. Dla ludzi.':'关注地区，服务大众。','Wydanie główne · Polska':'主刊 · 波兰','Główne wiadomości dnia':'今日头条','WYDANIE GŁÓWNE · MATERIAŁY DEMONSTRACYJNE':'主刊 · 演示内容','WŁASNE · RAPORT':'原创 · 报告','REDAKCJA RW · PRZYKŁAD UKŁADU':'RW 编辑部 · 版式示例','DEMO · NIEZWERYFIKOWANE':'演示 · 未经核实','WIĘCEJ Z POLSKI ↗':'更多波兰资讯 ↗','Polska, Polityka i Samorządy':'波兰、政治与地方政府','Świat · Serwis międzynarodowy':'世界 · 国际新闻','Gospodarka, Biznes i Rynki':'经济、商业与市场','Technologia i nauka':'科技与科学','Kultura i dziedzictwo artystyczne':'文化与艺术遗产','Historia Rzeczypospolitej':'波兰共和国历史','Społeczeństwo i inicjatywy obywatelskie':'社会与公民倡议','Multimedia, LIVE NEWS i podcasty':'多媒体、实时新闻与播客','Wydawnictwo · Książki, raporty i czasopisma':'出版 · 图书、报告与期刊','Archiwum cyfrowe i baza wiedzy':'数字档案与知识库','Przegląd 18 działów':'浏览全部 18 个栏目','Niezależność i standard redakcyjny':'编辑独立性与标准','Podkategorie':'子类别','Standard publikacji i źródła':'出版与来源标准','Interaktywna mapa Polski, Europy i Regionów':'波兰、欧洲与地区互动地图','Mapa Polski':'波兰地图','Mapa Europy':'欧洲地图','Warszawa · podgląd lokalny':'华沙 · 本地视图','Wszystkie województwa':'所有省份','Resetuj widok':'重置视图','Miasta wojewódzkie':'省会城市','Granice województw':'省界','Wiadomości regionalne':'地区新闻','Wydarzenia':'活动','Zabytki':'历史遗迹','Pogoda · lokalizacja':'天气 · 位置','Kursy walut · NBP':'汇率 · 波兰国家银行','Wydarzenia dnia':'今日活动','Newsletter':'新闻简报','Adres e-mail':'电子邮箱','ZAPISZ SIĘ':'订阅','LIVE INFORMATION DESK':'实时信息中心','NAJNOWSZE':'最新','NAJCZĘŚCIEJ CZYTANE':'最受欢迎','TRENDY':'趋势','LOGOWANIE':'登录','SUBSKRYPCJA':'订阅','Szukaj w archiwum...':'搜索档案...','Wszystkie typy':'所有类型','SZUKAJ':'搜索','REGIONALNE WYDAWNICTWO':'地区出版社','O WYDAWNICTWIE':'关于出版社','INFORMACJE':'信息','WYDAWNICTWO I MEDIA':'出版与媒体','MEDIA SPOŁECZNOŚCIOWE':'社交媒体','Wiedza. Wolność. Odpowiedzialność. Dziedzictwo.':'知识 · 自由 · 责任 · 传承','Polska platforma informacji, kultury, historii i dziedzictwa regionalnego.':'波兰新闻、文化、历史与地区遗产平台。','Redakcja niezależna. Źródła jawne. Odpowiedzialność za publikację.':'独立编辑部。公开来源。对发布内容负责。','Historia i misja':'历史与使命','Redakcja i niezależność':'编辑部与独立性','Odpowiedzialność społeczna':'社会责任','Dziedzictwo':'遗产','Publikacje':'出版物','Archiwum':'档案','Multimedia':'多媒体','Oczekiwanie na API':'等待 API','Dane pogodowe chwilowo niedostępne':'天气数据暂时不可用','Kalendarz niepodłączony':'日历尚未连接','Nie prezentujemy fikcyjnych wydarzeń.':'我们不会展示虚构活动。','Brak podłączonych materiałów':'暂无已连接内容','Ładowanie czasu…':'正在加载时间…'
-}};
-var rwLocale='PL';
-function rwTranslateText(value){
- if(rwLocale==='PL')return value;
- var dict=RW_LOCALES[rwLocale];if(!dict)return value;
- var out=value;
- Object.keys(dict).sort(function(a,b){return b.length-a.length}).forEach(function(k){out=out.split(k).join(dict[k])});
- return out;
-}
-function applyLocale(){
- var lang=document.getElementById('language');if(lang&&lang.value!==rwLocale)lang.value=rwLocale;
- document.documentElement.lang=({PL:'pl',EN:'en',UA:'uk',DE:'de',ZH:'zh-CN'})[rwLocale]||'pl';
- document.querySelectorAll('body *').forEach(function(el){
-  if(el.children.length===0&&el.textContent){
-   if(!el.hasAttribute('data-rw-original-text'))el.setAttribute('data-rw-original-text',el.textContent);
-   var original=el.getAttribute('data-rw-original-text'),translated=rwTranslateText(original);
-   if(el.textContent!==translated)el.textContent=translated;
-  }
-  ['placeholder','aria-label','title'].forEach(function(a){
-   var key='data-rw-original-'+a;
-   if(el.hasAttribute(a)&&!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(a));
-   var original=el.getAttribute(key);if(original!==null){var translated=rwTranslateText(original);if(el.getAttribute(a)!==translated)el.setAttribute(a,translated)}
-  });
- });
- document.title=rwLocale==='PL'?'Regionalne Wydawnictwo':rwLocale==='EN'?'Regional Publisher':rwLocale==='UA'?'Регіональне видавництво':rwLocale==='DE'?'Regionalverlag':'地区出版社';
-}
-function setLocale(code){
- rwLocale=RW_LOCALES[code]?'':(code==='PL'?'PL':code);
- if(code!=='PL'&&!RW_LOCALES[code])rwLocale='PL';else rwLocale=code;
- try{localStorage.setItem('rw-language',rwLocale)}catch(e){}
- render();
- applyLocale();
-}
-try{var requestedLocale=new URLSearchParams(location.search).get('lang'),savedLocale=requestedLocale||localStorage.getItem('rw-language');if(savedLocale==='EN'||savedLocale==='UA'||savedLocale==='DE'||savedLocale==='ZH')rwLocale=savedLocale}catch(e){}
+    let playing = false;
+    function togglePodcast() {
+      playing = !playing;
+      document.getElementById('podcast-icon').setAttribute('data-lucide', playing ? 'pause' : 'play');
+      document.getElementById('podcast-status').textContent = playing ? 'Odtwarzanie...' : 'Wstrzymano';
+      document.getElementById('podcast-progress').style.width = playing ? '68%' : '25%';
+      lucide.createIcons();
+    }
 
+    function openAccountModal() {
+      document.getElementById('modal-content').innerHTML = `<h3 class="font-serif text-xl font-bold mb-2">Konto Czytelnika</h3><p class="text-xs rw-text-muted mb-4">Zaloguj się, aby zapisywać artykuły, mapy oraz zarządzać newsletterem.</p><input type="email" placeholder="Adres e-mail" class="w-full px-3 py-2 text-sm rw-surface-alt border rw-border rounded mb-2"/><button onclick="closeModal(); showToast('Logowanie wymaga podłączenia backendu uwierzytelniania.', 'info')" class="w-full py-2 bg-navy-900 text-white rounded text-xs font-bold uppercase">Zaloguj się</button>`;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+    function openSubscriptionModal() {
+      document.getElementById('modal-content').innerHTML = `<h3 class="font-serif text-xl font-bold mb-2">Subskrypcja i Prenumerata</h3><p class="text-xs rw-text-muted mb-4">Wspieraj niezależne dziennikarstwo regionalne oraz dostęp do cyfrowego archiwum.</p><div class="p-3 rounded border border-gold-500 bg-gold-500/10 text-xs mb-3"><strong>Plan Pełny:</strong> Wydanie cyfrowe + Kwartalnik + Archiwum bez ograniczeń</div><button onclick="closeModal(); showToast('Przekierowanie do panelu subskrypcji (symulacja).', 'success')" class="w-full py-2 bg-gold-500 text-navy-950 rounded text-xs font-bold uppercase">Wybierz plan</button>`;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
 
-function initMediaConsole(){var input=document.getElementById('mediaFiles'),video=document.getElementById('rwVideoPlayer'),list=document.getElementById('mediaPlaylistItems'),count=document.getElementById('playlistCount'),state=document.getElementById('mediaPlayerState'),title=document.getElementById('mediaNowTitle'),meta=document.getElementById('mediaNowMeta'),clear=document.getElementById('mediaClear');if(!input||!video||!list)return;var queue=[],active=-1;function draw(){list.replaceChildren();if(count)count.textContent=queue.length+' POZYCJI';if(!queue.length){var empty=document.createElement('div');empty.className='placeholder';empty.textContent='Dodaj lokalne pliki audio lub wideo. Pliki pozostają na Twoim urządzeniu — nie są wysyłane na serwer.';list.append(empty);return}queue.forEach(function(item,i){var b=document.createElement('button');b.type='button';b.className='playlist-item'+(i===active?' active':'');var span=document.createElement('span');span.textContent=item.file.name;var small=document.createElement('small');small.textContent=(item.file.type||'MEDIA')+' · '+(item.file.size/1048576).toFixed(1)+' MB';span.append(small);b.append(span);b.onclick=function(){play(i)};list.append(b)})}function play(i){var item=queue[i];if(!item)return;active=i;video.src=item.url;video.load();video.play().catch(function(){});if(title)title.textContent=item.file.name;if(meta)meta.textContent='Plik lokalny · '+item.file.type+' · '+(item.file.size/1048576).toFixed(1)+' MB';if(state)state.textContent='ODTWARZANIE LOKALNE';draw()}input.addEventListener('change',function(){Array.from(input.files||[]).forEach(function(file){if(file.type.indexOf('video/')===0||file.type.indexOf('audio/')===0)queue.push({file:file,url:URL.createObjectURL(file)})});draw();if(queue.length&&active<0)play(0);input.value=''});if(clear)clear.onclick=function(){queue.forEach(function(x){URL.revokeObjectURL(x.url)});queue=[];active=-1;video.pause();video.removeAttribute('src');video.load();if(title)title.textContent='Studio Regionalne · ekran główny';if(meta)meta.textContent='Wybierz plik wideo, aby rozpocząć odtwarzanie.';if(state)state.textContent='GOTOWY · OCZEKUJE NA PLIK';draw()};video.addEventListener('ended',function(){if(active>=0&&active+1<queue.length)play(active+1)});draw()}
-function render(){var s=S[current];document.title=s[0]+' · Regionalne Wydawnictwo';app.innerHTML=current==='home'?home():category(current);var weatherSelect=document.getElementById('weatherLocation');if(weatherSelect)weatherSelect.addEventListener('change',function(e){weatherCity=e.target.value;weather()});var newsletterForm=document.getElementById('newsletterForm');if(newsletterForm)newsletterForm.addEventListener('submit',function(e){e.preventDefault();toast('Dane nie zostały wysłane. Dostawca newslettera i zgody RODO niepodłączone.')});initArchiveSearch();document.querySelectorAll('[data-section]').forEach(function(a){a.classList.toggle('active',a.dataset.section===current)});document.querySelectorAll('.footer a[href^="?section="]').forEach(function(a){a.target='_blank';a.rel='noopener'});if(document.getElementById('map'))initMap();if(document.getElementById('rwVideoPlayer'))initMediaConsole();weather();rates();applyLocale()}
-function initMap(){
- var host=document.getElementById('map');if(!host)return;
- if(window.rwMap&&window.rwMap.remove){try{window.rwMap.remove()}catch(e){}}
- var center=[19.4,52.1],cities=[['Warszawa',21.0122,52.2297],['Kraków',19.945,50.0647],['Wrocław',17.0385,51.1079],['Poznań',16.9252,52.4064],['Gdańsk',18.6466,54.352],['Szczecin',14.5528,53.4285],['Łódź',19.455,51.7592],['Lublin',22.5684,51.2465],['Białystok',23.1688,53.1325],['Katowice',19.0238,50.2649],['Rzeszów',21.9991,50.0412],['Olsztyn',20.4801,53.7784],['Kielce',20.6286,50.8661],['Opole',17.9213,50.6751],['Gorzów Wielkopolski',15.2288,52.7368],['Bydgoszcz',18.0084,53.1235]];
- function status(t){var el=document.getElementById('mapStatus');if(el)el.textContent=t}
- function popupNode(title,kind){var el=document.createElement('div');el.className='map3d-label';el.textContent=kind+' · '+title;return el}
- function setupControls(map,markers){
-  var mv=document.getElementById('mapView'),rs=document.getElementById('regionSelect'),reset=document.getElementById('mapReset');
-  if(mv)mv.onchange=function(){if(mv.value==='eu')map.flyTo({center:[15,51],zoom:3.8,pitch:42,bearing:-8,duration:900});else if(mv.value==='warsaw')map.flyTo({center:[21.0122,52.2297],zoom:11.5,pitch:62,bearing:-18,duration:900});else map.flyTo({center:center,zoom:5.4,pitch:52,bearing:-12,duration:900})};
-  if(reset)reset.onclick=function(){map.flyTo({center:center,zoom:5.4,pitch:52,bearing:-12,duration:900})};
-  if(rs)rs.onchange=function(){var c=cities.find(function(x){return x[0].toLowerCase()===rs.value.toLowerCase()});if(c)map.flyTo({center:[c[1],c[2]],zoom:8,pitch:58,bearing:-12,duration:900});else map.flyTo({center:center,zoom:5.4,pitch:52,bearing:-12,duration:900})};
-  ['cities','borders','mapNews','mapEvents','mapHeritage','mapTourism'].forEach(function(id){var el=document.getElementById(id);if(el)el.onchange=function(){var group=id==='cities'?'rw-city-markers':id==='borders'?'3d-buildings':id==='mapNews'?'rw-news-markers':id==='mapEvents'?'rw-event-markers':id==='mapHeritage'?'rw-heritage-markers':'rw-tourism-markers';if(map.getLayer(group))map.setLayoutProperty(group,'visibility',el.checked?'visible':'none');else if(id==='borders'&&map.getLayer('rw-boundaries'))map.setLayoutProperty('rw-boundaries','visibility',el.checked?'visible':'none') }});
- }
- if(window.maplibregl){
-  try{
-   var map=new maplibregl.Map({container:host,style:'https://tiles.openfreemap.org/styles/liberty',center:center,zoom:5.4,pitch:52,bearing:-12,antialias:true,attributionControl:true});
-   window.rwMap=map;map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
-   map.on('load',function(){
-    var style=map.getStyle(),building=style.layers.find(function(l){return l['source-layer']==='building'&&l.type==='fill'});
-    if(building){map.addLayer({id:'3d-buildings',source:building.source,'source-layer':'building',type:'fill-extrusion',minzoom:14,filter:['all',['!=',['get','hide_3d'],'true']],paint:{'fill-extrusion-color':['case',['boolean',['feature-state','hover'],false],'#d7b66f','#9aabb9'],'fill-extrusion-height':['interpolate',['linear'],['zoom'],14,0,15,['coalesce',['get','render_height'],['get','height'],8]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.82}})}
-    function addPoint(id,features,color,radius){map.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features:features}});map.addLayer({id:id,source:id,type:'circle',paint:{'circle-radius':radius,'circle-color':color,'circle-stroke-width':2,'circle-stroke-color':'#fff','circle-opacity':.94}})}
-    addPoint('rw-city-markers',cities.map(function(c){return{type:'Feature',geometry:{type:'Point',coordinates:[c[1],c[2]]},properties:{name:c[0]}}}),'#b52e3b',6);
-    var demos=[{name:'Wiadomość · Warszawa',coordinates:[21.0122,52.2297],kind:'NEWS'},{name:'Wydarzenie · Warszawa',coordinates:[21.018,52.235],kind:'EVENT'},{name:'Dziedzictwo · Stare Miasto',coordinates:[21.0122,52.2497],kind:'HERITAGE'},{name:'Trasa historyczna',coordinates:[21.025,52.245],kind:'TOURISM'}];
-    [['rw-news-markers','NEWS'],['rw-event-markers','EVENT'],['rw-heritage-markers','HERITAGE'],['rw-tourism-markers','TOURISM']].forEach(function(pair){var d=demos.filter(function(x){return x.kind===pair[1]}).map(function(x){return{type:'Feature',geometry:{type:'Point',coordinates:x.coordinates},properties:{name:x.name,kind:x.kind}}});addPoint(pair[0],d,pair[1]==='NEWS'?'#e5bd58':pair[1]==='EVENT'?'#4d9cbd':pair[1]==='HERITAGE'?'#8f7ac4':'#62a17c',9)});
-    ['rw-city-markers','rw-news-markers','rw-event-markers','rw-heritage-markers','rw-tourism-markers'].forEach(function(id){map.on('click',id,function(e){var p=e.features&&e.features[0]&&e.features[0].properties;if(p)new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<b>'+esc(p.name||p.kind)+'</b><br><small>'+(p.kind?'DEMO · NIEZWERYFIKOWANE':'Miasto wojewódzkie')+'</small>').addTo(map)});map.on('mouseenter',id,function(){map.getCanvas().style.cursor='pointer'});map.on('mouseleave',id,function(){map.getCanvas().style.cursor=''})});
-    fetch('https://raw.githubusercontent.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy/main/wojewodztwa.json').then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(d){map.addSource('rw-boundaries',{type:'geojson',data:d});map.addLayer({id:'rw-boundaries',type:'line',source:'rw-boundaries',paint:{'line-color':'#c7a45e','line-width':1.5,'line-opacity':.8}});status('3D MAP · OpenFreeMap / OpenStreetMap · budynki 3D od poziomu zbliżenia 14 · granice GeoJSON. Punkty redakcyjne DEMO.');}).catch(function(e){status('Mapa 3D działa; warstwa granic niedostępna: '+e.message)});
-    setupControls(map);
-   });
-   map.on('error',function(e){if(e&&e.error)status('Błąd źródła mapy: '+e.error.message)});
-   return;
-  }catch(e){status('Nie udało się uruchomić MapLibre; próba mapy zapasowej. '+e.message)}
- }
- if(!window.L){status('Silnik mapy niedostępny.');return}
- var fallback=L.map('map',{scrollWheelZoom:false}).setView([52.1,19.4],6);window.rwMap=fallback;L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(fallback);cities.forEach(function(c){L.circleMarker([c[2],c[1]],{radius:5,color:'#a72c38',weight:2,fillColor:'#fff',fillOpacity:1}).bindPopup('<b>'+esc(c[0])+'</b>').addTo(fallback)});status('Mapa zapasowa 2D · MapLibre 3D niedostępne w tej przeglądarce.');setupControls({flyTo:function(o){fallback.setView([o.center[1],o.center[0]],o.zoom)},getLayer:function(){return null},getStyle:function(){return{layers:[]}},setLayoutProperty:function(){}});
-}
-var weatherCity='Warszawa';var weatherCities=[['Warszawa',52.2297,21.0122],['Kraków',50.0647,19.945],['Gdańsk',54.352,18.6466],['Wrocław',51.1079,17.0385],['Poznań',52.4064,16.9252],['Lublin',51.2465,22.5684],['Szczecin',53.4285,14.5528],['Rzeszów',50.0412,21.9991],['Białystok',53.1325,23.1688]];var weatherCoords={};weatherCities.forEach(function(c){weatherCoords[c[0]]=[c[1],c[2]]});
-function loadCityWeather(){var host=document.getElementById('cityWeather');if(!host)return;host.textContent=weatherCities.map(function(c){return c[0]+' —';}).join('  ·  ');var lat=weatherCities.map(function(c){return c[1]}).join(','),lon=weatherCities.map(function(c){return c[2]}).join(',');var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&timezone=Europe%2FWarsaw';fetch(url).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(data){var rows=Array.isArray(data)?data:[data];host.textContent=weatherCities.map(function(c,i){var v=rows[i]&&rows[i].current;return c[0]+' '+(v?Math.round(v.temperature_2m)+'°C':'—')}).join('  ·  ')}).catch(function(){host.textContent='Pogoda dla 9 miast · Open-Meteo chwilowo niedostępne'})}
-function weather(){var p=weatherCoords[weatherCity]||weatherCoords.Warszawa;var u='https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto';fetch(u).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(d){var c=d.current,desc=({0:'Bezchmurnie',1:'Przeważnie pogodnie',2:'Częściowe zachmurzenie',3:'Pochmurno',45:'Mgła',51:'Mżawka',61:'Deszcz',71:'Śnieg',80:'Przelotny deszcz',95:'Burza'})[c.weather_code]||'Warunki bieżące';document.getElementById('weatherTemp').textContent=Math.round(c.temperature_2m)+'°';document.getElementById('weatherBig').textContent=Math.round(c.temperature_2m)+'°C';document.getElementById('weatherDesc').textContent=desc+' · odczuwalna '+Math.round(c.apparent_temperature)+'°C';document.getElementById('weatherUpdated').textContent='Wilgotność '+c.relative_humidity_2m+'% · wiatr '+Math.round(c.wind_speed_10m)+' km/h · '+c.time.replace('T',' ')+' · Open-Meteo';document.getElementById('weatherPlace').textContent=weatherCity+' · '+desc.toLowerCase();document.getElementById('weatherIcon').textContent=c.weather_code>=95?'⛈':c.weather_code>=61?'🌧':c.weather_code>=71?'❄':'☁'}).catch(function(){document.getElementById('weatherDesc').textContent='Dane pogodowe chwilowo niedostępne';document.getElementById('weatherPlace').textContent=weatherCity+' · API niedostępne'})}
-function rates(){var el=document.getElementById('rates');if(!el)return;var codes=['eur','usd','chf'];Promise.all(codes.map(function(code){return fetch('https://api.nbp.pl/api/exchangerates/rates/A/'+code+'/?format=json').then(function(r){if(!r.ok)throw Error('NBP HTTP '+r.status);return r.json()})})).then(function(rows){el.replaceChildren();rows.forEach(function(d){var rate=d.rates&&d.rates[0];if(!rate)return;var row=document.createElement('div');row.className='rate';var label=document.createElement('b');label.textContent=d.code.toUpperCase()+'/PLN';var value=document.createElement('span');value.textContent=Number(rate.mid).toFixed(4)+' PLN';row.append(label,value);el.append(row)});var note=document.createElement('div');note.className='note';note.textContent='Tabela A · NBP · '+rows[0].rates[0].effectiveDate;el.append(note)}).catch(function(e){el.textContent='Kursy NBP chwilowo niedostępne. '+e.message+' · Bez danych zastępczych.'})}
-function clock(){var d=new Date();var f=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d);var t=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).format(d);document.getElementById('dateLine').textContent=f+' | '+t;document.getElementById('year').textContent=d.getFullYear()}clock();setInterval(clock,1000);loadCityWeather();document.querySelectorAll('#cityWeather [data-city]').forEach(function(b){b.addEventListener('click',function(){weatherCity=b.dataset.city;var select=document.getElementById('weatherLocation');if(select)select.value=weatherCity;document.querySelectorAll('#cityWeather [data-city]').forEach(function(x){x.classList.toggle('active',x===b)});weather();toast('Pogoda: '+weatherCity)})});
-document.getElementById('siteSearch').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('searchInput').value.trim().toLocaleLowerCase('pl');if(!q){toast('Wpisz hasło do wyszukania.');return}var hit=Object.keys(S).filter(function(k){return (S[k][0]+' '+S[k][1]+' '+S[k][2]+' '+S[k][3].join(' ')).toLocaleLowerCase('pl').indexOf(q)>=0})[0];if(hit){location.href='?section='+hit;return}if(newsApiState==='CONNECTED'){showNewsSearchResults(q)}else{loadEditorialNews().then(function(){showNewsSearchResults(q)})}});
-try{if(!localStorage.getItem('rw-theme')){var mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',function(e){document.documentElement.dataset.theme=e.matches?'night':'day'})}}catch(e){}
+    function handleGlobalSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('global-search-input').value.trim();
+      if (q) showToast(`Wyszukiwanie frazy „${q}” w całej platformie...`, 'info');
+    }
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast('Zapisano do Porannego Przeglądu RW.', 'success');
+      document.getElementById('newsletter-email').value = '';
+    }
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto bg-navy-900 text-white text-xs px-4 py-3 rounded shadow-lg border-l-4 ${type==='success'?'border-emerald-500':'border-gold-500'} max-w-sm`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
 
-document.getElementById('themeToggle').addEventListener('click',function(){var n=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=n;try{localStorage.setItem('rw-theme',n)}catch(e){}});
-document.getElementById('language').addEventListener('change',function(e){setLocale(e.target.value)});
-document.getElementById('menuToggle').addEventListener('click',function(){document.getElementById('mainNav').classList.toggle('open')});
-document.getElementById('subscribe').addEventListener('click',function(){toast('Prenumerata: płatności i obsługa zamówień niepodłączone.')});document.getElementById('account').addEventListener('click',function(){toast('Konto: uwierzytelnianie niepodłączone.')});
-
-render();
-applyLocale();
-loadEditorialNews();
-})();
-</script></body></html>
+    // Przełącznik języków (etykiety UI)
+    const I18N = {
+      PL: { newsletter: 'Newsletter', account: 'Konto', subscribe: 'Subskrypcja' },
+      EN: { newsletter: 'Newsletter', account: 'Account', subscribe: 'Subscribe' },
+      UA: { newsletter: 'Розсилка', account: 'Акаунт', subscribe: 'Підписка' },
+      DE: { newsletter: 'Newsletter', account: 'Konto', subscribe: 'Abo' }
+    };
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.className = 'lang-btn px-1.5 py-0.5 rounded text-[10px] font-medium text-gray-300 hover:text-white transition');
+        btn.className = 'lang-btn px-1.5 py-0.5 rounded text-[10px] font-bold bg-gold-500 text-navy-950 transition';
+        const dict = I18N[btn.dataset.lang] || I18N.PL;
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+        showToast(`Zmieniono język interfejsu na: ${btn.dataset.lang}`, 'info');
+      });
+    });
+  </script>
+</body>
+</html>
