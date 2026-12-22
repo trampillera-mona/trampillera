@@ -68,7 +68,8 @@ export function createNiftyVidRouter({ express }) {
         const requestedName = typeof req.query.filename === "string" ? req.query.filename : "source-image";
         const safeName = requestedName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "source-image";
         const extension = mime === "image/jpeg" ? ".jpg" : mime === "image/webp" ? ".webp" : ".png";
-        const filename = /\.[a-zA-Z0-9]{2,5}$/.test(safeName) ? safeName : safeName + extension;
+        const baseName = safeName.replace(/\.[a-zA-Z0-9]{2,5}$/, "") || "source-image";
+        const filename = baseName + extension;
 
         const form = new FormData();
         form.append("files", new Blob([image], { type: mime }), filename);
