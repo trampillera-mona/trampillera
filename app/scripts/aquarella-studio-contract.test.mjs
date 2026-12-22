@@ -30,7 +30,7 @@ test("AQUARELLA API mode uses the real MAGOLAMAQ WAN 2.2 adapter and validates r
 test("Local Canvas output is explicitly separated from AI inference", () => {
   assert.match(client, /MediaRecorder/);
   assert.match(client, /LOCAL CANVAS PREVIEW · NOT AI/);
-  assert.match(html, /not an AI-generated WAN 2\.2 video/i);
+  assert.match(html, /not AI inference/i);
 });
 
 test("WAN 2.2 adapter supports prompt controls, bounded settings and same-origin video delivery", () => {
