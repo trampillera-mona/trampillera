@@ -30,10 +30,6 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Leaflet.js GIS CSS & JS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -563,62 +559,23 @@
           <div id="world-content" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- SEKCJA D — REGIONY + RZECZYWISTA MAPA GIS (LEAFLET.JS) -->
+        <!-- SEKCJA D — RW GEOPORTAL · MAPLIBRE GL -->
         <section id="sec-regiony" data-page="home,regiony,turystyka" class="rw-surface border-2 border-navy-900/15 dark:border-gold-500/30 rounded-md p-5 sm:p-6 relative overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1 gold-rule"></div>
           <div class="flex flex-wrap items-center justify-between gap-3 border-b rw-border pb-3 mb-4">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-600 dark:text-gold-400">Regional GIS • Leaflet.js • Rzeczywiste współrzędne</div>
-              <h2 class="text-xl sm:text-2xl font-bold">Interaktywna Mapa Polski, Europy i Regionów</h2>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-600 dark:text-gold-400">RW GEOPORTAL · MAPLIBRE GL · POLSKA</div>
+              <h2 class="text-xl sm:text-2xl font-bold">Interaktywna Mapa Polski, Regionów i Dziedzictwa</h2>
+              <p class="text-xs rw-text-muted mt-1">Wiadomości regionalne · kultura · historia · nauka · transport · samorząd · turystyka</p>
             </div>
-            <!-- Widoki mapy -->
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-              <button onclick="setMapView('poland')" class="px-2.5 py-1 rounded bg-navy-900 text-white hover:bg-navy-800 transition">Mapa Polski</button>
-              <button onclick="setMapView('europe')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Mapa Europy</button>
-              <button onclick="setMapView('regions')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Województwa</button>
-              <button onclick="setMapView('tourism')" class="px-2.5 py-1 rounded rw-surface-alt border rw-border hover:border-gold-500 transition">Atrakcje</button>
-            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-crimson-600 dark:text-gold-400">Mapa tematyczna</span>
           </div>
-
-          <!-- Przełączniki warstw -->
-          <div class="flex flex-wrap items-center gap-3 mb-3 text-xs">
-            <span class="font-bold rw-text-muted uppercase text-[10px] tracking-wider">Warstwy GIS:</span>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('news', this.checked)" class="accent-crimson-600"> Wiadomości regionalne</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('events', this.checked)" class="accent-gold-500"> Wydarzenia</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('monuments', this.checked)" class="accent-navy-700"> Zabytki</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="toggleLayer('tourism', this.checked)" class="accent-emerald-600"> Turystyka</label>
+          <div class="rounded-xl overflow-hidden border rw-border" style="height:clamp(650px,78vh,940px);min-height:650px;background:#dce3ec">
+            <iframe id="rw-poland-geospatial-map" src="./poland-map-v01.html" title="RW GeoPortal — interaktywna mapa Polski" loading="lazy" allow="geolocation; fullscreen" allowfullscreen style="display:block;width:100%;height:100%;border:0"></iframe>
           </div>
-
-          <!-- Mapa Leaflet + Panel Regionu -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div class="lg:col-span-8 rounded-md overflow-hidden border rw-border relative">
-              <div id="leaflet-map" class="w-full h-[430px]"></div>
-            </div>
-            <div class="lg:col-span-4 rw-surface-alt border rw-border rounded-md p-4 flex flex-col justify-between">
-              <div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-crimson-600 dark:text-gold-400 mb-1" id="gis-badge">Wybrane miasto / województwo</div>
-                <h3 class="font-serif text-xl font-bold mb-1" id="gis-city">Warszawa</h3>
-                <p class="text-[11px] rw-text-muted mb-3" id="gis-voiv">Województwo mazowieckie • 52.2297° N, 21.0122° E</p>
-                <div class="space-y-2.5 text-xs">
-                  <div class="p-2.5 rounded rw-surface border rw-border">
-                    <div class="font-bold text-[10px] uppercase text-crimson-600 dark:text-red-400">Wiadomość regionalna</div>
-                    <div id="gis-news">Rozbudowa węzłów przesiadkowych kolei aglomeracyjnej oraz program ochrony zabytków stolicy.</div>
-                  </div>
-                  <div class="p-2.5 rounded rw-surface border rw-border">
-                    <div class="font-bold text-[10px] uppercase text-gold-600 dark:text-gold-400">Wydarzenie i Publikacja</div>
-                    <div id="gis-event">Koncert kolęd historycznych na Zamku Królewskim • Kwartalnik RW #18</div>
-                  </div>
-                  <div class="p-2.5 rounded rw-surface border rw-border">
-                    <div class="font-bold text-[10px] uppercase text-emerald-600 dark:text-emerald-400">Turystyka i Historia</div>
-                    <div id="gis-heritage">Stare Miasto (UNESCO), Zamek Królewski, Trakt Królewski oraz Muzeum Historii Polski.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-3 pt-2 border-t rw-border text-[10px] rw-text-muted flex justify-between">
-                <span>Kafelki: CartoDB (Day/Night)</span>
-                <span>Dane geograficzne: realne</span>
-              </div>
-            </div>
+          <div class="flex flex-wrap justify-between gap-2 mt-3 text-[10px] rw-text-muted">
+            <span>Podkład: OpenFreeMap / OpenStreetMap · wyszukiwanie: OpenStreetMap</span>
+            <span>Punkty orientacyjne i przykładowe profile redakcyjne — bez fikcyjnych depesz LIVE.</span>
           </div>
         </section>
 
@@ -1068,74 +1025,9 @@
     fetchWeather('Warszawa');
 
     // ---------------------------------------------------------
-    // 5. RZECZYWISTA MAPA GIS POLSKI (LEAFLET.JS)
-    // ---------------------------------------------------------
-    const POLAND_CITIES = [
-      { name: 'Warszawa', voiv: 'mazowieckie', lat: 52.2297, lng: 21.0122, type: 'news', news: 'Rozbudowa węzłów przesiadkowych kolei aglomeracyjnej.', event: 'Koncert kolęd na Zamku Królewskim', heritage: 'Stare Miasto (UNESCO), Zamek Królewski, Trakt Królewski.' },
-      { name: 'Kraków', voiv: 'małopolskie', lat: 50.0647, lng: 19.9450, type: 'monuments', news: 'Digitalizacja rękopisów z XVI i XVII wieku w archiwach.', event: 'Wystawa Szopek Krakowskich na Rynku Głównym', heritage: 'Wawel, Rynek Główny, Kopalnia Soli w Wieliczce.' },
-      { name: 'Gdańsk', voiv: 'pomorskie', lat: 54.3520, lng: 18.6466, type: 'events', news: 'Wzrost przeładunków kontenerowych w porcie.', event: 'Debata w Europejskim Centrum Solidarności', heritage: 'Długi Targ, Żuraw, Dziedzictwo Sierpnia ’80.' },
-      { name: 'Wrocław', voiv: 'dolnośląskie', lat: 51.1079, lng: 17.0385, type: 'news', news: 'Nowe centra badawczo-rozwojowe w parkach technologicznych.', event: 'Wernisaż modernizmu w Hali Stulecia', heritage: 'Ostrów Tumski, Hala Stulecia (UNESCO).' },
-      { name: 'Poznań', voiv: 'wielkopolskie', lat: 52.4064, lng: 16.9252, type: 'monuments', news: 'Wzrost eksportu wielkopolskiego przemysłu spożywczego.', event: 'Obchody rocznicy Powstania Wielkopolskiego', heritage: 'Ostrów Tumski, Stary Rynek, Szlak Piastowski.' },
-      { name: 'Lublin', voiv: 'lubelskie', lat: 51.2465, lng: 22.5684, type: 'tourism', news: 'Szlak Unii Lubelskiej łączy instytucje z Polski i Litwy.', event: 'Wykład o Rzeczypospolitej Obojga Narodów', heritage: 'Zamek Lubelski, Stare Miasto, Zamość.' },
-      { name: 'Szczecin', voiv: 'zachodniopomorskie', lat: 53.4285, lng: 14.5528, type: 'tourism', news: 'Modernizacja infrastruktury portowej i kolejowej.', event: 'Koncert w Filharmonii im. M. Karłowicza', heritage: 'Wały Chrobrego, Zamek Książąt Pomorskich.' },
-      { name: 'Łódź', voiv: 'łódzkie', lat: 51.7592, lng: 19.4560, type: 'events', news: 'Rewitalizacja zabytkowych kompleksów fabrycznych.', event: 'Festiwal filmu i architektury przemysłowej', heritage: 'ul. Piotrkowska, Księży Młyn, EC1.' },
-      { name: 'Katowice', voiv: 'śląskie', lat: 50.2649, lng: 19.0238, type: 'news', news: 'Fundusze na transformację i centra nauki na Śląsku.', event: 'Koncert symfoniczny w NOSPR', heritage: 'Nikiszowiec, Szlak Zabytków Techniki.' },
-      { name: 'Białystok', voiv: 'podlaskie', lat: 53.1325, lng: 23.1688, type: 'tourism', news: 'Program ochrony bioróżnorodności w parkach narodowych.', event: 'Spotkanie wielokulturowe na Podlasiu', heritage: 'Pałac Branickich, Puszcza Białowieska.' },
-      { name: 'Rzeszów', voiv: 'podkarpackie', lat: 50.0412, lng: 21.9991, type: 'events', news: 'Inwestycje Doliny Lotniczej i infrastruktury drogowej.', event: 'Forum innowacji i przedsiębiorczości', heritage: 'Podziemna Trasa Turystyczna, Zamek w Łańcucie.' },
-      { name: 'Toruń', voiv: 'kujawsko-pomorskie', lat: 53.0138, lng: 18.5984, type: 'monuments', news: 'Nowe projekty edukacyjne w instytucjach kultury.', event: 'Pokaz astronomiczny w Planetarium', heritage: 'Gotyckie Stare Miasto (UNESCO), Dom Kopernika.' },
-      { name: 'Olsztyn', voiv: 'warmińsko-mazurskie', lat: 53.7784, lng: 20.4801, type: 'tourism', news: 'Rozwój turystyki całorocznej na Warmii i Mazurach.', event: 'Wystawa poświęcona Mikołajowi Kopernikowi', heritage: 'Zamek Kapituły Warmińskiej, Jeziora.' },
-      { name: 'Kielce', voiv: 'świętokrzyskie', lat: 50.8661, lng: 20.6286, type: 'monuments', news: 'Modernizacja szlaków w Górach Świętokrzyskich.', event: 'Targi dziedzictwa i rzemiosła', heritage: 'Pałac Biskupów Krakowskich, Kadzielnia.' },
-      { name: 'Opole', voiv: 'opolskie', lat: 50.6751, lng: 17.9213, type: 'events', news: 'Wspólne projekty kulturalne samorządów regionu.', event: 'Koncerty w Narodowym Centrum Polskiej Piosenki', heritage: 'Wieża Piastowska, Wyspa Pasieka.' },
-      { name: 'Zielona Góra', voiv: 'lubuskie', lat: 51.9356, lng: 15.5062, type: 'tourism', news: 'Rozwój szlaków winiarskich i rowerowych.', event: 'Zimowe spotkania z tradycją regionu', heritage: 'Palmiarnia, Stare Miasto, winnice.' }
-    ];
+    // 5. RW GeoPortal is embedded from poland-map-v01.html (MapLibre GL).
+    // The iframe owns search, thematic filters, map styles, geolocation and route requests.
 
-    const layerGroups = {};
-    function initLeafletMap() {
-      const mapEl = document.getElementById('leaflet-map');
-      if (!mapEl || typeof L === 'undefined') return;
-      const map = L.map('leaflet-map').setView([52.0693, 19.4803], 6);
-      window.leafletMap = map;
-      const isDark = document.documentElement.classList.contains('dark');
-      const url = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-      tileLayer = L.tileLayer(url, { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }).addTo(map);
-
-      ['news', 'events', 'monuments', 'tourism'].forEach(k => layerGroups[k] = L.layerGroup().addTo(map));
-
-      POLAND_CITIES.forEach(c => {
-        const color = c.type === 'news' ? '#9B1C2E' : c.type === 'events' ? '#B8973E' : c.type === 'monuments' ? '#1E3A6D' : '#059669';
-        const marker = L.circleMarker([c.lat, c.lng], {
-          radius: 7, fillColor: color, color: '#FFFFFF', weight: 2, opacity: 1, fillOpacity: 0.9
-        });
-        marker.bindPopup(`<strong>${c.name}</strong><br/><span style="font-size:11px">woj. ${c.voiv}</span><br/><span style="font-size:11px">${c.news}</span>`);
-        marker.on('click', () => {
-          document.getElementById('gis-city').textContent = c.name;
-          document.getElementById('gis-voiv').textContent = `Województwo ${c.voiv} • ${c.lat.toFixed(4)}° N, ${c.lng.toFixed(4)}° E`;
-          document.getElementById('gis-news').textContent = c.news;
-          document.getElementById('gis-event').textContent = c.event;
-          document.getElementById('gis-heritage').textContent = c.heritage;
-        });
-        marker.addTo(layerGroups[c.type]);
-      });
-    }
-    window.addEventListener('load', () => { initLeafletMap(); updateThemeUI(); });
-
-    function setMapView(view) {
-      if (!window.leafletMap) return;
-      if (view === 'poland') window.leafletMap.flyTo([52.0693, 19.4803], 6);
-      else if (view === 'europe') window.leafletMap.flyTo([50.5, 14.0], 4);
-      else if (view === 'regions') window.leafletMap.flyTo([52.23, 21.01], 7);
-      else if (view === 'tourism') window.leafletMap.flyTo([50.06, 19.95], 7);
-    }
-
-    function toggleLayer(name, visible) {
-      if (!window.leafletMap || !layerGroups[name]) return;
-      if (visible) layerGroups[name].addTo(window.leafletMap);
-      else window.leafletMap.removeLayer(layerGroups[name]);
-    }
-
-    // ---------------------------------------------------------
     // 6. ZAKŁADKI ŚWIAT, ARCHIWUM, PODCAST, MODALE, TOAST
     // ---------------------------------------------------------
     const worldData = {
