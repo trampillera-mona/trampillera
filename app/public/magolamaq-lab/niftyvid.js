@@ -241,7 +241,7 @@
             url = findFileUrl(candidate);
             if (url) break;
           }
-          if (url && !/^https?:\\/\\//i.test(url)) url = HF_SPACE_BASE + "/gradio_api/file=" + url;
+          if (url && !/^https?:\/\//i.test(url)) url = HF_SPACE_BASE + "/gradio_api/file=" + url;
           if (!url) throw new Error("Generation finished, but the provider returned no video URL.");
           const parsedUrl = new URL(url, HF_SPACE_BASE);
           if (parsedUrl.protocol !== "https:" || !(parsedUrl.hostname === "hf.space" || parsedUrl.hostname.endsWith(".hf.space") || parsedUrl.hostname === "huggingface.co")) {
