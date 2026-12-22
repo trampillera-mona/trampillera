@@ -41,6 +41,7 @@ import { createNyonyaRegionalFeedRouter } from "./nyonya-regional-feeds.js";
 import { createNyamAuthRouter } from "./nyam-auth.js";
 import { createMagolamaqProjectsRouter } from "./magolamaq-projects.js";
 import { createReplicateWan22Router } from "./replicate-wan22.js";
+import { createNiftyVidRouter } from "./niftyvid-router.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -2548,6 +2549,7 @@ app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requ
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
 app.use("/api/replicate/wan22", createReplicateWan22Router(express));
+app.use("/api/magolamaq/niftyvid", createNiftyVidRouter({ express }));
 app.get(["/wan22-replicate","/wan22-replicate/","/wan22-replicate/index.html"],(_req,res,next)=>{
   res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
   res.sendFile(path.join(PUBLIC_DIR,"wan22-replicate","index.html"),err=>{if(err)next(err);});
