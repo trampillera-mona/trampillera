@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1117">
+<meta name="description" content="AQUARELLA Studio by TRAMPILLERA MEDIA · MAGOLAMAQ WAN 2.2 short video generation.">
+<title>AQUARELLA Studio · MAGOLAMAQ</title>
+<style>
+:root{color-scheme:dark;--bg:#091117;--panel:#111d25;--panel2:#0c171e;--line:#29414c;--muted:#91a7b1;--text:#e8f1f4;--cyan:#55c6d1;--cyan2:#1b7782;--amber:#e7b56c;--red:#e18a80;--green:#79d7b0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17313b 0,transparent 50%),var(--bg);color:var(--text);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.shell{width:min(1320px,100%);margin:auto;padding:22px clamp(14px,3vw,34px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border:1px solid #438b96;background:linear-gradient(145deg,#163b45,#0c2028);display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:20px;letter-spacing:-.08em;border-radius:9px;box-shadow:0 0 28px #2da8b522}
+.eyebrow,.kicker,.tiny{font:700 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(22px,4vw,31px);letter-spacing:.04em;margin:2px 0 2px}header p{margin:0;color:var(--muted);font-size:12px}.top-state{display:flex;align-items:center;gap:8px;color:var(--green);font:700 10px ui-monospace,monospace;letter-spacing:.1em;border:1px solid #315f56;padding:9px 12px;border-radius:6px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #79d7b0}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 18px;flex-wrap:wrap}
+.mode-switch{display:flex;gap:5px;padding:4px;background:#0a151b;border:1px solid var(--line);border-radius:8px}
+.mode-switch button{background:transparent;border:1px solid transparent;color:var(--muted);padding:10px 15px;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.07em}
+.mode-switch button.active{background:#16333b;border-color:#397d87;color:#c9f5f7}
+.model-chip{font:700 10px ui-monospace,monospace;color:#b8dbe0;border:1px solid #36545e;padding:10px 12px;border-radius:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(160deg,#13212a,#0e1920);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,21px);box-shadow:0 18px 55px #0002;margin-bottom:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel-head h2{font-size:14px;margin:3px 0 0;letter-spacing:.04em}.panel-head .tiny{color:var(--muted)}
+.field{display:grid;gap:7px;margin:0 0 15px}.field label,.field-label{font:700 10px ui-monospace,monospace;letter-spacing:.1em;color:#b7c9cf;text-transform:uppercase}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #36505c;background:#09141a;color:var(--text);border-radius:6px;padding:11px 12px;outline:none;font-size:13px}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #55c6d122}
+textarea{resize:vertical;min-height:112px;line-height:1.55}textarea::placeholder,input::placeholder{color:#6f8791}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace}
+.drop{display:grid;place-items:center;text-align:center;min-height:154px;border:1px dashed #4b8993;background:#0b1920;border-radius:8px;padding:16px;cursor:pointer;transition:.15s}
+.drop.drag{border-color:var(--cyan);background:#102b33}.drop strong{font-size:12px;letter-spacing:.04em}.drop small{color:var(--muted);font-size:11px}.drop input{display:none}
+.drop-icon{font-size:25px;color:var(--cyan);margin-bottom:7px}.source-preview{display:none;max-width:100%;max-height:230px;object-fit:contain;border-radius:6px;margin:12px auto 0;border:1px solid var(--line)}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}.preset{border:1px solid #38545e;background:#12232b;color:#b9d1d8;padding:7px 10px;border-radius:5px;font-size:10px}.preset:hover{border-color:var(--cyan);color:#e9ffff}
+.param-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.param-grid .field{margin:0}.param-grid select,.param-grid input{padding:10px 8px;font-size:12px}
+.note{color:var(--muted);font-size:10px;line-height:1.55;margin:9px 0 0}
+.consent{display:flex;align-items:flex-start;gap:9px;border:1px solid #735b38;background:#211b13;color:#e9d5b2;border-radius:6px;padding:11px;font-size:11px;line-height:1.5;margin:12px 0}
+.consent input{margin-top:2px;accent-color:var(--amber);flex:0 0 auto}
+.primary{width:100%;padding:15px;border:1px solid #55bac4;border-radius:6px;background:linear-gradient(105deg,#164c55,#176b76);color:#efffff;font-size:12px;font-weight:900;letter-spacing:.12em}
+.primary:hover{filter:brightness(1.12)}.secondary{border:1px solid #3b5d67;background:#10232b;color:#c6e6eb;padding:9px 12px;border-radius:5px;font-size:10px;font-weight:800}
+.preview-stage{background:#071016;border:1px solid #29404b;border-radius:7px;overflow:hidden;min-height:220px;display:grid;place-items:center;position:relative}
+#previewCanvas{display:none;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#050a0e}
+.stage-empty{text-align:center;padding:35px 15px;color:#8198a2}.stage-empty b{display:block;color:#c3d3d9;font-size:12px;margin:7px 0}.stage-empty span{font-size:25px;color:#4c8590}
+.result-video{display:none;width:100%;max-height:440px;background:#05090c}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 7px}.state{font:700 10px ui-monospace,monospace;letter-spacing:.1em;padding:6px 8px;border:1px solid #42616b;border-radius:4px;color:#c7e7ec}.state.good{border-color:#397d67;color:var(--green)}.state.bad{border-color:#87534c;color:#ffb6aa}.clock{font:11px ui-monospace,monospace;color:var(--muted)}
+.status-message{background:#09151b;border:1px solid #263f49;border-radius:5px;padding:11px;color:#a9c0c8;font:11px/1.55 ui-monospace,monospace;min-height:43px;overflow-wrap:anywhere}
+.pipeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.stage{border:1px solid #263d46;border-radius:4px;padding:8px 9px;color:#708690;font:9px ui-monospace,monospace;letter-spacing:.05em}
+.stage.active{border-color:#4a929b;color:#d5f9fa;background:#123039}.stage.done{border-color:#376c5c;color:#9de0c4}.stage.fail{border-color:#87534c;color:#ffb6aa}
+.result-actions{display:flex;gap:8px;margin-top:10px}.result-actions a,.result-actions button{flex:1;text-align:center;text-decoration:none;padding:11px;border:1px solid #3b6772;border-radius:5px;background:#10242b;color:#c8edf0;font-size:10px;font-weight:800}
+.payload{margin-top:12px}.payload summary{cursor:pointer;color:#9eb5bd;font:10px ui-monospace,monospace;letter-spacing:.1em}.payload pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#081219;border:1px solid #243d47;border-radius:5px;padding:12px;color:#a9cbd1;font:10px/1.5 ui-monospace,monospace;max-height:220px;overflow:auto}
+.footer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;color:#718791;font-size:10px;line-height:1.6}.footer b{color:#9cb8c0}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.right-col{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.right-col .panel:first-child{grid-column:1/-1}}
+@media(max-width:600px){.shell{padding:14px 12px 30px}header{align-items:flex-start}.top-state{font-size:9px;padding:7px}.param-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.right-col{display:block}.modebar{align-items:stretch}.mode-switch{width:100%}.mode-switch button{flex:1;padding:10px 7px}.model-chip{width:100%;text-align:center}.pipeline{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+ <div class="brand"><div class="mark">AQ</div><div><div class="eyebrow">TRAMPILLERA MEDIA · MAGOLAMAQ</div><h1>AQUARELLA STUDIO</h1><p>Студия генерации видео · Image to Video</p></div></div>
+ <div class="top-state"><i class="dot"></i><span id="providerState">CHECKING PROVIDER</span></div>
+</header>
+
+<div class="modebar">
+ <div class="mode-switch" role="group" aria-label="Render mode">
+  <button type="button" data-mode="local">LOCAL CANVAS PREVIEW</button>
+  <button type="button" data-mode="api" class="active">API MODE · WAN 2.2</button>
+ </div>
+ <div class="model-chip">WAN 2.2 · I2V · PUBLIC GPU ADAPTER</div>
+</div>
+
+<div class="layout">
+<section class="left-col">
+ <div class="panel">
+  <div class="panel-head"><div><div class="kicker">01 / SOURCE MEDIA</div><h2>Исходный кадр</h2></div><span class="tiny" id="sourceState">NO IMAGE</span></div>
+  <label class="drop" id="dropzone">
+   <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+   <div><div class="drop-icon">⇧</div><strong>Перетащите изображение или нажмите для выбора</strong><br><small>PNG · JPG · WEBP · до 10 МБ (подготовка под лимит провайдера 8 МБ)</small><img class="source-preview" id="sourcePreview" alt="Selected source frame"></div>
+  </label>
+  <p class="note">Изображение остаётся в браузере до запуска. В API-режиме после отдельного согласия кадр отправляется публичному Hugging Face Space для WAN 2.2 inference.</p>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head"><div><div class="kicker">02 / PROMPT STUDIO</div><h2>Кинематографичный промпт</h2></div><span class="tiny" id="promptCount">0 / 1200</span></div>
+  <div class="field"><textarea id="prompt" maxlength="1200" placeholder="Опишите движение камеры, действие объекта, свет и атмосферу…"></textarea></div>
+  <div class="btn-row">
+   <button class="preset" type="button" data-prompt="Slow cinematic camera push-in, gentle natural movement, soft atmospheric light, realistic motion.">Наезд + свет</button>
+   <button class="preset" type="button" data-prompt="Smooth cinematic orbit around the subject, subtle wind moving hair and fabric, natural background motion.">Облёт + ветер</button>
+   <button class="preset" type="button" data-prompt="Slow steady tracking shot, subject walking naturally, subtle parallax, cinematic depth and realistic lighting.">Проходка</button>
+  </div>
+  <div class="field" style="margin-top:16px"><div class="counter"><label for="negativePrompt">Negative Prompt · исключения</label><span id="negativeCount">0 / 500</span></div><textarea id="negativePrompt" maxlength="500" style="min-height:76px" placeholder="blurry, low quality, distorted, watermark…"></textarea></div>
+  <div class="btn-row">
+   <button class="preset" type="button" data-negative="blurry, low quality, distorted, watermark, flicker, extra limbs, duplicate subject">Кинокачество</button>
+   <button class="preset" type="button" data-negative="blurry face, distorted eyes, deformed hands, extra fingers, plastic skin">Фотореалистичный портрет</button>
+   <button class="preset" type="button" data-negative="noise, compression artifacts, oversaturation, banding, text, watermark">Чистый пейзаж</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head"><div><div class="kicker">03 / GENERATION SETTINGS</div><h2>Параметры генерации</h2></div><span class="tiny">WAN 2.2 SPACE LIMITS</span></div>
+  <div class="param-grid">
+   <div class="field"><label for="duration">Длительность</label><select id="duration"><option value="3.5" selected>3.5 с</option><option value="4">4 с</option><option value="4.5">4.5 с · max</option></select></div>
+   <div class="field"><label for="resolution">Разрешение</label><select id="resolution"><option value="provider">~720p · provider default</option></select></div>
+   <div class="field"><label for="aspect">Соотношение</label><select id="aspect"><option value="16:9" selected>16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
+   <div class="field"><label for="fps">FPS</label><select id="fps"><option value="16" selected>16 fps · native</option></select></div>
+   <div class="field"><label for="steps">Inference Steps</label><select id="steps"><option value="4">4 · Fast</option><option value="6" selected>6 · Balanced</option><option value="8">8</option><option value="10">10</option><option value="12">12 · max</option></select></div>
+   <div class="field"><label for="seed">Seed</label><input id="seed" type="number" min="0" max="2147483647" placeholder="random"></div>
+  </div>
+  <p class="note">Публичный WAN 2.2 Space ограничивает длительность 4,5 с и шаги 12. Нативная частота выхода Space — 16 FPS; 24 FPS и произвольное разрешение пока не заявляются как поддерживаемые параметры. Seed пустой = случайный.</p>
+ </div>
+</section>
+
+<section class="right-col">
+ <div class="panel">
+  <div class="panel-head"><div><div class="kicker">04 / PREVIEW & RENDER</div><h2>Сцена предпросмотра и рендера</h2></div><span class="tiny" id="renderModeLabel">API · WAN 2.2</span></div>
+  <div class="preview-stage" id="previewStage">
+   <div class="stage-empty" id="emptyStage"><span>▶</span><b>НЕТ АКТИВНОЙ ЗАДАЧИ</b><small>Загрузите кадр, введите промпт и запустите генерацию.</small></div>
+   <canvas id="previewCanvas" width="960" height="540"></canvas>
+   <video id="resultVideo" class="result-video" controls playsinline></video>
+  </div>
+  <div class="statusline"><span class="state" id="jobState">READY</span><span class="clock" id="elapsed">00:00.0</span></div>
+  <div class="status-message" id="statusMessage" role="status" aria-live="polite">Готово к запуску. Выберите режим: Local Canvas Preview или API Mode.</div>
+  <label class="consent" id="consentWrap"><input id="consent" type="checkbox"><span><b>Разрешаю внешнюю обработку для этой генерации.</b><br>Кадр и промпт будут отправлены в публичный Hugging Face Space. Не отправляйте конфиденциальные изображения. Согласие действует только на один запуск.</span></label>
+  <button class="primary" id="generateButton" type="button">GENERATE VIDEO · WAN 2.2</button>
+  <div class="result-actions hidden" id="resultActions"><a id="downloadLink" href="#" download>↓ СКАЧАТЬ ВИДЕО</a><button id="clearResult" type="button">ОЧИСТИТЬ РЕЗУЛЬТАТ</button></div>
+  <div class="btn-row" style="justify-content:flex-end;margin-top:9px"><button class="secondary" id="cancelButton" type="button" disabled>ОТМЕНА / STOP</button></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head"><div><div class="kicker">05 / PIPELINE MONITOR</div><h2>Монитор пайплайна</h2></div><span class="tiny" id="pipelineLabel">READY</span></div>
+  <div class="pipeline" id="pipeline">
+   <div class="stage" data-stage="validation">SOURCE VALIDATION</div>
+   <div class="stage" data-stage="upload">UPLOADING</div>
+   <div class="stage" data-stage="submitted">JOB SUBMITTED</div>
+   <div class="stage" data-stage="queued">QUEUED</div>
+   <div class="stage" data-stage="generating">GENERATING</div>
+   <div class="stage" data-stage="output">PROCESSING OUTPUT</div>
+   <div class="stage" data-stage="completed">COMPLETED</div>
+   <div class="stage" data-stage="failed">FAILED</div>
+   <div class="stage" data-stage="cancelled">CANCELLED</div>
+  </div>
+  <details class="payload" open><summary>POST /api/magolamaq/niftyvid/generate · PAYLOAD PREVIEW</summary><pre id="payloadPreview"></pre><div class="btn-row" style="margin-top:8px"><button class="secondary" id="copyPayload" type="button">COPY JSON</button></div></details>
+ </div>
+</section>
+</div>
+
+<footer class="footer"><b>TRAMPILLERA MEDIA · MAGOLAMAQ · AQUARELLA Studio</b><br>API Mode uses the public WAN 2.2 Hugging Face Space through the existing TRAMPILLERA server adapter. It does not require a user API token, but availability, queue, and free GPU quota are controlled upstream. Local Canvas Preview is a browser-generated motion preview only; it is not AI inference and is never labelled as a WAN render. No video is claimed unless a real video file is returned and validated.</footer>
+</main>
+<script src="./studio.js?v=20261222-aqwan01" defer></script>
+</body>
+</html>
