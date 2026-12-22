@@ -1259,7 +1259,8 @@
         const original = savedText.get(node);
         const key = original.trim();
         const translated = LANGUAGE_MAP[currentLanguage]?.[key];
-        node.nodeValue = translated ? original.replace(key, translated) : original;
+        const nextValue = translated ? original.replace(key, translated) : original;
+        if (node.nodeValue !== nextValue) node.nodeValue = nextValue;
         return;
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return;
