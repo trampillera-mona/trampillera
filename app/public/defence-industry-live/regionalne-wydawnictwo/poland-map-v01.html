@@ -41,7 +41,7 @@ function syncLanguage(){
  document.querySelectorAll('[data-view]').forEach(b=>b.textContent=viewNames[b.dataset.view]||b.textContent);
  const levelNames={poland:d.levels[0],north:d.levels[1],south:d.levels[2],east:d.levels[3],west:d.levels[4]};
  document.querySelectorAll('[data-level]').forEach(b=>b.textContent=levelNames[b.dataset.level]||b.textContent);
- $('sources').textContent=d.source;
+ $('sources').innerHTML=d.source+'<br><a href="https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/" target="_blank" rel="noopener">PRG · Geoportal GUGiK</a>';
  drawCats();
 }
 function catLabel(id){const c=cat(id);return LANG[currentLang]?.cats?.[id]||c[1]}
