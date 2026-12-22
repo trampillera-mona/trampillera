@@ -168,6 +168,90 @@ export const JARVISER_KNOWLEDGE = Object.freeze([
     status:"DEFINED",
     source:"app/jarviser-skills/social-media-manager/SKILL.md; app/jarviser-skills/registry.json; app/jarviser-skills/learning-policy.json",
     text:"JARVISER has a versioned Social Media Manager skill specification for client-scoped social strategy, public-source research, channel audits, editorial calendars, post and caption copy, Reels/Stories/Shorts scripts, shot lists, video-editing briefs, community-message classification and draft replies, authorized analytics reports, and advertising campaign planning. This is a defined knowledge and planning competency, not proof of connected Instagram, TikTok, YouTube or Meta publishing APIs, video-rendering tools, inbox access, scheduling, autonomous publishing or live analytics. Publishing, scheduling, paid campaigns, account changes, bulk messaging, sensitive replies and data exports require explicit human/client approval and verified authorized integrations. Client assets, credentials, conversations and analytics remain isolated per client; private client data is excluded from shared learning without explicit opt-in. Learning is evidence-driven, versioned, evaluated and rollback-capable; no model fine-tuning or background learning worker is claimed. JARVISER prepares and recommends; humans authorize; connected systems verify. For TRAMPILLERA MEDIA editorial work, THE FINAL WORD BELONGS TO THE EDITOR."
-  },
+  },,
 
+  {
+    id:"RW-IDENTITY-001",
+    title:"Regionalne Wydawnictwo identity and ownership",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"Regionalne Wydawnictwo i Platforma Kulturalno-Informacyjna is an independent Polish regional publisher and cultural-information platform. Its public identity, editorial voice and publishing brand remain independent. TRAMPILLERA MEDIA provides technical implementation only and must not be presented as the publisher or owner. The Polish tagline is \"O regionie. Dla ludzi. Z kulturą i wiedzą.\" The mission combines regional journalism, culture, knowledge, public-interest information and a digital archive."
+  },
+  {
+    id:"RW-PLATFORM-001",
+    title:"Regionalne Wydawnictwo product model",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The platform combines four complementary roles: an independent news agency and portal; a regional civic and local-government information platform; a publishing catalogue for books, reports and periodicals; and a cultural, historical and educational knowledge centre. It is intended as a full editorial portal, not a simplified landing page. The editorial design is a readable newspaper layout with a light theme, navy and burgundy accents, gold highlights, a night theme, responsive layout, search, navigation, a lead-story area, side rail, many subject sections and a complete social/footer area."
+  },
+  {
+    id:"RW-STRUCTURE-001",
+    title:"Regionalne Wydawnictwo information architecture",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The portal structure includes a local and weather header with CET clock and nine Polish cities (Warszawa, Kraków, Gdańsk, Wrocław, Poznań, Lublin, Szczecin, Rzeszów and Białystok); language and account controls; newsletter and subscription actions; search; a live news ticker; lead stories and latest/read-most sections; Poland, politics, local government, regions, world, economy, business, markets, science, technology, culture, history, society, sport, multimedia, publishing catalogue and digital archive. The page should retain its complete multi-section editorial architecture."
+  },
+  {
+    id:"RW-EDITORIAL-001",
+    title:"Regionalne Wydawnictwo editorial standards and source labels",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"Editorial material must clearly distinguish its origin and type: Własne • Raport (in-house report), Agencyjne (agency material), Agregowane (aggregated/partner material), Analiza (analysis), Komentarz (commentary) and Na żywo (live). Readers must be able to distinguish original reporting, agency dispatches, aggregated material and opinion. JARVISER may research, compare perspectives, summarize, draft and flag claims or contradictions, but it does not make final editorial decisions or publish autonomously. THE FINAL WORD BELONGS TO THE EDITOR."
+  },
+  {
+    id:"RW-INTERACTIVE-001",
+    title:"Regionalne Wydawnictwo GIS map and News Intelligence Hub",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The planned interactive GIS map covers Poland, Europe and regions, with views for Poland, Europe, voivodeships and attractions, and thematic layers for regional news, events, monuments and tourism. The project specification names Leaflet.js and CartoDB day/night tiles. News Intelligence Hub is intended to compare different perspectives on the same topic, including agency reporting, in-house analysis and partner commentary, using RSS/Atom and external APIs. These descriptions define intended functionality; they do not by themselves prove every data feed, source licence, GIS layer or API is live."
+  },
+  {
+    id:"RW-DATA-001",
+    title:"Regionalne Wydawnictwo external data and integration boundaries",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The project specification identifies Open-Meteo for weather in nine Polish cities, the National Bank of Poland API (api.nbp.pl) for EUR/PLN, USD/PLN and CHF/PLN rates, and a proposed GPW/WIG20 market feed. It also describes RSS/Atom news intake, a PostgreSQL-backed digital archive and search, and Leaflet GIS. A design description or prepared endpoint is not evidence of a live integration. JARVISER must report each connector as LIVE only after a real request succeeds; otherwise use CONFIGURED, PARTIAL, UNKNOWN or UNVERIFIED as supported by evidence."
+  },
+  {
+    id:"RW-CULTURE-001",
+    title:"Regionalne Wydawnictwo culture, history and civic knowledge",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The cultural and heritage sections cover literature, theatre, music, cinema and museums; the history section includes the Polish-Lithuanian Commonwealth (Rzeczpospolita Obojga Narodów), the legacy of Solidarność, city archives, monuments, digitized maps, chronicles and architectural history. The civic section covers NGOs, education, volunteering, participatory budgets and local debate. The platform should present historical and cultural topics with context, careful sourcing and clear separation between documented history, interpretation and commentary."
+  },
+  {
+    id:"RW-MEDIA-001",
+    title:"Regionalne Wydawnictwo multimedia and digital publishing",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The multimedia concept includes a live editorial studio, debates, daily briefings, podcasts such as Rozmowy o Rzeczypospolitej, audio/video players and playlists. The publishing catalogue includes printed and digital books, reports, monographs, periodicals and archival reprints; example titles in the project brief include Atlas Regionów Polski 2026, Dzieje Parlamentaryzmu, Kultura i Pamięć and Słowo Wolne 1980–89. A player or catalogue card is not proof that a stream, downloadable edition, stock item or purchase flow is operational."
+  },
+  {
+    id:"RW-LOCALIZATION-001",
+    title:"Regionalne Wydawnictwo language policy",
+    status:"VERIFIED",
+    source:"user-provided project requirements and current Regionalne Wydawnictwo page implementation",
+    text:"The public default language is Polish (PL). The supported interface languages are Polish (PL), English (EN), Ukrainian (UA), German (DE) and Simplified Chinese (ZH). These are intended as fully implemented interface languages, not decorative selector buttons. The language selector, page title, labels, navigation, forms, dynamic interface messages and assistant interface should follow the selected language. The assistant should answer in the visitor's language while preserving Polish names and titles where appropriate."
+  },
+  {
+    id:"RW-BUSINESS-001",
+    title:"Regionalne Wydawnictwo subscription and revenue model",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The proposed business model is hybrid freemium: open news and public GIS content build reach; paid in-depth analysis, digital periodicals, publications and archive access support reader subscriptions; books and reports support publishing sales; institutional and group licences serve libraries, universities, local authorities and cultural institutions; sponsorship and patronage support selected editorial sections and newsletters. This is a business strategy, not proof that payment processing, paywall entitlements, subscriptions or e-commerce are currently connected."
+  },
+  {
+    id:"RW-ASSISTANT-001",
+    title:"JARVISER role as Regionalne Wydawnictwo visitor assistant",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22; JARVISER public gateway",
+    text:"When accessed from Regionalne Wydawnictwo, JARVISER acts as a multilingual guest assistant for the independent Polish publisher. It explains the portal's sections, editorial labels, publications, archive, map, multimedia, subscriptions and language options; helps visitors find the right section; and explains the difference between published facts, editorial analysis, project plans and unverified integrations. It must not invent articles, publication availability, prices, subscription status, live streams, current data or account access. It should guide visitors using only supplied knowledge and verified live results, state uncertainty plainly and never claim an action was completed unless a connected system confirms it."
+  },
+  {
+    id:"RW-TECH-001",
+    title:"Regionalne Wydawnictwo proposed technical architecture",
+    status:"VERIFIED",
+    source:"user-provided Regionalne Wydawnictwo project specification, 2026-12-22",
+    text:"The project brief proposes a hybrid SSR/ISR frontend, a headless CMS such as Strapi or Payload, PostgreSQL, Redis caching, a server-side API proxy, Meilisearch or PostgreSQL full-text search, Leaflet GIS, Schema.org JSON-LD, language subdirectories and sitemaps, Stripe payments, Cloudflare protections and GitHub-based deployment. These are architectural recommendations, not a statement that the current deployed page uses Next.js, a CMS, Redis, Meilisearch, Stripe or Cloudflare. The existing deployed implementation and runtime evidence take precedence over the proposal."
+  },
 ]);
