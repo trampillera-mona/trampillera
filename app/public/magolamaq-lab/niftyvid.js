@@ -41,7 +41,7 @@
     if (!model.querySelector('option[value="' + MODEL_ID + '"]')) {
       const option = document.createElement("option");
       option.value = MODEL_ID;
-      option.textContent = "MAGOLAMAQ · WAN 2.2 I2V · PUBLIC GPU";
+      option.textContent = "NIFTYVID · WAN 2.2 I2V";
       model.append(option);
     }
 
@@ -49,8 +49,8 @@
     panel.className = "mvd-panel mvd-nifty-panel";
     panel.hidden = true;
     panel.innerHTML =
-      '<div class="mvd-panel-head"><div><span class="section-kicker">IN-STUDIO ADAPTER · WAN 2.2</span><h3>MAGOLAMAQ · WAN 2.2 Image-to-Video</h3></div><span class="mvd-mini-state">PUBLIC GPU · NO API KEY</span></div>' +
-      '<p class="mvd-note">MAGOLAMAQ public GPU adapter: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
+      '<div class="mvd-panel-head"><div><span class="section-kicker">IN-STUDIO ADAPTER · WAN 2.2</span><h3>NIFTYVID · WAN 2.2 Image-to-Video</h3></div><span class="mvd-mini-state">PUBLIC GPU · NO API KEY</span></div>' +
+      '<p class="mvd-note">NiftyVid public GPU adapter: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
       '<div class="mvd-nifty-grid"><label>VIDEO LENGTH · SECONDS<input id="mvd-nifty-duration" type="number" min="0.5" max="4.5" step="0.1" value="3.5"></label><label>INFERENCE STEPS<input id="mvd-nifty-steps" type="number" min="1" max="12" step="1" value="6"></label></div>' +
       '<label class="mvd-nifty-consent"><input id="mvd-nifty-consent" type="checkbox"><span><b>Approve external processing for this generation.</b><br>The selected image and motion prompt will be uploaded to the public WAN 2.2 Space. Consent resets after each attempt. Do not send confidential or sensitive images.</span></label>' +
       '<div class="mvd-nifty-status" id="mvd-nifty-status">READY · NO IMAGE OR PROMPT HAS BEEN UPLOADED.</div>' +
@@ -63,7 +63,7 @@
       panel.hidden = !active;
       panel.style.display = active ? "block" : "none";
       if (active) {
-        mainButton.textContent = "▶ GENERATE VIDEO · MAGOLAMAQ WAN 2.2";
+        mainButton.textContent = "▶ GENERATE VIDEO · NIFTYVID WAN 2.2";
         mainButton.title = "Submit one image and motion prompt to the public WAN 2.2 GPU after consent.";
         desk.querySelector("#mvd-wan-detail").textContent = "MAGOLAMAQ WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
       }
@@ -105,7 +105,7 @@
       mainButton.disabled = true;
       mainButton.textContent = "GENERATING · MAGOLAMAQ WAN 2.2…";
       $("mvd-render-state").textContent = "WAN 2.2 · JOB SUBMITTED";
-      $("mvd-progress-title").textContent = "MAGOLAMAQ · CONNECTING TO PUBLIC GPU";
+      $("mvd-progress-title").textContent = "NIFTYVID · CONNECTING TO PUBLIC GPU";
       $("mvd-progress-detail").textContent = "Image upload and queue submission started after consent.";
       status($("mvd-nifty-status"), "UPLOADING IMAGE · SUBMITTING WAN 2.2 JOB…");
       $("mvd-nifty-result").replaceChildren();
@@ -161,14 +161,14 @@
         $("mvd-output-monitor").replaceChildren(video.cloneNode(true), link.cloneNode(true));
         status($("mvd-nifty-status"), "GENERATION COMPLETED · VIDEO URL RECEIVED · MP4 PREVIEW READY.", "ok");
         $("mvd-render-state").textContent = "WAN 2.2 OUTPUT RECEIVED";
-        $("mvd-progress-title").textContent = "MAGOLAMAQ · VIDEO FILE RECEIVED";
+        $("mvd-progress-title").textContent = "NIFTYVID · VIDEO FILE RECEIVED";
         $("mvd-progress-detail").textContent = "Provider returned a playable file URL. Download is available.";
         $("mvd-job-state").textContent = "WAN 2.2 GENERATION COMPLETED · PROVIDER FILE URL RECEIVED";
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         status($("mvd-nifty-status"), "GENERATION NOT COMPLETED · " + message + " · NO OUTPUT CLAIMED.", "error");
         $("mvd-render-state").textContent = "WAN 2.2 GENERATION FAILED";
-        $("mvd-progress-title").textContent = "MAGOLAMAQ · GENERATION NOT COMPLETED";
+        $("mvd-progress-title").textContent = "NIFTYVID · GENERATION NOT COMPLETED";
         $("mvd-progress-detail").textContent = message;
         $("mvd-job-state").textContent = "GENERATION NOT COMPLETED · " + message;
       } finally {
