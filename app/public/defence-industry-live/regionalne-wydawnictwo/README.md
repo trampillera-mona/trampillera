@@ -19,15 +19,21 @@ Regionalne Wydawnictwo jest samodzielną polską marką wydawniczą i redakcyjn�
 - Wyszukiwarka obejmuje obecnie katalog działów i ich opisów. Wyszukiwanie pełnotekstowe artykułów wymaga indeksu publikacji.
 - Motyw DAY/NIGHT, zapamiętywanie wyboru w localStorage, początkowy wybór z ustawień systemowych.
 - Data i zegar korzystają z lokalnego czasu urządzenia; pogodę można przełączać między Warszawą, Krakowem, Gdańskiem, Wrocławiem, Poznaniem, Lublinem i Szczecinem.
-- Pogoda bieżąca z Open-Meteo dla Warszawy.
+- Pogoda bieżąca z Open-Meteo dla wybranego miasta; górny pasek używa jednego wielolokalizacyjnego zapytania dla dziewięciu miast.
 - Kursy referencyjne z Frankfurter API.
 - Leaflet + OpenStreetMap; granice 16 województw pobierane z GeoJSON WGS84 przygotowanego na podstawie Geoportalu (aktualizacja źródłowa 2025-08); znaczniki miast wojewódzkich.
 - Warstwy wydarzeń i zabytków są jawnie nieaktywne do czasu podłączenia zweryfikowanych katalogów.
-- Języki EN/UA/DE widoczne jako przyszłe wersje; aktywny interfejs w tej wersji pozostaje PL.
+- Język PL jest jedynym w pełni aktywnym interfejsem w tej wersji. EN/UA/DE nie są jeszcze gotowymi tłumaczeniami; ZH nie jest uruchomiony. Nie należy prezentować tych wersji jako obsługiwanych, dopóki nie zostanie przetłumaczony cały interfejs.
 - Publiczny kanał newsroomu jest podłączony в режиме read-only к `https://trampillera.onrender.com/api/v1/news`; отображаются только записи `VERIFIED + PUBLISHED` с источниками `APPROVED + ENABLED`.
 - Поиск по публикациям работает по последним 50 материалам, полученным из API; это не серверный полнотекстовый поиск.
 - API CORS уже разрешает точный origin `https://trampillera-defence-industry-live.onrender.com`; запросы выполняются без cookies и без административной сессии.
 - Backend API не предоставляет публичные операции записи для этого портала. Аккаунты читателей, подписки/платежи, отправка newsletter, LIVE-видео, аудио, CMS и редакторские действия не подключены.
+
+## Zakres strony głównej po aktualizacji
+- Rozbudowana strona główna: serwis informacyjny, Polska i samorządy, serwis międzynarodowy, GIS, News Intelligence Hub, gospodarka i biznes, technologia i nauka, kultura, historia, społeczeństwo, multimedia, wydawnictwo i cyfrowe archiwum.
+- Przykładowe tematy i opisy sekcji są opisami zakresu redakcyjnego, a nie potwierdzonymi wiadomościami lub dostępnymi rekordami archiwalnymi.
+- Główna lista publikacji nadal pochodzi wyłącznie z centralnego newsroomu i zachowuje bramki VERIFIED + PUBLISHED oraz APPROVED + ENABLED.
+- Data i czas w górnym pasku są formatowane dla strefy Europe/Warsaw.
 
 ## Zasady publikacji i prawdziwości danych
 - Nie generować fikcyjnych nagłówków, wydarzeń, kursów ani prognoz.
