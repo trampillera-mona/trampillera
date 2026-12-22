@@ -24,7 +24,7 @@ Regionalne Wydawnictwo jest samodzielną polską marką wydawniczą i redakcyjn�
 - Leaflet + OpenStreetMap; granice 16 województw pobierane z GeoJSON WGS84 przygotowanego na podstawie Geoportalu (aktualizacja źródłowa 2025-08); znaczniki miast wojewódzkich.
 - Warstwy wydarzeń i zabytków są jawnie nieaktywne do czasu podłączenia zweryfikowanych katalogów.
 - Języki EN/UA/DE widoczne jako przyszłe wersje; aktywny interfejs w tej wersji pozostaje PL.
-- Publiczna лента newsroom подключена в режиме read-only к `https://trampillera.onrender.com/api/v1/news`; отображаются только записи `VERIFIED + PUBLISHED` с источниками `APPROVED + ENABLED`.
+- Publiczny kanał newsroomu jest podłączony в режиме read-only к `https://trampillera.onrender.com/api/v1/news`; отображаются только записи `VERIFIED + PUBLISHED` с источниками `APPROVED + ENABLED`.
 - Поиск по публикациям работает по последним 50 материалам, полученным из API; это не серверный полнотекстовый поиск.
 - API CORS уже разрешает точный origin `https://trampillera-defence-industry-live.onrender.com`; запросы выполняются без cookies и без административной сессии.
 - Backend API не предоставляет публичные операции записи для этого портала. Аккаунты читателей, подписки/платежи, отправка newsletter, LIVE-видео, аудио, CMS и редакторские действия не подключены.
