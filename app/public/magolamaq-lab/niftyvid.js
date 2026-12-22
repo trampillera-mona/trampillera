@@ -21,6 +21,7 @@
     ".mvd-nifty-status[data-state=\"error\"]{border-color:#98534b;color:#ffb8aa}" +
     ".mvd-nifty-result{margin-top:14px}.mvd-nifty-result video{width:100%;max-height:440px;background:#05080b;object-fit:contain}" +
     ".mvd-nifty-download{display:inline-flex;margin-top:10px;padding:10px 13px;border:1px solid #4b8791;color:#b9f1f5;text-decoration:none;font-weight:700}" +
+    ".mvd-output-generate{display:flex;justify-content:flex-end;margin:14px 0}.mvd-output-generate button{width:100%;max-width:420px;padding:15px 18px;border:1px solid #54b9c2;border-radius:5px;background:linear-gradient(110deg,#16454b,#17616a);color:#e6ffff;font:700 12px Inter,system-ui;letter-spacing:.07em;cursor:pointer}.mvd-output-generate button:disabled{opacity:.55;cursor:wait}" +
     "@media(max-width:700px){.mvd-nifty-grid{grid-template-columns:1fr}}";
   document.head.append(css);
 
@@ -58,6 +59,13 @@
     panel.style.display = "block";
     anchor.insertAdjacentElement("afterend", panel);
 
+    const outputPanel = desk.querySelector(".mvd-output-panel");
+    const outputProgress = outputPanel?.querySelector(".mvd-progress");
+    const outputAction = document.createElement("div");
+    outputAction.className = "mvd-output-generate";
+    outputAction.innerHTML = '<button type="button" id="mvd-output-generate">▶ GENERATE VIDEO · WAN 2.2</button>';
+    if (outputPanel && outputProgress) outputPanel.insertBefore(outputAction, outputProgress);
+
     const $ = id => panel.querySelector("#" + id);
     const generateButton = panel.querySelector("#mvd-nifty-generate");
     const show = () => {
@@ -69,6 +77,16 @@
     };
 
     generateButton.addEventListener("click", generate);
+    const outputGenerate = desk.querySelector("#mvd-output-generate");
+    outputGenerate?.addEventListener("click", () => {
+      if (!$("mvd-nifty-consent").checked) {
+        status($("mvd-nifty-status"), "CONSENT REQUIRED · REVIEW AND APPROVE EXTERNAL PROCESSING BELOW.", "error");
+        $("mvd-nifty-consent").focus();
+        panel.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+      generateButton.click();
+    });
 
     async function generate() {
       if (busy) return;
