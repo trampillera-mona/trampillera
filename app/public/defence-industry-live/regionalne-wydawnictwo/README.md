@@ -10,7 +10,7 @@
 
 **Kontrakt izolacji:** wszystkie zmiany projektu pozostają w tym katalogu. Nie zmieniać nadrzędnej strony Defence Industry Live, ustawień Render, publish root ani katalogów sąsiednich. Nie tworzyć nowego serwisu.
 
-## Zakres obecnej wersji
+## Tożsamość projektu\nRegionalne Wydawnictwo jest samodzielną polską marką wydawniczą i redakcyjną. TRAMPILLERA MEDIA występuje wyłącznie jako wykonawca techniczny, nie jako właściciel ani marka wydawnictwa.\n\n## Zakres obecnej wersji
 - Wspólny nagłówek, stopka i menu dla 18 działów redakcyjnych.
 - Każdy dział ma osobny adres logicznego widoku w formie `?section=<slug>`; pozycje menu otwierają widoki w nowych kartach.
 - Wyszukiwarka obejmuje obecnie katalog działów i ich opisów. Wyszukiwanie pełnotekstowe artykułów wymaga indeksu publikacji.
