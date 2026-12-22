@@ -16,19 +16,42 @@ export const NEWS_REGIONS = Object.freeze([
   "vietnam", "philippines", "cambodia", "laos", "myanmar", "nusantara", "southeast-asia"
 ]);
 
-export const NEWS_COUNTRIES = Object.freeze(["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM","WB","SEA","INT"]);
-export const NEWS_LANGUAGES = Object.freeze(["sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","el","tr","ms","id","zh","ta","th","vi","tl","km","lo","my","en","und","mul"]);
+export const NEWS_COUNTRIES = Object.freeze(["PL","RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM","WB","SEA","INT"]);
+export const NEWS_LANGUAGES = Object.freeze(["pl","sr-Cyrl","sr-Latn","sq","bs","hr","cnr","mk","sl","bg","ro","el","tr","ms","id","zh","ta","th","vi","tl","km","lo","my","en","und","mul"]);
 
 export function normalizeLocalAudience(countryCode) {
-  if (["RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM"].includes(countryCode)) return "LOCAL_IMPACT";
+  if (["PL","RS","XK","BA","ME","HR","AL","MK","SI","BG","RO","GR","TR","MY","SG","ID","BN","TH","VN","PH","KH","LA","MM"].includes(countryCode)) return "LOCAL_IMPACT";
   if (["WB","SEA"].includes(countryCode)) return "REGIONAL_CONTEXT";
   return "INTERNATIONAL_CONTEXT";
+}
+
+function inferPolishRegion(text) {
+  const regions = [
+    ["dolnoslaskie", /dolnoslask|lower silesia|wroclaw|legnica|walbrzych|jelenia gora/],
+    ["kujawsko-pomorskie", /kujawsko|kujawian|pomeranian voivodeship|bydgoszcz|torun|wloclawek|grudziadz/],
+    ["lubelskie", /lubelski|lublin|zamosc|chel m|biala podlaska/],
+    ["lubuskie", /lubusk|gorzow wielkopolski|zielona gora/],
+    ["lodzkie", /lodzk|lodz|piotrkow trybunalski|skierniewice/],
+    ["malopolskie", /malopol|lesser poland|krakow|tarnow|nowy sacz/],
+    ["mazowieckie", /mazowieck|masovian|warsaw|warszawa|radom|plock|siedlce|ostroleka/],
+    ["opolskie", /opolsk|opole|kedzierzyn|kluczbork/],
+    ["podkarpackie", /podkarpack|subcarpathian|rzeszow|przemysl|krosno|tarnobrzeg/],
+    ["podlaskie", /podlask|bialystok|lomza|suwalki/],
+    ["pomorskie", /pomorsk|pomeranian|gdansk|gdynia|sopot|slupsk|tczew/],
+    ["slaskie", /slask|silesian|katowice|gliwice|czestochowa|bielsko|bytom|zabrze|rybnik/],
+    ["swietokrzyskie", /swietokrzys|holy cross|kielce|ostrowiec swietokrzyski/],
+    ["warminsko-mazurskie", /warminsko|warmian|masurian|olsztyn|elblag|elk/],
+    ["wielkopolskie", /wielkopol|greater poland|poznan|kalisz|konin|leszno|pila/],
+    ["zachodniopomorskie", /zachodniopomorsk|west pomeranian|szczecin|koszalin|swinoujscie/]
+  ];
+  const matches = regions.filter(([,pattern]) => pattern.test(text));
+  return matches.length === 1 ? matches[0][0] : "Poland";
 }
 
 export function inferNewsRegion(countryCode, value = "") {
   const code=String(countryCode||"INT").toUpperCase();
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
+  if(code==="PL") return inferPolishRegion(text);\n  if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
   if(code==="MY") return "Malaysia";
   if(code==="SEA") return "Southeast Asia";
   if(code==="INT") return "International";
@@ -38,7 +61,7 @@ export function inferNewsRegion(countryCode, value = "") {
 export function inferNewsCountry(value, fallbackCountry = "INT") {
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const rules=[
-    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
+    ["PL",/poland|polska|warsaw|warszawa|krakow|krakow|gdansk|wroclaw|poznan|lodz|lublin|szczecin|bydgoszcz|bialystok|katowice|rzeszow|olsztyn|kielce|opole|gorzow|zielona gora|torun|gdynia|sopot|radom|plock|elblag|suwalki|polish government|polish parliament|sejm|senat rp/],\n    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
     ["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],
     ["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla|gorazde/],
     ["ME",/montenegro|podgorica|niksic|bar, montenegro/],
