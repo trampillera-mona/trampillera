@@ -110,6 +110,6 @@ export async function dispatchJARVISERRequest({message,messages=[],loadNews,load
     ? JARVISER_KNOWLEDGE.filter(item=>item.id.startsWith("RW-") && item.status==="VERIFIED")
     : [];
   const combinedKnowledge = [...domainKnowledge,...knowledge.filter(item=>!domainKnowledge.some(domainItem=>domainItem.id===item.id))].slice(0,20);
-  const context = combinedKnowledge.map(item=>"[ "+item.id+" · "+item.status+" · "+item.source+" ] "+item.title+": "+item.text).join("\\n");
+  const context = combinedKnowledge.map(item=>"[ "+item.id+" · "+item.status+" · "+item.source+" ] "+item.title+": "+item.text).join("\n");
   return {intent,needsModel:true,context,knowledgeRefs:combinedKnowledge.map(item=>item.id)};
 }
