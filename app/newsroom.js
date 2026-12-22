@@ -12,7 +12,8 @@ export const NEWS_REGIONS = Object.freeze([
   "southern-serbia", "kosovo-metohija", "western-balkans", "serbia", "regional",
   "bosnia-and-herzegovina", "montenegro", "croatia", "albania", "north-macedonia",
   "slovenia", "bulgaria", "romania", "greece", "turkey",
-  "poland", "dolnoslaskie", "kujawsko-pomorskie", "lubelskie", "lubuskie", "lodzkie", "malopolskie", "mazowieckie", "opolskie", "podkarpackie", "podlaskie", "pomorskie", "slaskie", "swietokrzyskie", "warminsko-mazurskie", "wielkopolskie", "zachodniopomorskie",\n  "malaysia", "melaka", "singapore", "indonesia", "brunei", "thailand",
+  "poland", "dolnoslaskie", "kujawsko-pomorskie", "lubelskie", "lubuskie", "lodzkie", "malopolskie", "mazowieckie", "opolskie", "podkarpackie", "podlaskie", "pomorskie", "slaskie", "swietokrzyskie", "warminsko-mazurskie", "wielkopolskie", "zachodniopomorskie",
+  "malaysia", "melaka", "singapore", "indonesia", "brunei", "thailand",
   "vietnam", "philippines", "cambodia", "laos", "myanmar", "nusantara", "southeast-asia"
 ]);
 
@@ -51,7 +52,8 @@ function inferPolishRegion(text) {
 export function inferNewsRegion(countryCode, value = "") {
   const code=String(countryCode||"INT").toUpperCase();
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  if(code==="PL") return inferPolishRegion(text);\n  if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
+  if(code==="PL") return inferPolishRegion(text);
+  if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
   if(code==="MY") return "Malaysia";
   if(code==="SEA") return "Southeast Asia";
   if(code==="INT") return "International";
@@ -61,7 +63,8 @@ export function inferNewsRegion(countryCode, value = "") {
 export function inferNewsCountry(value, fallbackCountry = "INT") {
   const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const rules=[
-    ["PL",/poland|polska|warsaw|warszawa|krakow|krakow|gdansk|wroclaw|poznan|lodz|lublin|szczecin|bydgoszcz|bialystok|katowice|rzeszow|olsztyn|kielce|opole|gorzow|zielona gora|torun|gdynia|sopot|radom|plock|elblag|suwalki|polish government|polish parliament|sejm|senat rp/],\n    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
+    ["PL",/poland|polska|warsaw|warszawa|krakow|krakow|gdansk|wroclaw|poznan|lodz|lublin|szczecin|bydgoszcz|bialystok|katowice|rzeszow|olsztyn|kielce|opole|gorzow|zielona gora|torun|gdynia|sopot|radom|plock|elblag|suwalki|polish government|polish parliament|sejm|senat rp/],
+    ["RS",/serbia|belgrade|vranje|nis|leskovac|novi sad|presevo|bujanovac|kragujevac/],
     ["XK",/kosovo|pristina|prishtina|mitrovica|peja|prizren|gjilan/],
     ["BA",/bosnia|herzegovina|sarajevo|banja luka|mostar|tuzla|gorazde/],
     ["ME",/montenegro|podgorica|niksic|bar, montenegro/],
