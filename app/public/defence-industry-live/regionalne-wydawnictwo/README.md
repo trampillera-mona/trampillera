@@ -54,3 +54,10 @@ Obecna implementacja to pojedynczy współdzielony front-end z logicznymi widoka
 
 ## Status
 **FRONT-END + VERIFIED NEWSROOM READ CONNECTION** — publiczny portal pobiera zatwierdzone publikacje z centralnego API w trybie tylko do odczytu. CMS, workflow redakcyjny, uwierzytelnianie czytelników, newsletter delivery, subskrypcje, płatności, LIVE media i trwałe archiwum pozostają niepodłączone. API jest współdzielone z innymi deskami i nie ma jeszcze odrębnej taksonomii Polski; nie należy traktować każdego zwróconego materiału jako wiadomości krajowej.
+
+## Warstwa wizualna — aktualizacja 2026-12-22
+- Strona główna otrzymała redakcyjny hero z fotografią panoramiczną, sekcję wejściową „W centrum wydarzeń” i trzy foto-karty dla Polski/regionów, dziedzictwa oraz turystyki.
+- Fotografie są ilustracyjne i nie reprezentują konkretnych wydarzeń ani miejsc; nie są podpisywane jako dokumentacja newsowa.
+- Główny strumień publikacji nadal jest zasilany wyłącznie przez istniejące API newsroomu w trybie read-only.
+- Selektor języka pokazuje PL jako jedyny aktywny język. EN, UA, DE i ZH są widoczne jako „w przygotowaniu”, a nie jako gotowe tłumaczenia.
+- Zmiany ograniczone do plików strony i README w katalogu regionalne-wydawnictwo; konfiguracja Render i sąsiednie aplikacje nie zmieniano.
