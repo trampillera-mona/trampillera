@@ -934,7 +934,7 @@
             <div class="span2"><label for="rw-memory-title">Tytuł pierwszej strony</label><input id="rw-memory-title" value="Moja historia. Mój region."></div>
             <div class="span2"><label for="rw-memory-story">Opowieść</label><textarea id="rw-memory-story" placeholder="Opisz miejsce, wydarzenie lub wspomnienie…"></textarea></div>
             <div class="span2"><label for="rw-memory-photo">Fotografia (pozostaje w tej przeglądarce)</label><input id="rw-memory-photo" type="file" accept="image/*"></div>
-            <div class="span2 flex flex-wrap gap-2"><button class="rw-studio-btn" type="submit">ODŚWIEŻ PODGLĄD</button><button class="rw-studio-btn secondary" id="rw-memory-print" type="button">DRUKUJ / ZAPISZ PDF</button><button class="rw-studio-btn secondary" id="rw-memory-reset" type="reset">WYCZYŚĆ</button></div>
+            <div class="span2 flex flex-wrap gap-2"><button class="rw-studio-btn" type="submit">ODŚWIEŻ PODGLĄD</button><button class="rw-studio-btn secondary" id="rw-memory-print-btn" type="button">DRUKUJ / ZAPISZ PDF</button><button class="rw-studio-btn secondary" id="rw-memory-reset" type="reset">WYCZYŚĆ</button></div>
           </form>
           <div class="rw-studio-card wide"><div id="rw-memory-print" class="rw-memory-preview"><div class="mast">GAZETA REGIONALNA</div><div class="sub" id="rw-memory-preview-meta">OSOBISTE WYDANIE · POLSKA</div><img id="rw-memory-preview-photo" alt="Fotografia do osobistego wydania"><h4 id="rw-memory-preview-title">Moja historia. Mój region.</h4><p id="rw-memory-preview-story">Każde miejsce ma swoją opowieść. Dodaj własne wspomnienie i przygotuj osobiste wydanie.</p><div class="sub">PRACOWNIA WYDAWNICZA · PODGLĄD DO DRUKU</div></div></div>
         </div>
@@ -1521,7 +1521,7 @@
     function rwUpdateMemory(){rwMemoryFields.forEach(([input,target,format])=>{const el=document.getElementById(input),out=document.getElementById(target);if(el&&out)out.textContent=format(el.value)});const meta=document.getElementById('rw-memory-preview-meta');if(meta){const who=document.getElementById('rw-memory-name').value||'AUTOR WYDANIA';const place=document.getElementById('rw-memory-place').value||'POLSKA';meta.textContent=who+' · '+place+' · OSOBISTE WYDANIE';}}
     ['rw-memory-name','rw-memory-place','rw-memory-title','rw-memory-story'].forEach(id=>document.getElementById(id)?.addEventListener('input',rwUpdateMemory));
     document.getElementById('rw-memory-photo')?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=document.getElementById('rw-memory-preview-photo');img.src=reader.result;img.style.display='block'};reader.readAsDataURL(file)});
-    document.getElementById('rw-memory-print')?.addEventListener('click',()=>{document.body.classList.add('rw-print-memory');window.print();setTimeout(()=>document.body.classList.remove('rw-print-memory'),500)});
+    document.getElementById('rw-memory-print-btn')?.addEventListener('click',()=>{document.body.classList.add('rw-print-memory');window.print();setTimeout(()=>document.body.classList.remove('rw-print-memory'),500)});
     document.getElementById('rw-memory-reset')?.addEventListener('click',()=>setTimeout(()=>{const img=document.getElementById('rw-memory-preview-photo');img.removeAttribute('src');img.style.display='none';rwUpdateMemory()},0));
 
 </script>
