@@ -354,6 +354,7 @@ async function requireAdmin(req,res,next) {
     return next(err);
   }
 }
+app.use("/api/magolamaq/niftyvid", createNiftyVidRouter({ express }));
 app.use("/api/magolamaq", createMagolamaqProjectsRouter({ express, pool, requireAdmin }));
 
 async function verifyEmployeeSession(req,res,next,allowPasswordChange=false) {
@@ -2549,7 +2550,7 @@ app.use("/api/luximmo/platform", createLuximmoPlatformRouter(express, pool, requ
 app.use("/api/webcodepath", createWebCodePathRouter(express, pool));
 app.use("/api/webcodepath/orchestrator", createWebCodePathOrchestratorRouter(express, pool, requireAdmin));
 app.use("/api/replicate/wan22", createReplicateWan22Router(express));
-app.use("/api/magolamaq/niftyvid", createNiftyVidRouter({ express }));
+
 app.get(["/wan22-replicate","/wan22-replicate/","/wan22-replicate/index.html"],(_req,res,next)=>{
   res.set("Cache-Control","no-store, no-cache, must-revalidate, proxy-revalidate");
   res.sendFile(path.join(PUBLIC_DIR,"wan22-replicate","index.html"),err=>{if(err)next(err);});
