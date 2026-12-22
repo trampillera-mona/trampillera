@@ -309,8 +309,16 @@ function applyLocale(){
  var lang=document.getElementById('language');if(lang&&lang.value!==rwLocale)lang.value=rwLocale;
  document.documentElement.lang=({PL:'pl',EN:'en',UA:'uk',DE:'de',ZH:'zh-CN'})[rwLocale]||'pl';
  document.querySelectorAll('body *').forEach(function(el){
-  if(el.children.length===0&&el.textContent){var t=rwTranslateText(el.textContent);if(t!==el.textContent)el.textContent=t}
-  ['placeholder','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var n=rwTranslateText(v);if(n!==v)el.setAttribute(a,n)}});
+  if(el.children.length===0&&el.textContent){
+   if(!el.hasAttribute('data-rw-original-text'))el.setAttribute('data-rw-original-text',el.textContent);
+   var original=el.getAttribute('data-rw-original-text'),translated=rwTranslateText(original);
+   if(el.textContent!==translated)el.textContent=translated;
+  }
+  ['placeholder','aria-label','title'].forEach(function(a){
+   var key='data-rw-original-'+a;
+   if(el.hasAttribute(a)&&!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(a));
+   var original=el.getAttribute(key);if(original!==null){var translated=rwTranslateText(original);if(el.getAttribute(a)!==translated)el.setAttribute(a,translated)}
+  });
  });
  document.title=rwLocale==='PL'?'Regionalne Wydawnictwo':rwLocale==='EN'?'Regional Publisher':rwLocale==='UA'?'Регіональне видавництво':rwLocale==='DE'?'Regionalverlag':'地区出版社';
 }
