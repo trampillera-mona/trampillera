@@ -32,7 +32,7 @@
         <div class="mvd-prompt-tools"><button type="button" id="mvd-example">INSERT CINEMATIC EXAMPLE</button><span id="mvd-prompt-count">0 characters</span></div>
         <label class="mvd-label" for="mvd-negative">NEGATIVE PROMPT / EXCLUSIONS</label><textarea id="mvd-negative" rows="3" placeholder="Flicker, distorted anatomy, identity drift, unwanted text…"></textarea>
         <div class="mvd-field-grid">
-          <label>MODEL PROFILE<select id="mvd-model"><option value="local-2.5d">LOCAL · 2.5D BROWSER ENGINE</option><option value="wan-2.2-fast">WAN 2.2 FAST · HOSTED GPU</option><option value="wan-2.1-fast" selected>WAN 2.1 FAST · CAUSVID · 480P · PUBLIC DEMO</option><option value="wan-2.2-ti2v-5b">WAN 2.2 · TI2V-5B (COMFYUI PROFILE)</option><option value="ltx-video">LTX-Video</option><option value="framepack">FramePack</option><option value="hunyuan-video-1.5">HunyuanVideo 1.5</option><option value="cogvideox">CogVideoX</option></select></label>
+          <label>MODEL PROFILE<select id="mvd-model"><option value="magolamaq-wan22-i2v" selected> NIFTYVID · WAN 2.2 I2V </option></select></label>
           <label>DURATION<select id="mvd-duration"><option selected>5</option><option>6</option><option>8</option><option>10</option><option>15</option></select></label>
           <label>ASPECT RATIO<select id="mvd-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></label>
           <label>RESOLUTION<select id="mvd-resolution"><option selected>480p</option><option>720p</option><option>1080p</option></select></label>
@@ -139,8 +139,8 @@
       wanDetail.textContent = "Worker not verified: " + (error?.message || "network/CORS error") + ". Check HTTPS, CORS and /system_stats access.";
     } finally { check.disabled = false; }
   });
-  $("mvd-mode").addEventListener("change", updateMode);
-  $("mvd-model").addEventListener("change", updateMode);
+  $("mvd-mode").value="image-to-video"; $("mvd-mode").disabled=true;\n  $("mvd-mode").addEventListener("change", updateMode);
+  $("mvd-model").value="magolamaq-wan22-i2v"; $("mvd-model").disabled=true;\n  $("mvd-model").addEventListener("change", updateMode);
   function updateMode() {
     const imageMode = $("mvd-mode").value === "image-to-video";
     $("mvd-source-state").textContent = sourceFile ? "IMAGE LOADED" : (imageMode ? "IMAGE REQUIRED" : "OPTIONAL IMAGE");
