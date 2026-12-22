@@ -35,7 +35,7 @@ function inferPolishRegion(text) {
     ["lodzkie", /lodzk|lodz|piotrkow trybunalski|skierniewice/],
     ["malopolskie", /malopol|lesser poland|krakow|tarnow|nowy sacz/],
     ["mazowieckie", /mazowieck|masovian|warsaw|warszawa|radom|plock|siedlce|ostroleka/],
-    ["opolskie", /opolsk|opole|kedzierzyn|kluczbork/],
+    ["opolskie", /\\bopolsk|opole|kedzierzyn|kluczbork/],
     ["podkarpackie", /podkarpack|subcarpathian|rzeszow|przemysl|krosno|tarnobrzeg/],
     ["podlaskie", /podlask|bialystok|lomza|suwalki/],
     ["pomorskie", /pomorsk|pomeranian|gdansk|gdynia|sopot|slupsk|tczew/],
@@ -51,7 +51,7 @@ function inferPolishRegion(text) {
 
 export function inferNewsRegion(countryCode, value = "") {
   const code=String(countryCode||"INT").toUpperCase();
-  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const text=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[łŁ]/g,"l").toLowerCase();
   if(code==="PL") return inferPolishRegion(text);
   if(code==="MY" && /\b(melaka|malacca|jonker street|a famosa|st paul'?s hill|bukit st paul|melaka river|alor gajah|jasin|masjid tanah|ayer keroh|klebang|cheng|durian tunggal|merlimau)\b/.test(text)) return "Melaka";
   if(code==="MY") return "Malaysia";
