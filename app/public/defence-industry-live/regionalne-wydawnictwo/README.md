@@ -10,7 +10,10 @@
 
 **Kontrakt izolacji:** wszystkie zmiany projektu pozostają w tym katalogu. Nie zmieniać nadrzędnej strony Defence Industry Live, ustawień Render, publish root ani katalogów sąsiednich. Nie tworzyć nowego serwisu.
 
-## Tożsamość projektu\nRegionalne Wydawnictwo jest samodzielną polską marką wydawniczą i redakcyjną. TRAMPILLERA MEDIA występuje wyłącznie jako wykonawca techniczny, nie jako właściciel ani marka wydawnictwa.\n\n## Zakres obecnej wersji
+## Tożsamość projektu
+Regionalne Wydawnictwo jest samodzielną polską marką wydawniczą i redakcyjną. TRAMPILLERA MEDIA występuje wyłącznie jako wykonawca techniczny, nie jako właściciel ani marka wydawnictwa.
+
+## Zakres obecnej wersji
 - Wspólny nagłówek, stopka i menu dla 18 działów redakcyjnych.
 - Każdy dział ma osobny adres logicznego widoku w formie `?section=<slug>`; pozycje menu otwierają widoki w nowych kartach.
 - Wyszukiwarka obejmuje obecnie katalog działów i ich opisów. Wyszukiwanie pełnotekstowe artykułów wymaga indeksu publikacji.
@@ -21,7 +24,10 @@
 - Leaflet + OpenStreetMap; granice 16 województw pobierane z GeoJSON WGS84 przygotowanego na podstawie Geoportalu (aktualizacja źródłowa 2025-08); znaczniki miast wojewódzkich.
 - Warstwy wydarzeń i zabytków są jawnie nieaktywne do czasu podłączenia zweryfikowanych katalogów.
 - Języki EN/UA/DE widoczne jako przyszłe wersje; aktywny interfejs w tej wersji pozostaje PL.
-- Konto, płatności/prenumerata, newsletter, kanały LIVE, RSS/agency feeds, analityka i CMS nie są podłączone.
+- Publiczna лента newsroom подключена в режиме read-only к `https://trampillera.onrender.com/api/v1/news`; отображаются только записи `VERIFIED + PUBLISHED` с источниками `APPROVED + ENABLED`.
+- Поиск по публикациям работает по последним 50 материалам, полученным из API; это не серверный полнотекстовый поиск.
+- API CORS уже разрешает точный origin `https://trampillera-defence-industry-live.onrender.com`; запросы выполняются без cookies и без административной сессии.
+- Backend API не предоставляет публичные операции записи для этого портала. Аккаунты читателей, подписки/платежи, отправка newsletter, LIVE-видео, аудио, CMS и редакторские действия не подключены.
 
 ## Zasady publikacji i prawdziwości danych
 - Nie generować fikcyjnych nagłówków, wydarzeń, kursów ani prognoz.
@@ -41,4 +47,4 @@
 Obecna implementacja to pojedynczy współdzielony front-end z logicznymi widokami opartymi o query string, a nie 18 oddzielnych plików HTML. Pozwala zachować jeden design system i unikać duplikowania nagłówka, stopki i logiki. Jeśli później będzie potrzebny osobny routing serwerowy lub niezależne pliki HTML dla SEO, należy dodać go w tym samym katalogu bez modyfikowania konfiguracji nadrzędnego serwisu.
 
 ## Status
-**EXTENDED FRONT-END PROTOTYPE** — funkcje interfejsu i publiczne API są implementowane po stronie przeglądarki; redakcyjny CMS, uwierzytelnianie, workflow publikacji, newsletter delivery, subskrypcje, płatności, źródła agencyjne/RSS i trwałe archiwum pozostają niepodłączone.
+**FRONT-END + VERIFIED NEWSROOM READ CONNECTION** — publiczny portal pobiera zatwierdzone publikacje z centralnego API w trybie tylko do odczytu. CMS, workflow redakcyjny, uwierzytelnianie czytelników, newsletter delivery, subskrypcje, płatności, LIVE media i trwałe archiwum pozostają niepodłączone. API jest współdzielone z innymi deskami i nie ma jeszcze odrębnej taksonomii Polski; nie należy traktować każdego zwróconego materiału jako wiadomości krajowej.
