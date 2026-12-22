@@ -1,4 +1,4 @@
-/* MAGOLAMAQ · MAGOLAMAQ WAN 2.2 I2V adapter.
+/* MAGOLAMAQ · WAN 2.2 I2V adapter.
  * UI and request routing stay inside MAGOLAMAQ. Inference runs on the public HF Space.
  * Each generation requires explicit one-shot external-processing consent.
  */
@@ -209,9 +209,28 @@
         if (name === "complete") {
           let payload;
           try { payload = JSON.parse(valueText); } catch { throw new Error("Provider returned malformed result data."); }
-          const file = Array.isArray(payload) ? payload[0] : null;
-          let url = typeof file === "string" ? HF_SPACE_BASE + "/gradio_api/file=" + file : file?.url;
-          if (!url && file?.path) url = HF_SPACE_BASE + "/gradio_api/file=" + file.path;
+          const candidates = Array.isArray(payload) ? payload.slice(0, 2) : [];
+          let url = "";
+          const findFileUrl = value => {
+            if (!value) return "";
+            if (typeof value === "string") return value;
+            if (Array.isArray(value)) {
+              for (const item of value) { const found = findFileUrl(item); if (found) return found; }
+              return "";
+            }
+            if (typeof value !== "object") return "";
+            if (typeof value.url === "string" && value.url) return value.url;
+            if (typeof value.path === "string" && value.path) return HF_SPACE_BASE + "/gradio_api/file=" + value.path;
+            for (const key of ["video", "file", "data"]) {
+              const found = findFileUrl(value[key]); if (found) return found;
+            }
+            return "";
+          };
+          for (const candidate of candidates) {
+            url = findFileUrl(candidate);
+            if (url) break;
+          }
+          if (url && !/^https?:\\/\\//i.test(url)) url = HF_SPACE_BASE + "/gradio_api/file=" + url;
           if (!url) throw new Error("Generation finished, but the provider returned no video URL.");
           const parsedUrl = new URL(url, HF_SPACE_BASE);
           if (parsedUrl.protocol !== "https:" || !(parsedUrl.hostname === "hf.space" || parsedUrl.hostname.endsWith(".hf.space") || parsedUrl.hostname === "huggingface.co")) {
