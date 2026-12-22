@@ -19,7 +19,8 @@ test("AQUARELLA studio exposes the source, prompt, parameter and output controls
 });
 
 test("AQUARELLA API mode uses the real MAGOLAMAQ WAN 2.2 adapter and validates returned video bytes", () => {
-  assert.match(client, /\/api\/magolamaq\/niftyvid\/generate/);
+  assert.match(client, /const API = "\/api\/magolamaq\/niftyvid"/);
+  assert.match(client, /API \+ "\/generate\?"/);
   assert.match(client, /consumeSse/);
   assert.match(client, /retrieveVideo/);
   assert.match(client, /response\.blob\(\)/);
