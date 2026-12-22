@@ -222,6 +222,48 @@
     html[lang="zh-CN"] body { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
     html[lang="zh-CN"] { font-kerning: normal; }
 </style>
+
+<style id="rw-editorial-studio-css">
+.rw-studio{margin-top:2rem;border:1px solid var(--rw-border,#334155);border-top:5px solid #c9a34a;border-radius:10px;overflow:hidden}
+.rw-studio-head{padding:clamp(18px,3vw,30px);background:linear-gradient(115deg,#0b1b31,#142b47 62%,#273a50);color:#fff}
+.rw-studio-head .eyebrow{font-size:10px;letter-spacing:.2em;font-weight:800;color:#e6c36f;text-transform:uppercase}
+.rw-studio-head h2{font:700 clamp(24px,3vw,38px)/1.12 Georgia,serif;margin:9px 0}
+.rw-studio-head p{max-width:760px;color:#d7e0eb;font-size:13px;line-height:1.65}
+.rw-studio-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#0e2037}
+.rw-studio-nav a{white-space:nowrap;border:1px solid #53647a;color:#e7edf4;border-radius:5px;padding:8px 11px;font-size:10px;font-weight:800;text-decoration:none}
+.rw-studio-nav a:hover,.rw-studio-nav a:focus{background:#c9a34a;color:#102033}
+.rw-studio-body{padding:clamp(14px,2.4vw,25px);background:var(--rw-panel,#fff);color:var(--rw-text,#172033)}
+.rw-studio-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.rw-studio-card{grid-column:span 4;border:1px solid var(--rw-border,#d5dbe4);border-radius:8px;padding:16px;background:var(--rw-card,#fff);min-width:0}
+.rw-studio-card.wide{grid-column:span 6}.rw-studio-card.full{grid-column:1/-1}
+.rw-studio-card h3{font:700 18px Georgia,serif;margin:5px 0 8px}
+.rw-studio-card p,.rw-studio-card li{font-size:12px;line-height:1.6;color:var(--rw-muted,#657286)}
+.rw-studio-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#9a7429}
+.rw-studio-tag{display:inline-block;border:1px solid #c9a34a;color:#8a6826;border-radius:4px;padding:3px 6px;font-size:9px;font-weight:800;text-transform:uppercase}
+.rw-studio-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.rw-studio-form label{display:block;font-size:10px;font-weight:800;margin-bottom:4px}
+.rw-studio-form input,.rw-studio-form select,.rw-studio-form textarea{width:100%;padding:9px;border:1px solid var(--rw-border,#cbd5e1);border-radius:5px;background:var(--rw-input,#fff);color:var(--rw-text,#172033);font-size:12px}
+.rw-studio-form textarea{min-height:82px;resize:vertical}.rw-studio-form .span2{grid-column:1/-1}
+.rw-studio-btn{border:0;border-radius:5px;padding:9px 13px;background:#c9a34a;color:#132238;font-size:10px;font-weight:900;cursor:pointer}
+.rw-studio-btn.secondary{background:transparent;border:1px solid #9aa8b9;color:inherit}
+.rw-studio-note{font-size:10px!important;color:var(--rw-muted,#657286);margin-top:9px}
+.rw-studio-status{padding:9px;border-radius:5px;background:rgba(201,163,74,.12);font-size:11px;margin-top:10px;white-space:pre-wrap}
+.rw-studio-shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.rw-studio-book{min-height:150px;border-radius:5px;padding:12px;color:#fff;background:linear-gradient(145deg,#132b49,#34506b);display:flex;flex-direction:column;justify-content:space-between;border-left:4px solid #c9a34a}
+.rw-studio-book:nth-child(2){background:linear-gradient(145deg,#6e2635,#a64a52);border-color:#e7c8a2}
+.rw-studio-book:nth-child(3){background:linear-gradient(145deg,#e7dfc9,#a89b7e);color:#1c293a;border-color:#24344b}
+.rw-studio-book:nth-child(4){background:linear-gradient(145deg,#243b36,#4d7161);border-color:#c9a34a}
+.rw-studio-book strong{font:700 17px Georgia,serif}.rw-studio-book small{font-size:9px;letter-spacing:.1em}
+.rw-memory-preview{border:1px solid #b9b2a4;background:#fffdf6;color:#202020;padding:18px;max-width:520px;margin:12px auto 0;box-shadow:0 5px 20px #0001}
+.rw-memory-preview .mast{font:900 27px Georgia,serif;text-align:center;border-bottom:3px double #333;padding-bottom:9px}
+.rw-memory-preview .sub{font-size:9px;text-align:center;letter-spacing:.12em;margin:8px 0}
+.rw-memory-preview img{display:none;width:100%;max-height:220px;object-fit:cover;margin:10px 0}
+.rw-memory-preview h4{font:700 22px Georgia,serif;margin:9px 0}
+.rw-memory-preview p{font:13px/1.6 Georgia,serif;color:#333}
+@media(max-width:800px){.rw-studio-card,.rw-studio-card.wide{grid-column:span 6}.rw-studio-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rw-studio-card,.rw-studio-card.wide{grid-column:1/-1}.rw-studio-form{grid-template-columns:1fr}.rw-studio-form .span2{grid-column:auto}.rw-studio-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body.rw-print-memory *{visibility:hidden!important}body.rw-print-memory #rw-memory-print,body.rw-print-memory #rw-memory-print *{visibility:visible!important}body.rw-print-memory #rw-memory-print{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none}}
+</style>
 </head>
 <body class="antialiased">
 
@@ -805,6 +847,102 @@
         </div>
       </aside>
     </div>
+
+<section id="sec-pracownia" data-page="home,wydawnictwo,pracownia" class="rw-studio">
+  <div class="rw-studio-head">
+    <div class="eyebrow">Regionalne Wydawnictwo · Pracownia redakcyjna</div>
+    <h2>Od pomysłu do publikacji.</h2>
+    <p>Przestrzeń dla autorów, wydawców, czytelników i regionalnych instytucji. Książki, rozmowy, archiwa i własne wydania — z jasnym statusem materiałów oraz poszanowaniem praw autorskich.</p>
+    <div class="flex flex-wrap gap-2 mt-4"><a class="rw-studio-btn no-underline" href="#rw-authors">Zgłoś autora</a><a class="rw-studio-btn secondary no-underline" href="#rw-memory">Stwórz własną gazetę</a></div>
+  </div>
+  <nav class="rw-studio-nav" aria-label="Nawigacja pracowni wydawniczej">
+    <a href="#rw-authors">AUTORZY</a><a href="#rw-partners">PARTNERZY</a><a href="#rw-catalog">KATALOG</a><a href="#rw-media">STUDIO MEDIALNE</a><a href="#rw-club">KLUB CZYTELNIKA</a><a href="#rw-memory">MOJA GAZETA</a>
+  </nav>
+  <div class="rw-studio-body">
+    <div class="rw-studio-grid">
+      <article class="rw-studio-card" id="rw-authors">
+        <div class="rw-studio-kicker">01 · Autorzy i twórcy</div><h3>Głos regionu zaczyna się od autora.</h3>
+        <p>Profile pisarzy, poetów, dziennikarzy, badaczy, fotografów i tłumaczy. Zgłoszenia trafiają do lokalnego podglądu — publikacja wymaga osobnej weryfikacji redakcji.</p>
+        <form id="rw-author-form" class="rw-studio-form">
+          <div><label for="rw-author-name">Imię i nazwisko / pseudonim</label><input id="rw-author-name" required></div>
+          <div><label for="rw-author-city">Miasto / region</label><input id="rw-author-city"></div>
+          <div><label for="rw-author-field">Dziedzina</label><select id="rw-author-field"><option>Literatura</option><option>Historia i badania</option><option>Dziennikarstwo</option><option>Fotografia i sztuka</option><option>Tłumaczenia</option><option>Inne</option></select></div>
+          <div><label for="rw-author-lang">Język twórczości</label><input id="rw-author-lang" placeholder="Polski, ukraiński…"></div>
+          <div class="span2"><label for="rw-author-bio">Krótka biografia / opis twórczości</label><textarea id="rw-author-bio"></textarea></div>
+          <div class="span2"><label for="rw-author-contact">Publiczna strona lub kontakt (opcjonalnie)</label><input id="rw-author-contact"></div>
+          <div class="span2"><button class="rw-studio-btn" type="submit">PRZYGOTUJ ZGŁOSZENIE</button></div>
+        </form><div id="rw-author-status" class="rw-studio-status" aria-live="polite">Status: formularz demonstracyjny. Dane nie są wysyłane ani zapisywane na serwerze.</div>
+      </article>
+      <article class="rw-studio-card" id="rw-partners">
+        <div class="rw-studio-kicker">02 · Sieć wydawnicza</div><h3>Partnerzy procesu wydawniczego.</h3>
+        <p>Wydawnictwa, drukarnie, introligatornie, redaktorzy, korektorzy, tłumacze, księgarnie i dystrybutorzy.</p>
+        <ul class="list-disc pl-4"><li>Wydawnictwa i małe oficyny</li><li>Druk i oprawa książek</li><li>Redakcja, korekta i skład</li><li>Tłumaczenia i lokalizacja</li><li>Księgarnie, targi i dystrybucja</li></ul>
+        <form id="rw-partner-form" class="rw-studio-form">
+          <div><label for="rw-partner-name">Nazwa organizacji</label><input id="rw-partner-name" required></div>
+          <div><label for="rw-partner-place">Miasto / kraj</label><input id="rw-partner-place"></div>
+          <div><label for="rw-partner-type">Rodzaj usług</label><select id="rw-partner-type"><option>Wydawnictwo</option><option>Drukarnia / introligatornia</option><option>Redakcja / korekta</option><option>Tłumaczenia</option><option>Księgarnia / dystrybucja</option></select></div>
+          <div><label for="rw-partner-web">Strona / kontakt</label><input id="rw-partner-web"></div>
+          <div class="span2"><button class="rw-studio-btn" type="submit">PRZYGOTUJ WPIS PARTNERA</button></div>
+        </form><div id="rw-partner-status" class="rw-studio-status" aria-live="polite">Brak zweryfikowanych wpisów w nowym katalogu. Zgłoszenia wymagają kontroli redakcyjnej.</div>
+      </article>
+      <article class="rw-studio-card" id="rw-catalog">
+        <div class="rw-studio-kicker">03 · Katalog wydawniczy</div><h3>Witryna książek i czasopism.</h3>
+        <p>Rozbudowa istniejącego działu książek o zgłoszenia wydawców, metadane bibliograficzne i linki do zewnętrznych księgarń.</p>
+        <div class="rw-studio-shelves">
+          <div class="rw-studio-book"><small>REGIONALNE STUDIA</small><strong>Regiony i wspólnota</strong><small>KOLEKCJA TEMATYCZNA</small></div>
+          <div class="rw-studio-book"><small>HISTORIA</small><strong>Pamięć miejsc</strong><small>KOLEKCJA TEMATYCZNA</small></div>
+          <div class="rw-studio-book"><small>KULTURA</small><strong>Sztuka i tradycja</strong><small>KOLEKCJA TEMATYCZNA</small></div>
+          <div class="rw-studio-book"><small>NOWE GŁOSY</small><strong>Współczesna literatura</strong><small>KOLEKCJA TEMATYCZNA</small></div>
+        </div>
+        <p class="rw-studio-note">To kategorie ekspozycyjne, nie potwierdzone tytuły ani oferta sprzedaży. Dane książek, ISBN, ceny i dostępność pojawią się po weryfikacji wydawcy.</p>
+        <form id="rw-book-form" class="rw-studio-form">
+          <div><label for="rw-book-title">Tytuł publikacji</label><input id="rw-book-title" required></div>
+          <div><label for="rw-book-author">Autor</label><input id="rw-book-author"></div>
+          <div><label for="rw-book-isbn">ISBN (jeśli dotyczy)</label><input id="rw-book-isbn"></div>
+          <div><label for="rw-book-publisher">Wydawca</label><input id="rw-book-publisher"></div>
+          <div class="span2"><button class="rw-studio-btn" type="submit">ZGŁOŚ PUBLIKACJĘ DO KATALOGU</button></div>
+        </form><div id="rw-book-status" class="rw-studio-status" aria-live="polite">Katalog demonstracyjny — zgłoszenia nie są obecnie przesyłane.</div>
+      </article>
+      <article class="rw-studio-card wide" id="rw-media">
+        <div class="rw-studio-kicker">04 · Studio medialne</div><h3>Rozmowy, reportaże i czytania.</h3>
+        <p>Rozbudowa istniejącego działu Multimedia i Podcasty o redakcyjne serie tematyczne. Odtwarzanie uruchomi się po podłączeniu zatwierdzonych plików lub źródeł wideo.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+          <div class="rw-studio-card !col-span-1"><span class="rw-studio-tag">SERIA 01</span><h3>Rozmowa z autorem</h3><p>Warsztat, inspiracje, książka i miejsce.</p></div>
+          <div class="rw-studio-card !col-span-1"><span class="rw-studio-tag">SERIA 02</span><h3>Za kulisami wydawnictwa</h3><p>Redakcja, druk, projekt i dystrybucja.</p></div>
+          <div class="rw-studio-card !col-span-1"><span class="rw-studio-tag">SERIA 03</span><h3>Głosy pamięci</h3><p>Historia mówiona i relacje świadków.</p></div>
+          <div class="rw-studio-card !col-span-1"><span class="rw-studio-tag">SERIA 04</span><h3>Czytelnia na głos</h3><p>Fragmenty utworów za zgodą właścicieli praw.</p></div>
+        </div>
+        <div class="rw-studio-status">STATUS: formaty redakcyjne przygotowane · materiały audio/wideo niepodłączone.</div>
+      </article>
+      <article class="rw-studio-card wide" id="rw-club">
+        <div class="rw-studio-kicker">05 · Klub czytelnika</div><h3>Jedna książka, wiele perspektyw.</h3>
+        <p>Klub dyskusyjny, spotkania autorskie, warsztaty pisarskie i rozmowy o kulturze regionów.</p>
+        <form id="rw-club-form" class="rw-studio-form">
+          <div><label for="rw-club-name">Imię</label><input id="rw-club-name" required></div>
+          <div><label for="rw-club-email">E-mail</label><input id="rw-club-email" type="email" required></div>
+          <div class="span2"><label for="rw-club-interest">Interesuje mnie</label><select id="rw-club-interest"><option>Klub książki</option><option>Spotkania autorskie</option><option>Warsztaty pisarskie</option><option>Rozmowy o historii regionu</option><option>Współorganizacja wydarzeń</option></select></div>
+          <div class="span2"><button class="rw-studio-btn" type="submit">PRZYGOTUJ ZGŁOSZENIE</button></div>
+        </form><div id="rw-club-status" class="rw-studio-status">Lokalny podgląd formularza — rejestracja nie jest zapisywana ani wysyłana.</div>
+      </article>
+      <article class="rw-studio-card full" id="rw-memory">
+        <div class="rw-studio-kicker">06 · Moja gazeta · studio wydania osobistego</div><h3>Stwórz własną pierwszą stronę.</h3>
+        <p>Wzorem NYONYA MEMORY — ale dla polskich miast, regionów, wydarzeń i rodzinnych historii. Wpisz tytuł, dodaj zdjęcie i przygotuj stronę do lokalnego wydruku lub zapisu PDF.</p>
+        <div class="rw-studio-grid">
+          <form id="rw-memory-form" class="rw-studio-card wide rw-studio-form">
+            <div><label for="rw-memory-name">Autor / rodzina</label><input id="rw-memory-name" placeholder="Imię lub nazwa rodziny"></div>
+            <div><label for="rw-memory-place">Miejsce i data</label><input id="rw-memory-place" placeholder="Warszawa · grudzień 2026"></div>
+            <div class="span2"><label for="rw-memory-title">Tytuł pierwszej strony</label><input id="rw-memory-title" value="Moja historia. Mój region."></div>
+            <div class="span2"><label for="rw-memory-story">Opowieść</label><textarea id="rw-memory-story" placeholder="Opisz miejsce, wydarzenie lub wspomnienie…"></textarea></div>
+            <div class="span2"><label for="rw-memory-photo">Fotografia (pozostaje w tej przeglądarce)</label><input id="rw-memory-photo" type="file" accept="image/*"></div>
+            <div class="span2 flex flex-wrap gap-2"><button class="rw-studio-btn" type="submit">ODŚWIEŻ PODGLĄD</button><button class="rw-studio-btn secondary" id="rw-memory-print" type="button">DRUKUJ / ZAPISZ PDF</button><button class="rw-studio-btn secondary" id="rw-memory-reset" type="reset">WYCZYŚĆ</button></div>
+          </form>
+          <div class="rw-studio-card wide"><div id="rw-memory-print" class="rw-memory-preview"><div class="mast">GAZETA REGIONALNA</div><div class="sub" id="rw-memory-preview-meta">OSOBISTE WYDANIE · POLSKA</div><img id="rw-memory-preview-photo" alt="Fotografia do osobistego wydania"><h4 id="rw-memory-preview-title">Moja historia. Mój region.</h4><p id="rw-memory-preview-story">Każde miejsce ma swoją opowieść. Dodaj własne wspomnienie i przygotuj osobiste wydanie.</p><div class="sub">PRACOWNIA WYDAWNICZA · PODGLĄD DO DRUKU</div></div></div>
+        </div>
+        <p class="rw-studio-note">Plik zdjęcia jest odczytywany lokalnie do podglądu. Nie jest przesyłany na serwer. Druk i zapis PDF realizuje funkcja drukowania przeglądarki.</p>
+      </article>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- =========================================================
@@ -1172,6 +1310,21 @@
       "Zadaj pytanie...":"请输入问题...","Wyślij":"发送","Zamknij panel":"关闭面板","Łączenie z JARVISER Core...":"正在连接 JARVISER Core...","Odpowiedź z JARVISER Core":"JARVISER Core 的回复","Nie udało się połączyć z JARVISER.":"无法连接到 JARVISER。","Usługa AI jest obecnie niedostępna.":"AI 服务目前不可用。","Brak odpowiedzi od asystenta.":"助手未返回答复。"
     });
 
+
+    Object.assign(EN, {
+      "Pracownia redakcyjna":"Editorial Studio","Od pomysłu do publikacji.":"From idea to publication.","Przestrzeń dla autorów, wydawców, czytelników i regionalnych instytucji. Książki, rozmowy, archiwa i własne wydania — z jasnym statusem materiałów oraz poszanowaniem praw autorskich.":"A space for authors, publishers, readers and regional institutions. Books, conversations, archives and personal editions — with clear content status and respect for copyright.",
+      "AUTORZY":"AUTHORS","PARTNERZY":"PARTNERS","KATALOG":"CATALOGUE","STUDIO MEDIALNE":"MEDIA STUDIO","KLUB CZYTELNIKA":"READERS' CLUB","MOJA GAZETA":"MY NEWSPAPER","Autorzy i twórcy":"Authors & creators","Głos regionu zaczyna się od autora.":"A region's voice begins with its authors.","Sieć wydawnicza":"Publishing network","Partnerzy procesu wydawniczego.":"Publishing partners.","Katalog wydawniczy":"Publishing catalogue","Witryna książek i czasopism.":"Books and journals showcase.","Studio medialne":"Media studio","Rozmowy, reportaże i czytania.":"Conversations, features and readings.","Klub czytelnika":"Readers' club","Jedna książka, wiele perspektyw.":"One book, many perspectives.","Moja gazeta · studio wydania osobistego":"My newspaper · personal edition studio","Stwórz własną pierwszą stronę.":"Create your own front page.","PRZYGOTUJ ZGŁOSZENIE":"PREPARE SUBMISSION","PRZYGOTUJ WPIS PARTNERA":"PREPARE PARTNER LISTING","ZGŁOŚ PUBLIKACJĘ DO KATALOGU":"SUBMIT PUBLICATION TO CATALOGUE","ODŚWIEŻ PODGLĄD":"UPDATE PREVIEW","DRUKUJ / ZAPISZ PDF":"PRINT / SAVE PDF","WYCZYŚĆ":"CLEAR","To kategorie ekspozycyjne, nie potwierdzone tytuły ani oferta sprzedaży. Dane książek, ISBN, ceny i dostępność pojawią się po weryfikacji wydawcy.":"These are display categories, not confirmed titles or products for sale. Book data, ISBNs, prices and availability will appear after publisher verification.","STATUS: formaty redakcyjne przygotowane · materiały audio/wideo niepodłączone.":"STATUS: editorial formats prepared · audio/video media not connected.","Plik zdjęcia jest odczytywany lokalnie do podglądu. Nie jest przesyłany na serwer. Druk i zapis PDF realizuje funkcja drukowania przeglądarki.":"The photo is read locally for preview and is not uploaded. Printing and PDF export use the browser's print function."
+    });
+    Object.assign(UA, {
+      "Pracownia redakcyjna":"Редакційна студія","Od pomysłu do publikacji.":"Від ідеї до публікації.","Autorzy i twórcy":"Автори й творці","Sieć wydawnicza":"Видавнича мережа","Katalog wydawniczy":"Видавничий каталог","Studio medialne":"Медіастудія","Klub czytelnika":"Книжковий клуб","Stwórz własną pierwszą stronę.":"Створіть власну першу шпальту.","PRZYGOTUJ ZGŁOSZENIE":"ПІДГОТУВАТИ ЗАЯВКУ","DRUKUJ / ZAPISZ PDF":"ДРУК / ЗБЕРЕГТИ PDF"
+    });
+    Object.assign(DE, {
+      "Pracownia redakcyjna":"Redaktionsstudio","Od pomysłu do publikacji.":"Von der Idee zur Veröffentlichung.","Autorzy i twórcy":"Autoren und Kreative","Sieć wydawnicza":"Verlagsnetzwerk","Katalog wydawniczy":"Verlagskatalog","Studio medialne":"Medienstudio","Klub czytelnika":"Leseklub","Stwórz własną pierwszą stronę.":"Gestalten Sie Ihre eigene Titelseite.","PRZYGOTUJ ZGŁOSZENIE":"ANMELDUNG VORBEREITEN","DRUKUJ / ZAPISZ PDF":"DRUCKEN / ALS PDF SPEICHERN"
+    });
+    Object.assign(ZH, {
+      "Pracownia redakcyjna":"编辑工作室","Od pomysłu do publikacji.":"从创意到出版。","Autorzy i twórcy":"作者与创作者","Sieć wydawnicza":"出版合作网络","Katalog wydawniczy":"出版目录","Studio medialne":"媒体工作室","Klub czytelnika":"读者俱乐部","Stwórz własną pierwszą stronę.":"制作自己的报纸头版。","PRZYGOTUJ ZGŁOSZENIE":"准备提交","DRUKUJ / ZAPISZ PDF":"打印 / 保存为 PDF"
+    });
+
     const LANGUAGE_MAP = { PL: I18N.PL, EN: { ...I18N.EN, ...EN }, UA: { ...I18N.UA, ...UA }, DE: { ...I18N.DE, ...DE }, ZH: { ...I18N.ZH, ...ZH } };
     const LOCALES = { PL: 'pl-PL', EN: 'en-GB', UA: 'uk-UA', DE: 'de-DE', ZH: 'zh-CN' };
 
@@ -1349,7 +1502,29 @@
         }
       });
     })();
-  </script>
+  
+    // Editorial studio: transparent local previews; no claim of server submission.
+    const rwDraft = (formId, statusId, pairs, heading) => {
+      const form=document.getElementById(formId), status=document.getElementById(statusId);
+      if(!form||!status)return;
+      form.addEventListener('submit',e=>{
+        e.preventDefault();
+        const lines=pairs.map(([label,id])=>label+': '+(document.getElementById(id)?.value||'—'));
+        status.textContent=heading+'\n'+lines.join('\n')+'\nSTATUS: lokalny podgląd — nie wysłano i nie opublikowano.';
+      });
+    };
+    rwDraft('rw-author-form','rw-author-status',[['Autor','rw-author-name'],['Miejsce','rw-author-city'],['Dziedzina','rw-author-field'],['Język','rw-author-lang'],['Opis','rw-author-bio'],['Kontakt','rw-author-contact']],'ZGŁOSZENIE AUTORA');
+    rwDraft('rw-partner-form','rw-partner-status',[['Organizacja','rw-partner-name'],['Lokalizacja','rw-partner-place'],['Usługa','rw-partner-type'],['Kontakt','rw-partner-web']],'ZGŁOSZENIE PARTNERA');
+    rwDraft('rw-book-form','rw-book-status',[['Tytuł','rw-book-title'],['Autor','rw-book-author'],['ISBN','rw-book-isbn'],['Wydawca','rw-book-publisher']],'ZGŁOSZENIE PUBLIKACJI');
+    rwDraft('rw-club-form','rw-club-status',[['Imię','rw-club-name'],['E-mail','rw-club-email'],['Zainteresowanie','rw-club-interest']],'KLUB CZYTELNIKA');
+    const rwMemoryFields=[['rw-memory-name','rw-memory-preview-meta',v=>(v||'AUTOR WYDANIA')+' · '+(document.getElementById('rw-memory-place').value||'POLSKA')],['rw-memory-title','rw-memory-preview-title',v=>v||'Moja historia. Mój region.'],['rw-memory-story','rw-memory-preview-story',v=>v||'Każde miejsce ma swoją opowieść. Dodaj własne wspomnienie.']];
+    function rwUpdateMemory(){rwMemoryFields.forEach(([input,target,format])=>{const el=document.getElementById(input),out=document.getElementById(target);if(el&&out)out.textContent=format(el.value)});const meta=document.getElementById('rw-memory-preview-meta');if(meta){const who=document.getElementById('rw-memory-name').value||'AUTOR WYDANIA';const place=document.getElementById('rw-memory-place').value||'POLSKA';meta.textContent=who+' · '+place+' · OSOBISTE WYDANIE';}}
+    ['rw-memory-name','rw-memory-place','rw-memory-title','rw-memory-story'].forEach(id=>document.getElementById(id)?.addEventListener('input',rwUpdateMemory));
+    document.getElementById('rw-memory-photo')?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{const img=document.getElementById('rw-memory-preview-photo');img.src=reader.result;img.style.display='block'};reader.readAsDataURL(file)});
+    document.getElementById('rw-memory-print')?.addEventListener('click',()=>{document.body.classList.add('rw-print-memory');window.print();setTimeout(()=>document.body.classList.remove('rw-print-memory'),500)});
+    document.getElementById('rw-memory-reset')?.addEventListener('click',()=>setTimeout(()=>{const img=document.getElementById('rw-memory-preview-photo');img.removeAttribute('src');img.style.display='none';rwUpdateMemory()},0));
+
+</script>
 
 </body>
 </html>
