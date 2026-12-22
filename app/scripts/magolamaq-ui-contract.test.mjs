@@ -112,7 +112,6 @@ test("WAN Fast export is withheld until watermark transcoding succeeds", () => {
   assert.doesNotMatch(wan, /OPEN \/ SAVE GENERATED MP4/);
 });
 
-
 test("WAN 2.1 Fast uses the public no-token manual handoff", () => {
   const desk = sources["video-desk.js"];
   const wan = sources["wan21.js"];
@@ -128,12 +127,12 @@ test("WAN 2.1 Fast uses the public no-token manual handoff", () => {
   assert.doesNotMatch(wan, /hf_token|app\.predict|HUGGING FACE ACCESS TOKEN/);
 });
 
-
-test("NiftyVid runs inside MAGOLAMAQ through a same-origin WAN 2.2 proxy", () => {
+test("MAGOLAMAQ WAN 2.2 adapter runs through a same-origin proxy with one-shot consent", () => {
   const page = read("index.html");
   const adapter = sources["niftyvid.js"];
   assert.match(page, /src="\.\/niftyvid\.js\?v=/);
-  assert.match(adapter, /nifty-vid-wan22/);
+  assert.match(adapter, /magolamaq-wan22-i2v/);
+  assert.match(adapter, /MAGOLAMAQ · WAN 2\.2 I2V · PUBLIC GPU/);
   assert.match(adapter, /\/api\/magolamaq\/niftyvid\/generate/);
   assert.match(adapter, /mvd-nifty-consent/);
   assert.match(adapter, /consumeSse/);
@@ -142,7 +141,7 @@ test("NiftyVid runs inside MAGOLAMAQ through a same-origin WAN 2.2 proxy", () =>
   assert.doesNotMatch(adapter, /hf_token|HUGGING FACE ACCESS TOKEN/);
 });
 
-test("NiftyVid server proxy uses the documented public Space contract and validates uploads", () => {
+test("MAGOLAMAQ WAN 2.2 server proxy validates image uploads and uses the public Space contract", () => {
   const router = readFileSync(resolve(here, "../niftyvid-router.js"), "utf8");
   assert.match(router, /cbensimon-wan2-2-fp8da-aoti-preview2\.hf\.space/);
   assert.match(router, /gradio_api\/upload/);
