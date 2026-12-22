@@ -97,6 +97,7 @@ function category(key){var s=S[key],extra=(key==='regiony'||key==='turystyka')?m
 
 var NEWS_API_URL='https://trampillera.onrender.com/api/v1/news';
 var newsItemsCache=[],newsApiState='NOT_STARTED',newsApiError='';
+var NEWS_SECTION_COUNTRIES={polska:'PL',regiony:'PL'};
 var NEWS_SECTION_CATEGORIES={
   aktualnosci:null,
   polska:['local-news','community','education-science','transport-infrastructure'],
@@ -119,6 +120,7 @@ var NEWS_SECTION_CATEGORIES={
 function safeNewsUrl(value){try{var u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
 function newsDate(value){if(!value)return 'Data publikacji niepodana';var d=new Date(value);return Number.isNaN(d.getTime())?'Data publikacji niepodana':new Intl.DateTimeFormat('pl-PL',{dateStyle:'medium',timeStyle:'short'}).format(d)}
 function newsForSection(section){
+  if(NEWS_SECTION_COUNTRIES[section])return newsItemsCache.filter(function(item){return String(item.country_code||'').toUpperCase()===NEWS_SECTION_COUNTRIES[section]});
   var allowed=NEWS_SECTION_CATEGORIES[section];
   if(!allowed)return newsItemsCache.slice();
   return newsItemsCache.filter(function(item){return allowed.includes(String(item.category||''))});
@@ -148,9 +150,10 @@ function renderNewsCards(host,items,emptyMessage){
 function refreshNewsViews(){
   var feed=document.getElementById('newsFeedList'),status=document.getElementById('newsFeedStatus');
   var items=newsForSection(current);
-  renderNewsCards(feed,items,newsApiState==='CONNECTED'?'Połączenie aktywne. W tym dziale obecnie brak zatwierdzonych publikacji.':'Materiały nie są dostępne, ponieważ centralny newsroom nie odpowiedział.');
+  renderNewsCards(feed,items,(current==='polska'||current==='regiony')?'Centralny backend nie obsługuje jeszcze polskiej taksonomii PL. Nie pokazujemy materiałów z innych krajów jako polskich.':(newsApiState==='CONNECTED'?'Połączenie aktywne. W tym dziale obecnie brak zatwierdzonych publikacji.':'Materiały nie są dostępne, ponieważ centralny newsroom nie odpowiedział.'));
   if(status){
-    if(newsApiState==='CONNECTED')status.textContent='CENTRAL NEWSROOM · VERIFIED + PUBLISHED · '+items.length+' MATERIAL(S)';
+    if(newsApiState==='CONNECTED'&&(current==='polska'||current==='regiony'))status.textContent='PL TAXONOMY NOT ENABLED IN CENTRAL BACKEND';
+    else if(newsApiState==='CONNECTED')status.textContent='CENTRAL NEWSROOM · VERIFIED + PUBLISHED · '+items.length+' MATERIAL(S)';
     else if(newsApiState==='ERROR')status.textContent='API UNAVAILABLE · '+newsApiError;
     else status.textContent='ŁĄCZENIE Z CENTRALNYM NEWSROOMEM…';
   }
