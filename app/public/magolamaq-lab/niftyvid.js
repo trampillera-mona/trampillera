@@ -1,10 +1,10 @@
-/* MAGOLAMAQ · NiftyVid-style WAN 2.2 I2V adapter.
+/* MAGOLAMAQ · MAGOLAMAQ WAN 2.2 I2V adapter.
  * UI and request routing stay inside MAGOLAMAQ. Inference runs on the public HF Space.
  * Each generation requires explicit one-shot external-processing consent.
  */
 (() => {
   "use strict";
-  const MODEL_ID = "nifty-vid-wan22";
+  const MODEL_ID = "magolamaq-wan22-i2v";
   const HF_SPACE_BASE = "https://cbensimon-wan2-2-fp8da-aoti-preview2.hf.space";
   let busy = false;
 
@@ -31,17 +31,17 @@
 
   function init() {
     const desk = document.getElementById("magolamaq-video-desk");
-    if (!desk || desk.dataset.niftyVidReady === "true") return;
+    if (!desk || desk.dataset.magolamaqWan22Ready === "true") return;
     const model = desk.querySelector("#mvd-model");
     const anchor = desk.querySelector(".mvd-wan-panel");
     const mainButton = desk.querySelector("#mvd-generate-local");
     if (!model || !anchor || !mainButton) return;
-    desk.dataset.niftyVidReady = "true";
+    desk.dataset.magolamaqWan22Ready = "true";
 
     if (!model.querySelector('option[value="' + MODEL_ID + '"]')) {
       const option = document.createElement("option");
       option.value = MODEL_ID;
-      option.textContent = "NIFTYVID · WAN 2.2 I2V";
+      option.textContent = "MAGOLAMAQ · WAN 2.2 I2V · PUBLIC GPU";
       model.append(option);
     }
 
@@ -49,8 +49,8 @@
     panel.className = "mvd-panel mvd-nifty-panel";
     panel.hidden = true;
     panel.innerHTML =
-      '<div class="mvd-panel-head"><div><span class="section-kicker">IN-STUDIO ADAPTER · WAN 2.2</span><h3>NiftyVid · Image-to-Video</h3></div><span class="mvd-mini-state">PUBLIC GPU · NO API KEY</span></div>' +
-      '<p class="mvd-note">NiftyVid-style workflow hosted inside MAGOLAMAQ: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
+      '<div class="mvd-panel-head"><div><span class="section-kicker">IN-STUDIO ADAPTER · WAN 2.2</span><h3>MAGOLAMAQ · WAN 2.2 Image-to-Video</h3></div><span class="mvd-mini-state">PUBLIC GPU · NO API KEY</span></div>' +
+      '<p class="mvd-note">MAGOLAMAQ public GPU adapter: select a still image, describe its motion, then receive the MP4 here. The image and prompt are sent to the public Hugging Face Space for GPU inference. Render does not run the model locally. Free GPU availability and queue times are controlled by the provider.</p>' +
       '<div class="mvd-nifty-grid"><label>VIDEO LENGTH · SECONDS<input id="mvd-nifty-duration" type="number" min="0.5" max="4.5" step="0.1" value="3.5"></label><label>INFERENCE STEPS<input id="mvd-nifty-steps" type="number" min="1" max="12" step="1" value="6"></label></div>' +
       '<label class="mvd-nifty-consent"><input id="mvd-nifty-consent" type="checkbox"><span><b>Approve external processing for this generation.</b><br>The selected image and motion prompt will be uploaded to the public WAN 2.2 Space. Consent resets after each attempt. Do not send confidential or sensitive images.</span></label>' +
       '<div class="mvd-nifty-status" id="mvd-nifty-status">READY · NO IMAGE OR PROMPT HAS BEEN UPLOADED.</div>' +
@@ -63,9 +63,9 @@
       panel.hidden = !active;
       panel.style.display = active ? "block" : "none";
       if (active) {
-        mainButton.textContent = "▶ GENERATE VIDEO · NIFTYVID WAN 2.2";
+        mainButton.textContent = "▶ GENERATE VIDEO · MAGOLAMAQ WAN 2.2";
         mainButton.title = "Submit one image and motion prompt to the public WAN 2.2 GPU after consent.";
-        desk.querySelector("#mvd-wan-detail").textContent = "NIFTYVID WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
+        desk.querySelector("#mvd-wan-detail").textContent = "MAGOLAMAQ WAN 2.2 I2V SELECTED · PUBLIC GPU · ONE-SHOT CONSENT REQUIRED";
       }
     };
     model.addEventListener("change", show);
@@ -103,9 +103,9 @@
       $("mvd-nifty-consent").checked = false;
       busy = true;
       mainButton.disabled = true;
-      mainButton.textContent = "GENERATING · NIFTYVID WAN 2.2…";
+      mainButton.textContent = "GENERATING · MAGOLAMAQ WAN 2.2…";
       $("mvd-render-state").textContent = "WAN 2.2 · JOB SUBMITTED";
-      $("mvd-progress-title").textContent = "NIFTYVID · CONNECTING TO PUBLIC GPU";
+      $("mvd-progress-title").textContent = "MAGOLAMAQ · CONNECTING TO PUBLIC GPU";
       $("mvd-progress-detail").textContent = "Image upload and queue submission started after consent.";
       status($("mvd-nifty-status"), "UPLOADING IMAGE · SUBMITTING WAN 2.2 JOB…");
       $("mvd-nifty-result").replaceChildren();
@@ -155,27 +155,27 @@
         const link = document.createElement("a");
         link.className = "mvd-nifty-download";
         link.href = videoUrl;
-        link.download = "magolamaq-niftyvid-" + Date.now() + ".mp4";
+        link.download = "magolamaq-wan22-" + Date.now() + ".mp4";
         link.textContent = "↓ DOWNLOAD WAN 2.2 MP4";
         $("mvd-nifty-result").replaceChildren(video, link);
         $("mvd-output-monitor").replaceChildren(video.cloneNode(true), link.cloneNode(true));
         status($("mvd-nifty-status"), "GENERATION COMPLETED · VIDEO URL RECEIVED · MP4 PREVIEW READY.", "ok");
         $("mvd-render-state").textContent = "WAN 2.2 OUTPUT RECEIVED";
-        $("mvd-progress-title").textContent = "NIFTYVID · VIDEO FILE RECEIVED";
+        $("mvd-progress-title").textContent = "MAGOLAMAQ · VIDEO FILE RECEIVED";
         $("mvd-progress-detail").textContent = "Provider returned a playable file URL. Download is available.";
         $("mvd-job-state").textContent = "WAN 2.2 GENERATION COMPLETED · PROVIDER FILE URL RECEIVED";
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         status($("mvd-nifty-status"), "GENERATION NOT COMPLETED · " + message + " · NO OUTPUT CLAIMED.", "error");
         $("mvd-render-state").textContent = "WAN 2.2 GENERATION FAILED";
-        $("mvd-progress-title").textContent = "NIFTYVID · GENERATION NOT COMPLETED";
+        $("mvd-progress-title").textContent = "MAGOLAMAQ · GENERATION NOT COMPLETED";
         $("mvd-progress-detail").textContent = message;
         $("mvd-job-state").textContent = "GENERATION NOT COMPLETED · " + message;
       } finally {
         window.clearInterval(timer);
         busy = false;
         mainButton.disabled = false;
-        mainButton.textContent = model.value === MODEL_ID ? "▶ GENERATE VIDEO · NIFTYVID WAN 2.2" : "▶ GENERATE VIDEO";
+        mainButton.textContent = model.value === MODEL_ID ? "▶ GENERATE VIDEO · MAGOLAMAQ WAN 2.2" : "▶ GENERATE VIDEO";
       }
     }
 
