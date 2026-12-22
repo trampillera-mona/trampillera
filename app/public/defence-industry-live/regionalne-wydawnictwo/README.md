@@ -15,7 +15,7 @@
 - Każdy dział ma osobny adres logicznego widoku w formie `?section=<slug>`; pozycje menu otwierają widoki w nowych kartach.
 - Wyszukiwarka obejmuje obecnie katalog działów i ich opisów. Wyszukiwanie pełnotekstowe artykułów wymaga indeksu publikacji.
 - Motyw DAY/NIGHT, zapamiętywanie wyboru w localStorage, początkowy wybór z ustawień systemowych.
-- Data i zegar z czasem Europe/Warsaw.
+- Data i zegar korzystają z lokalnego czasu urządzenia; pogodę można przełączać między Warszawą, Krakowem, Gdańskiem, Wrocławiem, Poznaniem, Lublinem i Szczecinem.
 - Pogoda bieżąca z Open-Meteo dla Warszawy.
 - Kursy referencyjne z Frankfurter API.
 - Leaflet + OpenStreetMap; granice 16 województw pobierane z GeoJSON WGS84 przygotowanego na podstawie Geoportalu (aktualizacja źródłowa 2025-08); znaczniki miast wojewódzkich.
