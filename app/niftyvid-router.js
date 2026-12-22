@@ -39,7 +39,7 @@ export function createNiftyVidRouter({ express }) {
         }
 
         const prompt = typeof req.query.prompt === "string" ? req.query.prompt.trim().slice(0, 2000) : "";
-        if (!prompt) return res.status(400).json({ error: "A motion prompt is required." };
+        if (!prompt) return res.status(400).json({ error: "A motion prompt is required." });
 
         const duration = clampFloat(Number(req.query.duration_seconds ?? 3.5), 0.5, 4.5);
         const steps = clampInt(Number(req.query.steps ?? 6), 1, 12);
