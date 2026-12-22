@@ -15,7 +15,7 @@ export function createNiftyVidRouter({ express }) {
   router.get("/health", (_req, res) => {
     res.json({
       ok: true,
-      adapter: "MAGOLAMAQ NIFTYVID",
+      adapter: "MAGOLAMAQ WAN 2.2 I2V",
       provider: "public Hugging Face Space",
       inference: "not checked by health endpoint"
     });
@@ -74,7 +74,7 @@ export function createNiftyVidRouter({ express }) {
         };
         const data = [
           inputImage, null, prompt, steps, DEFAULT_NEGATIVE_PROMPT, duration,
-          1, 1, 42, true, 6, "UniPCMultistep", 3.0, 16, false, true
+          1, 1, 42, true, 6, "UniPCMultistep", 3.0, 24, false, true
         ];
 
         const submit = await fetch(HF_SPACE_BASE + "/gradio_api/call/" + HF_FN_NAME, {
