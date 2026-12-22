@@ -35,7 +35,7 @@ function inferPolishRegion(text) {
     ["lodzkie", /lodzk|lodz|piotrkow trybunalski|skierniewice/],
     ["malopolskie", /malopol|lesser poland|krakow|tarnow|nowy sacz/],
     ["mazowieckie", /mazowieck|masovian|warsaw|warszawa|radom|plock|siedlce|ostroleka/],
-    ["opolskie", /\\bopolsk|opole|kedzierzyn|kluczbork/],
+    ["opolskie", /\bopolsk|opole|kedzierzyn|kluczbork/],
     ["podkarpackie", /podkarpack|subcarpathian|rzeszow|przemysl|krosno|tarnobrzeg/],
     ["podlaskie", /podlask|bialystok|lomza|suwalki/],
     ["pomorskie", /pomorsk|pomeranian|gdansk|gdynia|sopot|slupsk|tczew/],
