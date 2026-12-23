@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Director Video Village — TRAMPILLERA MEDIA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#121c25;--panel2:#17232d;--line:#2a3a46;--cyan:#55d8e8;--amber:#e6ae58;--text:#e7eef2;--muted:#8da1ad;--red:#ef6464;--green:#72d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20313d 0,#0b1117 58%);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{border:1px solid var(--line);background:#1b2a35;color:var(--text);padding:8px 12px;border-radius:6px;cursor:pointer}button:hover{border-color:var(--cyan)}button:disabled{opacity:.4;cursor:not-allowed}.app{max-width:1600px;margin:auto;padding:14px}.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 2px 14px}.brand{font-weight:800;letter-spacing:.12em;color:var(--cyan)}.sub{font-size:11px;color:var(--muted);letter-spacing:.13em}.telemetry{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.chip{border:1px solid var(--line);background:#111b23;border-radius:5px;padding:6px 9px;font:11px ui-monospace,monospace;color:#b9cbd4}.chip b{color:var(--cyan);font-weight:700}.chip.rec b{color:var(--red)}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}.toolbar .spacer{flex:1}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}.maincol,.side{min-width:0}.monitor{background:#05090c;border:1px solid #314550;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 14px 45px #0008}.screen{width:100%;aspect-ratio:16/9;display:block;background:#05090c;object-fit:contain}.monitorbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#101820;border-top:1px solid var(--line);font:11px ui-monospace,monospace;color:var(--muted)}.guides{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}.guides:before{content:"";width:90%;height:90%;border:1px solid #55d8e855}.guides:after{content:"";position:absolute;width:1px;height:90%;background:#55d8e844;box-shadow:0 0 0 0 #55d8e844}.cross{position:absolute;width:90%;height:1px;background:#55d8e844}.screenlabel{position:absolute;left:12px;top:10px;font:11px ui-monospace,monospace;color:#d7e7ed;text-shadow:0 1px 3px #000}.panel{background:linear-gradient(150deg,#17232d,#101820);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}.panel h2{font-size:11px;letter-spacing:.15em;color:var(--cyan);margin:0 0 10px}.field{display:flex;justify-content:space-between;gap:10px;margin:8px 0;align-items:center;color:var(--muted);font-size:12px}.field input,.field select{width:112px;background:#0b131a;border:1px solid var(--line);color:var(--text);padding:6px;border-radius:5px}.field input[type=range]{width:120px;padding:0;accent-color:var(--cyan)}.assetlist{display:grid;gap:6px;max-height:250px;overflow:auto}.asset{display:flex;align-items:center;gap:8px;padding:7px;background:#0d151c;border:1px solid #23333e;border-radius:5px;min-width:0}.asset.active{border-color:var(--cyan)}.asset button{padding:4px 7px;margin-left:auto}.asset .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tag{font:10px ui-monospace,monospace;color:var(--amber)}.transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}.transport input{flex:1;min-width:100px;accent-color:var(--cyan)}.transport .time{font:11px ui-monospace,monospace;color:var(--cyan);min-width:110px}.timeline{background:#101820;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:10px}.track{height:26px;border-radius:4px;background:repeating-linear-gradient(90deg,#1d2c36 0 60px,#263a46 61px 62px);position:relative;overflow:hidden}.clipbar{height:100%;background:linear-gradient(90deg,#27616b,#31899a);border:1px solid #62d8e6;border-radius:3px;min-width:6px}.drop{border:1px dashed #3d5968;padding:14px;text-align:center;color:var(--muted);border-radius:6px;font-size:12px}.small{font-size:11px;color:var(--muted)}.actions{display:flex;gap:6px;flex-wrap:wrap}.primary{border-color:#327b87;background:#173b43;color:#b9f5fa}.warning{border-color:#80633a;color:#f1c47e}.status{color:var(--green)}.meter{height:8px;background:#0b1319;border-radius:9px;overflow:hidden;border:1px solid #263741}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5acb9a,#d7b45b,#e46b62)}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#718590;font-size:10px;padding:14px 2px}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.side .panel{margin:0}}@media(max-width:560px){.app{padding:8px}.side{display:block}.side .panel{margin-bottom:10px}.telemetry{margin-left:0}.top{gap:8px}.toolbar{gap:6px}.toolbar button{padding:7px 9px}.monitorbar{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div><div class="brand">TRAMPILLERA MEDIA</div><div class="sub">DIRECTOR VIDEO VILLAGE · PLAYBACK WORKSPACE</div></div>
+<div class="telemetry"><span class="chip">CAM <b>A</b></span><span class="chip" id="recChip">STATUS <b id="recState">STANDBY</b></span><span class="chip">TC <b id="tc">00:00:00:00</b></span><span class="chip">FPS <b id="fpsRead">24</b></span><span class="chip">SIGNAL <b id="signal">NO MEDIA</b></span></div>
+</header>
+<div class="toolbar">
+<button id="addVideo" class="primary">＋ VIDEO</button><button id="addImage">＋ IMAGE</button><button id="addAudio">＋ AUDIO</button><button id="addOverlay">＋ VFX OVERLAY</button>
+<input id="fileInput" type="file" accept="video/*,image/*,audio/*" multiple class="hidden">
+<div class="spacer"></div><button id="importProject">IMPORT PROJECT</button><button id="exportProject">EXPORT PROJECT JSON</button><input id="projectInput" type="file" accept="application/json,.json" class="hidden">
+</div>
+<div class="layout">
+<main class="maincol">
+<section class="monitor" id="monitor">
+<canvas id="screen" class="screen" width="1280" height="720"></canvas>
+<div class="guides" id="guides"></div><div class="cross" id="cross"></div>
+<div class="screenlabel" id="screenLabel">PROGRAM · NO SIGNAL</div>
+<div class="monitorbar"><span id="clipInfo">NO SOURCE LOADED</span><span id="resolution">1280 × 720 · PREVIEW</span><span id="clock">LOCAL PREVIEW</span></div>
+</section>
+<div class="transport">
+<button id="play" class="primary">▶ PLAY</button><button id="stop">■ STOP</button><button id="back">−1 FRAME</button><button id="forward">+1 FRAME</button>
+<input id="seek" type="range" min="0" max="1000" value="0"><span class="time" id="timeRead">00:00 / 00:00</span>
+<button id="fullscreen">FULLSCREEN</button>
+</div>
+<div class="timeline"><div class="field"><b>PLAYBACK STRIP</b><span class="small">Single-source preview · no nonlinear edit decision list</span></div><div class="track"><div class="clipbar" id="clipbar" style="width:0%"></div></div><div class="small" id="timelineHint">Import media to begin. Select an asset in the bin to preview it.</div></div>
+<div class="panel" style="margin-top:12px"><h2>PROJECT / SCENE METADATA</h2>
+<div class="field">PROJECT <input id="projectName" value="Untitled Production"></div><div class="field">SCENE <input id="scene" value="01"></div><div class="field">TAKE <input id="take" value="01"></div><div class="field">DIRECTOR / NOTES <input id="notes" value=""></div>
+</div>
+</main>
+<aside class="side">
+<section class="panel"><h2>MEDIA BIN</h2><div class="drop" id="drop">DROP MEDIA FILES HERE<br><span class="small">Video · image · audio · overlay</span></div><div class="assetlist" id="assetList" style="margin-top:9px"><div class="small">No media imported.</div></div><div class="actions" style="margin-top:9px"><button id="removeAsset">REMOVE SELECTED</button><button id="clearBin">CLEAR BIN</button></div></section>
+<section class="panel"><h2>FRAME & DISPLAY</h2>
+<div class="field">GUIDES <select id="guideMode"><option value="safe">SAFE FRAME</option><option value="thirds">RULE OF THIRDS</option><option value="off">OFF</option></select></div>
+<div class="field">CROSSHAIR <input id="crossToggle" type="checkbox" checked></div>
+<div class="field">FIT <select id="fitMode"><option value="contain">CONTAIN</option><option value="cover">COVER</option></select></div>
+<div class="field">PREVIEW LOOK <select id="look"><option value="none">NEUTRAL</option><option value="contrast">CONTRAST PREVIEW</option><option value="mono">MONO PREVIEW</option><option value="warm">WARM PREVIEW</option></select></div>
+<p class="small">Preview looks are display approximations, not calibrated camera LUTs or colour-management transforms.</p>
+</section>
+<section class="panel"><h2>VFX OVERLAY</h2>
+<div class="field">OVERLAY OPACITY <input id="opacity" type="range" min="0" max="100" value="75"></div><div class="field">EXPOSURE PREVIEW <input id="exposure" type="range" min="-100" max="100" value="0"></div><div class="field">OVERLAY STATUS <span id="overlayStatus" class="tag">NONE</span></div>
+<p class="small">The selected image asset can be used as a simple composited overlay. This is not a VFX compositor.</p>
+</section>
+<section class="panel"><h2>AUDIO ACTIVITY</h2><div class="meter"><span id="audioMeter"></span></div><div class="field"><span>Browser playback activity</span><span id="audioState" class="tag">IDLE</span></div><p class="small">Approximate visual activity only; not a calibrated stereo peak meter or loudness meter.</p></section>
+<section class="panel"><h2>CAPTURE / EXPORT</h2><div class="actions"><button id="still" class="primary">SAVE STILL PNG</button><button id="record" class="warning">● RECORD PREVIEW</button><button id="stopRecord" disabled>STOP RECORD</button></div><p class="small" id="recordNote">Recording uses browser canvas capture. WebM support and audio inclusion depend on the browser. Not a broadcast or lossless master.</p></section>
+</aside>
+</div>
+<footer class="footer"><span>TRAMPILLERA MEDIA · DIRECTOR VIDEO VILLAGE</span><span>LOCAL BROWSER PROTOTYPE · NO SDI / HARDWARE CONTROL · NO SIMULATED SUCCESS</span></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('screen'),ctx=canvas.getContext('2d');
+let assets=[],selected=-1,activeUrl=null,raf=0,recorder=null,chunks=[],recordStream=null;
+const video=document.createElement('video');video.playsInline=true;video.muted=false;video.preload='metadata';
+const audio=document.createElement('audio');audio.preload='metadata';
+let activeType='none',overlayUrl=null,overlayImage=null;
+function fmt(t){if(!Number.isFinite(t)||t<0)t=0;const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),f=Math.floor((t%1)*24);return [h,m,s,f].map(v=>String(v).padStart(2,'0')).join(':')}
+function short(t){if(!Number.isFinite(t))return '00:00';return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function drawEmpty(){ctx.fillStyle='#05090c';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#45606d';ctx.textAlign='center';ctx.font='600 22px system-ui';ctx.fillText('TRAMPILLERA MEDIA',640,330);ctx.font='13px system-ui';ctx.fillStyle='#718590';ctx.fillText('IMPORT MEDIA TO START PREVIEW',640,360);$('screenLabel').textContent='PROGRAM · NO SIGNAL'}
+function render(){
+ ctx.fillStyle='#05090c';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const source=activeType==='video'?video:activeType==='image'?assets[selected]?.image:null;
+ if(source&&source.readyState!==0){
+  const sw=source.videoWidth||source.naturalWidth||canvas.width,sh=source.videoHeight||source.naturalHeight||canvas.height;
+  const fit=$('fitMode').value,scale=fit==='cover'?Math.max(canvas.width/sw,canvas.height/sh):Math.min(canvas.width/sw,canvas.height/sh),w=sw*scale,h=sh*scale;
+  ctx.save();const look=$('look').value;let filter='';if(look==='contrast')filter='contrast(1.18) saturate(1.08)';if(look==='mono')filter='grayscale(1)';if(look==='warm')filter='sepia(.25) saturate(1.12)';const ex=Number($('exposure').value)/100;filter+=' brightness('+Math.max(.25,1+ex)+')';ctx.filter=filter;ctx.drawImage(source,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.restore();
+  if(overlayImage){ctx.save();ctx.globalAlpha=Number($('opacity').value)/100;ctx.drawImage(overlayImage,0,0,canvas.width,canvas.height);ctx.restore()}
+  $('screenLabel').textContent='PROGRAM · '+(activeType==='video'?'VIDEO':'STILL');
+ }else if(activeType==='audio'){drawEmpty();$('screenLabel').textContent='AUDIO · PLAYBACK'}
+ else drawEmpty();
+ const gm=$('guideMode').value;$('guides').style.display=gm==='off'?'none':'grid';$('guides').style.inset='0';$('guides').style.background=gm==='thirds'?'linear-gradient(90deg,transparent 33.1%,#55d8e866 33.3%,transparent 33.5%,transparent 66.4%,#55d8e866 66.6%,transparent 66.8%),linear-gradient(transparent 33.1%,#55d8e866 33.3%,transparent 33.5%,transparent 66.4%,#55d8e866 66.6%,transparent 66.8%)':'none';$('guides').style.border=gm==='safe'?'1px solid #55d8e866':'none';$('guides').style.margin='5%';$('cross').style.display=$('crossToggle').checked?'block':'none';
+ $('tc').textContent=activeType==='video'?fmt(video.currentTime):'00:00:00:00';$('timeRead').textContent=short(activeType==='video'?video.currentTime:0)+' / '+short(activeType==='video'?video.duration:0);
+ $('seek').value=activeType==='video'&&video.duration?Math.round(video.currentTime/video.duration*1000):0;$('clipbar').style.width=$('seek').value/10+'%';
+ $('signal').textContent=activeType==='none'?'NO MEDIA':'LOCAL';$('audioMeter').style.width=activeType==='audio'&&!audio.paused?(15+Math.random()*70)+'%':'0%';$('audioState').textContent=activeType==='audio'&&!audio.paused?'PLAYING':'IDLE';
+ if(activeType==='video'&&!video.paused)raf=requestAnimationFrame(render);
+}
+function stopPlayback(){video.pause();audio.pause();cancelAnimationFrame(raf);$('play').textContent='▶ PLAY';render()}
+function setActive(i){if(i<0||i>=assets.length)return;stopPlayback();selected=i;const a=assets[i];$('clipInfo').textContent=a.name;$('resolution').textContent=a.type.toUpperCase()+' · LOCAL PREVIEW';$('timelineHint').textContent='Selected: '+a.name+' · '+a.type;activeType=a.kind;
+ if(a.kind==='video'){video.src=a.url;video.load();video.onloadedmetadata=()=>{render();$('resolution').textContent=(video.videoWidth||'—')+' × '+(video.videoHeight||'—')+' · VIDEO'};video.onerror=()=>{$('signal').textContent='DECODE ERROR'};video.currentTime=0}
+ else if(a.kind==='image'){activeType='image';overlayImage=null;const im=new Image();im.onload=()=>{a.image=im;render();$('resolution').textContent=im.naturalWidth+' × '+im.naturalHeight+' · IMAGE'};im.src=a.url}
+ else if(a.kind==='audio'){audio.src=a.url;audio.load();render()}
+ else {activeType='image';overlayImage=a.image||null;render()}
+ $('assetList').querySelectorAll('.asset').forEach((el,n)=>el.classList.toggle('active',n===i));$('overlayStatus').textContent=overlayImage?'ACTIVE':'NONE';
+}
+function renderBin(){const list=$('assetList');list.replaceChildren();if(!assets.length){const p=document.createElement('div');p.className='small';p.textContent='No media imported.';list.append(p);return}
+ assets.forEach((a,i)=>{const row=document.createElement('div');row.className='asset'+(i===selected?' active':'');const name=document.createElement('span');name.className='name';name.textContent=a.name;const tag=document.createElement('span');tag.className='tag';tag.textContent=a.type;const btn=document.createElement('button');btn.textContent='LOAD';btn.addEventListener('click',()=>setActive(i));row.append(name,tag,btn);row.addEventListener('dblclick',()=>setActive(i));list.append(row)})}
+function addFiles(files){[...files].forEach(file=>{const kind=file.type.startsWith('video/')?'video':file.type.startsWith('image/')?'image':file.type.startsWith('audio/')?'audio':'other';if(kind==='other')return;assets.push({name:file.name,type:kind.toUpperCase(),kind,url:URL.createObjectURL(file),file,image:null})});renderBin();if(selected<0&&assets.length)setActive(0)}
+function clickPicker(kind){const inp=$('fileInput');inp.accept=kind==='video'?'video/*':kind==='image'?'image/*':kind==='audio'?'audio/*':'image/*';inp.multiple=true;inp.click();inp.dataset.kind=kind}
+$('addVideo').onclick=()=>clickPicker('video');$('addImage').onclick=()=>clickPicker('image');$('addAudio').onclick=()=>clickPicker('audio');$('addOverlay').onclick=()=>clickPicker('overlay');
+$('fileInput').onchange=e=>{const kind=e.target.dataset.kind;const before=assets.length;addFiles(e.target.files);if(kind==='overlay'&&assets.length>before){const a=assets[assets.length-1];if(a.kind==='image'){const im=new Image();im.onload=()=>{overlayImage=im;$('overlayStatus').textContent='ACTIVE';render()};im.src=a.url}}e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').style.borderColor='var(--cyan)'};$('drop').ondragleave=()=>{$('drop').style.borderColor=''};$('drop').ondrop=e=>{e.preventDefault();$('drop').style.borderColor='';addFiles(e.dataTransfer.files)};
+$('removeAsset').onclick=()=>{if(selected<0)return;const a=assets[selected];URL.revokeObjectURL(a.url);assets.splice(selected,1);selected=-1;stopPlayback();activeType='none';overlayImage=null;renderBin();render();$('clipInfo').textContent='NO SOURCE LOADED'};
+$('clearBin').onclick=()=>{assets.forEach(a=>URL.revokeObjectURL(a.url));assets=[];selected=-1;overlayImage=null;stopPlayback();activeType='none';renderBin();render();$('clipInfo').textContent='NO SOURCE LOADED'};
+$('play').onclick=()=>{if(activeType==='video'){video.play().then(()=>{$('play').textContent='Ⅱ PAUSE';render()}).catch(()=>{$('audioState').textContent='PLAY BLOCKED'})}else if(activeType==='audio'){audio.play().then(()=>{$('play').textContent='Ⅱ PAUSE'}).catch(()=>{})}else return};
+$('stop').onclick=stopPlayback;video.onpause=()=>{$('play').textContent='▶ PLAY'};video.onended=()=>{$('play').textContent='▶ PLAY';render()};audio.onended=()=>{$('play').textContent='▶ PLAY';render()};
+$('back').onclick=()=>{if(activeType==='video')video.currentTime=Math.max(0,video.currentTime-1/24);render()};$('forward').onclick=()=>{if(activeType==='video'&&Number.isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+1/24);render()};
+$('seek').oninput=()=>{if(activeType==='video'&&video.duration)video.currentTime=video.duration*Number($('seek').value)/1000;render()};
+['guideMode','crossToggle','fitMode','look','opacity','exposure'].forEach(id=>$(id).addEventListener('input',render));
+$('fullscreen').onclick=()=>{const el=$('monitor');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+$('still').onclick=()=>{render();const a=document.createElement('a');a.download='trampillera-video-village-still.png';a.href=canvas.toDataURL('image/png');a.click()};
+$('record').onclick=()=>{if(!canvas.captureStream||!window.MediaRecorder){$('recordNote').textContent='This browser does not support canvas recording.';return}try{recordStream=canvas.captureStream(24);recorder=new MediaRecorder(recordStream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='trampillera-preview.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);recordStream?.getTracks().forEach(t=>t.stop());$('recState').textContent='STANDBY';$('recChip').classList.remove('rec')};recorder.start(500);$('recState').textContent='REC';$('recChip').classList.add('rec');$('record').disabled=true;$('stopRecord').disabled=false}catch(err){$('recordNote').textContent='Recording unavailable: '+err.message}};
+$('stopRecord').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('record').disabled=false;$('stopRecord').disabled=true};
+$('exportProject').onclick=()=>{const data={format:'trampillera-video-village-project',version:1,project:$('projectName').value,scene:$('scene').value,take:$('take').value,notes:$('notes').value,assets:assets.map(a=>({name:a.name,type:a.type,kind:a.kind})),limitations:'Media files are not embedded. Re-select source files after importing this project JSON.'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='video-village-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
+$('importProject').onclick=()=>$('projectInput').click();$('projectInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());$('projectName').value=d.project||'Untitled Production';$('scene').value=d.scene||'01';$('take').value=d.take||'01';$('notes').value=d.notes||'';$('timelineHint').textContent='Project metadata loaded. Re-import source media; files are not embedded in JSON.'}catch(err){alert('Invalid project JSON: '+err.message)}e.target.value=''};
+drawEmpty();renderBin();render();
+})();
+</script>
+</body>
+</html>
