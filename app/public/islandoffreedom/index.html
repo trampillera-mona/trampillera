@@ -2,40 +2,345 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08131d"><title>IslandofFreedom.ai — Global Access Map</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.css">
+<meta name="theme-color" content="#08131d">
+<title>IslandofFreedom.ai — Global Access Map</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/6.23.0/maplibre-gl.min.css'">
 <style>
-:root{color-scheme:dark;--bg:#08131d;--panel:#101f2c;--panel2:#142635;--line:#294152;--text:#e8f2f7;--muted:#91a8b7;--cyan:#48d8e8;--amber:#efb65b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:#0b1925}.brand{display:flex;gap:12px;align-items:center}.mark{width:38px;height:38px;border:1px solid #347084;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:20px}.brand strong{letter-spacing:.12em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}.state{font:10px ui-monospace,monospace;color:var(--amber);border:1px solid #70572f;border-radius:99px;padding:6px 10px}.toolbar{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d1b27;flex-wrap:wrap}.toolbar input{flex:1;min-width:190px;max-width:460px}input,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}.toolbar button,.scope button{cursor:pointer}.toolbar button:hover,.scope button.active{border-color:var(--cyan);color:var(--cyan)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px}.map-wrap{position:relative;min-height:620px}#map{position:absolute;inset:0}.hud{position:absolute;z-index:2;left:14px;top:14px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}.chip,.map-footer{background:#091722ef;border:1px solid #345165;border-radius:8px;padding:7px 9px;font-size:10px;color:#d8e8ef}.map-footer{position:absolute;z-index:2;left:14px;bottom:14px;color:var(--muted)}.side{border-left:1px solid var(--line);background:var(--panel);padding:16px;overflow:auto}.side h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 12px}.section{border-bottom:1px solid var(--line);padding:12px 0}.section h3{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px}.scope{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scope button{font-size:10px;text-align:left}.scope button.active{background:#123342}.toggle{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11px;color:#c6d7df}.toggle input{accent-color:var(--cyan)}.legend{display:grid;gap:8px;font-size:10px;color:var(--muted)}.swatch{display:inline-block;width:20px;border-top:2px solid var(--cyan);margin-right:8px;vertical-align:middle}.dash{border-top-style:dashed}.amber{border-color:var(--amber)}.entity{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px}.entity strong,.entity small{display:block}.entity small{color:var(--muted);margin-top:5px;font-size:10px}.notice{font-size:10px;line-height:1.55;color:var(--muted);background:#0b1925;border:1px solid var(--line);border-radius:9px;padding:10px}.status{font:10px ui-monospace,monospace;color:var(--amber)}.maplibregl-ctrl-group{background:#122432!important;border:1px solid #385368!important}.maplibregl-ctrl button span{filter:invert(1)}.maplibregl-ctrl-attrib{background:#091722d9!important;color:#c2d3dc!important}.maplibregl-ctrl-attrib a{color:#7fd9e6!important}@media(max-width:850px){.layout{grid-template-columns:1fr;grid-template-rows:minmax(420px,60vh) auto}.map-wrap{min-height:420px}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}.top{padding:12px}.toolbar{padding:9px}.brand strong{font-size:12px}}
-</style></head><body>
+:root{color-scheme:dark;--bg:#08131d;--top:#0b1925;--toolbar:#0d1b27;--panel:#101f2c;--panel2:#142635;--hud:#091722ef;--line:#294152;--hud-line:#345165;--text:#e8f2f7;--muted:#91a8b7;--cyan:#48d8e8;--amber:#efb65b;--green:#69d5a0;--active-bg:#123342;--ctrl-filter:invert(1);--toggle-text:#c6d7df;--chip-text:#d8e8ef;--attrib-bg:#091722d9;--attrib-text:#c2d3dc;--attrib-link:#7fd9e6}
+:root[data-theme="light"]{color-scheme:light;--bg:#edf3f7;--top:#ffffff;--toolbar:#f4f8fb;--panel:#ffffff;--panel2:#f1f6f9;--hud:#ffffffeb;--line:#cbd5e1;--hud-line:#cbd5e1;--text:#0f172a;--muted:#475569;--cyan:#0284c7;--amber:#b45309;--green:#059669;--active-bg:#e0f2fe;--ctrl-filter:none;--toggle-text:#1e293b;--chip-text:#0f172a;--attrib-bg:#ffffffd9;--attrib-text:#334155;--attrib-link:#0284c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}
+.app{min-height:100vh;display:grid;grid-template-rows:auto auto 1fr}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--top)}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{width:38px;height:38px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:20px}
+.brand strong{letter-spacing:.12em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}
+.state{font:10px ui-monospace,monospace;color:var(--amber);border:1px solid var(--amber);border-radius:99px;padding:6px 10px}
+.toolbar{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--toolbar);flex-wrap:wrap}
+.toolbar input{flex:1;min-width:190px;max-width:460px}
+.control,input,button,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.toolbar button,.scope button{cursor:pointer}.toolbar button:hover,.scope button.active{border-color:var(--cyan);color:var(--cyan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:0}
+.map-wrap{position:relative;min-height:620px}#map{position:absolute;inset:0}
+.map-hud{position:absolute;z-index:2;left:14px;top:14px;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 28px);pointer-events:none}
+.hud-chip{background:var(--hud);border:1px solid var(--hud-line);border-radius:8px;padding:7px 9px;font-size:10px;color:var(--chip-text)}
+.map-footer{position:absolute;z-index:2;left:14px;bottom:14px;background:var(--hud);border:1px solid var(--hud-line);border-radius:8px;padding:8px 10px;font-size:10px;color:var(--muted)}
+.side{border-left:1px solid var(--line);background:var(--panel);padding:16px;overflow:auto}
+.side h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 12px}
+.section{border-bottom:1px solid var(--line);padding:12px 0}
+.section h3{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.scope button{font-size:10px;text-align:left}.scope button.active{background:var(--active-bg)}
+.toggle{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11px;color:var(--toggle-text)}
+.toggle input{accent-color:var(--cyan)}
+.toggle.disabled{opacity:.58;cursor:not-allowed}
+.legend{display:grid;gap:8px;font-size:10px;color:var(--muted)}
+.swatch{display:inline-block;width:20px;border-top:2px solid var(--cyan);margin-right:8px;vertical-align:middle}
+.swatch.dash{border-top-style:dashed}.swatch.amber{border-color:var(--amber)}
+.entity{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px}
+.entity strong{display:block;font-size:14px}.entity small{display:block;color:var(--muted);margin-top:5px;font-size:10px}
+.notice{font-size:10px;line-height:1.55;color:var(--muted);background:var(--top);border:1px solid var(--line);border-radius:9px;padding:10px}
+.status{font:10px ui-monospace,monospace;color:var(--amber)}
+.maplibregl-ctrl-group{background:var(--panel2)!important;border:1px solid var(--hud-line)!important}
+.maplibregl-ctrl button span{filter:var(--ctrl-filter)}
+.maplibregl-ctrl-attrib{background:var(--attrib-bg)!important;color:var(--attrib-text)!important}
+.maplibregl-ctrl-attrib a{color:var(--attrib-link)!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;grid-template-rows:minmax(420px,60vh) auto}.map-wrap{min-height:420px}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}.top{padding:12px}.toolbar{padding:9px}.brand strong{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
 <header class="top"><div class="brand"><div class="mark">◎</div><div><strong>ISLANDOFFREEDOM.AI</strong><small>GLOBAL ACCESS INTELLIGENCE · TRAMPILLERA MEDIA</small></div></div><span class="state">GLOBAL GIS · PROTOTYPE</span></header>
-<nav class="toolbar"><input id="search" type="search" placeholder="Search country, territory or geographic name…" autocomplete="off"><button id="searchBtn">Find</button><button id="themeBtn">Day / Night</button><button id="fullscreenBtn">Full screen</button><button id="resetBtn">World view</button></nav>
-<main class="layout"><section class="map-wrap"><div id="map" aria-label="Interactive global map"></div><div class="hud"><span class="chip">WORLDWIDE COVERAGE</span><span class="chip" id="entityCount">Boundary dataset: loading</span><span class="chip">MAPLIBRE GL JS 6.23.0</span></div><div class="map-footer" id="mapStatus">Loading global boundary data…</div></section>
-<aside class="side"><h2>Global Access Map</h2>
+<nav class="toolbar" aria-label="Map tools"><input id="search" type="search" placeholder="Search country, territory or geographic name…" autocomplete="off"><button id="searchBtn">Find</button><button id="themeBtn">Light mode</button><button id="fullscreenBtn">Full screen</button><button id="resetBtn">World view</button></nav>
+<main class="layout">
+<section class="map-wrap" id="mapWrap"><div id="map" aria-label="Interactive global map"></div><div class="map-hud"><span class="hud-chip">WORLDWIDE COVERAGE</span><span class="hud-chip" id="entityCount">Boundary dataset: loading</span><span class="hud-chip">MAPLIBRE GL JS 6.23.0</span></div><div class="map-footer" id="mapStatus">Loading global boundary data…</div></section>
+<aside class="side">
+<h2>Global Access Map</h2>
 <div class="section"><h3>Geographic scope</h3><div class="scope"><button data-scope="world" class="active">WORLD</button><button data-scope="europe">EUROPE</button><button data-scope="asia">ASIA</button><button data-scope="africa">AFRICA</button><button data-scope="americas">AMERICAS</button><button data-scope="oceania">OCEANIA</button></div></div>
-<div class="section"><h3>Map layers</h3><label class="toggle"><input type="checkbox" id="countriesToggle" checked> Country / territory boundaries</label><label class="toggle"><input type="checkbox" id="labelsToggle" checked> Geographic labels</label><label class="toggle"><input type="checkbox" id="disputedToggle" checked> Disputed / special-status overlay (when dataset connected)</label><label class="toggle"><input type="checkbox" id="accessToggle"> Payment & service access (not connected)</label></div>
-<div class="section"><h3>Legend</h3><div class="legend"><div><i class="swatch"></i> Geographic boundary dataset</div><div><i class="swatch dash"></i> Dependent / special administrative boundary — classification pending</div><div><i class="swatch amber"></i> Disputed status — sourced territorial overlay pending</div></div></div>
+<div class="section"><h3>Map layers</h3>
+<label class="toggle"><input type="checkbox" id="countriesToggle" checked> Country / territory boundaries</label>
+<label class="toggle"><input type="checkbox" id="labelsToggle" checked> Geographic labels</label>
+<label class="toggle disabled"><input type="checkbox" id="disputedToggle" disabled aria-disabled="true"> Disputed / special-status overlay (dataset pending)</label>
+<label class="toggle disabled"><input type="checkbox" id="accessToggle" disabled aria-disabled="true"> Payment &amp; service access (not connected)</label>
+</div>
+<div class="section"><h3>Legend</h3><div class="legend"><div><i class="swatch"></i> Geographic boundary dataset</div><div><i class="swatch dash"></i> Dependent / special administrative boundary — requires classification data</div><div><i class="swatch amber"></i> Selected entity highlight</div></div></div>
 <div class="section"><h3>Selected entity</h3><div id="entity" class="entity"><strong>No selection</strong><small>Select a mapped country or territory to inspect its available attributes.</small></div></div>
-<div class="section"><h3>Data integrity</h3><p class="notice">The basemap is provided by OpenFreeMap and uses OpenStreetMap-derived vector data. The boundary overlay is a separate Natural Earth-derived GeoJSON source. Disputed, unrecognized and dependent territories require a dedicated, source-attributed territorial register; they are not inferred from the basemap. Payment and service availability is not connected.</p><p class="status" id="dataStatus">BOUNDARY DATA: PENDING LOAD</p></div></aside></main>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.js"></script>
-<script>
-(()=>{'use strict';
-const STYLE={dark:'https://tiles.openfreemap.org/styles/dark',light:'https://tiles.openfreemap.org/styles/liberty'},WORLD_DATA='https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson';
-const map=new maplibregl.Map({container:'map',style:STYLE.dark,center:[15,22],zoom:1.45,minZoom:1,maxZoom:18,attributionControl:{compact:true}});map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right');
-let world=null,theme='dark';const $=id=>document.getElementById(id),name=f=>{const p=f.properties||{};return p.ADMIN||p.name||p.NAME||p.name_en||p.SOVEREIGNT||p.ADMIN_EN||'Unnamed geographic entity'};
-function status(s){$('mapStatus').textContent=s}
-function addWorld(){if(map.getSource('world-boundaries'))return;map.addSource('world-boundaries',{type:'geojson',data:world,promoteId:'ISO_A3'});map.addLayer({id:'world-fill',type:'fill',source:'world-boundaries',paint:{'fill-color':'#123d50','fill-opacity':.22}});map.addLayer({id:'world-outline',type:'line',source:'world-boundaries',paint:{'line-color':'#50d4e5','line-width':['interpolate',['linear'],['zoom'],1,.45,5,1.1,10,1.8],'line-opacity':.85}});map.addLayer({id:'world-selected',type:'line',source:'world-boundaries',filter:['==',['get','ISO_A3'],'__none__'],paint:{'line-color':'#f0b65b','line-width':2.6}});$('entityCount').textContent='Global boundary overlay connected';$('dataStatus').textContent='BOUNDARY DATA: LOADED · POLITICAL STATUS: UNCLASSIFIED';status('Global boundary layer loaded. Select a polygon to inspect source attributes.')}
-function select(f){const p=f.properties||{},key=p.ISO_A3||p.ADM0_A3||p.ADMIN||name(f);$('entity').replaceChildren();const title=document.createElement('strong'),meta=document.createElement('small'),state=document.createElement('small');title.textContent=name(f);meta.textContent='Source attributes: '+Object.keys(p).slice(0,12).join(' · ');state.textContent='Political / recognition status: NOT CLASSIFIED · Requires independent verification';$('entity').append(title,meta,state);map.setFilter('world-selected',['==',['coalesce',['get','ISO_A3'],['get','ADM0_A3'],['get','ADMIN']],key])}
-map.on('load',async()=>{try{const r=await fetch(WORLD_DATA,{mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);world=await r.json();if(world.type!=='FeatureCollection')throw Error('Invalid GeoJSON FeatureCollection');addWorld();map.on('click','world-fill',e=>{if(e.features?.[0])select(e.features[0])});map.on('mouseenter','world-fill',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','world-fill',()=>map.getCanvas().style.cursor='')}catch(e){$('dataStatus').textContent='BOUNDARY DATA: UNAVAILABLE';status('Boundary overlay unavailable: '+e.message+' · Basemap remains usable.')}});
-$('countriesToggle').addEventListener('change',e=>['world-fill','world-outline','world-selected'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',e.target.checked?'visible':'none')}));
-$('labelsToggle').addEventListener('change',e=>(map.getStyle().layers||[]).filter(l=>l.type==='symbol').forEach(l=>map.setLayoutProperty(l.id,'visibility',e.target.checked?'visible':'none')));
-$('disputedToggle').addEventListener('change',()=>status('Disputed-territory overlay is not yet connected. No disputed status is being fabricated.'));
-$('accessToggle').addEventListener('change',e=>status(e.target.checked?'Access intelligence layer selected · live provider data is not connected.':'Access intelligence layer hidden.'));
-$('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';map.setStyle(STYLE[theme]);map.once('style.load',()=>{if(world)addWorld()})});
-$('fullscreenBtn').addEventListener('click',()=>{const el=document.querySelector('.map-wrap');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.();setTimeout(()=>map.resize(),250)});
-$('resetBtn').addEventListener('click',()=>map.flyTo({center:[15,22],zoom:1.45,pitch:0,bearing:0}));
-const scopes={world:{center:[15,22],zoom:1.45},europe:{center:[18,52],zoom:3.5},asia:{center:[105,28],zoom:2.7},africa:{center:[20,1],zoom:2.8},americas:{center:[-82,18],zoom:2.5},oceania:{center:[145,-23],zoom:3}};
-document.querySelectorAll('[data-scope]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('active',x===b));map.flyTo({...scopes[b.dataset.scope],duration:850})}));
-function search(){const q=$('search').value.trim().toLowerCase();if(!q||!world)return;const f=world.features.find(x=>name(x).toLowerCase().includes(q)||Object.values(x.properties||{}).some(v=>String(v).toLowerCase()===q));if(!f){status('No matching entity in the connected boundary dataset.');return}select(f);const bounds=new maplibregl.LngLatBounds();const walk=c=>{if(typeof c[0]==='number'&&typeof c[1]==='number')bounds.extend(c);else c.forEach(walk)};walk(f.geometry.coordinates);map.fitBounds(bounds,{padding:70,maxZoom:6,duration:900})}
-$('searchBtn').addEventListener('click',search);$('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+<div class="section"><h3>Data integrity</h3><p class="notice">The basemap is provided by OpenFreeMap and uses OpenStreetMap-derived vector data. The boundary overlay is a separate Natural Earth-derived GeoJSON source. Disputed, unrecognized and dependent territories require a dedicated, source-attributed territorial register; they are not inferred from the basemap. Payment and service availability is not connected.</p><p class="status" id="dataStatus">BOUNDARY DATA: PENDING LOAD</p></div>
+</aside>
+</main>
+</div>
+<script type="module">
+(async () => {
+  const report = message => {
+    const status = document.getElementById('mapStatus');
+    const dataStatus = document.getElementById('dataStatus');
+    if (status) status.textContent = message;
+    if (dataStatus) dataStatus.textContent = 'MAP ENGINE: UNAVAILABLE';
+  };
+  const sources = [
+    'https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs',
+    'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/6.23.0/maplibre-gl.mjs',
+    'https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs'
+  ];
+  let engine = null, lastError = null;
+  for (const source of sources) {
+    try { engine = await import(source); break; }
+    catch (error) { lastError = error; }
+  }
+  if (!engine || typeof engine.Map !== 'function') {
+    report('Map engine could not be loaded from the available providers. Check the connection and reload. ' + (lastError?.message || ''));
+    return;
+  }
+  window.maplibregl = engine;
+  try {
+
+(() => {
+'use strict';
+const STYLE = {
+  dark: 'https://tiles.openfreemap.org/styles/dark',
+  light: 'https://tiles.openfreemap.org/styles/liberty'
+};
+const WORLD_DATA_SOURCES = [
+  'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson',
+  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson',
+  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson'
+];
+const WORLD_LAYERS = ['world-fill', 'world-outline', 'world-selected'];
+const $ = id => document.getElementById(id);
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: STYLE.dark,
+  center: [15, 22],
+  zoom: 1.45,
+  minZoom: 1,
+  maxZoom: 18,
+  attributionControl: { compact: true }
+});
+
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+
+let world = null;
+let selectedUid = '';
+let theme = 'dark';
+
+function setStatus(msg) {
+  $('mapStatus').textContent = msg;
+}
+
+function featureName(f) {
+  const p = f.properties || {};
+  return p.ADMIN || p.name || p.NAME || p.name_en || p.SOVEREIGNT || p.ADMIN_EN || 'Unnamed geographic entity';
+}
+
+function applyCountriesVisibility() {
+  if (!map.isStyleLoaded()) return;
+  const vis = $('countriesToggle').checked ? 'visible' : 'none';
+  WORLD_LAYERS.forEach(id => {
+    if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+  });
+}
+
+function applyLabelsVisibility() {
+  if (!map.isStyleLoaded()) return;
+  const vis = $('labelsToggle').checked ? 'visible' : 'none';
+  const style = map.getStyle();
+  if (!style || !Array.isArray(style.layers)) return;
+  style.layers
+    .filter(l => l.type === 'symbol')
+    .forEach(l => map.setLayoutProperty(l.id, 'visibility', vis));
+}
+
+function showEntity(f) {
+  const p = f.properties || {};
+  selectedUid = p.__uid || '';
+  const box = $('entity');
+  box.innerHTML = '';
+
+  const title = document.createElement('strong');
+  title.textContent = featureName(f);
+
+  const visibleKeys = Object.keys(p).filter(k => k !== '__uid').slice(0, 12);
+  const meta = document.createElement('small');
+  meta.textContent = 'Source attributes: ' + (visibleKeys.length ? visibleKeys.join(' · ') : 'none');
+
+  const state = document.createElement('small');
+  state.textContent = 'Political / recognition status: NOT CLASSIFIED · Requires independent verification';
+
+  box.append(title, meta, state);
+
+  if (map.getLayer('world-selected')) {
+    map.setFilter('world-selected', ['==', ['get', '__uid'], selectedUid]);
+  }
+}
+
+function addWorld() {
+  if (!world) return;
+  if (map.getSource('world-boundaries')) return;
+
+  map.addSource('world-boundaries', { type: 'geojson', data: world });
+  map.addLayer({
+    id: 'world-fill',
+    type: 'fill',
+    source: 'world-boundaries',
+    paint: { 'fill-color': '#123d50', 'fill-opacity': 0.22 }
+  });
+  map.addLayer({
+    id: 'world-outline',
+    type: 'line',
+    source: 'world-boundaries',
+    paint: {
+      'line-color': theme === 'dark' ? '#50d4e5' : '#0284c7',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.45, 5, 1.1, 10, 1.8],
+      'line-opacity': 0.85
+    }
+  });
+  map.addLayer({
+    id: 'world-selected',
+    type: 'line',
+    source: 'world-boundaries',
+    filter: ['==', ['get', '__uid'], selectedUid],
+    paint: { 'line-color': '#f0b65b', 'line-width': 2.6 }
+  });
+
+  applyCountriesVisibility();
+  $('entityCount').textContent = world.features.length + ' mapped entities';
+  $('dataStatus').textContent = 'BOUNDARY DATA: LOADED · POLITICAL STATUS: UNCLASSIFIED';
+  setStatus('Global boundary layer loaded. Select a polygon to inspect source attributes.');
+}
+
+// Bound once outside addWorld() to avoid duplicate listeners on theme switch
+map.on('click', 'world-fill', e => {
+  const f = e.features && e.features[0];
+  if (f) showEntity(f);
+});
+map.on('mouseenter', 'world-fill', () => {
+  map.getCanvas().style.cursor = 'pointer';
+});
+map.on('mouseleave', 'world-fill', () => {
+  map.getCanvas().style.cursor = '';
+});
+
+map.on('error', e => {
+  if (e && e.error && e.error.message) {
+    setStatus('Map source issue: ' + e.error.message);
+  }
+});
+
+map.on('style.load', () => {
+  if (world) addWorld();
+  applyLabelsVisibility();
+});
+
+map.on('error', event => {
+  const message = event && event.error && event.error.message;
+  if (message) setStatus('Map resource error: ' + message);
+});
+
+map.on('load', async () => {
+  try {
+    let data = null;
+    let lastError = null;
+    for (const sourceUrl of WORLD_DATA_SOURCES) {
+      try {
+        const response = await fetch(sourceUrl, { mode: 'cors', cache: 'no-cache' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const candidate = await response.json();
+        if (!candidate || candidate.type !== 'FeatureCollection' || !Array.isArray(candidate.features)) {
+          throw new Error('Invalid GeoJSON FeatureCollection');
+        }
+        data = candidate;
+        break;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (!data) throw lastError || new Error('No geographic data source responded.');
+    // Assign stable unique __uid to avoid ISO_A3 "-99" / null collisions
+    data.features.forEach((f, idx) => {
+      f.properties = f.properties || {};
+      f.properties.__uid = String(f.properties.ISO_A3 || f.properties.ADM0_A3 || '') + ':' + idx;
+    });
+    world = data;
+    addWorld();
+  } catch (e) {
+    $('dataStatus').textContent = 'BOUNDARY DATA: UNAVAILABLE';
+    setStatus('Boundary overlay unavailable: ' + e.message + ' · Basemap remains usable.');
+  }
+});
+
+$('countriesToggle').addEventListener('change', applyCountriesVisibility);
+$('labelsToggle').addEventListener('change', applyLabelsVisibility);
+
+$('themeBtn').addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  $('themeBtn').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  map.setStyle(STYLE[theme]);
+});
+
+document.addEventListener('fullscreenchange', () => map.resize());
+$('fullscreenBtn').addEventListener('click', () => {
+  const el = $('mapWrap');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+$('resetBtn').addEventListener('click', () => {
+  map.flyTo({ center: [15, 22], zoom: 1.45, pitch: 0, bearing: 0 });
+});
+
+const scopes = {
+  world: { center: [15, 22], zoom: 1.45 },
+  europe: { center: [18, 52], zoom: 3.5 },
+  asia: { center: [105, 28], zoom: 2.7 },
+  africa: { center: [20, 1], zoom: 2.8 },
+  americas: { center: [-82, 18], zoom: 2.5 },
+  oceania: { center: [145, -23], zoom: 3 }
+};
+document.querySelectorAll('[data-scope]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-scope]').forEach(x => x.classList.toggle('active', x === b));
+    map.flyTo({ ...scopes[b.dataset.scope], duration: 850 });
+  });
+});
+
+function search() {
+  const q = $('search').value.trim().toLowerCase();
+  if (!q || !world) return;
+  const f = world.features.find(
+    x =>
+      featureName(x).toLowerCase().includes(q) ||
+      Object.entries(x.properties || {}).some(([k, v]) => k !== '__uid' && String(v).toLowerCase() === q)
+  );
+  if (!f) {
+    setStatus('No matching entity in the connected boundary dataset.');
+    return;
+  }
+  showEntity(f);
+  if (!f.geometry || !f.geometry.coordinates) {
+    setStatus('Entity selected, but no geometry coordinates are available to zoom.');
+    return;
+  }
+  const b = new maplibregl.LngLatBounds();
+  const walk = c => {
+    if (Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number') b.extend(c);
+    else if (Array.isArray(c)) c.forEach(walk);
+  };
+  walk(f.geometry.coordinates);
+  if (!b.isEmpty()) map.fitBounds(b, { padding: 70, maxZoom: 6, duration: 900 });
+}
+
+$('searchBtn').addEventListener('click', search);
+$('search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') search();
+});
 })();
-</script></body></html>
+
+  } catch (error) {
+    report('Map application initialization failed: ' + (error?.message || 'unknown error'));
+  }
+})();
+</script>
+</body>
+</html>
